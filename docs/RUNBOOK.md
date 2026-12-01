@@ -129,8 +129,8 @@ MXN). Eso es intencional: mejor fallar que publicar datos rotos.
   DNS only, TTL Auto). **No borrar ese TXT**: es lo que mantiene la
   propiedad verificada. Los CNAME de trabajaia.com y www no se tocaron.
 - **Sitemap:** `https://trabajaia.com/sitemap.xml` (34 URLs, generado por
-  `build.py`; también enlazado desde `robots.txt`). Envío en Search
-  Console en curso (1 dic 2026).
+  `build.py`; también enlazado desde `robots.txt`). Enviado en Search
+  Console el 1 dic 2026 (estado Correcto, 34 páginas descubiertas).
 - **og:image:** `src/assets/og-image.jpg` (1200×630), servido en
   `/og-image.jpg`; meta tags Open Graph + Twitter (`summary_large_image`)
   en `src/templates/base.html` (despliegue c01f26dd, 1 dic 2026).
