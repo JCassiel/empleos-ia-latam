@@ -146,8 +146,12 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
 - ✅ Blog como segunda vía de ingesta — **HECHO 1 dic 2026:** los posts
   de `/guias/` se ingieren desde Markdown con frontmatter validado
   (slug, fecha, plataforma) y un candado de calidad: un post con
-  `<!-- REVISAR: -->` hace fallar el build. 13 tests del blog
-  (72 en total en `tests/`, todos en verde).
+  `<!-- REVISAR: -->` hace fallar el build. 19 tests del blog
+  (78 en total en `tests/`, todos en verde). **Imágenes (1 dic 2026):**
+  cada post lleva foto de portada de Pexels (licencia libre) con
+  verificación visual antes de usarla, guardada en el repo y servida
+  como `og:image` con sus dimensiones reales leídas del JPEG —
+  un mini-pipeline de contenido con control de licencia y de calidad.
 
 ### Fase B — el salto a ingeniero de datos de verdad
 
