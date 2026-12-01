@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # scripts/build.py
-"""Generador estático v2 para Empleos IA LATAM.
+"""Generador estático v3 para Empleos IA LATAM.
 
 Lee los archivos JSON de data/, valida el esquema definido en docs/DATA_SCHEMA.md,
 renderiza las plantillas HTML multipágina de src/templates/ y escribe el sitio
@@ -11,16 +11,20 @@ Usa únicamente la biblioteca estándar de Python 3.11+.
 from __future__ import annotations
 
 import argparse
+import ctypes
+import errno
 from collections import defaultdict
 from datetime import date
 import html
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import sys
 import tempfile
 from typing import Any
+from urllib.parse import urlsplit
 import unicodedata
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -102,7 +106,13 @@ def is_non_empty_str(value: Any) -> bool:
 
 
 def is_https_url(value: Any) -> bool:
-    return isinstance(value, str) and value.startswith("https://") and len(value) > 8
+    if not isinstance(value, str) or any(c.isspace() for c in value):
+        return False
+    try:
+        parts = urlsplit(value)
+        return parts.scheme == "https" and bool(parts.hostname)
+    except ValueError:
+        return False
 
 
 def slugify(text: str) -> str:
@@ -114,7 +124,7 @@ def slugify(text: str) -> str:
 
 def parse_pay_top(pay: str | None) -> float | None:
     """Extrae el tope numérico de una paga por hora (p. ej. '$85–110/hora' -> 110.0)."""
-    if not pay or not isinstance(pay, str):
+    if not isinstance(pay, str) or not re.search(r"/\s*hora\b", pay, re.IGNORECASE):
         return None
     matches = NUMBER_RE.findall(pay)
     if not matches:
@@ -394,6 +404,21 @@ def build_job_posting_jsonld(role: dict[str, Any]) -> str:
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
+def role_filter_data(role: dict[str, Any]) -> dict[str, str]:
+    """Campos compartidos por los filtros del catálogo y el recomendador."""
+    return {
+        "id": role["id"],
+        "platform": role["platform"],
+        "difficulty": role["difficulty"],
+        "type": role["type"],
+        "hasPay": "true" if role.get("pay") else "false",
+        "payTop": str(top) if (top := parse_pay_top(role.get("pay"))) is not None else "",
+        "search": " ".join([role["title"], role["platform"], role["type"],
+                            role["summary"], DIFFICULTY_LABELS[role["difficulty"]]]),
+        "description": f"{role['title']} {role['summary']}",
+    }
+
+
 def render_role_card(template: str, role: dict[str, Any]) -> str:
     pay = role.get("pay")
     pay_note = role.get("pay_note")
@@ -448,9 +473,7 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
             f'{html.escape(format_date_es(role["closes"]))}</time></span>'
         )
 
-    search_blob = " ".join(
-        [role["title"], role["platform"], role["type"], role["summary"], difficulty_label]
-    ).lower()
+    filter_data = role_filter_data(role)
 
     return render_template(
         template,
@@ -464,8 +487,9 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
             "type": role["type"],
             "type_url": f"/categorias/{slugify(role['type'])}",
             "location": role["location"],
-            "has_pay": "true" if has_pay else "false",
-            "pay_top": str(int(round(pay_top))) if pay_top is not None else "0",
+            "has_pay": filter_data["hasPay"],
+            "pay_top": filter_data["payTop"],
+            "description": filter_data["description"],
             "pay_display": pay_display,
             "pay_class": pay_class,
             "pay_note_html": pay_note_html,
@@ -475,7 +499,7 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
             "difficulty_class": difficulty_class,
             "no_exp_tag_html": no_exp_tag_html,
             "summary": role["summary"],
-            "search_blob": search_blob,
+            "search_blob": filter_data["search"],
             "date_iso": date_iso,
             "date_label": date_label,
             "closes_html": closes_html,
@@ -527,12 +551,15 @@ def render_platform_card(
     )
 
 
-def build_select_options(values: list[str], default_label: str) -> str:
-    options = [f'<option value="">{html.escape(default_label)}</option>']
-    for value in values:
-        escaped = html.escape(value, quote=True)
-        options.append(f'<option value="{escaped}">{html.escape(value)}</option>')
-    return "\n".join(options)
+def build_filter_buttons(choices: list[tuple[str, str]]) -> str:
+    buttons = []
+    for value, label in choices:
+        pressed = "false" if value else "true"
+        buttons.append(
+            f'<button class="chip" type="button" value="{html.escape(value, quote=True)}" '
+            f'aria-pressed="{pressed}">{html.escape(label)}</button>'
+        )
+    return "\n".join(buttons)
 
 
 def build_category_chips(
@@ -595,7 +622,6 @@ def check_required_assets() -> list[str]:
         PARTIALS_DIR / "platform_card.html",
         STYLES_FILE,
         JS_FILE,
-        FAVICON_FILE,
     )
     for path in required_paths:
         if not path.exists():
@@ -618,19 +644,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     if errors:
         raise ValueError("Se encontraron errores de validación:\n- " + "\n- ".join(errors))
 
-    # Roles abiertos elegibles desde México, ordenados por fecha más reciente.
+    active_platforms = [
+        p for p in platforms if p["status"] == "active" and p["mexico_eligible"] is not False
+    ]
+    active_ids = {p["id"] for p in active_platforms}
     open_roles = [
         r for r in roles
-        if r["status"] == "open" and r["mexico_eligible"] is True
+        if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids
     ]
     open_roles.sort(key=lambda r: (r["first_seen"], r["id"]), reverse=True)
-
-    # Plataformas activas que no tengan mexico_eligible == False.
-    active_platforms = [
-        p for p in platforms
-        if p["status"] == "active" and p["mexico_eligible"] is not False
-    ]
-    platforms_by_id = {p["id"]: p for p in active_platforms}
 
     # Agrupaciones auxiliares.
     roles_by_platform: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -654,8 +676,21 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # Estadísticas globales calculadas desde los datos.
     pay_tops = [parse_pay_top(r.get("pay")) for r in open_roles]
     valid_pay_tops = [p for p in pay_tops if p is not None]
-    max_pay_value = max(valid_pay_tops) if valid_pay_tops else 0.0
-    max_pay_label = f"{format_currency(max_pay_value)}/hora" if max_pay_value > 0 else "Variable"
+    lower_bounds = [float(NUMBER_RE.search(r["pay"]).group().replace(",", ""))
+                    for r in open_roles if parse_pay_top(r.get("pay")) is not None]
+    faq_pay = "Consulta la paga publicada en cada vacante."
+    top_stat = ""
+    if valid_pay_tops:
+        faq_pay = (f"Las tarifas publicadas van de {format_currency(min(lower_bounds))} "
+                   f"a {format_currency(max(valid_pay_tops))} por hora.")
+        top_stat = (
+            '<div class="stat-item"><dt class="stat-label">paga máxima publicada</dt>'
+            f'<dd class="stat-value">{format_currency(max(valid_pay_tops))}/hora</dd></div>'
+        )
+    # Escapar "<" impide que los datos cierren el elemento script.
+    catalog_json = json.dumps(
+        [role_filter_data(role) for role in open_roles], ensure_ascii=False, separators=(",", ":")
+    ).replace("<", r"\u003c")
 
     # Cargar plantillas.
     base_tpl = load_template(TEMPLATES_DIR / "base.html")
@@ -706,6 +741,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             header_tpl,
             {
                 "site_name": site["site_name"],
+                **{f"{key}_current": (
+                    ' aria-current="page"' if canonical_path == nav_path else
+                    ' aria-current="location"' if active_nav == key else ""
+                ) for key, nav_path in (("inicio", "/"), ("empleos", "/empleos/"),
+                                        ("plataformas", "/plataformas/"))},
                 "nav_inicio_class": "nav-link is-active" if active_nav == "inicio" else "nav-link",
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
@@ -715,6 +755,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             base_tpl,
             {
                 "language": site["language"],
+                "favicon_html": ('<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
+                                 if FAVICON_FILE.is_file() else ""),
                 "page_title": page_title,
                 "meta_description": meta_description,
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
@@ -753,7 +795,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "hero_media_html": hero_media_html,
             "roles_count": str(len(open_roles)),
             "platforms_count": str(len(active_platforms)),
-            "max_pay_label": max_pay_label,
+            "top_stat_html": top_stat,
+            "faq_pay": faq_pay,
+            "hero_title": site["h1"],
+            "hero_subtitle": site["subtitle"],
+            "catalog_json": catalog_json,
             "featured_roles_html": featured_roles_html,
             "category_chips_html": build_category_chips(categories),
             "home_platforms_html": home_platforms_html,
@@ -762,11 +808,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     pages: dict[str, str] = {}
     pages["index.html"] = render_page(
-        page_title=f"{site['site_name']} — Gana enseñándole a la IA lo que ya sabes",
-        meta_description=(
-            "Proyectos remotos y flexibles de entrenamiento de IA desde $6/hora hasta más de "
-            "$100/hora. Roles abiertos verificados y elegibles desde México."
-        ),
+        page_title=f"{site['h1']} — {site['site_name']}",
+        meta_description=site["subtitle"],
         canonical_path="/",
         content_html=index_content,
         active_nav="inicio",
@@ -812,8 +855,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "roles_count": str(len(open_roles)),
             "platforms_count": str(len(active_platforms)),
             "category_chips_html": build_category_chips(categories),
-            "platform_options_html": build_select_options(role_platforms, "Todas las plataformas"),
-            "type_options_html": build_select_options(role_types, "Todos los tipos"),
+            "platform_buttons_html": build_filter_buttons([("", "Todas")] + [(p, p) for p in role_platforms]),
+            "difficulty_buttons_html": build_filter_buttons([("", "Todas")] + list(DIFFICULTY_LABELS.items())),
+            "pay_buttons_html": build_filter_buttons([
+                ("", "Todas"), ("true", "Con paga publicada"), ("false", "Sin paga publicada"),
+            ]),
+            "type_buttons_html": build_filter_buttons([("", "Todos")] + [(t, t) for t in role_types]),
             "grouped_roles_html": "\n".join(grouped_sections),
         },
     )
@@ -821,7 +868,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         page_title=f"Empleos abiertos — {site['site_name']}",
         meta_description=(
             f"{len(open_roles)} roles abiertos de entrenamiento de IA en "
-            f"{len(active_platforms)} plataformas elegibles desde México."
+            f"{len(platforms_with_roles)} plataformas con vacantes elegibles desde México."
         ),
         canonical_path="/empleos/",
         content_html=empleos_content,
@@ -952,6 +999,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="empleos",
         )
 
+    for path, content in pages.items():
+        if RAW_TOKEN_RE.search(content) or ESC_TOKEN_RE.search(content):
+            raise ValueError(f"Variable de plantilla sin resolver en {path}")
+
     if check_only:
         print(
             f"Validación correcta: {len(open_roles)} roles abiertos, "
@@ -980,7 +1031,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         shutil.copy2(STYLES_FILE, tmp_dir / "main.css")
         shutil.copy2(JS_FILE, tmp_dir / "main.js")
-        shutil.copy2(FAVICON_FILE, tmp_dir / "favicon.svg")
+        if FAVICON_FILE.is_file():
+            shutil.copy2(FAVICON_FILE, tmp_dir / "favicon.svg")
 
         if HERO_FILE.is_file():
             shutil.copy2(HERO_FILE, tmp_dir / "hero.webp")
@@ -992,9 +1044,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 if logo_file.is_file() and logo_file.suffix.lower() in LOGO_EXTENSIONS:
                     shutil.copy2(logo_file, dest_logos / logo_file.name)
 
-        if out_dir.exists():
-            shutil.rmtree(out_dir)
-        shutil.move(str(tmp_dir), str(out_dir))
+        publish_directory(tmp_dir, out_dir)
 
     print(
         f"Sitio generado en {out_dir} "
@@ -1003,9 +1053,42 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
 
 
+def publish_directory(staged: Path, destination: Path) -> None:
+    """Publica la primera versión o intercambia dos directorios en el mismo volumen."""
+    try:
+        os.replace(staged, destination)
+        return
+    except OSError as exc:
+        if exc.errno not in (errno.EEXIST, errno.ENOTEMPTY, errno.EACCES) or not destination.is_dir():
+            raise
+
+    # Linux y macOS ofrecen intercambio atómico de directorios no vacíos.
+    # El directorio temporal queda con la versión anterior y sale de uso al terminar.
+    libc = ctypes.CDLL(None, use_errno=True)
+    src, dst = os.fsencode(staged), os.fsencode(destination)
+    if sys.platform.startswith("linux") and hasattr(libc, "renameat2"):
+        rc = libc.renameat2(-100, src, -100, dst, 2)  # AT_FDCWD, RENAME_EXCHANGE
+    elif sys.platform == "darwin" and hasattr(libc, "renamex_np"):
+        rc = libc.renamex_np(src, dst, 2)  # RENAME_SWAP
+    else:
+        # En otros sistemas conservamos la versión anterior hasta instalar la nueva.
+        with tempfile.TemporaryDirectory(dir=destination.parent, prefix=".backup-") as backup:
+            previous = Path(backup) / "previous"
+            destination.rename(previous)
+            try:
+                staged.rename(destination)
+            except OSError:
+                previous.rename(destination)
+                raise
+        return
+    if rc != 0:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error), str(destination))
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Genera el sitio estático v2 de Empleos IA LATAM desde data/ y src/."
+        description="Genera el sitio estático v3 de Empleos IA LATAM desde data/ y src/."
     )
     parser.add_argument(
         "--check",

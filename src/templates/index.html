@@ -1,31 +1,20 @@
 <!-- src/templates/index.html -->
 <section class="hero">
-  {{{ hero_media_html }}}
   <div class="container hero-inner">
+    {{{ hero_media_html }}}
     <div class="hero-content">
-      <h1 class="hero-title">Gana enseñándole a la IA lo que ya sabes</h1>
-      <p class="hero-subtitle">
-        Proyectos remotos y flexibles, desde $6/hora en roles sencillos hasta más de $100/hora en revisión especializada. Gratis. Roles abiertos de Mercor, Outlier, DataAnnotation y 21 plataformas más, todos elegibles desde México.
-      </p>
+      <h1 class="hero-title">{{ hero_title }}</h1>
+      <p class="hero-subtitle">{{ hero_subtitle }}</p>
       <div class="hero-actions">
-        <a class="btn btn--accent" href="/empleos/">Ver cuánto paga tu área</a>
-        <a class="btn btn--ghost" href="/empleos/?dificultad=sencilla">¿Sin experiencia? Empieza aquí</a>
-      </div>
-      <div class="hero-stats" aria-label="Resumen del catálogo">
-        <div class="stat-item">
-          <span class="stat-value">{{ roles_count }}</span>
-          <span class="stat-label">roles abiertos</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">{{ platforms_count }}</span>
-          <span class="stat-label">plataformas activas</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value">Hasta {{ max_pay_label }}</span>
-          <span class="stat-label">paga máxima publicada</span>
-        </div>
+        <a class="btn btn--accent btn--arrow" href="/empleos/?dificultad=sencilla">Empezar hoy</a>
+        <a class="btn btn--ghost" href="/empleos/">Ver cuánto paga tu área</a>
       </div>
     </div>
+    <dl class="hero-stats" aria-label="Resumen del catálogo">
+      <div class="stat-item"><dt class="stat-label">roles abiertos</dt><dd class="stat-value">{{ roles_count }}</dd></div>
+      <div class="stat-item"><dt class="stat-label">plataformas activas</dt><dd class="stat-value">{{ platforms_count }}</dd></div>
+      {{{ top_stat_html }}}
+    </dl>
   </div>
 </section>
 
@@ -33,10 +22,9 @@
   <div class="container">
     <div class="entry-banner">
       <div class="entry-banner-text">
-        <span class="badge badge--sencilla">Puerta de entrada</span>
         <h2 id="titulo-sin-experiencia" class="section-title">Empieza sin experiencia</h2>
         <p class="entry-copy">
-          Hay roles sencillos desde $6/hora que no piden experiencia ni título: calificar respuestas, anotar datos, evaluar en español. Son la puerta de entrada: empiezas, aprendes y subes a roles de $40, $80 o $120/hora.
+          Si lees con atención y te expresas bien por escrito, empieza por evaluar respuestas en español. Cada vacante indica qué pide la plataforma y si publica su tarifa.
         </p>
       </div>
       <div class="entry-banner-action">
@@ -53,24 +41,40 @@
     </div>
     <ol class="steps-grid">
       <li class="step-card">
-        <span class="step-number">1</span>
-        <h3 class="step-title">Hoy</h3>
-        <p class="step-text">Regístrate gratis en las plataformas que te interesen.</p>
+        <span class="step-number" aria-hidden="true">1</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+          <p class="step-when">Hoy</p>
+          <h3 class="step-title">Crea tu cuenta</h3>
+          <p class="step-text">Regístrate gratis en las plataformas que te interesen.</p>
+        </div>
       </li>
       <li class="step-card">
-        <span class="step-number">2</span>
-        <h3 class="step-title">Después</h3>
-        <p class="step-text">Postúlate a varios roles: mientras más, más chances.</p>
+        <span class="step-number" aria-hidden="true">2</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 1.5 1.5L7 4m-4 9 1.5 1.5L7 11m-4 9 1.5 1.5L7 18M11 6h10M11 13h10M11 20h10"/></svg>
+          <p class="step-when">Después</p>
+          <h3 class="step-title">Elige varios roles</h3>
+          <p class="step-text">Busca proyectos que encajen con lo que sabes hacer. Puedes postularte a más de uno.</p>
+        </div>
       </li>
       <li class="step-card">
-        <span class="step-number">3</span>
-        <h3 class="step-title">Antes de aplicar</h3>
-        <p class="step-text">Lee los requisitos y prepara tu perfil.</p>
+        <span class="step-number" aria-hidden="true">3</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"/></svg>
+          <p class="step-when">Antes de aplicar</p>
+          <h3 class="step-title">Prepara tu perfil</h3>
+          <p class="step-text">Lee los requisitos y adapta tu perfil a cada vacante antes de enviar la postulación.</p>
+        </div>
       </li>
       <li class="step-card">
-        <span class="step-number">4</span>
-        <h3 class="step-title">Después</h3>
-        <p class="step-text">La plataforma te paga directamente a ti.</p>
+        <span class="step-number" aria-hidden="true">4</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg>
+          <p class="step-when">Después del proyecto</p>
+          <h3 class="step-title">Recibe tu pago</h3>
+          <p class="step-text">La plataforma te paga directamente por el trabajo que completes.</p>
+        </div>
       </li>
     </ol>
   </div>
@@ -88,6 +92,53 @@
     <div class="cards-grid">
       {{{ featured_roles_html }}}
     </div>
+  </div>
+</section>
+
+<section class="section recommend-section" aria-labelledby="titulo-recomendador">
+  <div class="container recommend-layout">
+    <div class="recommend-intro">
+      <h2 id="titulo-recomendador" class="section-title">¿Qué rol te conviene?</h2>
+      <p>Elige tu experiencia, tu área y la paga que buscas para encontrar vacantes que encajen contigo.</p>
+      <noscript><a href="/empleos/">Explorar los roles abiertos</a></noscript>
+    </div>
+    <div id="recommender" class="recommend-panel" hidden>
+      <div class="recommend-questions">
+        <fieldset data-question="experiencia" class="choice-group">
+          <legend>¿Qué experiencia tienes?</legend>
+          <div class="chips-list">
+            <button type="button" class="chip" value="inicio" aria-pressed="false">Sin experiencia</button>
+            <button type="button" class="chip" value="intermedia" aria-pressed="false">Algo de experiencia</button>
+            <button type="button" class="chip" value="experta" aria-pressed="false">Soy experto</button>
+          </div>
+        </fieldset>
+        <fieldset data-question="area" class="choice-group">
+          <legend>¿En qué eres bueno?</legend>
+          <div class="chips-list">
+            <button type="button" class="chip" value="espanol" aria-pressed="false">Español</button>
+            <button type="button" class="chip" value="finanzas" aria-pressed="false">Finanzas y contabilidad</button>
+            <button type="button" class="chip" value="datos" aria-pressed="false">Datos y evaluación</button>
+            <button type="button" class="chip" value="todo" aria-pressed="false">De todo un poco</button>
+          </div>
+        </fieldset>
+        <fieldset data-question="minimo" class="choice-group">
+          <legend>¿Qué paga buscas?</legend>
+          <div class="chips-list">
+            <button type="button" class="chip" value="0" aria-pressed="false">Cualquiera</button>
+            <button type="button" class="chip" value="15" aria-pressed="false">Desde $15/hora</button>
+            <button type="button" class="chip" value="40" aria-pressed="false">Desde $40/hora</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="recommend-result">
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="recommend-count">Elige una respuesta por pregunta</strong>
+          <p id="recommend-note"></p>
+        </div>
+        <a id="recommend-link" class="btn btn--primary" href="/empleos/" hidden>Ver mis roles recomendados</a>
+      </div>
+    </div>
+    <script type="application/json" id="roles-data">{{{ catalog_json }}}</script>
   </div>
 </section>
 
@@ -118,29 +169,29 @@
 </section>
 
 <section class="section section--alt" aria-labelledby="titulo-faq">
-  <div class="container container--narrow">
+  <div class="container">
     <h2 id="titulo-faq" class="section-title">Preguntas frecuentes</h2>
     <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>¿Qué son los trabajos de entrenamiento de IA?</summary>
-        <p>Pagan por enseñar y probar modelos de IA: calificar y reescribir respuestas, anotar texto, imágenes y audio, escribir prompts y revisión de expertos.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cuánto pagan?</summary>
-        <p>Desde $6/hora en roles sencillos hasta más de $100/hora en revisión especializada. La paga es la que publica cada plataforma y no está garantizada; a más dificultad, más paga.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Puedo conseguir uno sin experiencia?</summary>
-        <p>Sí: varios roles solo piden leer con cuidado y escribir claro. Casi todas las plataformas ponen una evaluación antes del trabajo pagado.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Son remotos?</summary>
+      <article class="faq-item">
+        <h3>¿Qué son los trabajos de entrenamiento de IA?</h3>
+        <p>Son proyectos para enseñar y probar modelos de IA. Puedes calificar o reescribir respuestas, anotar texto, imágenes o audio, redactar instrucciones o aportar una revisión especializada.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Cuánto pagan?</h3>
+        <p>{{ faq_pay }} La tarifa depende del proyecto y de la plataforma. El máximo publicado no garantiza ingresos.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Puedo conseguir uno sin experiencia?</h3>
+        <p>Sí. Varios roles piden leer con atención y escribir con claridad. Casi todas las plataformas ponen una evaluación antes del trabajo pagado.</p>
+      </article>
+      <article class="faq-item">
+        <h3>¿Son remotos?</h3>
         <p>Casi todos son remotos y en tu propio horario. Todos los roles de este sitio son elegibles desde México.</p>
-      </details>
-      <details class="faq-item">
-        <summary>¿Cómo aplico?</summary>
+      </article>
+      <article class="faq-item">
+        <h3>¿Cómo aplico?</h3>
         <p>Cada rol enlaza a la página de su plataforma, donde te postulas y donde te pagan. Postularse es gratis.</p>
-      </details>
+      </article>
     </div>
     <p class="monetization-box">{{ monetization_note }}</p>
   </div>
@@ -149,11 +200,29 @@
 <section class="cta-banner">
   <div class="container cta-banner-inner">
     <p class="cta-banner-text">
-      Mientras más te postules, más chances tienes. Empieza hoy con un rol sencillo y sube de nivel.
+      Encuentra tu primer rol o da el siguiente paso en tu especialidad.
     </p>
     <div class="cta-banner-actions">
       <a class="btn btn--accent" href="/empleos/">Ver todos los roles</a>
       <a class="btn btn--ghost" href="/plataformas/">Explorar plataformas</a>
     </div>
+  </div>
+</section>
+
+<section class="section newsletter" aria-labelledby="titulo-newsletter">
+  <div class="container newsletter-inner">
+    <div>
+      <h2 class="section-title" id="titulo-newsletter">Avísame cuando haya un rol para mí</h2>
+      <p>Gratis. Solo te escribimos cuando se abre una vacante que encaje con tu perfil. Sin spam.</p>
+    </div>
+    <!-- TODO: conectar el backend del newsletter (Formspree o Worker) -->
+    <form action="#" id="newsletter-form" aria-labelledby="titulo-newsletter">
+      <label for="newsletter-email">Tu correo electrónico</label>
+      <div class="email-row">
+        <input type="email" id="newsletter-email" autocomplete="email" placeholder="tu@correo.com" required>
+        <button class="btn btn--primary" type="submit" disabled>Avísame</button>
+      </div>
+      <p class="form-note" id="newsletter-status" role="status">Próximamente podrás recibir alertas.</p>
+    </form>
   </div>
 </section>
