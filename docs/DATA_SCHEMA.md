@@ -102,7 +102,8 @@ Array de objetos. Un objeto por rol abierto y verificado.
 | `published` | string (AAAA-MM-DD) o null | no | Fecha de publicación, si se conoce |
 | `closes` | string (AAAA-MM-DD) o null | no | Fecha de cierre, si se conoce |
 | `type` | string | sí | Categoría corta: evaluación, rúbricas, finanzas, etc. |
-| `difficulty` | string | sí | `"directo"` o `"difícil, listón alto"` |
+| `difficulty` | string | sí | `"sencilla"`, `"media"` o `"alta"`. Sencilla: sin experiencia previa, tareas simples (p. ej. calificar o anotar). Media: requiere experiencia o formación en el área, o una entrevista/prueba. Alta: listón alto, experiencia profesional profunda o tareas diseñadas para que los modelos fallen. A más dificultad, más paga. |
+| `hours_per_week` | número o null | no | Horas por semana si la publicación las indica (p. ej. 40, 20, 10). Solo con este dato se muestra el potencial mensual estimado. |
 | `summary` | string | sí | Una o dos líneas: qué se hace en el rol |
 | `first_seen` | string (AAAA-MM-DD) | sí | Cuándo se verificó por primera vez |
 | `source` | string | sí | De dónde salió (p. ej. `"Revisión diaria 2026-12-01"`) |
