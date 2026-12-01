@@ -1,0 +1,15 @@
+<!-- src/templates/partials/platform_card.html -->
+<article class="card platform-card" id="plataforma-{{ id }}">
+  <div class="card-top">
+    <h3 class="card-title">{{ name }}</h3>
+    <span class="{{ eligibility_class }}">{{ eligibility_label }}</span>
+  </div>
+
+  <p class="platform-pay">{{ pay_range }}</p>
+  <p class="platform-focus">{{ focus }}</p>
+  {{{ notes_html }}}
+
+  <div class="card-footer card-footer--end">
+    <a class="btn btn--secondary" href="{{ target_url }}" target="_blank" rel="noopener">Ver plataforma</a>
+  </div>
+</article>

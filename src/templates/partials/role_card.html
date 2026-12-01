@@ -1,0 +1,36 @@
+<!-- src/templates/partials/role_card.html -->
+<article
+  class="card role-card"
+  id="rol-{{ id }}"
+  data-platform="{{ platform }}"
+  data-type="{{ type }}"
+  data-has-pay="{{ has_pay }}"
+>
+  <div class="card-top">
+    <span class="card-platform">{{ platform }}</span>
+    <span class="{{ difficulty_class }}">{{ difficulty }}</span>
+  </div>
+
+  <h3 class="card-title">{{ title }}</h3>
+
+  <div class="role-pay-block">
+    <p class="{{ pay_class }}">{{ pay_display }}</p>
+    {{{ pay_note_html }}}
+  </div>
+
+  <ul class="card-tags" aria-label="Características del rol">
+    <li class="tag">{{ type }}</li>
+    <li class="tag">{{ location }}</li>
+  </ul>
+
+  <p class="card-summary">{{ summary }}</p>
+
+  <div class="card-footer">
+    <p class="card-date">
+      <time datetime="{{ date_iso }}">{{ date_label }}</time>
+      {{{ closes_html }}}
+    </p>
+    <a class="btn btn--primary" href="{{ url }}" target="_blank" rel="noopener">Aplicar</a>
+  </div>
+  {{{ jsonld_html }}}
+</article>
