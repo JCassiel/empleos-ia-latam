@@ -134,8 +134,10 @@ MXN). Eso es intencional: mejor fallar que publicar datos rotos.
 - **og:image:** `src/assets/og-image.jpg` (1200×630), servido en
   `/og-image.jpg`; meta tags Open Graph + Twitter (`summary_large_image`)
   en `src/templates/base.html` (despliegue c01f26dd, 1 dic 2026).
-- Los datos de rendimiento/indexación tardan ~1 día en aparecer tras la
-  verificación; revisarlos en el monitoreo.
+- **Cloudflare Web Analytics, activo 1 dic 2026** para trabajaia.com
+  (Automatic setup, inyección automática del beacon — sin snippet ni
+  cambio de código). Los datos aparecen conforme lleguen visitantes;
+  revisarlos en el monitoreo y la auditoría semanal.
 
 ## GitHub (puente para Antigravity Carbon)
 
