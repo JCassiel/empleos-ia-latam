@@ -31,6 +31,62 @@ def test_parse_pay_top_sin_paga_por_hora():
     assert B.parse_pay_top("$54/task") is None
 
 
+def test_parse_pay_range_rangos_y_simples():
+    assert B.parse_pay_range("$85–110/hora") == (85.0, 110.0)
+    assert B.parse_pay_range("$85-110/hora") == (85.0, 110.0)
+    assert B.parse_pay_range("$9–$10/hora") == (9.0, 10.0)
+    assert B.parse_pay_range("$35/hora") == (35.0, 35.0)
+    assert B.parse_pay_range("$120/hora") == (120.0, 120.0)
+    assert B.parse_pay_range("$40–150 USD/hora") == (40.0, 150.0)
+    assert B.parse_pay_range("$6–8 USD/hora (roles sencillos)") == (6.0, 8.0)
+
+
+def test_parse_pay_range_hasta_solo_conoce_el_tope():
+    assert B.parse_pay_range("Hasta $40 USD/hora") == (None, 40.0)
+    assert B.parse_pay_range("Hasta $25 USD/hora") == (None, 25.0)
+
+
+def test_parse_pay_range_no_por_hora_devuelve_none():
+    assert B.parse_pay_range(None) is None
+    assert B.parse_pay_range("$54/tarea (SME)") is None
+    assert B.parse_pay_range("Varía por rol") is None
+    assert B.parse_pay_range("Varía por proyecto") is None
+    assert B.parse_pay_range("No publicada (varía por proyecto)") is None
+    assert B.parse_pay_range("Por proyecto (verificar cada uno)") is None
+
+
+def test_parse_pay_range_multiples_segmentos_solo_cuenta_los_por_hora():
+    # Mindrift: voz hasta $20, especialistas hasta $110.
+    assert B.parse_pay_range("Hasta $20 USD/hora (voz); especialistas hasta $110 USD/hora") == (20.0, 110.0)
+    # Terac: $40/hora por anotación; el $1,400 es por problema, no por hora.
+    assert B.parse_pay_range("$40 USD/hora (anotación); $1,400 por problema aceptado (finanzas)") == (40.0, 40.0)
+    assert B.parse_pay_range("Mediana ~$10 USD/hora") == (10.0, 10.0)
+
+
+def test_validate_roles_rechaza_paga_por_hora_no_parseable():
+    roles = load("roles.json")
+    bad = copy.deepcopy(roles)
+    bad[0]["pay"] = "$mucho/hora"
+    errors = B.validate_roles(bad, {p["id"] for p in load("platforms.json")})
+    assert any("parseable" in e for e in errors)
+
+
+def test_validate_platforms_rechaza_pay_range_por_hora_no_parseable():
+    platforms = load("platforms.json")
+    bad = copy.deepcopy(platforms)
+    bad[0]["pay_range"] = "$mucho/hora"
+    errors, _ = B.validate_platforms(bad)
+    assert any("parseable" in e for e in errors)
+
+
+def test_validate_roles_acepta_paga_por_tarea_sin_convertir():
+    roles = load("roles.json")
+    bad = copy.deepcopy(roles)
+    bad[0]["pay"] = "$54/tarea"
+    errors = B.validate_roles(bad, {p["id"] for p in load("platforms.json")})
+    assert not any("parseable" in e for e in errors)
+
+
 def test_format_currency():
     assert B.format_currency(11908) == "$11,908"
     assert B.format_currency(110.5) == "$110.50"

@@ -141,6 +141,38 @@ def parse_pay_top(pay: str | None) -> float | None:
     return max(numbers)
 
 
+def parse_pay_range(pay: str | None) -> tuple[float | None, float | None] | None:
+    """Extrae (mínimo, máximo) de una paga por hora.
+
+    "$85–110/hora" -> (85.0, 110.0); "$35/hora" -> (35.0, 35.0);
+    "Hasta $40 USD/hora" -> (None, 40.0) (solo se conoce el tope).
+    Devuelve None si la paga no es por hora: por tarea ("$54/tarea"),
+    por proyecto, "Varía" o "No publicada". En textos con varias partes
+    separadas por ";" solo cuentan los números de los segmentos por hora
+    (p. ej. en Terac "$40 USD/hora (anotación); $1,400 por problema
+    aceptado" solo cuenta el 40).
+    """
+    if not isinstance(pay, str):
+        return None
+    hourly_numbers: list[float] = []
+    has_hasta = False
+    for segment in pay.split(";"):
+        if not re.search(r"/\s*hora\b", segment, re.IGNORECASE):
+            continue
+        numbers = [float(m.replace(",", "")) for m in NUMBER_RE.findall(segment)]
+        if not numbers:
+            continue
+        if re.search(r"\bhasta\b", segment, re.IGNORECASE):
+            has_hasta = True
+        hourly_numbers.extend(numbers)
+    if not hourly_numbers:
+        return None
+    if len(hourly_numbers) == 1:
+        top = hourly_numbers[0]
+        return (None, top) if has_hasta else (top, top)
+    return (min(hourly_numbers), max(hourly_numbers))
+
+
 def format_currency(amount: float) -> str:
     if float(amount).is_integer():
         return f"${int(round(amount)):,}"
@@ -261,6 +293,14 @@ def validate_platforms(platforms: Any) -> tuple[list[str], set[str]]:
             if not is_non_empty_str(item.get(field)):
                 errors.append(f"{prefix} ({pid}): falta el campo requerido '{field}'.")
 
+        pay_range = item.get("pay_range")
+        if (is_non_empty_str(pay_range)
+                and re.search(r"/\s*hora\b", pay_range, re.IGNORECASE)
+                and parse_pay_range(pay_range) is None):
+            errors.append(
+                f"{prefix} ({pid}): 'pay_range' por hora no es parseable: '{pay_range}'."
+            )
+
         for url_field in ("website", "apply_url"):
             if not is_https_url(item.get(url_field)):
                 errors.append(f"{prefix} ({pid}): '{url_field}' debe ser una URL https:// válida.")
@@ -335,6 +375,10 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
             pay = item.get("pay")
             if pay is not None and not is_non_empty_str(pay):
                 errors.append(f"{prefix} ({rid}): 'pay' debe ser texto no vacío o null.")
+            if (is_non_empty_str(pay)
+                    and re.search(r"/\s*hora\b", pay, re.IGNORECASE)
+                    and parse_pay_range(pay) is None):
+                errors.append(f"{prefix} ({rid}): 'pay' por hora no es parseable: '{pay}'.")
 
         pay_note = item.get("pay_note")
         if pay_note is not None and not isinstance(pay_note, str):
