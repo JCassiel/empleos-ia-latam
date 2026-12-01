@@ -64,4 +64,4 @@ tarjeta de `/guias/` y como su `og:image` al compartirlo.
 - Tiempos reales: Mercor ~4 semanas, micro1 hasta 30 días, etc.
 - Qué hacer mientras esperas: postular a varios, preparar evaluaciones.
 - Cuándo insistir y cuándo seguir adelante.
-- **Borrador escrito 1 dic 2026 (commit 0baffbe), enviado a Cassiel para revisión; pendiente de aprobación para publicar.**
+- **Borrador escrito 1 dic 2026 (commit 0baffbe), aprobado por Cassiel el mismo día y PUBLICADO (despliegue 92ad0095, 42 páginas).**
