@@ -110,3 +110,15 @@ Siguiente (en curso con Gemini Neon, brief en
 detección por zona horaria/idioma del navegador, tasas diarias en
 `data/rates.json` actualizadas por el sync, muestra local + USD, y sin JS
 sigue en USD.
+
+## SECCIÓN 2: barra de filtros de /empleos/ — resuelta, era caché (1 dic 2026, ~14:02)
+
+Verificación visual en el navegador de la Mac de Cassiel (hard refresh
+Cmd+Shift+R, solo lectura): la barra de filtros se ve bien — botones tipo
+píldora con estilo, separados y legibles (Plataforma, Dificultad, Tipo de
+trabajo, Paga + búsqueda + "Limpiar filtros"); nada amontonado, sin
+desbordes; las tarjetas de roles se ven normales (14 de 14 roles, paga en
+USD y MXN). Conclusión: lo que Cassiel reportó como "amontonado" era la
+caché vieja (CSS v2 sobre HTML v3); el cache-busting por hash ya lo
+resolvió. No hizo falta ninguna corrección con Gemini. Quedan las demás
+secciones por revisar una por una con Cassiel.
