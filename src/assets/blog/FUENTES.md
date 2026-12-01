@@ -16,6 +16,7 @@ cada post aunque la licencia no lo exija.
 | Errores comunes al postular | `errores-comunes-al-postular-a-trabajos-de-ia.jpg` | [Lista de pendientes en tabla](https://www.pexels.com/photo/black-pen-on-white-pad-paper-8580716/) (foto 8580716) | RDNE Stock project |
 | Cómo es la entrevista de Alignerr | `como-es-la-entrevista-de-alignerr.jpg` | [Mujer en videollamada tomando notas](https://www.pexels.com/photo/people-on-a-video-call-4226140/) (foto 4226140) | Anna Shvets |
 | Cómo armar tu perfil para que te seleccionen | `como-armar-tu-perfil-para-que-te-seleccionen.jpg` | [Currículum, café y laptop en un escritorio](https://www.pexels.com/photo/white-ceramic-cup-on-brown-wooden-surface-590044/) (foto 590044) | Lukas Blazek |
+| Cuánto tarda cada plataforma en responder | `cuanto-tarda-cada-plataforma-en-responder.jpg` | [Reloj de arena con globo y reloj](https://www.pexels.com/photo/elegant-hourglass-with-globe-and-clock-30480337/) (foto 30480337) | Fernando Capetillo |
 
 ## Procesado
 
