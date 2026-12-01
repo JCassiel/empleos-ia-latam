@@ -120,6 +120,23 @@ MXN). Eso es intencional: mejor fallar que publicar datos rotos.
   09:30 y 19:00 lo detectan; solo se avisa a Cassiel cuando hay un
   hallazgo real.
 
+## SEO (Search Console)
+
+- **Google Search Console, propiedad de dominio `trabajaia.com`,
+  verificada 1 dic 2026** (cuenta jcasielromanmartinez@gmail.com).
+  Verificación por DNS: registro TXT en el ápice de la zona trabajaia.com
+  (`google-site-verification=nat2nqkRm_J0xwZdBM_GSnwu6KIwTbZK_MCZEzj2iUo`,
+  DNS only, TTL Auto). **No borrar ese TXT**: es lo que mantiene la
+  propiedad verificada. Los CNAME de trabajaia.com y www no se tocaron.
+- **Sitemap:** `https://trabajaia.com/sitemap.xml` (34 URLs, generado por
+  `build.py`; también enlazado desde `robots.txt`). Envío en Search
+  Console en curso (1 dic 2026).
+- **og:image:** `src/assets/og-image.jpg` (1200×630), servido en
+  `/og-image.jpg`; meta tags Open Graph + Twitter (`summary_large_image`)
+  en `src/templates/base.html` (despliegue c01f26dd, 1 dic 2026).
+- Los datos de rendimiento/indexación tardan ~1 día en aparecer tras la
+  verificación; revisarlos en el monitoreo.
+
 ## GitHub (puente para Antigravity Carbon)
 
 - Repo: https://github.com/JCassiel/empleos-ia-latam (público, rama `master`).
