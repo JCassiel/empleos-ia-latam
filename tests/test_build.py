@@ -249,3 +249,123 @@ def test_validate_roles_rechaza_plataforma_inexistente_y_dificultad_mala():
     bad = copy.deepcopy(roles)
     bad[0]["id"] = bad[1]["id"]
     assert any("duplicado" in e for e in B.validate_roles(bad, platform_ids))
+
+
+# --- Link de referido por rol (referral_url en roles.json) ---
+
+ROLE_CARD_TPL = (REPO / "src/templates/partials/role_card.html").read_text(encoding="utf-8")
+
+
+def _card_role(**overrides):
+    role = {
+        "id": "spanish-bilingual-expert-mexico-micro1",
+        "title": "Spanish Bilingual Expert (Mexico)",
+        "platform": "micro1",
+        "platform_id": "micro1",
+        "type": "Evaluación en español",
+        "location": "Remoto",
+        "summary": "Rol de prueba",
+        "difficulty": "sencilla",
+        "pay": "$16–45/hora",
+        "pay_note": None,
+        "hours_per_week": 20,
+        "published": "2026-12-01",
+        "closes": None,
+        "first_seen": "2026-12-01",
+        "url": "https://example.com/jobs/spanish",
+    }
+    role.update(overrides)
+    return role
+
+
+def _card_platform(**overrides):
+    platform = {
+        "id": "micro1",
+        "name": "micro1",
+        "website": "https://www.micro1.com",
+        "apply_url": "https://www.micro1.com",
+        "referral_url": "https://refer.micro1.ai/referral/jobs?referralCode=general",
+        "pay_range": "$16–45/hora",
+        "mexico_eligible": True,
+        "focus": "Experto en español (México)",
+        "notes": None,
+        "status": "active",
+    }
+    platform.update(overrides)
+    return platform
+
+
+def test_role_apply_url_preferencia_rol_sobre_plataforma():
+    role = _card_role(referral_url="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc")
+    assert B.role_apply_url(role, _card_platform()) == (
+        "https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"
+    )
+
+
+def test_role_apply_url_sin_referral_del_rol_usa_referral_de_plataforma():
+    assert B.role_apply_url(_card_role(), _card_platform()) == (
+        "https://refer.micro1.ai/referral/jobs?referralCode=general"
+    )
+
+
+def test_role_apply_url_sin_referrales_usa_url_del_rol():
+    assert B.role_apply_url(_card_role(), _card_platform(referral_url=None)) == (
+        "https://example.com/jobs/spanish"
+    )
+
+
+def test_role_apply_url_sin_url_del_rol_usa_apply_de_plataforma():
+    role = _card_role(url=None)
+    assert B.role_apply_url(role, _card_platform(referral_url=None)) == "https://www.micro1.com"
+
+
+def test_role_apply_url_sin_plataforma_usa_url_del_rol():
+    assert B.role_apply_url(_card_role()) == "https://example.com/jobs/spanish"
+
+
+def test_render_role_card_usa_referral_del_rol():
+    role = _card_role(referral_url="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc")
+    html_out = B.render_role_card(ROLE_CARD_TPL, role, _card_platform())
+    assert (
+        'class="btn btn--primary" href="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"'
+        in html_out
+    )
+
+
+def test_render_role_card_sin_referral_del_rol_usa_referral_de_plataforma():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
+    assert (
+        'class="btn btn--primary" href="https://refer.micro1.ai/referral/jobs?referralCode=general"'
+        in html_out
+    )
+
+
+def test_render_role_card_sin_referrales_usa_url_del_rol():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform(referral_url=None))
+    assert 'class="btn btn--primary" href="https://example.com/jobs/spanish"' in html_out
+
+
+def test_jsonschema_acepta_referral_url_en_rol_y_rechaza_no_https():
+    roles = load("roles.json")
+    ok = copy.deepcopy(roles)
+    ok[0]["referral_url"] = "https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"
+    assert B.validate_jsonschema(ok, REPO / "data/schemas/roles.schema.json", "roles.json") == []
+
+    bad = copy.deepcopy(roles)
+    bad[0]["referral_url"] = "http://no-seguro.com/x"
+    errors = B.validate_jsonschema(bad, REPO / "data/schemas/roles.schema.json", "roles.json")
+    assert any("referral_url" in e for e in errors)
+
+
+def test_validate_roles_rechaza_referral_url_mala_y_acepta_buena():
+    platforms = load("platforms.json")
+    roles = load("roles.json")
+    _, platform_ids = B.validate_platforms(platforms)
+
+    bad = copy.deepcopy(roles)
+    bad[0]["referral_url"] = "http://no-seguro.com/x"
+    assert any("referral_url" in e for e in B.validate_roles(bad, platform_ids))
+
+    ok = copy.deepcopy(roles)
+    ok[0]["referral_url"] = "https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"
+    assert B.validate_roles(ok, platform_ids) == []

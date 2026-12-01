@@ -343,6 +343,10 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
         if not is_https_url(item.get("url")):
             errors.append(f"{prefix} ({rid}): 'url' debe ser una URL https:// válida.")
 
+        ref = item.get("referral_url")
+        if ref is not None and not is_https_url(ref):
+            errors.append(f"{prefix} ({rid}): 'referral_url' debe ser null o una URL https:// válida.")
+
         if not isinstance(item.get("mexico_eligible"), bool):
             errors.append(f"{prefix} ({rid}): 'mexico_eligible' debe ser booleano.")
 
@@ -722,7 +726,28 @@ def render_post_card(template: str, post: dict[str, Any]) -> str:
     )
 
 
-def render_role_card(template: str, role: dict[str, Any]) -> str:
+def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
+    """URL del botón "Aplicar" de una tarjeta de rol.
+
+    Orden de preferencia: referral propio del rol → referral de la
+    plataforma → URL original del rol (la vacante específica) →
+    apply de la plataforma (página general). La URL original va antes
+    que el apply genérico: sin referido, el lector llega a la vacante
+    exacta en vez de a un tablero general (y el referido es $0 en
+    ambos casos).
+    """
+    if role.get("referral_url"):
+        return role["referral_url"]
+    if platform and platform.get("referral_url"):
+        return platform["referral_url"]
+    if role.get("url"):
+        return role["url"]
+    if platform and platform.get("apply_url"):
+        return platform["apply_url"]
+    return role["url"]
+
+
+def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
     pay = role.get("pay")
     pay_note = role.get("pay_note")
     pay_top = parse_pay_top(pay)
@@ -807,7 +832,7 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
             "date_iso": date_iso,
             "date_label": date_label,
             "closes_html": closes_html,
-            "url": role["url"],
+            "url": role_apply_url(role, platform),
             "jsonld_html": build_job_posting_jsonld(role),
         },
     )
@@ -984,6 +1009,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         key=lambda p: (-len(roles_by_platform.get(p["id"], [])), p["name"].casefold()),
     )
 
+    # Plataforma completa por id, para resolver el link de "Aplicar" de cada rol.
+    platform_by_id = {p["id"]: p for p in active_platforms}
+
     # Categorías ordenadas por cantidad de roles descendente y nombre.
     categories: list[tuple[str, str, int]] = sorted(
         [(ctype, slugify(ctype), len(items)) for ctype, items in roles_by_type.items()],
@@ -1119,7 +1147,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
         reverse=True,
     )[:6]
-    featured_roles_html = "\n".join(render_role_card(role_card_tpl, r) for r in featured_roles)
+    featured_roles_html = "\n".join(
+        render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+        for r in featured_roles
+    )
 
     home_platforms = sorted_platforms[:6]
     home_platforms_html = "\n".join(
@@ -1170,7 +1201,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
             reverse=True,
         )
-        cards_html = "\n".join(render_role_card(role_card_tpl, r) for r in p_roles)
+        cards_html = "\n".join(render_role_card(role_card_tpl, r, platform) for r in p_roles)
         p_logo = render_platform_logo(platform["id"], platform["name"], size=36)
         p_count = len(p_roles)
         p_count_label = f"{p_count} rol" if p_count == 1 else f"{p_count} roles"
@@ -1271,7 +1302,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if p_roles:
             p_roles_html = (
                 '<div class="cards-grid">\n'
-                + "\n".join(render_role_card(role_card_tpl, r) for r in p_roles)
+                + "\n".join(render_role_card(role_card_tpl, r, platform) for r in p_roles)
                 + "\n</div>"
             )
         else:
@@ -1320,7 +1351,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
             reverse=True,
         )
-        c_roles_html = "\n".join(render_role_card(role_card_tpl, r) for r in c_roles)
+        c_roles_html = "\n".join(
+            render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+            for r in c_roles
+        )
         count_label = f"{count} rol abierto" if count == 1 else f"{count} roles abiertos"
 
         c_content = render_template(

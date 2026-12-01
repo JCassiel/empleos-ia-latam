@@ -98,6 +98,7 @@ Array de objetos. Un objeto por rol abierto y verificado.
 | `pay` | string o null | sí | P. ej. `"$35/hora"`, `"$30–60/hora"`. `null` si no está publicada |
 | `pay_note` | string | no | Aclaración cuando `pay` es `null` (referencia de otros roles) |
 | `url` | string | sí | Link verificado a la publicación original o al agregador que la lista |
+| `referral_url` | string o null | no | **Link de referido propio del rol; `null` si no lo hay**. El botón "Aplicar" de la tarjeta usa, en este orden: `referral_url` del rol → `referral_url` de la plataforma → `url` original del rol (la vacante específica) → `apply_url` de la plataforma. Nunca inventar |
 | `location` | string | sí | Casi siempre `"Remoto"` |
 | `mexico_eligible` | boolean | sí | Solo se publican roles con `true` |
 | `published` | string (AAAA-MM-DD) o null | no | Fecha de publicación, si se conoce |

@@ -193,6 +193,12 @@ sitemap. Reglas:
 No existe una API de códigos de referido. Cada plataforma da su link al
 titular de la cuenta. El sitio lee `referral_url` de `platforms.json` y
 usa el link normal si está vacío. Agregar un referido es editar un campo.
+Un rol puede tener además su propio `referral_url` en `roles.json`: el
+botón "Aplicar" de su tarjeta usa primero el del rol, luego el de la
+plataforma, luego la `url` original del rol (la vacante específica) y
+por último el `apply_url` de la plataforma. La URL original va antes
+que el apply genérico: sin referido, el lector llega a la vacante
+exacta en vez de a un tablero general.
 
 ## Decisiones tomadas
 
