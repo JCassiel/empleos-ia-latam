@@ -2,7 +2,7 @@
 title: "Cuánto pagan las plataformas de entrenamiento de IA (comparativa 2026)"
 slug: "comparativa-pagas-plataformas-ia-2026"
 description: "Comparativa real de cuánto pagan Mercor, micro1, Alignerr, DataAnnotation, Outlier y más, con cifras verificadas."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["paga", "comparativa", "guía"]

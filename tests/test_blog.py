@@ -76,7 +76,7 @@ def test_render_post_markdown_tabla():
 
 
 def test_load_posts_reales():
-    posts, errors = B.load_posts(POSTS, PLATFORMS_BY_ID | {"micro1": "micro1"})
+    posts, errors, _ = B.load_posts(POSTS, PLATFORMS_BY_ID | {"micro1": "micro1"})
     assert errors == []
     assert {p["slug"] for p in posts} == {
         "como-postular-a-mercor-desde-mexico",
@@ -84,8 +84,9 @@ def test_load_posts_reales():
         "como-es-la-entrevista-de-micro1-con-zara",
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
-        "como-es-la-entrevista-de-alignerr",
     }
+    # El post de Alignerr es borrador (draft: true): no se publica.
+    assert "como-es-la-entrevista-de-alignerr" not in {p["slug"] for p in posts}
     # La comparativa lleva tabla renderizada; el de micro1, el enlace a empleos.
     pay = next(p for p in posts if p["slug"] == "comparativa-pagas-plataformas-ia-2026")
     assert "<table>" in pay["body_html"]
@@ -103,26 +104,26 @@ def test_load_posts_reales():
 
 def test_load_posts_slug_no_coincide_con_archivo(tmp_path):
     write_post(tmp_path, "otro-nombre.md", valid_post_md())
-    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)
     assert any("no coincide con el nombre del archivo" in e for e in errors)
 
 
 def test_load_posts_plataforma_desconocida(tmp_path):
     write_post(tmp_path, "post-de-prueba.md", valid_post_md(platform="noexiste"))
-    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)
     assert any("plataforma desconocida" in e for e in errors)
 
 
 def test_load_posts_fecha_invalida(tmp_path):
     write_post(tmp_path, "post-de-prueba.md", valid_post_md(date="2026-13-40"))
-    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)
     assert any("fecha" in e for e in errors)
 
 
 def test_load_posts_punto_por_revisar_bloquea(tmp_path):
     content = valid_post_md() + "\n<!-- REVISAR: algo pendiente -->\n"
     write_post(tmp_path, "post-de-prueba.md", content)
-    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)
     assert any("por revisar" in e for e in errors)
 
 
@@ -137,7 +138,7 @@ def test_jpeg_dimensions_reales():
 
 
 def test_load_posts_reales_con_imagen():
-    posts, errors = B.load_posts(POSTS, PLATFORMS_BY_ID | {"micro1": "micro1"})
+    posts, errors, _ = B.load_posts(POSTS, PLATFORMS_BY_ID | {"micro1": "micro1"})
     assert errors == []
     for post in posts:
         assert post["image_url"] == f"/blog/{post['slug']}.jpg"
@@ -149,14 +150,25 @@ def test_load_posts_reales_con_imagen():
 def test_load_posts_imagen_faltante_es_error(tmp_path):
     content = valid_post_md(image="no-existe.jpg", image_alt="Alt de prueba")
     write_post(tmp_path, "post-de-prueba.md", content)
-    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)
     assert any("no encontrada" in e and "no-existe.jpg" in e for e in errors)
 
 
-def test_load_posts_imagen_sin_alt_es_error(tmp_path):
+def test_load_posts_borrador_se_excluye(tmp_path):
+    content = valid_post_md(draft="true")
+    write_post(tmp_path, "post-de-prueba.md", content)
+    posts, errors, drafts = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    assert posts == []
+    assert errors == []
+    assert drafts == 1
+    # Un borrador roto tampoco bloquea: se excluye sin validar.
+    write_post(tmp_path, "roto.md", '---\nslug: "no-coincide"\ndraft: true\n---\n\n')
+    posts, errors, drafts = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    assert drafts == 2
+    assert errors == []
     content = valid_post_md(image="como-postular-a-mercor-desde-mexico.jpg")
     write_post(tmp_path, "post-de-prueba.md", content)
-    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)
     assert any("image_alt" in e for e in errors)
 
 
@@ -242,7 +254,6 @@ def test_build_site_incluye_blog(tmp_path):
         "como-es-la-entrevista-de-micro1-con-zara",
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
-        "como-es-la-entrevista-de-alignerr",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -254,6 +265,9 @@ def test_build_site_incluye_blog(tmp_path):
         assert f'src="/blog/{slug}.jpg"' in post_html
         assert f'content="https://trabajaia.com/blog/{slug}.jpg"' in post_html
         assert "Foto:" in post_html
+    # El post de Alignerr es borrador: no se genera ni aparece en el índice.
+    assert not (out / "guias/como-es-la-entrevista-de-alignerr.html").exists()
+    assert "como-es-la-entrevista-de-alignerr" not in index
     assert '<img class="post-card-image"' in index
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/guias/</loc>" in sitemap
@@ -264,4 +278,6 @@ def test_build_site_incluye_blog(tmp_path):
 
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
-    assert "6 guías" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "5 guías" in out
+    assert "1 borrador" in out

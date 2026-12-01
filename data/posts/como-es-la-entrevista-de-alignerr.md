@@ -6,6 +6,7 @@ date: 2026-12-06
 author: Cassiel
 platform: alignerr
 tags: ["alignerr", "entrevista", "guía"]
+draft: true
 image: "como-es-la-entrevista-de-alignerr.jpg"
 image_alt: "Mujer en una videollamada en su laptop en casa, tomando notas"
 image_credit: "Anna Shvets / Pexels"

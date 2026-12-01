@@ -171,6 +171,10 @@ sitemap. Reglas:
   o se omite, nunca se inventa.
 - **Candado en el build:** un post con `<!-- REVISAR: -->` hace fallar
   el build — no se publica contenido con preguntas abiertas.
+- **Borradores:** un post con `draft: true` en el frontmatter se
+  excluye del build sin validarse. Sirve para escribir la siguiente
+  tanda sin bloquear los despliegues; al quitarle el `draft` se valida
+  y se publica como cualquier post.
 - **Imágenes (dic 2026):** cada post lleva una foto de portada de
   Pexels (licencia libre, sin atribución obligatoria; el crédito se
   muestra igual en el pie de foto). Las fotos viven en

@@ -2,7 +2,7 @@
 title: "Errores comunes al postular a trabajos de IA (y cómo evitarlos)"
 slug: "errores-comunes-al-postular-a-trabajos-de-ia"
 description: "Los errores que más cuestan al postular a trabajos de entrenamiento de IA — y un checklist para no cometerlos."
-date: 2026-12-05
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["errores", "guía", "postular"]

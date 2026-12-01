@@ -192,6 +192,7 @@ image_credit: "SHVETS production / Pexels"
 | `image` | string | no | Solo el nombre del archivo en `src/assets/blog/`; el build exige que exista |
 | `image_alt` | string | sí, si hay `image` | Texto alternativo (accesibilidad + SEO); obligatorio con imagen |
 | `image_credit` | string | no | Fotógrafo y fuente; se muestra como pie de foto |
+| `draft` | texto `true` | no | Si vale `true`, el post es borrador: se excluye del build sin validar |
 
 Reglas:
 

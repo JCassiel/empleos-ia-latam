@@ -2,7 +2,7 @@
 title: "Cómo postular a Mercor desde México: guía con lo que yo hice"
 slug: "como-postular-a-mercor-desde-mexico"
 description: "Guía práctica para postular a Mercor desde México: cuánto paga, requisitos, pasos para aplicar y qué esperar después."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: mercor
 tags: ["mercor", "guía", "postular"]

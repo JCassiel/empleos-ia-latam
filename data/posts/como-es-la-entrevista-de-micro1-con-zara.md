@@ -2,7 +2,7 @@
 title: "Cómo es la entrevista de micro1 con Zara, su reclutadora de IA"
 slug: "como-es-la-entrevista-de-micro1-con-zara"
 description: "Qué es micro1, cómo funciona su videoentrevista con Zara y cómo prepararte para el rol de español ($16–45/hora)."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: micro1
 tags: ["micro1", "entrevista", "guía"]

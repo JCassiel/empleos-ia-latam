@@ -2,7 +2,7 @@
 title: "Qué es el entrenamiento de IA y cuánto se gana de verdad"
 slug: "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana"
 description: "Qué hace un entrenador de IA día a día, cuánto se gana de verdad en Latinoamérica y para quién sí (y para quién no) es este trabajo."
-date: 2026-12-04
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["entrenamiento de IA", "guía", "paga"]

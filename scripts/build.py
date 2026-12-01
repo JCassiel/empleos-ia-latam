@@ -567,17 +567,21 @@ def render_post_markdown(md_text: str) -> str:
 
 def load_posts(
     posts_dir: Path, platforms_by_id: dict[str, str]
-) -> tuple[list[dict[str, Any]], list[str]]:
+) -> tuple[list[dict[str, Any]], list[str], int]:
     """Carga y valida los posts de data/posts/*.md.
 
-    Devuelve (posts ordenados por fecha descendente, errores). Un post con
-    puntos por revisar (<!-- REVISAR: -->) es un error: no se publica
-    contenido con preguntas abiertas.
+    Devuelve (posts ordenados por fecha descendente, errores, borradores).
+    Un post con `draft: true` en el frontmatter es un borrador: se excluye
+    del build sin validarlo (sirve para escribir la siguiente tanda sin
+    bloquear los despliegues). Un post con puntos por revisar
+    (<!-- REVISAR: -->) es un error: no se publica contenido con
+    preguntas abiertas.
     """
     errors: list[str] = []
     posts: list[dict[str, Any]] = []
+    drafts = 0
     if not posts_dir.is_dir():
-        return posts, errors
+        return posts, errors, drafts
     seen_slugs: set[str] = set()
     for path in sorted(posts_dir.glob("*.md")):
         label = f"posts/{path.name}"
@@ -585,6 +589,9 @@ def load_posts(
             frontmatter, body = parse_post_file(path)
         except (OSError, ValueError) as exc:
             errors.append(f"{label}: {exc}")
+            continue
+        if str(frontmatter.get("draft", "")).strip().lower() == "true":
+            drafts += 1
             continue
         file_errors: list[str] = []
         slug = frontmatter.get("slug")
@@ -657,7 +664,7 @@ def load_posts(
             }
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
-    return posts, errors
+    return posts, errors, drafts
 
 
 def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
@@ -947,7 +954,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     platforms_by_id = {
         p["id"]: p["name"] for p in platforms if isinstance(p, dict) and "id" in p and "name" in p
     }
-    posts, post_errors = load_posts(POSTS_DIR, platforms_by_id)
+    posts, post_errors, drafts = load_posts(POSTS_DIR, platforms_by_id)
     errors.extend(post_errors)
     errors.extend(check_required_assets())
 
@@ -1420,10 +1427,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             raise ValueError(f"Variable de plantilla sin resolver en {path}")
 
     if check_only:
+        drafts_text = (
+            f" ({drafts} borrador{'es' if drafts != 1 else ''})" if drafts else ""
+        )
         print(
             f"Validación correcta: {len(open_roles)} roles abiertos, "
             f"{len(active_platforms)} plataformas activas, tasas del {rates['date']} "
-            f"({len(rates['rates'])} monedas), {len(posts)} guías, "
+            f"({len(rates['rates'])} monedas), {len(posts)} guías{drafts_text}, "
             f"{len(pages)} páginas listas para generar."
         )
         return
