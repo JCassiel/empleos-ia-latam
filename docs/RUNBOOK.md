@@ -99,6 +99,27 @@ MXN). Eso es intencional: mejor fallar que publicar datos rotos.
 - Rollback: en el panel de Cloudflare Pages, reactivar el despliegue
   anterior. Cada despliegue queda guardado.
 
+## Control de versiones
+
+- Cada cambio en el repo es **un commit** (mensaje en español, prefijo en
+  minúsculas: `datos:`, `sitio:`, `scripts:`, `docs:`, `fix:`, `chore:`) y
+  se sube a GitHub **inmediatamente** (`git push` a `master`). Nada queda
+  solo en local.
+- Cada despliegue a Cloudflare Pages tiene un **id** (p. ej. `aefa7cdb`,
+  `25c1b87f`): queda en el panel de Pages y se anota en el commit o en el
+  log del día. Si un despliegue sale mal, se reactiva el anterior en el
+  panel y se revierte el commit (`git revert <hash>`).
+- Qué cambió un día concreto: `git log --since="2026-12-01"
+  --until="2026-12-02" --oneline` y `git show <commit>` para el detalle.
+  El sync diario además escribe su propio log
+  (`hidden_files/sync-log-AAAA-MM-DD.md`): roles revisados, nuevos,
+  tasas y despliegue.
+- El build valida antes de escribir: si falla, `site/` queda intacto y el
+  sync revierte los archivos modificados en `data/`. Si algo se ve mal en
+  vivo, la revisión visual tras cada despliegue y los monitoreos de las
+  09:30 y 19:00 lo detectan; solo se avisa a Cassiel cuando hay un
+  hallazgo real.
+
 ## GitHub (puente para Antigravity Carbon)
 
 - Repo: https://github.com/JCassiel/empleos-ia-latam (público, rama `master`).
