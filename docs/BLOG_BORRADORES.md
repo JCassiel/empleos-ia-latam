@@ -27,6 +27,12 @@
 5. `errores-comunes-al-postular-a-trabajos-de-ia.md` — Errores comunes
    al postular (8 errores + checklist antes de aplicar).
 
+**Imágenes (1 dic 2026):** los 5 posts llevan foto de portada de
+Pexels (licencia libre), verificada visualmente, guardada en
+`src/assets/blog/` y registrada en `src/assets/blog/FUENTES.md`.
+Cada post la muestra como figura destacada, como miniatura en la
+tarjeta de `/guias/` y como su `og:image` al compartirlo.
+
 ## Próxima tanda (esquema)
 
 ### Post 6 — Cómo es la entrevista de Alignerr (y cómo prepararte)

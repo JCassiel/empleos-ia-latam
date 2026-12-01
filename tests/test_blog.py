@@ -125,6 +125,39 @@ def test_load_posts_punto_por_revisar_bloquea(tmp_path):
     assert any("por revisar" in e for e in errors)
 
 
+def test_jpeg_dimensions_reales():
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/como-postular-a-mercor-desde-mexico.jpg") == (1125, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/comparativa-pagas-plataformas-ia-2026.jpg") == (1125, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/como-es-la-entrevista-de-micro1-con-zara.jpg") == (1124, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg") == (1260, 708)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/errores-comunes-al-postular-a-trabajos-de-ia.jpg") == (1125, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/FUENTES.md") is None
+
+
+def test_load_posts_reales_con_imagen():
+    posts, errors = B.load_posts(POSTS, PLATFORMS_BY_ID | {"micro1": "micro1"})
+    assert errors == []
+    for post in posts:
+        assert post["image_url"] == f"/blog/{post['slug']}.jpg"
+        assert post["image_width"] and post["image_height"]
+        assert post["image_alt"].strip()
+        assert post["image_credit"].strip()
+
+
+def test_load_posts_imagen_faltante_es_error(tmp_path):
+    content = valid_post_md(image="no-existe.jpg", image_alt="Alt de prueba")
+    write_post(tmp_path, "post-de-prueba.md", content)
+    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    assert any("no encontrada" in e and "no-existe.jpg" in e for e in errors)
+
+
+def test_load_posts_imagen_sin_alt_es_error(tmp_path):
+    content = valid_post_md(image="como-postular-a-mercor-desde-mexico.jpg")
+    write_post(tmp_path, "post-de-prueba.md", content)
+    _, errors = B.load_posts(tmp_path, PLATFORMS_BY_ID)
+    assert any("image_alt" in e for e in errors)
+
+
 # --- JSON-LD y tarjetas ---
 
 
@@ -140,6 +173,39 @@ def test_build_post_jsonld():
     payload = json.loads(ld.split(">", 1)[1].rsplit("<", 1)[0])
     assert payload["@type"] == "BlogPosting"
     assert payload["mainEntityOfPage"]["@id"] == "https://trabajaia.com/guias/post-de-prueba"
+
+
+def test_build_post_jsonld_con_imagen():
+    post = {
+        "title": "Post de prueba",
+        "description": "Descripción.",
+        "date": "2026-12-02",
+        "author": "Cassiel",
+        "slug": "post-de-prueba",
+        "image_url": "/blog/post-de-prueba.jpg",
+    }
+    ld = B.build_post_jsonld(post, "trabajaia.com")
+    payload = json.loads(ld.split(">", 1)[1].rsplit("<", 1)[0])
+    assert payload["image"] == "https://trabajaia.com/blog/post-de-prueba.jpg"
+
+
+def test_render_post_card_con_imagen():
+    tpl = (REPO / "src/templates/partials/post_card.html").read_text(encoding="utf-8")
+    post = {
+        "slug": "post-de-prueba",
+        "title": "Post de prueba",
+        "description": "Descripción.",
+        "date": "2026-12-02",
+        "date_label": "2 de diciembre de 2026",
+        "platform": None,
+        "platform_name": "",
+        "tags": ["guía"],
+        "image_url": "/blog/post-de-prueba.jpg",
+        "image_alt": "Alt de prueba",
+    }
+    card = B.render_post_card(tpl, post)
+    assert '<img class="post-card-image" src="/blog/post-de-prueba.jpg"' in card
+    assert 'alt="Alt de prueba"' in card
 
 
 def test_render_post_card():
@@ -179,6 +245,13 @@ def test_build_site_incluye_blog(tmp_path):
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
         assert '"@type": "BlogPosting"' in post_html
         assert 'href="/guias/"' in post_html  # nav Guías
+        # Imagen del post: copiada a /blog/, figura en el post y og:image propio.
+        assert (out / f"blog/{slug}.jpg").is_file()
+        assert '<figure class="post-hero">' in post_html
+        assert f'src="/blog/{slug}.jpg"' in post_html
+        assert f'content="https://trabajaia.com/blog/{slug}.jpg"' in post_html
+        assert "Foto:" in post_html
+    assert '<img class="post-card-image"' in index
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/guias/</loc>" in sitemap
     assert "<loc>https://trabajaia.com/guias/comparativa-pagas-plataformas-ia-2026</loc>" in sitemap

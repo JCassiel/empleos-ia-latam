@@ -42,6 +42,8 @@ JS_FILE = TEMPLATES_DIR / "main.js"
 FAVICON_FILE = ASSETS_DIR / "favicon.svg"
 HERO_FILE = ASSETS_DIR / "hero.webp"
 OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
+BLOG_IMAGES_DIR = ASSETS_DIR / "blog"
+BLOG_IMAGE_EXTENSIONS = {".jpg", ".jpeg"}
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -479,6 +481,35 @@ def role_filter_data(role: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def jpeg_dimensions(path: Path) -> tuple[int, int] | None:
+    """Lee (ancho, alto) de un JPEG sin dependencias (marcador SOF0/SOF1/SOF2).
+
+    Se usa para las dimensiones reales de la imagen de cada post, que van
+    en los metadatos og:image:width/height de su página.
+    """
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) < 4 or data[:2] != b"\xff\xd8":
+        return None
+    i = 2
+    while i + 9 < len(data):
+        if data[i] != 0xFF:
+            i += 1
+            continue
+        marker = data[i + 1]
+        if marker in (0xC0, 0xC1, 0xC2):  # SOF0/1/2
+            height = int.from_bytes(data[i + 5:i + 7], "big")
+            width = int.from_bytes(data[i + 7:i + 9], "big")
+            return width, height
+        if marker == 0xDA:  # SOS: empieza el escaneo, no hay más SOF
+            return None
+        length = int.from_bytes(data[i + 2:i + 4], "big")
+        i += 2 + length
+    return None
+
+
 def parse_post_file(path: Path) -> tuple[dict[str, Any], str]:
     """Devuelve (frontmatter, cuerpo Markdown) de un post de data/posts/.
 
@@ -585,6 +616,25 @@ def load_posts(
             not isinstance(tags, list) or not all(isinstance(t, str) for t in tags)
         ):
             file_errors.append("'tags' debe ser una lista de textos")
+        image = frontmatter.get("image")
+        image_alt = frontmatter.get("image_alt")
+        image_credit = frontmatter.get("image_credit")
+        image_width = image_height = None
+        if image is not None:
+            if not isinstance(image, str) or not image.strip() or "/" in image or "\\" in image:
+                file_errors.append("'image' debe ser solo el nombre del archivo (sin rutas)")
+            elif not (BLOG_IMAGES_DIR / image).is_file():
+                file_errors.append(f"imagen no encontrada en src/assets/blog/: {image!r}")
+            else:
+                dims = jpeg_dimensions(BLOG_IMAGES_DIR / image)
+                if dims is None:
+                    file_errors.append(f"no se pudo leer las dimensiones del JPEG: {image!r}")
+                else:
+                    image_width, image_height = dims
+            if not isinstance(image_alt, str) or not image_alt.strip():
+                file_errors.append("'image_alt' es obligatorio cuando el post tiene imagen")
+        if image_credit is not None and not isinstance(image_credit, str):
+            file_errors.append("'image_credit' debe ser texto")
         if not body.strip():
             file_errors.append("cuerpo vacío")
         if "<!-- REVISAR:" in body:
@@ -601,6 +651,9 @@ def load_posts(
                 "platform_name": platforms_by_id.get(platform, "") if platform else "",
                 "body_html": render_post_markdown(body),
                 "date_label": format_date_es(date_value),
+                "image_url": f"/blog/{image}" if image else "",
+                "image_width": image_width,
+                "image_height": image_height,
             }
         )
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
@@ -621,6 +674,8 @@ def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
             "@id": f"https://{domain}/guias/{post['slug']}",
         },
     }
+    if post.get("image_url"):
+        payload["image"] = f"https://{domain}{post['image_url']}"
     serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
     return f'<script type="application/ld+json">{serialized}</script>'
 
@@ -638,6 +693,13 @@ def render_post_card(template: str, post: dict[str, Any]) -> str:
             f'<li class="tag">{html.escape(tag)}</li>' for tag in post["tags"]
         )
         tags_html = f'<ul class="tags-list">{items}</ul>'
+    image_html = ""
+    if post.get("image_url"):
+        image_html = (
+            f'<img class="post-card-image" src="{html.escape(post["image_url"], quote=True)}" '
+            f'alt="{html.escape(post.get("image_alt", ""), quote=True)}" '
+            'loading="lazy" decoding="async">'
+        )
     return render_template(
         template,
         {
@@ -648,6 +710,7 @@ def render_post_card(template: str, post: dict[str, Any]) -> str:
             "date_iso": post["date"],
             "platform_html": platform_html,
             "tags_html": tags_html,
+            "image_html": image_html,
         },
     )
 
@@ -1000,6 +1063,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path: str,
         content_html: str,
         active_nav: str,
+        og_image: str = "/og-image.jpg",
+        og_image_width: str = "1200",
+        og_image_height: str = "630",
     ) -> str:
         header_html = render_template(
             header_tpl,
@@ -1027,6 +1093,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "meta_description": meta_description,
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
                 "domain": site["domain"],
+                "og_image": og_image,
+                "og_image_width": og_image_width,
+                "og_image_height": og_image_height,
                 "css_version": css_version,
                 "js_version": js_version,
                 "rates_json": rates_json,
@@ -1304,6 +1373,20 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f' · <a href="/plataformas/{html.escape(post["platform"], quote=True)}">'
                 f"{html.escape(post['platform_name'])}</a>"
             )
+        image_html = ""
+        if post.get("image_url"):
+            credit_html = ""
+            if post.get("image_credit"):
+                credit_html = (
+                    f'<figcaption>Foto: {html.escape(post["image_credit"])}</figcaption>'
+                )
+            image_html = (
+                '<figure class="post-hero">'
+                f'<img src="{html.escape(post["image_url"], quote=True)}" '
+                f'alt="{html.escape(post.get("image_alt", ""), quote=True)}" '
+                f'width="{post["image_width"]}" height="{post["image_height"]}" decoding="async">'
+                f"{credit_html}</figure>"
+            )
         post_content = render_template(
             guia_tpl,
             {
@@ -1314,6 +1397,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "date_label": post["date_label"],
                 "platform_html": platform_html,
                 "body_html": post["body_html"],
+                "image_html": image_html,
                 "more_posts_html": more_posts_html,
             },
         )
@@ -1326,6 +1410,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical_path,
             content_html=post_content,
             active_nav="guias",
+            og_image=post["image_url"] or "/og-image.jpg",
+            og_image_width=str(post["image_width"] or 1200),
+            og_image_height=str(post["image_height"] or 630),
         )
 
     for path, content in pages.items():
@@ -1376,6 +1463,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             for logo_file in LOGOS_DIR.iterdir():
                 if logo_file.is_file() and logo_file.suffix.lower() in LOGO_EXTENSIONS:
                     shutil.copy2(logo_file, dest_logos / logo_file.name)
+
+        if BLOG_IMAGES_DIR.is_dir():
+            dest_blog = tmp_dir / "blog"
+            dest_blog.mkdir(parents=True, exist_ok=True)
+            for image_file in BLOG_IMAGES_DIR.iterdir():
+                if image_file.is_file() and image_file.suffix.lower() in BLOG_IMAGE_EXTENSIONS:
+                    shutil.copy2(image_file, dest_blog / image_file.name)
 
         publish_directory(tmp_dir, out_dir)
 

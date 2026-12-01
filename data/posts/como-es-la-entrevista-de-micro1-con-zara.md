@@ -6,6 +6,9 @@ date: 2026-12-02
 author: Cassiel
 platform: micro1
 tags: ["micro1", "entrevista", "guía"]
+image: "como-es-la-entrevista-de-micro1-con-zara.jpg"
+image_alt: "Dos profesionales en una entrevista de trabajo virtual por videollamada en una laptop"
+image_credit: "Kampus Production / Pexels"
 ---
 
 Te voy a ser directo: cuando me enteré de que para postular a micro1 hay que hacer una videoentrevista con una inteligencia artificial, mi primera reacción fue de desconfianza. ¿Una IA me va a entrevistar? ¿Esto es en serio?

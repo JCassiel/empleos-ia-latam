@@ -1,0 +1,35 @@
+# Fuentes de las imágenes del blog
+
+Todas las imágenes de `/guias/` son fotos de **Pexels** (licencia Pexels:
+uso gratuito, incluso comercial, sin atribución obligatoria). Se
+descargaron, se verificaron visualmente y se guardan **en el repo**
+(`src/assets/blog/`); el sitio nunca enlaza la imagen desde Pexels
+(sin hotlink). El crédito al fotógrafo se muestra en el pie de foto de
+cada post aunque la licencia no lo exija.
+
+| Post | Archivo | Foto en Pexels | Fotógrafo |
+|---|---|---|---|
+| Cómo postular a Mercor desde México | `como-postular-a-mercor-desde-mexico.jpg` | [Hombre con audífonos trabajando en su laptop](https://www.pexels.com/photo/man-sitting-doing-a-work-from-home-9052864/) (foto 9052864) | SHVETS production |
+| Cuánto pagan las plataformas de entrenamiento de IA | `comparativa-pagas-plataformas-ia-2026.jpg` | [Calculadora y billetes de dólar](https://www.pexels.com/photo/calculator-and-notepad-placed-on-usa-dollars-stack-4386366/) (foto 4386366) | kaboompics |
+| Cómo es la entrevista de micro1 con Zara | `como-es-la-entrevista-de-micro1-con-zara.jpg` | [Entrevista de trabajo virtual](https://www.pexels.com/photo/people-doing-online-job-interview-8636626/) (foto 8636626) | Kampus Production |
+| Qué es el entrenamiento de IA y cuánto se gana | `que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg` | [Mano robótica y red digital](https://www.pexels.com/photo/robot-s-hand-on-a-blue-background-8386437/) (foto 8386437) | Tara Winstead |
+| Errores comunes al postular | `errores-comunes-al-postular-a-trabajos-de-ia.jpg` | [Lista de pendientes en tabla](https://www.pexels.com/photo/black-pen-on-white-pad-paper-8580716/) (foto 8580716) | RDNE Stock project |
+
+## Procesado
+
+- Formato: JPEG, calidad 85, sin datos EXIF, ancho máximo 1260 px.
+- Las dos fotos verticales (Mercor y "Qué es el entrenamiento de IA")
+  se recortaron a 16:9 centradas en el sujeto (Mercor: la primera
+  opción se descartó porque en la pantalla de la laptop se veía la
+  propia página de Pexels; la de IA se recortó de nuevo más abajo para
+  que la mano robótica quedara completa).
+- Verificación: cada imagen se miró antes de publicarla (contenido
+  acorde al post, sin texto ni marcas de agua).
+
+## Regla para imágenes nuevas
+
+1. Buscar solo en Pexels (o Unsplash, misma licencia libre).
+2. Descargar el archivo, no enlazarlo.
+3. Mirar la imagen antes de usarla: que el contenido sea el del post
+   y no tenga texto, logos ni marcas de agua.
+4. JPEG ≤1260 px de ancho, sin EXIF, y registrar la fuente aquí.

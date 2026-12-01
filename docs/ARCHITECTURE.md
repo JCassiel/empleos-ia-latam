@@ -171,6 +171,14 @@ sitemap. Reglas:
   o se omite, nunca se inventa.
 - **Candado en el build:** un post con `<!-- REVISAR: -->` hace fallar
   el build — no se publica contenido con preguntas abiertas.
+- **Imágenes (dic 2026):** cada post lleva una foto de portada de
+  Pexels (licencia libre, sin atribución obligatoria; el crédito se
+  muestra igual en el pie de foto). Las fotos viven en
+  `src/assets/blog/`, se copian a `/blog/` en el build y se usan como
+  figura del post, miniatura de la tarjeta y `og:image` (con dimensiones
+  reales leídas del JPEG). Fuentes registradas en
+  `src/assets/blog/FUENTES.md`. Regla: descargar, mirar la imagen
+  antes de usarla y nunca enlazarla desde el origen.
 - **Dependencia justificada:** el paquete `markdown` (con la extensión
   de tablas) es la única dependencia no-stdlib del generador; escribir
   un renderizador propio rompería las tablas de comparativa de paga.

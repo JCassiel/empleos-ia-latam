@@ -174,6 +174,9 @@ date: 2026-12-02
 author: Cassiel
 platform: mercor
 tags: ["mercor", "guía", "postular"]
+image: "como-postular-a-mercor-desde-mexico.jpg"
+image_alt: "Hombre con audífonos trabajando en su laptop desde casa"
+image_credit: "SHVETS production / Pexels"
 ---
 ```
 
@@ -186,8 +189,20 @@ tags: ["mercor", "guía", "postular"]
 | `author` | string | sí | Autor (Cassiel) |
 | `platform` | string o `null` | sí | Id de `platforms.json` o `null` si es general |
 | `tags` | lista de strings | no | Etiquetas que se muestran en la tarjeta |
+| `image` | string | no | Solo el nombre del archivo en `src/assets/blog/`; el build exige que exista |
+| `image_alt` | string | sí, si hay `image` | Texto alternativo (accesibilidad + SEO); obligatorio con imagen |
+| `image_credit` | string | no | Fotógrafo y fuente; se muestra como pie de foto |
 
 Reglas:
+
+- **Imágenes:** solo fotos de licencia libre (Pexels; ver
+  `src/assets/blog/FUENTES.md` con la fuente de cada foto). Se
+  descargan al repo, nunca se enlazan desde el sitio de origen. Antes
+  de usar una imagen hay que mirarla (contenido acorde al post, sin
+  texto, logos ni marcas de agua). JPEG ≤1260 px de ancho, sin EXIF.
+  La imagen se muestra como figura destacada en el post, como miniatura
+  en la tarjeta de `/guias/` y como `og:image` de su página (con sus
+  dimensiones reales, leídas del JPEG por el build).
 
 - El cuerpo no lleva H1 propio (el título del frontmatter ya lo es);
   las secciones usan `##` y `###`.

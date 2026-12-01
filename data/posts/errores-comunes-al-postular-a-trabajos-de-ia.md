@@ -6,6 +6,9 @@ date: 2026-12-05
 author: Cassiel
 platform: null
 tags: ["errores", "guía", "postular"]
+image: "errores-comunes-al-postular-a-trabajos-de-ia.jpg"
+image_alt: "Lista de pendientes en una tabla con sujetapapeles junto a una laptop"
+image_credit: "RDNE Stock project / Pexels"
 ---
 
 Yo llevo desde 2024 entrenando IA y me he postulado a decenas de roles. Aprendí a base de errores, y la mayoría se podían evitar. Estos son los que más veo — y los que más cuestan.

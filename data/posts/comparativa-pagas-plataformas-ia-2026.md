@@ -6,6 +6,9 @@ date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["paga", "comparativa", "guía"]
+image: "comparativa-pagas-plataformas-ia-2026.jpg"
+image_alt: "Calculadora y billetes de dólar con una libreta para planificar un presupuesto"
+image_credit: "kaboompics / Pexels"
 ---
 
 Si estás en México o en Latinoamérica y te topaste con esto de "entrenar IA", seguro te preguntaste: ¿de verdad se gana bien? ¿O es otro trabajo de internet que promete mucho y paga nada?
