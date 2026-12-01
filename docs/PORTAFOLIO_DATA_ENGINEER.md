@@ -59,8 +59,8 @@ Fuentes → Ingesta → Transformación → Validación → Publicación → Mon
   (73 roles vistos), respuestas crudas de la API de tipos de cambio.
 - **Silver (curado):** `data/roles.json`, `data/platforms.json`,
   `data/rates.json` — esquemas documentados en `docs/DATA_SCHEMA.md`.
-- **Gold (servido):** 41 páginas HTML generadas (14 roles, 24 plataformas,
-  6 guías publicadas) + sitemap + JSON-LD, servidas por Cloudflare Pages
+- **Gold (servido):** 43 páginas HTML generadas (14 roles, 24 plataformas,
+  8 guías publicadas) + sitemap + JSON-LD, servidas por Cloudflare Pages
   con CDN.
 
 ### Orquestación y CI/CD
@@ -165,9 +165,15 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   **Publicado 1 dic 2026 (despliegue `0a43ed64`):** 5 posts en vivo
   en `/guias/` (40 páginas en total), revisión visual sin hallazgos
   y sitemap reenviado en Search Console. **Post 6 (Alignerr) publicado
-  el mismo día (despliegue `68b791c6`, 41 páginas); post 7 programado
-  para el 2 dic ~10:00 por cron.** **Borradores:** un post con
-  `draft: true` se excluye del build sin validar.
+  el mismo día (despliegue `68b791c6`, 41 páginas); post 8 (tiempos de
+  respuesta) también el mismo día (despliegue `92ad0095`, 42 páginas);
+  post 9 (cómo saber si una plataforma es confiable) igual
+  (despliegue `3f09c1b4`, 43 páginas, sitemap reenviado con 43
+  descubiertas); post 7 programado para el 2 dic ~10:00 por cron.**
+  **Borradores:** un post con `draft: true` se excluye del build sin
+  validar. **Calculadora de sueldo (rama `draft/calculadora`, 104 tests):
+  nueva transformación `parse_pay_range()` + página `/calculadora/`
+  con estimaciones mensuales — pendiente de aprobación para fusionar.**
 
 ### Fase B — el salto a ingeniero de datos de verdad
 
