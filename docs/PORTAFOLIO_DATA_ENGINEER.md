@@ -152,6 +152,11 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   verificación visual antes de usarla, guardada en el repo y servida
   como `og:image` con sus dimensiones reales leídas del JPEG —
   un mini-pipeline de contenido con control de licencia y de calidad.
+  **Publicado 1 dic 2026 (despliegue `0a43ed64`):** 5 posts en vivo
+  en `/guias/` (40 páginas en total), revisión visual sin hallazgos
+  y sitemap reenviado en Search Console. **Borradores:** un post con
+  `draft: true` se excluye del build sin validar (el post 6, Alignerr,
+  quedó así pendiente de la revisión de Cassiel).
 
 ### Fase B — el salto a ingeniero de datos de verdad
 

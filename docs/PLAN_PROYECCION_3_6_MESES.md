@@ -26,10 +26,11 @@
 - **Semana 1 (1–7 dic)** — SEO base: HECHO (og:image, Search Console
   verificado, sitemap Correcto con 34 páginas, Web Analytics). Links de
   referidos Nivel 1 **(C)**. Aprobación de posicionamiento **(C)**.
-  **Blog adelantado a diciembre (1 dic, petición de Cassiel):**
-  sección `/guias/` construida + 3 primeros posts listos (Mercor,
-  comparativa de pagas, micro1/Zara) — publicar cuando Cassiel apruebe
-  el texto exacto. Cadencia objetivo: **3 posts por semana**
+  **Blog adelantado a diciembre (1 dic, petición de Cassiel) y
+  PUBLICADO 1 dic 2026:** 5 posts en vivo en `/guias/` (despliegue
+  `0a43ed64`, 40 páginas, sitemap reenviado con 40 entradas, revisión
+  visual sin hallazgos); el post 6 (Alignerr) quedó como borrador
+  pendiente de su revisión. Cadencia objetivo: **3 posts por semana**
   (4 solo cuando el flujo esté aceitado; calidad antes que cantidad).
 - **Semana 2 (8–14 dic)** — Handles: TikTok @trabajaia.lat,
   Instagram/Facebook @trabajaia, página de LinkedIn **(C: con qué correo
