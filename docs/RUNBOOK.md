@@ -56,6 +56,18 @@ como `datos: ...`.
 - Rollback: en el panel de Cloudflare Pages, reactivar el despliegue
   anterior. Cada despliegue queda guardado.
 
+## GitHub (puente para Antigravity Carbon)
+
+- Repo: https://github.com/JCassiel/empleos-ia-latam (público, rama `master`).
+- Cuenta: `JCassiel` (autorizada 1 dic 2026 con `gh auth login` por código
+  de dispositivo; el token queda en `~/.config/gh/hosts.yml`).
+- Clonar en la Mac: `git clone https://github.com/JCassiel/empleos-ia-latam.git`
+- Flujo normal: editar → `python3 scripts/build.py --check` → build →
+  desplegar → `git add -A && git commit -m "prefijo: ..."` →
+  `git push` (el remoto `origin` ya apunta al repo).
+- Antigravity Carbon abre la carpeta clonada en la Mac y trabaja directo
+  sobre los archivos, con el mismo git y las mismas reglas de commits.
+
 ## Tareas comunes
 
 ### Cambiar el H1 o el subtítulo
