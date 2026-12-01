@@ -470,6 +470,50 @@ def build_job_posting_jsonld(role: dict[str, Any]) -> str:
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
+# Preguntas y respuestas visibles de la home (src/templates/index.html).
+# El texto debe coincidir con lo que ve el visitante; la respuesta de paga
+# es dinámica (faq_pay) y se construye igual en ambos lados.
+FAQ_ITEMS: list[tuple[str, str]] = [
+    ("¿Qué son los trabajos de entrenamiento de IA?",
+     "Son proyectos para enseñar y probar modelos de IA. Puedes calificar o "
+     "reescribir respuestas, anotar texto, imágenes o audio, redactar "
+     "instrucciones o aportar una revisión especializada."),
+    ("¿Cuánto pagan?",
+     "{faq_pay} La tarifa depende del proyecto y de la plataforma. "
+     "El máximo publicado no garantiza ingresos."),
+    ("¿Puedo conseguir uno sin experiencia?",
+     "Sí. Varios roles piden leer con atención y escribir con claridad. "
+     "Casi todas las plataformas ponen una evaluación antes del trabajo pagado."),
+    ("¿Son remotos?",
+     "Casi todos son remotos y en tu propio horario. Todos los roles de este "
+     "sitio son elegibles desde México."),
+    ("¿Cómo aplico?",
+     "Cada rol enlaza a la página de su plataforma, donde te postulas y donde "
+     "te pagan. Postularse es gratis."),
+]
+
+
+def build_faq_jsonld(faq_pay: str) -> str:
+    """Genera el bloque JSON-LD FAQPage de la home con las 5 preguntas visibles."""
+    payload: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": answer.format(faq_pay=faq_pay),
+                },
+            }
+            for question, answer in FAQ_ITEMS
+        ],
+    }
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
 def role_filter_data(role: dict[str, Any]) -> dict[str, str]:
     """Campos compartidos por los filtros del catálogo y el recomendador."""
     return {
@@ -1183,6 +1227,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "monetization_note": MONETIZATION_NOTE,
         },
     )
+    # JSON-LD FAQPage con las mismas 5 preguntas visibles de la home.
+    index_content += "\n" + build_faq_jsonld(faq_pay)
     pages: dict[str, str] = {}
     pages["index.html"] = render_page(
         page_title=f"{site['h1']} — {site['site_name']}",

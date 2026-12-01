@@ -128,6 +128,42 @@ def test_build_job_posting_jsonld_sin_paga_no_genera_bloque():
     assert B.build_job_posting_jsonld(_ld_role(pay=None)) == ""
 
 
+def _faq_json(faq_pay="Las tarifas publicadas van de $35 USD a $120 USD por hora."):
+    out = B.build_faq_jsonld(faq_pay)
+    assert out.startswith('<script type="application/ld+json">')
+    assert out.endswith("</script>")
+    inner = out[len('<script type="application/ld+json">') : -len("</script>")]
+    return json.loads(inner)
+
+
+def test_build_faq_jsonld_cinco_preguntas():
+    data = _faq_json()
+    assert data["@type"] == "FAQPage"
+    assert len(data["mainEntity"]) == 5
+    questions = [item["name"] for item in data["mainEntity"]]
+    assert questions[0] == "¿Qué son los trabajos de entrenamiento de IA?"
+    assert questions[1] == "¿Cuánto pagan?"
+    assert questions[4] == "¿Cómo aplico?"
+    for item in data["mainEntity"]:
+        assert item["@type"] == "Question"
+        assert item["acceptedAnswer"]["@type"] == "Answer"
+        assert item["acceptedAnswer"]["text"]
+
+
+def test_build_faq_jsonld_respuesta_de_paga_usa_faq_pay():
+    data = _faq_json("Las tarifas publicadas van de $35 USD a $120 USD por hora.")
+    pay_answer = data["mainEntity"][1]["acceptedAnswer"]["text"]
+    assert pay_answer.startswith("Las tarifas publicadas van de $35 USD a $120 USD por hora.")
+    assert "El máximo publicado no garantiza ingresos." in pay_answer
+
+
+def test_build_faq_jsonld_no_cierra_el_script():
+    # Ningún texto puede romper el bloque <script> con un "</script>".
+    out = B.build_faq_jsonld("paga con </script> inyectado")
+    assert out.count("</script>") == 1
+    assert out.endswith("</script>")
+
+
 # --- Validación de los datos reales (el build --check en forma de test) ---
 
 
