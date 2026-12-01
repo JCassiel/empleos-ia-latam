@@ -129,10 +129,22 @@ usa el link normal si está vacío. Agregar un referido es editar un campo.
 - **Marca (1 dic 2026): TrabajaIA, dominio trabajaia.com.** Cassiel eligió
   el nombre y el dominio; el dominio estaba libre (verificado por RDAP +
   who.is el 1 dic 2026 y re-verificado sin registro ese mismo día).
-  Registro pendiente de su visto bueno (~$12 USD/año). Hasta el cambio,
-  el sitio sigue en `empleos.cassielrom.com`; al migrar, el subdominio
-  viejo redirige (301) al nuevo y `data/site.json` cambia de dominio y de
-  `site_name`.
+  **Registrado 1 dic 2026 por Cassiel en Cloudflare Registrar: $11.17
+  USD/año, vigencia al 1 dic 2027, renovación automática; registrador
+  Cloudflare, Inc., nameservers de Cloudflare.** Migración 1 dic 2026:
+  `data/site.json` con `domain: trabajaia.com` y `site_name: TrabajaIA`
+  (despliegue `aefa7cdb`); el dominio viejo `empleos.cassielrom.com`
+  redirige 301 al nuevo con una **Redirect Rule de zona** (Rules →
+  Redirect Rules en la zona cassielrom.com: `http.host eq
+  "empleos.cassielrom.com"` → `concat("https://trabajaia.com",
+  http.request.uri.path)`, 301, preserve query string).
+  **Lección: el archivo `_redirects` de Pages NO sirve para redirigir
+  entre dominios** — la fuente se compara solo contra el path y una regla
+  con protocolo/host se ignora en silencio (verificado 1 dic 2026: el
+  dominio viejo servía 200 con el `_redirects` desplegado). Tampoco sirve
+  `/* https://trabajaia.com/:splat` porque el mismo proyecto sirve ambos
+  dominios y se redirigiría a sí mismo. La redirección entre dominios va
+  en la Redirect Rule de zona, no en el repo.
 
 ## Decisiones pendientes
 

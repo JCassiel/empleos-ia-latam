@@ -42,18 +42,29 @@ datos rotos.
 - Proyecto Pages: `empleos-ia-latam` (creado 1 dic 2026, id
   `39292e41-4fa2-4e8a-9026-52143927450b`, subdominio
   `empleos-ia-latam.pages.dev`).
-- Dominio: `empleos.cassielrom.com` (adjuntado 1 dic 2026, CNAME `empleos` →
+- Dominio: `trabajaia.com` (registrado 1 dic 2026, adjuntado al proyecto
+  el mismo día; CNAME en el ápice de su propia zona →
+  `empleos-ia-latam.pages.dev`, proxied). Dominio viejo
+  `empleos.cassielrom.com` (CNAME `empleos` →
   `empleos-ia-latam.pages.dev`, proxied; id de registro
-  `5ce36c66190b2903b4fe7db1ada25752`).
+  `5ce36c66190b2903b4fe7db1ada25752`) — ya no sirve contenido propio:
+  redirige 301 a `trabajaia.com` con una Redirect Rule de zona (ver
+  ARCHITECTURE.md, "Decisiones tomadas"). **El archivo `_redirects` de
+  Pages NO redirige entre dominios** (se ignora en silencio); no volver a
+  intentarlo.
 - Script de despliegue genérico:
   `~/workspace/custom-connectors/custom.cloudflare/bin/deploy_site.py`
   (mismo flujo de subida directa que el portafolio, parametrizado):
   ```bash
   python3 ~/workspace/custom-connectors/custom.cloudflare/bin/deploy_site.py \
-    empleos-ia-latam ~/workspace/empleos-ia-latam/site empleos.cassielrom.com
+    empleos-ia-latam ~/workspace/empleos-ia-latam/site trabajaia.com
   ```
   El script crea el proyecto si no existe, sube los archivos, despliega y
-  adjunta el dominio + CNAME. Primer despliegue: `f2953c75` (1 dic 2026).
+  adjunta el dominio. El CNAME solo se crea cuando el dominio es
+  subdominio de cassielrom.com (arreglo 1 dic 2026: antes creaba un
+  registro huérfano `trabajaia.cassielrom.com`). Primer despliegue:
+  `f2953c75` (1 dic 2026); despliegue con el dominio nuevo: `aefa7cdb`
+  (1 dic 2026).
 - **Lección (1 dic 2026):** al adjuntar el dominio, el cuerpo JSON debe ser
   `{"name": "empleos.cassielrom.com"}`. Con `{"domain": ...}` la API responde
   400, código 8000015 ("invalid TLD") porque el campo `name` llega vacío.
