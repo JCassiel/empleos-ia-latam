@@ -5,8 +5,8 @@ roles remotos, verificados como elegibles desde México y Latinoamérica, con
 paga transparente. En español, para gente que quiere entrar a este mundo sin
 adivinar qué plataforma acepta su país ni cuánto paga.
 
-**Sitio en vivo:** https://empleos.cassielrom.com (subdominio de cassielrom.com;
-no hizo falta comprar un dominio nuevo para el MVP).
+**Sitio en vivo:** https://trabajaia.com (antes en
+empleos.cassielrom.com, que redirige 301 al dominio nuevo).
 
 ## Cómo funciona
 
@@ -29,6 +29,9 @@ empleos-ia-latam/
 │   ├── ARCHITECTURE.md        Decisiones de arquitectura y por qué
 │   ├── DATA_SCHEMA.md         Formato exacto de cada archivo de datos
 │   ├── RUNBOOK.md             Operación diaria: actualizar, construir, desplegar
+│   ├── EQUIPO.md              Roles del equipo (startup: frontend, backend,
+│   │                          datos, seguridad, SEO, QA) y flujo de trabajo
+│   ├── PLAN_PROYECCION_3_6_MESES.md  Plan dic 2026 – may 2027, semana a semana
 │   └── BRIEF_GEMINI.md        Brief para generar el código con Gemini (Neon)
 ├── data/
 │   ├── site.json              Nombre, H1, subtítulo, dominio (aquí se cambia el H1)

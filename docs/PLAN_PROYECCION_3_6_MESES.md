@@ -1,0 +1,107 @@
+# Plan de proyección — TrabajaIA (dic 2026 – may 2027)
+
+> **Documento vivo.** Manolo lo ejecuta semana a semana y lo modifica
+> cuando la realidad cambia: acortar o alargar metas, mover semanas,
+> registrar lo que se logró y lo que se atascó. Cada cambio a este plan
+> queda en git (un commit, como todo lo demás). Las semanas marcadas
+> **(C)** dependen de Cassiel: sin su respuesta, esa semana se mueve y
+> se anota aquí.
+>
+> **Meta general a 6 meses:** que TrabajaIA sea el referente en español
+> para encontrar trabajo entrenando IA en Latinoamérica — con cuentas,
+> newsletter y datos propios — y que al mismo tiempo sea el portafolio
+> de Data Engineer de Cassiel.
+
+## Ritmo que ya corre solo (todos los días)
+
+- **09:07** — revisión de vacantes + sync al sitio (nuevos roles, tasas).
+- **09:30 y 19:00** — monitoreo del sitio (vivo, sync, mejoras).
+- **Lunes ~09:30** — auditoría semanal (errores, seguridad, tracción).
+- **LinkedIn** — 2–3 posts por semana, 2–3 comentarios al día,
+  5 solicitudes de conexión por semana.
+- **Avances** — Manolo avisa brevemente en cada hito.
+
+## Mes 1 — Diciembre 2026: estabilizar
+
+- **Semana 1 (1–7 dic)** — SEO base: HECHO (og:image, Search Console
+  verificado, sitemap Correcto con 34 páginas, Web Analytics). Links de
+  referidos Nivel 1 **(C)**. Aprobación de posicionamiento **(C)**.
+- **Semana 2 (8–14 dic)** — Handles: TikTok @trabajaia.lat,
+  Instagram/Facebook @trabajaia, página de LinkedIn **(C: con qué correo
+  se crean)**. Post de lanzamiento en LinkedIn **(C: texto exacto)**.
+  Fase A de datos: tests (pytest) + validación de esquema (jsonschema) +
+  GitHub Actions (build + tests en cada push).
+- **Semana 3 (15–21 dic)** — Revisión de las demás secciones una por
+  una **(C)**. Primera revisión de datos de Search Console. Preparar la
+  regla de solo-referidos (se activa cuando haya links).
+- **Semana 4 (22–31 dic)** — Reporte mensual #1 (métricas, qué se logró,
+  qué falta). Ajuste del plan para enero. Ritmo navideño: solo lo
+  automático + lo urgente.
+
+## Mes 2 — Enero 2027: crecer
+
+- **Semana 1** — Versión en inglés `/en/` (primero estabilizar el
+  español; si algo se rompe, se pospone una semana). Canal de WhatsApp +
+  newsletter de LinkedIn en vivo.
+- **Semana 2** — Meta: 25 roles y 30 plataformas. Diseño Fase B
+  (esquema Postgres/DuckDB para `roles`, `platforms`, `rates`).
+- **Semana 3** — Contenido: calendario de tips y noticias; empuje para
+  los primeros 100 suscriptores del newsletter.
+- **Semana 4** — Reporte mensual #2. Primera revisión de ingresos por
+  referidos (aunque sea $0, se reporta con honestidad).
+
+## Mes 3 — Febrero 2027: backend (fase 2)
+
+- **Semanas 1–2** — Backend real: Cloudflare Workers + D1. Cuentas de
+  usuario + seguimiento de postulaciones.
+- **Semana 3** — Newsletter con backend real (envío por perfil).
+  Activar la regla de solo-referidos si ya hay links cargados.
+- **Semana 4** — Aserciones de calidad de datos. Reporte mensual #3.
+
+## Mes 4 — Marzo 2027: contenido y personalización
+
+- **Semana 1–2** — Sección de feed (noticias, recomendaciones, tips).
+  Personalización por país en vivo (misma detección que la moneda).
+- **Semana 3** — Meta: 40+ roles. Modelos dbt (bronze → silver → gold
+  en SQL). Evaluación de versión en portugués.
+- **Semana 4** — Reporte mensual #4. Revisión de la comunidad (¿grupo
+  de WhatsApp/LinkedIn? Se abre a los 500 suscriptores).
+
+## Mes 5 — Abril 2027: producto
+
+- **Semanas 1–2** — Subida de CV con recomendaciones automáticas.
+  Recomendador v2 (con perfil del usuario, no solo filtros).
+- **Semana 3** — Grupo de comunidad si se llegó a 500 suscriptores.
+  Revisión del portafolio de Data Engineer con el backend como evidencia.
+- **Semana 4** — Reporte mensual #5. Auditoría de seguridad completa
+  (revisión del rol de Ciberseguridad).
+
+## Mes 6 — Mayo 2027: consolidar
+
+- **Semanas 1–2** — Revisión de 6 meses contra las metas (tráfico,
+  roles, ingresos, comunidad). Lo que no se logró se mueve o se
+  descarta con su motivo escrito aquí.
+- **Semana 3** — Portafolio de Data Engineer listo para entrevistas
+  (el sitio + el backend + el pipeline como evidencia).
+- **Semana 4** — Plan v2 para los siguientes 6 meses. Reporte mensual #6.
+
+## Metas medibles (se ajustan con datos reales)
+
+| Meta | Hoy (1 dic 2026) | Meta a 6 meses |
+|---|---|---|
+| Roles publicados | 14 | 40+ |
+| Plataformas | 24 | 30+ |
+| Páginas indexadas (Search Console) | 0 (recién verificado) | 60+ |
+| Suscriptores newsletter | 0 | 500 |
+| Visitas/mes (Web Analytics) | sin datos aún | medir desde enero |
+| Ingresos por referidos | $0 | > $0 |
+| Seguidores LinkedIn (perfil de Cassiel) | en crecimiento | primer mensaje inbound |
+
+## Reglas de ejecución
+
+- Cada lunes: auditoría + revisión del plan (¿qué se hizo, qué sigue,
+  qué se mueve?). Los hitos de la semana entran a la lista de trabajo.
+- Los cambios visibles necesitan la revisión de Cassiel, sección por
+  sección. Nada se publica sin su visto bueno al texto exacto.
+- Si una semana se atrasa, el plan se mueve y se documenta el motivo
+  aquí mismo — el plan se adapta, no se abandona.
