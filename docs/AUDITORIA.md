@@ -289,3 +289,20 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   build, deploy y verificación.
 - Sitemap NO reenviado todavía en Search Console: se reenvía tras
   publicar el post 7 (2 dic), con 42 páginas.
+
+## 2026-12-01 (tarde) — P0 mejora continua: FAQPage + indexación manual
+
+- JSON-LD FAQPage en home: build.py genera el bloque con las mismas 5
+  preguntas visibles (la respuesta de paga es dinámica, igual que en la
+  plantilla). 3 tests nuevos en test_build.py; suite 91/91 en verde.
+  Despliegue d1d07ea6, verificado en vivo: 1 bloque FAQPage, 5 preguntas.
+  Commit 91051c6.
+- Indexación manual en Search Console (home, /empleos/, /plataformas/,
+  /guias/ + cambio de dirección empleos.cassielrom.com → trabajaia.com):
+  tarea de navegador en curso (3ab16f06); resultado pendiente.
+- Documentos del primer consolidado de mejora continua guardados en el
+  repo (commit 2d4789b): MEJORA_CONTINUA_2026-12-01.md, PROPUESTA_SEO,
+  PROPUESTA_SECCIONES, PLAN_DIFUSION_SEMANA.
+- Discrepancia detectada por el coordinador (sin corregir aún):
+  platforms.json dice Mercor "$40–150/hora" pero ningún rol del sitio
+  pasa de $120/hora — no citar $150 en contenido hasta verificarlo.
