@@ -3,6 +3,15 @@
 Borrador, 1 dic 2026. No es un compromiso de gasto: todo lo de las fases
 0–1 es gratis; lo que cuesta dinero está marcado con **(PAGO)**.
 
+## Decisiones tomadas
+
+- **1 dic 2026, 12:43: marca TrabajaIA, dominio trabajaia.com.**
+  Cassiel eligió el nombre y el dominio (decisiones 6 y 7 de la sección
+  10). El dominio estaba libre (RDAP 404 + who.is, 1 dic 2026) y se
+  re-verificó sin registro ese mismo día. Registro pendiente de su visto
+  bueno (~$12 USD/año, **(PAGO)**). En TikTok el handle es @trabajaia.lat
+  (@trabajaia ocupado por "TrabajarIA").
+
 ## Estado actual (verificado 1 dic 2026)
 
 - Sitio en vivo: https://empleos.cassielrom.com — **14 roles, 24 plataformas,

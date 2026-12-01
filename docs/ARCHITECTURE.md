@@ -124,9 +124,17 @@ No existe una API de códigos de referido. Cada plataforma da su link al
 titular de la cuenta. El sitio lee `referral_url` de `platforms.json` y
 usa el link normal si está vacío. Agregar un referido es editar un campo.
 
+## Decisiones tomadas
+
+- **Marca (1 dic 2026): TrabajaIA, dominio trabajaia.com.** Cassiel eligió
+  el nombre y el dominio; el dominio estaba libre (verificado por RDAP +
+  who.is el 1 dic 2026 y re-verificado sin registro ese mismo día).
+  Registro pendiente de su visto bueno (~$12 USD/año). Hasta el cambio,
+  el sitio sigue en `empleos.cassielrom.com`; al migrar, el subdominio
+  viejo redirige (301) al nuevo y `data/site.json` cambia de dominio y de
+  `site_name`.
+
 ## Decisiones pendientes
 
-- Dominio propio (p. ej. `empleosia.lat`): solo si el sitio tracciona.
-  El subdominio alcanza para el MVP y para medir interés real.
 - Alertas por correo / WhatsApp: fuera del MVP.
 - Inglés: fuera del MVP; el público es LATAM hispanohablante.
