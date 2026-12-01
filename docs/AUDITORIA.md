@@ -262,3 +262,11 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   (sin texto cortado, imágenes rotas, desbordes ni tarjetas
   amontonadas). Nota cosmética: la rejilla de 2 columnas deja la 5ª
   tarjeta sola en su fila — normal con número impar, no es defecto.
+
+- **Sitemap reenviado (1 dic 2026, ~14:58):** el sitemap en vivo ya
+  muestra las 40 entradas (la caché del dominio se actualizó: antes
+  del reenvío mi curl veía 34). Reenviado en Search Console
+  (propiedad trabajaia.com): estado "Correcto", enviado 1 dic 2026.
+  Las "34 páginas descubiertas" que muestra la tabla son de la
+  lectura anterior de Google; el conteo debe subir a 40 en su próxima
+  lectura.
