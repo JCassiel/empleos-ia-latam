@@ -131,7 +131,8 @@ usa el link normal si está vacío. Agregar un referido es editar un campo.
   who.is el 1 dic 2026 y re-verificado sin registro ese mismo día).
   **Registrado 1 dic 2026 por Cassiel en Cloudflare Registrar: $11.17
   USD/año, vigencia al 1 dic 2027, renovación automática; registrador
-  Cloudflare, Inc., nameservers de Cloudflare.** Migración 1 dic 2026:
+  Cloudflare, Inc., nameservers de Cloudflare; orderId
+  6ec83d7e-a522-4a0b-92d5-49c49259a852.** Migración 1 dic 2026:
   `data/site.json` con `domain: trabajaia.com` y `site_name: TrabajaIA`
   (despliegue `aefa7cdb`); el dominio viejo `empleos.cassielrom.com`
   redirige 301 al nuevo con una **Redirect Rule de zona** (Rules →
