@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 POSTS = DATA / "posts"
 
-PLATFORMS_BY_ID = {"mercor": "Mercor", "micro1": "micro1"}
+PLATFORMS_BY_ID = {"mercor": "Mercor", "micro1": "micro1", "alignerr": "Alignerr"}
 
 
 def write_post(tmp_path, name, content):
