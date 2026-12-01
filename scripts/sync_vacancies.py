@@ -250,6 +250,13 @@ def parse_pay(raw: str) -> tuple[str | None, str | None, float | None]:
     hora) -> pay None y el texto crudo va en pay_note (no inventar /hora).
     """
     text = (raw or "").strip()
+    if "not published" in text.lower():
+        # La paga no está publicada: un estimado entre paréntesis no es
+        # una paga verificada y no debe publicarse como tal. Se conserva
+        # como contexto en la nota.
+        est = re.search(r"\((est\.[^)]*)\)", text, re.IGNORECASE)
+        note = "No publicada." + (f" ({est.group(1)})" if est else "")
+        return None, note, None
     # Un rango puede venir con un solo signo de dólar ("$85-110/hr" o
     # "$85–110/hora", la forma real de los datos): hay que capturar los
     # dos extremos, no solo el primero, o la paga publicada pierde el

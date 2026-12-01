@@ -185,3 +185,15 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   nada). Con esto la Fase A queda completa (tests + CI + jsonschema +
   logs); la Fase B (Postgres/DuckDB, dbt, Prefect) sigue en el plan
   para enero-febrero.
+
+## 1 dic 2026 ~14:55 — Resuelto: estimados no se publican como paga
+
+- La limitación anotada a las ~14:40 queda corregida: `parse_pay`
+  ahora trata cualquier paga con "not published" como no publicada,
+  aunque traiga un estimado con $ entre paréntesis. El estimado se
+  conserva como contexto en `pay_note` ("No publicada.
+  (est. $12-25/hr)"), no como paga. La única entrada afectada era
+  Turing | Audio/Voice/Annotation Trainer, que además ya se saltaba
+  por su status ("reviewed"), así que no cambia nada en vivo.
+- 2 tests nuevos (59 en total, todos en verde); dry-run del sync y
+  `build --check` verificados.

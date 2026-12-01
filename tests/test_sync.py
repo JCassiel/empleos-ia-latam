@@ -61,6 +61,14 @@ def test_parse_pay_sin_paga():
     assert S.parse_pay("") == (None, "No publicada.", None)
 
 
+def test_parse_pay_estimado_no_es_paga_publicada():
+    # "not published (est. $12-25/hr)": el estimado no es una paga
+    # verificada; se conserva como contexto en la nota, no como paga.
+    assert S.parse_pay("not published (est. $12-25/hr)") == (
+        None, "No publicada. (est. $12-25/hr)", None,
+    )
+
+
 def test_parse_pay_below_sin_cifra():
     assert S.parse_pay("$9/hr - BELOW floor") == ("$9/hora", "BELOW floor", 9.0)
 
@@ -87,6 +95,13 @@ def test_decide_publica_rol_valido():
     assert role["pay"] == "$50/hora"
     assert role["mexico_eligible"] is True
     assert role["status"] == "open"
+
+
+def test_decide_publica_rol_con_estimado_como_paga_no_publicada():
+    role, reason = S.decide(entry(pay="not published (est. $12-25/hr)"), PLATFORMS)
+    assert role is not None, reason
+    assert role["pay"] is None
+    assert role["pay_note"] == "No publicada. (est. $12-25/hr)"
 
 
 def test_decide_nunca_publica_rol_rechazado():
