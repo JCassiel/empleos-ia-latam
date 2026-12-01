@@ -123,6 +123,7 @@
 - **Paga:** **hasta $3,000 por referido exitoso** (monto fijo, varía por vacante y se muestra
   en cada anuncio). Sin tope de referidos.
 - **Dónde está el link:** **refer.micro1.ai**.
+- **Estado: ✅ CARGADO EN EL SITIO 1 dic 2026** (despliegue cbb142c1, commit 7188b33): el botón "Aplicar" de /plataformas/micro1 apunta al link de referido de Cassiel. Nota de verificación: el link devuelve 404 por curl (la ruta es de una SPA) pero carga bien en navegador — la página muestra "Jesus invited you to apply for these roles".
 - **Requisitos:** el referido debe ser seleccionado y completar **10 horas de trabajo en
   3 meses**. **Cualquiera puede referir — no hace falta ser experto certificado.**
 - **Pago:** a la billetera de micro1, retirable en cualquier momento.
