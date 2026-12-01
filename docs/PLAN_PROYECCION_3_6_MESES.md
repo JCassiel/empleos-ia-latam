@@ -29,18 +29,31 @@
   **Blog adelantado a diciembre (1 dic, petición de Cassiel) y
   PUBLICADO 1 dic 2026:** 5 posts en vivo en `/guias/` (despliegue
   `0a43ed64`, 40 páginas, sitemap reenviado con 40 entradas, revisión
-  visual sin hallazgos); el post 6 (Alignerr) quedó como borrador
-  pendiente de su revisión. Cadencia objetivo: **3 posts por semana**
+  visual sin hallazgos); el post 6 (Alignerr) se publicó el mismo día
+  (despliegue `68b791c6`, 41 páginas) y el post 7 quedó programado para
+  el 2 dic ~10:00 por cron. Cadencia objetivo: **3 posts por semana**
   (4 solo cuando el flujo esté aceitado; calidad antes que cantidad).
+  **Tarde del 1 dic:** JSON-LD FAQPage en home (despliegue `d1d07ea6`,
+  91 tests en verde), indexación manual pedida en Search Console para
+  home, /empleos/, /plataformas/ y /guias/ (ninguna indexada aún) y
+  cambio de dirección configurado desde empleos.cassielrom.com.
+  Post de lanzamiento en LinkedIn aprobado por Cassiel (texto exacto) y
+  programado para el vie 4 dic 11:00. Primer consolidado de mejora
+  continua entregado (SEO, secciones, difusión) con decisiones
+  pendientes de Cassiel: calculadora, páginas por país, Product Hunt,
+  Novedades v1. Búsqueda semanal de becas e incentivos programada
+  (sábados ~09:00); hallazgo principal: Santander Skills for Work 2026,
+  fecha límite 9 dic.
 - **Semana 2 (8–14 dic)** — Handles: TikTok @trabajaia.lat,
   Instagram/Facebook @trabajaia, página de LinkedIn **(C: con qué correo
-  se crean)**. Post de lanzamiento en LinkedIn **(C: texto exacto)**.
-  Fase A de datos: tests (pytest) + validación de esquema (jsonschema) +
-  GitHub Actions (build + tests en cada push). **Adelantado: tests (51) y
-  CI hechos el 1 dic (semana 1); el workflow de CI está escrito en local
-  pero GitHub rechazó subirlo (al token le falta el scope `workflow`) —
-  pendiente de resolver; jsonschema y logs estructurados hechos el
-  1 dic; **Fase A de datos completa**.**
+  se crean)**. Post de lanzamiento en LinkedIn **adelantado al vie 4 dic
+  (semana 1, texto exacto aprobado)**. Fase A de datos: tests (pytest) +
+  validación de esquema (jsonschema) + GitHub Actions (build + tests en
+  cada push). **Adelantado: tests (91) y CI hechos el 1 dic (semana 1);
+  el workflow de CI está escrito en local pero GitHub rechazó subirlo
+  (al token le falta el scope `workflow`) — pendiente de resolver;
+  jsonschema y logs estructurados hechos el 1 dic; **Fase A de datos
+  completa**.**
 - **Semana 3 (15–21 dic)** — Revisión de las demás secciones una por
   una **(C)**. Primera revisión de datos de Search Console. Preparar la
   regla de solo-referidos (se activa cuando haya links).
