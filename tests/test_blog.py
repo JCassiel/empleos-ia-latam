@@ -284,4 +284,4 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
     assert "7 guías" in out
-    assert "1 borrador" in out
+    assert "2 borradores" in out
