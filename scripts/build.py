@@ -926,6 +926,108 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     )
 
 
+def format_pay_range_display(pay_range: tuple[float | None, float | None]) -> str:
+    """Texto de una paga por hora: rango completo o "Hasta $X" si solo hay tope."""
+    low, top = pay_range
+    if low is None:
+        return f"Hasta {format_currency(top)} USD/hora"
+    if low == top:
+        return f"{format_currency(low)} USD/hora"
+    return f"{format_currency(low)}–{format_currency(top)} USD/hora"
+
+
+def build_calculator_role_rows(
+    roles: list[dict[str, Any]], platform_by_id: dict[str, dict[str, Any]]
+) -> tuple[str, str]:
+    """Filas de la tabla de roles de la calculadora.
+
+    Devuelve (filas_con_paga, filas_sin_paga): los roles con paga por hora,
+    ordenados por tope descendente, con el mensual estimado a 10/20/40
+    h/semana calculado en el build; los roles sin paga van aparte, sin
+    ninguna cifra (nunca se inventa una paga). La paga por tarea nunca se
+    convierte a por hora: un rol con paga por tarea no tiene rango por hora
+    y cae en la lista sin paga.
+    """
+    paid_rows: list[str] = []
+    unpaid_rows: list[str] = []
+    paid = [r for r in roles if parse_pay_range(r.get("pay")) is not None]
+    paid.sort(key=lambda r: parse_pay_top(r.get("pay")) or 0.0, reverse=True)
+    for role in paid:
+        low, top = parse_pay_range(role["pay"])  # type: ignore[arg-type]
+        assert top is not None
+        monthly_cells = "".join(
+            f"<td>{format_currency(monthly)} USD/mes</td>"
+            if (monthly := compute_monthly_potential(top, hours)) is not None
+            else "<td>—</td>"
+            for hours in (10, 20, 40)
+        )
+        paid_rows.append(
+            "<tr>"
+            f"<td><a href=\"/empleos/#rol-{html.escape(role['id'], quote=True)}\">"
+            f"{html.escape(role['title'])}</a></td>"
+            f"<td>{html.escape(role['platform'])}</td>"
+            f"<td>{html.escape(DIFFICULTY_LABELS[role['difficulty']])}</td>"
+            f"<td>{html.escape(role['pay'])}</td>"
+            f"{monthly_cells}"
+            f"<td><a href=\"{html.escape(role_apply_url(role, platform_by_id.get(role['platform_id'])), quote=True)}\" "
+            f"target=\"_blank\" rel=\"noopener\">Aplicar</a></td>"
+            "</tr>"
+        )
+    unpaid = [r for r in roles if parse_pay_range(r.get("pay")) is None]
+    for role in unpaid:
+        note = f" — {html.escape(role['pay_note'])}" if role.get("pay_note") else ""
+        unpaid_rows.append(
+            "<li>"
+            f"<a href=\"/empleos/#rol-{html.escape(role['id'], quote=True)}\">"
+            f"{html.escape(role['title'])}</a> ({html.escape(role['platform'])}) — "
+            f"Paga no publicada{note}"
+            "</li>"
+        )
+    return "\n".join(paid_rows), "\n".join(unpaid_rows)
+
+
+def build_calculator_platform_rows(
+    platforms: list[dict[str, Any]],
+) -> tuple[str, str]:
+    """Filas de la tabla de plataformas de la calculadora.
+
+    Devuelve (filas_con_rango, filas_sin_rango): las plataformas con rango
+    por hora parseable, ordenadas por tope descendente, con mensual estimado
+    a 20 h/semana; las demás (paga por tarea, por proyecto o sin publicar)
+    van aparte con su texto original, sin convertir nada a por hora.
+    """
+    ranged_rows: list[str] = []
+    other_rows: list[str] = []
+    ranged = [p for p in platforms if parse_pay_range(p.get("pay_range")) is not None]
+    ranged.sort(key=lambda p: parse_pay_range(p["pay_range"])[1] or 0.0, reverse=True)  # type: ignore[index]
+    for platform in ranged:
+        low, top = parse_pay_range(platform["pay_range"])  # type: ignore[arg-type]
+        assert top is not None
+        monthly = compute_monthly_potential(top, 20)
+        low_display = format_currency(low) if low is not None else "—"
+        ranged_rows.append(
+            "<tr>"
+            f"<td><a href=\"/plataformas/{html.escape(platform['id'], quote=True)}\">"
+            f"{html.escape(platform['name'])}</a></td>"
+            f"<td>{html.escape(platform['pay_range'])}</td>"
+            f"<td>{low_display}</td>"
+            f"<td>{format_currency(top)}</td>"
+            f"<td>{format_currency(monthly)} USD/mes</td>"
+            f"<td><a href=\"/plataformas/{html.escape(platform['id'], quote=True)}\">Ver plataforma</a></td>"
+            "</tr>"
+        )
+    for platform in platforms:
+        if parse_pay_range(platform.get("pay_range")) is None:
+            other_rows.append(
+                "<li>"
+                f"<a href=\"/plataformas/{html.escape(platform['id'], quote=True)}\">"
+                f"{html.escape(platform['name'])}</a> — "
+                f"{html.escape(platform['pay_range'])}"
+                "</li>"
+            )
+    return "\n".join(ranged_rows), "\n".join(other_rows)
+
+
 def render_platform_card(
     template: str,
     platform: dict[str, Any],
@@ -1199,11 +1301,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     ' aria-current="location"' if active_nav == key else ""
                 ) for key, nav_path in (("inicio", "/"), ("empleos", "/empleos/"),
                                         ("plataformas", "/plataformas/"),
-                                        ("guias", "/guias/"))},
+                                        ("guias", "/guias/"),
+                                        ("calculadora", "/calculadora/"))},
                 "nav_inicio_class": "nav-link is-active" if active_nav == "inicio" else "nav-link",
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
                 "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
+                "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
             },
         )
         return render_template(
@@ -1545,6 +1649,48 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             og_image_width=str(post["image_width"] or 1200),
             og_image_height=str(post["image_height"] or 630),
         )
+
+    # 7. Calculadora de sueldo (/calculadora/index.html).
+    calc_tpl = load_template(TEMPLATES_DIR / "calculadora.html")
+    role_rows_html, unpaid_roles_html = build_calculator_role_rows(
+        open_roles, platform_by_id
+    )
+    platform_rows_html, other_platforms_html = build_calculator_platform_rows(
+        sorted_platforms
+    )
+    currency_codes = sorted(rates["rates"].keys())
+    currency_options_html = "\n".join(
+        f'<option value="{code}"{" selected" if code == "USD" else ""}>{code}</option>'
+        for code in ["USD"] + [c for c in currency_codes if c != "USD"]
+    )
+    calc_default_monthly = compute_monthly_potential(30, 20)
+    calc_content = render_template(
+        calc_tpl,
+        {
+            "roles_count": str(len([r for r in open_roles if parse_pay_range(r.get("pay")) is not None])),
+            "platforms_count": str(len([p for p in sorted_platforms if parse_pay_range(p.get("pay_range")) is not None])),
+            "currency_options_html": currency_options_html,
+            "default_monthly": format_currency(calc_default_monthly or 0),
+            "rate_date": format_date_es(rates["date"]),
+            "rate_source": html.escape(rates["source"]),
+            "role_rows_html": role_rows_html,
+            "unpaid_roles_html": unpaid_roles_html,
+            "platform_rows_html": platform_rows_html,
+            "other_platforms_html": other_platforms_html,
+        },
+    )
+    pages["calculadora/index.html"] = render_page(
+        page_title=f"Calculadora de sueldo: ¿cuánto ganarías entrenando IA? — {site['site_name']}",
+        meta_description=(
+            "Calcula cuánto ganarías entrenando IA: elige tu paga por hora y tus "
+            "horas por semana y ve el estimado mensual en USD y en tu moneda, con "
+            "roles y plataformas reales."
+        ),
+        canonical_path="/calculadora/",
+        content_html=calc_content,
+        active_nav="calculadora",
+    )
+    sitemap_paths.append("/calculadora/")
 
     for path, content in pages.items():
         if RAW_TOKEN_RE.search(content) or ESC_TOKEN_RE.search(content):

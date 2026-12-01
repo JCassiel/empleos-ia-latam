@@ -499,7 +499,87 @@
     panel.hidden = false;
   }
 
+  function initCalculator() {
+    const panel = document.querySelector("#calculator");
+    if (!panel) return;
+
+    let rates = null;
+    const ratesEl = document.querySelector("#rates-data");
+    if (ratesEl) {
+      try {
+        const data = JSON.parse(ratesEl.textContent);
+        rates = data && data.rates ? data.rates : null;
+      } catch (_) {
+        // Sin tasas no hay equivalente local, pero la calculadora en USD sigue.
+      }
+    }
+
+    const payInput = panel.querySelector("#calc-pay");
+    const hoursInput = panel.querySelector("#calc-hours");
+    const currencySelect = panel.querySelector("#calc-currency");
+    const payValue = panel.querySelector("#calc-pay-value");
+    const hoursValue = panel.querySelector("#calc-hours-value");
+    const monthlyUsd = panel.querySelector("#calc-monthly-usd");
+    const monthlyLocal = panel.querySelector("#calc-monthly-local");
+    const rolesLink = panel.querySelector("#calc-roles-link");
+
+    // La moneda local se autodetecta como en el resto del sitio
+    // (zona horaria + idioma); si no está en rates.json, queda USD.
+    const currency = detectVisitorCurrency();
+    if (currencySelect && currency && currency !== "USD") {
+      const option = currencySelect.querySelector('option[value="' + currency + '"]');
+      if (option) currencySelect.value = currency;
+    }
+
+    function formatUsd(amount) {
+      return "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount) + " USD";
+    }
+
+    function update() {
+      const pay = Number(payInput.value);
+      const hours = Number(hoursInput.value);
+      // Misma fórmula que compute_monthly_potential() en el build.
+      const monthly = Math.round(pay * hours * 4.33);
+      payValue.textContent = formatUsd(pay) + "/hora";
+      hoursValue.textContent = hours + " h/semana";
+      monthlyUsd.textContent = formatUsd(monthly) + "/mes";
+
+      let localText = "";
+      const code = currencySelect ? currencySelect.value : "USD";
+      if (rates && code && code !== "USD") {
+        const rate = Number(rates[code]);
+        if (Number.isFinite(rate) && rate > 0) {
+          const locale = navigator.language || "es-MX";
+          localText = "(≈ " + formatLocalAmount(monthly * rate, code, locale, 0) + "/mes)";
+        }
+      }
+      monthlyLocal.textContent = localText;
+
+      if (rolesLink) {
+        const minimo = pay >= 40 ? 40 : pay >= 15 ? 15 : 0;
+        rolesLink.href = minimo ? "/empleos/?minimo=" + minimo : "/empleos/";
+        rolesLink.textContent = minimo
+          ? "Ver roles desde $" + minimo + "/hora →"
+          : "Ver todos los roles →";
+      }
+    }
+
+    payInput.addEventListener("input", update);
+    hoursInput.addEventListener("input", update);
+    if (currencySelect) currencySelect.addEventListener("change", update);
+    for (const button of panel.querySelectorAll(".calc-shortcuts [data-pay]")) {
+      button.addEventListener("click", () => {
+        payInput.value = button.dataset.pay;
+        update();
+      });
+    }
+    update();
+  }
+
   initLocalCurrency();
+
+  const calculator = document.querySelector("#calculator");
+  if (calculator) initCalculator();
 
   const catalog = document.querySelector("#roles-filters");
   if (catalog) initCatalog(catalog);

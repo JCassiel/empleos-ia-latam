@@ -1,0 +1,112 @@
+<!-- src/templates/calculadora.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Calculadora de sueldo: ¿cuánto ganarías entrenando IA?</h1>
+    <p class="page-subtitle">Elige tu paga por hora y tus horas por semana y ve el estimado mensual en dólares y en tu moneda. Las cifras de las tablas salen de las vacantes reales que verificamos a diario.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-calculadora">
+  <div class="container">
+    <h2 id="titulo-calculadora" class="section-title">Tu estimación</h2>
+    <div id="calculator" class="calc-panel" data-default-pay="30" data-default-hours="20">
+      <div class="calc-field">
+        <label for="calc-pay">Paga por hora: <output id="calc-pay-value" for="calc-pay">$30 USD/hora</output></label>
+        <input type="range" id="calc-pay" min="6" max="150" step="1" value="30">
+        <div class="calc-shortcuts" role="group" aria-label="Atajos de paga">
+          <button type="button" class="chip" data-pay="8">Rol sencillo ~$8</button>
+          <button type="button" class="chip" data-pay="30">Medio ~$30</button>
+          <button type="button" class="chip" data-pay="80">Experto ~$80</button>
+        </div>
+      </div>
+      <div class="calc-field">
+        <label for="calc-hours">Horas por semana: <output id="calc-hours-value" for="calc-hours">20 h/semana</output></label>
+        <input type="range" id="calc-hours" min="5" max="40" step="1" value="20">
+      </div>
+      <div class="calc-field">
+        <label for="calc-currency">Moneda local</label>
+        <select id="calc-currency">
+{{{ currency_options_html }}}
+        </select>
+      </div>
+      <p class="calc-result" aria-live="polite">
+        <span class="calc-result-label">Hasta</span>
+        <strong id="calc-monthly-usd">{{ default_monthly }} USD/mes</strong>
+        <span id="calc-monthly-local"></span>
+      </p>
+      <p class="calc-rate-note">Tasa del {{ rate_date }}, fuente: {{ rate_source }}.</p>
+      <p class="calc-link"><a id="calc-roles-link" href="/empleos/?minimo=15">Ver roles desde $15/hora →</a></p>
+      <div class="calc-warning" role="note">
+        <p><strong>Estimado, no garantizado.</strong> Es una estimación bruta: la paga real depende del rol y de la plataforma. La mayoría de plataformas pagan por hora trabajada o por tarea, no hay sueldo fijo, y la disponibilidad de tareas varía.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-roles">
+  <div class="container">
+    <h2 id="titulo-roles" class="section-title">Compara roles reales</h2>
+    <p class="section-meta">{{ roles_count }} roles con paga publicada. El mensual es una estimación ("hasta") con el tope de la paga.</p>
+    <div class="table-scroll">
+      <table class="calc-table">
+        <thead>
+          <tr>
+            <th scope="col">Rol</th>
+            <th scope="col">Plataforma</th>
+            <th scope="col">Dificultad</th>
+            <th scope="col">Paga/hora</th>
+            <th scope="col">Hasta 10 h/sem</th>
+            <th scope="col">Hasta 20 h/sem</th>
+            <th scope="col">Hasta 40 h/sem</th>
+            <th scope="col">Aplicar</th>
+          </tr>
+        </thead>
+        <tbody>
+{{{ role_rows_html }}}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="calc-subheading">Paga no publicada</h3>
+    <p>Estos roles no tienen paga publicada, así que no llevan ninguna cifra:</p>
+    <ul class="calc-list">
+{{{ unpaid_roles_html }}}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-plataformas">
+  <div class="container">
+    <h2 id="titulo-plataformas" class="section-title">Compara plataformas</h2>
+    <p class="section-meta">{{ platforms_count }} plataformas con rango por hora. El mensual es una estimación ("hasta") a 20 h/semana con el tope del rango.</p>
+    <div class="table-scroll">
+      <table class="calc-table">
+        <thead>
+          <tr>
+            <th scope="col">Plataforma</th>
+            <th scope="col">Paga publicada</th>
+            <th scope="col">Mín.</th>
+            <th scope="col">Máx.</th>
+            <th scope="col">Hasta 20 h/sem</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+{{{ platform_rows_html }}}
+        </tbody>
+      </table>
+    </div>
+    <h3 class="calc-subheading">Paga por proyecto o sin publicar</h3>
+    <p>Estas plataformas no tienen un rango por hora publicado: pagan por proyecto, por tarea o según el rol. No las convertimos a por hora.</p>
+    <ul class="calc-list">
+{{{ other_platforms_html }}}
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-aclaracion">
+  <div class="container">
+    <h2 id="titulo-aclaracion" class="section-title">Una aclaración honesta</h2>
+    <p>Estos números salen de las vacantes publicadas que verificamos a diario. No son un salario garantizado: la mayoría de plataformas pagan por hora trabajada o por tarea, no hay sueldo fijo, y la disponibilidad de tareas varía. Antes de postular, revisa la publicación original en cada plataforma.</p>
+    <p><a href="/empleos/">Ver todos los roles →</a></p>
+  </div>
+</section>

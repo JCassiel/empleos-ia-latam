@@ -87,6 +87,83 @@ def test_validate_roles_acepta_paga_por_tarea_sin_convertir():
     assert not any("parseable" in e for e in errors)
 
 
+# --- Calculadora de sueldo (/calculadora/) ---
+
+
+def _platforms_by_id():
+    return {p["id"]: p for p in load("platforms.json")}
+
+
+def test_calculator_role_rows_doce_con_paga_y_dos_sin_paga():
+    roles = load("roles.json")
+    paid_html, unpaid_html = B.build_calculator_role_rows(roles, _platforms_by_id())
+    assert paid_html.count("<tr>") == 12
+    assert unpaid_html.count("<li>") == 2
+    assert "Spanish Language Evaluator" in unpaid_html
+    assert "AI Training Contributor" in unpaid_html
+    # Sin paga no hay ninguna cifra mensual.
+    assert "USD/mes" not in unpaid_html
+
+
+def test_calculator_role_rows_mensual_coincide_con_compute_monthly_potential():
+    roles = load("roles.json")
+    paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
+    # Tope $120/hora a 40 h/semana: 120 * 40 * 4.33 = 20,784.
+    assert "$20,784 USD/mes" in paid_html
+    # Tope $6/hora a 10 h/semana: 6 * 10 * 4.33 = 260.
+    assert "$260 USD/mes" in paid_html
+    # Ordenados por tope descendente: el primer rol es de tope $120.
+    first_row = paid_html.split("<tr>")[1]
+    assert "$120/hora" in first_row or "$80–120/hora" in first_row
+
+
+def test_calculator_role_rows_aplicar_usa_referido_del_rol():
+    roles = load("roles.json")
+    paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
+    # El rol de micro1 tiene referral_url propio: el botón Aplicar lo usa.
+    assert "jobs.micro1.ai/post/909317e2-a084-453a-8e79-9670d891b1cd?referralCode=" in paid_html
+
+
+def test_calculator_role_rows_paga_por_tarea_no_se_convierte():
+    roles = load("roles.json")
+    task_role = copy.deepcopy(roles[0])
+    task_role.update({"id": "sme-task-creator-dataforce", "title": "SME Task Creator",
+                      "platform": "DataForce", "platform_id": "dataforce",
+                      "pay": "$54/tarea", "pay_note": None, "difficulty": "media"})
+    paid_html, unpaid_html = B.build_calculator_role_rows([task_role], _platforms_by_id())
+    assert paid_html == ""
+    assert "SME Task Creator" in unpaid_html
+    assert "USD/mes" not in unpaid_html
+
+
+def test_calculator_platform_rows_diecinueve_con_rango_y_cinco_sin_rango():
+    platforms = load("platforms.json")
+    ranged_html, other_html = B.build_calculator_platform_rows(platforms)
+    assert ranged_html.count("<tr>") == 19
+    assert other_html.count("<li>") == 5
+    # DataForce paga por tarea: va aparte con su texto original, sin convertir.
+    assert "DataForce" in other_html
+    assert "$54/tarea" in other_html
+    # Ordenadas por tope descendente: Mercor ($150) va primera.
+    assert ranged_html.split("<tr>")[1].startswith("<td><a href=\"/plataformas/mercor\">Mercor</a></td>")
+
+
+def test_build_site_genera_calculadora(tmp_path):
+    B.build_site(tmp_path)
+    calc = (tmp_path / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert "Calculadora de sueldo" in calc
+    # Aviso visible, junto al resultado.
+    assert "Estimado, no garantizado." in calc
+    # 19 opciones de moneda: USD + las 18 de rates.json.
+    assert calc.count("<option value=") == 19
+    # Resultado por defecto (30 USD/hora, 20 h/semana) precalculado en el build.
+    assert "$2,598 USD/mes" in calc
+    # Las filas enlazan al rol en /empleos/ y a aplicar.
+    assert "/empleos/#rol-spanish-bilingual-expert-mexico-micro1" in calc
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/calculadora/</loc>" in sitemap
+
+
 def test_format_currency():
     assert B.format_currency(11908) == "$11,908"
     assert B.format_currency(110.5) == "$110.50"

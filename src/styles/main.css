@@ -1122,3 +1122,77 @@ input[type="email"], input[type="search"] {
   font-size: 1.35rem;
   color: var(--navy-950);
 }
+
+/* Calculadora de sueldo (/calculadora/) */
+.calc-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.calc-field label {
+  display: block;
+  font-weight: 600;
+  color: var(--navy-950);
+  margin-bottom: 0.5rem;
+}
+.calc-field output { font-weight: 700; }
+.calc-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--navy-700);
+}
+.calc-field select {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--white);
+  font: inherit;
+}
+.calc-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.calc-result {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--navy-950);
+}
+.calc-result-label { font-size: 1rem; color: var(--text-muted); }
+.calc-rate-note, .calc-link { margin: 0; color: var(--text-muted); }
+.calc-warning {
+  background: var(--amber-100);
+  border: 1px solid var(--amber-500);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+}
+.calc-warning p { margin: 0; }
+.calc-subheading {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--navy-900);
+}
+.calc-list { margin: 0 0 1rem; padding-left: 1.4rem; }
+.calc-list li { margin-bottom: 0.35rem; }
+.table-scroll { overflow-x: auto; }
+.calc-table {
+  width: 100%;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.calc-table th, .calc-table td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.calc-table th {
+  background-color: var(--navy-50);
+  color: var(--navy-950);
+}
+.calc-table td:first-child { white-space: normal; }
