@@ -85,6 +85,7 @@ def test_load_posts_reales():
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
         "como-es-la-entrevista-de-alignerr",
+        "cuanto-tarda-cada-plataforma-en-responder",
     }
     # El post 7 (perfil) sigue siendo borrador (draft: true): no se publica.
     assert "como-armar-tu-perfil-para-que-te-seleccionen" not in {p["slug"] for p in posts}
@@ -282,5 +283,5 @@ def test_build_site_incluye_blog(tmp_path):
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
-    assert "6 guías" in out
-    assert "2 borradores" in out
+    assert "7 guías" in out
+    assert "1 borrador" in out

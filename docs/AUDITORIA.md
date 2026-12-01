@@ -315,3 +315,8 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
 - Discrepancia detectada por el coordinador (sin corregir aún):
   platforms.json dice Mercor "$40–150/hora" pero ningún rol del sitio
   pasa de $120/hora — no citar $150 en contenido hasta verificarlo.
+- Post 8 publicado 1 dic 2026 (despliegue `92ad0095`, 42 páginas, 7 guías
+  publicadas + 1 borrador): "Cuánto tarda cada plataforma en responder
+  (y qué hacer mientras)" (aprobado por Cassiel el mismo día). Verificado
+  en vivo: 200, título correcto, sitemap con 8 entradas /guias/.
+  Sitemap reenviado en Search Console.

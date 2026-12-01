@@ -2,11 +2,10 @@
 title: "Cuánto tarda cada plataforma en responder (y qué hacer mientras)"
 slug: "cuanto-tarda-cada-plataforma-en-responder"
 description: "Los tiempos reales de respuesta de Mercor, micro1 y Alignerr, qué hacer mientras esperas y cuándo seguir adelante sin quedarte esperando una sola plataforma."
-date: 2026-12-07
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["tiempos", "postular", "guía"]
-draft: true
 image: "cuanto-tarda-cada-plataforma-en-responder.jpg"
 image_alt: "Reloj de arena sobre un escritorio, símbolo de la espera tras postular a un trabajo"
 image_credit: "Fernando Capetillo / Pexels"
