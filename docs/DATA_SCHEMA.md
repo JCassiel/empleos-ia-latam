@@ -8,11 +8,11 @@ marca explícitamente, nunca se inventa.
 
 ```json
 {
-  "site_name": "Empleos IA LATAM",
+  "site_name": "TrabajaIA",
   "tagline": "Trabajos de entrenamiento de IA para Latinoamérica",
   "h1": "Trabajos de entrenamiento de IA para Latinoamérica",
   "subtitle": "Roles remotos de entrenamiento y evaluación de IA, verificados como elegibles desde México y Latinoamérica, con paga transparente.",
-  "domain": "empleos.cassielrom.com",
+  "domain": "trabajaia.com",
   "language": "es-MX",
   "contact_email": "cassiel.rom@gmail.com",
   "updated_note": "Revisado a diario. La paga y la elegibilidad se verifican contra la publicación original."
@@ -80,7 +80,8 @@ Array de objetos. Un objeto por rol abierto y verificado.
   "published": "2026-11-30",
   "closes": "2027-01-29",
   "type": "Evaluación en español",
-  "difficulty": "directo",
+  "difficulty": "sencilla",
+  "hours_per_week": null,
   "summary": "Evaluar contenido generado por IA en español, detectar desviaciones y alucinaciones, dar feedback estructurado.",
   "first_seen": "2026-12-01",
   "source": "Revisión diaria de vacantes 2026-12-01",
@@ -108,6 +109,39 @@ Array de objetos. Un objeto por rol abierto y verificado.
 | `first_seen` | string (AAAA-MM-DD) | sí | Cuándo se verificó por primera vez |
 | `source` | string | sí | De dónde salió (p. ej. `"Revisión diaria 2026-12-01"`) |
 | `status` | string | sí | `"open"`; al cerrar se cambia a `"closed"` (el build no muestra cerrados) |
+
+## `data/rates.json` — tasas de cambio diarias
+
+Objeto JSON con las tasas de cambio respecto al dólar estadounidense
+(USD), usadas en el cliente (`main.js`) para mostrar el equivalente en
+moneda local junto a las cifras en USD. Se actualiza una vez al día desde
+`scripts/sync_vacancies.py` usando la API pública sin llave
+https://open.er-api.com/v6/latest/USD.
+
+```json
+{
+  "base": "USD",
+  "date": "2026-12-01",
+  "source": "ExchangeRate-API (open.er-api.com)",
+  "rates": {
+    "MXN": 19.66,
+    "BRL": 6.02,
+    "COP": 4420.0,
+    "ARS": 1012.5,
+    "CLP": 977.0,
+    "PEN": 3.76,
+    "EUR": 0.95,
+    "INR": 84.55
+  }
+}
+```
+
+| Campo | Tipo | Requerido | Notas |
+|---|---|---|---|
+| `base` | string | sí | Siempre `"USD"` |
+| `date` | string (AAAA-MM-DD) | sí | Fecha real de publicación de las tasas (nunca se inventa si falla la descarga) |
+| `source` | string | sí | Nombre de la API o fuente de las tasas |
+| `rates` | objeto | sí | Mapa código ISO-4217 (3 letras mayúsculas) → número positivo. Monedas obligatorias: MXN, BRL, COP, ARS, CLP, PEN, EUR, INR. |
 
 ## Reglas generales
 

@@ -11,9 +11,10 @@ python3 scripts/build.py --check  # solo valida datos y plantillas, no escribe
 # desplegar site/ a Cloudflare Pages (ver "Despliegue" abajo)
 ```
 
-El build falla si falta un campo requerido o si un `platform_id` de un rol
-no existe en `platforms.json`. Eso es intencional: mejor fallar que publicar
-datos rotos.
+El build falla si falta un campo requerido, si un `platform_id` de un rol
+no existe en `platforms.json` o si `data/rates.json` es inválido (falta la
+fecha, alguna tasa no es positiva o falta alguna moneda obligatoria como
+MXN). Eso es intencional: mejor fallar que publicar datos rotos.
 
 ## Actualización diaria (automática, conectada 1 dic 2026)
 
@@ -22,6 +23,12 @@ datos rotos.
    de búsqueda de empleo.
 2. Al final de esa misma revisión, el cron ejecuta
    `python3 scripts/sync_vacancies.py`, que hace todo solo:
+   - **Tasas de cambio:** descarga las tasas diarias desde
+     `https://open.er-api.com/v6/latest/USD` (API pública sin llave) y
+     actualiza `data/rates.json` una vez al día con la fecha real que
+     devuelve la API. Si la descarga falla (error de red, timeout o
+     respuesta inválida), conserva `data/rates.json` del día anterior con
+     su fecha original y lo anota en el log sin detener la sincronización.
    - Lee `seen_vacancies.json` y aplica las reglas de publicación
      (solo ALERTADO / applied / lista base; nunca EXCLUDED, below floor,
      URLs índice, plataformas que no están en `platforms.json`).
@@ -29,7 +36,8 @@ datos rotos.
      `ingest.py --add-only` (nunca cierra roles: la ausencia en la revisión
      no significa que el rol cerró).
    - Reconstruye el sitio, lo despliega a Cloudflare Pages y hace
-     commit+push a GitHub — solo si hubo roles nuevos.
+     commit+push a GitHub — solo si hubo roles nuevos o tasas actualizadas
+     (si el build falla, revierte los archivos modificados en `data/`).
    - Escribe su log en `hidden_files/sync-log-YYYY-MM-DD.md` (workspace de
      la meta). Si no hay nada nuevo, no toca nada.
 3. Si el script falla, se anota en el run-log y se le avisa a Cassiel solo
@@ -80,7 +88,9 @@ datos rotos.
   (cache-busting desde el 1 dic 2026: la URL lleva los primeros 8 hex del
   sha256 del archivo, así cada despliegue con CSS/JS distinto usa una URL
   distinta y el navegador no sirve la versión cacheada; el hash se lee en
-  el HTML servido). **Usar las URLs limpias
+  el HTML servido); bloque `<script type="application/json"
+  id="rates-data">` presente en el HTML con la fecha y tasas vigentes.
+  **Usar las URLs limpias
   (`/plataformas/mercor`, `/categorias/<slug>`): Pages responde 308 a
   cualquier URL `.html` y la redirige a la limpia.** La URL del despliegue
   (`https://<id>.empleos-ia-latam.pages.dev`) es la referencia autoritativa:

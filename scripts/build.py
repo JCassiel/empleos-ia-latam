@@ -42,6 +42,7 @@ HERO_FILE = ASSETS_DIR / "hero.webp"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+CURRENCY_CODE_RE = re.compile(r"^[A-Z]{3}$")
 # Detecta únicamente una tarifa fija por hora (p. ej. "$35/hora", "$40.50/hora").
 SINGLE_HOURLY_PAY_RE = re.compile(r"^\$\s*(\d+(?:\.\d{1,2})?)\s*/\s*hora$", re.IGNORECASE)
 NUMBER_RE = re.compile(r"\d+(?:,\d{3})*(?:\.\d+)?")
@@ -50,6 +51,7 @@ RAW_TOKEN_RE = re.compile(r"\{\{\{\s*([a-zA-Z0-9_]+)\s*\}\}\}")
 ESC_TOKEN_RE = re.compile(r"\{\{\s*([a-zA-Z0-9_]+)\s*\}\}")
 
 VALID_DIFFICULTIES = ("sencilla", "media", "alta")
+REQUIRED_CURRENCIES = ("MXN", "BRL", "COP", "ARS", "CLP", "PEN", "EUR", "INR")
 DIFFICULTY_LABELS = {
     "sencilla": "Sencilla",
     "media": "Media",
@@ -201,6 +203,31 @@ def validate_site(site: Any) -> list[str]:
         if val is not None and not isinstance(val, str):
             errors.append(f"site.json: '{opt_field}' debe ser texto o null.")
 
+    return errors
+
+
+def validate_rates(rates: Any) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(rates, dict):
+        return ["data/rates.json debe ser un objeto JSON."]
+    if rates.get("base") != "USD":
+        errors.append("data/rates.json: 'base' debe ser \"USD\".")
+    if not is_valid_date(rates.get("date")):
+        errors.append("data/rates.json: 'date' debe ser una fecha válida (AAAA-MM-DD).")
+    if not is_non_empty_str(rates.get("source")):
+        errors.append("data/rates.json: falta el campo requerido 'source' o está vacío.")
+    rates_map = rates.get("rates")
+    if not isinstance(rates_map, dict) or not rates_map:
+        errors.append("data/rates.json: 'rates' debe ser un objeto no vacío.")
+        return errors
+    for code in REQUIRED_CURRENCIES:
+        if code not in rates_map:
+            errors.append(f"data/rates.json: falta la moneda obligatoria '{code}' en 'rates'.")
+    for code, value in rates_map.items():
+        if not CURRENCY_CODE_RE.match(code):
+            errors.append(f"data/rates.json: código de moneda inválido '{code}'.")
+        elif not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
+            errors.append(f"data/rates.json: la tasa de '{code}' debe ser un número positivo.")
     return errors
 
 
@@ -490,6 +517,7 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
             "location": role["location"],
             "has_pay": filter_data["hasPay"],
             "pay_top": filter_data["payTop"],
+            "monthly_usd": str(monthly) if monthly is not None else "",
             "description": filter_data["description"],
             "pay_display": pay_display,
             "pay_class": pay_class,
@@ -634,9 +662,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     site = load_json(DATA_DIR / "site.json")
     platforms = load_json(DATA_DIR / "platforms.json")
     roles = load_json(DATA_DIR / "roles.json")
+    rates = load_json(DATA_DIR / "rates.json")
 
     errors: list[str] = []
     errors.extend(validate_site(site))
+    errors.extend(validate_rates(rates))
     platform_errors, platform_ids = validate_platforms(platforms)
     errors.extend(platform_errors)
     errors.extend(validate_roles(roles, platform_ids))
@@ -692,6 +722,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     catalog_json = json.dumps(
         [role_filter_data(role) for role in open_roles], ensure_ascii=False, separators=(",", ":")
     ).replace("<", r"\u003c")
+    rates_json = json.dumps(rates, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
 
     # Cargar plantillas.
     base_tpl = load_template(TEMPLATES_DIR / "base.html")
@@ -776,6 +807,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
                 "css_version": css_version,
                 "js_version": js_version,
+                "rates_json": rates_json,
                 "site_name": site["site_name"],
                 "header_html": header_html,
                 "content_html": content_html,
@@ -1022,8 +1054,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     if check_only:
         print(
             f"Validación correcta: {len(open_roles)} roles abiertos, "
-            f"{len(active_platforms)} plataformas activas, "
-            f"{len(pages)} páginas listas para generar."
+            f"{len(active_platforms)} plataformas activas, tasas del {rates['date']} "
+            f"({len(rates['rates'])} monedas), {len(pages)} páginas listas para generar."
         )
         return
 

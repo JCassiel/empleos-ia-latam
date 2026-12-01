@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Sincronización diaria: revisión de vacantes -> sitio Empleos IA LATAM.
+"""Sincronización diaria: revisión de vacantes + tasas de cambio -> sitio Empleos IA LATAM.
 
 Lee workspace/goals/ai-training-job-search-and-linkedin-networking-plan/
 hidden_files/seen_vacancies.json (lo que la revisión diaria ya verificó
-para Cassiel), filtra los roles publicables, agrega los nuevos a
-data/roles.json con ingest.py --add-only, reconstruye el sitio, lo
+para Cassiel), descarga las tasas de cambio diarias desde open.er-api.com
+(sin llave) a data/rates.json, filtra los roles publicables, agrega los
+nuevos a data/roles.json con ingest.py --add-only, reconstruye el sitio, lo
 despliega a Cloudflare Pages y hace commit+push a GitHub. Solo actúa
-cuando hay roles nuevos; si no hay nada, no toca nada.
+cuando hay roles nuevos o tasas actualizadas; si no hay nada, no toca nada.
 
 Reglas de publicación (conservadoras: ante la duda, no se publica y se
 anota el motivo en el log):
@@ -29,6 +30,10 @@ anota el motivo en el log):
   agregarla después con su homepage verificada).
 - Nunca se cierran roles: la ausencia en la revisión no significa que el
   rol cerró (la revisión no re-verifica los roles viejos).
+- Tasas: se descargan las tasas diarias desde open.er-api.com (sin llave)
+  a data/rates.json una vez al día, con la fecha real que devuelve la API.
+  Si la descarga falla, se conserva el archivo del día anterior con su
+  fecha original (nunca se inventa una fecha).
 
 Uso:
   python3 scripts/sync_vacancies.py [--dry-run]
@@ -37,13 +42,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.error import URLError
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.request import Request, urlopen
 
 REPO_DIR = Path(__file__).resolve().parent.parent
 SEEN_PATH = (
@@ -66,6 +77,31 @@ DEPLOY_SCRIPT = (
 PROJECT = "empleos-ia-latam"
 PAY_FLOOR_HOURLY = 10
 PAY_FLOOR_EASY_HOURLY = 6  # Roles sencillos pueden publicarse desde $6/hora.
+RATES_PATH = REPO_DIR / "data" / "rates.json"
+RATES_API_URL = "https://open.er-api.com/v6/latest/USD"
+RATES_SOURCE_NAME = "ExchangeRate-API (open.er-api.com)"
+RATES_TIMEOUT_SECONDS = 15
+REQUIRED_CURRENCIES = ("MXN", "BRL", "COP", "ARS", "CLP", "PEN", "EUR", "INR")
+TRACKED_CURRENCIES = (
+    "ARS",
+    "BOB",
+    "BRL",
+    "CAD",
+    "CLP",
+    "COP",
+    "CRC",
+    "DOP",
+    "EUR",
+    "GBP",
+    "GTQ",
+    "HNL",
+    "INR",
+    "MXN",
+    "NIO",
+    "PEN",
+    "PYG",
+    "UYU",
+)
 
 # Motivos duros de exclusión (en status o nota). "EXCLUDED - below floor" ya
 # NO es motivo duro: con la regla laxa (1 dic 2026, Cassiel: los roles
@@ -128,6 +164,82 @@ def clean_url(url: str) -> str:
     parsed = urlparse(url)
     kept = [(k, v) for k, v in parse_qsl(parsed.query) if not k.startswith("utm_")]
     return urlunparse(parsed._replace(query=urlencode(kept)))
+
+
+def fetch_daily_rates() -> dict:
+    req = Request(
+        RATES_API_URL,
+        headers={"User-Agent": "EmpleosIALATAM/1.0 (+https://trabajaia.com)"},
+    )
+    with urlopen(req, timeout=RATES_TIMEOUT_SECONDS) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+    if payload.get("result") != "success":
+        raise ValueError(f"La API de tasas no devolvió success: {payload.get('result')}")
+    if payload.get("base_code") != "USD":
+        raise ValueError(f"La API de tasas no devolvió base USD: {payload.get('base_code')}")
+    rate_date = None
+    if payload.get("time_last_update_utc"):
+        rate_date = parsedate_to_datetime(payload["time_last_update_utc"]).astimezone(timezone.utc).date().isoformat()
+    elif payload.get("time_last_update_unix"):
+        rate_date = datetime.fromtimestamp(payload["time_last_update_unix"], tz=timezone.utc).date().isoformat()
+    if not rate_date:
+        raise ValueError("La API de tasas no devolvió fecha de actualización.")
+    raw_rates = payload.get("rates")
+    if not isinstance(raw_rates, dict):
+        raise ValueError("La API de tasas no devolvió un objeto 'rates'.")
+    filtered: dict[str, float] = {}
+    for code in TRACKED_CURRENCIES:
+        val = raw_rates.get(code)
+        if isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val) and val > 0:
+            filtered[code] = round(float(val), 4)
+    missing = [code for code in REQUIRED_CURRENCIES if code not in filtered]
+    if missing:
+        raise ValueError(f"Faltan monedas obligatorias en la respuesta: {', '.join(missing)}")
+    return {"base": "USD", "date": rate_date, "source": RATES_SOURCE_NAME, "rates": filtered}
+
+
+def write_json_atomic(path: Path, data: dict) -> None:
+    text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=".rates-tmp-", suffix=".json")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+        os.replace(tmp_name, path)
+    except Exception:
+        Path(tmp_name).unlink(missing_ok=True)
+        raise
+
+
+def update_rates(today: str, dry_run: bool = False) -> tuple[bool, str]:
+    """Actualiza data/rates.json una vez al día. Si la descarga falla, conserva el archivo previo con su fecha real."""
+    existing = None
+    prev_date = None
+    if RATES_PATH.is_file():
+        try:
+            existing = json.loads(RATES_PATH.read_text(encoding="utf-8"))
+            prev_date = existing.get("date")
+        except (OSError, json.JSONDecodeError):
+            existing = None
+            prev_date = None
+    if prev_date == today:
+        return False, f"sin cambios (data/rates.json ya tiene fecha {today})"
+    kept = f"se conservan las tasas del {prev_date}" if prev_date else "no hay archivo previo"
+    try:
+        fresh = fetch_daily_rates()
+    except (URLError, TimeoutError, OSError, json.JSONDecodeError, ValueError, KeyError) as exc:
+        return False, f"error al descargar tasas ({exc}); {kept}"
+    if existing == fresh:
+        return False, f"sin cambios (tasas vigentes del {fresh['date']})"
+    if dry_run:
+        return True, (
+            f"[simulación] actualizaría data/rates.json a fecha {fresh['date']}: "
+            f"(1 USD = {fresh['rates']['MXN']} MXN)"
+        )
+    write_json_atomic(RATES_PATH, fresh)
+    return True, (
+        f"actualizadas a fecha {fresh['date']} "
+        f"(1 USD = {fresh['rates']['MXN']} MXN, {len(fresh['rates'])} monedas)"
+    )
 
 
 def parse_pay(raw: str) -> tuple[str | None, str | None, float | None]:
@@ -303,6 +415,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     today = date.today().isoformat()
+    rates_updated, rates_msg = update_rates(today=today, dry_run=args.dry_run)
+    print(f"Tasas de cambio: {rates_msg}")
     seen = json.loads(SEEN_PATH.read_text(encoding="utf-8"))
     seen_roles = seen["roles"] if isinstance(seen, dict) else seen
     platforms = json.loads((REPO_DIR / "data" / "platforms.json").read_text(encoding="utf-8"))
@@ -336,6 +450,7 @@ def main(argv: list[str] | None = None) -> int:
     log_lines = [
         f"# Sync {today}",
         "",
+        f"- Tasas de cambio: {rates_msg}",
         f"- Roles revisados: {len(seen_roles)}",
         f"- Nuevos para el sitio: {len(new_roles)}",
         "",
@@ -343,8 +458,8 @@ def main(argv: list[str] | None = None) -> int:
         "",
     ] + [f"- {d}" for d in decisions] + [""]
 
-    if not new_roles:
-        print("Sin roles nuevos: no se toca nada.")
+    if not new_roles and not rates_updated:
+        print("Sin roles nuevos ni tasas nuevas: no se toca nada.")
         log_lines += ["- Sin cambios: no se hizo ingest, build ni deploy.", ""]
         if not args.dry_run:
             (LOG_DIR / f"sync-log-{today}.md").write_text(
@@ -356,24 +471,30 @@ def main(argv: list[str] | None = None) -> int:
         print("[simulación] No se escribe nada.")
         return 0
 
+    modified_files: list[str] = []
+    if rates_updated:
+        modified_files.append("data/rates.json")
     tmp_input = REPO_DIR / "site" / ".sync-input.json"
-    tmp_input.parent.mkdir(exist_ok=True)
-    tmp_input.write_text(
-        json.dumps(new_roles, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
     try:
-        ing = run([sys.executable, "scripts/ingest.py", str(tmp_input), "--add-only"])
-        print(ing.stdout, end="")
-        if ing.returncode != 0:
-            print(ing.stderr, file=sys.stderr)
-            return 1
-        log_lines.append(f"- Ingest: {ing.stdout.strip()}")
+        if new_roles:
+            tmp_input.parent.mkdir(exist_ok=True)
+            tmp_input.write_text(
+                json.dumps(new_roles, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+            ing = run([sys.executable, "scripts/ingest.py", str(tmp_input), "--add-only"])
+            print(ing.stdout, end="")
+            if ing.returncode != 0:
+                print(ing.stderr, file=sys.stderr)
+                return 1
+            modified_files.append("data/roles.json")
+            log_lines.append(f"- Ingest: {ing.stdout.strip()}")
         check = run([sys.executable, "scripts/build.py", "--check"])
         print(check.stdout, end="")
         if check.returncode != 0:
             print(check.stderr, file=sys.stderr)
-            run(["git", "checkout", "--", "data/roles.json"])
-            print("Build --check falló: roles.json restaurado.")
+            if modified_files:
+                run(["git", "checkout", "--", *modified_files])
+                print(f"Build --check falló: restaurados {', '.join(modified_files)}.")
             return 1
         run([sys.executable, "scripts/build.py"])
         site = json.loads((REPO_DIR / "data" / "site.json").read_text(encoding="utf-8"))
@@ -389,8 +510,17 @@ def main(argv: list[str] | None = None) -> int:
             print(dep.stderr, file=sys.stderr)
             return 1
         log_lines.append("- Deploy: OK (Cloudflare Pages)")
-        commit_msg = f"datos: {len(new_roles)} roles nuevos de la revisión diaria ({today})"
-        run(["git", "add", "data/roles.json"])
+        if new_roles and rates_updated:
+            commit_msg = f"datos: {len(new_roles)} roles nuevos y tasas de cambio ({today})"
+        elif new_roles:
+            commit_msg = f"datos: {len(new_roles)} roles nuevos de la revisión diaria ({today})"
+        else:
+            commit_msg = f"datos: actualiza tasas de cambio ({today})"
+        add = run(["git", "add", *modified_files])
+        print(add.stdout, end="")
+        if add.returncode != 0:
+            print(add.stderr, file=sys.stderr)
+            return 1
         com = run(["git", "commit", "-m", commit_msg])
         print(com.stdout, end="")
         if com.returncode != 0:
@@ -407,7 +537,7 @@ def main(argv: list[str] | None = None) -> int:
 
     log_lines.append("")
     (LOG_DIR / f"sync-log-{today}.md").write_text("\n".join(log_lines), encoding="utf-8")
-    print(f"Sincronización completa: {len(new_roles)} roles nuevos publicados.")
+    print(f"Sincronización completa ({commit_msg}).")
     return 0
 
 

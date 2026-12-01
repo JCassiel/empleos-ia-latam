@@ -15,6 +15,318 @@
   };
   const fold = text => (text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
+  // Mapa de zonas horarias IANA a moneda local (sin IP ni backend).
+  const TIMEZONE_TO_CURRENCY = {
+    // México
+    "America/Mexico_City": "MXN",
+    "America/Cancun": "MXN",
+    "America/Merida": "MXN",
+    "America/Monterrey": "MXN",
+    "America/Matamoros": "MXN",
+    "America/Mazatlan": "MXN",
+    "America/Chihuahua": "MXN",
+    "America/Ojinaga": "MXN",
+    "America/Hermosillo": "MXN",
+    "America/Tijuana": "MXN",
+    "America/Bahia_Banderas": "MXN",
+    "America/Ciudad_Juarez": "MXN",
+    "Mexico/General": "MXN",
+    "Mexico/BajaNorte": "MXN",
+    "Mexico/BajaSur": "MXN",
+    // Brasil
+    "America/Sao_Paulo": "BRL",
+    "America/Fortaleza": "BRL",
+    "America/Recife": "BRL",
+    "America/Bahia": "BRL",
+    "America/Belem": "BRL",
+    "America/Manaus": "BRL",
+    "America/Cuiaba": "BRL",
+    "America/Campo_Grande": "BRL",
+    "America/Porto_Velho": "BRL",
+    "America/Rio_Branco": "BRL",
+    "America/Maceio": "BRL",
+    "America/Araguaina": "BRL",
+    "America/Santarem": "BRL",
+    "America/Boa_Vista": "BRL",
+    "America/Noronha": "BRL",
+    "Brazil/East": "BRL",
+    // Colombia
+    "America/Bogota": "COP",
+    // Argentina
+    "America/Argentina/Buenos_Aires": "ARS",
+    "America/Argentina/Cordoba": "ARS",
+    "America/Argentina/Salta": "ARS",
+    "America/Argentina/Jujuy": "ARS",
+    "America/Argentina/Tucuman": "ARS",
+    "America/Argentina/Catamarca": "ARS",
+    "America/Argentina/La_Rioja": "ARS",
+    "America/Argentina/San_Juan": "ARS",
+    "America/Argentina/Mendoza": "ARS",
+    "America/Argentina/San_Luis": "ARS",
+    "America/Argentina/Rio_Gallegos": "ARS",
+    "America/Argentina/Ushuaia": "ARS",
+    "America/Buenos_Aires": "ARS",
+    "America/Cordoba": "ARS",
+    "America/Mendoza": "ARS",
+    // Chile
+    "America/Santiago": "CLP",
+    "America/Punta_Arenas": "CLP",
+    "Pacific/Easter": "CLP",
+    "Chile/Continental": "CLP",
+    // Perú
+    "America/Lima": "PEN",
+    // Resto de LATAM
+    "America/Montevideo": "UYU",
+    "America/Santo_Domingo": "DOP",
+    "America/Costa_Rica": "CRC",
+    "America/Guatemala": "GTQ",
+    "America/La_Paz": "BOB",
+    "America/Asuncion": "PYG",
+    "America/Tegucigalpa": "HNL",
+    "America/Managua": "NIO",
+    // Países dolarizados / EE. UU.
+    "America/Guayaquil": "USD",
+    "America/El_Salvador": "USD",
+    "America/Panama": "USD",
+    "America/Puerto_Rico": "USD",
+    "America/New_York": "USD",
+    "America/Chicago": "USD",
+    "America/Denver": "USD",
+    "America/Los_Angeles": "USD",
+    "America/Phoenix": "USD",
+    "America/Anchorage": "USD",
+    "Pacific/Honolulu": "USD",
+    // Canadá y Reino Unido
+    "America/Toronto": "CAD",
+    "America/Vancouver": "CAD",
+    "America/Montreal": "CAD",
+    "America/Edmonton": "CAD",
+    "America/Winnipeg": "CAD",
+    "America/Halifax": "CAD",
+    "Europe/London": "GBP",
+    // Eurozona
+    "Europe/Madrid": "EUR",
+    "Atlantic/Canary": "EUR",
+    "Europe/Paris": "EUR",
+    "Europe/Berlin": "EUR",
+    "Europe/Rome": "EUR",
+    "Europe/Lisbon": "EUR",
+    "Europe/Amsterdam": "EUR",
+    "Europe/Brussels": "EUR",
+    "Europe/Vienna": "EUR",
+    "Europe/Dublin": "EUR",
+    "Europe/Helsinki": "EUR",
+    "Europe/Athens": "EUR",
+    // India
+    "Asia/Kolkata": "INR",
+    "Asia/Calcutta": "INR"
+  };
+  const REGION_TO_CURRENCY = {
+    MX: "MXN",
+    BR: "BRL",
+    CO: "COP",
+    AR: "ARS",
+    CL: "CLP",
+    PE: "PEN",
+    UY: "UYU",
+    DO: "DOP",
+    CR: "CRC",
+    GT: "GTQ",
+    BO: "BOB",
+    PY: "PYG",
+    HN: "HNL",
+    NI: "NIO",
+    IN: "INR",
+    ES: "EUR",
+    FR: "EUR",
+    DE: "EUR",
+    IT: "EUR",
+    PT: "EUR",
+    NL: "EUR",
+    BE: "EUR",
+    AT: "EUR",
+    IE: "EUR",
+    FI: "EUR",
+    GR: "EUR",
+    GB: "GBP",
+    CA: "CAD",
+    US: "USD",
+    EC: "USD",
+    SV: "USD",
+    PA: "USD",
+    PR: "USD"
+  };
+  const CURRENCY_SYMBOLS = {
+    MXN: "$",
+    ARS: "$",
+    CLP: "$",
+    COP: "$",
+    UYU: "$",
+    DOP: "$",
+    CAD: "$",
+    BRL: "R$",
+    PEN: "S/",
+    EUR: "€",
+    INR: "₹",
+    GBP: "£",
+    CRC: "₡",
+    GTQ: "Q",
+    BOB: "Bs ",
+    PYG: "₲",
+    HNL: "L ",
+    NIO: "C$"
+  };
+  const SHORT_MONTHS_ES = [
+    "ene", "feb", "mar", "abr", "may", "jun",
+    "jul", "ago", "sep", "oct", "nov", "dic"
+  ];
+
+  function detectVisitorCurrency() {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (tz && Object.hasOwn(TIMEZONE_TO_CURRENCY, tz)) {
+        return TIMEZONE_TO_CURRENCY[tz];
+      }
+    } catch (_) {
+      // Continuar al fallback por idioma.
+    }
+
+    const langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language];
+    for (const lang of langs) {
+      if (typeof lang !== "string") continue;
+      const parts = lang.replace("_", "-").split("-");
+      if (parts.length >= 2) {
+        const region = parts[parts.length - 1].toUpperCase();
+        if (Object.hasOwn(REGION_TO_CURRENCY, region)) {
+          return REGION_TO_CURRENCY[region];
+        }
+      }
+    }
+    return "USD";
+  }
+
+  function formatLocalAmount(amount, currency, locale, maxDecimals) {
+    let formatted;
+    try {
+      formatted = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDecimals
+      }).format(amount);
+    } catch (_) {
+      formatted = amount.toFixed(2);
+    }
+    const symbol = CURRENCY_SYMBOLS[currency] || "";
+    return symbol + formatted + " " + currency;
+  }
+
+  function formatShortDateEs(isoDate) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || "");
+    if (!match) return isoDate || "";
+    const day = Number(match[3]);
+    const month = SHORT_MONTHS_ES[Number(match[2]) - 1] || match[2];
+    return day + " " + month + " " + match[1];
+  }
+
+  function parsePlatformHourlyTop(text) {
+    // Solo parsea rangos simples por hora (sin ";" ni unidades mixtas).
+    if (!text || text.includes(";") || !/\/\s*hora\b/i.test(text)) return null;
+    const match = /\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*[–-]\s*\$?\s*(\d+(?:,\d{3})*(?:\.\d+)?))?\s*(?:USD\s*)?\/\s*hora\b/i.exec(text);
+    if (!match) return null;
+    const topStr = match[2] || match[1];
+    const value = Number(topStr.replace(/,/g, ""));
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
+  function initLocalCurrency() {
+    const ratesEl = document.querySelector("#rates-data");
+    if (!ratesEl) return;
+
+    let data;
+    try {
+      data = JSON.parse(ratesEl.textContent);
+    } catch (_) {
+      return;
+    }
+    if (!data || !data.rates || typeof data.rates !== "object") return;
+
+    const currency = detectVisitorCurrency();
+    if (!currency || currency === "USD") return;
+
+    const rate = Number(data.rates[currency]);
+    if (!Number.isFinite(rate) || rate <= 0) return;
+
+    const locale = navigator.language || "es-MX";
+    let convertedCount = 0;
+
+    // 1. Tarjetas de rol: tarifa por hora y potencial mensual.
+    for (const card of document.querySelectorAll(".role-card")) {
+      if (card.dataset.fxApplied === "true") continue;
+      const payTop = Number(card.dataset.payTop);
+      if (card.dataset.payTop && Number.isFinite(payTop) && payTop > 0) {
+        const payEl = card.querySelector(".role-pay--known");
+        if (payEl) {
+          const localHourly = payTop * rate;
+          const decimals = localHourly >= 100 ? 0 : 2;
+          const span = document.createElement("span");
+          span.className = "role-pay-local";
+          span.textContent = " (≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
+          payEl.append(span);
+          convertedCount++;
+        }
+      }
+
+      const monthlyUsd = Number(card.dataset.monthlyUsd);
+      if (card.dataset.monthlyUsd && Number.isFinite(monthlyUsd) && monthlyUsd > 0) {
+        const monthlyEl = card.querySelector(".role-monthly");
+        if (monthlyEl) {
+          const localMonthly = monthlyUsd * rate;
+          const span = document.createElement("span");
+          span.className = "role-monthly-local";
+          span.textContent = " (≈ " + formatLocalAmount(localMonthly, currency, locale, 0) + "/mes aprox.)";
+          monthlyEl.append(span);
+          convertedCount++;
+        }
+      }
+      card.dataset.fxApplied = "true";
+    }
+
+    // 2. Rangos de plataforma (tarjetas y página de detalle).
+    for (const el of document.querySelectorAll(".platform-pay, .platform-detail-pay")) {
+      if (el.dataset.fxApplied === "true") continue;
+      const topUsd = parsePlatformHourlyTop(el.textContent);
+      if (topUsd !== null) {
+        const localHourly = topUsd * rate;
+        const decimals = localHourly >= 100 ? 0 : 2;
+        const span = document.createElement("span");
+        span.className = "platform-pay-local";
+        span.textContent = " (hasta ≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
+        el.append(span);
+        convertedCount++;
+      }
+      el.dataset.fxApplied = "true";
+    }
+
+    // 3. Nota única con fecha y fuente del tipo de cambio.
+    if (convertedCount > 0 && !document.querySelector(".fx-note")) {
+      const rateFormatted = new Intl.NumberFormat(locale, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(rate);
+      const note = document.createElement("p");
+      note.className = "updated-note fx-note";
+      note.textContent =
+        "Tipo de cambio del " + formatShortDateEs(data.date) +
+        ": 1 USD = " + rateFormatted + " " + currency +
+        " (fuente: " + (data.source || "referencia diaria") + ").";
+      const footerInner = document.querySelector(".site-footer .footer-inner");
+      if (footerInner) {
+        footerInner.append(note);
+      }
+    }
+  }
+
   function matchesArea(role, area) {
     const type = fold(role.type);
     if (area === "espanol") {
@@ -41,6 +353,9 @@
 
   function initCatalog(form) {
     const list = document.querySelector("#roles-list");
+    if (!form || !list) {
+      return;
+    }
     const cards = Array.from(list.querySelectorAll(".role-card"));
     const groups = list.querySelectorAll("[data-platform-group]");
     const search = form.querySelector("#filter-search");
@@ -88,7 +403,7 @@
       for (const key of ["area", "minimo"]) {
         const value = params.get(key);
         if (!value) continue;
-        const label = key === "area" ? areaLabels[value] : "Desde $" + value + "/hora";
+        const label = key === "area" ? areaLabels[value] : "Desde $" + value + " USD/hora";
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "chip chip--active";
@@ -183,6 +498,8 @@
     });
     panel.hidden = false;
   }
+
+  initLocalCurrency();
 
   const catalog = document.querySelector("#roles-filters");
   if (catalog) initCatalog(catalog);
