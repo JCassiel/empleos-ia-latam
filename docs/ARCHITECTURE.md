@@ -35,6 +35,15 @@ tarjeta de plataforma, cabecera, pie). Ningún archivo HTML pasa de lo
 necesario para su parte. El CSS vive en un solo archivo (`main.css`)
 sin framework: el sitio es contenido, no una app.
 
+Desde la v2 (1 dic 2026) el sitio es multipágina: `index.html` (home
+motivadora), `empleos.html` (todos los roles agrupados por plataforma,
+con filtros), `plataformas.html` (directorio), `plataforma.html` (una
+página por plataforma) y `categoria.html` (una página por tipo de
+trabajo). Con 14 roles y 24 plataformas, el build genera 34 páginas.
+Las tarjetas de rol llevan logo de la plataforma (archivo en
+`src/assets/logos/<id>.png`, o iniciales como fallback cuando no hay
+logo) y badge de dificultad (`sencilla` / `media` / `alta`).
+
 ## 5. Alojamiento: Cloudflare Pages
 
 Mismo patrón que el portafolio (portfolio.cassielrom.com): despliegue por
@@ -59,8 +68,28 @@ pasos del mismo pipeline. Ningún paso depende de la memoria de un modelo.
 ## 8. SEO en español desde el día uno
 
 Meta en español, Open Graph, `lang="es-MX"`, JSON-LD `JobPosting` en los
-roles con paga conocida, URLs limpias (`/roles/...` o anclas, según lo
-que genere el build). El público busca en español: el sitio habla español.
+roles con paga conocida, URLs limpias. El público busca en español: el
+sitio habla español.
+
+Las URLs generadas son limpias (`/`, `/empleos/`, `/plataformas/`,
+`/plataformas/<id>`, `/categorias/<slug>`), sin `.html`: Cloudflare
+Pages redirige permanentemente (308) cualquier URL `.html` a su versión
+limpia, así que enlazar con `.html` costaría una redirección en cada
+clic y dejaría los canonicals y el sitemap apuntando a URLs que
+redirigen. Los archivos en disco siguen siendo `.html`; Pages los sirve
+en la ruta limpia. El sitemap lista solo las URLs limpias.
+
+## 10. Diseño v2: home motivadora y dificultad visible (1 dic 2026)
+
+La v2 imita la estructura de humanswanted.io sin copiar su contenido:
+héroe con imagen y estadísticas calculadas, sección "Empieza sin
+experiencia", 4 pasos, 6 roles destacados por paga, chips de categorías,
+directorio de plataformas, FAQ y nota de monetización por referidos.
+Cada rol muestra su paga como "hasta $X/hora" (tope del rango) y, solo
+cuando se conocen las horas/semana, su potencial mensual aproximado
+(tope × horas × 4,33, etiquetado "aprox."). La dificultad es parte del
+contenido: a más dificultad, más paga, y los roles sencillos son la
+puerta de entrada para quien no tiene experiencia.
 
 ## 9. Links de referido: configuración, no magia
 

@@ -58,9 +58,18 @@ datos rotos.
   `{"name": "empleos.cassielrom.com"}`. Con `{"domain": ...}` la API responde
   400, código 8000015 ("invalid TLD") porque el campo `name` llega vacío.
 - Verificación en vivo: el DNS del sandbox devuelve IPs sintéticas, así que
-  se verifica con DoH + `curl --resolve host:443:<IP real>`. La página debe
-  devolver HTTP 200 con los roles y plataformas actuales y los bloques
-  JSON-LD. Nunca afirmar que está en vivo sin esta comprobación.
+  se verifica con DoH + `curl --resolve host:443:<IP real>`. Nunca afirmar
+  que está en vivo sin esta comprobación. Lista de comprobación (v2,
+  multipágina): home 200 con 6 roles destacados y el H1; `/empleos/` 200 con
+  los 14 roles; `/plataformas/` 200 con las 24 tarjetas; una página de
+  plataforma 200 con sus roles; una página de categoría 200 con sus roles;
+  `/hero.webp` 200 (image/webp, 144 KB); un logo 200; `/sitemap.xml` 200 con
+  34 `<loc>`; `/main.js` 200 con el tamaño actual. **Usar las URLs limpias
+  (`/plataformas/mercor`, `/categorias/<slug>`): Pages responde 308 a
+  cualquier URL `.html` y la redirige a la limpia.** La URL del despliegue
+  (`https://<id>.empleos-ia-latam.pages.dev`) es la referencia autoritativa:
+  el dominio propio puede tardar unos minutos en propagar el despliegue
+  nuevo y servir archivos cacheados del anterior.
 - Rollback: en el panel de Cloudflare Pages, reactivar el despliegue
   anterior. Cada despliegue queda guardado.
 
