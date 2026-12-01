@@ -31,6 +31,7 @@ import unicodedata
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 SCHEMAS_DIR = DATA_DIR / "schemas"
+POSTS_DIR = DATA_DIR / "posts"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
 PARTIALS_DIR = TEMPLATES_DIR / "partials"
@@ -478,6 +479,179 @@ def role_filter_data(role: dict[str, Any]) -> dict[str, str]:
     }
 
 
+def parse_post_file(path: Path) -> tuple[dict[str, Any], str]:
+    """Devuelve (frontmatter, cuerpo Markdown) de un post de data/posts/.
+
+    El frontmatter es YAML mínimo: una clave por línea (`clave: valor`),
+    con valores entre comillas, `null` o listas JSON (`tags: ["a", "b"]`).
+    """
+    text = path.read_text(encoding="utf-8")
+    if not text.startswith("---\n"):
+        raise ValueError("el archivo no empieza con frontmatter '---'")
+    end = text.find("\n---", 4)
+    if end == -1:
+        raise ValueError("frontmatter sin cierre '---'")
+    raw = text[4:end]
+    body = text[end + 4:].lstrip("\n")
+    frontmatter: dict[str, Any] = {}
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        if ":" not in line:
+            raise ValueError(f"línea de frontmatter sin ':': {line!r}")
+        key, value = line.split(":", 1)
+        key = key.strip()
+        value = value.strip()
+        if key in frontmatter:
+            raise ValueError(f"clave de frontmatter duplicada: {key}")
+        if value in ("null", "~"):
+            frontmatter[key] = None
+        elif value.startswith("[") and value.endswith("]"):
+            try:
+                frontmatter[key] = json.loads(value)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"lista inválida en {key}: {value!r}") from exc
+        elif len(value) >= 2 and value[0] == value[-1] and value[0] in ("\"", "'"):
+            frontmatter[key] = value[1:-1]
+        else:
+            frontmatter[key] = value
+    return frontmatter, body
+
+
+def render_post_markdown(md_text: str) -> str:
+    """Convierte el cuerpo Markdown de un post a HTML (tablas incluidas).
+
+    El paquete `markdown` es una dependencia justificada del blog
+    (escribir un renderizador propio sería reinventar la rueda y
+    rompería las tablas de comparativa de paga). Ver docs/ARCHITECTURE.md.
+    """
+    try:
+        import markdown
+    except ImportError as exc:
+        raise ValueError(
+            "falta el paquete 'markdown' (pip install markdown) para generar el blog"
+        ) from exc
+    return markdown.markdown(md_text, extensions=["tables"])
+
+
+def load_posts(
+    posts_dir: Path, platforms_by_id: dict[str, str]
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Carga y valida los posts de data/posts/*.md.
+
+    Devuelve (posts ordenados por fecha descendente, errores). Un post con
+    puntos por revisar (<!-- REVISAR: -->) es un error: no se publica
+    contenido con preguntas abiertas.
+    """
+    errors: list[str] = []
+    posts: list[dict[str, Any]] = []
+    if not posts_dir.is_dir():
+        return posts, errors
+    seen_slugs: set[str] = set()
+    for path in sorted(posts_dir.glob("*.md")):
+        label = f"posts/{path.name}"
+        try:
+            frontmatter, body = parse_post_file(path)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{label}: {exc}")
+            continue
+        file_errors: list[str] = []
+        slug = frontmatter.get("slug")
+        if not isinstance(slug, str) or not SLUG_ID_RE.fullmatch(slug):
+            file_errors.append("slug inválido o ausente")
+        elif slug != path.stem:
+            file_errors.append(f"el slug '{slug}' no coincide con el nombre del archivo")
+        elif slug in seen_slugs:
+            file_errors.append(f"slug duplicado '{slug}'")
+        else:
+            seen_slugs.add(slug)
+        for field in ("title", "description", "author"):
+            value = frontmatter.get(field)
+            if not isinstance(value, str) or not value.strip():
+                file_errors.append(f"campo '{field}' vacío o ausente")
+        date_value = frontmatter.get("date")
+        if not isinstance(date_value, str) or not DATE_RE.fullmatch(date_value):
+            file_errors.append("fecha inválida (usa AAAA-MM-DD)")
+        else:
+            try:
+                date.fromisoformat(date_value)
+            except ValueError:
+                file_errors.append(f"fecha no existe: {date_value}")
+        platform = frontmatter.get("platform")
+        if platform is not None and platform not in platforms_by_id:
+            file_errors.append(f"plataforma desconocida: {platform!r}")
+        tags = frontmatter.get("tags")
+        if tags is not None and (
+            not isinstance(tags, list) or not all(isinstance(t, str) for t in tags)
+        ):
+            file_errors.append("'tags' debe ser una lista de textos")
+        if not body.strip():
+            file_errors.append("cuerpo vacío")
+        if "<!-- REVISAR:" in body:
+            count = body.count("<!-- REVISAR:")
+            file_errors.append(
+                f"tiene {count} punto(s) por revisar (<!-- REVISAR: -->) — resuélvelos antes de publicar"
+            )
+        if file_errors:
+            errors.extend(f"{label}: {msg}" for msg in file_errors)
+            continue
+        posts.append(
+            {
+                **frontmatter,
+                "platform_name": platforms_by_id.get(platform, "") if platform else "",
+                "body_html": render_post_markdown(body),
+                "date_label": format_date_es(date_value),
+            }
+        )
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts, errors
+
+
+def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
+    """JSON-LD BlogPosting de un post (mismo patrón que los roles)."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": post["title"],
+        "description": post["description"],
+        "datePublished": post["date"],
+        "author": {"@type": "Person", "name": post["author"]},
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": f"https://{domain}/guias/{post['slug']}",
+        },
+    }
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
+def render_post_card(template: str, post: dict[str, Any]) -> str:
+    platform_html = ""
+    if post.get("platform_name"):
+        platform_html = (
+            f' · <a href="/plataformas/{html.escape(post["platform"], quote=True)}">'
+            f"{html.escape(post['platform_name'])}</a>"
+        )
+    tags_html = ""
+    if post.get("tags"):
+        items = "".join(
+            f'<li class="tag">{html.escape(tag)}</li>' for tag in post["tags"]
+        )
+        tags_html = f'<ul class="tags-list">{items}</ul>'
+    return render_template(
+        template,
+        {
+            "slug": post["slug"],
+            "title": post["title"],
+            "description": post["description"],
+            "date_label": post["date_label"],
+            "date_iso": post["date"],
+            "platform_html": platform_html,
+            "tags_html": tags_html,
+        },
+    )
+
+
 def render_role_card(template: str, role: dict[str, Any]) -> str:
     pay = role.get("pay")
     pay_note = role.get("pay_note")
@@ -676,10 +850,13 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "plataformas.html",
         TEMPLATES_DIR / "plataforma.html",
         TEMPLATES_DIR / "categoria.html",
+        TEMPLATES_DIR / "guias.html",
+        TEMPLATES_DIR / "guia.html",
         PARTIALS_DIR / "header.html",
         PARTIALS_DIR / "footer.html",
         PARTIALS_DIR / "role_card.html",
         PARTIALS_DIR / "platform_card.html",
+        PARTIALS_DIR / "post_card.html",
         STYLES_FILE,
         JS_FILE,
         OG_IMAGE_FILE,
@@ -704,6 +881,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     errors.extend(validate_roles(roles, platform_ids))
     errors.extend(validate_jsonschema(roles, SCHEMAS_DIR / "roles.schema.json", "roles.json"))
     errors.extend(validate_jsonschema(platforms, SCHEMAS_DIR / "platforms.schema.json", "platforms.json"))
+    platforms_by_id = {
+        p["id"]: p["name"] for p in platforms if isinstance(p, dict) and "id" in p and "name" in p
+    }
+    posts, post_errors = load_posts(POSTS_DIR, platforms_by_id)
+    errors.extend(post_errors)
     errors.extend(check_required_assets())
 
     if errors:
@@ -765,10 +947,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     plataformas_tpl = load_template(TEMPLATES_DIR / "plataformas.html")
     plataforma_tpl = load_template(TEMPLATES_DIR / "plataforma.html")
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
+    guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
+    guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
     header_tpl = load_template(PARTIALS_DIR / "header.html")
     footer_tpl = load_template(PARTIALS_DIR / "footer.html")
     role_card_tpl = load_template(PARTIALS_DIR / "role_card.html")
     platform_card_tpl = load_template(PARTIALS_DIR / "platform_card.html")
+    post_card_tpl = load_template(PARTIALS_DIR / "post_card.html")
 
     updated_note = site.get("updated_note") or ""
     updated_note_html = (
@@ -824,10 +1009,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     ' aria-current="page"' if canonical_path == nav_path else
                     ' aria-current="location"' if active_nav == key else ""
                 ) for key, nav_path in (("inicio", "/"), ("empleos", "/empleos/"),
-                                        ("plataformas", "/plataformas/"))},
+                                        ("plataformas", "/plataformas/"),
+                                        ("guias", "/guias/"))},
                 "nav_inicio_class": "nav-link is-active" if active_nav == "inicio" else "nav-link",
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
+                "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
             },
         )
         return render_template(
@@ -1082,6 +1269,65 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="empleos",
         )
 
+    # 6. Blog: índice de guías (/guias/index.html) y posts individuales.
+    posts_html = "\n".join(render_post_card(post_card_tpl, p) for p in posts)
+    guias_content = render_template(
+        guias_tpl,
+        {
+            "posts_count": str(len(posts)),
+            "posts_html": posts_html,
+        },
+    )
+    pages["guias/index.html"] = render_page(
+        page_title=f"Guías para trabajar entrenando IA — {site['site_name']}",
+        meta_description=(
+            "Guías prácticas para postular a trabajos de entrenamiento de IA "
+            "desde Latinoamérica: cuánto pagan, cómo aplicar y qué tan difícil es."
+        ),
+        canonical_path="/guias/",
+        content_html=guias_content,
+        active_nav="guias",
+    )
+    sitemap_paths.append("/guias/")
+    for post in posts:
+        others = [p for p in posts if p["slug"] != post["slug"]][:3]
+        more_posts_html = ""
+        if others:
+            more_posts_html = (
+                '<section class="more-posts"><h2>Más guías</h2><div class="cards-grid">'
+                + "\n".join(render_post_card(post_card_tpl, p) for p in others)
+                + "</div></section>"
+            )
+        platform_html = ""
+        if post.get("platform_name"):
+            platform_html = (
+                f' · <a href="/plataformas/{html.escape(post["platform"], quote=True)}">'
+                f"{html.escape(post['platform_name'])}</a>"
+            )
+        post_content = render_template(
+            guia_tpl,
+            {
+                "jsonld_html": build_post_jsonld(post, site["domain"]),
+                "title": post["title"],
+                "author": post["author"],
+                "date_iso": post["date"],
+                "date_label": post["date_label"],
+                "platform_html": platform_html,
+                "body_html": post["body_html"],
+                "more_posts_html": more_posts_html,
+            },
+        )
+        rel_path = f"guias/{post['slug']}.html"
+        canonical_path = f"/guias/{post['slug']}"
+        sitemap_paths.append(canonical_path)
+        pages[rel_path] = render_page(
+            page_title=f"{post['title']} — {site['site_name']}",
+            meta_description=post["description"],
+            canonical_path=canonical_path,
+            content_html=post_content,
+            active_nav="guias",
+        )
+
     for path, content in pages.items():
         if RAW_TOKEN_RE.search(content) or ESC_TOKEN_RE.search(content):
             raise ValueError(f"Variable de plantilla sin resolver en {path}")
@@ -1090,7 +1336,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         print(
             f"Validación correcta: {len(open_roles)} roles abiertos, "
             f"{len(active_platforms)} plataformas activas, tasas del {rates['date']} "
-            f"({len(rates['rates'])} monedas), {len(pages)} páginas listas para generar."
+            f"({len(rates['rates'])} monedas), {len(posts)} guías, "
+            f"{len(pages)} páginas listas para generar."
         )
         return
 

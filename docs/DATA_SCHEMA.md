@@ -159,3 +159,45 @@ contra esquemas JSON Schema en `data/schemas/` (`roles.schema.json`,
 AAAA-MM-DD y `additionalProperties: false`. El build (`--check`) los
 aplica; si el paquete `jsonschema` no está instalado, se omite esa capa
 con una advertencia. Los tests en `tests/test_build.py` cubren ambos.
+
+## `data/posts/*.md` — posts del blog (`/guias/`)
+
+Cada post es un archivo Markdown con frontmatter YAML mínimo y cuerpo
+en Markdown. El nombre del archivo debe coincidir con el slug.
+
+```yaml
+---
+title: "Cómo postular a Mercor desde México: guía con lo que yo hice"
+slug: "como-postular-a-mercor-desde-mexico"
+description: "Guía práctica para postular a Mercor desde México: cuánto paga, requisitos, pasos para aplicar y qué esperar después."
+date: 2026-12-02
+author: Cassiel
+platform: mercor
+tags: ["mercor", "guía", "postular"]
+---
+```
+
+| Campo | Tipo | Requerido | Notas |
+|---|---|---|---|
+| `title` | string | sí | Título del post (se renderiza como H1) |
+| `slug` | string | sí | Solo minúsculas, números y guiones; debe coincidir con el nombre del archivo |
+| `description` | string | sí | Meta description + texto de la tarjeta en `/guias/` |
+| `date` | string (AAAA-MM-DD) | sí | Fecha de publicación |
+| `author` | string | sí | Autor (Cassiel) |
+| `platform` | string o `null` | sí | Id de `platforms.json` o `null` si es general |
+| `tags` | lista de strings | no | Etiquetas que se muestran en la tarjeta |
+
+Reglas:
+
+- El cuerpo no lleva H1 propio (el título del frontmatter ya lo es);
+  las secciones usan `##` y `###`.
+- Las tablas se escriben en Markdown estándar (el build usa la
+  extensión de tablas del paquete `markdown`).
+- Las cifras de paga y los datos de plataforma salen de
+  `data/platforms.json` y `data/roles.json`; lo no verificado se marca
+  o se omite, nunca se inventa.
+- Un post con `<!-- REVISAR: -->` en el cuerpo hace fallar el build:
+  hay que resolver los puntos antes de publicar.
+- El build valida frontmatter, slug, fecha, plataforma y cuerpo, y
+  genera `/guias/`, `/guias/<slug>` y las entradas del sitemap, con
+  JSON-LD `BlogPosting` en cada post.

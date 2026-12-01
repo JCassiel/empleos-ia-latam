@@ -107,7 +107,8 @@ roles con paga conocida, URLs limpias. El público busca en español: el
 sitio habla español.
 
 Las URLs generadas son limpias (`/`, `/empleos/`, `/plataformas/`,
-`/plataformas/<id>`, `/categorias/<slug>`), sin `.html`: Cloudflare
+`/plataformas/<id>`, `/categorias/<slug>`, `/guias/`,
+`/guias/<slug>`), sin `.html`: Cloudflare
 Pages redirige permanentemente (308) cualquier URL `.html` a su versión
 limpia, así que enlazar con `.html` costaría una redirección en cada
 clic y dejaría los canonicals y el sitemap apuntando a URLs que
@@ -152,6 +153,28 @@ Cache-busting (1 dic 2026): desde el despliegue 8865c63d, `main.css` y
 archivo, calculado por `build.py`). Sin esto, la v3 se vio rota en un
 navegador que servía el CSS/JS de la v2 desde su caché (el dominio cachea
 assets 4 h); con URLs versionadas cada despliegue usa archivos nuevos.
+
+## 12. Blog (`/guias/`): posts en Markdown (dic 2026)
+
+Los posts viven en `data/posts/<slug>.md` con frontmatter (título, slug,
+descripción, fecha, autor, plataforma o `null`, tags) y cuerpo en
+Markdown. El build los convierte a HTML, genera `/guias/` (índice),
+`/guias/<slug>` (cada post, con JSON-LD `BlogPosting`) y los suma al
+sitemap. Reglas:
+
+- **Calidad antes que cantidad:** cadencia objetivo 3 posts por semana
+  (se puede subir a 4 cuando el flujo esté aceitado); si una semana no
+  da para 3 posts buenos, se publican 2, no 4 mediocres.
+- **Nada se publica sin la aprobación de Cassiel al texto exacto.**
+- **Cifras verificadas:** las pagas y los datos de plataforma salen de
+  `data/platforms.json` y `data/roles.json`; lo no verificado se marca
+  o se omite, nunca se inventa.
+- **Candado en el build:** un post con `<!-- REVISAR: -->` hace fallar
+  el build — no se publica contenido con preguntas abiertas.
+- **Dependencia justificada:** el paquete `markdown` (con la extensión
+  de tablas) es la única dependencia no-stdlib del generador; escribir
+  un renderizador propio rompería las tablas de comparativa de paga.
+  Ver `docs/RUNBOOK.md` para instalarlo.
 
 ## 9. Links de referido: configuración, no magia
 

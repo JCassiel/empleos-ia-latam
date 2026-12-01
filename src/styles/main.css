@@ -1029,3 +1029,77 @@ input[type="email"], input[type="search"] {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Blog (guías) */
+.post {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+.post-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  color: var(--navy-950);
+}
+.post-meta {
+  margin: 0 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.post-content h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.35rem;
+  color: var(--navy-950);
+}
+.post-content h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.15rem;
+  color: var(--navy-900);
+}
+.post-content p { margin: 0 0 1rem; }
+.post-content ul, .post-content ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.post-content li { margin-bottom: 0.35rem; }
+.post-content table {
+  width: 100%;
+  margin: 0 0 1.25rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.post-content th, .post-content td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.post-content th {
+  background-color: var(--navy-50);
+  color: var(--navy-950);
+}
+.post-footer {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.post-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+.post-card h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.post-card p { margin: 0 0 0.6rem; }
+.post-card p:last-child { margin-bottom: 0; }
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.more-posts { padding: 0 1rem 3rem; }
+.more-posts h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  color: var(--navy-950);
+}

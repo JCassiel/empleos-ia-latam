@@ -197,3 +197,28 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   por su status ("reviewed"), así que no cambia nada en vivo.
 - 2 tests nuevos (59 en total, todos en verde); dry-run del sync y
   `build --check` verificados.
+
+## 1 dic 2026 ~14:50 — Blog adelantado a diciembre (petición de Cassiel)
+
+- **Infraestructura `/guias/` construida:** posts en
+  `data/posts/*.md` (frontmatter + Markdown), `build.py` los convierte
+  a HTML (paquete `markdown`, extensión de tablas — única dependencia
+  no-stdlib del generador, justificada en `docs/ARCHITECTURE.md` §12),
+  genera `/guias/` + `/guias/<slug>` con JSON-LD `BlogPosting`, los suma
+  al sitemap y agrega "Guías" al nav. 13 tests nuevos (72 en total,
+  todos en verde); build genera 38 páginas (34 + 4 del blog).
+- **3 posts listos (sin publicar, pendientes de su aprobación):**
+  Mercor, comparativa de pagas (tabla de 24 plataformas verificada
+  cifra por cifra contra `platforms.json`; elegibilidad sin confirmar
+  marcada), micro1/Zara (duración 20–40 min, idioma español a
+  petición, retakes sin política clara — se dice así —, respuesta
+  hasta 30 días; verificado por búsqueda).
+- **Candado de calidad:** un post con `<!-- REVISAR: -->` hace fallar
+  el build; los 4 puntos que aparecieron se resolvieron antes de
+  seguir (investigación + verificación de las 24 cifras de la tabla).
+- **Cadencia:** objetivo 3 posts/semana (4 solo con el flujo aceitado);
+  si una semana no da para 3 buenos, se publican 2. El cuello de
+  botella es la revisión de Cassiel (texto exacto antes de publicar).
+- Docs actualizados: ARCHITECTURE (§12), DATA_SCHEMA (formato de
+  posts), RUNBOOK (dependencia `markdown`), PLAN (blog en Mes 1),
+  BLOG_BORRADORES (índice de posts listos + esquema 4–5).

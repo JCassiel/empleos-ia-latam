@@ -16,6 +16,17 @@ no existe en `platforms.json` o si `data/rates.json` es inválido (falta la
 fecha, alguna tasa no es positiva o falta alguna moneda obligatoria como
 MXN). Eso es intencional: mejor fallar que publicar datos rotos.
 
+**Dependencias del build:** el generador es stdlib salvo el blog, que
+usa el paquete `markdown` (tablas incluidas). Si falta, el build falla
+con un mensaje claro. Instalarlo (y reinstalarlo si la VM se reemplaza,
+igual que `blake3`):
+
+```bash
+pip install --break-system-packages markdown
+```
+
+Los tests usan además `pytest` y `jsonschema` (`pip install pytest jsonschema`).
+
 ## Actualización diaria (automática, conectada 1 dic 2026)
 
 1. Corre la revisión diaria de vacantes (cron `ai-training-vacancies-daily-check`,

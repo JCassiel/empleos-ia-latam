@@ -1,0 +1,7 @@
+<!-- src/templates/partials/post_card.html -->
+<article class="post-card">
+  <h3><a href="/guias/{{ slug }}">{{ title }}</a></h3>
+  <p class="post-meta"><time datetime="{{ date_iso }}">{{ date_label }}</time>{{{ platform_html }}}</p>
+  <p>{{ description }}</p>
+  {{{ tags_html }}}
+</article>
