@@ -24,10 +24,22 @@
 4. `que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.md` — Qué es el
    entrenamiento de IA y cuánto se gana de verdad (qué hace un
    entrenador día a día, rangos reales, para quién sí y para quién no).
+5. `errores-comunes-al-postular-a-trabajos-de-ia.md` — Errores comunes
+   al postular (8 errores + checklist antes de aplicar).
 
-## Próximos posts (esquema)
+## Próxima tanda (esquema)
 
-### Post 5 — Errores comunes al postular a trabajos de IA (y cómo evitarlos)
-- Postular sin leer requisitos, perfil incompleto, esperar una sola
-  respuesta, caer en ofertas falsas (pago por adelantado, WhatsApp).
-- Checklist antes de postular a cualquier plataforma.
+### Post 6 — Cómo es la entrevista de Alignerr (y cómo prepararte)
+- Qué es Alignerr, rol Spanish Workspace Evaluator ($15–35/hora).
+- La entrevista corta con IA + verificación de identidad.
+- Tips de preparación y qué esperar después.
+
+### Post 7 — Cómo armar tu perfil para que te seleccionen
+- Qué miran las plataformas en tu perfil: experiencia, idiomas, CV.
+- Cómo describir lo que sabes hacer sin inventar nada.
+- El perfil como carta de presentación: qué poner y qué no.
+
+### Post 8 — Cuánto tarda cada plataforma en responder (y qué hacer mientras)
+- Tiempos reales: Mercor ~4 semanas, micro1 hasta 30 días, etc.
+- Qué hacer mientras esperas: postular a varios, preparar evaluaciones.
+- Cuándo insistir y cuándo seguir adelante.
