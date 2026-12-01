@@ -427,7 +427,7 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
     has_pay = bool(pay)
 
     if has_pay and pay_top is not None:
-        pay_display = f"Hasta {format_currency(pay_top)}/hora"
+        pay_display = f"Hasta {format_currency(pay_top)} USD/hora"
         pay_class = "role-pay role-pay--known"
     elif has_pay:
         pay_display = str(pay)
@@ -447,7 +447,7 @@ def render_role_card(template: str, role: dict[str, Any]) -> str:
         hours_str = str(int(hours_val)) if float(hours_val).is_integer() else str(hours_val)
         monthly_html = (
             f'<p class="role-monthly">'
-            f"Hasta <strong>{format_currency(monthly)}/mes</strong> aprox. · {html.escape(hours_str)} h/semana"
+            f"Hasta <strong>{format_currency(monthly)} USD/mes</strong> aprox. · {html.escape(hours_str)} h/semana"
             f"</p>"
         )
 
@@ -682,11 +682,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     faq_pay = "Consulta la paga publicada en cada vacante."
     top_stat = ""
     if valid_pay_tops:
-        faq_pay = (f"Las tarifas publicadas van de {format_currency(min(lower_bounds))} "
-                   f"a {format_currency(max(valid_pay_tops))} por hora.")
+        faq_pay = (f"Las tarifas publicadas van de {format_currency(min(lower_bounds))} USD "
+                   f"a {format_currency(max(valid_pay_tops))} USD por hora.")
         top_stat = (
             '<div class="stat-item"><dt class="stat-label">paga máxima publicada</dt>'
-            f'<dd class="stat-value">{format_currency(max(valid_pay_tops))}/hora</dd></div>'
+            f'<dd class="stat-value">{format_currency(max(valid_pay_tops))} USD/hora</dd></div>'
         )
     # Escapar "<" impide que los datos cierren el elemento script.
     catalog_json = json.dumps(

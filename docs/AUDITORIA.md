@@ -90,3 +90,23 @@ fresco** (recarga forzada Cmd+Shift+R en la Mac): si algo sigue mal ahí,
 entonces sí se corrige con Gemini Neon por sección. Lo que sí se corrige ya:
 el punto 1 (cache-busting, para que cada despliegue llegue con archivos
 nuevos y esto no vuelva a pasar) y el punto 6 (logo de Rise, falta el asset).
+
+## Moneda: el potencial mensual se leía como pesos (1 dic 2026, ~12:33)
+
+Hallazgo (Cassiel, con captura desde su celular): las cifras de paga y
+potencial mensual se mostraban con "$" sin moneda; en México se leen como
+MXN. La cifra era correcta en USD (110 USD/h × 25 h/sem × 4.33 sem/mes =
+11,907.5 USD/mes), pero engañosa: en MXN serían ~$234,000/mes (tipo de
+cambio ~19.66 al 1 dic 2026, Finnhub/Bloomberg).
+
+Arreglo inmediato (despliegue 92a7c6d9, verificado en vivo): todas las
+cifras llevan "USD" — tarjetas de rol ("Hasta $110 USD/hora",
+"Hasta $11,908 USD/mes"), stat del héroe, FAQ, chips del recomendador,
+rangos de plataforma (19) y notas (Appen $2.75 USD/hora). Verificado: 0
+"/hora" o "/mes" sin USD en el sitio generado (34 páginas).
+
+Siguiente (en curso con Gemini Neon, brief en
+`docs/BRIEF_GEMINI_MONEDA_LOCAL.md`): conversión a moneda local por país —
+detección por zona horaria/idioma del navegador, tasas diarias en
+`data/rates.json` actualizadas por el sync, muestra local + USD, y sin JS
+sigue en USD.

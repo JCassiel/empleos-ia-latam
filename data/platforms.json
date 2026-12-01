@@ -6,7 +6,7 @@
     "mexico_eligible": true,
     "name": "Mercor",
     "notes": "Bolsa grande y activa; cada rol tiene su propio proceso (entrevista, prueba o rúbrica).",
-    "pay_range": "$40–150/hora",
+    "pay_range": "$40–150 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://mercor.com"
@@ -18,7 +18,7 @@
     "mexico_eligible": "unverified",
     "name": "DataAnnotation",
     "notes": "La Starter Assessment es de un solo intento: prepararse antes de empezarla.",
-    "pay_range": "Hasta $40/hora",
+    "pay_range": "Hasta $40 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://www.dataannotation.tech"
@@ -30,7 +30,7 @@
     "mexico_eligible": true,
     "name": "Alignerr",
     "notes": "Entrevista corta con IA en español y verificación de identidad (Persona).",
-    "pay_range": "$15–35/hora",
+    "pay_range": "$15–35 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://alignerr.com"
@@ -42,7 +42,7 @@
     "mexico_eligible": true,
     "name": "Handshake",
     "notes": "Requiere cuenta de Handshake.",
-    "pay_range": "Hasta $25/hora",
+    "pay_range": "Hasta $25 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://joinhandshake.com"
@@ -66,7 +66,7 @@
     "mexico_eligible": true,
     "name": "micro1",
     "notes": "Entrevista en video con Zara, su reclutadora de IA.",
-    "pay_range": "$16–45/hora",
+    "pay_range": "$16–45 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://www.micro1.com"
@@ -78,7 +78,7 @@
     "mexico_eligible": true,
     "name": "Mindrift",
     "notes": "Los roles de especialista presenciales (p. ej. California) no aplican desde México.",
-    "pay_range": "Hasta $20/hora (voz); especialistas hasta $110/hora",
+    "pay_range": "Hasta $20 USD/hora (voz); especialistas hasta $110 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://mindrift.ai"
@@ -102,7 +102,7 @@
     "mexico_eligible": true,
     "name": "Meridial (Invisible Technologies)",
     "notes": "Se postula en su bolsa (Greenhouse). Proceso con pruebas y videoentrevista (3–6 semanas).",
-    "pay_range": "$8–65/hora",
+    "pay_range": "$8–65 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://www.invisible.co"
@@ -126,7 +126,7 @@
     "mexico_eligible": true,
     "name": "Terac",
     "notes": "Verificación por SMS y firma de contrato antes de empezar.",
-    "pay_range": "$40/hora (anotación); $1,400 por problema aceptado (finanzas)",
+    "pay_range": "$40 USD/hora (anotación); $1,400 por problema aceptado (finanzas)",
     "referral_url": null,
     "status": "active",
     "website": "https://terac.com"
@@ -138,7 +138,7 @@
     "mexico_eligible": "unverified",
     "name": "Begun (Ethos)",
     "notes": "Perfil con llamada de verificación; la elegibilidad para México aún no está confirmada.",
-    "pay_range": "$70–150/hora (finanzas)",
+    "pay_range": "$70–150 USD/hora (finanzas)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.begun.com"
@@ -150,7 +150,7 @@
     "mexico_eligible": "unverified",
     "name": "Aligned Labs",
     "notes": "Verificación de identidad con documento oficial; los roles de finanzas exigen credenciales avanzadas y 5+ años.",
-    "pay_range": "$55–125/hora (típico)",
+    "pay_range": "$55–125 USD/hora (típico)",
     "referral_url": null,
     "status": "active",
     "website": "https://alignedlabs.com"
@@ -162,7 +162,7 @@
     "mexico_eligible": true,
     "name": "Claru",
     "notes": "Registro con Google; paga por Trolley.",
-    "pay_range": "$35–55/hora",
+    "pay_range": "$35–55 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://claru.ai"
@@ -174,7 +174,7 @@
     "mexico_eligible": true,
     "name": "RemoExperts",
     "notes": "Examen de entrada de un solo intento (15–20 min): prepararse antes. Verificación de identidad con Persona. Prohibido usar herramientas de IA durante las tareas.",
-    "pay_range": "$30–70/hora (generalista)",
+    "pay_range": "$30–70 USD/hora (generalista)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.rex.zone"
@@ -186,7 +186,7 @@
     "mexico_eligible": true,
     "name": "AnyoneAI",
     "notes": "Sin cuenta: un formulario por rol. Entrevista técnica en inglés para finalistas.",
-    "pay_range": "$30–60/hora (finanzas)",
+    "pay_range": "$30–60 USD/hora (finanzas)",
     "referral_url": null,
     "status": "active",
     "website": "https://jobs.anyoneai.com"
@@ -197,7 +197,7 @@
     "id": "appen",
     "mexico_eligible": true,
     "name": "Appen",
-    "notes": "La paga es por proyecto: un proyecto de español en México era de $2.75/hora. Verificar la tarifa de cada proyecto antes de comprometerse.",
+    "notes": "La paga es por proyecto: un proyecto de español en México era de $2.75 USD/hora. Verificar la tarifa de cada proyecto antes de comprometerse.",
     "pay_range": "Por proyecto (verificar cada uno)",
     "referral_url": null,
     "status": "active",
@@ -222,7 +222,7 @@
     "mexico_eligible": true,
     "name": "OneForma",
     "notes": "Perfil de colaborador con verificación de correo; la paga varía por proyecto.",
-    "pay_range": "Mediana ~$10/hora",
+    "pay_range": "Mediana ~$10 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://www.oneforma.com"
@@ -234,7 +234,7 @@
     "mexico_eligible": true,
     "name": "Lionbridge",
     "notes": "Postulación en Lever. Después de aplicar, una grabación de voz corta de pre-evaluación.",
-    "pay_range": "$10/hora (audio en español)",
+    "pay_range": "$10 USD/hora (audio en español)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.lionbridge.com"
@@ -246,7 +246,7 @@
     "mexico_eligible": true,
     "name": "Rise Data Labs",
     "notes": "Plataforma nueva; por ahora se aplica vía el agregador mientras se confirma su sitio propio.",
-    "pay_range": "$15–45/hora",
+    "pay_range": "$15–45 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://humanswanted.io/jobs/spanish-language-evaluator-at-rise-data-labs-3189a0d98472"
@@ -258,7 +258,7 @@
     "mexico_eligible": true,
     "name": "Outlier",
     "notes": "Roles sencillos y accesibles (p. ej. evaluar respuestas en español); paga baja pero entrada fácil. Ideal para empezar sin experiencia.",
-    "pay_range": "$6–8/hora (roles sencillos)",
+    "pay_range": "$6–8 USD/hora (roles sencillos)",
     "referral_url": null,
     "status": "active",
     "website": "https://outlier.ai"
@@ -270,7 +270,7 @@
     "mexico_eligible": true,
     "name": "TELUS Digital AI Community",
     "notes": "Trabajo sencillo de calificación; su sitio devuelve 403 a bots, se aplica en su bolsa de empleo.",
-    "pay_range": "$9/hora",
+    "pay_range": "$9 USD/hora",
     "referral_url": null,
     "status": "active",
     "website": "https://www.telusdigital.com"
@@ -282,7 +282,7 @@
     "mexico_eligible": true,
     "name": "RWS TrainAI",
     "notes": "Tareas sencillas de evaluación; paga baja pero entrada fácil. Se aplica vía Lever.",
-    "pay_range": "$6–7/hora (roles sencillos)",
+    "pay_range": "$6–7 USD/hora (roles sencillos)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.rws.com"
