@@ -3,6 +3,41 @@
 Decisiones tomadas y por qué. Si una decisión cambia, se actualiza este
 archivo en el mismo commit que la implementa.
 
+## 0. Principios — construir para escalar, no para el MVP
+
+El proyecto se construye como si fuera a durar años y a crecer 10× en
+contenido y tráfico: estructura clara, documentación al día, decisiones
+escritas y nada de atajos que solo funcionan una vez. No es un proyecto
+"vibeado" que se cae al escalar; es un sistema mantenible.
+
+- **Separación de responsabilidades:** datos (`data/`), plantillas
+  (`src/templates/`), generación (`scripts/`), salida (`site/`). Un
+  cambio toca una sola capa.
+- **Un cambio, un commit, su doc actualizada** en el mismo commit.
+  La deuda técnica se registra en `docs/AUDITORIA.md` con su motivo;
+  no se esconde ni se deja para "después".
+- **Todo lo que se puede romper tiene test** (Fase A: 57 tests) y el
+  build valida antes de escribir nada. Si el build falla, `site/`
+  queda intacto.
+- **Sin dependencias sin justificar:** stdlib primero; cada dependencia
+  nueva (pytest, jsonschema) se anota con su motivo y es opcional en
+  ejecución cuando se puede.
+- **Sin secretos en el repo** (ni en el historial), sin PII innecesaria,
+  sin trackers de terceros salvo el beacon de Cloudflare.
+- **Si un archivo pasa de ~1.500 líneas o un módulo hace más de una
+  cosa, se divide** en vez de seguir creciendo. Candidato actual:
+  `build.py` (~1.200 líneas) cuando llegue el blog.
+- **Escalado por fases, no reescrituras:** JSON → base de datos →
+  data lake (Fases A/B/C en `docs/PORTAFOLIO_DATA_ENGINEER.md`);
+  estático → Workers + D1 para cuentas y newsletter.
+- **Rendimiento:** estático servido por CDN, assets con hash de
+  contenido, nada de JS pesado.
+
+**Límites conocidos hoy:** `build.py` es un solo archivo grande
+(dividir al llegar el blog); un solo archivo CSS; JSON como base de
+datos hasta la Fase B; el workflow de CI está escrito pero pendiente
+de subir a GitHub (falta el scope `workflow` en el token).
+
 ## 1. Sitio estático generado, sin backend (MVP)
 
 El contenido cambia una vez al día (revisión de vacantes), no cada segundo.
@@ -47,8 +82,8 @@ logo) y badge de dificultad (`sencilla` / `media` / `alta`).
 ## 5. Alojamiento: Cloudflare Pages
 
 Mismo patrón que el portafolio (portfolio.cassielrom.com): despliegue por
-API con el token existente, dominio `empleos.cassielrom.com` (subdominio,
-sin comprar dominio nuevo para el MVP). Cada despliegue es una versión
+API con el token existente, dominio `trabajaia.com` (antes
+`empleos.cassielrom.com`, que redirige 301). Cada despliegue es una versión
 completa; volver atrás es redesplegar la versión anterior.
 
 ## 6. Git como memoria del proyecto

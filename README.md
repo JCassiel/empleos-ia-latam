@@ -29,21 +29,30 @@ empleos-ia-latam/
 │   ├── ARCHITECTURE.md        Decisiones de arquitectura y por qué
 │   ├── DATA_SCHEMA.md         Formato exacto de cada archivo de datos
 │   ├── RUNBOOK.md             Operación diaria: actualizar, construir, desplegar
-│   ├── EQUIPO.md              Roles del equipo (startup: frontend, backend,
-│   │                          datos, seguridad, SEO, QA) y flujo de trabajo
+│   ├── EQUIPO.md              Roles del equipo y flujo de trabajo
 │   ├── PLAN_PROYECCION_3_6_MESES.md  Plan dic 2026 – may 2027, semana a semana
-│   └── BRIEF_GEMINI.md        Brief para generar el código con Gemini (Neon)
+│   ├── AUDITORIA.md           Hallazgos, fixes y revisiones, con fecha
+│   ├── PORTAFOLIO_DATA_ENGINEER.md  El proyecto como portafolio de Data Engineer
+│   ├── VISION_FUTURA.md       Cuentas, feed, newsletter, personalización
+│   ├── REFERIDOS.md           Investigación de programas de referidos
+│   ├── POSICIONAMIENTO_MARCA_PERSONAL.md  H1, historia y post de lanzamiento
+│   ├── PLAN_CRECIMIENTO.md    Canales, comunidad y marca
+│   └── BRIEF_*.md             Briefs para Gemini / ChatGPT
 ├── data/
-│   ├── site.json              Nombre, H1, subtítulo, dominio (aquí se cambia el H1)
+│   ├── site.json              Nombre, H1, subtítulo, dominio
 │   ├── platforms.json         Plataformas: paga, elegibilidad, links
-│   └── roles.json             Roles vigentes, verificados en la revisión diaria
+│   ├── roles.json             Roles vigentes, verificados en la revisión diaria
+│   ├── rates.json             Tasas de cambio USD (actualizadas a diario)
+│   └── schemas/               Esquemas JSON Schema de roles y plataformas
 ├── src/
 │   ├── templates/             Plantillas HTML (base, inicio, tarjetas, parciales)
 │   ├── styles/main.css        Estilos (un solo archivo, sin framework)
 │   └── assets/                Imágenes y favicon
 ├── scripts/
 │   ├── build.py               Genera el sitio estático desde data/
-│   └── ingest.py              Convierte la salida de la revisión diaria a roles.json
+│   ├── ingest.py              Convierte la salida de la revisión diaria a roles.json
+│   └── sync_vacancies.py      Sync diario: decide qué se publica, tasas, deploy
+├── tests/                     Suite pytest (build, ingest, sync)
 └── site/                      Salida generada (no se edita a mano, no va a git)
 ```
 
