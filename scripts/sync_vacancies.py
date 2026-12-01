@@ -11,10 +11,18 @@ cuando hay roles nuevos; si no hay nada, no toca nada.
 Reglas de publicación (conservadoras: ante la duda, no se publica y se
 anota el motivo en el log):
 - Solo roles con status ALERTADO, "applied" o sin status (lista base).
-  Nunca: EXCLUDED, "not alerted", "reviewed", "not applied", DECLINED,
-  REJECTED / Not selected, DROPPED, PAUSED, "not found", "low priority".
-- Paga: si el mínimo por hora es menor a $10, no se publica. Si la paga
-  dice BELOW/EXCLUDED, tampoco. Paga no publicada -> pay null.
+  Nunca: "not alerted", "reviewed", "not applied", DECLINED, REJECTED /
+  Not selected, DROPPED, PAUSED, "not found", "low priority", ni motivos
+  duros (México no elegible, solo EE. UU. / España, título o licencia que
+  no tiene, etc.). "EXCLUDED - below floor" SOLO por paga se re-evalúa
+  con la regla laxa de abajo.
+- Paga: piso $10/hora. Roles SENCILLOS (sin experiencia, tareas simples)
+  se publican desde $6/hora (regla laxa, 1 dic 2026: Cassiel señaló que
+  los roles sencillos de $6 de Outlier los puede hacer mucha gente).
+  Paga no publicada -> pay null. Paga por tarea/problema (no por hora)
+  -> pay null y el texto va en pay_note.
+- Dificultad: sencilla / media / alta, derivada de la entrada (ver
+  derive_difficulty y DATA_SCHEMA). Por defecto media.
 - URL: debe ser el link específico del rol, no un índice (p. ej.
   aitrainerhq.com/jobs/spanish no vale; aitrainerhq.com/job/<id>-... sí).
 - La plataforma debe existir en platforms.json (si no, se anota para
@@ -57,12 +65,24 @@ DEPLOY_SCRIPT = (
 )
 PROJECT = "empleos-ia-latam"
 PAY_FLOOR_HOURLY = 10
+PAY_FLOOR_EASY_HOURLY = 6  # Roles sencillos pueden publicarse desde $6/hora.
 
-SKIP_STATUS_WORDS = (
-    "excluded",
-    "not alerted",
-    "reviewed",
-    "not applied",
+# Motivos duros de exclusión (en status o nota). "EXCLUDED - below floor" ya
+# NO es motivo duro: con la regla laxa (1 dic 2026, Cassiel: los roles
+# sencillos de $6 de Outlier los puede hacer mucha gente) se re-evalúa con
+# la regla de paga de abajo.
+HARD_SKIP_WORDS = (
+    "mexico not eligible",
+    "us only",
+    "us-only",
+    "spain only",
+    "argentina/colombia only",
+    "master",
+    "cfa",
+    "jd +",
+    "md +",
+    "mba+",
+    "wrong background",
     "declined",
     "rejected",
     "not selected",
@@ -72,6 +92,20 @@ SKIP_STATUS_WORDS = (
     "low priority",
 )
 SKIP_NOTE_WORDS = ("does not have it", "low priority")
+SKIP_STATUS_PREFIXES = ("reviewed", "not applied", "not found", "not submitted")
+
+# Señales de que el rol es sencillo (tareas simples, sin experiencia).
+EASY_SIGNALS = (
+    "sin experiencia",
+    "no experience",
+    "sin título",
+    "no degree",
+    "qa rater",
+    "quality assurance rater",
+    "android ai evaluator",
+    "search engine evaluator",
+    "data annotator",
+)
 
 
 def slugify(text: str) -> str:
@@ -96,19 +130,23 @@ def clean_url(url: str) -> str:
     return urlunparse(parsed._replace(query=urlencode(kept)))
 
 
-def parse_pay(raw: str) -> tuple[str | None, str | None, str | None]:
-    """Devuelve (pay, pay_note, skip_reason)."""
+def parse_pay(raw: str) -> tuple[str | None, str | None, float | None]:
+    """Devuelve (pay, pay_note, min_por_hora).
+
+    min_por_hora es None si no hay paga por hora (o no hay paga). Si el
+    texto dice BELOW, min_por_hora es -1. Paga por tarea/problema (no por
+    hora) -> pay None y el texto crudo va en pay_note (no inventar /hora).
+    """
     text = (raw or "").strip()
-    if "below" in text.lower():
-        return None, None, "paga bajo el piso"
     numbers = [float(n) for n in re.findall(r"\$(\d+(?:\.\d+)?)", text)]
     if not numbers:
-        return None, "No publicada.", None
+        # Sin números: solo se descarta si el texto dice BELOW (paga bajo
+        # el piso sin cifra); si no, es paga no publicada.
+        low = -1.0 if "below" in text.lower() else None
+        return None, "No publicada.", low
     hourly = "/hr" in text or "/hora" in text
-    if hourly and min(numbers) < PAY_FLOOR_HOURLY:
-        return None, None, f"paga bajo el piso (${min(numbers):g}/hora)"
-    if len(numbers) > 2:
-        return None, text, None
+    if not hourly or len(numbers) > 2:
+        return None, text, min(numbers) if hourly else None
 
     def fmt(n: float) -> str:
         return f"${n:g}"
@@ -121,7 +159,28 @@ def parse_pay(raw: str) -> tuple[str | None, str | None, str | None]:
     extra = re.sub(r"\$[\d.]+(?:\s*-\s*\$[\d.]+)?\s*/\s*hr", "", text).strip(" ,")
     if extra:
         note = extra
-    return pay, note, None
+    return pay, note, min(numbers)
+
+
+def derive_difficulty(entry: dict) -> str:
+    """Dificultad del rol: sencilla / media / alta (ver DATA_SCHEMA).
+
+    A más dificultad, más paga. Señales de la entrada; por defecto media
+    (no prometer que es fácil sin evidencia).
+    """
+    text = " ".join(
+        str(entry.get(k) or "") for k in ("status", "note", "title")
+    ).lower()
+    if "difícil" in text:
+        return "alta"
+    if any(
+        k in text
+        for k in ("3+ años", "5+ años", "3+ yrs", "5+ yrs", "cpa", "cfa", "licencia", "phd")
+    ):
+        return "alta"
+    if any(k in text for k in EASY_SIGNALS):
+        return "sencilla"
+    return "media"
 
 
 def derive_type(title: str) -> str:
@@ -162,12 +221,18 @@ def decide(entry: dict, platform_by_norm: dict[str, dict]) -> tuple[dict | None,
     status_l = status.lower()
     note_l = note.lower()
 
+    # Motivos duros: se revisan SIEMPRE, incluso en roles "applied"
+    # (p. ej. el Rubric Reviewer: aplicado y RECHAZADO, nunca se publica).
+    if any(w in status_l or w in note_l for w in HARD_SKIP_WORDS):
+        return None, f"status no publicable ({status[:60]})"
     if status and not (
         status.startswith("ALERTADO") or status.startswith("applied")
     ):
-        return None, f"status no publicable ({status[:60]})"
-    if any(w in status_l for w in SKIP_STATUS_WORDS):
-        return None, f"status excluido ({status[:60]})"
+        if status_l.startswith(SKIP_STATUS_PREFIXES):
+            return None, f"status no publicable ({status[:60]})"
+        if "excluded" in status_l and "below floor" not in status_l:
+            return None, f"status no publicable ({status[:60]})"
+        # "EXCLUDED - below floor" solo por paga: se re-evalúa abajo.
     if any(w in note_l for w in SKIP_NOTE_WORDS):
         return None, "nota marca baja prioridad / requisito que no tiene"
     if not title or not platform_seen or not url:
@@ -186,18 +251,21 @@ def decide(entry: dict, platform_by_norm: dict[str, dict]) -> tuple[dict | None,
     if platform is None:
         return None, f"plataforma '{platform_seen}' no está en platforms.json"
 
-    pay, pay_note, skip = parse_pay(entry.get("pay") or "")
-    if skip:
-        return None, skip
+    # Paga: piso $10/hora; roles sencillos desde $6/hora.
+    difficulty = derive_difficulty(entry)
+    pay, pay_note, low = parse_pay(entry.get("pay") or "")
+    if low is not None and low < 0:
+        return None, "paga bajo el piso (texto BELOW)"
+    if low is not None and low < PAY_FLOOR_EASY_HOURLY:
+        return None, f"paga bajo el piso (${low:g}/hora)"
+    if low is not None and low < PAY_FLOOR_HOURLY and difficulty != "sencilla":
+        return None, f"paga bajo el piso (${low:g}/hora, dificultad {difficulty})"
 
     first_seen = entry.get("first_seen") or ""
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first_seen):
         return None, f"first_seen inválido ({first_seen})"
 
     rid = f"{slugify(title)}-{slugify(platform['id'])}"
-    difficulty = (
-        "difícil, listón alto" if "difícil" in (status_l + " " + note_l) else "directo"
-    )
     role = {
         "id": rid,
         "title": title,
@@ -212,6 +280,7 @@ def decide(entry: dict, platform_by_norm: dict[str, dict]) -> tuple[dict | None,
         "closes": None,
         "type": derive_type(title),
         "difficulty": difficulty,
+        "hours_per_week": None,
         "summary": (
             f"{title} en {platform['name']}: rol remoto de entrenamiento "
             "de IA, elegible desde México."
