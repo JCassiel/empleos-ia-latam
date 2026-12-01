@@ -143,6 +143,11 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   **HECHO 1 dic 2026:** cada sync escribe `sync-log-AAAA-MM-DD.md`
   (legible, formato sin cambios) y `.json` (decisiones estructuradas
   ADD/SKIP con motivo, consultable con jq/Python). **Fase A completa.**
+- ✅ Blog como segunda vía de ingesta — **HECHO 1 dic 2026:** los posts
+  de `/guias/` se ingieren desde Markdown con frontmatter validado
+  (slug, fecha, plataforma) y un candado de calidad: un post con
+  `<!-- REVISAR: -->` hace fallar el build. 13 tests del blog
+  (72 en total en `tests/`, todos en verde).
 
 ### Fase B — el salto a ingeniero de datos de verdad
 

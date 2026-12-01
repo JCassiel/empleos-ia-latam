@@ -21,15 +21,11 @@
 3. `como-es-la-entrevista-de-micro1-con-zara.md` — La entrevista de
    micro1 con Zara (duración 20–40 min, idioma, retakes, respuesta
    hasta 30 días; todo verificado).
+4. `que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.md` — Qué es el
+   entrenamiento de IA y cuánto se gana de verdad (qué hace un
+   entrenador día a día, rangos reales, para quién sí y para quién no).
 
 ## Próximos posts (esquema)
-
-### Post 4 — Qué es el entrenamiento de IA y cuánto se gana de verdad
-- Qué hace un AI trainer día a día (evaluar, escribir rúbricas,
-  anotar datos) sin humo.
-- Rangos reales de paga en Latinoamérica, con ejemplos de roles
-  abiertos en TrabajaIA.
-- Para quién sí es y para quién no.
 
 ### Post 5 — Errores comunes al postular a trabajos de IA (y cómo evitarlos)
 - Postular sin leer requisitos, perfil incompleto, esperar una sola

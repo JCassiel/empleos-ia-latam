@@ -82,6 +82,7 @@ def test_load_posts_reales():
         "como-postular-a-mercor-desde-mexico",
         "comparativa-pagas-plataformas-ia-2026",
         "como-es-la-entrevista-de-micro1-con-zara",
+        "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
     }
     # La comparativa lleva tabla renderizada; el de micro1, el enlace a empleos.
     pay = next(p for p in posts if p["slug"] == "comparativa-pagas-plataformas-ia-2026")
@@ -90,6 +91,9 @@ def test_load_posts_reales():
     micro1 = next(p for p in posts if p["slug"] == "como-es-la-entrevista-de-micro1-con-zara")
     assert "20 a 40 minutos" in micro1["body_html"]
     assert "<!-- REVISAR:" not in micro1["body_html"]
+    que_es = next(p for p in posts if p["slug"] == "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana")
+    assert "Evaluar respuestas" in que_es["body_html"]
+    assert "$11,908" in que_es["body_html"]
 
 
 def test_load_posts_slug_no_coincide_con_archivo(tmp_path):
@@ -164,6 +168,7 @@ def test_build_site_incluye_blog(tmp_path):
         "como-postular-a-mercor-desde-mexico",
         "comparativa-pagas-plataformas-ia-2026",
         "como-es-la-entrevista-de-micro1-con-zara",
+        "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -178,4 +183,4 @@ def test_build_site_incluye_blog(tmp_path):
 
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
-    assert "3 guías" in capsys.readouterr().out
+    assert "4 guías" in capsys.readouterr().out
