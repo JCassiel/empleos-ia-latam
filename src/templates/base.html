@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
-  <link rel="stylesheet" href="/main.css">
+  <link rel="stylesheet" href="/main.css?v={{ css_version }}">
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -27,6 +27,6 @@
     {{{ content_html }}}
   </main>
   {{{ footer_html }}}
-  <script src="/main.js" defer></script>
+  <script src="/main.js?v={{ js_version }}" defer></script>
 </body>
 </html>

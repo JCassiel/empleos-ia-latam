@@ -75,3 +75,18 @@ revisa antes de pasar a la siguiente. Solo se modifica esa sección.
 5. **Categorías** (chips).
 6. **Logo de Rise Data Labs** (sin asset).
 7. **Newsletter** (solo cuando haya backend, fase 2).
+
+## Veredicto de la prueba sin caché (1 dic 2026, ~12:27)
+
+Prueba en navegador cloud sin caché (URL del despliegue 2f4e70cf, ventana
+1919×998 px): **todo se ve bien**. Héroe compacto (imagen ~1/3 del ancho,
+título + botones + stats sin bajar), pasos con iconos ~20 px, recomendador
+con las 3 preguntas y botones, filtros de /empleos/ en filas limpias sin
+solapamientos, 14 roles, estilos completos. **Conclusión: el código v3 está
+bien; lo roto era caché viejo en el navegador de la Mac.**
+
+Actualización del plan: los puntos 2–5 pasan a ser **verificación con caché
+fresco** (recarga forzada Cmd+Shift+R en la Mac): si algo sigue mal ahí,
+entonces sí se corrige con Gemini Neon por sección. Lo que sí se corrige ya:
+el punto 1 (cache-busting, para que cada despliegue llegue con archivos
+nuevos y esto no vuelva a pasar) y el punto 6 (logo de Rise, falta el asset).

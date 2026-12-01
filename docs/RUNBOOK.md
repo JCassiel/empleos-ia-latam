@@ -65,8 +65,11 @@ datos rotos.
   `/plataformas/` 200 con las 24 tarjetas; una página de
   plataforma 200 con sus roles; una página de categoría 200 con sus roles;
   `/hero.webp` 200 (image/webp, 144 KB); un logo 200; `/sitemap.xml` 200 con
-  34 `<loc>` y 0 `.html`; `/main.js` 200 con el tamaño actual (v3: 8.350
-  bytes). **Usar las URLs limpias
+  34 `<loc>` y 0 `.html`; `/main.css?v=<hash>` y `/main.js?v=<hash>` 200
+  (cache-busting desde el 1 dic 2026: la URL lleva los primeros 8 hex del
+  sha256 del archivo, así cada despliegue con CSS/JS distinto usa una URL
+  distinta y el navegador no sirve la versión cacheada; el hash se lee en
+  el HTML servido). **Usar las URLs limpias
   (`/plataformas/mercor`, `/categorias/<slug>`): Pages responde 308 a
   cualquier URL `.html` y la redirige a la limpia.** La URL del despliegue
   (`https://<id>.empleos-ia-latam.pages.dev`) es la referencia autoritativa:

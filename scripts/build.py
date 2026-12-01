@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import ctypes
 import errno
+import hashlib
 from collections import defaultdict
 from datetime import date
 import html
@@ -730,6 +731,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         },
     )
 
+    def asset_version(path: Path) -> str:
+        """Versión corta (8 hex) del contenido de un asset, para cache-busting.
+
+        Cada despliegue con un CSS/JS distinto genera una URL distinta
+        (/main.css?v=<hash>), así el navegador no sirve la versión cacheada
+        de un despliegue anterior (eso rompió la vista de la v3 en dic 2026:
+        el dominio cachea assets 4 h).
+        """
+        return hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+
+    css_version = asset_version(STYLES_FILE)
+    js_version = asset_version(JS_FILE)
+
     def render_page(
         page_title: str,
         meta_description: str,
@@ -760,6 +774,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "page_title": page_title,
                 "meta_description": meta_description,
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
+                "css_version": css_version,
+                "js_version": js_version,
                 "site_name": site["site_name"],
                 "header_html": header_html,
                 "content_html": content_html,

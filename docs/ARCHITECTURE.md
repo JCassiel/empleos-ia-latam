@@ -111,6 +111,13 @@ action="#" con TODO: backend Formspree o Worker — fase 2, junto con
 login y lectura de CV). Todo sigue siendo cliente: el sitio funciona sin
 JS (los filtros quedan ocultos hasta que main.js los revela).
 
+Cache-busting (1 dic 2026): desde el despliegue 8865c63d, `main.css` y
+`main.js` se enlazan con versión por hash de contenido
+(`/main.css?v=<hash>`, `/main.js?v=<hash>`, primeros 8 hex del sha256 del
+archivo, calculado por `build.py`). Sin esto, la v3 se vio rota en un
+navegador que servía el CSS/JS de la v2 desde su caché (el dominio cachea
+assets 4 h); con URLs versionadas cada despliegue usa archivos nuevos.
+
 ## 9. Links de referido: configuración, no magia
 
 No existe una API de códigos de referido. Cada plataforma da su link al
