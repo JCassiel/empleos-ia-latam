@@ -48,7 +48,9 @@ Fuentes → Ingesta → Transformación → Validación → Publicación → Mon
     solo cuando las horas son conocidas.
   - Clasifica dificultad (sencilla / media / alta).
   - Genera JSON-LD `JobPosting` (solo roles con paga; `baseSalary` solo con
-    valor único).
+    valor único) y JSON-LD `FAQPage` en la home con las mismas 5 preguntas
+    visibles (la respuesta de paga es dinámica, igual que en la plantilla;
+    1 dic 2026, 3 tests).
   - Inyecta las tasas del día para la conversión a moneda local en el
     navegador (detección por zona horaria + idioma, sin backend ni IP).
 
@@ -57,8 +59,9 @@ Fuentes → Ingesta → Transformación → Validación → Publicación → Mon
   (73 roles vistos), respuestas crudas de la API de tipos de cambio.
 - **Silver (curado):** `data/roles.json`, `data/platforms.json`,
   `data/rates.json` — esquemas documentados en `docs/DATA_SCHEMA.md`.
-- **Gold (servido):** 34 páginas HTML generadas + sitemap + JSON-LD,
-  servidas por Cloudflare Pages con CDN.
+- **Gold (servido):** 41 páginas HTML generadas (14 roles, 24 plataformas,
+  6 guías publicadas) + sitemap + JSON-LD, servidas por Cloudflare Pages
+  con CDN.
 
 ### Orquestación y CI/CD
 - **Crons**: sync diario 09:07, monitoreo del sitio 09:30 y 19:00,
@@ -75,6 +78,11 @@ Fuentes → Ingesta → Transformación → Validación → Publicación → Mon
 - `docs/AUDITORIA.md`: hallazgos de las revisiones visuales y auditorías.
 - Monitoreo dos veces al día: el sitio está vivo, el sync corrió, y solo
   se avisa a Cassiel cuando hay un hallazgo real.
+- Search Console (1 dic 2026): dominio trabajaia.com verificado, sitemap
+  enviado, indexación manual pedida para home, /empleos/, /plataformas/
+  y /guias/ (ninguna estaba indexada aún) y cambio de dirección
+  configurado desde empleos.cassielrom.com (propiedad vieja verificada
+  por DNS; el registro TXT debe quedarse).
 - Lecciones reales documentadas (caché de 4 h que hizo ver el sitio
   "roto", specs copiadas en un listing falso, `$` sin moneda que se leía
   como pesos): un ingeniero documenta sus incidentes, no los esconde.
@@ -114,7 +122,8 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
 
 - No hay base de datos: el almacén son archivos JSON.
 - No hay orquestador real (Airflow / Prefect): la orquestación son crons.
-- No hay tests automatizados (pytest) ni CI (GitHub Actions).
+- Hay 91 tests con pytest en verde, pero la CI (GitHub Actions) está
+  escrita y aún no subida a GitHub (al token le falta el scope `workflow`).
 - No hay data warehouse ni modelos dbt; no hay particionado por fecha.
 - No hay alertas automáticas ante fallos de calidad (solo logs y revisión).
 - No hay API ni backend (por eso cuentas, newsletter y feed son fase 2).
@@ -125,7 +134,8 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
 ### Fase A — rápido, sin cambiar la arquitectura
 - ✅ Tests con pytest para `build.py`, `ingest.py` y `sync_vacancies.py`
   (parseo de paga, cálculo mensual, reglas HARD_SKIP, validación de tasas)
-  — **HECHO 1 dic 2026: 51 tests en `tests/`, todos en verde.** Al
+  — **HECHO 1 dic 2026: 91 tests en `tests/`, todos en verde** (51 al
+  inicio de Fase A; +19 del blog; +3 del JSON-LD FAQPage). Al
   escribirlos salió un bug real: `parse_pay` recortaba los rangos con un
   solo signo de dólar ("$85-110/hr", la forma real de los datos) a solo
   el mínimo ("$85/hora") y dejaba el rango en `pay_note`. Corregido en
@@ -147,16 +157,17 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   de `/guias/` se ingieren desde Markdown con frontmatter validado
   (slug, fecha, plataforma) y un candado de calidad: un post con
   `<!-- REVISAR: -->` hace fallar el build. 19 tests del blog
-  (78 en total en `tests/`, todos en verde). **Imágenes (1 dic 2026):**
+  (91 en total en `tests/`, todos en verde). **Imágenes (1 dic 2026):**
   cada post lleva foto de portada de Pexels (licencia libre) con
   verificación visual antes de usarla, guardada en el repo y servida
   como `og:image` con sus dimensiones reales leídas del JPEG —
   un mini-pipeline de contenido con control de licencia y de calidad.
   **Publicado 1 dic 2026 (despliegue `0a43ed64`):** 5 posts en vivo
   en `/guias/` (40 páginas en total), revisión visual sin hallazgos
-  y sitemap reenviado en Search Console. **Borradores:** un post con
-  `draft: true` se excluye del build sin validar (el post 6, Alignerr,
-  quedó así pendiente de la revisión de Cassiel).
+  y sitemap reenviado en Search Console. **Post 6 (Alignerr) publicado
+  el mismo día (despliegue `68b791c6`, 41 páginas); post 7 programado
+  para el 2 dic ~10:00 por cron.** **Borradores:** un post con
+  `draft: true` se excluye del build sin validar.
 
 ### Fase B — el salto a ingeniero de datos de verdad
 
