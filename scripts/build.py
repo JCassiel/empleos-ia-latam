@@ -288,7 +288,7 @@ def build_job_posting_jsonld(role: dict[str, Any]) -> str:
         }
 
     # Escapar </ para evitar cierre prematuro de etiqueta script.
-    serialized = json.dumps(payload, ensure_ascii=False).replace("</", "<\/")
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
