@@ -31,12 +31,28 @@ como `datos: ...`.
 
 ## Despliegue (Cloudflare Pages)
 
-- Proyecto Pages: `empleos-ia-latam` (por crear).
-- Dominio: `empleos.cassielrom.com` → CNAME a `<proyecto>.pages.dev`.
-- Método: el mismo flujo de subida directa que el portafolio (token
-  Cloudflare existente, script en
-  `~/workspace/custom-connectors/custom.cloudflare/bin/deploy_pages.py`
-  adaptado a este proyecto, o su equivalente en `scripts/`).
+- Proyecto Pages: `empleos-ia-latam` (creado 1 dic 2026, id
+  `39292e41-4fa2-4e8a-9026-52143927450b`, subdominio
+  `empleos-ia-latam.pages.dev`).
+- Dominio: `empleos.cassielrom.com` (adjuntado 1 dic 2026, CNAME `empleos` →
+  `empleos-ia-latam.pages.dev`, proxied; id de registro
+  `5ce36c66190b2903b4fe7db1ada25752`).
+- Script de despliegue genérico:
+  `~/workspace/custom-connectors/custom.cloudflare/bin/deploy_site.py`
+  (mismo flujo de subida directa que el portafolio, parametrizado):
+  ```bash
+  python3 ~/workspace/custom-connectors/custom.cloudflare/bin/deploy_site.py \
+    empleos-ia-latam ~/workspace/empleos-ia-latam/site empleos.cassielrom.com
+  ```
+  El script crea el proyecto si no existe, sube los archivos, despliega y
+  adjunta el dominio + CNAME. Primer despliegue: `f2953c75` (1 dic 2026).
+- **Lección (1 dic 2026):** al adjuntar el dominio, el cuerpo JSON debe ser
+  `{"name": "empleos.cassielrom.com"}`. Con `{"domain": ...}` la API responde
+  400, código 8000015 ("invalid TLD") porque el campo `name` llega vacío.
+- Verificación en vivo: el DNS del sandbox devuelve IPs sintéticas, así que
+  se verifica con DoH + `curl --resolve host:443:<IP real>`. La página debe
+  devolver HTTP 200 con los 7 roles, las 21 plataformas y los bloques
+  JSON-LD. Nunca afirmar que está en vivo sin esta comprobación.
 - Rollback: en el panel de Cloudflare Pages, reactivar el despliegue
   anterior. Cada despliegue queda guardado.
 
