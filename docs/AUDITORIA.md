@@ -341,3 +341,23 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   (post 7 sigue en borrador; se publica 2 dic por cron). Sitemap: 9
   entradas /guias/. Cron publica-post-7-blog corregido el mismo día
   (8 guías/1 borrador, 43 páginas, sitemap 9).
+- Referido de Alignerr CARGADO 1 dic 2026, 17:39 (despliegue 3772b718,
+  commit de40c67; tests 91/91, build 43 páginas). Cassiel calificó
+  "Qualified" en Spanish Workspace Evaluator el mismo día (entrevista
+  con Zara hecha por él; onboarding completo + Stripe listo) y eso
+  desbloqueó /referrals. Alignerr no expone link general como texto:
+  solo botones "Copy link" por vacante. El link cargado es el de
+  Senior Software Engineer — AI Evaluation & Benchmarks ($80–100/h):
+  app.alignerr.com/signin?referral-code=fd383f23-61a0-4ecd-941b-
+  db3864bce3d6&program=b7f918c0-4ef7-11f1-9dec-3d76718b1a77&
+  referralJobId=952ca34f-ddf2-4cbf-8ac2-bdc3750f628c. Obtenido leyendo
+  el portapapeles de su Mac con control directo (la Mac estaba
+  bloqueada; Cassiel la desbloqueó y se reintentó; el pegado en la
+  barra de direcciones reveló el link y se verificó que carga la
+  página real de registro). Verificado en vivo: el botón "Aplicar" de
+  /plataformas/alignerr apunta al link (2 ocurrencias). Discrepancia
+  de términos: la página en vivo muestra "Project referrals"
+  CC-Agentic-Coding-Taiga "20% of earnings · up to $300 per
+  referral", distinto de los $150 fijos de las fuentes secundarias;
+  la página en vivo manda. Segundo link por vacante (Senior SWE —
+  Agentic Coding) sin cargar.

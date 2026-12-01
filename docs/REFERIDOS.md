@@ -83,8 +83,12 @@
 
 ### 3. Alignerr — ✅ Sí
 
-- **Paga:** **$150 en total: $25 cuando el referido se registra + $125 después de que
-  trabaje 10 horas.**
+- **Estado: ✅ CARGADO 1 dic 2026** (despliegue 3772b718, commit de40c67; verificado en vivo: el botón "Aplicar" de /plataformas/alignerr apunta al link, 2 ocurrencias).
+- **Link cargado (por vacante, Senior Software Engineer — AI Evaluation & Benchmarks, $80–100/h):** `https://app.alignerr.com/signin?referral-code=fd383f23-61a0-4ecd-941b-db3864bce3d6&program=b7f918c0-4ef7-11f1-9dec-3d76718b1a77&referralJobId=952ca34f-ddf2-4cbf-8ac2-bdc3750f628c`
+- **Cómo se obtuvo:** Cassiel calificó como "Qualified" en Spanish Workspace Evaluator el 1 dic 2026 (entrevista con Zara hecha por él mismo ese día; onboarding completo + Stripe listo). Eso desbloqueó /referrals. Alignerr NO muestra un link general como texto: solo botones "Copy link" por vacante. El navegador copió el link pero no pudo leer el portapapeles; Manolo lo leyó con control directo de la Mac de Cassiel (pegado en la barra de direcciones de Chrome) y verificó que carga la página real de registro de Alignerr.
+- **Paga (según investigación previa):** **$150 en total: $25 cuando el referido se registra + $125 después de que trabaje 10 horas.**
+- **⚠️ Discrepancia de términos (1 dic 2026, página en vivo):** /referrals muestra "Project referrals" para "CC-Agentic-Coding-Taiga" con **"Earn 20% of earnings · up to $300 per referral"**, distinto de los $150 fijos de las fuentes secundarias. La página en vivo manda; el esquema exacto por referido se confirma cuando caiga el primer pago.
+- **Pendiente:** existe un SEGUNDO link por vacante (Senior Software Engineer — Agentic Coding) detrás de su propio botón "Copy link" — no cargado; solo hace falta si esa vacante se publica como rol en el sitio.
 - **Dónde está el link:** dashboard → página **"Refer & earn"** (app.alignerr.com/referrals,
   requiere iniciar sesión).
 - **Requisitos:** cuenta activa; el referido debe registrarse por el link y completar
