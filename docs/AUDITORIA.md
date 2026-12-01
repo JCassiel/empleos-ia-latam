@@ -297,9 +297,18 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   plantilla). 3 tests nuevos en test_build.py; suite 91/91 en verde.
   Despliegue d1d07ea6, verificado en vivo: 1 bloque FAQPage, 5 preguntas.
   Commit 91051c6.
-- Indexación manual en Search Console (home, /empleos/, /plataformas/,
-  /guias/ + cambio de dirección empleos.cassielrom.com → trabajaia.com):
-  tarea de navegador en curso (3ab16f06); resultado pendiente.
+- Indexación manual en Search Console: pedida para home, /empleos/,
+  /plataformas/ y /guias/ (las 4 estaban "URL is not on Google",
+  descubiertas sin indexar; la prueba en vivo pasó y Search Console
+  confirmó "Se ha solicitado la indexación" en cada una).
+- Cambio de dirección COMPLETO: propiedad de dominio cassielrom.com
+  agregada y verificada por DNS (registro TXT en la raíz de la zona,
+  NO borrar) y cambio de dirección configurado desde la propiedad
+  https://empleos.cassielrom.com/ hacia trabajaia.com (inicio 1 dic
+  2026, validación 301 + verificación de ambos sitios OK). El intento
+  desde la propiedad de dominio falló porque cassielrom.com raíz no
+  tiene DNS (solo existe el subdominio empleos) y el traslado es solo
+  del subdominio, no de todo el dominio.
 - Documentos del primer consolidado de mejora continua guardados en el
   repo (commit 2d4789b): MEJORA_CONTINUA_2026-12-01.md, PROPUESTA_SEO,
   PROPUESTA_SECCIONES, PLAN_DIFUSION_SEMANA.
