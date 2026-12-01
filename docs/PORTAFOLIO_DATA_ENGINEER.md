@@ -145,6 +145,9 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   ADD/SKIP con motivo, consultable con jq/Python). **Fase A completa.**
 
 ### Fase B — el salto a ingeniero de datos de verdad
+
+> Diseño detallado (propuesta) en `docs/FASE_B_DISENO.md`.
+
 - **PostgreSQL (o DuckDB primero) como almacén:** `roles`,
   `platforms`, `rates` como tablas; el JSON pasa a ser exportación.
 - **Modelos dbt (bronze → silver → gold en SQL):** la transformación
