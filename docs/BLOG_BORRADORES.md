@@ -54,6 +54,12 @@ tarjeta de `/guias/` y como su `og:image` al compartirlo.
 
 ## Próxima tanda (esquema)
 
+### Post 6 — PUBLICADO 1 dic 2026
+"Cómo es la entrevista de Alignerr (y cómo prepararte)" — aprobado por Cassiel 1 dic 15:04, publicado el mismo día (despliegue 68b791c6, 41 páginas).
+
+### Post 7 — programado para el 2 dic 2026
+"Cómo armar tu perfil para que te seleccionen" — aprobado por Cassiel 1 dic 15:04; publicación automática 2 dic ~10:00 (cron runonce `publica-post-7-blog`).
+
 ### Post 8 — Cuánto tarda cada plataforma en responder (y qué hacer mientras)
 - Tiempos reales: Mercor ~4 semanas, micro1 hasta 30 días, etc.
 - Qué hacer mientras esperas: postular a varios, preparar evaluaciones.

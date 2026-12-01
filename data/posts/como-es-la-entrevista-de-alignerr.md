@@ -2,11 +2,10 @@
 title: "Cómo es la entrevista de Alignerr (y cómo prepararte)"
 slug: "como-es-la-entrevista-de-alignerr"
 description: "Qué es Alignerr, cuánto paga el rol en español y cómo es su entrevista corta con IA (Zara) y la verificación de identidad."
-date: 2026-12-06
+date: 2026-12-01
 author: Cassiel
 platform: alignerr
 tags: ["alignerr", "entrevista", "guía"]
-draft: true
 image: "como-es-la-entrevista-de-alignerr.jpg"
 image_alt: "Mujer en una videollamada en su laptop en casa, tomando notas"
 image_credit: "Anna Shvets / Pexels"

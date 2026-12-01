@@ -270,3 +270,22 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   Las "34 páginas descubiertas" que muestra la tabla son de la
   lectura anterior de Google; el conteo debe subir a 40 en su próxima
   lectura.
+
+## 2026-12-01 — Publicación del post 6 (Alignerr)
+
+- Cassiel revisó los posts 6 y 7 y los aprobó tal cual ("me parecen
+  perfectos") a las 15:04. Decisión de cadencia: publicar el 6 hoy
+  y el 7 mañana (2 dic) para no concentrar 7 posts en un solo día y
+  mantener contenido fresco durante la semana.
+- Post 6 publicado: "Cómo es la entrevista de Alignerr (y cómo
+  prepararte)", fecha 2026-12-01, draft eliminado. Tests: 3 tests de
+  test_blog.py actualizados para esperar 6 guías (1 borrador);
+  suite 78/78 en verde. Build --check: 6 guías (1 borrador),
+  41 páginas. Despliegue 68b791c6, post verificado 200 en la URL
+  de despliegue; sitemap con 7 entradas de /guias/ (índice + 6 posts).
+- Post 7 ("Cómo armar tu perfil para que te seleccionen") queda
+  programado para el 2 dic ~10:00 mediante cron runonce
+  (publica-post-7-blog): quita draft, fecha 2026-12-02, tests,
+  build, deploy y verificación.
+- Sitemap NO reenviado todavía en Search Console: se reenvía tras
+  publicar el post 7 (2 dic), con 42 páginas.

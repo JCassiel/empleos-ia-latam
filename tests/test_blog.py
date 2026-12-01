@@ -84,9 +84,10 @@ def test_load_posts_reales():
         "como-es-la-entrevista-de-micro1-con-zara",
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
+        "como-es-la-entrevista-de-alignerr",
     }
-    # El post de Alignerr es borrador (draft: true): no se publica.
-    assert "como-es-la-entrevista-de-alignerr" not in {p["slug"] for p in posts}
+    # El post 7 (perfil) sigue siendo borrador (draft: true): no se publica.
+    assert "como-armar-tu-perfil-para-que-te-seleccionen" not in {p["slug"] for p in posts}
     # La comparativa lleva tabla renderizada; el de micro1, el enlace a empleos.
     pay = next(p for p in posts if p["slug"] == "comparativa-pagas-plataformas-ia-2026")
     assert "<table>" in pay["body_html"]
@@ -255,6 +256,7 @@ def test_build_site_incluye_blog(tmp_path):
         "como-es-la-entrevista-de-micro1-con-zara",
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
+        "como-es-la-entrevista-de-alignerr",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -266,9 +268,9 @@ def test_build_site_incluye_blog(tmp_path):
         assert f'src="/blog/{slug}.jpg"' in post_html
         assert f'content="https://trabajaia.com/blog/{slug}.jpg"' in post_html
         assert "Foto:" in post_html
-    # El post de Alignerr es borrador: no se genera ni aparece en el índice.
-    assert not (out / "guias/como-es-la-entrevista-de-alignerr.html").exists()
-    assert "como-es-la-entrevista-de-alignerr" not in index
+    # El post 7 (perfil) es borrador: no se genera ni aparece en el índice.
+    assert not (out / "guias/como-armar-tu-perfil-para-que-te-seleccionen.html").exists()
+    assert "como-armar-tu-perfil-para-que-te-seleccionen" not in index
     assert '<img class="post-card-image"' in index
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/guias/</loc>" in sitemap
@@ -280,5 +282,5 @@ def test_build_site_incluye_blog(tmp_path):
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
-    assert "5 guías" in out
-    assert "2 borradores" in out
+    assert "6 guías" in out
+    assert "1 borrador" in out
