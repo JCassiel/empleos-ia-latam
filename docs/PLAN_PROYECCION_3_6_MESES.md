@@ -48,6 +48,9 @@
   newsletter de LinkedIn en vivo.
 - **Semana 2** — Meta: 25 roles y 30 plataformas. Diseño Fase B
   (esquema Postgres/DuckDB para `roles`, `platforms`, `rates`).
+  Sección `/guias/` (blog) en vivo + primeros 5 posts (1–2 por semana):
+  guías con la experiencia real de Cassiel, cada post enlaza a los roles
+  y lleva el link de referido de la plataforma.
 - **Semana 3** — Contenido: calendario de tips y noticias; empuje para
   los primeros 100 suscriptores del newsletter.
 - **Semana 4** — Reporte mensual #2. Primera revisión de ingresos por
@@ -96,6 +99,7 @@
 | Plataformas | 24 | 30+ |
 | Páginas indexadas (Search Console) | 0 (recién verificado) | 60+ |
 | Suscriptores newsletter | 0 | 500 |
+| Posts del blog | 0 | 20+ |
 | Visitas/mes (Web Analytics) | sin datos aún | medir desde enero |
 | Ingresos por referidos | $0 | > $0 |
 | Seguidores LinkedIn (perfil de Cassiel) | en crecimiento | primer mensaje inbound |

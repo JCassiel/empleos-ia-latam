@@ -81,6 +81,21 @@ visual si es visible) → despliegue → auditoría/registro → commit + push
 - Si algo se rompe: rollback al despliegue anterior en Pages + revert
   del commit, y se registra en `docs/AUDITORIA.md`.
 
+## Paralelismo y modelos (1 dic 2026)
+
+- **Varias tareas a la vez:** cuando hay varias tareas independientes,
+  se abren varias pestañas de Gemini y varias de ChatGPT a la vez, cada
+  una con su tarea. Manolo junta los resultados, los analiza, los
+  implementa y los verifica. No es obligatorio: si la tarea es una sola,
+  una pestaña basta.
+- **Gemini primero:** ahí están más tokens. Gemini Neon en esfuerzo
+  medio o alto según la tarea (alto para builds, arquitectura y
+  problemas duros; medio para tareas rutinarias). ChatGPT Astra 6.2
+  (Work) solo para diseño y frontend cuando aporta.
+- **El orquestador decide** el esfuerzo y el reparto por tarea; el
+  resultado final siempre pasa por la revisión y verificación de Manolo
+  antes de desplegar.
+
 ## Escalación
 
 Lo que necesita a Cassiel (aprobación, contraseña, inicio de sesión,
