@@ -250,3 +250,15 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   Revisión visual pedida sobre la URL de despliegue; reenvío del
   sitemap en Search Console pendiente de que el dominio sirva las
   40 entradas.
+
+- **Revisión visual del blog (1 dic 2026, ~14:58, URL de despliegue
+  `0a43ed64`):** índice `/guias/` con exactamente 5 tarjetas, todas
+  con su imagen cargada, título, fecha "1 de diciembre de 2026",
+  descripción y tags; ningún post de Alignerr (solo se menciona el
+  nombre dentro de la descripción de la comparativa). Post de Mercor
+  completo: figura con la foto y el pie exacto "Foto: SHVETS
+  production / Pexels", tabla de pagas con 7 filas legible, secciones
+  completas y "Más guías" con 3 tarjetas. Sin problemas de diseño
+  (sin texto cortado, imágenes rotas, desbordes ni tarjetas
+  amontonadas). Nota cosmética: la rejilla de 2 columnas deja la 5ª
+  tarjeta sola en su fila — normal con número impar, no es defecto.
