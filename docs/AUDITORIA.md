@@ -222,3 +222,31 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
 - Docs actualizados: ARCHITECTURE (§12), DATA_SCHEMA (formato de
   posts), RUNBOOK (dependencia `markdown`), PLAN (blog en Mes 1),
   BLOG_BORRADORES (índice de posts listos + esquema 4–5).
+
+## 1 dic 2026 — Publicación del blog (5 guías, 40 páginas)
+
+- **Despliegue `0a43ed64`** (commit `fbb2eed`): el blog sale en vivo con
+  5 posts (Mercor, comparativa de pagas, micro1/Zara, qué es el
+  entrenamiento de IA, errores comunes) + índice `/guias/`. El sitio
+  pasa de 34 a 40 páginas; sitemap con 40 entradas.
+- **Fechas:** los 5 posts llevan fecha 2026-12-01 (día real de
+  publicación); las fechas escalonadas previstas (2, 4 y 5 dic) se
+  corrigieron para no publicar con fecha futura.
+- **Post 6 (Alignerr) NO publicado:** Cassiel aprobó el texto de los
+  5 primeros pero no ha revisado el 6º, así que quedó como borrador
+  con `draft: true`. Nuevo soporte de borradores en el build
+  (`load_posts` devuelve también el conteo; `--check` muestra
+  "5 guías (1 borrador)"; los borradores se excluyen sin validarse).
+  78 tests en verde, incluido un test nuevo del mecanismo de borradores.
+- **Lección (build):** no encadenar commits a `pytest ... | tail -1`:
+  `tail` devuelve 0 aunque pytest falle y el commit entra con tests
+  rotos (pasó al publicar el post 6: 2 tests fallaron y el commit
+  `d1d3983` entró igual; corregido con `0194f1d`). Registrado en
+  `~/AGENTS.md`.
+- **Caché del dominio:** tras el despliegue, `trabajaia.com/guias/`
+  devolvía 200 pero con el contenido viejo (0 tarjetas, sitemap con
+  34 entradas) mientras la URL de despliegue ya servía el blog
+  correcto — el conocido retraso de caché de borde (hasta ~4 h).
+  Revisión visual pedida sobre la URL de despliegue; reenvío del
+  sitemap en Search Console pendiente de que el dominio sirva las
+  40 entradas.

@@ -1,17 +1,19 @@
-# Borradores del blog (/guias/) — BORRADOR, no publicar
+# Blog (/guias/) — PUBLICADO 1 dic 2026 (5 posts en vivo)
 
-> Los posts 1–6 ya están en `data/posts/` como archivos Markdown
-> listos para el build (la infraestructura de `/guias/` está hecha).
-> Nada se publica sin el visto bueno de Cassiel al texto exacto.
-> Las cifras de paga salen de `data/roles.json` (verificadas); la
-> experiencia personal es la suya y él la corrige si algo no cuadra.
-> Cuando un borrador se aprueba, se despliega con el resto del sitio.
+> Los posts 1–5 están PUBLICADOS en trabajaia.com/guias/ desde el
+> 1 dic 2026 (despliegue `0a43ed64`). Nada se publica sin el visto
+> bueno de Cassiel al texto exacto. Las cifras de paga salen de
+> `data/roles.json` (verificadas); la experiencia personal es la suya
+> y él la corrige si algo no cuadra.
 >
 > Cadencia objetivo: **3 posts por semana** (4 solo cuando el flujo
 > esté aceitado; calidad antes que cantidad). Cada post enlaza a los
 > roles y a la página de la plataforma en TrabajaIA.
+>
+> Un post con `draft: true` es borrador: no se publica hasta que
+> Cassiel apruebe su texto y se le quite el `draft`.
 
-## Posts listos en `data/posts/`
+## Posts publicados en `data/posts/` (1 dic 2026)
 
 1. `como-postular-a-mercor-desde-mexico.md` — Cómo postular a Mercor
    desde México (tabla de paga verificada, pasos, errores).
@@ -26,10 +28,15 @@
    entrenador día a día, rangos reales, para quién sí y para quién no).
 5. `errores-comunes-al-postular-a-trabajos-de-ia.md` — Errores comunes
    al postular (8 errores + checklist antes de aplicar).
+
+## Borrador pendiente de revisión
+
 6. `como-es-la-entrevista-de-alignerr.md` — Cómo es la entrevista de
    Alignerr (la misma Zara de micro1; entrevista en español + Persona;
    duración ~15 min según guías de candidatos; retakes muy limitados;
    paga $15–35/hora verificada contra `platforms.json`).
+   **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+   no se publica hasta que apruebe el texto exacto.**
 
 **Imágenes (1 dic 2026):** los 6 posts llevan foto de portada de
 Pexels (licencia libre), verificada visualmente, guardada en
