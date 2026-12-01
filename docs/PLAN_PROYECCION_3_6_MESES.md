@@ -43,7 +43,11 @@
   pendientes de Cassiel: calculadora, páginas por país, Product Hunt,
   Novedades v1. Búsqueda semanal de becas e incentivos programada
   (sábados ~09:00); hallazgo principal: Santander Skills for Work 2026,
-  fecha límite 9 dic.
+  fecha límite 9 dic. Calculadora de sueldo construida en borrador (rama
+  `draft/calculadora`, sin desplegar): página `/calculadora/` con
+  deslizadores, tablas de roles y plataformas generadas en el build;
+  pendiente la aprobación de Cassiel de las estimaciones mensuales y del
+  texto del aviso.
 - **Semana 2 (8–14 dic)** — Handles: TikTok @trabajaia.lat,
   Instagram/Facebook @trabajaia, página de LinkedIn **(C: con qué correo
   se crean)**. Post de lanzamiento en LinkedIn **adelantado al vie 4 dic

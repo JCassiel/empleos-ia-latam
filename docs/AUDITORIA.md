@@ -322,3 +322,19 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   Sitemap reenviado en Search Console 1 dic 16:10–16:12 (se quitó y se
   volvió a enviar, estado "Correcto"; 40 páginas descubiertas en la
   última lectura, se actualizará a 42 cuando Google lo relea).
+
+## 2026-12-01 (tarde) — Calculadora de sueldo en borrador (rama draft/calculadora)
+
+- Página `/calculadora/` construida en la rama `draft/calculadora`, SIN
+  desplegar y SIN fusionar a master: deslizadores (USD/hora 6–150,
+  horas/semana 5–40, moneda autodetectada de las 18 de `rates.json`),
+  mensual estimado (tope × horas × 4,33) en USD + equivalente local,
+  tablas de roles (12 con paga; 2 sin paga aparte, sin cifras) y de
+  plataformas (19 con rango; 5 aparte, incluida DataForce $54/tarea sin
+  convertir). Aviso visible: "Estimado, no garantizado".
+- Nuevo `parse_pay_range()` en build.py + validación: el build falla si
+  una paga con `/hora` no es parseable. 13 tests nuevos; suite 104/104
+  en verde. Build --check y build completo OK: 43 páginas (42 de master
+  + calculadora). Commits a5b70fa y b079d74, rama pusheada.
+- Pendiente de Cassiel: aprobar las estimaciones mensuales y el texto
+  del aviso antes de fusionar y desplegar.
