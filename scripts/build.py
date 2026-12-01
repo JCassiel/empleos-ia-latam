@@ -39,6 +39,7 @@ STYLES_FILE = SRC_DIR / "styles" / "main.css"
 JS_FILE = TEMPLATES_DIR / "main.js"
 FAVICON_FILE = ASSETS_DIR / "favicon.svg"
 HERO_FILE = ASSETS_DIR / "hero.webp"
+OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -651,6 +652,7 @@ def check_required_assets() -> list[str]:
         PARTIALS_DIR / "platform_card.html",
         STYLES_FILE,
         JS_FILE,
+        OG_IMAGE_FILE,
     )
     for path in required_paths:
         if not path.exists():
@@ -805,6 +807,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "page_title": page_title,
                 "meta_description": meta_description,
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
+                "domain": site["domain"],
                 "css_version": css_version,
                 "js_version": js_version,
                 "rates_json": rates_json,
@@ -1084,6 +1087,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         if HERO_FILE.is_file():
             shutil.copy2(HERO_FILE, tmp_dir / "hero.webp")
+
+        if OG_IMAGE_FILE.is_file():
+            shutil.copy2(OG_IMAGE_FILE, tmp_dir / "og-image.jpg")
 
         if LOGOS_DIR.is_dir():
             dest_logos = tmp_dir / "logos"
