@@ -91,6 +91,26 @@ cuando se conocen las horas/semana, su potencial mensual aproximado
 contenido: a más dificultad, más paga, y los roles sencillos son la
 puerta de entrada para quien no tiene experiencia.
 
+## 11. Diseño v3: héroe compacto, filtros por botones y recomendador (1 dic 2026)
+
+La v3 la generó ChatGPT con el modelo GPT-6.2 Astra en modo Work
+(potencia "Extra High"); una primera pasada con el modelo por defecto
+"Instant" se descartó sin desplegar. Cambios: héroe compacto (la imagen
+se muestra con CSS a máx. 360px de ancho / 150px de alto en móvil, 190px
+en escritorio; el archivo sigue siendo 2240×1120), CTA principal
+"Empezar hoy" a `/empleos/?dificultad=sencilla`, pasos como línea de
+tiempo con iconos SVG, FAQ en tarjetas, filtros de `/empleos/` como
+botones que filtran al instante (sin desplegables, con URL params
+`?dificultad=`, `?plataforma=`, `?tipo=`, `?paga=`, `?q=`), recomendador
+"¿Qué rol te conviene?" (3 preguntas por botones; cuenta roles reales
+desde el JSON embebido en la página y enlaza a `/empleos/` con filtros:
+sin experiencia → solo sencilla; algo → sencilla+media; experto →
+todas; la paga filtra por el tope del rango y los roles sin paga cuentan
+como "cualquiera"), y sección de newsletter solo como interfaz (form
+action="#" con TODO: backend Formspree o Worker — fase 2, junto con
+login y lectura de CV). Todo sigue siendo cliente: el sitio funciona sin
+JS (los filtros quedan ocultos hasta que main.js los revela).
+
 ## 9. Links de referido: configuración, no magia
 
 No existe una API de códigos de referido. Cada plataforma da su link al
