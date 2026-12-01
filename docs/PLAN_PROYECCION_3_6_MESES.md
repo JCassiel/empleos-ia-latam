@@ -33,7 +33,8 @@
   GitHub Actions (build + tests en cada push). **Adelantado: tests (51) y
   CI hechos el 1 dic (semana 1); el workflow de CI está escrito en local
   pero GitHub rechazó subirlo (al token le falta el scope `workflow`) —
-  pendiente de resolver; queda pendiente jsonschema.**
+  pendiente de resolver; jsonschema hecho el 1 dic; de la Fase A solo
+  quedan los logs estructurados.**
 - **Semana 3 (15–21 dic)** — Revisión de las demás secciones una por
   una **(C)**. Primera revisión de datos de Search Console. Preparar la
   regla de solo-referidos (se activa cuando haya links).

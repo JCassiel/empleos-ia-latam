@@ -30,6 +30,7 @@ import unicodedata
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
+SCHEMAS_DIR = DATA_DIR / "schemas"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
 PARTIALS_DIR = TEMPLATES_DIR / "partials"
@@ -356,6 +357,35 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
     return errors
 
 
+def validate_jsonschema(data: Any, schema_path: Path, label: str) -> list[str]:
+    """Valida `data` contra un esquema JSON Schema; devuelve los errores.
+
+    Segunda capa de validación además de validate_roles/validate_platforms:
+    el esquema es el contrato formal de los datos (ver DATA_SCHEMA.md).
+    Si el paquete `jsonschema` no está instalado, se omite con una
+    advertencia y el build sigue siendo solo-stdlib.
+    """
+    try:
+        import jsonschema
+    except ImportError:
+        print(
+            f"Advertencia: 'jsonschema' no instalado; se omite la validación "
+            f"de esquema de {label} (pip install jsonschema).",
+            file=sys.stderr,
+        )
+        return []
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{label}: no se pudo leer el esquema {schema_path}: {exc}"]
+    validator = jsonschema.Draft202012Validator(schema)
+    errors = []
+    for err in sorted(validator.iter_errors(data), key=lambda e: list(e.absolute_path)):
+        path = ".".join(str(p) for p in err.absolute_path)
+        errors.append(f"{label}: {path or '(raíz)'}: {err.message}")
+    return errors
+
+
 def load_template(path: Path) -> str:
     if not path.exists():
         raise ValueError(f"Plantilla requerida no encontrada: {path}")
@@ -672,6 +702,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     platform_errors, platform_ids = validate_platforms(platforms)
     errors.extend(platform_errors)
     errors.extend(validate_roles(roles, platform_ids))
+    errors.extend(validate_jsonschema(roles, SCHEMAS_DIR / "roles.schema.json", "roles.json"))
+    errors.extend(validate_jsonschema(platforms, SCHEMAS_DIR / "platforms.schema.json", "platforms.json"))
     errors.extend(check_required_assets())
 
     if errors:

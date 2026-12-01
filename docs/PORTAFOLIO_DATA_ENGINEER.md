@@ -130,8 +130,11 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   solo signo de dólar ("$85-110/hr", la forma real de los datos) a solo
   el mínimo ("$85/hora") y dejaba el rango en `pay_note`. Corregido en
   el mismo cambio (`fix: parse_pay conserva el rango completo`).
-- Validación de esquema con `jsonschema` para `roles.json` y
-  `platforms.json` en el build. (Pendiente.)
+- ✅ Validación de esquema con `jsonschema` para `roles.json` y
+  `platforms.json` en el build — **HECHO 1 dic 2026**
+  (`data/schemas/*.schema.json`, aplicado en `build.py --check`; si el
+  paquete no está instalado, el build lo omite con advertencia y sigue
+  siendo solo-stdlib).
 - ✅ GitHub Actions: en cada push, corre `--check` + tests; si falla, no
   despliega — **escrito 1 dic 2026 (`.github/workflows/ci.yml`), pero
   pendiente de subir a GitHub: el push fue rechazado porque al token le

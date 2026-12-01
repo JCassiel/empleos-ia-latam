@@ -150,3 +150,12 @@ https://open.er-api.com/v6/latest/USD.
 - La paga se escribe tal como la publica la fuente. Si es por tarea
   (`$54/tarea`), se escribe así, no se convierte a por hora.
 - Un rol con `mexico_eligible: false` no entra en `roles.json`.
+
+## Validación automática
+
+Además de los validadores propios de `build.py`, los datos se validan
+contra esquemas JSON Schema en `data/schemas/` (`roles.schema.json`,
+`platforms.schema.json`): campos requeridos, enums, URLs https, fechas
+AAAA-MM-DD y `additionalProperties: false`. El build (`--check`) los
+aplica; si el paquete `jsonschema` no está instalado, se omite esa capa
+con una advertencia. Los tests en `tests/test_build.py` cubren ambos.

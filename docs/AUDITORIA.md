@@ -157,3 +157,17 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   trata como paga publicada porque el estimado contiene cifras con $.
   El sync debería exigir que la paga sea el contenido principal del
   texto, no un estimado entre paréntesis.
+
+## 1 dic 2026 ~14:45 — Fase A: validación JSON Schema
+
+- **Esquemas:** `data/schemas/roles.schema.json` y
+  `data/schemas/platforms.schema.json` (contrato formal de los datos:
+  campos requeridos, enums de dificultad/estado, URLs https, fechas
+  AAAA-MM-DD, `additionalProperties: false`).
+- **`build.py --check` ahora aplica los esquemas** además de los
+  validadores propios. Si el paquete `jsonschema` no está instalado, el
+  build lo omite con advertencia y sigue siendo solo-stdlib.
+- **Tests:** 3 nuevos (54 en total, todos en verde); los datos reales
+  pasan el esquema. CI local actualizado para instalar jsonschema
+  (el workflow sigue pendiente de subir a GitHub por el scope).
+- De la Fase A solo quedan los logs estructurados (JSON) del sync.

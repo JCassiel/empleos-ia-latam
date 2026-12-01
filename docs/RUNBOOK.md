@@ -105,6 +105,12 @@ MXN). Eso es intencional: mejor fallar que publicar datos rotos.
   minúsculas: `datos:`, `sitio:`, `scripts:`, `docs:`, `fix:`, `chore:`) y
   se sube a GitHub **inmediatamente** (`git push` a `master`). Nada queda
   solo en local.
+- **Nunca incluir `.github/workflows/` en un `git add` ni en un push
+  hasta resolver el scope `workflow` del token:** GitHub rechaza el
+  push ENTERO (no solo el workflow) cuando el archivo va incluido
+  (pasó el 1 dic 2026, dos veces). El archivo de CI vive en local sin
+  versionar hasta que Cassiel lo suba en la web o se re-autorice el
+  token con ese scope.
 - Cada despliegue a Cloudflare Pages tiene un **id** (p. ej. `aefa7cdb`,
   `25c1b87f`): queda en el panel de Pages y se anota en el commit o en el
   log del día. Si un despliegue sale mal, se reactiva el anterior en el

@@ -147,6 +147,45 @@ def test_build_site_check_only_con_datos_reales(tmp_path):
     B.build_site(tmp_path, check_only=True)
 
 
+# --- Validación JSON Schema (data/schemas/) ---
+
+
+def test_jsonschema_datos_reales_pasan():
+    assert B.validate_jsonschema(load("roles.json"), REPO / "data/schemas/roles.schema.json", "roles.json") == []
+    assert B.validate_jsonschema(load("platforms.json"), REPO / "data/schemas/platforms.schema.json", "platforms.json") == []
+
+
+def test_jsonschema_rechaza_rol_sin_titulo_y_dificultad_mala():
+    roles = load("roles.json")
+    bad = copy.deepcopy(roles)
+    del bad[0]["title"]
+    errors = B.validate_jsonschema(bad, REPO / "data/schemas/roles.schema.json", "roles.json")
+    assert any("title" in e for e in errors)
+
+    bad = copy.deepcopy(roles)
+    bad[0]["difficulty"] = "facil"
+    errors = B.validate_jsonschema(bad, REPO / "data/schemas/roles.schema.json", "roles.json")
+    assert any("difficulty" in e for e in errors)
+
+    bad = copy.deepcopy(roles)
+    bad[0]["url"] = "http://no-seguro.com/x"
+    errors = B.validate_jsonschema(bad, REPO / "data/schemas/roles.schema.json", "roles.json")
+    assert any("url" in e for e in errors)
+
+
+def test_jsonschema_rechaza_plataforma_sin_referral_url_y_campo_extra():
+    platforms = load("platforms.json")
+    bad = copy.deepcopy(platforms)
+    del bad[0]["referral_url"]
+    errors = B.validate_jsonschema(bad, REPO / "data/schemas/platforms.schema.json", "platforms.json")
+    assert any("referral_url" in e for e in errors)
+
+    bad = copy.deepcopy(platforms)
+    bad[0]["campo_que_no_existe"] = "x"
+    errors = B.validate_jsonschema(bad, REPO / "data/schemas/platforms.schema.json", "platforms.json")
+    assert errors, "additionalProperties: false debe rechazar campos extra"
+
+
 # --- Casos de error de los validadores ---
 
 
