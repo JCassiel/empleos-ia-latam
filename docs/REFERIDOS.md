@@ -23,7 +23,7 @@
 
 | Plataforma | ¿Tiene programa? | Paga por referido | Dónde está el link | Notas |
 |---|---|---|---|---|
-| Mercor | ✅ Sí | 20% de lo que gane el referido (tope 4× su tarifa/hora); rango anunciado $250–$15,000 | Work Platform → sección Referral, o sección de referidos de cada vacante (icono copiar) | Cuenta activa; el referido debe ser contratado y trabajar; verificación de ID antes del pago; pagos mié. y vie. 12:00 PM PST |
+| Mercor | ✅ Sí | 20% de lo que gane el referido (tope 4× su tarifa/hora); rango anunciado $250–$15,000 | Work Platform → sección Referral, o sección de referidos de cada vacante (icono copiar) | **CARGADO 1 dic 2026 (link general; código 6b1f8df6-9521-4b9c-a742-4ca42c8847c1; verificado en navegador, conserva los parámetros).** Cuenta activa; el referido debe ser contratado y trabajar; verificación de ID antes del pago; pagos mié. y vie. 12:00 PM PST |
 | DataAnnotation | ❓ Sin confirmar | Fuentes contradictorias: 20% hasta $3,000/persona, o bono de $55 | En la app (app.dataannotation.tech) | Hay links de referido en la app, pero no hay programa público claro; verificar dentro de la cuenta |
 | Alignerr | ✅ Sí | $150 total: $25 al registrarse el referido + $125 tras 10 h trabajadas | Dashboard → página "Refer & earn" (app.alignerr.com/referrals) | Disparador simple y claro |
 | Handshake | ✅ Sí, con restricción | 10% de la tarifa/hora del referido en su primer proyecto, por hora; tope 40 h; ventana de 6 meses | Dashboard → página Referrals, botón "Copy referral link" (también links por rol) | **El referidor debe ser Fellow activo en EE. UU., India o Canadá — Cassiel está en México y podría NO calificar** |
@@ -60,7 +60,7 @@
   (en contratos por hora). Rango anunciado por Mercor: **$250–$15,000 por referido**.
 - **Dónde está el link:** en la Work Platform, sección **Referral**; también hay una sección
   de referidos en cada vacante (icono de copiar). El link contiene un parámetro
-  `referralCode`.
+  `referralCode`. **CARGADO 1 dic 2026:** link general `https://work.mercor.com?referralCode=6b1f8df6-9521-4b9c-a742-4ca42c8847c1&utm_campaign=platform&utm_medium=direct&utm_source=referral` (verificado en el navegador: carga y conserva los parámetros; despliegue 8958a061, commit ca38000). Los links por vacante quedan pendientes (la caja de referido sí se mostró en al menos un rol).
 - **Requisitos:** cuenta activa única; el referido debe ser nuevo, entrar por el link, ser
   contratado y trabajar. Verificación de identidad antes del pago.
 - **Pago:** miércoles y viernes a las 12:00 PM PST.
