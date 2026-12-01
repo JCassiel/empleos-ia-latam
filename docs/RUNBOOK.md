@@ -15,19 +15,27 @@ El build falla si falta un campo requerido o si un `platform_id` de un rol
 no existe en `platforms.json`. Eso es intencional: mejor fallar que publicar
 datos rotos.
 
-## Actualización diaria (automática)
+## Actualización diaria (automática, conectada 1 dic 2026)
 
-1. Corre la revisión diaria de vacantes (cron existente, ~09:07 CST).
-2. `scripts/ingest.py` toma los roles nuevos verificados y los agrega a
-   `data/roles.json`; marca `closed` los que ya no aparecen en las fuentes.
-3. `scripts/build.py` regenera el sitio.
-4. Despliegue a Cloudflare Pages.
-5. El log de la revisión queda en el workspace de la meta de búsqueda de
-   empleo, como siempre.
-
-Mientras el paso 2 no esté automatizado del todo, la actualización de
-`roles.json` se hace a mano con los datos del log diario y se commitea
-como `datos: ...`.
+1. Corre la revisión diaria de vacantes (cron `ai-training-vacancies-daily-check`,
+   ~09:07 CST) y actualiza `seen_vacancies.json` en el workspace de la meta
+   de búsqueda de empleo.
+2. Al final de esa misma revisión, el cron ejecuta
+   `python3 scripts/sync_vacancies.py`, que hace todo solo:
+   - Lee `seen_vacancies.json` y aplica las reglas de publicación
+     (solo ALERTADO / applied / lista base; nunca EXCLUDED, below floor,
+     URLs índice, plataformas que no están en `platforms.json`).
+   - Agrega los roles nuevos a `data/roles.json` con
+     `ingest.py --add-only` (nunca cierra roles: la ausencia en la revisión
+     no significa que el rol cerró).
+   - Reconstruye el sitio, lo despliega a Cloudflare Pages y hace
+     commit+push a GitHub — solo si hubo roles nuevos.
+   - Escribe su log en `hidden_files/sync-log-YYYY-MM-DD.md` (workspace de
+     la meta). Si no hay nada nuevo, no toca nada.
+3. Si el script falla, se anota en el run-log y se le avisa a Cassiel solo
+   si el sitio quedó desactualizado por el fallo.
+4. Cerrar un rol que ya no existe sigue siendo manual: cambiar su `status`
+   a `"closed"` en `data/roles.json` y redesplegar.
 
 ## Despliegue (Cloudflare Pages)
 

@@ -5,7 +5,7 @@
 Lee un archivo JSON de roles nuevos (mismo esquema que data/roles.json),
 agrega los roles nuevos por 'id', actualiza los existentes conservando
 su 'first_seen' original y marca como 'closed' los roles abiertos que ya
-no aparecen en la entrada.
+no aparecen en la entrada (salvo con --add-only, que nunca cierra).
 """
 
 from __future__ import annotations
@@ -89,6 +89,7 @@ def validate_incoming_roles(
 def merge_roles(
     existing: list[dict[str, Any]],
     incoming: list[dict[str, Any]],
+    close_missing: bool = True,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
     existing_by_id = {role["id"]: dict(role) for role in existing}
     incoming_by_id = {role["id"]: dict(role) for role in incoming}
@@ -110,7 +111,7 @@ def merge_roles(
             merged.append(updated)
         else:
             current = dict(role)
-            if current.get("status") == "open":
+            if close_missing and current.get("status") == "open":
                 current["status"] = "closed"
                 stats["closed"] += 1
             merged.append(current)
@@ -154,6 +155,16 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         action="store_true",
         help="Muestra los cambios sin modificar data/roles.json.",
     )
+    parser.add_argument(
+        "--add-only",
+        action="store_true",
+        help=(
+            "Solo agrega roles nuevos y actualiza los que vienen en la entrada; "
+            "nunca cierra roles ausentes de la entrada. Para sincronizaciones "
+            "parciales (p. ej. desde seen_vacancies.json), donde la ausencia no "
+            "significa que el rol cerró."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -165,7 +176,9 @@ def main(argv: list[str] | None = None) -> int:
         existing_roles = load_json_list(args.roles)
         incoming_raw = load_json_list(args.input_file)
         incoming_valid = validate_incoming_roles(incoming_raw, known_platform_ids)
-        merged, stats = merge_roles(existing_roles, incoming_valid)
+        merged, stats = merge_roles(
+            existing_roles, incoming_valid, close_missing=not args.add_only
+        )
 
         if not args.dry_run:
             formatted = json.dumps(merged, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
