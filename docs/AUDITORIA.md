@@ -122,3 +122,13 @@ USD y MXN). Conclusión: lo que Cassiel reportó como "amontonado" era la
 caché vieja (CSS v2 sobre HTML v3); el cache-busting por hash ya lo
 resolvió. No hizo falta ninguna corrección con Gemini. Quedan las demás
 secciones por revisar una por una con Cassiel.
+
+## Auditoría técnica (barrido de enlaces) — sin hallazgos (1 dic 2026, ~14:08)
+
+Barrido por curl del sitio en vivo: sitemap con 34 URLs, **las 34
+devuelven 200**; robots.txt correcto (Allow: / + Sitemap); home con
+og:image (1200×630) y JSON-LD presentes (3 etiquetas og:image + 6 bloques
+JobPosting de los roles destacados — el HTML del dominio ya sirve las
+etiquetas nuevas, la caché del edge se actualizó); assets clave en 200
+(og-image.jpg, main.css, main.js, favicon.svg, hero.webp). Sin enlaces
+rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
