@@ -15,6 +15,7 @@ cada post aunque la licencia no lo exija.
 | Qué es el entrenamiento de IA y cuánto se gana | `que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg` | [Mano robótica y red digital](https://www.pexels.com/photo/robot-s-hand-on-a-blue-background-8386437/) (foto 8386437) | Tara Winstead |
 | Errores comunes al postular | `errores-comunes-al-postular-a-trabajos-de-ia.jpg` | [Lista de pendientes en tabla](https://www.pexels.com/photo/black-pen-on-white-pad-paper-8580716/) (foto 8580716) | RDNE Stock project |
 | Cómo es la entrevista de Alignerr | `como-es-la-entrevista-de-alignerr.jpg` | [Mujer en videollamada tomando notas](https://www.pexels.com/photo/people-on-a-video-call-4226140/) (foto 4226140) | Anna Shvets |
+| Cómo armar tu perfil para que te seleccionen | `como-armar-tu-perfil-para-que-te-seleccionen.jpg` | [Currículum, café y laptop en un escritorio](https://www.pexels.com/photo/white-ceramic-cup-on-brown-wooden-surface-590044/) (foto 590044) | Lukas Blazek |
 
 ## Procesado
 

@@ -134,6 +134,7 @@ def test_jpeg_dimensions_reales():
     assert B.jpeg_dimensions(REPO / "src/assets/blog/que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg") == (1260, 708)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/errores-comunes-al-postular-a-trabajos-de-ia.jpg") == (1125, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/como-es-la-entrevista-de-alignerr.jpg") == (1125, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/como-armar-tu-perfil-para-que-te-seleccionen.jpg") == (1132, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/FUENTES.md") is None
 
 
@@ -280,4 +281,4 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
     assert "5 guías" in out
-    assert "1 borrador" in out
+    assert "2 borradores" in out

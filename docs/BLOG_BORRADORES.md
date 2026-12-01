@@ -38,18 +38,21 @@
    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
    no se publica hasta que apruebe el texto exacto.**
 
-**Imágenes (1 dic 2026):** los 6 posts llevan foto de portada de
+7. `como-armar-tu-perfil-para-que-te-seleccionen.md` — Cómo armar tu
+   perfil para que te seleccionen (qué miran las plataformas:
+   experiencia, idiomas, CV, disponibilidad, identidad verificada;
+   describir tareas sin inventar; qué poner y qué no; el perfil como
+   base de la entrevista de Zara).
+   **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+   no se publica hasta que apruebe el texto exacto.**
+
+**Imágenes (1 dic 2026):** los 7 posts llevan foto de portada de
 Pexels (licencia libre), verificada visualmente, guardada en
 `src/assets/blog/` y registrada en `src/assets/blog/FUENTES.md`.
 Cada post la muestra como figura destacada, como miniatura en la
 tarjeta de `/guias/` y como su `og:image` al compartirlo.
 
 ## Próxima tanda (esquema)
-
-### Post 7 — Cómo armar tu perfil para que te seleccionen
-- Qué miran las plataformas en tu perfil: experiencia, idiomas, CV.
-- Cómo describir lo que sabes hacer sin inventar nada.
-- El perfil como carta de presentación: qué poner y qué no.
 
 ### Post 8 — Cuánto tarda cada plataforma en responder (y qué hacer mientras)
 - Tiempos reales: Mercor ~4 semanas, micro1 hasta 30 días, etc.
