@@ -14,6 +14,7 @@ cada post aunque la licencia no lo exija.
 | Cómo es la entrevista de micro1 con Zara | `como-es-la-entrevista-de-micro1-con-zara.jpg` | [Entrevista de trabajo virtual](https://www.pexels.com/photo/people-doing-online-job-interview-8636626/) (foto 8636626) | Kampus Production |
 | Qué es el entrenamiento de IA y cuánto se gana | `que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg` | [Mano robótica y red digital](https://www.pexels.com/photo/robot-s-hand-on-a-blue-background-8386437/) (foto 8386437) | Tara Winstead |
 | Errores comunes al postular | `errores-comunes-al-postular-a-trabajos-de-ia.jpg` | [Lista de pendientes en tabla](https://www.pexels.com/photo/black-pen-on-white-pad-paper-8580716/) (foto 8580716) | RDNE Stock project |
+| Cómo es la entrevista de Alignerr | `como-es-la-entrevista-de-alignerr.jpg` | [Mujer en videollamada tomando notas](https://www.pexels.com/photo/people-on-a-video-call-4226140/) (foto 4226140) | Anna Shvets |
 
 ## Procesado
 

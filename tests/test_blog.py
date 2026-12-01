@@ -84,6 +84,7 @@ def test_load_posts_reales():
         "como-es-la-entrevista-de-micro1-con-zara",
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
+        "como-es-la-entrevista-de-alignerr",
     }
     # La comparativa lleva tabla renderizada; el de micro1, el enlace a empleos.
     pay = next(p for p in posts if p["slug"] == "comparativa-pagas-plataformas-ia-2026")
@@ -131,6 +132,7 @@ def test_jpeg_dimensions_reales():
     assert B.jpeg_dimensions(REPO / "src/assets/blog/como-es-la-entrevista-de-micro1-con-zara.jpg") == (1124, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg") == (1260, 708)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/errores-comunes-al-postular-a-trabajos-de-ia.jpg") == (1125, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/como-es-la-entrevista-de-alignerr.jpg") == (1125, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/FUENTES.md") is None
 
 
@@ -240,6 +242,7 @@ def test_build_site_incluye_blog(tmp_path):
         "como-es-la-entrevista-de-micro1-con-zara",
         "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana",
         "errores-comunes-al-postular-a-trabajos-de-ia",
+        "como-es-la-entrevista-de-alignerr",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -261,4 +264,4 @@ def test_build_site_incluye_blog(tmp_path):
 
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
-    assert "5 guías" in capsys.readouterr().out
+    assert "6 guías" in capsys.readouterr().out

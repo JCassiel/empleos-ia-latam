@@ -1,6 +1,6 @@
 # Borradores del blog (/guias/) — BORRADOR, no publicar
 
-> Los posts 1–3 ya están en `data/posts/` como archivos Markdown
+> Los posts 1–6 ya están en `data/posts/` como archivos Markdown
 > listos para el build (la infraestructura de `/guias/` está hecha).
 > Nada se publica sin el visto bueno de Cassiel al texto exacto.
 > Las cifras de paga salen de `data/roles.json` (verificadas); la
@@ -26,19 +26,18 @@
    entrenador día a día, rangos reales, para quién sí y para quién no).
 5. `errores-comunes-al-postular-a-trabajos-de-ia.md` — Errores comunes
    al postular (8 errores + checklist antes de aplicar).
+6. `como-es-la-entrevista-de-alignerr.md` — Cómo es la entrevista de
+   Alignerr (la misma Zara de micro1; entrevista en español + Persona;
+   duración ~15 min según guías de candidatos; retakes muy limitados;
+   paga $15–35/hora verificada contra `platforms.json`).
 
-**Imágenes (1 dic 2026):** los 5 posts llevan foto de portada de
+**Imágenes (1 dic 2026):** los 6 posts llevan foto de portada de
 Pexels (licencia libre), verificada visualmente, guardada en
 `src/assets/blog/` y registrada en `src/assets/blog/FUENTES.md`.
 Cada post la muestra como figura destacada, como miniatura en la
 tarjeta de `/guias/` y como su `og:image` al compartirlo.
 
 ## Próxima tanda (esquema)
-
-### Post 6 — Cómo es la entrevista de Alignerr (y cómo prepararte)
-- Qué es Alignerr, rol Spanish Workspace Evaluator ($15–35/hora).
-- La entrevista corta con IA + verificación de identidad.
-- Tips de preparación y qué esperar después.
 
 ### Post 7 — Cómo armar tu perfil para que te seleccionen
 - Qué miran las plataformas en tu perfil: experiencia, idiomas, CV.
