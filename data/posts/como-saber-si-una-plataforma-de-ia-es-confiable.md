@@ -2,11 +2,10 @@
 title: "Cómo saber si una plataforma de entrenamiento de IA es confiable (y cómo detectar estafas)"
 slug: "como-saber-si-una-plataforma-de-ia-es-confiable"
 description: "Señales de que una plataforma de entrenamiento de IA es legítima, las banderas rojas de las estafas y cómo verificarla antes de postularte o dar tus datos."
-date: 2026-12-07
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["estafas", "confianza", "guía"]
-draft: true
 image: "como-saber-si-una-plataforma-de-ia-es-confiable.jpg"
 image_alt: "Mano sosteniendo un candado de latón, símbolo de verificar que una plataforma es confiable"
 image_credit: "Nathan Thomas / Pexels"

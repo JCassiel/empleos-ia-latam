@@ -332,3 +332,12 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   están en el subconjunto elegible desde México del sitio. Regla
   documentada en DATA_SCHEMA.md: `pay_range` es el rango típico
   publicado por la plataforma, no el min/máx de los roles del sitio.
+- Post 9 publicado 1 dic 2026 (despliegue 3f09c1b4): "Cómo saber si una
+  plataforma de entrenamiento de IA es confiable (y cómo detectar
+  estafas)" (slug como-saber-si-una-plataforma-de-ia-es-confiable).
+  Aprobado por Cassiel 1 dic 16:21. Imagen: mano con candado de latón,
+  Nathan Thomas / Pexels (foto 36740854, 1125x750, verificada
+  visualmente). Tests 91/91, build 43 páginas, 8 guías / 1 borrador
+  (post 7 sigue en borrador; se publica 2 dic por cron). Sitemap: 9
+  entradas /guias/. Cron publica-post-7-blog corregido el mismo día
+  (8 guías/1 borrador, 43 páginas, sitemap 9).
