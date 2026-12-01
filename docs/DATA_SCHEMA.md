@@ -56,7 +56,7 @@ Array de objetos. Un objeto por plataforma.
 | `website` | string | sí | URL oficial, verificada |
 | `apply_url` | string | sí | Dónde se postula (bolsa o registro). Si es igual al website, se repite |
 | `referral_url` | string o null | sí | **Link de referido de Cassiel; `null` hasta tenerlo**. Nunca inventar |
-| `pay_range` | string | sí | Rango verificado, p. ej. `"$15–45/hora"`. Si varía mucho, `"$10–150/hora (según rol)"` |
+| `pay_range` | string | sí | Rango **típico publicado por la plataforma** (no el mínimo/máximo de los roles del sitio). P. ej. `"$15–45/hora"`. Si varía mucho, `"$10–150/hora (según rol)"`. Los roles de `roles.json` son solo el subconjunto verificado y elegible desde México, así que su tope puede ser menor que el de la plataforma: p. ej. Mercor publica hasta $150/hora (roles de especialista) mientras los 7 roles del sitio llegan a $120/hora — verificado 1 dic 2026, no es un error. |
 | `mexico_eligible` | true / false / "unverified" | sí | Elegibilidad desde México. `"unverified"` si no se ha confirmado |
 | `focus` | string | sí | Qué tipo de roles ofrece, en una línea |
 | `notes` | string | no | Advertencias reales: exámenes de un intento, verificación de identidad, etc. |
