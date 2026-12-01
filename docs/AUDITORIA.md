@@ -319,4 +319,6 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   publicadas + 1 borrador): "Cuánto tarda cada plataforma en responder
   (y qué hacer mientras)" (aprobado por Cassiel el mismo día). Verificado
   en vivo: 200, título correcto, sitemap con 8 entradas /guias/.
-  Sitemap reenviado en Search Console.
+  Sitemap reenviado en Search Console 1 dic 16:10–16:12 (se quitó y se
+  volvió a enviar, estado "Correcto"; 40 páginas descubiertas en la
+  última lectura, se actualizará a 42 cuando Google lo relea).
