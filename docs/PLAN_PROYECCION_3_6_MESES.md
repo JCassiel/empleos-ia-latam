@@ -30,7 +30,10 @@
   Instagram/Facebook @trabajaia, página de LinkedIn **(C: con qué correo
   se crean)**. Post de lanzamiento en LinkedIn **(C: texto exacto)**.
   Fase A de datos: tests (pytest) + validación de esquema (jsonschema) +
-  GitHub Actions (build + tests en cada push).
+  GitHub Actions (build + tests en cada push). **Adelantado: tests (51) y
+  CI hechos el 1 dic (semana 1); el workflow de CI está escrito en local
+  pero GitHub rechazó subirlo (al token le falta el scope `workflow`) —
+  pendiente de resolver; queda pendiente jsonschema.**
 - **Semana 3 (15–21 dic)** — Revisión de las demás secciones una por
   una **(C)**. Primera revisión de datos de Search Console. Preparar la
   regla de solo-referidos (se activa cuando haya links).

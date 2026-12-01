@@ -123,13 +123,20 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
 ## 4. Hoja de ruta para hacerlo de nivel portafolio senior
 
 ### Fase A — rápido, sin cambiar la arquitectura
-- Tests con pytest para `build.py`, `ingest.py` y `sync_vacancies.py`
-  (parseo de paga, cálculo mensual, reglas HARD_SKIP, validación de tasas).
+- ✅ Tests con pytest para `build.py`, `ingest.py` y `sync_vacancies.py`
+  (parseo de paga, cálculo mensual, reglas HARD_SKIP, validación de tasas)
+  — **HECHO 1 dic 2026: 51 tests en `tests/`, todos en verde.** Al
+  escribirlos salió un bug real: `parse_pay` recortaba los rangos con un
+  solo signo de dólar ("$85-110/hr", la forma real de los datos) a solo
+  el mínimo ("$85/hora") y dejaba el rango en `pay_note`. Corregido en
+  el mismo cambio (`fix: parse_pay conserva el rango completo`).
 - Validación de esquema con `jsonschema` para `roles.json` y
-  `platforms.json` en el build.
-- GitHub Actions: en cada push, corre `--check` + tests; si falla, no
-  despliega.
-- Logs estructurados (JSON) en el sync, para poder consultarlos.
+  `platforms.json` en el build. (Pendiente.)
+- ✅ GitHub Actions: en cada push, corre `--check` + tests; si falla, no
+  despliega — **escrito 1 dic 2026 (`.github/workflows/ci.yml`), pero
+  pendiente de subir a GitHub: el push fue rechazado porque al token le
+  falta el scope `workflow`.**
+- Logs estructurados (JSON) en el sync, para poder consultarlos. (Pendiente.)
 
 ### Fase B — el salto a ingeniero de datos de verdad
 - **PostgreSQL (o DuckDB primero) como almacén:** `roles`,

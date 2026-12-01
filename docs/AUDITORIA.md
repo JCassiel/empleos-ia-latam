@@ -132,3 +132,28 @@ JobPosting de los roles destacados — el HTML del dominio ya sirve las
 etiquetas nuevas, la caché del edge se actualizó); assets clave en 200
 (og-image.jpg, main.css, main.js, favicon.svg, hero.webp). Sin enlaces
 rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
+
+## 1 dic 2026 ~14:40 — Fase A: tests + CI, y un bug real en parse_pay
+
+- **Tests (51, todos en verde):** `tests/` con pytest cubre `build.py`
+  (parseo de paga, mensual, validación de datos reales), `ingest.py`
+  (validación de entrada, fusión, cierre/reapertura) y
+  `sync_vacancies.py` (reglas HARD_SKIP, pisos de paga, decisión de
+  publicar). `build.py --check` pasa: 14 roles abiertos, 24 plataformas
+  activas, 34 páginas.
+- **CI:** `.github/workflows/ci.yml` — en cada push corre pytest +
+  `build.py --check`. **Pendiente de subir: GitHub rechazó el push del
+  workflow (al token le falta el scope `workflow`); el archivo queda en
+  local hasta que se resuelva.**
+- **Bug encontrado y corregido (sync_vacancies.py, `parse_pay`):** los
+  rangos de paga con un solo signo de dólar ("$85-110/hr", la forma
+  real de los datos en seen_vacancies.json) se recortaban al mínimo
+  ("$85/hora") y el rango entero terminaba en `pay_note`. Ahora el
+  rango se conserva ("$85–$110/hora") y la nota queda limpia. Los roles
+  ya publicados no se vieron afectados (venían de la ingesta manual con
+  el rango completo).
+- **Limitación conocida (no corregida, para la siguiente ronda de
+  calidad):** una entrada como "not published (est. $12-25/hr)" se
+  trata como paga publicada porque el estimado contiene cifras con $.
+  El sync debería exigir que la paga sea el contenido principal del
+  texto, no un estimado entre paréntesis.

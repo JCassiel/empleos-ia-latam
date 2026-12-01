@@ -250,7 +250,15 @@ def parse_pay(raw: str) -> tuple[str | None, str | None, float | None]:
     hora) -> pay None y el texto crudo va en pay_note (no inventar /hora).
     """
     text = (raw or "").strip()
-    numbers = [float(n) for n in re.findall(r"\$(\d+(?:\.\d+)?)", text)]
+    # Un rango puede venir con un solo signo de dólar ("$85-110/hr" o
+    # "$85–110/hora", la forma real de los datos): hay que capturar los
+    # dos extremos, no solo el primero, o la paga publicada pierde el
+    # tope del rango y el rango entero termina en pay_note.
+    range_m = re.search(r"\$(\d+(?:\.\d+)?)\s*[–-]\s*\$?(\d+(?:\.\d+)?)", text)
+    if range_m:
+        numbers = [float(range_m.group(1)), float(range_m.group(2))]
+    else:
+        numbers = [float(n) for n in re.findall(r"\$(\d+(?:\.\d+)?)", text)]
     if not numbers:
         # Sin números: solo se descarta si el texto dice BELOW (paga bajo
         # el piso sin cifra); si no, es paga no publicada.
@@ -268,7 +276,10 @@ def parse_pay(raw: str) -> tuple[str | None, str | None, float | None]:
     else:
         pay = f"{fmt(numbers[0])}–{fmt(numbers[1])}/hora"
     note = None
-    extra = re.sub(r"\$[\d.]+(?:\s*-\s*\$[\d.]+)?\s*/\s*hr", "", text).strip(" ,")
+    extra = re.sub(
+        r"\$[\d.]+(?:\s*[–-]\s*\$?[\d.]+)?\s*/\s*(?:hr|hora)\b", "", text
+    ).strip(" ,-")
+    extra = extra.replace(" ,", ",")
     if extra:
         note = extra
     return pay, note, min(numbers)
