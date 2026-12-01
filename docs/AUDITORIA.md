@@ -322,3 +322,13 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   Sitemap reenviado en Search Console 1 dic 16:10–16:12 (se quitó y se
   volvió a enviar, estado "Correcto"; 40 páginas descubiertas en la
   última lectura, se actualizará a 42 cuando Google lo relea).
+- Discrepancia Mercor resuelta 1 dic 2026 (verificado, no era error):
+  platforms.json dice "$40–150/hora" y los 7 roles de Mercor del sitio
+  llegan solo a $120/hora. Mercor sí publica roles de hasta $150/hora
+  (Open Source Maintainer $150/h, Investment Banking Experts $150/h,
+  Senior SWE $120–180/h; mediana $90, 80% central $40–150 — fuentes:
+  howtoaijobs.com, refolk.ai, aitrainerboard.com, aitrainingpay.com,
+  consultadas 1 dic 2026). Esos roles de $150 son de especialista y no
+  están en el subconjunto elegible desde México del sitio. Regla
+  documentada en DATA_SCHEMA.md: `pay_range` es el rango típico
+  publicado por la plataforma, no el min/máx de los roles del sitio.
