@@ -1,0 +1,77 @@
+# Auditoría v3 — Empleos IA LATAM
+
+Primera auditoría visual + técnica. Fecha: **1 dic 2026, ~12:22 CST**.
+Método: revisión visual en vivo en Chrome (Mac, viewport ~1.778–1.870 × 1.080 px),
+verificación de los archivos servidos (DoH + `curl --resolve`), comparación del
+CSS/JS v2 vs v3 (`git show`), y capturas en PDF (home 9 págs., /empleos/ 8 págs.,
+/plataformas/ 6 págs.) guardadas en
+`workspace/.hatch-browser/outputs/browser-task:46bc9cc9-c510-58a6-824a-26e78354ef5d/`.
+
+## Resumen
+
+El CSS y el JS **en el servidor son los de la v3** (verificado byte a byte:
+`main.css` 20.177 bytes, md5 `787bf296…`, igual en local, en la URL del
+despliegue y en el dominio propio; `main.js` 8.350 bytes, también el nuevo).
+
+Lo que se ve roto en el navegador es, con alta probabilidad, **caché viejo**:
+el dominio sirve `main.css`/`main.js` con `Cache-Control: public,
+max-age=14400` (4 horas). El navegador había cargado la v2 a las ~11:05 y a
+las ~12:22 seguía sirviendo esos archivos. La v2 no tiene `.step-icon`,
+`.choice-group` ni código del recomendador, y su `.hero-media img` es
+`width: 100%` sin tope — exactamente los síntomas observados.
+
+Pendiente de confirmar con un navegador sin caché (URL del despliegue
+`https://2f4e70cf.empleos-ia-latam.pages.dev`, que el navegador nunca visitó):
+si ahí la v3 se ve bien, el código está bien y el arreglo es cache-busting +
+recarga forzada. Si ahí también se ve rota, hay un bug real en el CSS v3.
+
+## Por sección
+
+| Sección | Estado | Detalle |
+|---|---|---|
+| Header / nav | OK | Barra navy, Inicio / Empleos / Plataformas, legible, sin desborde. |
+| Héroe (home) | MAL | Imagen ~1.360×980 px, ocupa todo el primer viewport, recortada a la derecha (la persona se corta), columna blanca vacía ~420 px a la izquierda, título y botones bajo el fold; héroe ~1.900 px de alto en total. |
+| Banner "Empieza sin experiencia" | OK | Tarjeta normal, texto legible, botón oscuro, sin desborde. |
+| Pasos "Cómo empezar en 4 pasos" | MUY MAL | Una columna; cada paso ~1.400–1.600 px de alto por iconos gigantes (paso 1: círculo ~1.000 px de ancho y >600 px de alto; pasos 2–4: ~550–700 px). Numeración duplicada: "1. 1", "2. 2", "3. 3", "4. 4" (marcador de lista + número en línea). |
+| Roles destacados | OK | Grid 2 columnas, tarjetas ~480 px, logos ~35–40 px, paga, etiquetas y "Aplicar" normales. |
+| Recomendador "¿Qué rol te conviene?" | MAL / VACÍO | Solo título y párrafo; sin controles, sin botones, sin resultados (~150 px vacíos). El panel queda oculto porque el JS viejo no lo muestra (la v2 no tiene ese código). |
+| Categorías (home) | PARCIAL | Los 8 enlaces se ven como texto subrayado corrido, sin chips, con los conteos pegados a las etiquetas y cortes a mitad de frase. |
+| Directorio de plataformas (home) | CASI OK | Grid 3 columnas, tarjetas ~340 px, logos ~40 px. Excepción: Rise Data Labs sin logo (solo texto "RD"). |
+| FAQ | OK | Una columna, preguntas legibles, sin solapamientos. |
+| Newsletter | PARCIAL | Título y texto bien; formulario diminuto (input ~140 px), botón "Avísame" desactivado, nota "Próximamente podrás recibir alertas." Placeholder intencional, no bug de layout (backend en fase 2). |
+| Footer | OK | Navy, tres columnas, enlaces legibles. |
+| Filtros de /empleos/ | MUY MAL | Todos los grupos solapados en una caja ~1.000×550 px: buscador de ~10 px de ancho, "Limpiar filtros" tapado, Dificultad oculta tras Tipo de trabajo, Tipo de ~950 px solapando a los demás, Paga de ~60 px con texto en 3 líneas. Muchos controles no clicables. Ocurre a ancho completo de escritorio, no es un tema responsive. |
+| Tarjetas de roles (/empleos/) | OK | Grid 2 columnas, logos ~35–40 px, sin desborde. Cosmético: algunas tarjetas tienen ~80 px de hueco antes del pie "Aplicar" por igualar alturas. |
+| /plataformas/ | CASI OK | Todo normal (3 columnas, logos ~40 px, botones). Solo Rise Data Labs sin logo. |
+| Imágenes / red | OK | Ninguna imagen rota; todos los `<img>` cargan (logos verificados en el markup). El héroe carga pero gigante. Rise no tiene `<img>` en el markup: falta el asset, no es un 404 (la URL de su logo reescribe a la home por el fallback de Pages). |
+
+## Diagnóstico (evidencia)
+
+- Las reglas que "faltan" en el render (`.hero-media { max-width: 360px }`,
+  `.hero-media img { max-height: 150px }`, `.step-icon { width: 1.45rem }`,
+  `.chip`, `.choice-group`, `.filter-toolbar`) **sí existen** en el CSS v3
+  y están fuera de media queries (líneas 168, 173, 353, 363, 410, 436), así
+  que con el CSS correcto se aplicarían a cualquier ancho.
+- En el CSS v2 (`git show 4e133e0`): `.hero-media` existe pero su `img` es
+  `width: 100%` sin tope; `.step-icon`: 0 coincidencias; `.choice-group`: 0;
+  `recommend-`: 0; `.chip`: 6 (chips de categorías v2, otra estructura).
+  El JS v2 (4.101 bytes) no menciona el recomendador; el v3 (8.350 bytes) sí.
+- Cabeceras del dominio propio para `main.css`: `Cache-Control: public,
+  max-age=14400, must-revalidate`, `ETag` presente, `cf-cache-status:
+  REVALIDATED`. 4 horas de caché explican que a las 12:22 el navegador
+  siguiera con los archivos v2 cargados a las ~11:05.
+
+## Orden de corrección por secciones (acordado con Cassiel, 1 dic 2026)
+
+Una sección a la vez con Gemini Neon; cada una se despliega y Cassiel la
+revisa antes de pasar a la siguiente. Solo se modifica esa sección.
+
+1. **Héroe** + cache-busting de assets (que el arreglo llegue al navegador y
+   no vuelva a pasar: URLs versionadas por hash de contenido en `main.css` y
+   `main.js`).
+2. **Filtros de /empleos/** (barra amontonada).
+3. **Pasos** (iconos gigantes + numeración duplicada).
+4. **Recomendador** (sección vacía).
+5. **Categorías** (chips).
+6. **Logo de Rise Data Labs** (sin asset).
+7. **Newsletter** (solo cuando haya backend, fase 2).
