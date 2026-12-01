@@ -3,23 +3,30 @@
   class="card role-card"
   id="rol-{{ id }}"
   data-platform="{{ platform }}"
+  data-difficulty="{{ difficulty }}"
   data-type="{{ type }}"
   data-has-pay="{{ has_pay }}"
+  data-search="{{ search_blob }}"
 >
   <div class="card-top">
-    <span class="card-platform">{{ platform }}</span>
-    <span class="{{ difficulty_class }}">{{ difficulty }}</span>
+    <a class="card-platform-link" href="{{ platform_url }}">
+      {{{ logo_html }}}
+      <span class="card-platform">{{ platform }}</span>
+    </a>
+    <span class="{{ difficulty_class }}">{{ difficulty_label }}</span>
   </div>
 
   <h3 class="card-title">{{ title }}</h3>
 
   <div class="role-pay-block">
     <p class="{{ pay_class }}">{{ pay_display }}</p>
+    {{{ monthly_html }}}
     {{{ pay_note_html }}}
   </div>
 
   <ul class="card-tags" aria-label="Características del rol">
-    <li class="tag">{{ type }}</li>
+    {{{ no_exp_tag_html }}}
+    <li class="tag"><a href="{{ type_url }}">{{ type }}</a></li>
     <li class="tag">{{ location }}</li>
   </ul>
 

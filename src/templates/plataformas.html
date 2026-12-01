@@ -1,0 +1,22 @@
+<!-- src/templates/plataformas.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Directorio de plataformas</h1>
+    <p class="page-subtitle">
+      {{ platforms_count }} plataformas de entrenamiento y evaluación de IA con rango de paga, enfoque, notas de entrada y elegibilidad desde México.
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-directorio">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="titulo-directorio" class="section-title">Todas las plataformas activas</h2>
+      <p class="section-meta">{{ roles_count }} roles abiertos listados hoy</p>
+    </div>
+
+    <div class="cards-grid cards-grid--platforms">
+      {{{ platform_cards_html }}}
+    </div>
+  </div>
+</section>

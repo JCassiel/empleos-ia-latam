@@ -1,0 +1,81 @@
+<!-- src/templates/empleos.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Proyectos pagados de entrenamiento de IA</h1>
+    <p class="page-subtitle">
+      {{ roles_count }} roles abiertos en {{ platforms_count }} plataformas verificadas, todos elegibles desde México.
+    </p>
+    <div class="chips-list chips-list--spaced">
+      {{{ category_chips_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-listado-roles">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="titulo-listado-roles" class="section-title">Todos los roles abiertos</h2>
+      <p class="section-meta" id="roles-counter" aria-live="polite">
+        Mostrando {{ roles_count }} de {{ roles_count }} roles
+      </p>
+    </div>
+
+    <form class="filters filters--extended" id="roles-filters" aria-label="Filtrar roles" hidden>
+      <div class="filter-group filter-group--search">
+        <label for="filter-search">Buscar</label>
+        <input
+          id="filter-search"
+          name="search"
+          type="search"
+          placeholder="Título, plataforma, español, finanzas..."
+          autocomplete="off"
+        >
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-platform">Plataforma</label>
+        <select id="filter-platform" name="platform">
+          {{{ platform_options_html }}}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-difficulty">Dificultad</label>
+        <select id="filter-difficulty" name="difficulty">
+          <option value="">Todas</option>
+          <option value="sencilla">Sencilla (sin experiencia)</option>
+          <option value="media">Media</option>
+          <option value="alta">Alta</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-type">Tipo</label>
+        <select id="filter-type" name="type">
+          {{{ type_options_html }}}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filter-pay">Paga</label>
+        <select id="filter-pay" name="pay">
+          <option value="">Todas</option>
+          <option value="true">Con paga publicada</option>
+          <option value="false">Sin paga publicada</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" id="filter-reset" class="btn btn--secondary">Limpiar filtros</button>
+      </div>
+    </form>
+
+    <div id="roles-list" class="platform-groups">
+      {{{ grouped_roles_html }}}
+    </div>
+
+    <p class="empty-state" id="roles-empty" hidden>
+      Ningún rol coincide con los filtros seleccionados. Prueba limpiando los filtros para ver todos los proyectos.
+    </p>
+  </div>
+</section>

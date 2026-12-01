@@ -1,73 +1,159 @@
 <!-- src/templates/index.html -->
 <section class="hero">
-  <div class="container">
-    <h1 class="hero-title">{{ h1 }}</h1>
-    <p class="hero-subtitle">{{ subtitle }}</p>
-    {{{ updated_note_html }}}
-    <div class="hero-stats" aria-label="Resumen del catálogo">
-      <span class="stat-pill"><strong>{{ roles_count }}</strong> roles abiertos</span>
-      <span class="stat-pill"><strong>{{ platforms_count }}</strong> plataformas activas</span>
-    </div>
-  </div>
-</section>
-
-<section id="roles" class="section" aria-labelledby="titulo-roles">
-  <div class="container">
-    <div class="section-header">
-      <h2 id="titulo-roles" class="section-title">Roles vigentes</h2>
-      <p class="section-meta" id="roles-counter" aria-live="polite">
-        Mostrando {{ roles_count }} de {{ roles_count }} roles
+  {{{ hero_media_html }}}
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1 class="hero-title">Gana enseñándole a la IA lo que ya sabes</h1>
+      <p class="hero-subtitle">
+        Proyectos remotos y flexibles, desde $6/hora en roles sencillos hasta más de $100/hora en revisión especializada. Gratis. Roles abiertos de Mercor, Outlier, DataAnnotation y 21 plataformas más, todos elegibles desde México.
       </p>
+      <div class="hero-actions">
+        <a class="btn btn--accent" href="/empleos/">Ver cuánto paga tu área</a>
+        <a class="btn btn--ghost" href="/empleos/?dificultad=sencilla">¿Sin experiencia? Empieza aquí</a>
+      </div>
+      <div class="hero-stats" aria-label="Resumen del catálogo">
+        <div class="stat-item">
+          <span class="stat-value">{{ roles_count }}</span>
+          <span class="stat-label">roles abiertos</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">{{ platforms_count }}</span>
+          <span class="stat-label">plataformas activas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">Hasta {{ max_pay_label }}</span>
+          <span class="stat-label">paga máxima publicada</span>
+        </div>
+      </div>
     </div>
-
-    <form class="filters" id="roles-filters" aria-label="Filtrar roles" hidden>
-      <div class="filter-group">
-        <label for="filter-platform">Plataforma</label>
-        <select id="filter-platform" name="platform">
-          {{{ platform_options_html }}}
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="filter-type">Tipo</label>
-        <select id="filter-type" name="type">
-          {{{ type_options_html }}}
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="filter-pay">Paga</label>
-        <select id="filter-pay" name="pay">
-          <option value="">Todas</option>
-          <option value="true">Con paga publicada</option>
-          <option value="false">Sin paga publicada</option>
-        </select>
-      </div>
-
-      <div class="filter-actions">
-        <button type="button" id="filter-reset" class="btn btn--secondary">Limpiar filtros</button>
-      </div>
-    </form>
-
-    <div class="cards-grid" id="roles-list">
-      {{{ role_cards_html }}}
-    </div>
-
-    <p class="empty-state" id="roles-empty" hidden>
-      Ningún rol coincide con los filtros seleccionados.
-    </p>
   </div>
 </section>
 
-<section id="plataformas" class="section section--alt" aria-labelledby="titulo-plataformas">
+<section class="section section--entry" aria-labelledby="titulo-sin-experiencia">
+  <div class="container">
+    <div class="entry-banner">
+      <div class="entry-banner-text">
+        <span class="badge badge--sencilla">Puerta de entrada</span>
+        <h2 id="titulo-sin-experiencia" class="section-title">Empieza sin experiencia</h2>
+        <p class="entry-copy">
+          Hay roles sencillos desde $6/hora que no piden experiencia ni título: calificar respuestas, anotar datos, evaluar en español. Son la puerta de entrada: empiezas, aprendes y subes a roles de $40, $80 o $120/hora.
+        </p>
+      </div>
+      <div class="entry-banner-action">
+        <a class="btn btn--primary" href="/empleos/?dificultad=sencilla">Ver roles sencillos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-pasos">
   <div class="container">
     <div class="section-header">
-      <h2 id="titulo-plataformas" class="section-title">Directorio de plataformas</h2>
-      <p class="section-meta">{{ platforms_count }} plataformas verificadas</p>
+      <h2 id="titulo-pasos" class="section-title">¿Te cuesta encontrar trabajo? Así se empieza</h2>
     </div>
+    <ol class="steps-grid">
+      <li class="step-card">
+        <span class="step-number">1</span>
+        <h3 class="step-title">Hoy</h3>
+        <p class="step-text">Regístrate gratis en las plataformas que te interesen.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-number">2</span>
+        <h3 class="step-title">Después</h3>
+        <p class="step-text">Postúlate a varios roles: mientras más, más chances.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-number">3</span>
+        <h3 class="step-title">Antes de aplicar</h3>
+        <p class="step-text">Lee los requisitos y prepara tu perfil.</p>
+      </li>
+      <li class="step-card">
+        <span class="step-number">4</span>
+        <h3 class="step-title">Después</h3>
+        <p class="step-text">La plataforma te paga directamente a ti.</p>
+      </li>
+    </ol>
+  </div>
+</section>
 
+<section class="section" aria-labelledby="titulo-destacados">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-destacados" class="section-title">Roles destacados</h2>
+        <p class="section-meta">Los 6 proyectos con mayor paga publicada, todos elegibles desde México</p>
+      </div>
+      <a class="btn btn--secondary" href="/empleos/">Ver los {{ roles_count }} roles</a>
+    </div>
+    <div class="cards-grid">
+      {{{ featured_roles_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-categorias">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="titulo-categorias" class="section-title">Explorar por tipo de trabajo</h2>
+    </div>
+    <div class="chips-list">
+      {{{ category_chips_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-plataformas-home">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-plataformas-home" class="section-title">Directorio de plataformas</h2>
+        <p class="section-meta">Paga, enfoque y requisitos de las plataformas verificadas</p>
+      </div>
+      <a class="btn btn--secondary" href="/plataformas/">Ver las {{ platforms_count }} plataformas</a>
+    </div>
     <div class="cards-grid cards-grid--platforms">
-      {{{ platform_cards_html }}}
+      {{{ home_platforms_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-faq">
+  <div class="container container--narrow">
+    <h2 id="titulo-faq" class="section-title">Preguntas frecuentes</h2>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>¿Qué son los trabajos de entrenamiento de IA?</summary>
+        <p>Pagan por enseñar y probar modelos de IA: calificar y reescribir respuestas, anotar texto, imágenes y audio, escribir prompts y revisión de expertos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto pagan?</summary>
+        <p>Desde $6/hora en roles sencillos hasta más de $100/hora en revisión especializada. La paga es la que publica cada plataforma y no está garantizada; a más dificultad, más paga.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo conseguir uno sin experiencia?</summary>
+        <p>Sí: varios roles solo piden leer con cuidado y escribir claro. Casi todas las plataformas ponen una evaluación antes del trabajo pagado.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Son remotos?</summary>
+        <p>Casi todos son remotos y en tu propio horario. Todos los roles de este sitio son elegibles desde México.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo aplico?</summary>
+        <p>Cada rol enlaza a la página de su plataforma, donde te postulas y donde te pagan. Postularse es gratis.</p>
+      </details>
+    </div>
+    <p class="monetization-box">{{ monetization_note }}</p>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container cta-banner-inner">
+    <p class="cta-banner-text">
+      Mientras más te postules, más chances tienes. Empieza hoy con un rol sencillo y sube de nivel.
+    </p>
+    <div class="cta-banner-actions">
+      <a class="btn btn--accent" href="/empleos/">Ver todos los roles</a>
+      <a class="btn btn--ghost" href="/plataformas/">Explorar plataformas</a>
     </div>
   </div>
 </section>

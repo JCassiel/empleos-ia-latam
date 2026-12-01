@@ -1,0 +1,27 @@
+<!-- src/templates/categoria.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/empleos/">Empleos</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ category_name }}</span>
+    </nav>
+
+    <h1 class="page-title">{{ category_name }}</h1>
+    <p class="page-subtitle">{{ count_label }}, todos remotos y elegibles desde México.</p>
+
+    <div class="chips-list chips-list--spaced">
+      {{{ category_chips_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cards-grid">
+      {{{ role_cards_html }}}
+    </div>
+  </div>
+</section>

@@ -1,7 +1,10 @@
 <!-- src/templates/partials/platform_card.html -->
 <article class="card platform-card" id="plataforma-{{ id }}">
   <div class="card-top">
-    <h3 class="card-title">{{ name }}</h3>
+    <a class="card-platform-link" href="{{ detail_url }}">
+      {{{ logo_html }}}
+      <h3 class="card-title">{{ name }}</h3>
+    </a>
     <span class="{{ eligibility_class }}">{{ eligibility_label }}</span>
   </div>
 
@@ -9,7 +12,11 @@
   <p class="platform-focus">{{ focus }}</p>
   {{{ notes_html }}}
 
-  <div class="card-footer card-footer--end">
-    <a class="btn btn--secondary" href="{{ target_url }}" target="_blank" rel="noopener">Ver plataforma</a>
+  <div class="card-footer">
+    <span class="platform-role-count">{{ roles_badge }}</span>
+    <div class="card-footer-actions">
+      <a class="btn btn--secondary btn--sm" href="{{ detail_url }}">Detalles</a>
+      <a class="btn btn--primary btn--sm" href="{{ target_url }}" target="_blank" rel="noopener">Aplicar</a>
+    </div>
   </div>
 </article>
