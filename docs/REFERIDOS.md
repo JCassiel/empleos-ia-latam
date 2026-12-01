@@ -38,7 +38,7 @@
 | Aligned Labs | ❌ No | — | — | Sin programa público para contribuidores; el "Aligned Ambassador Program" es de otra empresa (Aligned, consultora) |
 | Claru | ✅ Sí (por proyecto) | Proyecto Residential Americas V2: $5 + $0.25 por hora aprobada del referido en sus primeros 365 días; máx. $2,000 por referido | Parte superior de la página Rewards ("Refer a collector") | Varía por proyecto; hay reportes de que las ganancias por referido se pusieron en cero tras los cambios de pago de sep 2026 |
 | RemoExperts (REX) | ✅ Sí (monto no publicado) | No publicado oficialmente; reportes de trabajadores: $100 por referido que pasó | Botón "Refer & Earn" en cada vacante; conteo en la pestaña Earnings | **Fiabilidad dudosa:** reportes de bonos desaparecidos desde ene 2026 y pagos atrasados |
-| AnyoneAI | ✅ Sí | $100 fijos por experto referido | anyoneai.com/refer | El referido debe registrarse, ser aceptado en un proyecto y llegar a $1,000 en tareas pagadas; pago en 30 días por PayPal/Wise; sin tope. Fuente secundaria — confirmar en anyoneai.com/refer |
+| AnyoneAI | ✅ Sí | $100 fijos por experto referido | anyoneai.com/refer | **CARGADO 1 dic 2026 (link general; despliegue 542a64a9, commit 5a79f45).** El referido debe registrarse, ser aceptado en un proyecto y llegar a $1,000 en tareas pagadas; pago en 30 días por PayPal/Wise; sin tope. Confirmado en anyoneai.com/refer |
 | Appen | ✅ Sí (por proyecto) | $20–$25 típicos por referido (ej. Project Morava $20, tope $2,900; $25 tras 150 h pagadas según fuentes antiguas) | Formularios de referido de cada proyecto en CrowdGen, o código/link personal enviado por correo | Sin programa fijo a nivel de plataforma; varía por proyecto |
 | DataForce (TransPerfect) | ✅ Sí (por estudio) | $7–$45 USD por estudio (ej. $20 audio turco, $45 Viola Bergen, $25 hebreo) | Compartir el link de registro del estudio; el referido elige "Referral" y da tu nombre completo + correo | No es un link personal: la atribución es por nombre + correo; la mayoría son estudios de voz presenciales — relevancia limitada para roles remotos de IA |
 | OneForma | ✅ Sí (por proyecto) | $10–$100 según proyecto (ej. Search Engine Evaluator $100; Project Motto $25 por líder referido; Nexa $10) | Formularios de referido por proyecto (oneforma.aidaform.com) o encuestas dentro de my.oneforma.com | Sin link único de plataforma; revisar la página de cada proyecto activo |
@@ -243,10 +243,8 @@
 - **Paga:** **$100 fijos por experto referido**, una vez que se registra por el link, es
   aceptado en un proyecto y llega a **$1,000 en tareas pagadas**. Pago en 30 días por
   PayPal/Wise. Sin tope.
-- **Dónde está el link:** **anyoneai.com/refer** (según aiworkexpert, verificado
-  15 nov 2026).
-- **⚠️ Fuente secundaria:** trainearn.ai no pudo confirmar los términos en las páginas
-  oficiales (nov 2026) — confirmar directamente en anyoneai.com/refer.
+- **Dónde está el link:** **anyoneai.com/refer**. **CARGADO 1 dic 2026:** link general `https://jobs.anyoneai.com/?via=jesus-cassiel` (despliegue 542a64a9, commit 5a79f45; verificado 200 por curl y botón en vivo; el link abre el tablero de empleos con 230 vacantes). Se obtuvo registrándose en el programa de referidos con su nombre y correo (jcasielromanmartinez@gmail.com) — el link apareció de inmediato, sin espera de aprobación. No hay links por vacante, solo este general.
+- **✅ Confirmado en la página oficial (1 dic 2026):** $100 fijos por referido, sin tope; se paga cuando el referido es aceptado en un proyecto y llega a $1,000 en ganancias pagadas acumuladas.
 - **Fuentes:** aiworkexpert (verificado 15 nov 2026); trainearn.ai.
 
 ### 17. Appen — ✅ Sí (por proyecto, no programa fijo)
