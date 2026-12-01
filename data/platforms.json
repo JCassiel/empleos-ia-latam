@@ -250,5 +250,41 @@
     "referral_url": null,
     "status": "active",
     "website": "https://humanswanted.io/jobs/spanish-language-evaluator-at-rise-data-labs-3189a0d98472"
+  },
+  {
+    "apply_url": "https://outlier.ai",
+    "focus": "Evaluación y anotación en español; tareas sencillas",
+    "id": "outlier",
+    "mexico_eligible": true,
+    "name": "Outlier",
+    "notes": "Roles sencillos y accesibles (p. ej. evaluar respuestas en español); paga baja pero entrada fácil. Ideal para empezar sin experiencia.",
+    "pay_range": "$6–8/hora (roles sencillos)",
+    "referral_url": null,
+    "status": "active",
+    "website": "https://outlier.ai"
+  },
+  {
+    "apply_url": "https://jobs.telusdigital.com",
+    "focus": "Calificación de calidad (QA rater) en español",
+    "id": "telus",
+    "mexico_eligible": true,
+    "name": "TELUS Digital AI Community",
+    "notes": "Trabajo sencillo de calificación; su sitio devuelve 403 a bots, se aplica en su bolsa de empleo.",
+    "pay_range": "$9/hora",
+    "referral_url": null,
+    "status": "active",
+    "website": "https://www.telusdigital.com"
+  },
+  {
+    "apply_url": "https://jobs.lever.co/rws",
+    "focus": "Evaluación de buscadores y datos en español",
+    "id": "rws",
+    "mexico_eligible": true,
+    "name": "RWS TrainAI",
+    "notes": "Tareas sencillas de evaluación; paga baja pero entrada fácil. Se aplica vía Lever.",
+    "pay_range": "$6–7/hora (roles sencillos)",
+    "referral_url": null,
+    "status": "active",
+    "website": "https://www.rws.com"
   }
 ]
