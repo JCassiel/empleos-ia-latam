@@ -271,7 +271,7 @@
           const decimals = localHourly >= 100 ? 0 : 2;
           const span = document.createElement("span");
           span.className = "role-pay-local";
-          span.textContent = " (≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
+          span.textContent = "(≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
           payEl.append(span);
           convertedCount++;
         }
@@ -284,7 +284,7 @@
           const localMonthly = monthlyUsd * rate;
           const span = document.createElement("span");
           span.className = "role-monthly-local";
-          span.textContent = " (≈ " + formatLocalAmount(localMonthly, currency, locale, 0) + "/mes aprox.)";
+          span.textContent = "(≈ " + formatLocalAmount(localMonthly, currency, locale, 0) + "/mes aprox.)";
           monthlyEl.append(span);
           convertedCount++;
         }
@@ -293,7 +293,7 @@
     }
 
     // 2. Rangos de plataforma (tarjetas y página de detalle).
-    for (const el of document.querySelectorAll(".platform-pay, .platform-detail-pay")) {
+    for (const el of document.querySelectorAll(".platform-pay, .platform-detail-pay, .platform-group-meta")) {
       if (el.dataset.fxApplied === "true") continue;
       const topUsd = parsePlatformHourlyTop(el.textContent);
       if (topUsd !== null) {
@@ -301,7 +301,7 @@
         const decimals = localHourly >= 100 ? 0 : 2;
         const span = document.createElement("span");
         span.className = "platform-pay-local";
-        span.textContent = " (hasta ≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
+        span.textContent = "(hasta ≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
         el.append(span);
         convertedCount++;
       }

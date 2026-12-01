@@ -629,6 +629,13 @@ input[type="email"], input[type="search"] {
   color: var(--text-muted);
 }
 
+/* Equivalentes en moneda local (JS los inserta junto a la cifra USD). */
+.role-pay-local,
+.role-monthly-local,
+.platform-pay-local {
+  margin-left: 0.3em;
+}
+
 .card-tags {
   display: flex;
   flex-wrap: wrap;
