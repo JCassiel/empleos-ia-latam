@@ -171,3 +171,17 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   pasan el esquema. CI local actualizado para instalar jsonschema
   (el workflow sigue pendiente de subir a GitHub por el scope).
 - De la Fase A solo quedan los logs estructurados (JSON) del sync.
+
+## 1 dic 2026 ~14:50 — Fase A completa: logs estructurados del sync
+
+- **Logs JSON:** cada sync escribe `sync-log-AAAA-MM-DD.json` junto al
+  `.md` (formato del .md sin cambios). El JSON lleva fecha, tasas,
+  revisados, nuevos, deploy, commit y las decisiones estructuradas
+  (ADD/SKIP con plataforma, título, motivo e id del rol).
+- **Uso:** consultable con jq/Python, p. ej. filtrar los SKIP por
+  "no publicable" para auditar que el Rubric Reviewer rechazado nunca
+  se publica. 3 tests nuevos (57 en total, todos en verde); dry-run
+  del sync verificado (sin roles nuevos ni tasas nuevas, no escribe
+  nada). Con esto la Fase A queda completa (tests + CI + jsonschema +
+  logs); la Fase B (Postgres/DuckDB, dbt, Prefect) sigue en el plan
+  para enero-febrero.

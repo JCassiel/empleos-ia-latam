@@ -415,6 +415,38 @@ def decide(entry: dict, platform_by_norm: dict[str, dict]) -> tuple[dict | None,
     return role, ""
 
 
+def format_decision(d: dict) -> str:
+    """Renderiza una decisión estructurada como la línea del log .md."""
+    label = f"{d['platform']} | {d['title']}"
+    if d["decision"] == "ADD":
+        return f"ADD  {label} — id {d['role_id']}"
+    return f"SKIP {label} — {d['reason']}"
+
+
+def build_log_payload(today, rates_msg, rates_updated, reviewed, new_count,
+                      decisions, deploy=None, commit=None, note=None) -> dict:
+    """Payload estructurado del sync: consultable con jq o Python."""
+    return {
+        "date": today,
+        "rates": rates_msg,
+        "rates_updated": rates_updated,
+        "reviewed": reviewed,
+        "new": new_count,
+        "deploy": deploy,
+        "commit": commit,
+        "note": note,
+        "decisions": decisions,
+    }
+
+
+def write_logs(today: str, log_lines: list[str], payload: dict) -> None:
+    """Escribe el log del día en .md (legible) y .json (estructurado)."""
+    (LOG_DIR / f"sync-log-{today}.md").write_text("\n".join(log_lines), encoding="utf-8")
+    (LOG_DIR / f"sync-log-{today}.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
 def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     print("+", " ".join(str(c) for c in cmd))
     return subprocess.run(cmd, cwd=cwd or REPO_DIR, capture_output=True, text=True)
@@ -437,26 +469,29 @@ def main(argv: list[str] | None = None) -> int:
     existing_urls = {clean_url(r.get("url") or "") for r in existing}
 
     new_roles: list[dict] = []
-    decisions: list[str] = []
+    decisions: list[dict] = []
     for entry in seen_roles:
         role, reason = decide(entry, platform_by_norm)
-        label = f"{entry.get('platform', '?')} | {entry.get('title', '?')}"
+        base = {
+            "platform": entry.get("platform", "?"),
+            "title": entry.get("title", "?"),
+        }
         if role is None:
-            decisions.append(f"SKIP {label} — {reason}")
+            decisions.append({**base, "decision": "SKIP", "reason": reason, "role_id": None})
             continue
         if role["id"] in existing_ids:
-            decisions.append(f"SKIP {label} — ya en roles.json")
+            decisions.append({**base, "decision": "SKIP", "reason": "ya en roles.json", "role_id": role["id"]})
             continue
         if role["url"] in existing_urls:
-            decisions.append(f"SKIP {label} — misma URL que un rol existente")
+            decisions.append({**base, "decision": "SKIP", "reason": "misma URL que un rol existente", "role_id": role["id"]})
             continue
         new_roles.append(role)
-        decisions.append(f"ADD  {label} — id {role['id']}")
+        decisions.append({**base, "decision": "ADD", "reason": "", "role_id": role["id"]})
 
     print(f"Revisión: {len(seen_roles)} roles en seen_vacancies.json, "
           f"{len(new_roles)} nuevos para el sitio.")
-    for line in decisions:
-        print(" ", line)
+    for d in decisions:
+        print(" ", format_decision(d))
 
     log_lines = [
         f"# Sync {today}",
@@ -467,14 +502,20 @@ def main(argv: list[str] | None = None) -> int:
         "",
         "## Decisiones",
         "",
-    ] + [f"- {d}" for d in decisions] + [""]
+    ] + [f"- {format_decision(d)}" for d in decisions] + [""]
 
     if not new_roles and not rates_updated:
         print("Sin roles nuevos ni tasas nuevas: no se toca nada.")
         log_lines += ["- Sin cambios: no se hizo ingest, build ni deploy.", ""]
         if not args.dry_run:
-            (LOG_DIR / f"sync-log-{today}.md").write_text(
-                "\n".join(log_lines), encoding="utf-8"
+            write_logs(
+                today,
+                log_lines,
+                build_log_payload(
+                    today, rates_msg, rates_updated, len(seen_roles),
+                    len(new_roles), decisions,
+                    note="Sin cambios: no se hizo ingest, build ni deploy.",
+                ),
             )
         return 0
 
@@ -547,7 +588,14 @@ def main(argv: list[str] | None = None) -> int:
         tmp_input.unlink(missing_ok=True)
 
     log_lines.append("")
-    (LOG_DIR / f"sync-log-{today}.md").write_text("\n".join(log_lines), encoding="utf-8")
+    write_logs(
+        today,
+        log_lines,
+        build_log_payload(
+            today, rates_msg, rates_updated, len(seen_roles),
+            len(new_roles), decisions, deploy="OK", commit=commit_msg,
+        ),
+    )
     print(f"Sincronización completa ({commit_msg}).")
     return 0
 

@@ -118,8 +118,9 @@ MXN). Eso es intencional: mejor fallar que publicar datos rotos.
 - Qué cambió un día concreto: `git log --since="2026-12-01"
   --until="2026-12-02" --oneline` y `git show <commit>` para el detalle.
   El sync diario además escribe su propio log
-  (`hidden_files/sync-log-AAAA-MM-DD.md`): roles revisados, nuevos,
-  tasas y despliegue.
+  (`hidden_files/sync-log-AAAA-MM-DD.md` y `.json` estructurado):
+  roles revisados, nuevos, tasas y despliegue. El `.json` se consulta
+  con `jq` o Python (p. ej. filtrar los SKIP por motivo).
 - El build valida antes de escribir: si falla, `site/` queda intacto y el
   sync revierte los archivos modificados en `data/`. Si algo se ve mal en
   vivo, la revisión visual tras cada despliegue y los monitoreos de las

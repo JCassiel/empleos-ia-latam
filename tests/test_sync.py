@@ -5,6 +5,8 @@ El caso más importante: un rol aplicado y RECHAZADO jamás se publica
 (el Mercor Rubric Reviewer), aunque el resto de sus datos sea válido.
 """
 
+import json
+
 import sync_vacancies as S
 
 PLATFORMS = {S.norm_name("Mercor"): {"id": "mercor", "name": "Mercor"}}
@@ -160,3 +162,38 @@ def test_slugify_y_norm_name():
     assert S.slugify("Evaluación en español") == "evaluacion-en-espanol"
     assert S.norm_name("Mercor") == "mercor"
     assert S.norm_name("TELUS Digital AI") == "telus digital ai"
+
+
+# --- Logs estructurados (Fase A) ---
+
+
+def test_format_decision_reproduce_formato_md():
+    add = {"decision": "ADD", "platform": "Mercor", "title": "Spanish Linguistic Expert", "reason": "", "role_id": "spanish-linguistic-expert-mercor"}
+    assert S.format_decision(add) == "ADD  Mercor | Spanish Linguistic Expert — id spanish-linguistic-expert-mercor"
+    skip = {"decision": "SKIP", "platform": "Mercor", "title": "AI Evaluation Rubric Reviewer", "reason": "status no publicable (applied)", "role_id": None}
+    assert S.format_decision(skip) == "SKIP Mercor | AI Evaluation Rubric Reviewer — status no publicable (applied)"
+
+
+def test_build_log_payload_es_consultable():
+    decisions = [
+        {"decision": "ADD", "platform": "Mercor", "title": "Spanish Linguistic Expert", "reason": "", "role_id": "spanish-linguistic-expert-mercor"},
+        {"decision": "SKIP", "platform": "Mercor", "title": "AI Evaluation Rubric Reviewer", "reason": "status no publicable (applied)", "role_id": None},
+    ]
+    payload = S.build_log_payload("2026-12-01", "actualizadas", True, 73, 1, decisions, deploy="OK", commit="datos: 1 roles nuevos")
+    assert payload["reviewed"] == 73
+    assert payload["new"] == 1
+    assert payload["deploy"] == "OK"
+    assert json.loads(json.dumps(payload)) == payload  # serializable a JSON
+    rechazados = [d for d in payload["decisions"] if d["decision"] == "SKIP" and "no publicable" in d["reason"]]
+    assert len(rechazados) == 1
+    assert rechazados[0]["title"] == "AI Evaluation Rubric Reviewer"
+
+
+def test_write_logs_escribe_md_y_json(tmp_path, monkeypatch):
+    monkeypatch.setattr(S, "LOG_DIR", tmp_path)
+    payload = S.build_log_payload("2026-12-01", "ok", False, 0, 0, [])
+    S.write_logs("2026-12-01", ["# Sync 2026-12-01", ""], payload)
+    assert (tmp_path / "sync-log-2026-12-01.md").exists()
+    data = json.loads((tmp_path / "sync-log-2026-12-01.json").read_text(encoding="utf-8"))
+    assert data["date"] == "2026-12-01"
+    assert data["decisions"] == []

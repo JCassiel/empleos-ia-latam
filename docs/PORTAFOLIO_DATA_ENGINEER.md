@@ -139,7 +139,10 @@ Decirlo en la entrevista suma puntos; esconderlo los resta:
   despliega — **escrito 1 dic 2026 (`.github/workflows/ci.yml`), pero
   pendiente de subir a GitHub: el push fue rechazado porque al token le
   falta el scope `workflow`.**
-- Logs estructurados (JSON) en el sync, para poder consultarlos. (Pendiente.)
+- ✅ Logs estructurados (JSON) en el sync, para poder consultarlos —
+  **HECHO 1 dic 2026:** cada sync escribe `sync-log-AAAA-MM-DD.md`
+  (legible, formato sin cambios) y `.json` (decisiones estructuradas
+  ADD/SKIP con motivo, consultable con jq/Python). **Fase A completa.**
 
 ### Fase B — el salto a ingeniero de datos de verdad
 - **PostgreSQL (o DuckDB primero) como almacén:** `roles`,
