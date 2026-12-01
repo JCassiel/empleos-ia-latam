@@ -33,7 +33,7 @@
 | Lilt | ❌ No (programa general) | — | — | No hay programa de referido para contribuidores; solo un rol "Community Lead" (por invitación) para 5 idiomas que NO incluyen español |
 | Meridial (Invisible) | ✅ Sí (por proyecto) | Ej. $25 USD cuando el referido completa las 10 tareas; o tarifa por 10 h facturables en 90 días | Link de invitación único en la página de cada proyecto | Sin programa público general; términos restringen la promoción masiva |
 | Surge AI | ❌ No | — | — | Sin programa público para contribuidores; el "Surge Affiliate" que aparece es otra empresa |
-| Terac | ✅ Sí | 20% de lo que Terac pague al referido, tope $1,000 por persona, sin límite de referidos | terac.com/me/referrals ("Share your link") o sección "Refer & earn" de cada oportunidad | **Cualquier experto con cuenta puede participar, no hace falta haber completado trabajo**; la comisión se retiene hasta que el referido verifica su ID |
+| Terac | ✅ Sí | 20% de lo que Terac pague al referido, tope $1,000 por persona, sin límite de referidos | terac.com/me/referrals ("Share your link") o sección "Refer & earn" de cada oportunidad | **CARGADO 1 dic 2026 (link general; despliegue 6b4b4586, commit 234f737).** Cualquier experto con cuenta puede participar, no hace falta haber completado trabajo; la comisión se retiene hasta que el referido verifica su ID |
 | Begun (Ethos) | ✅ Sí | 20% de la primera oportunidad pagada del referido, hasta $7,500 extra/mes (según captura de la página, no oficial) | Cuenta → página "My Referrals" (agent.askethos.com) | Ethos se renombró Begun el 24 nov 2026; monto de fuente no oficial, verificar |
 | Aligned Labs | ❌ No | — | — | Sin programa público para contribuidores; el "Aligned Ambassador Program" es de otra empresa (Aligned, consultora) |
 | Claru | ✅ Sí (por proyecto) | Proyecto Residential Americas V2: $5 + $0.25 por hora aprobada del referido en sus primeros 365 días; máx. $2,000 por referido | Parte superior de la página Rewards ("Refer a collector") | Varía por proyecto; hay reportes de que las ganancias por referido se pusieron en cero tras los cambios de pago de sep 2026 |
@@ -187,8 +187,7 @@
   falta haber completado trabajo.** La comisión se retiene hasta que el referido
   verifica su ID.
 - **Fuente oficial:** terac.com/docs/experts/policies/referral-policy.
-- **Nota:** su cuenta de Terac existe pero está bloqueada en la verificación por SMS;
-  el link de referidos podría estar accesible aun así — verificar.
+- **Nota:** **CARGADO 1 dic 2026:** link general `https://terac.com/refer/24a8f6c7` (despliegue 6b4b4586, commit 234f737; ambos links devuelven 200). El link general no se pudo crear hasta que Cassiel completó la verificación de teléfono en terac.com/join — eso desbloqueó también los links por estudio. Link por estudio de ejemplo: `https://terac.com/refer/cf3848ca` (Data Annotators: Paid Tasks for AI Model Training, $8/hora para el referido); cada estudio tiene su propio código. No hay rol de Terac en roles.json, así que el link por estudio queda aquí registrado hasta que el rol se agregue al sitio.
 
 ### 12. Begun (Ethos) — ✅ Sí
 
