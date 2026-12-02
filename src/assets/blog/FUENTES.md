@@ -19,6 +19,12 @@ cada post aunque la licencia no lo exija.
 | Cuánto tarda cada plataforma en responder | `cuanto-tarda-cada-plataforma-en-responder.jpg` | [Reloj de arena con globo y reloj](https://www.pexels.com/photo/elegant-hourglass-with-globe-and-clock-30480337/) (foto 30480337) | Fernando Capetillo |
 | Cómo saber si una plataforma de IA es confiable | `como-saber-si-una-plataforma-de-ia-es-confiable.jpg` | [Mano sosteniendo un candado](https://www.pexels.com/photo/close-up-of-hand-holding-a-secure-padlock-36740854/) (foto 36740854) | Nathan Thomas |
 | Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos | `como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg` | [Persona con laptop y tarjeta de crédito](https://www.pexels.com/photo/a-person-using-a-laptop-holding-a-credit-card-6700303/) (foto 6700303) | Polina Tankilevitch |
+| Guía de DataAnnotation: la Starter Assessment de un solo intento | `guia-dataannotation-starter-assessment.jpg` | [Estudiante con laptop estudiando en línea](https://www.pexels.com/photo/ethnic-student-with-laptop-studying-online-7129697/) (foto 7129697) | Michael Burrows |
+| Guía de Terac: anotación y finanzas | `guia-terac-anotacion-finanzas.jpg` | [Personas mirando gráficas en laptop y tablet](https://www.pexels.com/photo/people-looking-at-graphs-on-a-laptop-and-a-digital-tablet-6930432/) (foto 6930432) | Mikhail Nilov |
+| Guía de AnyoneAI: el rol de finanzas | `guia-anyoneai-finanzas-contabilidad.jpg` | [Calculadora y documentos financieros sobre escritorio](https://www.pexels.com/photo/marketing-exit-desk-notebook-7414218/) (foto 7414218) | RDNE Stock project |
+| Qué es una rúbrica de evaluación de IA y cómo hacerla bien | `que-es-una-rubrica-y-como-hacerla-bien.jpg` | [Marcador junto a círculos marcados con palomitas](https://www.pexels.com/photo/a-marker-near-checked-circles-on-white-paper-11412596/) (foto 11412596) | Towfiqu barbhuiya |
+| Cómo pasar la verificación de identidad | `como-pasar-la-verificacion-de-identidad.jpg` | [Huellas dactilares sobre papel](https://www.pexels.com/photo/close-up-photo-of-fingerpints-on-paper-8382611/) (foto 8382611) | cottonbro studio |
+| Cómo elegir tu primera plataforma de entrenamiento de IA | `como-elegir-tu-primera-plataforma.jpg` | [Hombre en sillón trabajando en su laptop](https://www.pexels.com/photo/man-in-red-and-black-plaid-dress-shirt-sitting-on-brown-wooden-armchair-using-laptop-5702301/) (foto 5702301) | Tima Miroshnichenko |
 
 ## Procesado
 
@@ -28,6 +34,9 @@ cada post aunque la licencia no lo exija.
   opción se descartó porque en la pantalla de la laptop se veía la
   propia página de Pexels; la de IA se recortó de nuevo más abajo para
   que la mano robótica quedara completa).
+- La foto de Terac también era vertical (1260×1890) y se recortó a
+  16:9 (1260×708) con el recorte cargado hacia arriba para conservar
+  la laptop con gráficas y la tablet.
 - Verificación: cada imagen se miró antes de publicarla (contenido
   acorde al post, sin texto ni marcas de agua).
 

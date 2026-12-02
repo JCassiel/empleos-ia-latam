@@ -1,6 +1,6 @@
-# Blog (/guias/) — 8 guías publicadas + 2 borradores (2 dic 2026)
+# Blog (/guias/) — 9 guías publicadas + 7 borradores (2 dic 2026)
 
-> Los posts 1–6, 8 y 9 están PUBLICADOS en trabajaia.com/guias/.
+> Los posts 1–6, 8, 9 y 10 están PUBLICADOS en trabajaia.com/guias/.
 > Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
 > cifras de paga salen de `data/roles.json` y `data/platforms.json`
 > (verificadas); la experiencia personal es la suya y él la corrige
@@ -35,38 +35,64 @@
 9. `como-saber-si-una-plataforma-de-ia-es-confiable.md` — Cómo saber
    si una plataforma es confiable y detectar estafas (publicado
    1 dic 2026).
+10. `como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md` —
+    Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos
+    (publicado 1 dic 2026).
 
 ## Borradores pendientes de revisión
-
-6. `como-es-la-entrevista-de-alignerr.md` — Cómo es la entrevista de
-   Alignerr (la misma Zara de micro1; entrevista en español + Persona;
-   duración ~15 min según guías de candidatos; retakes muy limitados;
-   paga $15–35/hora verificada contra `platforms.json`).
-   **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-   no se publica hasta que apruebe el texto exacto.**
 
 7. `como-armar-tu-perfil-para-que-te-seleccionen.md` — Cómo armar tu
    perfil para que te seleccionen (qué miran las plataformas:
    experiencia, idiomas, CV, disponibilidad, identidad verificada;
    describir tareas sin inventar; qué poner y qué no; el perfil como
    base de la entrevista de Zara).
-   **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-   no se publica hasta que apruebe el texto exacto.**
+   **BORRADOR (`draft: true`) — aprobado por Cassiel 1 dic;
+   publicación automática 2 dic ~10:00 (cron `publica-post-7-blog`).**
 
-10. `como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md` —
-    Cómo te pagan desde México: PayPal, Wise y Stripe, cuánto se
-    pierde en comisiones y conversión, y qué declarar ante el SAT
-    (RESICO 1%–2,5%, IVA tasa 0% art. 29 LIVA; cifras verificadas
-    contra las páginas oficiales de PayPal, Stripe y el SAT, citadas
-    en el post).
+11. `guia-dataannotation-starter-assessment.md` — Guía de
+    DataAnnotation: la Starter Assessment de un solo intento
+    (hasta $40 USD/hora en español; duración ~1 hora, tracks,
+    elegibilidad desde México sin confirmar).
     **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
     no se publica hasta que apruebe el texto exacto.**
 
-**Imágenes (1 dic 2026):** los 7 posts llevan foto de portada de
-Pexels (licencia libre), verificada visualmente, guardada en
-`src/assets/blog/` y registrada en `src/assets/blog/FUENTES.md`.
-Cada post la muestra como figura destacada, como miniatura en la
-tarjeta de `/guias/` y como su `og:image` al compartirlo.
+12. `guia-terac-anotacion-finanzas.md` — Guía de Terac: anotación a
+    $40 USD/hora y problemas de finanzas a $1,400 por problema
+    aceptado (registro, SMS, contrato, cobro; elegibilidad por
+    oportunidad).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+13. `guia-anyoneai-finanzas-contabilidad.md` — Guía de AnyoneAI: el
+    rol de finanzas de $30–60 USD/hora, 20 h/semana (formulario sin
+    cuenta, entrevista técnica en inglés).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+14. `que-es-una-rubrica-y-como-hacerla-bien.md` — Qué es una rúbrica
+    de evaluación de IA y cómo hacerla bien (criterios, niveles,
+    descriptores; roles de Mercor $80–120 USD/hora).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+15. `como-pasar-la-verificacion-de-identidad.md` — Cómo pasar la
+    verificación de identidad (Persona, documento oficial, SMS;
+    qué piden Alignerr, RemoExperts, Aligned Labs, Terac y OneForma).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+16. `como-elegir-tu-primera-plataforma.md` — Cómo elegir tu primera
+    plataforma según tu perfil (sin experiencia, español, finanzas,
+    técnico; pagas de `platforms.json` y `roles.json`).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+**Imágenes (2 dic 2026):** los 10 posts publicados y los 7
+borradores llevan foto de portada de Pexels (licencia libre),
+verificada visualmente, guardada en `src/assets/blog/` y registrada
+en `src/assets/blog/FUENTES.md`. Cada post la muestra como figura
+destacada, como miniatura en la tarjeta de `/guias/` y como su
+`og:image` al compartirlo.
 
 ## Próxima tanda (esquema)
 
@@ -92,3 +118,13 @@ tarjeta de `/guias/` y como su `og:image` al compartirlo.
 - Qué es DataAnnotation y cómo es su Starter Assessment (un solo intento: prepararse antes de empezar).
 - Paga publicada: hasta $40 USD/hora según `platforms.json`; elegibilidad desde México sin confirmar.
 - Esquema pendiente de redactar; verificar antes los requisitos de la evaluación y la elegibilidad para México.
+
+### Posts 11–16 — BORRADORES escritos 2 dic 2026 (tanda de 6)
+Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente. Pendientes de la revisión de Cassiel; nada se publica sin su visto bueno al texto exacto.
+
+- **Post 11 — Guía de DataAnnotation** (`guia-dataannotation-starter-assessment.md`): Starter Assessment de un solo intento (FAQ oficial: sin retakes), ~1 hora (1–2 h las especializadas), tracks y paga por track (General $25–50, Multilingual $25–40, Coding $40–150+, STEM $40–125+, Professional $40–125+ USD/hora); Spanish Specialist hasta $40 USD/hora; contradicción oficial sobre el título (la FAQ pide título o equivalente, la ficha del rol dice que no se exige); elegibilidad desde México sin confirmar (el rol no publica restricción, a diferencia de Imaging Specialist); verificación de identidad con Persona y cobro por PayPal.
+- **Post 12 — Guía de Terac** (`guia-terac-anotacion-finanzas.md`): Data Annotator $40 USD/hora, Finance Experts $1,400 por problema aceptado (prueba pagada de 10 h a $100/hora); registro con LinkedIn, verificación por SMS (único paso obligatorio), ID con Stripe Identity; elegibilidad por oportunidad y pagos en México habilitados; retiro mínimo $12.50, 1–3 días hábiles.
+- **Post 13 — Guía de AnyoneAI** (`guia-anyoneai-finanzas-contabilidad.md`): Financial Analysis & Accounting Expert $30–60 USD/hora, 20 h/semana, proyecto de 2 meses; formulario Ashby sin cuenta, 3 preguntas opcionales, entrevista técnica en inglés; método de cobro sin verificar.
+- **Post 14 — Qué es una rúbrica** (`que-es-una-rubrica-y-como-hacerla-bien.md`): criterios, niveles y descriptores observables, ejemplo y 4 errores comunes; anclado en los roles Rubrics Expert de Mercor ($85–110 Generalist, $80–120 Tech).
+- **Post 15 — Verificación de identidad** (`como-pasar-la-verificacion-de-identidad.md`): qué piden Alignerr (Persona), RemoExperts (Persona), Aligned Labs (documento oficial), Terac (SMS + contrato) y OneForma (correo); preparación y qué hacer si falla (experiencia propia en Aligned Labs: verificación automática no completada con credencial de elector, cuenta bloqueada).
+- **Post 16 — Elegir tu primera plataforma** (`como-elegir-tu-primera-plataforma.md`): por perfil (sin experiencia: Outlier $6–8, RWS $6, TELUS $9–10; español: Mercor $40, micro1 $16–45, Alignerr $15–35; finanzas: AnyoneAI $30–60, Terac $40, Mercor $120; técnico: Mercor $80–120); advertencias: Begun México sin confirmar, DataAnnotation México sin confirmar + assessment de un solo intento, RemoExperts examen de un solo intento.
