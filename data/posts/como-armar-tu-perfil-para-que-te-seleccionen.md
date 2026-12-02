@@ -2,7 +2,7 @@
 title: "Cómo armar tu perfil para que te seleccionen"
 slug: "como-armar-tu-perfil-para-que-te-seleccionen"
 description: "Qué miran las plataformas de entrenamiento de IA en tu perfil, cómo describir lo que sabes sin inventar nada y qué no poner."
-date: 2026-12-07
+date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["perfil", "postular", "guía"]
