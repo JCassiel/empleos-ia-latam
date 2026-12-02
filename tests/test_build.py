@@ -96,13 +96,13 @@ def _platforms_by_id():
     return {p["id"]: p for p in load("platforms.json")}
 
 
-def test_calculator_role_rows_trece_con_paga_y_dos_sin_paga():
+def test_calculator_role_rows_doce_con_paga_y_cero_sin_paga():
     roles = load("roles.json")
     paid_html, unpaid_html = B.build_calculator_role_rows(roles, _platforms_by_id())
-    assert paid_html.count("<tr>") == 13
-    assert unpaid_html.count("<li>") == 2
-    assert "Spanish Language Evaluator" in unpaid_html
-    assert "AI Training Contributor" in unpaid_html
+    assert paid_html.count("<tr>") == 12
+    assert unpaid_html.count("<li>") == 0
+    # Los dos roles sin paga (Rise, Lilt) se eliminaron con la limpieza
+    # de plataformas sin referido: hoy todos los roles tienen paga.
     # Sin paga no hay ninguna cifra mensual.
     assert "USD/mes" not in unpaid_html
 
@@ -112,8 +112,8 @@ def test_calculator_role_rows_mensual_coincide_con_compute_monthly_potential():
     paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
     # Tope $120/hora a 40 h/semana: 120 * 40 * 4.33 = 20,784.
     assert "$20,784 USD/mes" in paid_html
-    # Tope $6/hora a 10 h/semana: 6 * 10 * 4.33 = 260.
-    assert "$260 USD/mes" in paid_html
+    # Tope $10/hora a 40 h/semana (valor por defecto): 10 * 40 * 4.33 = 1,732.
+    assert "$1,732 USD/mes" in paid_html
     # Ordenados por tope descendente: el primer rol es de tope $160
     # (TELUS Global AI Expert, $45–$160/hora).
     first_row = paid_html.split("<tr>")[1]
@@ -139,18 +139,18 @@ def test_calculator_role_rows_paga_por_tarea_no_se_convierte():
     assert "USD/mes" not in unpaid_html
 
 
-def test_calculator_platform_rows_veintinueve_con_rango_y_seis_sin_rango():
+def test_calculator_platform_rows_dieciocho_con_rango_y_cuatro_sin_rango():
     platforms = load("platforms.json")
     ranged_html, other_html = B.build_calculator_platform_rows(platforms)
-    assert ranged_html.count("<tr>") == 29
-    assert other_html.count("<li>") == 6
+    assert ranged_html.count("<tr>") == 18
+    assert other_html.count("<li>") == 4
     # DataForce paga por tarea: va aparte con su texto original, sin convertir.
     assert "DataForce" in other_html
     assert "$54/tarea" in other_html
     # Babel Audio paga por hora de audio, no por hora trabajada: también va aparte.
     assert "Babel Audio" in other_html
-    # Ordenadas por tope descendente: IXO ($500) va primera.
-    assert ranged_html.split("<tr>")[1].startswith("<td><a href=\"/plataformas/ixo\">IXO</a></td>")
+    # Ordenadas por tope descendente: Mercor ($150) va primera.
+    assert ranged_html.split("<tr>")[1].startswith("<td><a href=\"/plataformas/mercor\">Mercor</a></td>")
 
 
 def test_build_site_genera_calculadora(tmp_path):
@@ -641,9 +641,9 @@ def test_platform_target_url_apply_agregador_usa_sitio_oficial():
     platform = _card_platform(
         referral_url=None,
         apply_url="https://humanswanted.io/jobs/x",
-        website="https://risedatalabs.com",
+        website="https://www.micro1.com",
     )
-    assert B.platform_target_url(platform) == "https://risedatalabs.com"
+    assert B.platform_target_url(platform) == "https://www.micro1.com"
 
 
 def test_build_sin_agregadores_fuera_de_guias(tmp_path):
@@ -752,13 +752,13 @@ def test_pay_bar_html_sin_paga_es_vacia():
     assert B.pay_bar_html(None, None) == ""
 
 
-def test_render_platform_logo_rise_usa_archivo():
-    # Logo oficial de Rise Data Labs (marca cuadrada de su favicon,
+def test_render_platform_logo_mercor_usa_archivo():
+    # Logo oficial de Mercor (marca cuadrada de su favicon,
     # verificada visualmente 2 dic 2026): ya no usa el fallback.
-    assert B.find_platform_logo("rise-data-labs") == "rise-data-labs.png"
-    out = B.render_platform_logo("rise-data-labs", "Rise Data Labs")
-    assert 'src="/logos/rise-data-labs.png"' in out
-    assert 'alt="Logo de Rise Data Labs"' in out
+    assert B.find_platform_logo("mercor") == "mercor.png"
+    out = B.render_platform_logo("mercor", "Mercor")
+    assert 'src="/logos/mercor.png"' in out
+    assert 'alt="Logo de Mercor"' in out
 
 
 def test_render_platform_logo_sin_archivo_usa_iniciales():
@@ -827,7 +827,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 93  # 56 + 15 páginas de rol + 11 fichas nuevas (P2-1) + /areas/ + /novedades/ + 5 países + /paises/ + /calculadora/ + /glosario/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 75  # índice + /empleos/ (1 + 12 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 19 guías) + /areas/ + 7 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -865,7 +865,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 88  # 56 base + 15 páginas de rol + 11 fichas nuevas (P2-1) + /areas/ + /novedades/ + /mexico/ + /paises/ + /calculadora/ + /glosario/
+    assert sitemap.count("<url>") == 70  # 75 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú)
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1041,7 +1041,7 @@ def test_build_novedades_y_feed(tmp_path):
     channel = root.find("channel")
     assert channel.find("title").text == "TrabajaIA — Novedades"
     items = channel.findall("item")
-    assert len(items) == 20  # 15 roles nuevos + 5 guías
+    assert len(items) == 17  # 12 roles nuevos + 5 guías
     links = [i.find("link").text for i in items]
     assert "https://trabajaia.com/empleos/market-research-expert-insights-ai-trainer-mercor/" in links
     assert all("https://trabajaia.com/" in link for link in links)
@@ -1060,14 +1060,14 @@ def test_build_paginas_por_pais(tmp_path):
     B.build_site(out)
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "<title>Trabajos de entrenamiento de IA en México — TrabajaIA</title>" in mexico
-    assert "15 roles abiertos verificados" in mexico
+    assert "12 roles abiertos verificados" in mexico
     assert "Plataformas verificadas en México" in mexico
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Aún no tenemos roles con elegibilidad verificada para Colombia." in colombia
     assert "Aún sin roles verificados" in colombia
     paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
     assert 'href="/mexico/"' in paises
-    assert "15 roles verificados" in paises
+    assert "12 roles verificados" in paises
     assert "Próximamente — aún sin roles verificados" in paises
     # Solo México (con roles) y el índice entran al sitemap.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -1106,7 +1106,7 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     assert '<div id="roles-sorted" class="ledger" hidden></div>' in page
     # Contador de resultados (ya existía: se actualiza con los filtros).
     assert 'id="roles-counter"' in page
-    assert "Mostrando 15 de 15 roles" in page
+    assert "Mostrando 12 de 12 roles" in page
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---

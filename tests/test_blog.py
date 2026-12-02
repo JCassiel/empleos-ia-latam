@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 POSTS = DATA / "posts"
 
-PLATFORMS_BY_ID = {"mercor": "Mercor", "micro1": "micro1", "alignerr": "Alignerr", "dataannotation": "DataAnnotation", "terac": "Terac", "anyoneai": "AnyoneAI", "remoexperts": "RemoExperts", "surge-ai": "Surge AI", "telus": "TELUS Digital AI Community"}
+PLATFORMS_BY_ID = {"mercor": "Mercor", "micro1": "micro1", "alignerr": "Alignerr", "dataannotation": "DataAnnotation", "terac": "Terac", "anyoneai": "AnyoneAI", "remoexperts": "RemoExperts", "telus": "TELUS Digital AI Community"}
 
 
 def write_post(tmp_path, name, content):
@@ -95,7 +95,6 @@ def test_load_posts_reales():
         "como-pasar-la-verificacion-de-identidad",
         "como-elegir-tu-primera-plataforma",
         "guia-remoexperts-examen-entrada",
-        "guia-surge-ai-consultor-finanzas",
         "guia-telus-global-ai-expert",
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
         "como-armar-tu-perfil-para-que-te-seleccionen",
@@ -285,7 +284,6 @@ def test_build_site_incluye_blog(tmp_path):
         "como-pasar-la-verificacion-de-identidad",
         "como-elegir-tu-primera-plataforma",
         "guia-remoexperts-examen-entrada",
-        "guia-surge-ai-consultor-finanzas",
         "guia-telus-global-ai-expert",
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
         "como-armar-tu-perfil-para-que-te-seleccionen",
@@ -318,6 +316,6 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "20 guías" in out
+    assert "19 guías" in out
     assert "(4 borradores)" in out
 
