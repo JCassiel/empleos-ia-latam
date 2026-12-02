@@ -144,6 +144,42 @@ https://open.er-api.com/v6/latest/USD.
 | `source` | string | sí | Nombre de la API o fuente de las tasas |
 | `rates` | objeto | sí | Mapa código ISO-4217 (3 letras mayúsculas) → número positivo. Monedas obligatorias: MXN, BRL, COP, ARS, CLP, PEN, EUR, INR. |
 
+## `data/glossary.json` — glosario de términos (`/glosario/`)
+
+Array de objetos. Un objeto por término. Contenido editorial redactado
+en palabras propias, en español neutro y llano: definiciones de 1–3
+frases (si un término necesita más, merece una guía en `/guias/`, no una
+entrada de glosario). Nada de cifras de paga inventadas: la paga que
+aparece en un ejemplo sale de `data/roles.json`.
+
+```json
+{
+  "id": "rlhf",
+  "term": "RLHF",
+  "term_es": "Aprendizaje por refuerzo con retroalimentación humana",
+  "definition": "Método para mejorar un modelo de IA con opiniones de personas: varios evaluadores ordenan o corrigen respuestas del modelo y esas preferencias se usan para entrenarlo.",
+  "example": "En el rol Generalist for Queries Testing Vision (Mercor, hasta $35 USD/hora), evalúas respuestas del modelo: ese juicio humano es la materia prima del RLHF.",
+  "related_roles": ["generalist-for-queries-testing-vision-mercor"],
+  "related_posts": ["que-es-el-entrenamiento-de-ia-y-cuanto-se-gana"]
+}
+```
+
+| Campo | Tipo | Requerido | Notas |
+|---|---|---|---|
+| `id` | string (slug) | sí | Identificador único, minúsculas, sin espacios; es el ancla `/glosario/#<id>` |
+| `term` | string | sí | Término como aparece en las vacantes (normalmente en inglés) |
+| `term_es` | string o null | sí | Equivalente en español si lo hay; `null` si no hay uno establecido |
+| `definition` | string | sí | 1–3 frases, lenguaje llano, redactada en palabras propias (no copiada) |
+| `example` | string | sí | Ejemplo con un rol real del sitio; la paga, si se cita, es la de `roles.json` |
+| `related_roles` | lista de slugs | sí | Roles abiertos de `roles.json` donde aparece el término; puede ser vacía |
+| `related_posts` | lista de slugs | sí | Guías **publicadas** de `/guias/` relacionadas; puede ser vacía (un borrador no vale) |
+
+Reglas: cada término tiene al menos un rol abierto o una guía publicada
+relacionada (si no aparece en ningún rol ni guía, no entra al glosario).
+El build ordena los términos alfabéticamente, genera `/glosario/`,
+lo añade al sitemap y valida los enlaces (un rol cerrado o una guía en
+borrador hacen fallar el build).
+
 ## Reglas generales
 
 - Fechas en formato `AAAA-MM-DD`. Sin horas.
