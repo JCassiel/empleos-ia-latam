@@ -84,10 +84,36 @@ Array de objetos. Un objeto por rol abierto y verificado.
   "hours_per_week": null,
   "summary": "Evaluar contenido generado por IA en español, detectar desviaciones y alucinaciones, dar feedback estructurado.",
   "first_seen": "2026-12-01",
+  "last_verified": "2026-12-01",
+  "closed_on": null,
+  "closed_reason": null,
   "source": "Revisión diaria de vacantes 2026-12-01",
   "status": "open"
 }
 ```
+
+### Frescura (P2-6)
+
+- `last_verified` (AAAA-MM-DD, requerido): última fecha en la que se
+  confirmó que el rol sigue abierto. El sitio muestra "Verificado hace
+  X días" en la tarjeta y en la página del rol, calculado en el build
+  contra la fecha del día. Un rol nuevo nace con
+  `last_verified = first_seen`. La re-verificación la hace el flujo de
+  P2-2 (lectura semiautomatizada + verificación humana); la revisión
+  diaria no re-verifica los roles viejos, así que su `last_verified` no
+  se toca en el sync.
+- **Cierre de roles: un rol NUNCA se cierra solo porque no apareció en
+  una revisión.** Solo se cierra con evidencia verificada: el tablero
+  lo dice o la página del rol da 404. El cierre se registra con
+  `status: "closed"` + `closed_reason` (obligatorio, con la evidencia)
+  y `closed_on` (fecha del cierre; si no se da, la fecha de la ingesta).
+  `scripts/ingest.py` rechaza un cierre sin motivo y nunca cierra por
+  ausencia. Al reabrirse un rol se limpian `closed_on` y
+  `closed_reason`. El build no muestra roles cerrados (ni tarjeta, ni
+  página de detalle, ni sitemap); los datos se conservan como historial.
+- Un rol sin re-verificar en más de 30 días sigue listado, pero su
+  página de detalle advierte que conviene confirmar que sigue abierto
+  antes de aplicar.
 
 | Campo | Tipo | Requerido | Notas |
 |---|---|---|---|
@@ -108,8 +134,11 @@ Array de objetos. Un objeto por rol abierto y verificado.
 | `hours_per_week` | número o null | no | Horas por semana si la publicación las indica (p. ej. 40, 20, 10). Solo con este dato se muestra el potencial mensual estimado. |
 | `summary` | string | sí | Una o dos líneas: qué se hace en el rol |
 | `first_seen` | string (AAAA-MM-DD) | sí | Cuándo se verificó por primera vez |
+| `last_verified` | string (AAAA-MM-DD) | sí | Última fecha en la que se confirmó que el rol sigue abierto (P2-6). Un rol nuevo nace con `last_verified = first_seen` |
+| `closed_on` | string (AAAA-MM-DD) o null | no | Fecha en la que se verificó el cierre (solo roles cerrados) |
+| `closed_reason` | string o null | no | Evidencia del cierre, obligatoria si `status` es `"closed"` (P2-6) |
 | `source` | string | sí | De dónde salió (p. ej. `"Revisión diaria 2026-12-01"`) |
-| `status` | string | sí | `"open"`; al cerrar se cambia a `"closed"` (el build no muestra cerrados) |
+| `status` | string | sí | `"open"`; al cerrar se cambia a `"closed"` (el build no muestra cerrados). Nunca se cierra por ausencia en una revisión (P2-6) |
 
 ## `data/rates.json` — tasas de cambio diarias
 
