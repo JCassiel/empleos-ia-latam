@@ -532,12 +532,17 @@
       return " (≈ " + formatLocalAmount(Math.round(usd * rate), currency, locale, 0) + "/mes)";
     }
 
-    function applyHours(next) {
+    function applyHours(next, userPicked) {
       hours = next;
       for (const button of buttons) {
         const active = Number(button.dataset.hours) === hours;
         button.setAttribute("aria-pressed", String(active));
         button.classList.toggle("chip--active", active);
+      }
+      // Al elegir horas, el mensual ya no es una proyección a 25 h/semana
+      // asumidas: se oculta la marca "estimado" de las tarjetas (P0-5).
+      if (userPicked) {
+        for (const el of document.querySelectorAll(".monthly-estimate")) el.hidden = true;
       }
       let total = 0;
       for (const card of document.querySelectorAll(".role-card")) {
@@ -566,7 +571,7 @@
     control.addEventListener("click", event => {
       const button = event.target.closest("[data-hours]");
       if (!button) return;
-      applyHours(Number(button.dataset.hours));
+      applyHours(Number(button.dataset.hours), true);
     });
     document.addEventListener("ledger-filters-changed", () => applyHours(hours));
     applyHours(hours);

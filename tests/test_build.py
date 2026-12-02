@@ -566,6 +566,17 @@ def test_render_role_card_sin_horas_proyecta_a_25():
     assert '<span class="monthly-hours">25</span> h/semana' in html_out
 
 
+def test_render_role_card_sin_horas_marca_estimado():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(hours_per_week=None), _card_platform())
+    assert '<span class="monthly-estimate">estimado a </span>' in html_out
+
+
+def test_render_role_card_con_horas_no_marca_estimado():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(hours_per_week=40), _card_platform())
+    assert "monthly-estimate" not in html_out
+    assert '<span class="monthly-hours">40</span> h/semana' in html_out
+
+
 def test_render_role_card_sin_paga_no_lleva_barra_ni_mensual():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(pay=None), _card_platform())
     assert "Paga no publicada" in html_out

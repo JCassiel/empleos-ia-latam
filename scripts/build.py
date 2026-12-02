@@ -915,22 +915,29 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     # La proyección mensual siempre se calcula a unas horas concretas: las
     # del rol si las publica, 25 h/semana si no. El slider de horas del
     # recibo (main.js) recalcula estos dos valores en cliente.
+    hours_known = role.get("hours_per_week") is not None
     hours = role.get("hours_per_week")
     if hours is None:
         hours = 25
     monthly = compute_monthly_potential(pay_top, hours)
     if monthly is not None:
         hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+        # Sin horas publicadas, el mensual se proyecta a 25 h/semana y se
+        # marca como estimado (P0-5): sin la marca, "· 25 h/semana" se lee
+        # como dato del rol. El slider oculta la marca al elegir horas.
+        estimate_html = (
+            "" if hours_known else '<span class="monthly-estimate">estimado a </span>'
+        )
+        monthly_html = (
+            f'<p class="role-monthly">'
+            f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
+            f" aprox. <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
+            f"</p>"
+        )
         # La unidad "· N h/semana" va en un span nowrap: sin él, en las filas
         # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
         # al inicio de la siguiente. El "·" va dentro del span para que no
         # quede colgando al final de la línea del mensual.
-        monthly_html = (
-            f'<p class="role-monthly">'
-            f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
-            f" aprox. <span class=\"monthly-unit\">· <span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
-            f"</p>"
-        )
 
     difficulty = role["difficulty"]
     difficulty_label = DIFFICULTY_LABELS[difficulty]
