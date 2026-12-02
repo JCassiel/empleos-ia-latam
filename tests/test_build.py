@@ -682,6 +682,29 @@ def test_render_role_card_titulo_enlaza_a_pagina_de_rol():
     assert '<h3 class="card-title"><a href="/empleos/spanish-bilingual-expert-mexico-micro1/">Spanish Bilingual Expert (Mexico)</a></h3>' in html_out
 
 
+def test_render_role_card_lleva_fecha_para_ordenar():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
+    assert 'data-first-seen="2026-12-01"' in html_out
+    assert 'data-pay-top="45.0"' in html_out
+    assert 'data-difficulty="sencilla"' in html_out
+
+
+def test_build_empleos_tiene_orden_y_contador(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    # Selector de orden con las tres opciones (P1-11).
+    assert '<select id="sort-roles" name="orden">' in page
+    assert '<option value="paga">Mayor paga</option>' in page
+    assert '<option value="recientes">Más recientes</option>' in page
+    assert '<option value="faciles">Más fáciles</option>' in page
+    # Lista plana donde el JS coloca las tarjetas ordenadas.
+    assert '<div id="roles-sorted" class="ledger" hidden></div>' in page
+    # Contador de resultados (ya existía: se actualiza con los filtros).
+    assert 'id="roles-counter"' in page
+    assert "Mostrando 15 de 15 roles" in page
+
+
 # --- v5 "El Radar": identidad oscura de Gangaka ---
 
 

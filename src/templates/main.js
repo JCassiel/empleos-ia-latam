@@ -369,6 +369,32 @@
     const profile = form.querySelector("#profile-filters");
     const profileChips = form.querySelector("#profile-chips");
     const controls = Array.from(form.querySelectorAll("[data-filter]"));
+    // Ordenación del listado (P1-11): el select vive en el formulario.
+    const sortSelect = form.querySelector("#sort-roles");
+    const sortedList = document.querySelector("#roles-sorted");
+    const SORTS = ["", "paga", "recientes", "faciles"];
+    const difficultyRank = {sencilla: 0, media: 1, alta: 2};
+    // Grupo original de cada tarjeta, para restaurar el listado
+    // agrupado al quitar el orden: reinsertar en el orden inicial
+    // dentro de cada grupo devuelve el orden original.
+    const homeParent = new Map(cards.map(card => [card, card.parentNode]));
+
+    function compareCards(a, b, sort) {
+      if (sort === "paga") {
+        const pa = Number(a.dataset.payTop) || -1;
+        const pb = Number(b.dataset.payTop) || -1;
+        return pb - pa || b.dataset.firstSeen.localeCompare(a.dataset.firstSeen);
+      }
+      if (sort === "recientes") {
+        return b.dataset.firstSeen.localeCompare(a.dataset.firstSeen);
+      }
+      if (sort === "faciles") {
+        const da = difficultyRank[a.dataset.difficulty] ?? 9;
+        const db = difficultyRank[b.dataset.difficulty] ?? 9;
+        return da - db || (Number(b.dataset.payTop) || -1) - (Number(a.dataset.payTop) || -1);
+      }
+      return 0;
+    }
 
     function readParams() {
       const params = new URLSearchParams(location.search);
@@ -381,6 +407,7 @@
       }
       if (!Object.hasOwn(areaLabels, params.get("area"))) params.delete("area");
       if (!["15", "40"].includes(params.get("minimo"))) params.delete("minimo");
+      if (!SORTS.includes(params.get("orden") || "")) params.delete("orden");
       return params;
     }
 
@@ -395,6 +422,23 @@
       for (const group of groups) group.hidden = !group.querySelector(".role-card:not([hidden])");
       counter.textContent = "Mostrando " + count + " de " + cards.length + " roles";
       empty.hidden = count > 0;
+      // Ordenación (P1-11): con un orden elegido, las tarjetas visibles
+      // se mueven a la lista plana ordenada y se ocultan los grupos; sin
+      // orden, cada tarjeta vuelve a su grupo original.
+      const sort = params.get("orden") || "";
+      if (sortSelect) sortSelect.value = SORTS.includes(sort) ? sort : "";
+      if (sort && sortedList) {
+        const visible = cards
+          .filter(card => !card.hidden)
+          .sort((a, b) => compareCards(a, b, sort));
+        sortedList.replaceChildren(...visible);
+        list.hidden = true;
+        sortedList.hidden = false;
+      } else {
+        for (const card of cards) homeParent.get(card).appendChild(card);
+        list.hidden = false;
+        if (sortedList) sortedList.hidden = true;
+      }
       for (const group of controls) {
         const selected = params.getAll(group.dataset.filter);
         for (const button of group.querySelectorAll("button")) {
@@ -439,7 +483,7 @@
       const button = event.target.closest("button");
       if (!button) return;
       if (button.id === "filter-reset") {
-        for (const key of [...Object.keys(filterFields), "area", "minimo", "q"]) params.delete(key);
+        for (const key of [...Object.keys(filterFields), "area", "minimo", "orden", "q"]) params.delete(key);
         search.value = "";
       } else if (button.dataset.remove) {
         params.delete(button.dataset.remove);
@@ -460,6 +504,13 @@
       else params.delete("q");
       update();
     });
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => {
+        if (sortSelect.value) params.set("orden", sortSelect.value);
+        else params.delete("orden");
+        update();
+      });
+    }
     function restore() {
       params = readParams();
       search.value = params.get("q") || "";
