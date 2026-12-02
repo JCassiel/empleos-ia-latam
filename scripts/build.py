@@ -1320,6 +1320,27 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     role_platforms = sorted({r["platform"] for r in open_roles}, key=str.casefold)
     role_types = sorted({r["type"] for r in open_roles}, key=str.casefold)
 
+    # TOTAL ESTIMADO inicial (v4 "La Nómina"): suma del mensual de todos los
+    # roles abiertos a sus horas publicadas (25 h/semana si no las publican).
+    # main.js lo recalcula cuando cambian las horas o los filtros.
+    ledger_total_usd = sum(
+        compute_monthly_potential(
+            parse_pay_top(r.get("pay")),
+            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
+        )
+        or 0
+        for r in open_roles
+    )
+    ledger_total_html = (
+        '<p class="ledger-total" id="ledger-total" aria-live="polite">'
+        "TOTAL ESTIMADO · "
+        f'<strong class="ledger-total-value">{format_currency(ledger_total_usd)} USD/mes</strong>'
+        '<span class="ledger-total-local"></span>'
+        ' <span class="ledger-total-note">· a <span class="ledger-total-hours">25</span>'
+        " h/semana · roles visibles</span>"
+        "</p>"
+    )
+
     empleos_content = render_template(
         empleos_tpl,
         {
@@ -1333,6 +1354,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ]),
             "type_buttons_html": build_filter_buttons([("", "Todos")] + [(t, t) for t in role_types]),
             "grouped_roles_html": "\n".join(grouped_sections),
+            "ledger_total_html": ledger_total_html,
         },
     )
     pages["empleos/index.html"] = render_page(
