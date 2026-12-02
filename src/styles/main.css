@@ -842,17 +842,28 @@ input[type="search"] {
   font-weight: 700;
 }
 
+/* La unidad "N h/semana" no se parte entre líneas: sin esto, en las filas
+   del libro mayor quedaba "· 25" al final de una línea y "h/semana" al
+   inicio de la siguiente. */
+.monthly-unit,
+.ledger-total-unit {
+  white-space: nowrap;
+}
+
 .role-pay-note {
   margin: 0.25rem 0 0;
   font-size: 0.88rem;
   color: var(--ink-mute);
 }
 
-/* Equivalentes en moneda local (JS los inserta junto a la cifra USD). */
+/* Equivalentes en moneda local (JS los inserta junto a la cifra USD).
+   Tampoco se parten: "≈ $2,359 / MXN/hora" quedaba a mitad de frase. */
 .role-pay-local,
 .role-monthly-local,
-.platform-pay-local {
+.platform-pay-local,
+.ledger-total-local {
   margin-left: 0.3em;
+  white-space: nowrap;
 }
 
 .ledger-action {

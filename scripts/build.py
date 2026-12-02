@@ -869,10 +869,13 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     monthly = compute_monthly_potential(pay_top, hours)
     if monthly is not None:
         hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+        # La unidad "N h/semana" va en un span nowrap: sin él, en las filas
+        # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
+        # al inicio de la siguiente.
         monthly_html = (
             f'<p class="role-monthly">'
             f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
-            f" aprox. · <span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana"
+            f" aprox. · <span class=\"monthly-unit\"><span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
             f"</p>"
         )
 
@@ -1336,8 +1339,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         "TOTAL ESTIMADO · "
         f'<strong class="ledger-total-value">{format_currency(ledger_total_usd)} USD/mes</strong>'
         '<span class="ledger-total-local"></span>'
-        ' <span class="ledger-total-note">· a <span class="ledger-total-hours">25</span>'
-        " h/semana · roles visibles</span>"
+        ' <span class="ledger-total-note">· a <span class="ledger-total-unit"><span class="ledger-total-hours">25</span>'
+        " h/semana</span> · roles visibles</span>"
         "</p>"
     )
 
