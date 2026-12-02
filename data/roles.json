@@ -18,8 +18,10 @@
     "source": "Revisión diaria de vacantes 2026-12-01",
     "status": "open",
     "summary": "Global AI Expert & Evaluator en TELUS Digital AI Community: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Global AI Expert & Evaluator at TELUS Digital AI Community: remote AI training role, eligible from Mexico.",
     "title": "Global AI Expert & Evaluator",
     "type": "Entrenamiento de IA",
+    "type_en": "AI Training",
     "url": "https://aitrainer.work/jobs/telus/global-ai-expert-evaluator"
   },
   {
@@ -41,8 +43,10 @@
     "source": "Revisión diaria de vacantes 2026-11-25",
     "status": "open",
     "summary": "Quality Assurance Rater, Spanish speakers in Mexico en TELUS Digital AI Community: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Quality Assurance Rater, Spanish speakers in Mexico at TELUS Digital AI Community: remote AI training role, eligible from Mexico.",
     "title": "Quality Assurance Rater, Spanish speakers in Mexico",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://jobs.telusdigital.com/jobs/17841159-quality-assurance-rater-spanish-mexico"
   },
   {
@@ -64,8 +68,10 @@
     "source": "Revisión diaria de vacantes 2026-11-25",
     "status": "open",
     "summary": "Search Engine Evaluator - Spanish en RWS TrainAI: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Search Engine Evaluator - Spanish at RWS TrainAI: remote AI training role, eligible from Mexico.",
     "title": "Search Engine Evaluator - Spanish",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://jobs.lever.co/rws/18333c4d-fbd7-402e-9fe5-8a7ad1015f4f"
   },
   {
@@ -87,8 +93,10 @@
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Android AI Evaluator - Spanish (Mexico) en Outlier: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Android AI Evaluator - Spanish (Mexico) at Outlier: remote AI training role, eligible from Mexico.",
     "title": "Android AI Evaluator - Spanish (Mexico)",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://aitrainer.work/jobs/outlier/android-ai-evaluator-spanish-mexico"
   },
   {
@@ -111,8 +119,10 @@
     "source": "Revisión diaria de vacantes 2026-11-25",
     "status": "open",
     "summary": "Spanish Bilingual Expert (Mexico) en micro1: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Spanish Bilingual Expert (Mexico) at micro1: remote AI training role, eligible from Mexico.",
     "title": "Spanish Bilingual Expert (Mexico)",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://aitrainerhq.com/job/2el1eqsi9l-spanish-bilingual-expert-mexico"
   },
   {
@@ -134,8 +144,10 @@
     "source": "Revisión diaria de vacantes 2026-11-25",
     "status": "open",
     "summary": "Mexican Spanish Linguistic Expert en Mercor: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Mexican Spanish Linguistic Expert at Mercor: remote AI training role, eligible from Mexico.",
     "title": "Mexican Spanish Linguistic Expert",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://aitrainerhq.com/job/1cumm74v2t-mexican-spanish-linguistic-expert"
   },
   {
@@ -157,8 +169,10 @@
     "source": "Revisión diaria de vacantes 2026-11-28",
     "status": "open",
     "summary": "Market Research Expert - Insights - AI Trainer en Mercor: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Market Research Expert - Insights - AI Trainer at Mercor: remote AI training role, eligible from Mexico.",
     "title": "Market Research Expert - Insights - AI Trainer",
     "type": "Investigación de mercado",
+    "type_en": "Market Research",
     "url": "https://remotive.com/remote/jobs/marketing/market-research-expert-insights-ai-trainer-6562508"
   },
   {
@@ -180,8 +194,10 @@
     "source": "Revisión diaria de vacantes 2026-11-28",
     "status": "open",
     "summary": "Data Analysis Expert - Evaluator en Mercor: rol remoto de entrenamiento de IA, elegible desde México.",
+    "summary_en": "Data Analysis Expert - Evaluator at Mercor: remote AI training role, eligible from Mexico.",
     "title": "Data Analysis Expert - Evaluator",
     "type": "Evaluación de datos",
+    "type_en": "Data Evaluation",
     "url": "https://www.talent.com/view?id=633684092129975750"
   },
   {
@@ -197,14 +213,17 @@
     "mexico_eligible": true,
     "pay": null,
     "pay_note": "No publicada. Otros roles de español de la plataforma: $15–45/hora.",
+    "pay_note_en": "Not published. Other Spanish roles on the platform: $15–45/hr.",
     "platform": "Rise Data Labs",
     "platform_id": "rise-data-labs",
     "published": "2026-11-30",
     "source": "Revisión diaria de vacantes 2026-12-01",
     "status": "open",
     "summary": "Evaluar contenido generado por IA en español, detectar desviaciones y alucinaciones, dar feedback estructurado. Sin experiencia requerida, proyecto corto que empieza pronto.",
+    "summary_en": "Evaluate AI-generated content in Spanish, spot deviations and hallucinations, and give structured feedback. No experience required; short project starting soon.",
     "title": "Spanish Language Evaluator",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://humanswanted.io/jobs/spanish-language-evaluator-at-rise-data-labs-3189a0d98472"
   },
   {
@@ -226,8 +245,10 @@
     "source": "Revisión diaria de vacantes 2026-11-30",
     "status": "open",
     "summary": "Escribir preguntas visuales cortas con una sola respuesta verificable, para evaluar modelos de visión.",
+    "summary_en": "Write short visual questions with a single verifiable answer, to evaluate vision models.",
     "title": "Generalist for Queries Testing Vision",
     "type": "Evaluación generalista",
+    "type_en": "Generalist Evaluation",
     "url": "https://aitrainerhq.com/job/26qcw56tyr-generalist-for-queries-testing-vision"
   },
   {
@@ -249,8 +270,10 @@
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Crear y evaluar rúbricas para medir la calidad de las respuestas de la IA.",
+    "summary_en": "Create and evaluate rubrics to measure the quality of AI responses.",
     "title": "Rubrics Expert – Generalist",
     "type": "Rúbricas / evaluación",
+    "type_en": "Rubrics / Evaluation",
     "url": "https://work.mercor.com/jobs/list_AAABoh_5IzK-FjrYsTBDUpmc/rubrics-expert-generalist"
   },
   {
@@ -272,8 +295,10 @@
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Rúbricas para evaluación de software y tecnología. Paga alta, listón alto.",
+    "summary_en": "Rubrics for software and technology evaluation. High pay, high bar.",
     "title": "Rubrics Expert – Technology & Software",
     "type": "Rúbricas / evaluación",
+    "type_en": "Rubrics / Evaluation",
     "url": "https://work.mercor.com/jobs/list_AAABoh_5Qv09iivLH2lAzYaF/rubrics-expert-technology-software"
   },
   {
@@ -295,8 +320,10 @@
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Evaluación lingüística en español para entrenar modelos de IA.",
+    "summary_en": "Spanish linguistic evaluation to train AI models.",
     "title": "Spanish Linguistic Expert",
     "type": "Evaluación en español",
+    "type_en": "Spanish Evaluation",
     "url": "https://aitrainerhq.com/job/j6lydc2oi-spanish-linguistic-expert"
   },
   {
@@ -312,14 +339,17 @@
     "mexico_eligible": true,
     "pay": null,
     "pay_note": "No publicada.",
+    "pay_note_en": "Not published.",
     "platform": "Lilt",
     "platform_id": "lilt",
     "published": "2026-11-26",
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Contribuir al entrenamiento de modelos de IA con contenido en español.",
+    "summary_en": "Contribute to AI model training with Spanish-language content.",
     "title": "AI Training Contributor – Spanish",
     "type": "Entrenamiento en español",
+    "type_en": "Spanish AI Training",
     "url": "https://aitrainerhq.com/job/j3296srm2-ai-training-contributor-spanish"
   },
   {
@@ -341,8 +371,10 @@
     "source": "Investigación de plataformas 2026-11-30",
     "status": "open",
     "summary": "Análisis financiero y contabilidad para entrenar modelos de IA. Ideal con formación en finanzas y experiencia real en el área.",
+    "summary_en": "Financial analysis and accounting to train AI models. Best with a finance background and real experience in the field.",
     "title": "Financial Analysis & Accounting Expert",
     "type": "Finanzas / contabilidad",
+    "type_en": "Finance / Accounting",
     "url": "https://aitraining.jobs/jobs/accounting-expert-21ff375a404f"
   }
 ]
