@@ -80,7 +80,7 @@ summary:focus-visible {
 
 .container {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -867,10 +867,18 @@ input[type="search"] {
 }
 
 /* Equivalentes en moneda local (JS los inserta junto a la cifra USD).
-   Tampoco se parten: "≈ $2,359 / MXN/hora" quedaba a mitad de frase. */
+   Van en su propia línea, debajo de la cifra en USD: así la paga por
+   hora queda en una línea y el mensual en otra, sin cortes a mitad
+   de cifra. El total estimado conserva el equivalente en línea. */
 .role-pay-local,
-.role-monthly-local,
 .platform-pay-local,
+.role-monthly-local {
+  display: block;
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
 .ledger-total-local {
   margin-left: 0.3em;
   white-space: nowrap;
@@ -1395,12 +1403,12 @@ input[type="search"] {
     gap: 3rem;
   }
   .ledger-row {
-    grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr) auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 330px) auto;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
   .platform-card .ledger-row {
-    grid-template-columns: minmax(0, 1.6fr) minmax(160px, 0.8fr) auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 280px) auto;
   }
 }
 
