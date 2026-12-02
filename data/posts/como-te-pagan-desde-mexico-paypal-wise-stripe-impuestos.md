@@ -12,7 +12,7 @@ image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
 ---
 
-Te aceptan en una plataforma, trabajas tus horas y un día llega el primer pago. La pregunta que casi nadie hace antes de postular es: ¿cómo llega ese dinero a mi cuenta en México, cuánto se pierde en el camino y qué tengo que declarar? La respuesta corta: la plataforma te paga en dólares por uno de tres medios — PayPal, Wise o Stripe —, tú lo conviertes a pesos y lo retiras a tu banco, y sí, ese ingreso se declara ante el SAT.
+Te aceptan en una plataforma, trabajas tus horas y un día llega el primer pago. La pregunta que casi nadie hace antes de postular es: ¿cómo llega ese dinero a mi cuenta en México, cuánto se pierde en el camino y qué tengo que declarar? La respuesta corta: la plataforma te paga en dólares por uno de tres medios — PayPal, Wise o Stripe —, tú lo conviertes a pesos y lo retiras a tu banco. Lo de los impuestos viene después, cuando ya estés cobrando: al final te digo qué hay que tener en cuenta, sin que te frene el primer pago.
 
 ## Lo primero: la plataforma elige el medio, tú pones la cuenta
 
@@ -40,9 +40,9 @@ En [la comparativa de pagas](https://trabajaia.com/guias/comparativa-pagas-plata
 
 Pero ojo: ese ejemplo supone que eliges el medio, y normalmente no es así. Sirve para entender por qué, cuando puedes escoger, Wise suele convenir más que PayPal.
 
-## Impuestos: sí, se declaran
+## Impuestos: para cuando ya estés cobrando
 
-Vives en México y el cliente está fuera, pero el ingreso se declara en México. Los ingresos en dólares se declaran en pesos, al tipo de cambio del día del cobro. El régimen que le queda a la mayoría de quienes empiezan es el RESICO (Régimen Simplificado de Confianza): para personas físicas con ingresos de hasta 3,5 millones de pesos al año, con tasas de ISR de 1% a 2,5% sobre lo efectivamente cobrado, sin deducciones. La tabla mensual, según el artículo 113-E de la Ley del ISR, es esta:
+Primero lo primero: esto no te frena el primer pago. Cobras, y cuando el dinero ya esté llegando, te ordenas. Vives en México y el cliente está fuera, pero el ingreso se declara en México: los ingresos en dólares se declaran en pesos, al tipo de cambio del día del cobro. El régimen que le queda a la mayoría de quienes empiezan es el RESICO (Régimen Simplificado de Confianza): para personas físicas con ingresos de hasta 3,5 millones de pesos al año, con tasas de ISR de 1% a 2,5% sobre lo efectivamente cobrado, sin deducciones. Desde el 1 de enero de 2027 el límite sube a 5 millones de pesos al año. Un matiz: el RESICO aplica cuando te pagan como prestador independiente; si alguna plataforma te retuviera ISR bajo el régimen de plataformas digitales, ese ingreso podría no entrar en RESICO — otro punto para confirmar con tu contador. La tabla mensual, según el artículo 113-E de la Ley del ISR, es esta:
 
 | Ingresos cobrados en el mes (sin IVA) | Tasa de ISR |
 |---|---|
@@ -54,17 +54,17 @@ Vives en México y el cliente está fuera, pero el ingreso se declara en México
 
 El pago es mensual y definitivo, a más tardar el día 17 del mes siguiente, según el [portal del SAT](https://wwwmat.sat.gob.mx/declaracion/53359/simulador-de-declaraciones-de-pagos-mensuales-y-definitivos). Para tributar en RESICO necesitas RFC activo, e.firma vigente, buzón tributario habilitado y emitir un CFDI por cada ingreso. Al facturar a un cliente extranjero se usa el RFC genérico para residentes en el extranjero (XEXX010101000).
 
-Con el IVA hay un matiz que vale dinero: el artículo 29 de la Ley del IVA aplica la tasa del 0% a los servicios prestados por residentes en México que se aprovechan en su totalidad en el extranjero, incluidos los servicios personales independientes. Eso no es automático: depende de la naturaleza de tu servicio y de poder acreditar que se aprovecha fuera del país. Si tu servicio no califica, la tasa es del 16%. No factures a tasa 0% sin confirmarlo con un contador, porque si el SAT reclasifica tus facturas te cobra la diferencia con recargos.
+Con el IVA hay un matiz que vale dinero: el artículo 29 de la Ley del IVA aplica la tasa del 0% a los servicios prestados por residentes en México que se aprovechan en su totalidad en el extranjero, incluidos los servicios personales independientes. Eso no es automático: depende de la naturaleza de tu servicio, de poder acreditar que se aprovecha fuera del país, y de quién te contrata y te paga — cuando una plataforma intermedia el cobro, hay que revisar ese punto, porque el análisis cambia. Si tu servicio no califica, la tasa es del 16%. No factures a tasa 0% sin confirmarlo con un contador, porque si el SAT reclasifica tus facturas te cobra la diferencia con recargos.
 
 ## Checklist antes de tu primer pago
 
-- **RFC y e.firma listos.** Sin ellos no puedes facturar ni entrar a RESICO.
-- **Cuenta bancaria a tu nombre con CLABE.** La necesitarás para PayPal, Wise o Stripe, da igual el medio.
 - **Revisa qué medio usa tu plataforma** antes de contar con el dinero: el primer pago tarda más (en Stripe, hasta dos semanas).
+- **Cuenta bancaria a tu nombre con CLABE.** La necesitarás para PayPal, Wise o Stripe, da igual el medio.
 - **Guarda el comprobante de cada pago.** Es lo que respalda tu CFDI y tu declaración.
+- **RFC y e.firma, cuando empieces a cobrar.** Los necesitas para facturar y entrar a RESICO, no para recibir el primer pago: ese llega a tu cuenta igual. Sácalos en cuanto veas el primer depósito.
 - **Habla con un contador antes de facturar a tasa 0% de IVA.** Es el punto donde más gente se equivoca.
 
-Esto no es asesoría fiscal: las comisiones y las reglas cambian, y cada caso tiene sus detalles. Pero con esto ya sabes lo esencial: cuánto te cuesta cobrar por cada medio, por qué el medio lo elige la plataforma y no tú, y qué tienes que tener listo ante el SAT antes de que llegue tu primer pago. Los roles de [Mercor](https://trabajaia.com/plataformas/mercor) en [empleos](https://trabajaia.com/empleos/) usan mi enlace de referido al aplicar desde aquí; a ti te pagan lo mismo.
+Esto no es asesoría fiscal: las comisiones y las reglas cambian, y cada caso tiene sus detalles. Pero con esto ya sabes lo esencial: cuánto te cuesta cobrar por cada medio y por qué el medio lo elige la plataforma y no tú. Lo fiscal va después, cuando el dinero ya esté entrando: ahí sí vale la pena ordenarse y, si hace falta, hablar con un contador. Los roles de [Mercor](https://trabajaia.com/plataformas/mercor) en [empleos](https://trabajaia.com/empleos/) usan mi enlace de referido al aplicar desde aquí; a ti te pagan lo mismo.
 
 ## Fuentes
 
