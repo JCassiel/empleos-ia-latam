@@ -25,6 +25,8 @@ cada post aunque la licencia no lo exija.
 | Qué es una rúbrica de evaluación de IA y cómo hacerla bien | `que-es-una-rubrica-y-como-hacerla-bien.jpg` | [Marcador junto a círculos marcados con palomitas](https://www.pexels.com/photo/a-marker-near-checked-circles-on-white-paper-11412596/) (foto 11412596) | Towfiqu barbhuiya |
 | Cómo pasar la verificación de identidad | `como-pasar-la-verificacion-de-identidad.jpg` | [Huellas dactilares sobre papel](https://www.pexels.com/photo/close-up-photo-of-fingerpints-on-paper-8382611/) (foto 8382611) | cottonbro studio |
 | Cómo elegir tu primera plataforma de entrenamiento de IA | `como-elegir-tu-primera-plataforma.jpg` | [Hombre en sillón trabajando en su laptop](https://www.pexels.com/photo/man-in-red-and-black-plaid-dress-shirt-sitting-on-brown-wooden-armchair-using-laptop-5702301/) (foto 5702301) | Tima Miroshnichenko |
+| Guía de RemoExperts: el examen de entrada de un solo intento | `guia-remoexperts-examen-entrada.jpg` | [Joven estudiando en línea con laptop y cuaderno](https://www.pexels.com/photo/crop-student-at-table-with-laptop-and-notebook-5905878/) (foto 5905878) | Katerina Holmes |
+| Guía de Surge AI: consultor de finanzas | `guia-surge-ai-consultor-finanzas.jpg` | [Hombre revisando análisis financiero en una laptop](https://www.pexels.com/photo/a-trader-monitoring-data-online-4911384/) (foto 4911384) | George Morina |
 
 ## Procesado
 

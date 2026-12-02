@@ -1,4 +1,4 @@
-# Blog (/guias/) — 9 guías publicadas + 7 borradores (2 dic 2026)
+# Blog (/guias/) — 9 guías publicadas + 9 borradores (2 dic 2026)
 
 > Los posts 1–6, 8, 9 y 10 están PUBLICADOS en trabajaia.com/guias/.
 > Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
@@ -87,7 +87,22 @@
     **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
     no se publica hasta que apruebe el texto exacto.**
 
-**Imágenes (2 dic 2026):** los 10 posts publicados y los 7
+17. `guia-remoexperts-examen-entrada.md` — Guía de RemoExperts: el
+    examen de entrada de 15–20 minutos de un solo intento y la
+    verificación con Persona (generalista $30–70 USD/hora, título
+    universitario obligatorio, cobro mensual por Stripe/Payoneer/Wise;
+    riesgos reportados: plataforma joven, meses sin proyecto).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+18. `guia-surge-ai-consultor-finanzas.md` — Guía de Surge AI:
+    consultor de finanzas desde $60 USD/hora, 10–20+ horas por semana
+    (el formulario corto ya no existe en el sitio: hoy se aplica por
+    correo a talent@surgehq.ai con el CV; evaluación de habilidades).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
+
+**Imágenes (2 dic 2026):** los 10 posts publicados y los 9
 borradores llevan foto de portada de Pexels (licencia libre),
 verificada visualmente, guardada en `src/assets/blog/` y registrada
 en `src/assets/blog/FUENTES.md`. Cada post la muestra como figura
@@ -128,3 +143,9 @@ Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`
 - **Post 14 — Qué es una rúbrica** (`que-es-una-rubrica-y-como-hacerla-bien.md`): criterios, niveles y descriptores observables, ejemplo y 4 errores comunes; anclado en los roles Rubrics Expert de Mercor ($85–110 Generalist, $80–120 Tech).
 - **Post 15 — Verificación de identidad** (`como-pasar-la-verificacion-de-identidad.md`): qué piden Alignerr (Persona), RemoExperts (Persona), Aligned Labs (documento oficial), Terac (SMS + contrato) y OneForma (correo); preparación y qué hacer si falla (experiencia propia en Aligned Labs: verificación automática no completada con credencial de elector, cuenta bloqueada).
 - **Post 16 — Elegir tu primera plataforma** (`como-elegir-tu-primera-plataforma.md`): por perfil (sin experiencia: Outlier $6–8, RWS $6, TELUS $9–10; español: Mercor $40, micro1 $16–45, Alignerr $15–35; finanzas: AnyoneAI $30–60, Terac $40, Mercor $120; técnico: Mercor $80–120); advertencias: Begun México sin confirmar, DataAnnotation México sin confirmar + assessment de un solo intento, RemoExperts examen de un solo intento.
+
+### Posts 17–18 — BORRADORES escritos 2 dic 2026 (tanda de 2)
+Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente. Pendientes de la revisión de Cassiel; nada se publica sin su visto bueno al texto exacto.
+
+- **Post 17 — Guía de RemoExperts** (`guia-remoexperts-examen-entrada.md`): examen de entrada de 15–20 minutos de un solo intento (sin retakes), verificación con Persona, título universitario obligatorio; Generalist AI Trainer $30–65 y Generalist Expert $40–70 USD/hora (generalista $30–70 en `platforms.json`); cobro mensual por Stripe/Payoneer/Wise; riesgos reportados (plataforma de 2025, Trustpilot 3,6/5, meses sin proyecto). Enlaza a la guía de verificación de identidad (borrador 15): publicar 17 junto con 15, o después.
+- **Post 18 — Guía de Surge AI** (`guia-surge-ai-consultor-finanzas.md`): Finance Consultant part-time desde $60 USD/hora, 10–20+ horas por semana, mínimo 2 años en finanzas (FP&A, tesorería, impuestos, riesgo de crédito, AML); el formulario corto ya no existe en el sitio: hoy se aplica por correo a talent@surgehq.ai con el CV; evaluación de habilidades (proyecto breve); programa gestionado por DataAnnotation; cobro por PayPal.
