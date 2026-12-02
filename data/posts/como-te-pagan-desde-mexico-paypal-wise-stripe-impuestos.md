@@ -2,11 +2,10 @@
 title: "Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos"
 slug: "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos"
 description: "Cómo llega a tu cuenta en México el dinero que ganas entrenando IA: PayPal, Wise y Stripe, cuánto se pierde en comisiones y conversión, y qué tienes que declarar ante el SAT."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["cobro", "pagos", "guía"]
-draft: true
 image: "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg"
 image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
