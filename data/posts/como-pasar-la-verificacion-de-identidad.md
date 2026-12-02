@@ -19,7 +19,6 @@ Casi todas las plataformas de entrenamiento de IA te piden verificar quién eres
 |---|---|
 | Alignerr | Verificación de identidad con Persona (documento + selfie) |
 | RemoExperts | Verificación de identidad con Persona, después de su examen de entrada |
-| Aligned Labs | Verificación de identidad con documento oficial |
 | Terac | Verificación por SMS y firma de contrato antes de empezar |
 | OneForma | Verificación del correo electrónico |
 | Mercor | Sin verificación de identidad para las postulaciones de un clic |
@@ -53,5 +52,5 @@ La verificación es un trámite, no una entrevista: con el documento correcto y 
 ## Fuentes
 
 - Alignerr (verificación de identidad con Persona) y RemoExperts (Persona tras el examen): datos del sitio, `data/platforms.json`.
-- Aligned Labs (verificación con documento oficial) y Terac (SMS y contrato): datos del sitio, `data/platforms.json`.
+- Terac (SMS y contrato): datos del sitio, `data/platforms.json`.
 - Experiencia con Aligned Labs (verificación automática no completada con credencial de elector, cuenta bloqueada, contacto con soporte): experiencia propia.

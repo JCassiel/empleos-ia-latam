@@ -20,7 +20,6 @@ Los roles sencillos pagan poco, pero no piden experiencia y te enseñan cómo se
 | Plataforma | Paga | Rol en vivo |
 |---|---|---|
 | Outlier | $6–8 USD/hora (roles sencillos) | Android AI Evaluator en español (México): $8–10 USD/hora |
-| RWS TrainAI | $6 USD/hora | Search Engine Evaluator en español: $6 USD/hora |
 | TELUS Digital AI Community | $9 USD/hora | Quality Assurance Rater en español (México): $9–10 USD/hora |
 
 Empieza por uno de estos, completa tus primeras tareas y ya tienes algo que poner en tu perfil cuando postules a los roles mejor pagados. Nadie te va a preguntar si tu primer rol pagaba $6 o $60: te van a preguntar si sabes hacer el trabajo.
@@ -65,7 +64,7 @@ El rol de rúbricas técnicas pide crear las reglas con las que se evalúan resp
 
 ## El orden recomendado
 
-1. **Postula a un rol sencillo** (Outlier, RWS o TELUS) para entrar y aprender el formato.
+1. **Postula a un rol sencillo** (Outlier o TELUS) para entrar y aprender el formato.
 2. **En paralelo, postula a un rol de tu perfil** (lingüístico, finanzas o técnico, según lo tuyo).
 3. **Deja los exámenes de un solo intento para el final**, cuando ya sepas cómo son las evaluaciones.
 

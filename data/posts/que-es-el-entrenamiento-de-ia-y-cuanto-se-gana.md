@@ -35,11 +35,11 @@ La paga es por hora, en dólares, y varía muchísimo según la dificultad del r
 | Spanish Linguistic Expert (Mercor) | $40/hora | sencilla |
 | Spanish Language Expert (micro1) | $16–45/hora | media |
 | Spanish Workspace Evaluator (Alignerr) | $15–35/hora | sencilla |
-| Roles sencillos (Outlier, RWS) | $6–8/hora | sencilla |
+| Roles sencillos (Outlier) | $6–8/hora | sencilla |
 
 En mensual, con horas conocidas: el de rúbricas llega hasta unos $11,908 USD al mes (110 × 25 × 4.33). Pero ojo con la trampa: la mayoría de los roles no publica cuántas horas da por semana, así que no multipliques el tope por 40 horas a ciegas. Y los proyectos se acaban: un día el proyecto cierra y vuelves a postularte. Eso me ha pasado. Por eso no se apuesta todo a un solo rol.
 
-La comparativa completa, con las 35 plataformas, está en [cuánto pagan las plataformas de entrenamiento de IA](https://trabajaia.com/guias/comparativa-pagas-plataformas-ia-2026).
+La comparativa completa, con las 22 plataformas, está en [cuánto pagan las plataformas de entrenamiento de IA](https://trabajaia.com/guias/comparativa-pagas-plataformas-ia-2026).
 
 ## ¿Es confiable?
 

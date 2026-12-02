@@ -19,7 +19,6 @@ Aquí se empieza. Son roles de evaluación en español o de calificación genera
 
 | Rol | Plataforma | Paga |
 |---|---|---|
-| Search Engine Evaluator - Spanish | RWS TrainAI | $6/hora |
 | Android AI Evaluator - Spanish (Mexico) | Outlier | $8–10/hora |
 | Quality Assurance Rater, Spanish speakers in Mexico | TELUS Digital AI Community | $9–10/hora |
 | Generalist for Queries Testing Vision | Mercor | $35/hora |

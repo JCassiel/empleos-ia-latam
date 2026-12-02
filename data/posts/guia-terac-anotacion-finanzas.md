@@ -42,7 +42,7 @@ Hay además una entrevista de onboarding por voz de unos 10 minutos, que tambié
 
 Cada oportunidad tiene su propio proceso. El de Data Annotator empieza con una entrevista corta de screening. El de Finance es más largo: solicitud corta, entrevista corta con IA, caso de 30 minutos (sin herramientas de IA) y luego entrevista pagada en dos etapas (caso de 60 minutos y videollamada de 30 minutos). La firma de contrato aparece como paso posible del proceso de aplicación, y se trabaja como contratista independiente, no como empleado.
 
-El rol de Data Annotator pide experiencia profesional previa en anotación o etiquetado de datos, gran atención al detalle, capacidad de seguir guías complejas, comodidad trabajando de forma independiente y remota, y familiaridad con evaluar salidas de IA o datasets de machine learning. No es un rol para entrar sin experiencia: si no has anotado datos antes, mejor empieza por [Outlier, RWS o TELUS](https://trabajaia.com/guias/como-elegir-tu-primera-plataforma) y vuelve a Terac con algo que mostrar.
+El rol de Data Annotator pide experiencia profesional previa en anotación o etiquetado de datos, gran atención al detalle, capacidad de seguir guías complejas, comodidad trabajando de forma independiente y remota, y familiaridad con evaluar salidas de IA o datasets de machine learning. No es un rol para entrar sin experiencia: si no has anotado datos antes, mejor empieza por [Outlier o TELUS](https://trabajaia.com/guias/como-elegir-tu-primera-plataforma) y vuelve a Terac con algo que mostrar.
 
 ## ¿Acepta personas en México? Depende del rol
 

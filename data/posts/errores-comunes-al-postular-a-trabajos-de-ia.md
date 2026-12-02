@@ -35,11 +35,11 @@ Varias plataformas tienen evaluaciones de un solo intento: DataAnnotation tiene 
 
 ## 6. No verificar si aceptan tu país
 
-No todas las plataformas aceptan todos los países, y no todas lo dicen claro. La elegibilidad desde México de DataAnnotation, Begun y Aligned Labs, por ejemplo, aún no está confirmada. Verifica en la página de la plataforma antes de invertir tiempo en su proceso: es mejor un minuto de verificación que horas de proceso para nada. En [TrabajaIA](https://trabajaia.com/empleos/) marcamos la elegibilidad de cada rol.
+No todas las plataformas aceptan todos los países, y no todas lo dicen claro. La elegibilidad desde México de DataAnnotation y Begun, por ejemplo, aún no está confirmada. Verifica en la página de la plataforma antes de invertir tiempo en su proceso: es mejor un minuto de verificación que horas de proceso para nada. En [TrabajaIA](https://trabajaia.com/empleos/) marcamos la elegibilidad de cada rol.
 
 ## 7. Quedarte en los roles baratos
 
-Los roles de $6–8 la hora (Outlier, RWS, TELUS) son la puerta de entrada más fácil, y está bien entrar por ahí. El error es quedarse ahí. Mi piso personal es $10 la hora, y la jugada es entrar por los sencillos, agarrar experiencia y subir a los roles de $30 o $40. El piso es para empezar, no para vivir.
+Los roles de $6–8 la hora (Outlier, TELUS) son la puerta de entrada más fácil, y está bien entrar por ahí. El error es quedarse ahí. Mi piso personal es $10 la hora, y la jugada es entrar por los sencillos, agarrar experiencia y subir a los roles de $30 o $40. El piso es para empezar, no para vivir.
 
 ## 8. Exagerar en tu perfil
 

@@ -31,22 +31,17 @@ Todas las cifras son en dólares por hora (USD/hora) y salen de las páginas ofi
 | Meridial | $8–65 USD/hora | Media | Español y negocios; proceso de 3–6 semanas |
 | Terac | $40 USD/hora (anotación); $1,400 por problema aceptado (finanzas) | Media | Anotación de datos y finanzas |
 | Begun | $70–150 USD/hora (finanzas) | Media–alta | Finanzas y negocios |
-| Aligned Labs | $55–125 USD/hora (típico) | Exigente | Finanzas con CPA/CFA o posgrado |
 | Claru | $35–55 USD/hora | Media | Calidad de prompts y revisión de Python |
 | RemoExperts | $30–70 USD/hora (generalista) | Media | Generalista; examen de entrada de un intento |
 | AnyoneAI | $30–60 USD/hora (finanzas) | Media | Finanzas y contabilidad |
 | Outlier | $6–8 USD/hora (roles sencillos) | Sencilla | Para empezar sin experiencia |
-| RWS TrainAI | $6–7 USD/hora (roles sencillos) | Sencilla | Evaluación de buscadores |
 | TELUS Digital | $9 USD/hora | Sencilla | Calificación de calidad (QA) |
-| Rise Data Labs | $15–45 USD/hora | Sencilla | Español; plataforma nueva |
 | OneForma | Mediana ~$10 USD/hora | Sencilla | Datos y localización |
 | Lionbridge | $10 USD/hora (audio en español) | Sencilla | Tareas de audio en español |
-| Lilt | No publicada (varía por proyecto) | Media–alta | Español; los SME piden 5+ años |
 | DataForce | $54/tarea (SME) | Media | Crear tareas como experto |
 | Appen | Por proyecto (verificar cada uno) | Sencilla | Proyectos de datos y audio |
-| Surge AI | Varía por proyecto | Varía | Consultoría financiera para IA |
 
-Ojo: la elegibilidad desde México de DataAnnotation, Begun y Aligned Labs aún no está confirmada. Verifica en su página antes de invertir tiempo en su proceso.
+Ojo: la elegibilidad desde México de DataAnnotation y Begun aún no está confirmada. Verifica en su página antes de invertir tiempo en su proceso.
 
 ## Por qué $120 la hora no es lo mismo que $35
 
@@ -79,7 +74,7 @@ Otra señal: el proceso es claro desde el principio. Mercor te hace crear tu cue
 
 ## Mi regla: no bajo de $10 la hora
 
-Mi piso personal es **$10 USD/hora**. Por debajo de eso, no lo tomo. Por eso en mis alertas no aparecen TELUS ($9/hora), RWS ($6–7/hora) ni Outlier ($6–8/hora).
+Mi piso personal es **$10 USD/hora**. Por debajo de eso, no lo tomo. Por eso en mis alertas no aparecen TELUS ($9/hora) ni Outlier ($6–8/hora).
 
 Pero te soy honesto: están en la lista porque son la puerta de entrada más fácil. Si empiezas de cero, ganar $8 la hora aprendiendo vale más que ganar $0 esperando el rol perfecto. La jugada es entrar por ahí, agarrar experiencia y subir a los roles de $30 o $40. Eso sí: no te quedes ahí. El piso es para empezar, no para vivir.
 
@@ -89,9 +84,9 @@ Justo en el límite están OneForma (mediana ~$10/hora) y Lionbridge ($10/hora p
 
 Depende de dónde estás parado:
 
-- **Sin experiencia y sin inglés avanzado:** Outlier, RWS, TELUS, Lionbridge o Rise Data Labs. Paga baja, pero empiezas.
+- **Sin experiencia y sin inglés avanzado:** Outlier, TELUS o Lionbridge. Paga baja, pero empiezas.
 - **Español fuerte, sin título:** Alignerr, micro1, Handshake o DataAnnotation. De $15 a $40 la hora: el mejor punto de entrada real.
-- **Finanzas o contabilidad:** AnyoneAI ($30–60), Terac ($40/hora y $1,400 por problema aceptado), Begun ($70–150) o Aligned Labs ($55–125, con credenciales).
+- **Finanzas o contabilidad:** AnyoneAI ($30–60), Terac ($40/hora y $1,400 por problema aceptado) o Begun ($70–150).
 - **Quieres lo máximo y tienes el nivel:** rúbricas de [Mercor](https://trabajaia.com/plataformas/mercor) ($85–120/hora) o investigación de mercado ($120/hora). Lo más alto de la lista, y el listón también.
 
 Todos los roles abiertos, con su paga y su dificultad, están en [trabajaia.com/empleos](https://trabajaia.com/empleos/).
