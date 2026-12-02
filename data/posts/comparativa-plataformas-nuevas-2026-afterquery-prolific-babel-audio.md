@@ -6,7 +6,9 @@ date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["novedades", "comparativa", "guía"]
-draft: true
+image: "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio.jpg"
+image_alt: "Laptop mostrando una gráfica de análisis de datos en una oficina moderna"
+image_credit: "ThisIsEngineering / Pexels"
 ---
 
 El directorio tenía 24 plataformas y en diciembre de 2026 investigué

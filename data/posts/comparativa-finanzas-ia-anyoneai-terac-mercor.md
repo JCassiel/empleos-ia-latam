@@ -6,7 +6,9 @@ date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["finanzas", "comparativa", "guía"]
-draft: true
+image: "comparativa-finanzas-ia-anyoneai-terac-mercor.jpg"
+image_alt: "Calculadora y documentos con gráficas financieras sobre un escritorio de madera"
+image_credit: "RDNE Stock project / Pexels"
 ---
 
 Si estudiaste finanzas, contabilidad o administración — o llevas años

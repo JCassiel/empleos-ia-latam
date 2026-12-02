@@ -29,6 +29,10 @@ cada post aunque la licencia no lo exija.
 | Guía de RemoExperts: el examen de entrada de un solo intento | `guia-remoexperts-examen-entrada.jpg` | [Joven estudiando en línea con laptop y cuaderno](https://www.pexels.com/photo/crop-student-at-table-with-laptop-and-notebook-5905878/) (foto 5905878) | Katerina Holmes |
 | Guía de TELUS Global AI Expert & Evaluator | `guia-telus-global-ai-expert.jpg` | [Profesional revisando documentos junto a una laptop con gráficas](https://www.pexels.com/photo/a-man-looking-at-documents-8441818/) (foto 8441818) | Kampus Production |
 | Cómo subir de un rol sencillo a un rol de $100 USD/hora | `como-subir-de-rol-sencillo-a-rol-de-100-dolares.jpg` | [Persona subiendo escaleras con rascacielos de fondo](https://www.pexels.com/photo/person-going-up-using-staircase-9623586/) (foto 9623586) | Lara Jameson |
+| Finanzas para entrenar IA: AnyoneAI vs Terac vs Mercor | `comparativa-finanzas-ia-anyoneai-terac-mercor.jpg` | [Herramientas de análisis financiero con gráficas y calculadora](https://www.pexels.com/photo/marketing-exit-desk-notebook-7414218/) (foto 7414218) | RDNE Stock project |
+| Roles sencillos para empezar a entrenar IA sin experiencia | `comparativa-roles-sencillos-outlier-dataannotation-telus.jpg` | [Hombre trabajando en su laptop en una oficina en casa](https://www.pexels.com/photo/man-working-on-laptop-at-home-office-16323455/) (foto 16323455) | Ofspace LLC |
+| Las plataformas nuevas de diciembre 2026: AfterQuery, Prolific y Babel Audio | `comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio.jpg` | [Laptop mostrando una gráfica de análisis de datos](https://www.pexels.com/photo/graph-on-laptop-screen-3861957/) (foto 3861957) | ThisIsEngineering |
+| Mercor vs micro1 vs Alignerr: dónde postular primero si hablas español | `comparativa-mercor-micro1-alignerr-espanol.jpg` | [Mujer sonriente con audífonos en una videollamada](https://www.pexels.com/photo/positive-woman-in-headphones-having-video-call-4126709/) (foto 4126709) | Ketut Subiyanto |
 
 
 ## Procesado

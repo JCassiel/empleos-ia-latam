@@ -6,7 +6,9 @@ date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["principiantes", "comparativa", "guía"]
-draft: true
+image: "comparativa-roles-sencillos-outlier-dataannotation-telus.jpg"
+image_alt: "Hombre trabajando concentrado en su laptop en una oficina en casa"
+image_credit: "Ofspace LLC / Pexels"
 ---
 
 Nadie nace sabiendo entrenar IA. Todos empezamos por un rol sencillo:

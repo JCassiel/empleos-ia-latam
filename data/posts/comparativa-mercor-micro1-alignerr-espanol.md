@@ -6,7 +6,9 @@ date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["español", "comparativa", "guía"]
-draft: true
+image: "comparativa-mercor-micro1-alignerr-espanol.jpg"
+image_alt: "Mujer sonriente con audífonos en una videollamada desde su laptop"
+image_credit: "Ketut Subiyanto / Pexels"
 ---
 
 Si hablas español de México y quieres entrenar IA, hay tres

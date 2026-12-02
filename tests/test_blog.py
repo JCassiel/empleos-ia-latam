@@ -98,6 +98,10 @@ def test_load_posts_reales():
         "guia-telus-global-ai-expert",
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
         "como-armar-tu-perfil-para-que-te-seleccionen",
+        "comparativa-finanzas-ia-anyoneai-terac-mercor",
+        "comparativa-roles-sencillos-outlier-dataannotation-telus",
+        "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio",
+        "comparativa-mercor-micro1-alignerr-espanol",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -287,6 +291,10 @@ def test_build_site_incluye_blog(tmp_path):
         "guia-telus-global-ai-expert",
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
         "como-armar-tu-perfil-para-que-te-seleccionen",
+        "comparativa-finanzas-ia-anyoneai-terac-mercor",
+        "comparativa-roles-sencillos-outlier-dataannotation-telus",
+        "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio",
+        "comparativa-mercor-micro1-alignerr-espanol",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -316,6 +324,6 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "19 guías" in out
-    assert "(4 borradores)" in out
+    assert "23 guías" in out
+    assert "borrador" not in out
 

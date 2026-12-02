@@ -1,12 +1,14 @@
 
-# Blog (/guias/) — 20 guías publicadas + 4 borradores P2-5 (2 dic 2026)
+# Blog (/guias/) — 23 guías publicadas (2 dic 2026)
 
-> Los posts 1–20 están PUBLICADOS en trabajaia.com/guias/.
-> Los posts 21–24 son BORRADORES P2-5 (comparativas): nada se publica
-> sin el visto bueno de Cassiel al texto exacto. Cada borrador lleva
-> `draft: true` y NO tiene imagen de portada todavía: al aprobarlo hay
-> que añadirle foto Pexels verificada visualmente y registrarla en
-> `src/assets/blog/FUENTES.md` antes de quitarle el `draft`.
+> Los posts 1–24 están PUBLICADOS en trabajaia.com/guias/.
+> Los posts 21–24 eran BORRADORES P2-5 (comparativas) y se publicaron
+> el 2 dic 2026 tras la aprobación de Cassiel a los textos (2 dic
+> 14:10) y la limpieza de plataformas sin programa de referidos: el
+> post 21 perdió a EliteBrain y Fleet AI, el 22 a RWS y el 23 se
+> reescribió completo (de las 11 nuevas solo quedan AfterQuery,
+> Prolific y Babel Audio). Cada post lleva su foto de portada Pexels
+> verificada visualmente y registrada en `src/assets/blog/FUENTES.md`.
 
 > Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
 > cifras de paga salen de `data/roles.json` y `data/platforms.json`
@@ -25,7 +27,7 @@
 1. `como-postular-a-mercor-desde-mexico.md` — Cómo postular a Mercor
    desde México (tabla de paga verificada, pasos, errores).
 2. `comparativa-pagas-plataformas-ia-2026.md` — Comparativa de cuánto
-   pagan las 24 plataformas (tabla completa verificada contra
+   pagan las 22 plataformas (tabla completa verificada contra
    `platforms.json`; elegibilidad sin confirmar marcada).
 3. `como-es-la-entrevista-de-micro1-con-zara.md` — La entrevista de
    micro1 con Zara (duración 20–40 min, idioma, retakes, respuesta
@@ -72,7 +74,7 @@
 
 15. `como-pasar-la-verificacion-de-identidad.md` — Cómo pasar la
     verificación de identidad (Persona, documento oficial, SMS;
-    qué piden Alignerr, RemoExperts, Aligned Labs, Terac y OneForma).
+    qué piden Alignerr, RemoExperts, Terac y OneForma).
     **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
 
 16. `como-elegir-tu-primera-plataforma.md` — Cómo elegir tu primera
@@ -87,31 +89,25 @@
     riesgos reportados: plataforma joven, meses sin proyecto).
     **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
 
-18. `guia-surge-ai-consultor-finanzas.md` — Guía de Surge AI:
-    consultor de finanzas desde $60 USD/hora, 10–20+ horas por semana
-    (el formulario corto ya no existe en el sitio: hoy se aplica por
-    correo a talent@surgehq.ai con el CV; evaluación de habilidades).
-    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+18. ~~`guia-surge-ai-consultor-finanzas.md`~~ — Guía de Surge AI:
+    **ELIMINADA 2 dic 2026** (limpieza de plataformas sin programa
+    de referidos: Surge AI no tiene programa y salió del directorio;
+    la guía se borró con su imagen de portada).
 
-## Borrador pendiente de revisión (solo el post 7)
+## Post 7 — PUBLICADO 2 dic 2026
 
 7. `como-armar-tu-perfil-para-que-te-seleccionen.md` — Cómo armar tu
    perfil para que te seleccionen (qué miran las plataformas:
    experiencia, idiomas, CV, disponibilidad, identidad verificada;
    describir tareas sin inventar; qué poner y qué no; el perfil como
    base de la entrevista de Zara).
-   **BORRADOR (`draft: true`) — aprobado por Cassiel 1 dic;
-   publicación automática 2 dic ~10:00 (cron `publica-post-7-blog`).**
+   **PUBLICADO 2 dic ~10:00** (cron runonce `publica-post-7-blog`).
 
-
-
-
-**Imágenes (1 dic 2026):** los 19 posts publicados y el borrador
-llevan foto de portada de Pexels (licencia libre),
-verificada visualmente, guardada en `src/assets/blog/` y registrada
-en `src/assets/blog/FUENTES.md`. Cada post la muestra como figura
-destacada, como miniatura en la tarjeta de `/guias/` y como su
-`og:image` al compartirlo.
+**Imágenes (2 dic 2026):** los 23 posts publicados llevan foto de
+portada de Pexels (licencia libre), verificada visualmente, guardada
+en `src/assets/blog/` y registrada en `src/assets/blog/FUENTES.md`.
+Cada post la muestra como figura destacada, como miniatura en la
+tarjeta de `/guias/` y como su `og:image` al compartirlo.
 
 
 ## Próxima tanda (esquema)
@@ -145,8 +141,8 @@ Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publ
 - **Post 12 — Guía de Terac** (`guia-terac-anotacion-finanzas.md`): Data Annotator $40 USD/hora, Finance Experts $1,400 por problema aceptado (prueba pagada de 10 h a $100/hora); registro con LinkedIn, verificación por SMS (único paso obligatorio), ID con Stripe Identity; elegibilidad por oportunidad y pagos en México habilitados; retiro mínimo $12.50, 1–3 días hábiles.
 - **Post 13 — Guía de AnyoneAI** (`guia-anyoneai-finanzas-contabilidad.md`): Financial Analysis & Accounting Expert $30–60 USD/hora, 20 h/semana, proyecto de 2 meses; formulario Ashby sin cuenta, 3 preguntas opcionales, entrevista técnica en inglés; método de cobro sin verificar.
 - **Post 14 — Qué es una rúbrica** (`que-es-una-rubrica-y-como-hacerla-bien.md`): criterios, niveles y descriptores observables, ejemplo y 4 errores comunes; anclado en los roles Rubrics Expert de Mercor ($85–110 Generalist, $80–120 Tech).
-- **Post 15 — Verificación de identidad** (`como-pasar-la-verificacion-de-identidad.md`): qué piden Alignerr (Persona), RemoExperts (Persona), Aligned Labs (documento oficial), Terac (SMS + contrato) y OneForma (correo); preparación y qué hacer si falla (experiencia propia en Aligned Labs: verificación automática no completada con credencial de elector, cuenta bloqueada).
-- **Post 16 — Elegir tu primera plataforma** (`como-elegir-tu-primera-plataforma.md`): por perfil (sin experiencia: Outlier $6–8, RWS $6, TELUS $9–10; español: Mercor $40, micro1 $16–45, Alignerr $15–35; finanzas: AnyoneAI $30–60, Terac $40, Mercor $120; técnico: Mercor $80–120); advertencias: Begun México sin confirmar, DataAnnotation México sin confirmar + assessment de un solo intento, RemoExperts examen de un solo intento.
+- **Post 15 — Verificación de identidad** (`como-pasar-la-verificacion-de-identidad.md`): qué piden Alignerr (Persona), RemoExperts (Persona), Terac (SMS + contrato) y OneForma (correo); preparación y qué hacer si falla (experiencia propia en Aligned Labs: verificación automática no completada con credencial de elector, cuenta bloqueada).
+- **Post 16 — Elegir tu primera plataforma** (`como-elegir-tu-primera-plataforma.md`): por perfil (sin experiencia: Outlier $6–8, TELUS $9–10; español: Mercor $40, micro1 $16–45, Alignerr $15–35; finanzas: AnyoneAI $30–60, Terac $40, Mercor $120; técnico: Mercor $80–120); advertencias: Begun México sin confirmar, DataAnnotation México sin confirmar + assessment de un solo intento, RemoExperts examen de un solo intento.
 
 ### Posts 17–18 — PUBLICADOS 1 dic 2026 (tanda de 2)
 Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publicados el mismo día, con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente.
@@ -154,33 +150,41 @@ Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publ
 - **Post 17 — Guía de RemoExperts** (`guia-remoexperts-examen-entrada.md`): examen de entrada de 15–20 minutos de un solo intento (sin retakes), verificación con Persona, título universitario obligatorio; Generalist AI Trainer $30–65 y Generalist Expert $40–70 USD/hora (generalista $30–70 en `platforms.json`); cobro mensual por Stripe/Payoneer/Wise; riesgos reportados (plataforma de 2025, Trustpilot 3,6/5, meses sin proyecto). Enlaza a la guía de verificación de identidad (post 15): publicados juntos el 1 dic 2026.
 - **Post 18 — Guía de Surge AI** (`guia-surge-ai-consultor-finanzas.md`): Finance Consultant part-time desde $60 USD/hora, 10–20+ horas por semana, mínimo 2 años en finanzas (FP&A, tesorería, impuestos, riesgo de crédito, AML); el formulario corto ya no existe en el sitio: hoy se aplica por correo a talent@surgehq.ai con el CV; evaluación de habilidades (proyecto breve); programa gestionado por DataAnnotation; cobro por PayPal.
 
-### Posts 21–24 — BORRADORES P2-5 (2 dic 2026, sin publicar)
+### Posts 21–24 — PUBLICADOS 2 dic 2026 (tanda de 4)
 
-Comparativas, solo como borradores (`draft: true`). Cifras verificadas
-contra `data/platforms.json` y `data/roles.json` (salvo $4.80 de Welo
-Data, documentada en `docs/PLATAFORMAS_NUEVAS_2026-12-02.md`); enlaces
-internos solo a guías publicadas y a páginas de rol/plataforma en vivo.
-Sin imagen de portada todavía (añadir Pexels verificada al publicar).
+Comparativas P2-5, aprobadas por Cassiel el 2 dic 2026 (textos) y
+publicadas el mismo día tras reescribirlas a la lista limpia de 22
+plataformas (limpieza de plataformas sin programa de referidos).
+Cifras verificadas contra `data/platforms.json` y `data/roles.json`
+(salvo $4.80 de Welo Data, documentada en
+`docs/PLATAFORMAS_NUEVAS_2026-12-02.md`); enlaces internos solo a
+guías publicadas y a páginas de rol/plataforma en vivo; cada post con
+su foto de portada Pexels verificada visualmente (registrada en
+`src/assets/blog/FUENTES.md`).
 
-- **Post 21 — Finanzas para entrenar IA** (`comparativa-finanzas-ia-anyoneai-terac-mercor-elitebrain-fleet-ai.md`):
+- **Post 21 — Finanzas para entrenar IA** (`comparativa-finanzas-ia-anyoneai-terac-mercor.md`):
   AnyoneAI $30–60 vs Terac $40/hora y $1,400/problema vs Mercor $80–120
-  y $120 vs EliteBrain $40–90 ($120–150 banca de inversión) vs Fleet AI
-  $150; veredicto por perfil; advertencia Fleet AI (horas no pagadas).
-- **Post 22 — Roles sencillos para empezar** (`comparativa-roles-sencillos-outlier-dataannotation-telus-rws.md`):
-  RWS $6 vs Outlier $6–10 vs TELUS QA $9–10 vs Alignerr $15–35 vs
+  y $120; veredicto por perfil. EliteBrain y Fleet AI salieron con la
+  limpieza (sin programa de referidos); el slug se acortó.
+- **Post 22 — Roles sencillos para empezar** (`comparativa-roles-sencillos-outlier-dataannotation-telus.md`):
+  Outlier $6–10 vs TELUS QA $9–10 vs Alignerr $15–35 vs
   DataAnnotation hasta $40 (un solo intento, México sin confirmar) vs
-  Prolific desde $8/estudio; orden recomendado para empezar.
-- **Post 23 — Las 11 plataformas nuevas** (`comparativa-plataformas-nuevas-2026-superannotate-braintrust-innodata.md`):
-  tabla de las 11 (9 con México confirmado, Workbolt e IXO sin
-  confirmar) + descartadas (Vals AI, Perle Labs, Welo Data, DATAmundi).
+  Prolific desde $8/estudio; orden recomendado para empezar. RWS salió
+  con la limpieza; el slug se acortó.
+- **Post 23 — Las plataformas nuevas de diciembre 2026** (`comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio.md`):
+  reescrito completo — de las 11 nuevas solo quedan AfterQuery,
+  Prolific y Babel Audio; documenta las 8 que salieron (sin programa
+  de referidos) + descartadas (Vals AI, Perle Labs, Welo Data,
+  DATAmundi).
 - **Post 24 — Mercor vs micro1 vs Alignerr en español** (`comparativa-mercor-micro1-alignerr-espanol.md`):
   roles en español abiertos, proceso, dificultad y tiempos de respuesta
   (Mercor ~4 semanas, micro1 hasta 30 días, Alignerr mismo día);
-  orden recomendado para postular.
+  orden recomendado para postular. Sin cambios salvo "35 plataformas"
+  a "22".
 
 ### Posts 19–20 — PUBLICADOS 1 dic 2026 (tanda de 2)
 Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publicados el mismo día, con cifras solo de `data/roles.json`, `data/platforms.json` o la verificación citada en cada post, y foto de portada Pexels verificada visualmente.
 
 - **Post 19 — Guía de TELUS Global AI Expert & Evaluator** (`guia-telus-global-ai-expert.md`): programa global de expertos, $45–160 USD/hora, remoto, México elegible; examen de calificación por especialidad + verificación de identidad; título universitario mínimo; especialidades incluyen Finance, Economics, Business y Linguistics; advertencia: la instancia verificada pide Data Science, pero al aplicar hay que elegir la especialidad propia; re-publicación del 8 nov 2026, no aviso nuevo; ~10 roles de especialidad más ($18–50/hora) dentro de la comunidad. Enlaza a la guía de verificación de identidad (post 15): publicados juntos el 1 dic 2026.
-- **Post 20 — Cómo subir de rol sencillo a rol de $100+/hora** (`como-subir-de-rol-sencillo-a-rol-de-100-dolares.md`): escalera en tres niveles con cifras solo de `data/roles.json` — sencillos $6–40 (RWS $6, Outlier $8–10, TELUS QA $9–10, Mercor $35–40), medios $30–80 (micro1 $30, AnyoneAI $30–60, Mercor Data Analysis $80), altos $80–160 (Rubrics $80–120, Market Research $120, TELUS $45–160); honesto sobre el listón (exámenes, dominio, inglés) y sobre que la paga es por hora, sin ingreso mensual prometido. Solo enlaza guías publicadas y páginas de plataforma, sin dependencias de borradores.
+- **Post 20 — Cómo subir de rol sencillo a rol de $100+/hora** (`como-subir-de-rol-sencillo-a-rol-de-100-dolares.md`): escalera en tres niveles con cifras solo de `data/roles.json` — sencillos $6–40 (Outlier $8–10, TELUS QA $9–10, Mercor $35–40), medios $30–80 (micro1 $30, AnyoneAI $30–60, Mercor Data Analysis $80), altos $80–160 (Rubrics $80–120, Market Research $120, TELUS $45–160); honesto sobre el listón (exámenes, dominio, inglés) y sobre que la paga es por hora, sin ingreso mensual prometido. Solo enlaza guías publicadas y páginas de plataforma, sin dependencias de borradores.
 
