@@ -153,7 +153,9 @@ summary:focus-visible {
 
 /* Héroe: cabecera del recibo, sin imagen. El dato es el héroe. */
 .hero {
-  background: var(--paper);
+  /* El héroe se funde con el fondo de página (--bg): con --paper quedaba
+     una banda blanca sobre el gris-azulado claro del resto de la página. */
+  background: var(--bg);
   color: var(--ink);
   padding-block: clamp(1.75rem, 4vw, 3.25rem);
   border-bottom: 1px solid var(--line);
