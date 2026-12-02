@@ -1,10 +1,10 @@
-# Blog (/guias/) — PUBLICADO 1 dic 2026 (5 posts en vivo)
+# Blog (/guias/) — 8 guías publicadas + 2 borradores (2 dic 2026)
 
-> Los posts 1–5 están PUBLICADOS en trabajaia.com/guias/ desde el
-> 1 dic 2026 (despliegue `0a43ed64`). Nada se publica sin el visto
-> bueno de Cassiel al texto exacto. Las cifras de paga salen de
-> `data/roles.json` (verificadas); la experiencia personal es la suya
-> y él la corrige si algo no cuadra.
+> Los posts 1–6, 8 y 9 están PUBLICADOS en trabajaia.com/guias/.
+> Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
+> cifras de paga salen de `data/roles.json` y `data/platforms.json`
+> (verificadas); la experiencia personal es la suya y él la corrige
+> si algo no cuadra.
 >
 > Cadencia objetivo: **3 posts por semana** (4 solo cuando el flujo
 > esté aceitado; calidad antes que cantidad). Cada post enlaza a los
@@ -28,8 +28,15 @@
    entrenador día a día, rangos reales, para quién sí y para quién no).
 5. `errores-comunes-al-postular-a-trabajos-de-ia.md` — Errores comunes
    al postular (8 errores + checklist antes de aplicar).
+6. `como-es-la-entrevista-de-alignerr.md` — Cómo es la entrevista de
+   Alignerr (publicado 1 dic 2026, despliegue 68b791c6).
+8. `cuanto-tarda-cada-plataforma-en-responder.md` — Cuánto tarda cada
+   plataforma en responder (publicado 1 dic 2026, despliegue 92ad0095).
+9. `como-saber-si-una-plataforma-de-ia-es-confiable.md` — Cómo saber
+   si una plataforma es confiable y detectar estafas (publicado
+   1 dic 2026).
 
-## Borrador pendiente de revisión
+## Borradores pendientes de revisión
 
 6. `como-es-la-entrevista-de-alignerr.md` — Cómo es la entrevista de
    Alignerr (la misma Zara de micro1; entrevista en español + Persona;
@@ -45,6 +52,15 @@
    base de la entrevista de Zara).
    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
    no se publica hasta que apruebe el texto exacto.**
+
+10. `como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md` —
+    Cómo te pagan desde México: PayPal, Wise y Stripe, cuánto se
+    pierde en comisiones y conversión, y qué declarar ante el SAT
+    (RESICO 1%–2,5%, IVA tasa 0% art. 29 LIVA; cifras verificadas
+    contra las páginas oficiales de PayPal, Stripe y el SAT, citadas
+    en el post).
+    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
+    no se publica hasta que apruebe el texto exacto.**
 
 **Imágenes (1 dic 2026):** los 7 posts llevan foto de portada de
 Pexels (licencia libre), verificada visualmente, guardada en
@@ -65,3 +81,14 @@ tarjeta de `/guias/` y como su `og:image` al compartirlo.
 - Qué hacer mientras esperas: postular a varios, preparar evaluaciones.
 - Cuándo insistir y cuándo seguir adelante.
 - **Borrador escrito 1 dic 2026 (commit 0baffbe), aprobado por Cassiel el mismo día y PUBLICADO (despliegue 92ad0095, 42 páginas).**
+
+### Post 9 — PUBLICADO 1 dic 2026
+"Cómo saber si una plataforma de entrenamiento de IA es confiable (y cómo detectar estafas)" — aprobado por Cassiel y publicado el mismo día (commit abe1cdc).
+
+### Post 10 — BORRADOR 2 dic 2026
+"Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos" — borrador escrito 2 dic 2026, pendiente de la revisión de Cassiel; no se publica hasta que apruebe el texto exacto.
+
+### Post 11 — EN COLA: guía de DataAnnotation
+- Qué es DataAnnotation y cómo es su Starter Assessment (un solo intento: prepararse antes de empezar).
+- Paga publicada: hasta $40 USD/hora según `platforms.json`; elegibilidad desde México sin confirmar.
+- Esquema pendiente de redactar; verificar antes los requisitos de la evaluación y la elegibilidad para México.
