@@ -469,9 +469,10 @@ def test_render_role_card_lleva_barra_y_mensual_con_spans():
     # 45 USD/hora x 20 h/semana = $3,897 USD/mes, con spans para el slider.
     assert '<strong class="monthly-value">$3,897 USD/mes</strong>' in html_out
     assert '<span class="monthly-hours">20</span> h/semana' in html_out
-    # La unidad "20 h/semana" va envuelta en .monthly-unit (nowrap): sin
-    # ella se partía entre líneas ("· 20" / "h/semana").
-    assert '<span class="monthly-unit"><span class="monthly-hours">20</span> h/semana</span>' in html_out
+    # La unidad "· 20 h/semana" va envuelta en .monthly-unit (nowrap): sin
+    # ella se partía entre líneas ("· 20" / "h/semana") o el "·" quedaba
+    # colgando al final de la línea del mensual.
+    assert '<span class="monthly-unit">· <span class="monthly-hours">20</span> h/semana</span>' in html_out
     # El botón de aplicar es lima: en v5 el lima es solo para la paga
     # y para aplicar.
     assert 'class="btn btn--accent"' in html_out

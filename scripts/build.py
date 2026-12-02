@@ -867,13 +867,14 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     monthly = compute_monthly_potential(pay_top, hours)
     if monthly is not None:
         hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-        # La unidad "N h/semana" va en un span nowrap: sin él, en las filas
+        # La unidad "· N h/semana" va en un span nowrap: sin él, en las filas
         # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
-        # al inicio de la siguiente.
+        # al inicio de la siguiente. El "·" va dentro del span para que no
+        # quede colgando al final de la línea del mensual.
         monthly_html = (
             f'<p class="role-monthly">'
             f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
-            f" aprox. · <span class=\"monthly-unit\"><span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
+            f" aprox. <span class=\"monthly-unit\">· <span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
             f"</p>"
         )
 
