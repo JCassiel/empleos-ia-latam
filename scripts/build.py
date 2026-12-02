@@ -702,6 +702,77 @@ def pay_to_en(pay: str | None) -> str | None:
     return pay.replace("/hora", "/hr")
 
 
+def build_role_meta_description(role: dict[str, Any], lang: str = "es") -> str:
+    """Meta description del detalle de un rol (SEO 2 dic 2026).
+
+    Antes era solo role["summary"] (62–140 caracteres; los de Mercor,
+    62–74, quedaban cortos para Google). Ahora suma paga, dificultad y
+    elegibilidad desde los datos, con tope de 160 caracteres: las frases
+    se añaden mientras quepan; el resumen siempre entra.
+    """
+    if lang == "en":
+        summary = role.get("summary_en") or role["summary"]
+        pay = pay_to_en(role.get("pay"))
+        difficulty = DIFFICULTY_LABELS_EN.get(role.get("difficulty"), "")
+        pay_word, diff_word = "Pays", "Difficulty"
+        mx_sentence = "Remote from Mexico."
+    else:
+        summary = role["summary"]
+        pay = role.get("pay")
+        difficulty = DIFFICULTY_LABELS.get(role.get("difficulty"), "")
+        pay_word, diff_word = "Paga", "Dificultad"
+        mx_sentence = "Remoto desde México."
+    sentences = [summary]
+    if pay:
+        sentences.append(f"{pay_word} {pay}.")
+    if difficulty:
+        sentences.append(f"{diff_word}: {difficulty.lower()}.")
+    if (role.get("mexico_eligible")
+            and "México" not in summary and "Mexico" not in summary):
+        sentences.append(mx_sentence)
+    desc = sentences[0]
+    for sentence in sentences[1:]:
+        if len(desc) + 1 + len(sentence) <= 160:
+            desc += " " + sentence
+    return desc
+
+
+def build_platform_meta_description(platform: dict[str, Any], roles_count: int,
+                                    lang: str = "es") -> str:
+    """Meta description del detalle de una plataforma (SEO 2 dic 2026).
+
+    Antes era solo "{nombre}: {pay_range}. {focus}." (79 caracteres en
+    Mercor). Ahora suma roles abiertos y elegibilidad, con tope de 160.
+    """
+    if lang == "en":
+        pay_range = platform.get("pay_range_en") or platform.get("pay_range")
+        focus = platform.get("focus_en") or platform.get("focus")
+        eligibility = ("Accepts Mexico." if platform.get("mexico_eligible") is True
+                       else "Eligibility unconfirmed.")
+        roles_sentence = (
+            f"{roles_count} open role{'s' if roles_count != 1 else ''} listed here."
+            if roles_count else ""
+        )
+    else:
+        pay_range = platform.get("pay_range")
+        focus = platform.get("focus")
+        eligibility = ("Acepta México." if platform.get("mexico_eligible") is True
+                       else "Elegibilidad sin confirmar.")
+        roles_sentence = (
+            f"{roles_count} {'rol abierto' if roles_count == 1 else 'roles abiertos'} en TrabajaIA."
+            if roles_count else ""
+        )
+    sentences = [f"{platform['name']}: {pay_range}.", f"{focus}."]
+    if roles_sentence:
+        sentences.append(roles_sentence)
+    sentences.append(eligibility)
+    desc = sentences[0]
+    for sentence in sentences[1:]:
+        if len(desc) + 1 + len(sentence) <= 160:
+            desc += " " + sentence
+    return desc
+
+
 # Frescura (P2-6): días sin re-verificar a partir de los cuales un rol se
 # marca como desactualizado en su página de detalle.
 STALE_DAYS = 30
@@ -2637,7 +2708,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
-            meta_description=role["summary"],
+            meta_description=build_role_meta_description(role),
             canonical_path=f"/empleos/{role['id']}/",
             content_html=role_content,
             active_nav="empleos",
@@ -2732,9 +2803,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         sitemap_paths.append(canonical_path)
         pages[rel_path] = render_page(
             page_title=f"{platform['name']} — {site['site_name']}",
-            meta_description=(
-                f"{platform['name']}: {platform['pay_range']}. {platform['focus']}."
-            ),
+            meta_description=build_platform_meta_description(platform, len(p_roles)),
             canonical_path=canonical_path,
             content_html=p_content,
             active_nav="plataformas",
@@ -3388,7 +3457,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
-            meta_description=role.get("summary_en") or role["summary"],
+            meta_description=build_role_meta_description(role, "en"),
             canonical_path=f"/en/jobs/{role['id']}/",
             content_html=role_content,
             active_nav="empleos",
@@ -3483,10 +3552,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         pages[f"en/platforms/{pid}.html"] = render_page(
             page_title=f"{platform['name']} — {site['site_name']}",
-            meta_description=(
-                f"{platform['name']}: {platform.get('pay_range_en') or platform['pay_range']}. "
-                f"{platform.get('focus_en') or platform['focus']}."
-            ),
+            meta_description=build_platform_meta_description(platform, len(p_roles), "en"),
             canonical_path=f"/en/platforms/{pid}",
             content_html=p_content,
             active_nav="plataformas",

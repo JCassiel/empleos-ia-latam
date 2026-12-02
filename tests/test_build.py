@@ -266,6 +266,74 @@ def test_build_job_posting_jsonld_sin_paga_no_genera_bloque():
     assert B.build_job_posting_jsonld(_ld_role(pay=None)) == ""
 
 
+def test_build_role_meta_description_larga_con_paga_y_dificultad():
+    # SEO 2 dic 2026: antes era solo el summary (62–140 caracteres; los
+    # de Mercor, 62–74, quedaban cortos para Google). Ahora suma paga,
+    # dificultad y elegibilidad, con tope de 160 caracteres.
+    roles = load("roles.json")
+    for role in roles:
+        for lang in ("es", "en"):
+            desc = B.build_role_meta_description(role, lang)
+            summary = role["summary"] if lang == "es" else (
+                role.get("summary_en") or role["summary"])
+            assert desc.startswith(summary), role["id"]
+            assert len(desc) > len(summary), role["id"]
+            assert len(desc) <= 160, f"{role['id']} {lang}: {len(desc)}"
+            assert len(desc) >= 100, f"{role['id']} {lang}: {len(desc)}"
+            pay = B.pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+            assert pay in desc, role["id"]
+
+
+def test_build_platform_meta_description_larga_con_roles_y_elegibilidad():
+    # SEO 2 dic 2026: antes era solo "{nombre}: {pay_range}. {focus}."
+    # (79 caracteres en Mercor). Ahora suma roles abiertos y elegibilidad.
+    platforms = load("platforms.json")
+    roles = load("roles.json")
+    counts = {}
+    for role in roles:
+        counts[role["platform_id"]] = counts.get(role["platform_id"], 0) + 1
+    for platform in platforms:
+        for lang in ("es", "en"):
+            desc = B.build_platform_meta_description(
+                platform, counts.get(platform["id"], 0), lang)
+            if lang == "en":
+                old_pay = platform.get("pay_range_en") or platform["pay_range"]
+                old_focus = platform.get("focus_en") or platform["focus"]
+            else:
+                old_pay = platform["pay_range"]
+                old_focus = platform["focus"]
+            old = f"{platform['name']}: {old_pay}. {old_focus}."
+            assert len(desc) > len(old), platform["id"]
+            assert len(desc) <= 160, f"{platform['id']} {lang}: {len(desc)}"
+            if platform.get("mexico_eligible") is True:
+                assert ("Acepta México." in desc if lang == "es"
+                        else "Accepts Mexico." in desc), platform["id"]
+            if counts.get(platform["id"], 0):
+                assert str(counts[platform["id"]]) in desc, platform["id"]
+
+
+def test_build_site_meta_description_rol_y_plataforma(tmp_path):
+    # La descripción larga llega a las páginas generadas (ES y EN).
+    out = tmp_path / "site"
+    B.build_site(out)
+    rol = (out / "empleos" / "spanish-linguistic-expert-mercor"
+           / "index.html").read_text(encoding="utf-8")
+    assert "Paga $40/hora" in rol
+    assert "Dificultad: sencilla" in rol
+    rol_en = (out / "en" / "jobs" / "spanish-linguistic-expert-mercor"
+              / "index.html").read_text(encoding="utf-8")
+    assert "Pays $40/hr" in rol_en
+    assert "Difficulty: easy" in rol_en
+    plataforma = (out / "plataformas" / "mercor.html").read_text(
+        encoding="utf-8")
+    assert "7 roles abiertos en TrabajaIA" in plataforma
+    assert "Acepta México" in plataforma
+    plataforma_en = (out / "en" / "platforms" / "mercor.html").read_text(
+        encoding="utf-8")
+    assert "7 open roles listed here" in plataforma_en
+    assert "Accepts Mexico" in plataforma_en
+
+
 def _faq_json(faq_pay="Las tarifas publicadas van de $35 USD a $120 USD por hora."):
     out = B.build_faq_jsonld(faq_pay)
     assert out.startswith('<script type="application/ld+json">')
