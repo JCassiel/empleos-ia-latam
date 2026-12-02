@@ -416,6 +416,7 @@ def decide(entry: dict, platform_by_norm: dict[str, dict]) -> tuple[dict | None,
             "de IA, elegible desde México."
         ),
         "first_seen": first_seen,
+        "last_verified": first_seen,
         "source": f"Revisión diaria de vacantes {first_seen}",
         "status": "open",
     }

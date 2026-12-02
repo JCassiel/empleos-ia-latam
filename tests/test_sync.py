@@ -95,6 +95,8 @@ def test_decide_publica_rol_valido():
     assert role["pay"] == "$50/hora"
     assert role["mexico_eligible"] is True
     assert role["status"] == "open"
+    # P2-6: un rol nuevo nace verificado en su first_seen.
+    assert role["last_verified"] == role["first_seen"] == "2026-12-01"
 
 
 def test_decide_publica_rol_con_estimado_como_paga_no_publicada():
