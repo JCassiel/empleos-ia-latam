@@ -9,7 +9,14 @@
     "pay_range": "$40–150 USD/hora",
     "referral_url": "https://work.mercor.com?referralCode=6b1f8df6-9521-4b9c-a742-4ca42c8847c1&utm_campaign=platform&utm_medium=direct&utm_source=referral",
     "status": "active",
-    "website": "https://mercor.com"
+    "website": "https://mercor.com",
+    "test_prep_guide": "como-postular-a-mercor-desde-mexico",
+    "test_prep": [
+      "Crea tu cuenta con tu correo de Google; el inicio de sesión es con un enlace mágico que te llega al correo.",
+      "Completa tu perfil (experiencia, habilidades, idiomas y CV): un perfil incompleto es la forma más rápida de que no te contesten.",
+      "La mayoría de las postulaciones son de un clic con tu perfil y tu CV. Mercor contesta en unas 4 semanas.",
+      "Algunos roles piden más pasos: entrevista en video, una evaluación o una verificación de identidad."
+    ]
   },
   {
     "apply_url": "https://www.dataannotation.tech",
@@ -33,7 +40,15 @@
     "pay_range": "$15–35 USD/hora",
     "referral_url": "https://app.alignerr.com/signin?referral-code=fd383f23-61a0-4ecd-941b-db3864bce3d6&program=b7f918c0-4ef7-11f1-9dec-3d76718b1a77&referralJobId=952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
     "status": "active",
-    "website": "https://alignerr.com"
+    "website": "https://alignerr.com",
+    "test_prep_guide": "como-es-la-entrevista-de-alignerr",
+    "test_prep": [
+      "Antes de la entrevista: crea la cuenta con Google, sube tu CV y verifica tu identidad con Persona (teléfono + INE o pasaporte).",
+      "Videollamada en vivo con Zara, con la cámara encendida y desde una laptop: sin cámara, la entrevista se marca como fallida.",
+      "Dura unos 15 minutos en roles generalistas; en roles de especialista, de 20 a 30 minutos.",
+      "Evalúa tu experiencia (de tu CV), tu inglés como criterio general y cómo explicas y resumes. El acento no se evalúa.",
+      "Si te quedas en silencio más de 2 o 3 segundos, te corta: narra lo que piensas en voz alta. Los retakes son muy limitados."
+    ]
   },
   {
     "apply_url": "https://joinhandshake.com",
@@ -69,7 +84,14 @@
     "pay_range": "$16–45 USD/hora",
     "referral_url": "https://refer.micro1.ai/referral/jobs?referralCode=8c7d387a-96e9-4a48-b738-96c314206eec&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "status": "active",
-    "website": "https://www.micro1.com"
+    "website": "https://www.micro1.com",
+    "test_prep_guide": "como-es-la-entrevista-de-micro1-con-zara",
+    "test_prep": [
+      "Videoentrevista con Zara, la reclutadora de IA: de 20 a 40 minutos, unos 7 minutos por habilidad.",
+      "Evalúa tu dominio del español, tu claridad al explicar ideas y tu capacidad de razonar en voz alta; no es un examen de gramática.",
+      "Puedes pedir que la entrevista sea en español. Hay una entrevista de práctica gratuita (unos 18 minutos) que no cuenta como intento: úsala antes de la oficial.",
+      "Entra como si fuera tu único intento: no hay una política pública clara de repetición."
+    ]
   },
   {
     "apply_url": "https://mindrift.ai",
@@ -129,7 +151,14 @@
     "pay_range": "$40 USD/hora (anotación); $1,400 por problema aceptado (finanzas)",
     "referral_url": "https://terac.com/refer/24a8f6c7",
     "status": "active",
-    "website": "https://terac.com"
+    "website": "https://terac.com",
+    "test_prep_guide": "guia-terac-anotacion-finanzas",
+    "test_prep": [
+      "Registro gratis en 4 pasos: datos básicos, verificación por SMS (obligatoria), conectar LinkedIn y verificación de identidad con Stripe Identity.",
+      "Cada rol tiene su propio proceso: el de Data Annotator empieza con una entrevista corta de screening; el de Finance incluye caso de 30 minutos y entrevista pagada en dos etapas.",
+      "La elegibilidad es por oportunidad: revisa dentro de cada ficha si el rol está disponible para ti en México.",
+      "Se trabaja como contratista independiente, no como empleado; la firma de contrato aparece como paso posible."
+    ]
   },
   {
     "apply_url": "https://app.begun.com",
@@ -189,7 +218,14 @@
     "pay_range": "$30–60 USD/hora (finanzas)",
     "referral_url": "https://jobs.anyoneai.com/?via=jesus-cassiel",
     "status": "active",
-    "website": "https://jobs.anyoneai.com"
+    "website": "https://jobs.anyoneai.com",
+    "test_prep_guide": "guia-anyoneai-finanzas-contabilidad",
+    "test_prep": [
+      "Se postula con un formulario (Ashby) con tu CV, sin crear cuenta ni verificar identidad para postular.",
+      "El formulario trae tres preguntas opcionales: idioma de la entrevista, experiencia en el dominio y tarifa por hora esperada.",
+      "Pide una tarifa dentro del rango publicado ($30–60 USD/hora): por debajo no te hace más atractivo y por encima te deja fuera.",
+      "Los finalistas pasan una entrevista técnica en inglés: te preguntan de finanzas y contabilidad y esperan que respondas en inglés con soltura."
+    ]
   },
   {
     "apply_url": "https://appen.com",

@@ -774,6 +774,24 @@ def test_build_pagina_plataforma_lleva_es_confiable(tmp_path):
         assert "100 % segura" not in html_file.read_text(encoding="utf-8")
 
 
+def test_build_pagina_de_rol_con_guia_lleva_que_esperar(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "spanish-bilingual-expert-mexico-micro1" / "index.html").read_text(encoding="utf-8")
+    assert "Qué esperar en la prueba" in page
+    assert "Videoentrevista con Zara" in page
+    assert "entrevista de práctica gratuita" in page
+    assert "/guias/como-es-la-entrevista-de-micro1-con-zara" in page
+
+
+def test_build_pagina_de_rol_sin_guia_no_lleva_que_esperar(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    # TELUS no tiene guía de preparación: el bloque no aparece.
+    page = (out / "empleos" / "global-ai-expert-evaluator-telus" / "index.html").read_text(encoding="utf-8")
+    assert "Qué esperar en la prueba" not in page
+
+
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)

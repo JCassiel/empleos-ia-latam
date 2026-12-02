@@ -325,6 +325,17 @@ def validate_platforms(platforms: Any) -> tuple[list[str], set[str]]:
         if notes is not None and not isinstance(notes, str):
             errors.append(f"{prefix} ({pid}): 'notes' debe ser texto o null.")
 
+        prep = item.get("test_prep")
+        if prep is not None and (
+            not isinstance(prep, list) or not prep or not all(is_non_empty_str(b) for b in prep)
+        ):
+            errors.append(f"{prefix} ({pid}): 'test_prep' debe ser una lista no vacía de textos.")
+        guide = item.get("test_prep_guide")
+        if guide is not None and not is_non_empty_str(guide):
+            errors.append(f"{prefix} ({pid}): 'test_prep_guide' debe ser un slug de guía.")
+        if (prep is None) != (guide is None):
+            errors.append(f"{prefix} ({pid}): 'test_prep' y 'test_prep_guide' van juntos.")
+
         status = item.get("status")
         if status not in ("active", "paused"):
             errors.append(f"{prefix} ({pid}): 'status' debe ser 'active' o 'paused'.")
@@ -1103,6 +1114,7 @@ def render_role_detail(
     related_roles: list[dict[str, Any]],
     related_posts: list[dict[str, Any]],
     domain: str,
+    test_prep_html: str = "",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -1217,6 +1229,7 @@ def render_role_detail(
             "date_label": date_label,
             "closes_html": closes_html,
             "apply_url": role_apply_url(role, platform),
+            "test_prep_html": test_prep_html,
             "share_url": whatsapp_share_url(
                 f"{role['title']} — {platform_name}"
                 + (f" · {pay_display}" if has_pay else "")
@@ -1695,8 +1708,33 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         related_posts = [
             p for p in posts if p.get("platform") == role["platform_id"]
         ][:3]
+        # Bloque "Qué esperar en la prueba" (P1-10): contenido de la guía
+        # de la plataforma, solo para las 5 con referido que tienen guía.
+        # Si el slug de la guía no existe, el build falla en vez de
+        # publicar un enlace roto.
+        test_prep_html = ""
+        if platform and platform.get("test_prep"):
+            guide_slug = platform.get("test_prep_guide")
+            guide_post = next((p for p in posts if p["slug"] == guide_slug), None)
+            if guide_post is None:
+                raise ValueError(
+                    f"la guía de preparación '{guide_slug}' de {platform['id']} "
+                    "no existe en data/posts/"
+                )
+            items = "".join(
+                f"<li>{html.escape(bullet)}</li>" for bullet in platform["test_prep"]
+            )
+            test_prep_html = (
+                '<section class="detail-related" aria-labelledby="titulo-prueba">'
+                '<h2 id="titulo-prueba">Qué esperar en la prueba</h2>'
+                f"<ul>{items}</ul>"
+                f'<p>Guía completa: <a href="/guias/{html.escape(guide_slug, quote=True)}">'
+                f"{html.escape(guide_post['title'])}</a></p>"
+                "</section>"
+            )
         role_content = render_role_detail(
             empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
+            test_prep_html,
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
