@@ -501,7 +501,7 @@ def test_filter_buttons_activo_lleva_clase_y_atributo():
     assert '<button class="chip" type="button" value="mercor" aria-pressed="false">Mercor</button>' in out
 
 
-def test_build_v4_recibo_completo(tmp_path):
+def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
@@ -531,3 +531,43 @@ def test_build_v4_recibo_completo(tmp_path):
     )
     assert "TOTAL ESTIMADO" in empleos
     assert f"{B.format_currency(esperado)} USD/mes" in empleos
+
+
+# --- v5 "El Radar": identidad oscura de Gangaka ---
+
+
+def test_identidad_v5_tokens_el_radar():
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert "--bg: #0e1513" in css
+    assert "--surface: #141d19" in css
+    assert "--ink: #f2efe6" in css
+    assert "--lime: #c8f542" in css
+    assert "--coral: #ff5c38" in css
+    assert '"Space Grotesk"' in css
+    assert '"IBM Plex Mono"' in css
+    # El verde #0F7A55 y el azul #2547FF de la v4 desaparecen.
+    assert "#0f7a55" not in css.lower()
+    assert "#2547ff" not in css.lower()
+    assert "Archivo" not in css
+    assert "JetBrains Mono" not in css
+    # Contenedor contenido: las filas no se estiran en pantallas anchas.
+    assert "max-width: 1120px" in css
+    # Sin píldoras: El Radar usa radios pequeños.
+    assert "border-radius: 999px" not in css
+
+
+def test_base_html_tema_oscuro_y_fuentes_radar():
+    base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert 'content="#0e1513"' in base
+    assert "Space+Grotesk" in base
+    assert "IBM+Plex+Mono" in base
+
+
+def test_build_v5_css_generado_es_oscuro(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    assert "--bg: #0e1513" in css
+    assert "--lime: #c8f542" in css
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'content="#0e1513"' in home
