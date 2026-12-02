@@ -1,7 +1,7 @@
 ---
-title: "Roles sencillos para empezar a entrenar IA sin experiencia: Outlier vs RWS vs TELUS vs Alignerr vs DataAnnotation"
-slug: "comparativa-roles-sencillos-outlier-dataannotation-telus-rws"
-description: "Cinco formas de entrar a entrenar IA sin experiencia previa: lo que paga cada una, qué tan difícil es entrar y cuál conviene primero desde México."
+title: "Roles sencillos para empezar a entrenar IA sin experiencia: Outlier vs TELUS vs Alignerr vs DataAnnotation"
+slug: "comparativa-roles-sencillos-outlier-dataannotation-telus"
+description: "Cuatro formas de entrar a entrenar IA sin experiencia previa: lo que paga cada una, qué tan difícil es entrar y cuál conviene primero desde México."
 date: 2026-12-02
 author: Cassiel
 platform: null
@@ -14,7 +14,7 @@ responder preguntas, evaluar respuestas, calificar audios. Pagan poco,
 pero te enseñan cómo funciona esto por dentro, te dan historial y te
 abren la puerta a roles de $30, $60 o $100 la hora.
 
-Estas son las cinco entradas más sencillas del directorio, con las
+Estas son las cuatro entradas más sencillas del directorio, con las
 cifras reales de diciembre de 2026. Todas aceptan desde México, salvo
 una que todavía no lo confirma (lo marco abajo).
 
@@ -22,24 +22,22 @@ una que todavía no lo confirma (lo marco abajo).
 
 | Plataforma | Paga | Dificultad | El filtro real |
 |---|---|---|---|
-| RWS | $6 USD/hora | Sencilla | Evaluación de buscador en español |
 | Outlier | $6–8 USD/hora (roles sencillos); hasta $10 en Android | Sencilla | Evaluación por rol; inglés básico |
 | TELUS | $9–10 USD/hora (QA) | Sencilla | Evaluación de calidad en español |
 | Alignerr | $15–35 USD/hora | Sencilla | Entrevista corta con IA, en español |
 | DataAnnotation | Hasta $40 USD/hora | Media | Starter Assessment de un solo intento |
 | Prolific | Desde $8 USD/hora por estudio | Sencilla | Lista de espera + verificación de identidad |
 
-## RWS y Outlier: lo más fácil de entrar, lo que menos paga
+## Outlier: lo más fácil de entrar, lo que menos paga
 
-El rol [Search Engine Evaluator de RWS](https://trabajaia.com/empleos/search-engine-evaluator-spanish-rws/)
-paga $6 USD/hora y el de
+El rol
 [Android AI Evaluator de Outlier](https://trabajaia.com/empleos/android-ai-evaluator-spanish-mexico-outlier/)
-$8–10 USD/hora. Son evaluaciones en español, sin entrevista larga y
+paga $8–10 USD/hora. Son evaluaciones en español, sin entrevista larga y
 sin pedir título ni experiencia. El rango general de Outlier en roles
 sencillos es $6–8 USD/hora.
 
-La verdad incómoda: $6–10 la hora no es un sueldo, es un extra. A 20
-horas por semana son $120–200 USD al mes. Sirven para aprender, para
+La verdad incómoda: $8–10 la hora no es un sueldo, es un extra. A 20
+horas por semana son $160–200 USD al mes. Sirven para aprender, para
 tener tu primer historial y para practicar el inglés que piden los
 roles mejores. No sirven como único ingreso.
 
@@ -47,7 +45,7 @@ roles mejores. No sirven como único ingreso.
 
 El rol [Quality Assurance Rater de TELUS](https://trabajaia.com/empleos/quality-assurance-rater-spanish-speakers-in-mexico-telus/)
 paga $9–10 USD/hora evaluando en español, para México y Latinoamérica.
-Es el mismo tipo de trabajo que RWS y Outlier — calificar, comparar,
+Es el mismo tipo de trabajo que Outlier — calificar, comparar,
 marcar errores — con un poco más de paga y una plataforma más grande
 detrás.
 
@@ -101,12 +99,10 @@ fuente principal: los estudios llegan cuando llegan.
    de Alignerr, ya estás generando historial.
 3. **DataAnnotation cuando estés listo** (hasta $40). Prepárate antes:
    el examen es de un solo intento y México aún no está confirmado.
-4. **RWS solo si necesitas entrar ya** ($6). Es la puerta más baja,
-   pero también la que menos paga.
 
 Y cuando ya tengas historial, la escalera sigue en
 [Cómo subir de un rol sencillo a un rol de $100 USD/hora](https://trabajaia.com/guias/como-subir-de-rol-sencillo-a-rol-de-100-dolares/):
 roles medios de $30–80 y altos de $80–160, con las cifras de los roles
 abiertos. Las cifras de esta comparativa salen de
-[las 35 plataformas del directorio](https://trabajaia.com/plataformas/)
+[las 22 plataformas del directorio](https://trabajaia.com/plataformas/)
 y de los roles abiertos, verificados en diciembre de 2026.

@@ -96,7 +96,7 @@ responde, las otras avanzan. Y si te rechazan en una — a mí Mercor me
 rechazó un rol de revisión de rúbricas y seguí — no significa nada
 sobre las demás: cada plataforma evalúa distinto.
 
-Todas las cifras salen de [las 35 plataformas del directorio](https://trabajaia.com/plataformas/)
+Todas las cifras salen de [las 22 plataformas del directorio](https://trabajaia.com/plataformas/)
 y de los roles abiertos, verificados en diciembre de 2026. Los tiempos
 de respuesta están en
 [Cuánto tarda cada plataforma en responder](https://trabajaia.com/guias/cuanto-tarda-cada-plataforma-en-responder/).
