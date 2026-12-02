@@ -1112,6 +1112,7 @@ def check_required_assets() -> list[str]:
         PARTIALS_DIR / "role_card.html",
         PARTIALS_DIR / "platform_card.html",
         PARTIALS_DIR / "post_card.html",
+        TEMPLATES_DIR / "404.html",
         STYLES_FILE,
         JS_FILE,
         OG_IMAGE_FILE,
@@ -1207,6 +1208,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
+    not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
     header_tpl = load_template(PARTIALS_DIR / "header.html")
     footer_tpl = load_template(PARTIALS_DIR / "footer.html")
     role_card_tpl = load_template(PARTIALS_DIR / "role_card.html")
@@ -1648,6 +1650,21 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f"{len(pages)} páginas listas para generar."
         )
         return
+
+    # Página 404 (Cloudflare Pages la sirve con estado 404 para URLs
+    # inexistentes). No va al sitemap: una página de error no es
+    # contenido indexable.
+    pages["404.html"] = render_page(
+        page_title=f"Página no encontrada — {site['site_name']}",
+        meta_description=(
+            "La página que buscaste no existe en TrabajaIA. Encuentra "
+            "roles abiertos de entrenamiento de IA y guías para postular "
+            "desde Latinoamérica."
+        ),
+        canonical_path="/404.html",
+        content_html=render_template(not_found_tpl, {}),
+        active_nav="",
+    )
 
     lastmod = open_roles[0]["first_seen"] if open_roles else date.today().isoformat()
     sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod)

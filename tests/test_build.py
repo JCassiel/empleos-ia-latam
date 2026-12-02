@@ -576,7 +576,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 56  # 45 + 10 guías publicadas el 1 dic 2026 (posts 11-20) + post 7 el 2 dic 2026
+    assert len(html_files) == 57  # 56 + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -602,6 +602,19 @@ def test_build_v5_radar_completo(tmp_path):
     )
     assert "TOTAL ESTIMADO" in empleos
     assert f"{B.format_currency(esperado)} USD/mes" in empleos
+
+
+def test_build_genera_404_fuera_del_sitemap(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    not_found = (out / "404.html").read_text(encoding="utf-8")
+    assert "Página no encontrada" in not_found
+    assert 'href="/"' in not_found
+    assert 'href="/empleos/"' in not_found
+    assert 'href="/plataformas/"' in not_found
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "404.html" not in sitemap
+    assert sitemap.count("<url>") == 56
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---
