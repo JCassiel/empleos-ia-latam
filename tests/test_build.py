@@ -506,7 +506,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 44
+    assert len(html_files) == 45  # 44 + /categorias/entrenamiento-de-ia/ (nuevo rol TELUS)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
