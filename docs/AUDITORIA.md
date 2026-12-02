@@ -460,3 +460,44 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   quedó en la página de contraseña de Google. Pendiente: reintentarlo
   cuando el servicio esté disponible, o que Cassiel lo haga él mismo
   en el navegador.
+
+## 2026-12-02 (~13:20) — P0-2: ningún botón "Aplicar" a agregadores competidores
+
+Regla durable (Cassiel, 2 dic 2026): ningún botón de "Aplicar" en
+TrabajaIA puede enlazar a agregadores competidores — siempre a la
+página de aplicación propia de la plataforma, con nuestro link de
+referido donde exista. Nunca regalar tráfico.
+
+- `scripts/build.py`: `role_apply_url` ignora la URL de origen del
+  rol si es de un agregador (`COMPETITOR_AGGREGATORS`: aitrainer.work,
+  aitrainerhq.com, aitrainer.jobs, aitraining.jobs, remotive.com,
+  talent.com, humanswanted.io, robottraining.jobs) y cae a la página
+  propia de la plataforma. `build_job_posting_jsonld` usa la misma URL
+  del botón (antes usaba `role["url"]` cruda). Nuevo helper
+  `platform_target_url` para los botones "Postularme" de tarjetas y
+  páginas de plataforma. `role["url"]` se conserva en data/ como
+  procedencia (el sync diario deduplica por esa URL) pero nunca se
+  expone. Test nuevo `test_build_sin_agregadores_fuera_de_guias`:
+  ningún html fuera de /guias/ contiene dominio agregador.
+- URLs de salida cambiadas (botón + JSON-LD; la URL de origen en
+  data/roles.json no se tocó):
+  - Global AI Expert & Evaluator (TELUS): aitrainer.work → https://jobs.telusdigital.com
+  - Android AI Evaluator - Spanish (Outlier): aitrainer.work → https://outlier.ai
+  - AI Training Contributor – Spanish (Lilt): aitrainerhq.com → https://lilt.com
+  - Spanish Language Evaluator (Rise Data Labs): humanswanted.io → https://experts.risedatalabs.com/jobs
+  - Spanish Bilingual Expert (micro1), Mexican Spanish Linguistic Expert, Market Research Expert, Data Analysis Expert, Generalist for Queries Testing Vision, Spanish Linguistic Expert (Mercor): el botón ya usaba el referido de la plataforma; el JSON-LD usaba la URL del agregador (aitrainerhq.com / remotive.com / talent.com) y ahora usa el referido.
+  - Financial Analysis & Accounting Expert (AnyoneAI): el botón ya usaba el referido; el JSON-LD usaba aitraining.jobs y ahora usa el referido.
+- `data/platforms.json`: Rise Data Labs con sitio propio — website
+  https://risedatalabs.com, apply_url
+  https://experts.risedatalabs.com/jobs (verificado por búsqueda:
+  son los sitios oficiales de Rise Tech Inc.; antes ambos campos
+  apuntaban a humanswanted.io).
+- Guía TELUS: "Postula al rol en el listado (aitrainer.work)" →
+  "Postula al rol en la bolsa de empleo de TELUS
+  (jobs.telusdigital.com)".
+- Quedan como citas de fuentes (no son botones de aplicar): 2 guías
+  citan aitraining.jobs / aitrainer.jobs como fuente de datos
+  (Surge AI, RemoExperts). No se tocan: no hay fuente propia que las
+  sustituya y no regalan tráfico de aplicación.
+- Commits: 545df83 (datos Rise), debf090 (guardia en build + tests),
+  2689778 (guía TELUS). Suite 118/118 en verde.
