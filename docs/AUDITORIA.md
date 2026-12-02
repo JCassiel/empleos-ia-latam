@@ -361,3 +361,102 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   referral", distinto de los $150 fijos de las fuentes secundarias;
   la página en vivo manda. Segundo link por vacante (Senior SWE —
   Agentic Coding) sin cargar.
+
+## 2026-12-01 (tarde, ~19:00) — Monitoreo de la tarde: sitio en vivo OK, 3 roles nuevos en vivo, hallazgo: soft 404
+
+- En vivo verificado (DoH + `curl --resolve`, IPs Cloudflare
+  104.21.56.5 / 172.67.175.31): home 200, /empleos/ 200,
+  /plataformas/ 200, /plataformas/telus/ 308 → /plataformas/telus 200,
+  /categorias/evaluacion-en-espanol 200 (título correcto). Sitemap en
+  vivo idéntico al local (43 URLs) y las 43 devuelven 200. robots.txt
+  correcto (Allow: / + Sitemap). Assets sin rotos: main.css, main.js,
+  hero.webp, og-image.jpg, favicon.svg y logos de Mercor, TELUS, RWS y
+  Outlier, todos 200.
+- Sync de hoy (sync-log-2026-12-01.md, commit 7c8b6e1): 3 roles nuevos
+  agregados y verificados en vivo en home, /empleos/ y
+  /plataformas/telus — TELUS Digital AI Community Quality Assurance
+  Rater $9–10/h, RWS TrainAI Search Engine Evaluator $6/h, Outlier
+  Android AI Evaluator $8–10/h. Ninguna plataforma del sync marcada
+  como "no está en platforms.json": TELUS, RWS y Outlier ya estaban en
+  platforms.json (24 plataformas). Nada que agregar.
+- Enlaces "Aplicar" de los 14 roles: 11 devuelven 200 por curl. Mercor
+  (Rubrics Generalist y Rubrics Tech) y TELUS devuelven 403 por
+  anti-bot, verificados vivos por fetch de navegador (Mercor Rubrics
+  Generalist $85–110/h, publicado 28 nov 2026; TELUS QA Rater $9/h,
+  exige residencia en México 5 años). aitraining.jobs (AnyoneAI)
+  devuelve 429 por rate limit, no roto. Sin enlaces rotos ni roles
+  desactualizados detectados en este barrido.
+- **HALLAZGO (nuevo, SEO): soft 404 — cualquier URL inexistente
+  devuelve 200 con el contenido de la home** (misma canónica
+  `https://trabajaia.com/`). Verificado en /no-existe-xyz/,
+  /categorias/linguistica/, /blog/ y /glosario/. No existe `404.html`
+  en el repo ni `_redirects`. Impacto: URLs basura indexables y
+  presupuesto de rastreo gastado, justo cuando se hizo el cambio de
+  dirección y se pidió indexación en Search Console. Arreglo: publicar
+  un `404.html` (Cloudflare Pages lo sirve con estado 404) con enlaces
+  a home, /empleos/ y /plataformas/. Avisado a Cassiel 1 dic ~19:00.
+- Nota: /glosario/ no existe en producción por diseño (revertido a la
+  rama draft/glosario en f7e21e0); ninguna página en vivo enlaza a él,
+  así que no hay enlace roto. Al publicarlo, verificar que entre al
+  sitemap (hoy no está, correcto mientras la página no exista).
+- Pendiente conocido que persiste: Rise Data Labs sigue sin logo
+  (iniciales como fallback) — ya registrado en la auditoría v3.
+
+## 2026-12-02 (mañana, ~09:30) — Monitoreo de la mañana: sitio en vivo OK, sin roles nuevos
+
+- En vivo verificado (DoH + `curl --resolve`, IPs Cloudflare
+  104.21.56.5 / 172.67.175.31): home 200, /empleos/ 200,
+  /plataformas/ 200, /plataformas/mercor 200 (título correcto),
+  /categorias/evaluacion-en-espanol 200 (título correcto).
+  Sitemap en vivo idéntico al local (55 URLs, subió de 43: +19
+  guías y +1 plataforma, Begun) y las 55 devuelven 200.
+  robots.txt 200. Assets sin rotos: main.css, main.js, hero.webp,
+  og-image.jpg, favicon.svg y logos de Mercor, TELUS, AnyoneAI,
+  Lilt, micro1 y Outlier, todos 200.
+- Sync de hoy (sync-log-2026-12-02.md): 88 roles revisados, 0
+  nuevos para el sitio; sin ingest, build ni deploy. Ninguna
+  plataforma del sync marcada como "no está en platforms.json".
+  La revisión diaria (run-log-2026-12-02.md, 09:07) tampoco alertó
+  roles nuevos que califiquen (Rise Data Labs matemáticas/ciencia
+  exigen especialidad; resto excluido o bajo el piso). Nada que
+  agregar.
+- Enlaces "Aplicar" de los 3 roles más recientes (spot check):
+  RWS Lever 200, Outlier (espejo aitrainer.work) 200, TELUS
+  403 por anti-bot (mismo comportamiento que ayer, verificado vivo
+  por navegador entonces; no roto). Sin enlaces rotos ni roles
+  desactualizados detectados en este barrido.
+- **Persiste el soft 404 (ya avisado a Cassiel 1 dic ~19:00, sin
+  re-avisar):** /no-existe-xyz/ sigue devolviendo 200 con el
+  título y la canónica de la home. No existe `404.html` en el repo
+  ni `_redirects`. /blog/ también devuelve home (no es sección:
+  `site/blog/` solo guarda las imágenes de las guías; ninguna
+  página en vivo enlaza a /blog/ ni a /glosario/, así que no hay
+  enlace roto por ese lado).
+- Pendiente conocido que persiste: Rise Data Labs sigue sin logo
+  (iniciales como fallback) — ya registrado en la auditoría v3.
+  Sin mensaje a Cassiel: nada nuevo que valga avisar.
+
+## 2026-12-02 (~10:00) — Publicación del post 7: "Cómo armar tu perfil para que te seleccionen"
+
+- Post 7 publicado (aprobado por Cassiel el 1 dic 2026): se eliminó
+  `draft: true` de data/posts/como-armar-tu-perfil-para-que-te-seleccionen.md;
+  fecha 2026-12-02 sin tocar. Ahora 20 guías publicadas, 0 borradores.
+- Tests actualizados (test_blog.py: 20 slugs, sin aserciones de borrador;
+  test_build.py: 56 páginas). Suite 106/106 en verde (pytest reinstalado:
+  la VM había sido reemplazada y pytest no existía).
+- Build --check: 20 guías, 56 páginas. Build: sitio generado en
+  site/ (56 páginas, 15 roles abiertos, 24 plataformas activas).
+- Deploy 837f9c8c-d7f5-4d8c-a0a6-bd06425f75ae
+  (https://837f9c8c.empleos-ia-latam.pages.dev). Nota DOMAIN ATTACH 400
+  esperada (dominio ya agregado).
+- Verificación en vivo: post 7 devuelve 200 en la URL de despliegue y en
+  https://trabajaia.com/guias/como-armar-tu-perfil-para-que-te-seleccionen;
+  sitemap con 21 entradas /guias/ (índice + 20 posts).
+- Search Console: NO se pudo reenviar el sitemap
+  https://trabajaia.com/sitemap.xml. El inicio de sesión en Google con
+  jcasielromanmartinez@gmail.com no se completó: el servicio de
+  credenciales perdió la conexión 6 veces en el paso de contraseña
+  (sin evidencia de contraseña introducida ni rechazada). La pestaña
+  quedó en la página de contraseña de Google. Pendiente: reintentarlo
+  cuando el servicio esté disponible, o que Cassiel lo haga él mismo
+  en el navegador.

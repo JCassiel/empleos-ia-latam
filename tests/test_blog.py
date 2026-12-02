@@ -98,9 +98,9 @@ def test_load_posts_reales():
         "guia-surge-ai-consultor-finanzas",
         "guia-telus-global-ai-expert",
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
+        "como-armar-tu-perfil-para-que-te-seleccionen",
     }
-    # El post 7 (perfil) sigue siendo borrador (draft: true): no se publica.
-    assert "como-armar-tu-perfil-para-que-te-seleccionen" not in {p["slug"] for p in posts}
+    # El post 7 (perfil) ya está publicado.
     # El post 10 (cobro) ya está publicado: marco "primero cobrar".
     cobro = next(p for p in posts if p["slug"] == "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos")
     assert "Primero lo primero" in cobro["body_html"]
@@ -286,6 +286,7 @@ def test_build_site_incluye_blog(tmp_path):
         "guia-surge-ai-consultor-finanzas",
         "guia-telus-global-ai-expert",
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
+        "como-armar-tu-perfil-para-que-te-seleccionen",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -297,9 +298,8 @@ def test_build_site_incluye_blog(tmp_path):
         assert f'src="/blog/{slug}.jpg"' in post_html
         assert f'content="https://trabajaia.com/blog/{slug}.jpg"' in post_html
         assert "Foto:" in post_html
-    # El post 7 (perfil) es borrador: no se genera ni aparece en el índice.
-    assert not (out / "guias/como-armar-tu-perfil-para-que-te-seleccionen.html").exists()
-    assert "como-armar-tu-perfil-para-que-te-seleccionen" not in index
+    # El post 7 (perfil) ya está publicado: se genera y aparece en el índice
+    # (lo cubre el bucle de arriba, con imagen y JSON-LD).
     # El post 10 (cobro) ya está publicado: se genera y aparece en el índice
     # (lo cubre el bucle de arriba, con imagen y JSON-LD).
     assert '<img class="post-card-image"' in index
@@ -313,5 +313,5 @@ def test_build_site_incluye_blog(tmp_path):
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
-    assert "19 guías" in out
-    assert "1 borrador" in out
+    assert "20 guías" in out
+    assert "borrador" not in out

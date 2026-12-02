@@ -6,7 +6,6 @@ date: 2026-12-02
 author: Cassiel
 platform: null
 tags: ["perfil", "postular", "guía"]
-draft: true
 image: "como-armar-tu-perfil-para-que-te-seleccionen.jpg"
 image_alt: "Vista desde arriba de un escritorio con un currículum, una taza de café y una laptop"
 image_credit: "Lukas Blazek / Pexels"

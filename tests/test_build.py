@@ -506,7 +506,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 55  # 45 + 10 guías publicadas el 1 dic 2026 (posts 11-20)
+    assert len(html_files) == 56  # 45 + 10 guías publicadas el 1 dic 2026 (posts 11-20) + post 7 el 2 dic 2026
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
