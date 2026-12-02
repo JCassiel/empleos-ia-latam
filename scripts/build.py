@@ -472,8 +472,12 @@ def format_date_es(iso_date: str) -> str:
     return f"{parsed.day} de {MESES_ES[parsed.month - 1]} de {parsed.year}"
 
 
-def build_job_posting_jsonld(role: dict[str, Any]) -> str:
-    """Genera el bloque JSON-LD JobPosting solo para roles con paga publicada."""
+def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
+    """Genera el bloque JSON-LD JobPosting solo para roles con paga publicada.
+
+    La URL es la misma del botón "Aplicar" (role_apply_url): nunca un
+    agregador competidor.
+    """
     pay = role.get("pay")
     if not pay:
         return ""
@@ -493,7 +497,7 @@ def build_job_posting_jsonld(role: dict[str, Any]) -> str:
             "@type": "Country",
             "name": "MX",
         },
-        "url": role["url"],
+        "url": role_apply_url(role, platform),
     }
 
     if role.get("closes"):
@@ -815,6 +819,33 @@ def render_post_card(template: str, post: dict[str, Any]) -> str:
     )
 
 
+# Agregadores competidores de empleo de IA: ningún botón "Aplicar" ni
+# URL de JobPosting puede apuntar a ellos (regla durable 2 dic 2026:
+# nunca regalar tráfico). Si la URL de origen de un rol es de un
+# agregador, el botón usa la página de aplicación propia de la
+# plataforma (con referido donde exista).
+COMPETITOR_AGGREGATORS = frozenset({
+    "aitrainer.work",
+    "aitrainerhq.com",
+    "aitrainer.jobs",
+    "aitraining.jobs",
+    "remotive.com",
+    "talent.com",
+    "humanswanted.io",
+    "robottraining.jobs",
+})
+
+
+def _is_aggregator_url(url: str | None) -> bool:
+    """True si la URL pertenece a un agregador competidor."""
+    if not url:
+        return False
+    host = urlsplit(url).netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return host in COMPETITOR_AGGREGATORS
+
+
 def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
     """URL del botón "Aplicar" de una tarjeta de rol.
 
@@ -824,16 +855,39 @@ def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None)
     que el apply genérico: sin referido, el lector llega a la vacante
     exacta en vez de a un tablero general (y el referido es $0 en
     ambos casos).
+
+    Regla durable (2 dic 2026): si la URL original es de un agregador
+    competidor, se ignora y se usa la página de aplicación propia de la
+    plataforma. `role["url"]` se conserva como procedencia en data/
+    (el sync diario deduplica por esa URL), pero nunca se expone.
     """
     if role.get("referral_url"):
         return role["referral_url"]
     if platform and platform.get("referral_url"):
         return platform["referral_url"]
-    if role.get("url"):
+    if role.get("url") and not _is_aggregator_url(role["url"]):
         return role["url"]
     if platform and platform.get("apply_url"):
         return platform["apply_url"]
     return role["url"]
+
+
+def platform_target_url(platform: dict[str, Any]) -> str:
+    """URL del botón "Postularme" de una plataforma.
+
+    Referido propio si existe; si no, la página de aplicación propia.
+    Si el apply registrado fuera de un agregador competidor, se usa el
+    sitio oficial (también propio) en su lugar.
+    """
+    if platform.get("referral_url"):
+        return platform["referral_url"]
+    apply_url = platform.get("apply_url") or ""
+    if apply_url and not _is_aggregator_url(apply_url):
+        return apply_url
+    website = platform.get("website") or ""
+    if website and not _is_aggregator_url(website):
+        return website
+    return apply_url
 
 
 def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
@@ -934,7 +988,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "date_label": date_label,
             "closes_html": closes_html,
             "url": role_apply_url(role, platform),
-            "jsonld_html": build_job_posting_jsonld(role),
+            "jsonld_html": build_job_posting_jsonld(role, platform),
         },
     )
 
@@ -961,7 +1015,7 @@ def render_platform_card(
         if role_count == 1
         else f"{role_count} roles abiertos"
     )
-    target_url = platform["referral_url"] if platform["referral_url"] else platform["apply_url"]
+    target_url = platform_target_url(platform)
 
     return render_template(
         template,
@@ -1411,7 +1465,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         mx = platform["mexico_eligible"]
         eligibility_label = "Acepta México" if mx is True else "Elegibilidad sin confirmar"
         eligibility_class = "badge badge--sencilla" if mx is True else "badge badge--media"
-        target_url = platform["referral_url"] if platform["referral_url"] else platform["apply_url"]
+        target_url = platform_target_url(platform)
 
         notes_html = ""
         if platform.get("notes"):

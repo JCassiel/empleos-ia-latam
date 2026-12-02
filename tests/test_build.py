@@ -359,6 +359,76 @@ def test_role_apply_url_sin_plataforma_usa_url_del_rol():
     assert B.role_apply_url(_card_role()) == "https://example.com/jobs/spanish"
 
 
+# --- Regla durable 2 dic 2026: ningún "Aplicar" a agregadores ---
+
+AGREGADOR_URLS = [
+    "https://aitrainer.work/jobs/telus/global-ai-expert-evaluator",
+    "https://aitrainerhq.com/job/abc",
+    "https://aitrainer.jobs/jobs/1-x",
+    "https://aitraining.jobs/jobs/x-1",
+    "https://remotive.com/remote/jobs/x",
+    "https://www.talent.com/view?id=1",
+    "https://humanswanted.io/jobs/x",
+    "https://robottraining.jobs/platforms/x",
+]
+
+AGREGADOR_DOMAINS = (
+    "aitrainer.work",
+    "aitrainerhq.com",
+    "aitrainer.jobs",
+    "aitraining.jobs",
+    "remotive.com",
+    "talent.com",
+    "humanswanted.io",
+    "robottraining.jobs",
+)
+
+
+@pytest.mark.parametrize("url", AGREGADOR_URLS)
+def test_role_apply_url_ignora_url_agregador(url):
+    role = _card_role(url=url)
+    assert B.role_apply_url(role, _card_platform(referral_url=None)) == (
+        "https://www.micro1.com"
+    )
+
+
+def test_role_apply_url_url_agregador_con_referral_usa_referral():
+    role = _card_role(url="https://aitrainer.work/jobs/x")
+    assert B.role_apply_url(role, _card_platform()) == (
+        "https://refer.micro1.ai/referral/jobs?referralCode=general"
+    )
+
+
+def test_build_job_posting_jsonld_url_sin_agregador():
+    role = _card_role(url="https://aitrainer.work/jobs/x")
+    block = B.build_job_posting_jsonld(role, _card_platform(referral_url=None))
+    assert '"url": "https://www.micro1.com"' in block
+    assert "aitrainer.work" not in block
+
+
+def test_platform_target_url_apply_agregador_usa_sitio_oficial():
+    platform = _card_platform(
+        referral_url=None,
+        apply_url="https://humanswanted.io/jobs/x",
+        website="https://risedatalabs.com",
+    )
+    assert B.platform_target_url(platform) == "https://risedatalabs.com"
+
+
+def test_build_sin_agregadores_fuera_de_guias(tmp_path):
+    # Las guías citan agregadores como fuentes; fuera de ellas, ningún
+    # href ni JSON-LD puede apuntar a un competidor.
+    out = tmp_path / "site"
+    B.build_site(out)
+    for html_file in out.rglob("*.html"):
+        rel = html_file.relative_to(out)
+        if rel.parts and rel.parts[0] == "guias":
+            continue
+        text = html_file.read_text(encoding="utf-8")
+        for domain in AGREGADOR_DOMAINS:
+            assert domain not in text, f"{domain} en {rel}"
+
+
 def test_render_role_card_usa_referral_del_rol():
     role = _card_role(referral_url="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc")
     html_out = B.render_role_card(ROLE_CARD_TPL, role, _card_platform())
