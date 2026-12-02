@@ -364,80 +364,6 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
     return errors
 
 
-def validate_glossary(
-    glossary: Any, roles: list[dict[str, Any]], post_slugs: set[str]
-) -> list[str]:
-    """Valida data/glossary.json contra los roles abiertos y las guías publicadas.
-
-    Cada término debe tener al menos un rol abierto o una guía publicada
-    relacionada (un glosario sin uso real en el sitio no orienta a nadie).
-    Los enlaces relacionados se validan: un rol cerrado o una guía en
-    borrador no existen como destino.
-    """
-    errors: list[str] = []
-    if not isinstance(glossary, list):
-        return ["data/glossary.json debe ser un arreglo JSON."]
-    if not glossary:
-        return ["data/glossary.json no puede estar vacío."]
-
-    open_role_ids = {
-        r["id"] for r in roles
-        if isinstance(r, dict) and r.get("status") == "open" and r.get("mexico_eligible") is True
-    }
-    seen_ids: set[str] = set()
-    for idx, item in enumerate(glossary):
-        prefix = f"glossary.json[{idx}]"
-        if not isinstance(item, dict):
-            errors.append(f"{prefix}: debe ser un objeto JSON.")
-            continue
-        gid = item.get("id")
-        if not is_non_empty_str(gid) or not SLUG_ID_RE.match(gid):
-            errors.append(f"{prefix}: 'id' debe ser un slug válido en minúsculas.")
-        elif gid in seen_ids:
-            errors.append(f"{prefix}: 'id' duplicado '{gid}'.")
-        else:
-            seen_ids.add(gid)
-        if not is_non_empty_str(item.get("term")):
-            errors.append(f"{prefix} ({gid}): falta el campo requerido 'term'.")
-        term_es = item.get("term_es")
-        if term_es is not None and not is_non_empty_str(term_es):
-            errors.append(f"{prefix} ({gid}): 'term_es' debe ser texto no vacío o null.")
-        if not is_non_empty_str(item.get("definition")):
-            errors.append(f"{prefix} ({gid}): falta el campo requerido 'definition'.")
-        if not is_non_empty_str(item.get("example")):
-            errors.append(f"{prefix} ({gid}): falta el campo requerido 'example'.")
-        related_roles = item.get("related_roles")
-        if not isinstance(related_roles, list) or not all(
-            isinstance(r, str) for r in related_roles
-        ):
-            errors.append(f"{prefix} ({gid}): 'related_roles' debe ser una lista de textos.")
-            related_roles = []
-        for rid in related_roles:
-            if rid not in open_role_ids:
-                errors.append(
-                    f"{prefix} ({gid}): 'related_roles' apunta a un rol "
-                    f"inexistente o no abierto: '{rid}'."
-                )
-        related_posts = item.get("related_posts")
-        if not isinstance(related_posts, list) or not all(
-            isinstance(p, str) for p in related_posts
-        ):
-            errors.append(f"{prefix} ({gid}): 'related_posts' debe ser una lista de textos.")
-            related_posts = []
-        for slug in related_posts:
-            if slug not in post_slugs:
-                errors.append(
-                    f"{prefix} ({gid}): 'related_posts' apunta a una guía "
-                    f"inexistente o en borrador: '{slug}'."
-                )
-        if not related_roles and not related_posts:
-            errors.append(
-                f"{prefix} ({gid}): el término no tiene ningún rol abierto ni "
-                "guía publicada relacionada."
-            )
-    return errors
-
-
 def validate_jsonschema(data: Any, schema_path: Path, label: str) -> list[str]:
     """Valida `data` contra un esquema JSON Schema; devuelve los errores.
 
@@ -998,57 +924,6 @@ def render_platform_card(
     )
 
 
-def render_glossary_term(
-    term: dict[str, Any],
-    roles_by_id: dict[str, dict[str, Any]],
-    posts_by_slug: dict[str, dict[str, Any]],
-) -> str:
-    """Tarjeta de un término del glosario con enlaces a roles y guías reales."""
-    term_es_html = ""
-    if term.get("term_es"):
-        term_es_html = (
-            f'<span class="glossary-term-es">{html.escape(term["term_es"])}</span>'
-        )
-
-    related_html = ""
-    links: list[str] = []
-    for rid in term.get("related_roles", []):
-        role = roles_by_id.get(rid)
-        if role is None:
-            continue
-        links.append(
-            f'<li><a href="/empleos/#rol-{html.escape(rid, quote=True)}">'
-            f"Rol: {html.escape(role['title'])}</a></li>"
-        )
-    for slug in term.get("related_posts", []):
-        post = posts_by_slug.get(slug)
-        if post is None:
-            continue
-        links.append(
-            f'<li><a href="/guias/{html.escape(slug, quote=True)}">'
-            f"Guía: {html.escape(post['title'])}</a></li>"
-        )
-    if links:
-        related_html = (
-            '<ul class="glossary-related" aria-label="Dónde aparece este término">'
-            + "\n".join(links)
-            + "</ul>"
-        )
-
-    search_blob = " ".join(
-        [term["term"], term.get("term_es") or "", term["definition"], term["example"]]
-    )
-    return (
-        f'<article class="card glossary-term" id="{html.escape(term["id"], quote=True)}" '
-        f'data-search="{html.escape(search_blob, quote=True)}">\n'
-        f'  <h2 class="glossary-term-name">{html.escape(term["term"])}{term_es_html}</h2>\n'
-        f'  <p>{html.escape(term["definition"])}</p>\n'
-        f'  <p class="glossary-example"><strong>Ejemplo:</strong> {html.escape(term["example"])}</p>\n'
-        f"  {related_html}\n"
-        "</article>"
-    )
-
-
 def build_filter_buttons(choices: list[tuple[str, str]]) -> str:
     buttons = []
     for value, label in choices:
@@ -1116,7 +991,6 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "categoria.html",
         TEMPLATES_DIR / "guias.html",
         TEMPLATES_DIR / "guia.html",
-        TEMPLATES_DIR / "glosario.html",
         PARTIALS_DIR / "header.html",
         PARTIALS_DIR / "footer.html",
         PARTIALS_DIR / "role_card.html",
@@ -1137,7 +1011,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     platforms = load_json(DATA_DIR / "platforms.json")
     roles = load_json(DATA_DIR / "roles.json")
     rates = load_json(DATA_DIR / "rates.json")
-    glossary = load_json(DATA_DIR / "glossary.json")
 
     errors: list[str] = []
     errors.extend(validate_site(site))
@@ -1152,10 +1025,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     }
     posts, post_errors, drafts = load_posts(POSTS_DIR, platforms_by_id)
     errors.extend(post_errors)
-    errors.extend(validate_glossary(
-        glossary, roles, {p["slug"] for p in posts}
-    ))
-    errors.extend(validate_jsonschema(glossary, SCHEMAS_DIR / "glossary.schema.json", "glossary.json"))
     errors.extend(check_required_assets())
 
     if errors:
@@ -1222,7 +1091,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
-    glosario_tpl = load_template(TEMPLATES_DIR / "glosario.html")
     header_tpl = load_template(PARTIALS_DIR / "header.html")
     footer_tpl = load_template(PARTIALS_DIR / "footer.html")
     role_card_tpl = load_template(PARTIALS_DIR / "role_card.html")
@@ -1287,13 +1155,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     ' aria-current="location"' if active_nav == key else ""
                 ) for key, nav_path in (("inicio", "/"), ("empleos", "/empleos/"),
                                         ("plataformas", "/plataformas/"),
-                                        ("guias", "/guias/"),
-                                        ("glosario", "/glosario/"))},
+                                        ("guias", "/guias/"))},
                 "nav_inicio_class": "nav-link is-active" if active_nav == "inicio" else "nav-link",
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
                 "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
-                "nav_glosario_class": "nav-link is-active" if active_nav == "glosario" else "nav-link",
             },
         )
         return render_template(
@@ -1635,45 +1501,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             og_image_width=str(post["image_width"] or 1200),
             og_image_height=str(post["image_height"] or 630),
         )
-
-    # 7. Glosario de términos (/glosario/index.html): una sola página larga,
-    # ordenada alfabéticamente, con buscador en vivo (main.js: initGlossary).
-    glossary_sorted = sorted(glossary, key=lambda t: t["term"].casefold())
-    roles_by_id = {r["id"]: r for r in open_roles}
-    posts_by_slug = {p["slug"]: p for p in posts}
-    terms_html = "\n".join(
-        render_glossary_term(t, roles_by_id, posts_by_slug) for t in glossary_sorted
-    )
-    index_items: list[str] = []
-    seen_letters: set[str] = set()
-    for term in glossary_sorted:
-        letter = term["term"][0].upper()
-        if letter in seen_letters:
-            continue
-        seen_letters.add(letter)
-        index_items.append(
-            f'<li><a href="#{html.escape(term["id"], quote=True)}">{html.escape(letter)}</a></li>'
-        )
-    glosario_content = render_template(
-        glosario_tpl,
-        {
-            "terms_count": str(len(glossary_sorted)),
-            "index_html": "\n".join(index_items),
-            "terms_html": terms_html,
-            "contact_email": contact_email,
-        },
-    )
-    pages["glosario/index.html"] = render_page(
-        page_title=f"Glosario de términos de entrenamiento de IA — {site['site_name']}",
-        meta_description=(
-            "Qué significan RLHF, rúbrica, red teaming, SME, anotación y los demás "
-            "términos de las vacantes de entrenamiento de IA, explicados en español llano."
-        ),
-        canonical_path="/glosario/",
-        content_html=glosario_content,
-        active_nav="glosario",
-    )
-    sitemap_paths.append("/glosario/")
 
     for path, content in pages.items():
         if RAW_TOKEN_RE.search(content) or ESC_TOKEN_RE.search(content):
