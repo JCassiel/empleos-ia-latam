@@ -400,6 +400,11 @@
         for (const button of group.querySelectorAll("button")) {
           const pressed = button.value ? selected.includes(button.value) : selected.length === 0;
           button.setAttribute("aria-pressed", String(pressed));
+          // La clase visual va en consonancia con aria-pressed (mismo
+          // patrón que el slider de horas): sin esto, tras "Limpiar
+          // filtros" los chips antes seleccionados conservaban el fondo
+          // de activo aunque ya no estaban aplicados.
+          button.classList.toggle("chip--active", pressed);
         }
       }
       // Conservar el foco de teclado cuando se edita otra preferencia.
