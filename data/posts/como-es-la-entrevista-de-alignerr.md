@@ -60,7 +60,7 @@ Como con micro1, entra como si fuera tu único intento. Las guías de candidatos
 
 ## Cuánto se gana
 
-El rol en español paga de $15 a $35 USD por hora. Suponiendo 20 horas a la semana, eso es de $1,299 a $3,031 USD al mes (15 × 20 × 4.33 y 35 × 20 × 4.33). La comparativa completa con las 30 plataformas está en [cuánto pagan las plataformas de entrenamiento de IA](https://trabajaia.com/guias/comparativa-pagas-plataformas-ia-2026).
+El rol en español paga de $15 a $35 USD por hora. Suponiendo 20 horas a la semana, eso es de $1,299 a $3,031 USD al mes (15 × 20 × 4.33 y 35 × 20 × 4.33). La comparativa completa con las 35 plataformas está en [cuánto pagan las plataformas de entrenamiento de IA](https://trabajaia.com/guias/comparativa-pagas-plataformas-ia-2026).
 
 ## Para cerrar
 

@@ -475,5 +475,74 @@
     "eligible_countries": [
       "MX"
     ]
+  },
+  {
+    "id": "elitebrain",
+    "name": "EliteBrain",
+    "pay_range": "$40–90 USD/hora (finanzas y contabilidad; banca de inversión $120–150)",
+    "focus": "Finanzas, contabilidad y banca de inversión para IA",
+    "website": "https://www.elitebrain.ai",
+    "apply_url": "https://jobs.smartrecruiters.com/ELITEBRAIN/744000157682009-finance-accounting-expert-ai-training-projects-100-remote",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "100% remoto, candidatos de todos los países. Pago por tarea aprobada (no por hora garantizada); entrevista con IA en el proceso. Se piden 5+ años de experiencia en finanzas.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "fleet-ai",
+    "name": "Fleet AI",
+    "pay_range": "$100–200 USD/hora (según dominio)",
+    "focus": "Evaluación de agentes de IA en entornos de trabajo reales",
+    "website": "https://fleetai.com",
+    "apply_url": "https://fleetai.com/careers",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Roles por dominio (finanzas, consultoría, ML); pago por Deel. OJO: hay reportes de contratistas con horas no pagadas en 2026 — acuerda alcance y tarifa por escrito antes de empezar.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "babel-audio",
+    "name": "Babel Audio",
+    "pay_range": "$17.50–150 USD por hora de audio (según proyecto)",
+    "focus": "Datos de voz para IA: conversación, doblaje y transcripción",
+    "website": "https://babel.audio",
+    "apply_url": "https://dashboard.babel.audio",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Se paga por hora de audio grabado o transcrito, NO por hora trabajada; pago semanal por Dots (PayPal, Venmo o banco). Verificación de identidad; muestra de voz al registrarse.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "workbolt",
+    "name": "Workbolt",
+    "pay_range": "$20–150 USD/hora (típico; redes de talento $50–250)",
+    "focus": "Tareas de voz y texto; redes de talento experto",
+    "website": "https://workbolt.ai",
+    "apply_url": "https://workbolt.ai/signup",
+    "referral_url": null,
+    "mexico_eligible": "unverified",
+    "status": "active",
+    "notes": "Registro + verificación de identidad; pago semanal por PayPal o transferencia. Las redes de talento son solicitudes abiertas para proyectos futuros, sin trabajo garantizado. Elegibilidad para México sin confirmar: muchos proyectos se limitan a EE. UU., Canadá o Reino Unido."
+  },
+  {
+    "id": "ixo",
+    "name": "IXO",
+    "pay_range": "$30–500 USD/hora (según dominio y complejidad)",
+    "focus": "Evaluación de IA por expertos (finanzas, legal, ciencia)",
+    "website": "https://ixolabs.ai",
+    "apply_url": "https://ixolabs.ai",
+    "referral_url": null,
+    "mexico_eligible": "unverified",
+    "status": "active",
+    "notes": "Se requiere título avanzado o experiencia profesional equivalente. Pago semanal. Elegibilidad para México sin confirmar: la plataforma dice contratar expertos en más de 70 países."
   }
 ]
