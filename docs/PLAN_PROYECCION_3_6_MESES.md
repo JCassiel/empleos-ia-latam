@@ -43,6 +43,7 @@
   pendientes de Cassiel: calculadora, páginas por país, Product Hunt,
   Novedades v1. Búsqueda semanal de becas e incentivos programada
   (sábados ~09:00); hallazgo principal: Santander Skills for Work 2026,
+
   fecha límite 9 dic. **Noche del 1 dic:** post 8 (tiempos de respuesta,
   `92ad0095`, 42 páginas) y post 9 (cómo saber si una plataforma es
   confiable, `3f09c1b4`, 43 páginas, sitemap reenviado con 43
@@ -58,6 +59,7 @@
   también la página Loabimx) — decisión pendiente de Cassiel. Regla:
   las páginas de TrabajaIA van solo bajo su perfil personal, nunca
   bajo el Business Suite de Tiendas Platino.
+
 - **Semana 2 (8–14 dic)** — Handles: TikTok @trabajaia.lat,
   Instagram/Facebook @trabajaia, página de LinkedIn **(C: con qué correo
   se crean)**. Post de lanzamiento en LinkedIn **adelantado al vie 4 dic

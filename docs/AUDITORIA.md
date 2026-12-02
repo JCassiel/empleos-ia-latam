@@ -322,6 +322,7 @@ rotos ni hallazgos. Próxima revisión: monitoreo 19:00.
   Sitemap reenviado en Search Console 1 dic 16:10–16:12 (se quitó y se
   volvió a enviar, estado "Correcto"; 40 páginas descubiertas en la
   última lectura, se actualizará a 42 cuando Google lo relea).
+
 - Discrepancia Mercor resuelta 1 dic 2026 (verificado, no era error):
   platforms.json dice "$40–150/hora" y los 7 roles de Mercor del sitio
   llegan solo a $120/hora. Mercor sí publica roles de hasta $150/hora
@@ -501,3 +502,16 @@ referido donde exista. Nunca regalar tráfico.
   sustituya y no regalan tráfico de aplicación.
 - Commits: 545df83 (datos Rise), debf090 (guardia en build + tests),
   2689778 (guía TELUS). Suite 118/118 en verde.
+
+## 2026-12-02 — Calculadora de sueldo fusionada a master (rama draft/calculadora)
+
+- Página `/calculadora/` (rama draft/calculadora, 1 dic): deslizadores
+  (USD/hora 6–150, horas/semana 5–40, moneda autodetectada de las 18 de
+  `rates.json`), mensual estimado (tope × horas × 4,33) en USD +
+  equivalente local, tablas de roles y de plataformas generadas en el
+  build. Aviso visible: "Estimado, no garantizado".
+- Nuevo `parse_pay_range()` en build.py + validación: el build falla si
+  una paga con `/hora` no es parseable. 13 tests nuevos en la rama.
+- Al fusionar (2 dic): CSS adaptado de las variables v4 (--navy-*, --white)
+  a las variables v5 "El Radar" (--ink, --surface, --line, --lime, --coral);
+  la calculadora entra en la navegación principal.

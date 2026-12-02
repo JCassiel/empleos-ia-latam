@@ -31,6 +31,140 @@ def test_parse_pay_top_sin_paga_por_hora():
     assert B.parse_pay_top("$54/task") is None
 
 
+def test_parse_pay_range_rangos_y_simples():
+    assert B.parse_pay_range("$85–110/hora") == (85.0, 110.0)
+    assert B.parse_pay_range("$85-110/hora") == (85.0, 110.0)
+    assert B.parse_pay_range("$9–$10/hora") == (9.0, 10.0)
+    assert B.parse_pay_range("$35/hora") == (35.0, 35.0)
+    assert B.parse_pay_range("$120/hora") == (120.0, 120.0)
+    assert B.parse_pay_range("$40–150 USD/hora") == (40.0, 150.0)
+    assert B.parse_pay_range("$6–8 USD/hora (roles sencillos)") == (6.0, 8.0)
+
+
+def test_parse_pay_range_hasta_solo_conoce_el_tope():
+    assert B.parse_pay_range("Hasta $40 USD/hora") == (None, 40.0)
+    assert B.parse_pay_range("Hasta $25 USD/hora") == (None, 25.0)
+
+
+def test_parse_pay_range_no_por_hora_devuelve_none():
+    assert B.parse_pay_range(None) is None
+    assert B.parse_pay_range("$54/tarea (SME)") is None
+    assert B.parse_pay_range("Varía por rol") is None
+    assert B.parse_pay_range("Varía por proyecto") is None
+    assert B.parse_pay_range("No publicada (varía por proyecto)") is None
+    assert B.parse_pay_range("Por proyecto (verificar cada uno)") is None
+
+
+def test_parse_pay_range_multiples_segmentos_solo_cuenta_los_por_hora():
+    # Mindrift: voz hasta $20, especialistas hasta $110.
+    assert B.parse_pay_range("Hasta $20 USD/hora (voz); especialistas hasta $110 USD/hora") == (20.0, 110.0)
+    # Terac: $40/hora por anotación; el $1,400 es por problema, no por hora.
+    assert B.parse_pay_range("$40 USD/hora (anotación); $1,400 por problema aceptado (finanzas)") == (40.0, 40.0)
+    assert B.parse_pay_range("Mediana ~$10 USD/hora") == (10.0, 10.0)
+
+
+def test_validate_roles_rechaza_paga_por_hora_no_parseable():
+    roles = load("roles.json")
+    bad = copy.deepcopy(roles)
+    bad[0]["pay"] = "$mucho/hora"
+    errors = B.validate_roles(bad, {p["id"] for p in load("platforms.json")})
+    assert any("parseable" in e for e in errors)
+
+
+def test_validate_platforms_rechaza_pay_range_por_hora_no_parseable():
+    platforms = load("platforms.json")
+    bad = copy.deepcopy(platforms)
+    bad[0]["pay_range"] = "$mucho/hora"
+    errors, _ = B.validate_platforms(bad)
+    assert any("parseable" in e for e in errors)
+
+
+def test_validate_roles_acepta_paga_por_tarea_sin_convertir():
+    roles = load("roles.json")
+    bad = copy.deepcopy(roles)
+    bad[0]["pay"] = "$54/tarea"
+    errors = B.validate_roles(bad, {p["id"] for p in load("platforms.json")})
+    assert not any("parseable" in e for e in errors)
+
+
+# --- Calculadora de sueldo (/calculadora/) ---
+
+
+def _platforms_by_id():
+    return {p["id"]: p for p in load("platforms.json")}
+
+
+def test_calculator_role_rows_trece_con_paga_y_dos_sin_paga():
+    roles = load("roles.json")
+    paid_html, unpaid_html = B.build_calculator_role_rows(roles, _platforms_by_id())
+    assert paid_html.count("<tr>") == 13
+    assert unpaid_html.count("<li>") == 2
+    assert "Spanish Language Evaluator" in unpaid_html
+    assert "AI Training Contributor" in unpaid_html
+    # Sin paga no hay ninguna cifra mensual.
+    assert "USD/mes" not in unpaid_html
+
+
+def test_calculator_role_rows_mensual_coincide_con_compute_monthly_potential():
+    roles = load("roles.json")
+    paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
+    # Tope $120/hora a 40 h/semana: 120 * 40 * 4.33 = 20,784.
+    assert "$20,784 USD/mes" in paid_html
+    # Tope $6/hora a 10 h/semana: 6 * 10 * 4.33 = 260.
+    assert "$260 USD/mes" in paid_html
+    # Ordenados por tope descendente: el primer rol es de tope $160
+    # (TELUS Global AI Expert, $45–$160/hora).
+    first_row = paid_html.split("<tr>")[1]
+    assert "$45–$160/hora" in first_row
+
+
+def test_calculator_role_rows_aplicar_usa_referido_del_rol():
+    roles = load("roles.json")
+    paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
+    # El rol de micro1 tiene referral_url propio: el botón Aplicar lo usa.
+    assert "jobs.micro1.ai/post/909317e2-a084-453a-8e79-9670d891b1cd?referralCode=" in paid_html
+
+
+def test_calculator_role_rows_paga_por_tarea_no_se_convierte():
+    roles = load("roles.json")
+    task_role = copy.deepcopy(roles[0])
+    task_role.update({"id": "sme-task-creator-dataforce", "title": "SME Task Creator",
+                      "platform": "DataForce", "platform_id": "dataforce",
+                      "pay": "$54/tarea", "pay_note": None, "difficulty": "media"})
+    paid_html, unpaid_html = B.build_calculator_role_rows([task_role], _platforms_by_id())
+    assert paid_html == ""
+    assert "SME Task Creator" in unpaid_html
+    assert "USD/mes" not in unpaid_html
+
+
+def test_calculator_platform_rows_diecinueve_con_rango_y_cinco_sin_rango():
+    platforms = load("platforms.json")
+    ranged_html, other_html = B.build_calculator_platform_rows(platforms)
+    assert ranged_html.count("<tr>") == 19
+    assert other_html.count("<li>") == 5
+    # DataForce paga por tarea: va aparte con su texto original, sin convertir.
+    assert "DataForce" in other_html
+    assert "$54/tarea" in other_html
+    # Ordenadas por tope descendente: Mercor ($150) va primera.
+    assert ranged_html.split("<tr>")[1].startswith("<td><a href=\"/plataformas/mercor\">Mercor</a></td>")
+
+
+def test_build_site_genera_calculadora(tmp_path):
+    B.build_site(tmp_path)
+    calc = (tmp_path / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert "Calculadora de sueldo" in calc
+    # Aviso visible, junto al resultado.
+    assert "Estimado, no garantizado." in calc
+    # 19 opciones de moneda: USD + las 18 de rates.json.
+    assert calc.count("<option value=") == 19
+    # Resultado por defecto (30 USD/hora, 20 h/semana) precalculado en el build.
+    assert "$2,598 USD/mes" in calc
+    # Las filas enlazan a la página de detalle del rol y a aplicar.
+    assert "/empleos/spanish-bilingual-expert-mexico-micro1/" in calc
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/calculadora/</loc>" in sitemap
+
+
 def test_format_currency():
     assert B.format_currency(11908) == "$11,908"
     assert B.format_currency(110.5) == "$110.50"
@@ -596,7 +730,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 80  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 5 países + /paises/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 81  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 5 países + /paises/ + /calculadora/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -634,7 +768,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 75  # 56 base + 15 páginas de rol + /areas/ + /novedades/ + /mexico/ + /paises/
+    assert sitemap.count("<url>") == 76  # 56 base + 15 páginas de rol + /areas/ + /novedades/ + /mexico/ + /paises/ + /calculadora/
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):

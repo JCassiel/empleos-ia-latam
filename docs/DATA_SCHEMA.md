@@ -150,6 +150,12 @@ https://open.er-api.com/v6/latest/USD.
 - URLs completas, con `https://`, copiadas de la fuente. Sin acortadores.
 - La paga se escribe tal como la publica la fuente. Si es por tarea
   (`$54/tarea`), se escribe así, no se convierte a por hora.
+- La paga por hora debe seguir un formato parseable por
+  `parse_pay_range()` (`$35/hora`, `$85–110/hora`, `Hasta $40 USD/hora`):
+  el build falla si una paga con `/hora` no se puede parsear. La
+  calculadora (`/calculadora/`) deriva de ahí el rango (mín–máx) y el
+  mensual estimado (tope × horas × 4,33); los roles sin paga y la paga
+  por tarea quedan fuera de las cifras, nunca se les inventa una.
 - Un rol con `mexico_eligible: false` no entra en `roles.json`.
 
 ## Validación automática
