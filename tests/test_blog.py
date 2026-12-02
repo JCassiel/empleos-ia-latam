@@ -11,7 +11,7 @@ REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 POSTS = DATA / "posts"
 
-PLATFORMS_BY_ID = {"mercor": "Mercor", "micro1": "micro1", "alignerr": "Alignerr"}
+PLATFORMS_BY_ID = {"mercor": "Mercor", "micro1": "micro1", "alignerr": "Alignerr", "dataannotation": "DataAnnotation", "terac": "Terac", "anyoneai": "AnyoneAI", "remoexperts": "RemoExperts", "surge-ai": "Surge AI", "telus": "TELUS Digital AI Community"}
 
 
 def write_post(tmp_path, name, content):
@@ -88,6 +88,16 @@ def test_load_posts_reales():
         "cuanto-tarda-cada-plataforma-en-responder",
         "como-saber-si-una-plataforma-de-ia-es-confiable",
         "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos",
+        "guia-dataannotation-starter-assessment",
+        "guia-terac-anotacion-finanzas",
+        "guia-anyoneai-finanzas-contabilidad",
+        "que-es-una-rubrica-y-como-hacerla-bien",
+        "como-pasar-la-verificacion-de-identidad",
+        "como-elegir-tu-primera-plataforma",
+        "guia-remoexperts-examen-entrada",
+        "guia-surge-ai-consultor-finanzas",
+        "guia-telus-global-ai-expert",
+        "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
     }
     # El post 7 (perfil) sigue siendo borrador (draft: true): no se publica.
     assert "como-armar-tu-perfil-para-que-te-seleccionen" not in {p["slug"] for p in posts}
@@ -266,6 +276,16 @@ def test_build_site_incluye_blog(tmp_path):
         "errores-comunes-al-postular-a-trabajos-de-ia",
         "como-es-la-entrevista-de-alignerr",
         "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos",
+        "guia-dataannotation-starter-assessment",
+        "guia-terac-anotacion-finanzas",
+        "guia-anyoneai-finanzas-contabilidad",
+        "que-es-una-rubrica-y-como-hacerla-bien",
+        "como-pasar-la-verificacion-de-identidad",
+        "como-elegir-tu-primera-plataforma",
+        "guia-remoexperts-examen-entrada",
+        "guia-surge-ai-consultor-finanzas",
+        "guia-telus-global-ai-expert",
+        "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
     ):
         assert f"/guias/{slug}" in index
         post_html = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
@@ -293,5 +313,5 @@ def test_build_site_incluye_blog(tmp_path):
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
-    assert "9 guías" in out
-    assert "11 borradores" in out
+    assert "19 guías" in out
+    assert "1 borrador" in out
