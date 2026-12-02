@@ -810,15 +810,16 @@ input[type="search"] {
   position: relative;
   height: 8px;
   background: var(--line-soft);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .pay-bar-fill {
   position: absolute;
   top: 0;
+  left: 0;
   height: 100%;
   background: var(--lime);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .pay-bar-marker {
@@ -826,7 +827,7 @@ input[type="search"] {
   top: -2px;
   width: 3px;
   height: 12px;
-  margin-left: -1px;
+  transform: translateX(-50%);
   background: var(--lime);
   border-radius: 2px;
 }

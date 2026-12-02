@@ -422,19 +422,29 @@ def test_parse_pay_low_sin_paga_por_hora():
     assert B.parse_pay_low("$54/task") is None
 
 
-def test_pay_bar_html_rango_es_segmento_en_escala_120():
+def test_pay_bar_html_rango_llena_desde_cero_hasta_tope():
+    # v5 "El Radar": la barra llena desde $0 hasta el tope del rango
+    # ($110 de $120 = 91.67 %), con el marcador en esa posición.
     out = B.pay_bar_html(85.0, 110.0)
     assert 'class="pay-bar"' in out
-    assert "left: 70.83%" in out
-    assert "width: 20.83%" in out
+    assert 'class="pay-bar-fill" style="width: 91.67%"' in out
+    assert 'class="pay-bar-marker" style="left: 91.67%"' in out
     assert "Rango de paga de $85 a $110 USD por hora" in out
 
 
-def test_pay_bar_html_valor_unico_es_marcador():
+def test_pay_bar_html_valor_unico_llena_toda_la_pista():
+    # $120/hora llena la pista entera: en v4 quedaba solo un marcador
+    # en el extremo derecho y la barra se veía rota.
     out = B.pay_bar_html(120.0, 120.0)
-    assert 'class="pay-bar-marker"' in out
-    assert "left: 100.00%" in out
+    assert 'class="pay-bar-fill" style="width: 100.00%"' in out
+    assert 'class="pay-bar-marker" style="left: 100.00%"' in out
     assert "Tarifa de $120 USD por hora" in out
+
+
+def test_pay_bar_html_valor_medio_llena_la_mitad():
+    out = B.pay_bar_html(60.0, 60.0)
+    assert 'class="pay-bar-fill" style="width: 50.00%"' in out
+    assert 'class="pay-bar-marker" style="left: 50.00%"' in out
 
 
 def test_pay_bar_html_sin_paga_es_vacia():
@@ -451,19 +461,21 @@ def test_render_platform_logo_sin_archivo_usa_iniciales():
 
 def test_render_role_card_lleva_barra_y_mensual_con_spans():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
-    # $16–45/hora en escala $0–$120: izquierda 13.33 %, ancho 24.17 %.
+    # $16–45/hora en escala $0–$120: la barra llena desde $0 hasta el
+    # tope ($45 = 37.50 %), con el marcador en esa posición.
     assert 'class="pay-bar"' in html_out
-    assert "left: 13.33%" in html_out
-    assert "width: 24.17%" in html_out
+    assert 'class="pay-bar-fill" style="width: 37.50%"' in html_out
+    assert 'class="pay-bar-marker" style="left: 37.50%"' in html_out
     # 45 USD/hora x 20 h/semana = $3,897 USD/mes, con spans para el slider.
     assert '<strong class="monthly-value">$3,897 USD/mes</strong>' in html_out
     assert '<span class="monthly-hours">20</span> h/semana' in html_out
     # La unidad "20 h/semana" va envuelta en .monthly-unit (nowrap): sin
     # ella se partía entre líneas ("· 20" / "h/semana").
     assert '<span class="monthly-unit"><span class="monthly-hours">20</span> h/semana</span>' in html_out
-    # El botón de aplicar es azul: en v4 el azul es solo para aplicar.
+    # El botón de aplicar es lima: en v5 el lima es solo para la paga
+    # y para aplicar.
     assert 'class="btn btn--accent"' in html_out
-    # La fecha de verificación va en verde.
+    # La fecha de verificación va en lima.
     assert 'class="role-verified"' in html_out
 
 

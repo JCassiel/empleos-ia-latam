@@ -158,30 +158,28 @@ PAY_SCALE_MAX = 120.0
 
 
 def pay_bar_html(pay_low: float | None, pay_top: float | None) -> str:
-    """Barra de paga en escala fija $0–$120/hora (v4 "La Nómina").
+    """Barra de paga en escala fija $0–$120/hora (v5 "El Radar").
 
-    Un rango se dibuja como segmento; un valor único, como marcador.
-    Sin paga no hay barra: nunca se inventa un historial.
+    La barra siempre llena desde $0 hasta el valor: un rol de $120/hora
+    llena toda la pista (en v4 quedaba solo un marcador en el extremo
+    derecho y se veía rota). El marcador señala la posición del valor.
+    Un rango se dibuja igual, hasta su tope. Sin paga no hay barra:
+    nunca se inventa un historial.
     """
     if pay_low is None or pay_top is None:
         return ""
-    left = max(0.0, min(100.0, pay_low / PAY_SCALE_MAX * 100.0))
-    width = max(0.0, min(100.0 - left, (pay_top - pay_low) / PAY_SCALE_MAX * 100.0))
+    pct = max(0.0, min(100.0, pay_top / PAY_SCALE_MAX * 100.0))
     if pay_low == pay_top:
         label = f"Tarifa de ${pay_top:g} USD por hora"
     else:
         label = f"Rango de paga de ${pay_low:g} a ${pay_top:g} USD por hora"
-    if width < 0.5:
-        mark = f'<span class="pay-bar-marker" style="left: {left:.2f}%"></span>'
-    else:
-        mark = (
-            f'<span class="pay-bar-fill" style="left: {left:.2f}%; '
-            f'width: {width:.2f}%"></span>'
-        )
     return (
         '<div class="pay-bar" role="img" '
         f'aria-label="{html.escape(label, quote=True)}">'
-        '<div class="pay-bar-track">' + mark + "</div>"
+        '<div class="pay-bar-track">'
+        f'<span class="pay-bar-fill" style="width: {pct:.2f}%"></span>'
+        f'<span class="pay-bar-marker" style="left: {pct:.2f}%"></span>'
+        "</div>"
         '<div class="pay-bar-scale" aria-hidden="true">'
         "<span>$0</span><span>$60</span><span>$120</span></div>"
         "</div>"
