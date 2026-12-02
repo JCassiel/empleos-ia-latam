@@ -84,7 +84,7 @@ plataforma. **Nunca inventar un link de referido.**
 - Nunca inventar links, pagas ni fechas: solo lo verificado en la publicación
   original o en la revisión diaria. Lo no verificado se marca como tal.
 - Un rol se publica solo si es remoto y elegible desde México/LATAM.
-- Piso de paga: $10/hora. Debajo de eso, no se publica.
+- Piso de paga: $10 USD/hora; roles sencillos (sin experiencia, tareas simples) desde $6 USD/hora, con dificultad marcada.
 - Cada rol lleva `first_seen` (cuándo se verificó por primera vez) y `status`.
 
 ## Despliegue
