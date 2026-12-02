@@ -86,7 +86,7 @@ tarjeta de `/guias/` y como su `og:image` al compartirlo.
 "Cómo saber si una plataforma de entrenamiento de IA es confiable (y cómo detectar estafas)" — aprobado por Cassiel y publicado el mismo día (commit abe1cdc).
 
 ### Post 10 — BORRADOR 2 dic 2026
-"Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos" — borrador escrito 2 dic 2026, pendiente de la revisión de Cassiel; no se publica hasta que apruebe el texto exacto.
+"Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos" — borrador escrito 2 dic 2026; revisado por Manolo 1 dic (números verificados, marco ajustado a "primero cobrar", matices RESICO 2027 e IVA 0% con intermediación); pendiente de la revisión de Cassiel y, si hace falta, de su contador (IVA 0% y RESICO según cada plataforma); no se publica hasta que apruebe el texto exacto.
 
 ### Post 11 — EN COLA: guía de DataAnnotation
 - Qué es DataAnnotation y cómo es su Starter Assessment (un solo intento: prepararse antes de empezar).
