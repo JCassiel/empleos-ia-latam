@@ -1,0 +1,186 @@
+"""Tests del glosario (data/glossary.json y su generación en scripts/build.py)."""
+
+import copy
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+import build as B
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def _open_role_ids(roles):
+    return {
+        r["id"] for r in roles
+        if r.get("status") == "open" and r.get("mexico_eligible") is True
+    }
+
+
+def _post_slugs():
+    slugs = set()
+    for path in (DATA / "posts").glob("*.md"):
+        frontmatter, _ = B.parse_post_file(path)
+        if str(frontmatter.get("draft", "")).strip().lower() == "true":
+            continue
+        slugs.add(frontmatter["slug"])
+    return slugs
+
+
+# --- Validación de los datos reales ---
+
+
+def test_glosario_real_pasa_validacion():
+    glossary = load("glossary.json")
+    roles = load("roles.json")
+    assert B.validate_glossary(glossary, roles, _post_slugs()) == []
+
+
+def test_glosario_tiene_entre_12_y_15_terminos():
+    glossary = load("glossary.json")
+    assert 12 <= len(glossary) <= 15
+
+
+def test_glosario_sin_ids_duplicados_y_con_definicion_corta():
+    glossary = load("glossary.json")
+    ids = [t["id"] for t in glossary]
+    assert len(ids) == len(set(ids))
+    for term in glossary:
+        assert term["definition"].strip()
+        assert term["example"].strip()
+        # Definición de 1–3 frases: si necesita más, merece una guía.
+        sentences = [s for s in re.split(r"\.\s+", term["definition"].strip()) if s]
+        assert len(sentences) <= 3, f"{term['id']}: definición demasiado larga"
+        assert term["related_roles"] or term["related_posts"], (
+            f"{term['id']}: sin rol ni guía relacionada"
+        )
+
+
+def test_glosario_pasa_jsonschema():
+    assert B.validate_jsonschema(
+        load("glossary.json"), REPO / "data/schemas/glossary.schema.json", "glossary.json"
+    ) == []
+
+
+# --- Casos de error del validador ---
+
+
+def test_validate_glossary_rechaza_duplicados_y_campos_vacios():
+    glossary = load("glossary.json")
+    roles = load("roles.json")
+    slugs = _post_slugs()
+
+    bad = copy.deepcopy(glossary)
+    bad.append(copy.deepcopy(bad[0]))
+    assert any("duplicado" in e for e in B.validate_glossary(bad, roles, slugs))
+
+    bad = copy.deepcopy(glossary)
+    bad[0]["definition"] = "   "
+    assert any("definition" in e for e in B.validate_glossary(bad, roles, slugs))
+
+    bad = copy.deepcopy(glossary)
+    bad[0]["term_es"] = ""
+    assert any("term_es" in e for e in B.validate_glossary(bad, roles, slugs))
+
+
+def test_validate_glossary_rechaza_enlaces_a_rol_cerrado_o_inexistente():
+    glossary = load("glossary.json")
+    roles = load("roles.json")
+    slugs = _post_slugs()
+
+    bad = copy.deepcopy(glossary)
+    bad[0]["related_roles"] = ["rol-que-no-existe"]
+    assert any("no existe" in e or "inexistente" in e for e in B.validate_glossary(bad, roles, slugs))
+
+    bad_roles = copy.deepcopy(roles)
+    closed_id = bad_roles[0]["id"]
+    bad_roles[0]["status"] = "closed"
+    bad = copy.deepcopy(glossary)
+    bad[0]["related_roles"] = [closed_id]
+    bad[0]["related_posts"] = []
+    assert any("no abierto" in e for e in B.validate_glossary(bad, bad_roles, slugs))
+
+
+def test_validate_glossary_rechaza_enlaces_a_guia_en_borrador():
+    glossary = load("glossary.json")
+    roles = load("roles.json")
+    slugs = _post_slugs()
+    # El borrador del perfil existe en data/posts/ pero no está publicado.
+    assert "como-armar-tu-perfil-para-que-te-seleccionen" not in slugs
+
+    bad = copy.deepcopy(glossary)
+    bad[0]["related_roles"] = []
+    bad[0]["related_posts"] = ["como-armar-tu-perfil-para-que-te-seleccionen"]
+    assert any("borrador" in e for e in B.validate_glossary(bad, roles, slugs))
+
+
+def test_validate_glossary_rechaza_termino_sin_relacion():
+    glossary = load("glossary.json")
+    roles = load("roles.json")
+    slugs = _post_slugs()
+
+    bad = copy.deepcopy(glossary)
+    bad[0]["related_roles"] = []
+    bad[0]["related_posts"] = []
+    assert any("ningún rol" in e for e in B.validate_glossary(bad, roles, slugs))
+
+
+# --- Render de un término ---
+
+
+def test_render_glossary_term_enlaza_rol_y_guia():
+    roles = {r["id"]: r for r in load("roles.json")}
+    posts = {"que-es-el-entrenamiento-de-ia-y-cuanto-se-gana": {"title": "Guía de prueba"}}
+    term = {
+        "id": "rlhf",
+        "term": "RLHF",
+        "term_es": "Aprendizaje por refuerzo con retroalimentación humana",
+        "definition": "Definición de prueba.",
+        "example": "Ejemplo de prueba.",
+        "related_roles": ["rubrics-expert-generalist-mercor"],
+        "related_posts": ["que-es-el-entrenamiento-de-ia-y-cuanto-se-gana"],
+    }
+    out = B.render_glossary_term(term, roles, posts)
+    assert 'id="rlhf"' in out
+    assert 'href="/empleos/#rol-rubrics-expert-generalist-mercor"' in out
+    assert 'href="/guias/que-es-el-entrenamiento-de-ia-y-cuanto-se-gana"' in out
+    assert "Aprendizaje por refuerzo" in out
+    assert "Ejemplo:" in out
+
+
+# --- Build completo: página, sitemap y navegación ---
+
+
+def test_build_genera_glosario_y_sitemap(tmp_path):
+    B.build_site(tmp_path)
+    glosario = tmp_path / "glosario" / "index.html"
+    assert glosario.is_file()
+    html_out = glosario.read_text(encoding="utf-8")
+    glossary = load("glossary.json")
+    assert len(glossary) >= 12
+    for term in glossary:
+        assert f'id="{term["id"]}"' in html_out, f"falta el término {term['id']}"
+        assert term["term"] in html_out
+    assert 'id="glossary-search"' in html_out
+    assert 'id="glossary-empty"' in html_out
+    assert "glossary-counter" in html_out
+    assert 'href="/glosario/"' in html_out  # enlace en el header
+    assert 'aria-current="page"' in html_out
+
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/glosario/</loc>" in sitemap
+
+    # El header de la home también enlaza al glosario.
+    home = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'href="/glosario/"' in home
+
+
+def test_build_check_only_con_glosario(tmp_path):
+    B.build_site(tmp_path, check_only=True)
