@@ -2,14 +2,13 @@
 title: "Cómo subir de un rol sencillo a un rol de $100 USD/hora (o más)"
 slug: "como-subir-de-rol-sencillo-a-rol-de-100-dolares"
 description: "La ruta real dentro del entrenamiento de IA: empezar por roles sencillos en español ($6–40 USD/hora), subir a roles medios de finanzas y análisis ($30–80) y llegar a los de $100+/hora. Qué pide cada nivel y por qué no es rápido ni fácil."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["subir de nivel", "paga", "guía"]
 image: "como-subir-de-rol-sencillo-a-rol-de-100-dolares.jpg"
 image_alt: "Persona subiendo unas escaleras al aire libre con rascacielos de fondo"
 image_credit: "Lara Jameson / Pexels"
-draft: true
 ---
 
 En el entrenamiento de IA hay roles de $6 la hora y roles de $160. La diferencia no es suerte ni antigüedad: es lo que puedes demostrar. Esta guía ordena los roles que hoy están en este sitio en tres niveles, con su paga real y lo que pide cada uno, para que veas dónde estás y qué necesitas para subir. Sin promesas: subir de nivel lleva tiempo, exámenes y experiencia demostrable, y nadie te garantiza el siguiente peldaño.

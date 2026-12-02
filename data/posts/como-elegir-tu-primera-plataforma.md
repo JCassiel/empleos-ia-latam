@@ -2,14 +2,13 @@
 title: "Cómo elegir tu primera plataforma de entrenamiento de IA (según tu perfil)"
 slug: "como-elegir-tu-primera-plataforma"
 description: "Sin experiencia, con español fuerte, con perfil de finanzas o con perfil técnico: qué plataforma te conviene primero, cuánto paga cada una y en qué orden postular."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["elegir", "primera plataforma", "guía"]
 image: "como-elegir-tu-primera-plataforma.jpg"
 image_alt: "Hombre trabajando concentrado en su laptop en casa, en un sillón"
 image_credit: "Tima Miroshnichenko / Pexels"
-draft: true
 ---
 
 La pregunta que más me hacen es por dónde empezar. La respuesta depende de tu perfil, no de la plataforma "mejor pagada": el rol de $120 USD por hora no te sirve si pide 5 años de experiencia que no tienes, y el de $6 USD por hora sí te sirve si es tu puerta de entrada. Esta guía ordena las plataformas por perfil, con la paga publicada de cada una.

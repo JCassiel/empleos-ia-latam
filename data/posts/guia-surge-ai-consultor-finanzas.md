@@ -2,14 +2,13 @@
 title: "Guía de Surge AI: consultor de finanzas desde $60 USD/hora"
 slug: "guia-surge-ai-consultor-finanzas"
 description: "Cómo postular al programa de Finance Consultant de Surge AI (desde $60 USD/hora, 10–20+ horas por semana, remoto): el formulario ya no existe, hoy se aplica por correo a talent@surgehq.ai con el CV, y luego viene una evaluación de habilidades."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: surge-ai
 tags: ["surge-ai", "finanzas", "guía"]
 image: "guia-surge-ai-consultor-finanzas.jpg"
 image_alt: "Profesional revisando gráficas financieras en una laptop en una oficina moderna"
 image_credit: "George Morina / Pexels"
-draft: true
 ---
 
 Surge AI (Surge Labs, Inc.) es una de las empresas grandes del entrenamiento de IA: paga a expertos por escribir, calificar y evaluar los datos con los que aprenden los modelos. Su programa de Finance Consultant es part-time, remoto y asíncrono, con paga desde $60 USD por hora y 10 a 20+ horas por semana. El detalle que tienes que saber antes de buscar el formulario: **ya no existe en el sitio**. Hoy se aplica por correo. Esta guía explica cómo es el rol y cómo postular ahora mismo.

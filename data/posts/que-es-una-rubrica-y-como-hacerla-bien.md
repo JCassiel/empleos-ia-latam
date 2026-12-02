@@ -2,14 +2,13 @@
 title: "Qué es una rúbrica de evaluación de IA y cómo hacerla bien"
 slug: "que-es-una-rubrica-y-como-hacerla-bien"
 description: "Qué es una rúbrica, cómo se arma criterio por criterio y por qué es la habilidad que pagan los roles de Rubrics Expert de Mercor ($80–120 USD/hora)."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["rúbrica", "evaluación", "guía"]
 image: "que-es-una-rubrica-y-como-hacerla-bien.jpg"
 image_alt: "Lista de verificación con círculos marcados con palomitas verdes y un marcador"
 image_credit: "Towfiqu barbhuiya / Pexels"
-draft: true
 ---
 
 Si has visto los roles mejor pagados de [Mercor](https://trabajaia.com/plataformas/mercor), ya viste la palabra: Rubrics Expert Generalist paga de $85 a $110 USD por hora, 25 horas por semana (hasta $11,908 USD al mes), y Rubrics Expert Technology & Software paga de $80 a $120 USD por hora. El trabajo es crear rúbricas: las reglas con las que se evalúan las respuestas de una IA. Esta guía explica qué es una rúbrica, cómo se arma una buena y cómo practicarla.

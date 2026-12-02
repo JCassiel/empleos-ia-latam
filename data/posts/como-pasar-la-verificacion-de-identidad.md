@@ -2,14 +2,13 @@
 title: "Cómo pasar la verificación de identidad en las plataformas de IA"
 slug: "como-pasar-la-verificacion-de-identidad"
 description: "Qué es la verificación de identidad (Persona, documento oficial, SMS), qué plataformas la piden y cómo prepararte para no quedarte bloqueado a medio registro."
-date: 2026-12-02
+date: 2026-12-01
 author: Cassiel
 platform: null
 tags: ["verificación", "identidad", "guía"]
 image: "como-pasar-la-verificacion-de-identidad.jpg"
 image_alt: "Huellas dactilares sobre un documento oficial"
 image_credit: "cottonbro studio / Pexels"
-draft: true
 ---
 
 Casi todas las plataformas de entrenamiento de IA te piden verificar quién eres antes de dejarte trabajar. No es desconfianza contigo: es como evitan cuentas duplicadas, bots y gente que cobra por trabajo que no hizo. El problema es que si la verificación falla, algunas plataformas te bloquean la cuenta y el arreglo es lento. Esta guía explica qué te van a pedir, en qué plataformas, y cómo hacerlo bien a la primera.
