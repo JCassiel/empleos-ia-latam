@@ -2,11 +2,77 @@
 (() => {
   "use strict";
 
-  const areaLabels = {
-    espanol: "Español",
-    finanzas: "Finanzas y contabilidad",
-    datos: "Datos y evaluación"
+  // Idioma de la página (Fase 1 /en/): todas las cadenas que main.js
+  // escribe en el DOM salen de aquí; en español son las mismas de antes.
+  const LANG = document.documentElement.lang &&
+    document.documentElement.lang.toLowerCase().startsWith("en") ? "en" : "es";
+  const FALLBACK_LOCALE = LANG === "en" ? "en-US" : "es-MX";
+  const STR = {
+    es: {
+      areaLabels: { espanol: "Español", finanzas: "Finanzas y contabilidad", datos: "Datos y evaluación" },
+      monthsShort: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+      rolesCounter: (count, total) => "Mostrando " + count + " de " + total + " roles",
+      fromPay: value => "Desde $" + value + " USD/hora",
+      removeFilter: label => "Quitar filtro: " + label,
+      recommendOneLeft: "Falta una respuesta",
+      recommendTwoLeft: "Faltan dos respuestas",
+      recommendCount: n => "Te recomendamos " + n + (n === 1 ? " rol" : " roles"),
+      recommendEmpty: "Prueba otra área o elige «Cualquiera» en la paga para ampliar tu búsqueda.",
+      recommendAdvanced: "Estos son para subir de nivel.",
+      recommendEasy: "Estos ya los puedes hacer hoy.",
+      jobsBase: "/empleos/",
+      trackingOne: "1 rol marcado como postulado",
+      trackingMany: n => n + " roles marcados como postulados",
+      trackingRemove: "Quitar",
+      usdPerMonth: " USD/mes",
+      localPerMonth: "/mes)",
+      fxPerHour: "/hora)",
+      fxPerMonthApprox: "/mes aprox.)",
+      fxUpTo: "(hasta ≈ ",
+      fxNote: (dateStr, rate, currency, source) => "Tipo de cambio del " + dateStr + ": 1 USD = " + rate + " " + currency + " (fuente: " + source + ").",
+      fxSourceFallback: "referencia diaria",
+      calcPerHour: "/hora",
+      calcPerWeek: " h/semana",
+      calcPerMonth: "/mes",
+      calcRolesFrom: min => "Ver roles desde $" + min + "/hora →",
+      calcRolesAll: "Ver todos los roles →",
+      glossaryCounter: (count, total) => "Mostrando " + count + " de " + total + " términos",
+      newsletterUnavailable: "Las alertas aún no están disponibles. Tu correo no se guardó."
+    },
+    en: {
+      areaLabels: { espanol: "Spanish", finanzas: "Finance and accounting", datos: "Data and evaluation" },
+      monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+      rolesCounter: (count, total) => "Showing " + count + " of " + total + " roles",
+      fromPay: value => "From $" + value + " USD/hr",
+      removeFilter: label => "Remove filter: " + label,
+      recommendOneLeft: "One answer left",
+      recommendTwoLeft: "Two answers left",
+      recommendCount: n => "We recommend " + n + (n === 1 ? " role" : " roles"),
+      recommendEmpty: "Try another area or choose \u201cAny\u201d for pay to widen your search.",
+      recommendAdvanced: "These are to level up.",
+      recommendEasy: "You can do these today.",
+      jobsBase: "/en/jobs/",
+      trackingOne: "1 role marked as applied",
+      trackingMany: n => n + " roles marked as applied",
+      trackingRemove: "Remove",
+      usdPerMonth: " USD/mo",
+      localPerMonth: "/mo)",
+      fxPerHour: "/hr)",
+      fxPerMonthApprox: "/mo approx.)",
+      fxUpTo: "(up to ≈ ",
+      fxNote: (dateStr, rate, currency, source) => "Exchange rate as of " + dateStr + ": 1 USD = " + rate + " " + currency + " (source: " + source + ").",
+      fxSourceFallback: "daily reference",
+      calcPerHour: "/hr",
+      calcPerWeek: " h/week",
+      calcPerMonth: "/mo",
+      calcRolesFrom: min => "See roles from $" + min + "/hr →",
+      calcRolesAll: "See all roles →",
+      glossaryCounter: (count, total) => "Showing " + count + " of " + total + " terms",
+      newsletterUnavailable: "Alerts aren't available yet. Your email wasn't saved."
+    }
   };
+  const T = STR[LANG];
+  const areaLabels = T.areaLabels;
   const filterFields = {
     plataforma: "platform",
     dificultad: "difficulty",
@@ -176,11 +242,6 @@
     HNL: "L ",
     NIO: "C$"
   };
-  const SHORT_MONTHS_ES = [
-    "ene", "feb", "mar", "abr", "may", "jun",
-    "jul", "ago", "sep", "oct", "nov", "dic"
-  ];
-
   function detectVisitorCurrency() {
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -221,18 +282,19 @@
     return symbol + formatted + " " + currency;
   }
 
-  function formatShortDateEs(isoDate) {
+  function formatShortDate(isoDate) {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate || "");
     if (!match) return isoDate || "";
     const day = Number(match[3]);
-    const month = SHORT_MONTHS_ES[Number(match[2]) - 1] || match[2];
+    const month = T.monthsShort[Number(match[2]) - 1] || match[2];
     return day + " " + month + " " + match[1];
   }
 
   function parsePlatformHourlyTop(text) {
     // Solo parsea rangos simples por hora (sin ";" ni unidades mixtas).
-    if (!text || text.includes(";") || !/\/\s*hora\b/i.test(text)) return null;
-    const match = /\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*[–-]\s*\$?\s*(\d+(?:,\d{3})*(?:\.\d+)?))?\s*(?:USD\s*)?\/\s*hora\b/i.exec(text);
+    // Acepta "/hora" y "/hr" (las fichas en inglés usan "USD/hr").
+    if (!text || text.includes(";") || !/\/\s*(hora|hr)\b/i.test(text)) return null;
+    const match = /\$\s*(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*[–-]\s*\$?\s*(\d+(?:,\d{3})*(?:\.\d+)?))?\s*(?:USD\s*)?\/\s*(hora|hr)\b/i.exec(text);
     if (!match) return null;
     const topStr = match[2] || match[1];
     const value = Number(topStr.replace(/,/g, ""));
@@ -262,7 +324,7 @@
     document.documentElement.dataset.fxRate = String(rate);
     document.documentElement.dataset.fxCurrency = currency;
 
-    const locale = navigator.language || "es-MX";
+    const locale = navigator.language || FALLBACK_LOCALE;
     let convertedCount = 0;
 
     // 1. Tarjetas de rol: tarifa por hora y potencial mensual.
@@ -276,7 +338,7 @@
           const decimals = localHourly >= 100 ? 0 : 2;
           const span = document.createElement("span");
           span.className = "role-pay-local";
-          span.textContent = "(≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
+          span.textContent = "(≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + T.fxPerHour;
           payEl.append(span);
           convertedCount++;
         }
@@ -289,7 +351,7 @@
           const localMonthly = monthlyUsd * rate;
           const span = document.createElement("span");
           span.className = "role-monthly-local";
-          span.textContent = "(≈ " + formatLocalAmount(localMonthly, currency, locale, 0) + "/mes aprox.)";
+          span.textContent = "(≈ " + formatLocalAmount(localMonthly, currency, locale, 0) + T.fxPerMonthApprox;
           monthlyEl.append(span);
           convertedCount++;
         }
@@ -306,7 +368,7 @@
         const decimals = localHourly >= 100 ? 0 : 2;
         const span = document.createElement("span");
         span.className = "platform-pay-local";
-        span.textContent = "(hasta ≈ " + formatLocalAmount(localHourly, currency, locale, decimals) + "/hora)";
+        span.textContent = T.fxUpTo + formatLocalAmount(localHourly, currency, locale, decimals) + T.fxPerHour;
         el.append(span);
         convertedCount++;
       }
@@ -321,10 +383,7 @@
       }).format(rate);
       const note = document.createElement("p");
       note.className = "updated-note fx-note";
-      note.textContent =
-        "Tipo de cambio del " + formatShortDateEs(data.date) +
-        ": 1 USD = " + rateFormatted + " " + currency +
-        " (fuente: " + (data.source || "referencia diaria") + ").";
+      note.textContent = T.fxNote(formatShortDate(data.date), rateFormatted, currency, data.source || T.fxSourceFallback);
       const footerInner = document.querySelector(".site-footer .footer-inner");
       if (footerInner) {
         footerInner.append(note);
@@ -335,12 +394,12 @@
   function matchesArea(role, area) {
     const type = fold(role.type);
     if (area === "espanol") {
-      return type.includes("espanol") ||
+      return type.includes("espanol") || type.includes("spanish") ||
         (/evalua|rater/i.test(type + " " + fold(role.description)) &&
          /\b(espanol|spanish)\b/.test(fold(role.description)));
     }
-    if (area === "finanzas") return type === "finanzas / contabilidad";
-    if (area === "datos") return /evalua|rubrica|datos/.test(type);
+    if (area === "finanzas") return type === "finanzas / contabilidad" || type === "finance / accounting";
+    if (area === "datos") return /evalua|rubrica|datos|evaluat|rubric|data/.test(type);
     return true;
   }
 
@@ -420,7 +479,7 @@
         if (!card.hidden) count++;
       }
       for (const group of groups) group.hidden = !group.querySelector(".role-card:not([hidden])");
-      counter.textContent = "Mostrando " + count + " de " + cards.length + " roles";
+      counter.textContent = T.rolesCounter(count, cards.length);
       empty.hidden = count > 0;
       // Ordenación (P1-11): con un orden elegido, las tarjetas visibles
       // se mueven a la lista plana ordenada y se ocultan los grupos; sin
@@ -457,13 +516,13 @@
       for (const key of ["area", "minimo"]) {
         const value = params.get(key);
         if (!value) continue;
-        const label = key === "area" ? areaLabels[value] : "Desde $" + value + " USD/hora";
+        const label = key === "area" ? areaLabels[value] : T.fromPay(value);
         const chip = document.createElement("button");
         chip.type = "button";
         chip.className = "chip chip--active";
         chip.dataset.remove = key;
         chip.textContent = label + " ×";
-        chip.setAttribute("aria-label", "Quitar filtro: " + label);
+        chip.setAttribute("aria-label", T.removeFilter(label));
         profileChips.append(chip);
       }
       profile.hidden = !profileChips.childElementCount;
@@ -539,7 +598,7 @@
       const { experiencia, area, minimo } = selected;
       if (!experiencia || !area || !minimo) {
         const remaining = 3 - Object.keys(selected).length;
-        count.textContent = remaining === 1 ? "Falta una respuesta" : "Faltan dos respuestas";
+        count.textContent = remaining === 1 ? T.recommendOneLeft : T.recommendTwoLeft;
         return;
       }
       const params = new URLSearchParams();
@@ -548,14 +607,14 @@
       if (area !== "todo") params.set("area", area);
       if (minimo !== "0") params.set("minimo", minimo);
       const matches = roles.filter(role => matchesRole(role, params));
-      count.textContent = "Te recomendamos " + matches.length + (matches.length === 1 ? " rol" : " roles");
+      count.textContent = T.recommendCount(matches.length);
       if (matches.length === 0) {
-        note.textContent = "Prueba otra área o elige «Cualquiera» en la paga para ampliar tu búsqueda.";
+        note.textContent = T.recommendEmpty;
       } else {
         const advanced = matches.some(role => role.difficulty !== "sencilla");
-        note.textContent = advanced ? "Estos son para subir de nivel." : "Estos ya los puedes hacer hoy.";
+        note.textContent = advanced ? T.recommendAdvanced : T.recommendEasy;
       }
-      link.href = params.size ? "/empleos/?" + params : "/empleos/";
+      link.href = params.size ? T.jobsBase + "?" + params : T.jobsBase;
       link.hidden = false;
     });
     panel.hidden = false;
@@ -574,15 +633,15 @@
     let hours = 25;
 
     function formatUsdMonthly(amount) {
-      return "$" + Math.round(amount).toLocaleString("en-US") + " USD/mes";
+      return "$" + Math.round(amount).toLocaleString("en-US") + T.usdPerMonth;
     }
 
     function localMonthly(usd) {
       const rate = Number(document.documentElement.dataset.fxRate || "");
       const currency = document.documentElement.dataset.fxCurrency || "";
       if (!Number.isFinite(rate) || rate <= 0 || !currency || currency === "USD") return "";
-      const locale = navigator.language || "es-MX";
-      return " (≈ " + formatLocalAmount(Math.round(usd * rate), currency, locale, 0) + "/mes)";
+      const locale = navigator.language || FALLBACK_LOCALE;
+      return " (≈ " + formatLocalAmount(Math.round(usd * rate), currency, locale, 0) + T.localPerMonth;
     }
 
     function applyHours(next, userPicked) {
@@ -671,8 +730,8 @@
       panel.hidden = ids.length === 0;
       if (panelCount) {
         panelCount.textContent = ids.length === 1
-          ? "1 rol marcado como postulado"
-          : ids.length + " roles marcados como postulados";
+          ? T.trackingOne
+          : T.trackingMany(ids.length);
       }
       if (panelList) {
         panelList.replaceChildren();
@@ -682,14 +741,14 @@
           const platform = card?.querySelector(".card-platform")?.textContent?.trim() || "";
           const item = document.createElement("li");
           const link = document.createElement("a");
-          link.href = "/empleos/" + id + "/";
+          link.href = T.jobsBase + id + "/";
           link.textContent = title + (platform ? " — " + platform : "");
-          item.append(link, " · " + formatShortDateEs(tracked[id]) + " ");
+          item.append(link, " · " + formatShortDate(tracked[id]) + " ");
           const remove = document.createElement("button");
           remove.type = "button";
           remove.className = "track-btn";
           remove.dataset.trackRole = id;
-          remove.textContent = "Quitar";
+          remove.textContent = T.trackingRemove;
           item.append(remove);
           panelList.append(item);
         }
@@ -750,27 +809,27 @@
       const hours = Number(hoursInput.value);
       // Misma fórmula que compute_monthly_potential() en el build.
       const monthly = Math.round(pay * hours * 4.33);
-      payValue.textContent = formatUsd(pay) + "/hora";
-      hoursValue.textContent = hours + " h/semana";
-      monthlyUsd.textContent = formatUsd(monthly) + "/mes";
+      payValue.textContent = formatUsd(pay) + T.calcPerHour;
+      hoursValue.textContent = hours + T.calcPerWeek;
+      monthlyUsd.textContent = formatUsd(monthly) + T.calcPerMonth;
 
       let localText = "";
       const code = currencySelect ? currencySelect.value : "USD";
       if (rates && code && code !== "USD") {
         const rate = Number(rates[code]);
         if (Number.isFinite(rate) && rate > 0) {
-          const locale = navigator.language || "es-MX";
-          localText = "(≈ " + formatLocalAmount(monthly * rate, code, locale, 0) + "/mes)";
+          const locale = navigator.language || FALLBACK_LOCALE;
+          localText = "(≈ " + formatLocalAmount(monthly * rate, code, locale, 0) + T.localPerMonth;
         }
       }
       monthlyLocal.textContent = localText;
 
       if (rolesLink) {
         const minimo = pay >= 40 ? 40 : pay >= 15 ? 15 : 0;
-        rolesLink.href = minimo ? "/empleos/?minimo=" + minimo : "/empleos/";
+        rolesLink.href = minimo ? T.jobsBase + "?minimo=" + minimo : T.jobsBase;
         rolesLink.textContent = minimo
-          ? "Ver roles desde $" + minimo + "/hora →"
-          : "Ver todos los roles →";
+          ? T.calcRolesFrom(minimo)
+          : T.calcRolesAll;
       }
     }
 
@@ -803,7 +862,7 @@
         term.hidden = !visible;
         if (visible) count++;
       }
-      if (counter) counter.textContent = "Mostrando " + count + " de " + total + " términos";
+      if (counter) counter.textContent = T.glossaryCounter(count, total);
       if (empty) empty.hidden = count > 0;
     }
     search.addEventListener("input", render);
@@ -826,8 +885,7 @@
   if (newsletter) {
     newsletter.addEventListener("submit", event => {
       event.preventDefault();
-      document.querySelector("#newsletter-status").textContent =
-        "Las alertas aún no están disponibles. Tu correo no se guardó.";
+      document.querySelector("#newsletter-status").textContent = T.newsletterUnavailable;
     });
     newsletter.querySelector("button").disabled = false;
   }
