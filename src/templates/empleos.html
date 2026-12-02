@@ -38,9 +38,20 @@
         <div class="chips-list" id="profile-chips"></div>
       </fieldset>
     </form>
+    <div class="hours-control" id="hours-control">
+      <p class="hours-control-label">HORAS POR SEMANA · PARA EL CÁLCULO MENSUAL</p>
+      <div class="chips-list" role="group" aria-label="Horas por semana">
+        <button type="button" class="chip" data-hours="10" aria-pressed="false">10 h</button>
+        <button type="button" class="chip" data-hours="20" aria-pressed="false">20 h</button>
+        <button type="button" class="chip chip--active" data-hours="25" aria-pressed="true">25 h</button>
+        <button type="button" class="chip" data-hours="40" aria-pressed="false">40 h</button>
+      </div>
+      <p class="hours-control-note">El total mensual de cada rol se recalcula con las horas que elijas.</p>
+    </div>
     <div id="roles-list" class="platform-groups">
       {{{ grouped_roles_html }}}
     </div>
+    {{{ ledger_total_html }}}
     <p class="empty-state" id="roles-empty" hidden>Ningún rol coincide con tus filtros. Cambia una opción o usa «Limpiar filtros» para ver todas las vacantes.</p>
   </div>
 </section>

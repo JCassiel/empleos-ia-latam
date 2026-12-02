@@ -1,12 +1,12 @@
 <!-- src/templates/index.html -->
 <section class="hero">
   <div class="container hero-inner">
-    {{{ hero_media_html }}}
     <div class="hero-content">
+      <p class="hero-kicker">EMPLEO DE IA · LATINOAMÉRICA</p>
       <h1 class="hero-title">{{ hero_title }}</h1>
       <p class="hero-subtitle">{{ hero_subtitle }}</p>
       <div class="hero-actions">
-        <a class="btn btn--accent btn--arrow" href="/empleos/?dificultad=sencilla">Empezar hoy</a>
+        <a class="btn btn--primary" href="/empleos/?dificultad=sencilla">Empezar hoy</a>
         <a class="btn btn--ghost" href="/empleos/">Ver cuánto paga tu área</a>
       </div>
     </div>
@@ -89,7 +89,7 @@
       </div>
       <a class="btn btn--secondary" href="/empleos/">Ver los {{ roles_count }} roles</a>
     </div>
-    <div class="cards-grid">
+    <div class="ledger ledger--standalone">
       {{{ featured_roles_html }}}
     </div>
   </div>
@@ -162,7 +162,7 @@
       </div>
       <a class="btn btn--secondary" href="/plataformas/">Ver las {{ platforms_count }} plataformas</a>
     </div>
-    <div class="cards-grid cards-grid--platforms">
+    <div class="ledger ledger--standalone">
       {{{ home_platforms_html }}}
     </div>
   </div>

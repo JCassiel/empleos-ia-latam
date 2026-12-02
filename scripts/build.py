@@ -141,6 +141,53 @@ def parse_pay_top(pay: str | None) -> float | None:
     return max(numbers)
 
 
+def parse_pay_low(pay: str | None) -> float | None:
+    """Extrae el mínimo numérico de una paga por hora (p. ej. '$85–110/hora' -> 85.0)."""
+    if not isinstance(pay, str) or not re.search(r"/\s*hora\b", pay, re.IGNORECASE):
+        return None
+    matches = NUMBER_RE.findall(pay)
+    if not matches:
+        return None
+    numbers = [float(m.replace(",", "")) for m in matches]
+    return min(numbers)
+
+
+# Tope de la escala de la barra de paga (v4 "La Nómina"): el máximo del
+# catálogo actual es $120/hora, así que la escala $0–$120 no se satura.
+PAY_SCALE_MAX = 120.0
+
+
+def pay_bar_html(pay_low: float | None, pay_top: float | None) -> str:
+    """Barra de paga en escala fija $0–$120/hora (v4 "La Nómina").
+
+    Un rango se dibuja como segmento; un valor único, como marcador.
+    Sin paga no hay barra: nunca se inventa un historial.
+    """
+    if pay_low is None or pay_top is None:
+        return ""
+    left = max(0.0, min(100.0, pay_low / PAY_SCALE_MAX * 100.0))
+    width = max(0.0, min(100.0 - left, (pay_top - pay_low) / PAY_SCALE_MAX * 100.0))
+    if pay_low == pay_top:
+        label = f"Tarifa de ${pay_top:g} USD por hora"
+    else:
+        label = f"Rango de paga de ${pay_low:g} a ${pay_top:g} USD por hora"
+    if width < 0.5:
+        mark = f'<span class="pay-bar-marker" style="left: {left:.2f}%"></span>'
+    else:
+        mark = (
+            f'<span class="pay-bar-fill" style="left: {left:.2f}%; '
+            f'width: {width:.2f}%"></span>'
+        )
+    return (
+        '<div class="pay-bar" role="img" '
+        f'aria-label="{html.escape(label, quote=True)}">'
+        '<div class="pay-bar-track">' + mark + "</div>"
+        '<div class="pay-bar-scale" aria-hidden="true">'
+        "<span>$0</span><span>$60</span><span>$120</span></div>"
+        "</div>"
+    )
+
+
 def format_currency(amount: float) -> str:
     if float(amount).is_integer():
         return f"${int(round(amount)):,}"
@@ -795,6 +842,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     pay = role.get("pay")
     pay_note = role.get("pay_note")
     pay_top = parse_pay_top(pay)
+    pay_low = parse_pay_low(pay)
     has_pay = bool(pay)
 
     if has_pay and pay_top is not None:
@@ -812,13 +860,22 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
         pay_note_html = f'<p class="role-pay-note">{html.escape(pay_note)}</p>'
 
     monthly_html = ""
-    monthly = compute_monthly_potential(pay_top, role.get("hours_per_week"))
+    # La proyección mensual siempre se calcula a unas horas concretas: las
+    # del rol si las publica, 25 h/semana si no. El slider de horas del
+    # recibo (main.js) recalcula estos dos valores en cliente.
+    hours = role.get("hours_per_week")
+    if hours is None:
+        hours = 25
+    monthly = compute_monthly_potential(pay_top, hours)
     if monthly is not None:
-        hours_val = role["hours_per_week"]
-        hours_str = str(int(hours_val)) if float(hours_val).is_integer() else str(hours_val)
+        hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+        # La unidad "N h/semana" va en un span nowrap: sin él, en las filas
+        # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
+        # al inicio de la siguiente.
         monthly_html = (
             f'<p class="role-monthly">'
-            f"Hasta <strong>{format_currency(monthly)} USD/mes</strong> aprox. · {html.escape(hours_str)} h/semana"
+            f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
+            f" aprox. · <span class=\"monthly-unit\"><span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
             f"</p>"
         )
 
@@ -865,6 +922,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "description": filter_data["description"],
             "pay_display": pay_display,
             "pay_class": pay_class,
+            "pay_bar_html": pay_bar_html(pay_low, pay_top),
             "pay_note_html": pay_note_html,
             "monthly_html": monthly_html,
             "difficulty": difficulty,
@@ -928,8 +986,13 @@ def build_filter_buttons(choices: list[tuple[str, str]]) -> str:
     buttons = []
     for value, label in choices:
         pressed = "false" if value else "true"
+        # El estado activo se expresa igual en todos los grupos: clase
+        # chip--active + aria-pressed="true" (como el botón "25 h" del
+        # control de horas). Antes los filtros solo llevaban el atributo y
+        # su activo se veía distinto al de los demás grupos.
+        active_class = " chip--active" if not value else ""
         buttons.append(
-            f'<button class="chip" type="button" value="{html.escape(value, quote=True)}" '
+            f'<button class="chip{active_class}" type="button" value="{html.escape(value, quote=True)}" '
             f'aria-pressed="{pressed}">{html.escape(label)}</button>'
         )
     return "\n".join(buttons)
@@ -1074,7 +1137,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                    f"a {format_currency(max(valid_pay_tops))} USD por hora.")
         top_stat = (
             '<div class="stat-item"><dt class="stat-label">paga máxima publicada</dt>'
-            f'<dd class="stat-value">{format_currency(max(valid_pay_tops))} USD/hora</dd></div>'
+            f'<dd class="stat-value stat-value--pay">{format_currency(max(valid_pay_tops))} USD/hora</dd></div>'
         )
     # Escapar "<" impide que los datos cierren el elemento script.
     catalog_json = json.dumps(
@@ -1202,18 +1265,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         for p in home_platforms
     )
 
-    hero_media_html = ""
-    if HERO_FILE.is_file():
-        hero_media_html = (
-            '<div class="hero-media">'
-            '<img src="/hero.webp" alt="" width="2240" height="1120" decoding="async">'
-            "</div>"
-        )
-
+    # v4 "La Nómina": sin imagen de stock en el héroe (lista de veto).
+    # El héroe es el dato: título + cifras del catálogo.
     index_content = render_template(
         index_tpl,
         {
-            "hero_media_html": hero_media_html,
             "roles_count": str(len(open_roles)),
             "platforms_count": str(len(active_platforms)),
             "top_stat_html": top_stat,
@@ -1263,7 +1319,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f"    </div>\n"
             f'    <a class="link-subtle" href="/plataformas/{html.escape(platform["id"], quote=True)}">Ver plataforma</a>\n'
             f"  </div>\n"
-            f'  <div class="cards-grid">\n'
+            f'  <div class="ledger">\n'
             f"    {cards_html}\n"
             f"  </div>\n"
             f"</section>"
@@ -1271,6 +1327,27 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     role_platforms = sorted({r["platform"] for r in open_roles}, key=str.casefold)
     role_types = sorted({r["type"] for r in open_roles}, key=str.casefold)
+
+    # TOTAL ESTIMADO inicial (v4 "La Nómina"): suma del mensual de todos los
+    # roles abiertos a sus horas publicadas (25 h/semana si no las publican).
+    # main.js lo recalcula cuando cambian las horas o los filtros.
+    ledger_total_usd = sum(
+        compute_monthly_potential(
+            parse_pay_top(r.get("pay")),
+            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
+        )
+        or 0
+        for r in open_roles
+    )
+    ledger_total_html = (
+        '<p class="ledger-total" id="ledger-total" aria-live="polite">'
+        "TOTAL ESTIMADO · "
+        f'<strong class="ledger-total-value">{format_currency(ledger_total_usd)} USD/mes</strong>'
+        '<span class="ledger-total-local"></span>'
+        ' <span class="ledger-total-note">· a <span class="ledger-total-unit"><span class="ledger-total-hours">25</span>'
+        " h/semana</span> · roles visibles</span>"
+        "</p>"
+    )
 
     empleos_content = render_template(
         empleos_tpl,
@@ -1285,6 +1362,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ]),
             "type_buttons_html": build_filter_buttons([("", "Todos")] + [(t, t) for t in role_types]),
             "grouped_roles_html": "\n".join(grouped_sections),
+            "ledger_total_html": ledger_total_html,
         },
     )
     pages["empleos/index.html"] = render_page(
@@ -1347,7 +1425,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         if p_roles:
             p_roles_html = (
-                '<div class="cards-grid">\n'
+                '<div class="ledger ledger--standalone">\n'
                 + "\n".join(render_role_card(role_card_tpl, r, platform) for r in p_roles)
                 + "\n</div>"
             )

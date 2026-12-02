@@ -257,6 +257,11 @@
     const rate = Number(data.rates[currency]);
     if (!Number.isFinite(rate) || rate <= 0) return;
 
+    // El slider de horas reutiliza este tipo de cambio para recalcular
+    // los equivalentes locales cuando cambian las horas o los filtros.
+    document.documentElement.dataset.fxRate = String(rate);
+    document.documentElement.dataset.fxCurrency = currency;
+
     const locale = navigator.language || "es-MX";
     let convertedCount = 0;
 
@@ -395,6 +400,11 @@
         for (const button of group.querySelectorAll("button")) {
           const pressed = button.value ? selected.includes(button.value) : selected.length === 0;
           button.setAttribute("aria-pressed", String(pressed));
+          // La clase visual va en consonancia con aria-pressed (mismo
+          // patrón que el slider de horas): sin esto, tras "Limpiar
+          // filtros" los chips antes seleccionados conservaban el fondo
+          // de activo aunque ya no estaban aplicados.
+          button.classList.toggle("chip--active", pressed);
         }
       }
       // Conservar el foco de teclado cuando se edita otra preferencia.
@@ -414,6 +424,7 @@
       }
       profile.hidden = !profileChips.childElementCount;
       if (focusedKey) (profileChips.firstElementChild || search).focus();
+      document.dispatchEvent(new CustomEvent("ledger-filters-changed"));
     }
 
     function update() {
@@ -499,10 +510,73 @@
     panel.hidden = false;
   }
 
+  // v4 "La Nómina": el slider de horas recalcula el mensual de cada rol
+  // (USD y equivalente local) y el TOTAL ESTIMADO de los roles visibles.
+  function initHoursSlider() {
+    const control = document.querySelector("#hours-control");
+    const totalEl = document.querySelector("#ledger-total");
+    if (!control) return;
+    const buttons = Array.from(control.querySelectorAll("[data-hours]"));
+    if (!buttons.length) return;
+    let hours = 25;
+
+    function formatUsdMonthly(amount) {
+      return "$" + Math.round(amount).toLocaleString("en-US") + " USD/mes";
+    }
+
+    function localMonthly(usd) {
+      const rate = Number(document.documentElement.dataset.fxRate || "");
+      const currency = document.documentElement.dataset.fxCurrency || "";
+      if (!Number.isFinite(rate) || rate <= 0 || !currency || currency === "USD") return "";
+      const locale = navigator.language || "es-MX";
+      return " (≈ " + formatLocalAmount(Math.round(usd * rate), currency, locale, 0) + "/mes)";
+    }
+
+    function applyHours(next) {
+      hours = next;
+      for (const button of buttons) {
+        const active = Number(button.dataset.hours) === hours;
+        button.setAttribute("aria-pressed", String(active));
+        button.classList.toggle("chip--active", active);
+      }
+      let total = 0;
+      for (const card of document.querySelectorAll(".role-card")) {
+        const payTop = Number(card.dataset.payTop);
+        if (!card.dataset.payTop || !Number.isFinite(payTop) || payTop <= 0) continue;
+        const monthly = Math.round(payTop * hours * 4.33);
+        card.dataset.monthlyUsd = String(monthly);
+        const valueEl = card.querySelector(".monthly-value");
+        if (valueEl) valueEl.textContent = formatUsdMonthly(monthly);
+        const hoursEl = card.querySelector(".monthly-hours");
+        if (hoursEl) hoursEl.textContent = String(hours);
+        const localEl = card.querySelector(".role-monthly-local");
+        if (localEl) localEl.textContent = localMonthly(monthly);
+        if (!card.hidden) total += monthly;
+      }
+      if (totalEl) {
+        const totalValue = totalEl.querySelector(".ledger-total-value");
+        if (totalValue) totalValue.textContent = formatUsdMonthly(total);
+        const totalLocal = totalEl.querySelector(".ledger-total-local");
+        if (totalLocal) totalLocal.textContent = localMonthly(total);
+        const totalHours = totalEl.querySelector(".ledger-total-hours");
+        if (totalHours) totalHours.textContent = String(hours);
+      }
+    }
+
+    control.addEventListener("click", event => {
+      const button = event.target.closest("[data-hours]");
+      if (!button) return;
+      applyHours(Number(button.dataset.hours));
+    });
+    document.addEventListener("ledger-filters-changed", () => applyHours(hours));
+    applyHours(hours);
+  }
+
   initLocalCurrency();
 
   const catalog = document.querySelector("#roles-filters");
   if (catalog) initCatalog(catalog);
+  initHoursSlider();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);
   const newsletter = document.querySelector("#newsletter-form");

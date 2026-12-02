@@ -363,7 +363,7 @@ def test_render_role_card_usa_referral_del_rol():
     role = _card_role(referral_url="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc")
     html_out = B.render_role_card(ROLE_CARD_TPL, role, _card_platform())
     assert (
-        'class="btn btn--primary" href="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"'
+        'class="btn btn--accent" href="https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"'
         in html_out
     )
 
@@ -371,14 +371,14 @@ def test_render_role_card_usa_referral_del_rol():
 def test_render_role_card_sin_referral_del_rol_usa_referral_de_plataforma():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
     assert (
-        'class="btn btn--primary" href="https://refer.micro1.ai/referral/jobs?referralCode=general"'
+        'class="btn btn--accent" href="https://refer.micro1.ai/referral/jobs?referralCode=general"'
         in html_out
     )
 
 
 def test_render_role_card_sin_referrales_usa_url_del_rol():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform(referral_url=None))
-    assert 'class="btn btn--primary" href="https://example.com/jobs/spanish"' in html_out
+    assert 'class="btn btn--accent" href="https://example.com/jobs/spanish"' in html_out
 
 
 def test_jsonschema_acepta_referral_url_en_rol_y_rechaza_no_https():
@@ -405,3 +405,117 @@ def test_validate_roles_rechaza_referral_url_mala_y_acepta_buena():
     ok = copy.deepcopy(roles)
     ok[0]["referral_url"] = "https://refer.micro1.ai/referral/jobs/spanish?referralCode=abc"
     assert B.validate_roles(ok, platform_ids) == []
+
+
+# --- v4 "La Nómina": barra de paga, mensual con spans y recibo ---
+
+
+def test_parse_pay_low_rango_y_simple():
+    assert B.parse_pay_low("$85–110/hora") == 85.0
+    assert B.parse_pay_low("$35/hora") == 35.0
+    assert B.parse_pay_low("$9–$10/hora") == 9.0
+
+
+def test_parse_pay_low_sin_paga_por_hora():
+    assert B.parse_pay_low(None) is None
+    assert B.parse_pay_low("No publicada") is None
+    assert B.parse_pay_low("$54/task") is None
+
+
+def test_pay_bar_html_rango_es_segmento_en_escala_120():
+    out = B.pay_bar_html(85.0, 110.0)
+    assert 'class="pay-bar"' in out
+    assert "left: 70.83%" in out
+    assert "width: 20.83%" in out
+    assert "Rango de paga de $85 a $110 USD por hora" in out
+
+
+def test_pay_bar_html_valor_unico_es_marcador():
+    out = B.pay_bar_html(120.0, 120.0)
+    assert 'class="pay-bar-marker"' in out
+    assert "left: 100.00%" in out
+    assert "Tarifa de $120 USD por hora" in out
+
+
+def test_pay_bar_html_sin_paga_es_vacia():
+    assert B.pay_bar_html(None, None) == ""
+
+
+def test_render_platform_logo_sin_archivo_usa_iniciales():
+    # Rise Data Labs no tiene archivo de logo: el fallback es una baldosa
+    # oscura con las iniciales, visible y legible (nunca un hueco vacío).
+    out = B.render_platform_logo("rise-data-labs", "Rise Data Labs")
+    assert 'class="platform-logo platform-logo--fallback"' in out
+    assert ">RD<" in out
+
+
+def test_render_role_card_lleva_barra_y_mensual_con_spans():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
+    # $16–45/hora en escala $0–$120: izquierda 13.33 %, ancho 24.17 %.
+    assert 'class="pay-bar"' in html_out
+    assert "left: 13.33%" in html_out
+    assert "width: 24.17%" in html_out
+    # 45 USD/hora x 20 h/semana = $3,897 USD/mes, con spans para el slider.
+    assert '<strong class="monthly-value">$3,897 USD/mes</strong>' in html_out
+    assert '<span class="monthly-hours">20</span> h/semana' in html_out
+    # La unidad "20 h/semana" va envuelta en .monthly-unit (nowrap): sin
+    # ella se partía entre líneas ("· 20" / "h/semana").
+    assert '<span class="monthly-unit"><span class="monthly-hours">20</span> h/semana</span>' in html_out
+    # El botón de aplicar es azul: en v4 el azul es solo para aplicar.
+    assert 'class="btn btn--accent"' in html_out
+    # La fecha de verificación va en verde.
+    assert 'class="role-verified"' in html_out
+
+
+def test_render_role_card_sin_horas_proyecta_a_25():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(hours_per_week=None), _card_platform())
+    # 45 USD/hora x 25 h/semana = $4,871 USD/mes.
+    assert '<strong class="monthly-value">$4,871 USD/mes</strong>' in html_out
+    assert '<span class="monthly-hours">25</span> h/semana' in html_out
+
+
+def test_render_role_card_sin_paga_no_lleva_barra_ni_mensual():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(pay=None), _card_platform())
+    assert "Paga no publicada" in html_out
+    assert 'class="pay-bar"' not in html_out
+    assert 'class="role-monthly"' not in html_out
+
+
+def test_filter_buttons_activo_lleva_clase_y_atributo():
+    # El estado activo se expresa igual en todos los grupos: clase
+    # chip--active + aria-pressed="true", como el botón "25 h".
+    out = B.build_filter_buttons([("", "Todas"), ("mercor", "Mercor")])
+    assert '<button class="chip chip--active" type="button" value="" aria-pressed="true">Todas</button>' in out
+    assert '<button class="chip" type="button" value="mercor" aria-pressed="false">Mercor</button>' in out
+
+
+def test_build_v4_recibo_completo(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    html_files = list(out.rglob("*.html"))
+    assert len(html_files) == 44
+
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "hero.webp" not in home
+    assert "EMPLEO DE IA · LATINOAMÉRICA" in home
+    assert "stat-value--pay" in home
+    assert "application/ld+json" in home
+
+    empleos = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    roles = load("roles.json")
+    con_paga = sum(1 for r in roles if B.parse_pay_top(r.get("pay")) is not None)
+    assert empleos.count('class="pay-bar"') == con_paga
+    assert "application/ld+json" in empleos
+    assert 'id="hours-control"' in empleos
+    assert 'data-hours="40"' in empleos
+    # TOTAL ESTIMADO: suma del mensual de todos los roles abiertos.
+    esperado = sum(
+        B.compute_monthly_potential(
+            B.parse_pay_top(r.get("pay")),
+            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
+        )
+        or 0
+        for r in roles
+    )
+    assert "TOTAL ESTIMADO" in empleos
+    assert f"{B.format_currency(esperado)} USD/mes" in empleos
