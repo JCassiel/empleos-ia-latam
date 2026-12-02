@@ -1,0 +1,50 @@
+<!-- src/templates/plataforma.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/platforms/">Platforms</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ name }}</span>
+    </nav>
+
+    <div class="platform-detail-hero">
+      <div class="platform-detail-id">
+        {{{ logo_html }}}
+        <div>
+          <div class="platform-detail-title-row">
+            <h1 class="page-title">{{ name }}</h1>
+            <span class="{{ eligibility_class }}">{{ eligibility_label }}</span>
+          </div>
+          <p class="platform-detail-pay">{{ pay_range }}</p>
+          <p class="page-subtitle">{{ focus }}</p>
+        </div>
+      </div>
+
+      <div class="platform-detail-actions">
+        <a class="btn btn--accent" href="{{ target_url }}" target="_blank" rel="noopener">Apply at {{ name }}</a>
+        <a class="btn btn--ghost" href="{{ website_url }}" target="_blank" rel="noopener">Official site</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-roles-plataforma">
+  <div class="container">
+    {{{ notes_html }}}
+
+    <div class="section-header">
+      <h2 class="section-title" id="titulo-roles-plataforma">Open roles at {{ name }}</h2>
+      <p class="section-meta">{{ roles_count }} roles listed</p>
+    </div>
+
+    {{{ roles_html }}}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-confiable">
+  <div class="container">
+    {{{ trust_html }}}
+  </div>
+</section>

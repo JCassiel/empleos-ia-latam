@@ -827,7 +827,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 79  # índice + /empleos/ (1 + 12 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /areas/ + 7 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 118  # índice + /empleos/ (1 + 12 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /areas/ + 7 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 12 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 39) + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -865,7 +865,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 74  # 79 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú)
+    assert sitemap.count("<url>") == 113  # 118 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 39 /en/ sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1147,3 +1147,147 @@ def test_build_v5_css_generado_es_oscuro(tmp_path):
     assert "--lime: #c8f542" in css
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'content="#0e1513"' in home
+
+
+# --- Versión en inglés (Fase 1, P2-4) ---
+
+
+def _open_roles_and_platforms():
+    roles = load("roles.json")
+    platforms = load("platforms.json")
+    active = [p for p in platforms if p["status"] == "active" and p.get("mexico_eligible") is not False]
+    active_ids = {p["id"] for p in active}
+    open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids]
+    return open_roles, active
+
+
+def test_en_todos_los_roles_y_plataformas_listos():
+    open_roles, active = _open_roles_and_platforms()
+    assert open_roles and active
+    for role in open_roles:
+        assert B.is_en_ready_role(role), role["id"]
+    for platform in active:
+        assert B.is_en_ready_platform(platform), platform["id"]
+    for term in load("glossary.json"):
+        assert term.get("term_en") and term.get("definition_en") and term.get("example_en"), term["id"]
+
+
+def test_pay_to_en():
+    assert B.pay_to_en("$30/hora") == "$30/hr"
+    assert B.pay_to_en("$45–$160/hora") == "$45–$160/hr"
+    assert B.pay_to_en("$54/tarea") == "$54/tarea"
+    assert B.pay_to_en(None) is None
+
+
+def test_format_date_en():
+    assert B.format_date_en("2026-12-02") == "December 2, 2026"
+
+
+def test_freshness_label_en():
+    role = {"first_seen": "2026-12-01", "last_verified": "2026-12-02"}
+    _, label = B.freshness_label(role, today=_date(2026, 12, 2), lang="en")
+    assert label == "Verified today (December 2, 2026)"
+
+
+def test_build_faq_jsonld_en_cinco_preguntas():
+    block = B.build_faq_jsonld("Posted rates range from $6 USD to $160 USD per hour.", "en")
+    assert "What are AI training jobs?" in block
+    assert "How do I apply?" in block
+    assert "¿Qué son" not in block
+
+
+def test_en_paginas_existen_con_hreflang(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    open_roles, active = _open_roles_and_platforms()
+    en_home = (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert '<html lang="en">' in en_home
+    assert 'og:locale" content="en_US"' in en_home
+    assert 'hreflang="es" href="https://trabajaia.com/"' in en_home
+    assert 'hreflang="en" href="https://trabajaia.com/en/"' in en_home
+    assert 'hreflang="x-default" href="https://trabajaia.com/"' in en_home
+    assert "AI training jobs for Latin America" in en_home
+    assert "highest posted pay" in en_home
+    for role in open_roles:
+        page = (out / "en" / "jobs" / role["id"] / "index.html").read_text(encoding="utf-8")
+        assert f'hreflang="en" href="https://trabajaia.com/en/jobs/{role["id"]}/"' in page
+    for platform in active:
+        assert (out / "en" / "platforms" / f"{platform['id']}.html").is_file()
+    assert (out / "en" / "calculator" / "index.html").is_file()
+    assert (out / "en" / "glossary" / "index.html").is_file()
+    es_home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'hreflang="en" href="https://trabajaia.com/en/"' in es_home
+    assert 'href="/en/"' in es_home  # cambio de idioma en la cabecera
+
+
+def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "en" / "jobs" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    roles = load("roles.json")
+    role = next(r for r in roles if r["id"] == "rubrics-expert-generalist-mercor")
+    assert role["summary_en"] in page
+    assert role["summary"] not in page
+    assert "Apply at Mercor" in page
+    assert '<p class="platform-detail-pay">Up to $110 USD/hr</p>' in page
+    assert "USD/mo" in page
+    # La única "USD/hora" admisible en una página EN es el título de una
+    # guía en español enlazada (Fase 2 pendiente): antes de esa sección,
+    # todo es inglés.
+    head, _, _ = page.partition('<h2 id="titulo-guias">')
+    assert "USD/hora" not in head
+    assert "USD/mes" not in head
+    assert "6b1f8df6-9521-4b9c-a742-4ca42c8847c1" in page  # referido de Mercor
+    assert "What to expect in the assessment" in page
+    assert "(in Spanish)" in page
+
+
+def test_en_pagina_de_plataforma_lleva_referido_y_confianza(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
+    assert "Is Mercor trustworthy?" in page
+    assert "Accepts Mexico" in page
+    assert "$40–150 USD/hr" in page
+    assert "6b1f8df6-9521-4b9c-a742-4ca42c8847c1" in page
+    assert "(in Spanish)" in page  # la guía anti-estafa es en español
+
+
+def test_en_glosario_usa_term_en_y_solo_roles(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "en" / "glossary" / "index.html").read_text(encoding="utf-8")
+    assert "Rubric" in page
+    assert '<span class="glossary-term-es">Rúbrica</span>' in page
+    assert "Example:" in page
+    assert "Ejemplo:" not in page
+    assert "Guía:" not in page
+    assert 'href="/en/jobs/#rol-' in page
+    assert "Showing 15 of 15 terms" in page
+
+
+def test_en_calculadora_enlaces_y_unidades(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/en/jobs/' in page
+    assert 'href="/en/platforms/' in page
+    assert "USD/hr" in page
+    assert "USD/mo" in page
+    assert "USD/hora" not in page
+    assert "USD/mes" not in page
+    assert "Pay calculator" in page
+
+
+def test_en_sitemap_incluye_en(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/en/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/jobs/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/platforms/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/calculator/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/glossary/</loc>" in sitemap
+    open_roles, _ = _open_roles_and_platforms()
+    for role in open_roles:
+        assert f"/en/jobs/{role['id']}/" in sitemap

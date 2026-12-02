@@ -1,0 +1,22 @@
+<!-- src/templates/plataformas.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Platform directory</h1>
+    <p class="page-subtitle">
+      {{ platforms_count }} AI training and evaluation platforms with information on rates, requirements, and eligibility from Mexico.
+    </p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-directorio">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="titulo-directorio" class="section-title">All active platforms</h2>
+      <p class="section-meta">{{ roles_count }} open roles listed today</p>
+    </div>
+
+    <div class="ledger ledger--standalone">
+      {{{ platform_cards_html }}}
+    </div>
+  </div>
+</section>

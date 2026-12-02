@@ -1,0 +1,32 @@
+<!-- src/templates/partials/platform_card.html — v4 "La Nómina": la
+     plataforma también es una fila del libro mayor. Se conservan
+     .platform-pay (FX en main.js), .platform-role-count y las clases de
+     botón que usan las plantillas. El botón de aplicar es azul
+     (btn--accent): el azul es solo para aplicar. -->
+<article class="card platform-card" id="plataforma-{{ id }}">
+  <div class="ledger-row">
+    <div class="ledger-main">
+      <div class="ledger-top">
+        <a class="card-platform-link" href="{{ detail_url }}">
+          {{{ logo_html }}}
+          <h3 class="card-title">{{ name }}</h3>
+        </a>
+        <span class="{{ eligibility_class }}">{{ eligibility_label }}</span>
+      </div>
+      <p class="platform-focus">{{ focus }}</p>
+      {{{ notes_html }}}
+    </div>
+
+    <div class="ledger-pay">
+      <p class="platform-pay">{{ pay_range }}</p>
+      <p class="platform-role-count">{{ roles_badge }}</p>
+    </div>
+
+    <div class="ledger-action">
+      <div class="card-footer-actions">
+        <a class="btn btn--secondary btn--sm" href="{{ detail_url }}" aria-label="Details for {{ name }}">Details</a>
+        <a class="btn btn--accent btn--sm" href="{{ target_url }}" aria-label="Apply at {{ name }}" target="_blank" rel="noopener">Apply</a>
+      </div>
+    </div>
+  </div>
+</article>

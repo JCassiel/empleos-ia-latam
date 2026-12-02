@@ -1,18 +1,18 @@
 <!-- src/templates/partials/header.html -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/">
+    <a class="brand" href="{{ brand_href }}">
       <span class="brand-mark" aria-hidden="true">IA</span>
       <span class="brand-name">{{ site_name }}</span>
     </a>
-    <nav class="site-nav" aria-label="Navegación principal">
-      <a class="{{ nav_inicio_class }}"{{{ inicio_current }}} href="/">Inicio</a>
-      <a class="{{ nav_empleos_class }}"{{{ empleos_current }}} href="/empleos/">Empleos</a>
-      <a class="{{ nav_plataformas_class }}"{{{ plataformas_current }}} href="/plataformas/">Plataformas</a>
-      <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="/guias/">Guías</a>
-      <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="/calculadora/">Calculadora</a>
-      <a class="{{ nav_glosario_class }}"{{{ glosario_current }}} href="/glosario/">Glosario</a>
-
+    <nav class="site-nav" aria-label="{{ nav_aria_label }}">
+      <a class="{{ nav_inicio_class }}"{{{ inicio_current }}} href="{{ nav_inicio_href }}">{{ nav_inicio_label }}</a>
+      <a class="{{ nav_empleos_class }}"{{{ empleos_current }}} href="{{ nav_empleos_href }}">{{ nav_empleos_label }}</a>
+      <a class="{{ nav_plataformas_class }}"{{{ plataformas_current }}} href="{{ nav_plataformas_href }}">{{ nav_plataformas_label }}</a>
+      <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="{{ nav_guias_href }}">{{ nav_guias_label }}</a>
+      <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="{{ nav_calculadora_href }}">{{ nav_calculadora_label }}</a>
+      <a class="{{ nav_glosario_class }}"{{{ glosario_current }}} href="{{ nav_glosario_href }}">{{ nav_glosario_label }}</a>
+      {{{ lang_switch_html }}}
     </nav>
   </div>
 </header>

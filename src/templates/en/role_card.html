@@ -1,0 +1,59 @@
+<!-- src/templates/partials/role_card.html — v4 "La Nómina": el rol es una
+     fila de libro mayor: título | barra de paga + total mensual | aplicar.
+     Se conservan la clase .role-card, los data-* de filtros/FX y el botón
+     .btn.btn--primary que fijan los tests y main.js. -->
+<article
+  class="card role-card"
+  id="rol-{{ id }}"
+  data-platform="{{ platform }}"
+  data-difficulty="{{ difficulty }}"
+  data-type="{{ type }}"
+  data-has-pay="{{ has_pay }}"
+  data-pay-top="{{ pay_top }}"
+  data-first-seen="{{ first_seen }}"
+  data-monthly-usd="{{ monthly_usd }}"
+  data-description="{{ description }}"
+  data-search="{{ search_blob }}"
+>
+  <div class="ledger-row">
+    <div class="ledger-main">
+      <div class="ledger-top">
+        <a class="card-platform-link" href="{{ platform_url }}">
+          {{{ logo_html }}}
+          <span class="card-platform">{{ platform }}</span>
+        </a>
+        <span class="{{ difficulty_class }}">{{ difficulty_label }}</span>
+      </div>
+
+      <h3 class="card-title"><a href="/en/jobs/{{ id }}/">{{ title }}</a></h3>
+      <p class="card-summary">{{ summary }}</p>
+
+      <ul class="card-tags" aria-label="Role details">
+        {{{ no_exp_tag_html }}}
+        <li class="tag"><a href="{{ type_url }}">{{ type }}</a></li>
+        <li class="tag">{{ location }}</li>
+      </ul>
+
+      <p class="card-date">
+        <span class="role-verified"><time datetime="{{ date_iso }}">{{ date_label }}</time></span>
+        {{{ closes_html }}}
+      </p>
+    </div>
+
+    <div class="ledger-pay">
+      <div class="role-pay-block">
+        <p class="{{ pay_class }}">{{ pay_display }}</p>
+        {{{ pay_bar_html }}}
+        {{{ monthly_html }}}
+        {{{ pay_note_html }}}
+      </div>
+    </div>
+
+    <div class="ledger-action">
+      <a class="btn btn--accent" href="{{ url }}" target="_blank" rel="noopener">Apply</a>
+      <a class="link-subtle" href="{{ share_url }}" target="_blank" rel="noopener">Share on WhatsApp</a>
+      <button type="button" class="track-btn" data-track-role="{{ id }}" data-label-off="I applied" data-label-on="✓ Applied" aria-pressed="false">I applied</button>
+    </div>
+  </div>
+  {{{ jsonld_html }}}
+</article>

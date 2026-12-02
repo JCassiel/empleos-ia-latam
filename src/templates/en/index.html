@@ -1,0 +1,228 @@
+<!-- src/templates/index.html -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="hero-kicker">AI JOBS · LATIN AMERICA</p>
+      <h1 class="hero-title">{{ hero_title }}</h1>
+      <p class="hero-subtitle">{{ hero_subtitle }}</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="/en/jobs/?dificultad=sencilla">Start today</a>
+        <a class="btn btn--ghost" href="/en/jobs/">See what your field pays</a>
+      </div>
+    </div>
+    <dl class="hero-stats" aria-label="Resumen del catálogo">
+      <div class="stat-item"><dt class="stat-label">open roles</dt><dd class="stat-value">{{ roles_count }}</dd></div>
+      <div class="stat-item"><dt class="stat-label">active platforms</dt><dd class="stat-value">{{ platforms_count }}</dd></div>
+      {{{ top_stat_html }}}
+    </dl>
+  </div>
+</section>
+
+<section class="section section--entry" aria-labelledby="titulo-sin-experiencia">
+  <div class="container">
+    <div class="entry-banner">
+      <div class="entry-banner-text">
+        <h2 id="titulo-sin-experiencia" class="section-title">Start with no experience</h2>
+        <p class="entry-copy">
+          If you read carefully and write clearly, start by evaluating answers in Spanish. Each vacancy states what the platform asks for and whether it publishes its rate.
+        </p>
+      </div>
+      <div class="entry-banner-action">
+        <a class="btn btn--primary" href="/en/jobs/?dificultad=sencilla">See easy roles</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-pasos">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="titulo-pasos" class="section-title">Struggling to find work? Here's how to start</h2>
+    </div>
+    <ol class="steps-grid">
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">1</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
+          <p class="step-when">Today</p>
+          <h3 class="step-title">Create your account</h3>
+          <p class="step-text">Sign up for free on the platforms that interest you.</p>
+        </div>
+      </li>
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">2</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 1.5 1.5L7 4m-4 9 1.5 1.5L7 11m-4 9 1.5 1.5L7 18M11 6h10M11 13h10M11 20h10"/></svg>
+          <p class="step-when">Next</p>
+          <h3 class="step-title">Pick several roles</h3>
+          <p class="step-text">Look for projects that match what you can do. You can apply to more than one.</p>
+        </div>
+      </li>
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">3</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"/></svg>
+          <p class="step-when">Before applying</p>
+          <h3 class="step-title">Prepare your profile</h3>
+          <p class="step-text">Read the requirements and tailor your profile to each vacancy before you apply.</p>
+        </div>
+      </li>
+      <li class="step-card">
+        <span class="step-number" aria-hidden="true">4</span>
+        <div class="step-content">
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg>
+          <p class="step-when">After the project</p>
+          <h3 class="step-title">Get paid</h3>
+          <p class="step-text">The platform pays you directly for the work you complete.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-destacados">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-destacados" class="section-title">Featured roles</h2>
+        <p class="section-meta">The 6 highest-paying posted projects, all eligible from Mexico</p>
+      </div>
+      <a class="btn btn--secondary" href="/en/jobs/">See all {{ roles_count }} roles</a>
+    </div>
+    <div class="ledger ledger--standalone">
+      {{{ featured_roles_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section recommend-section" aria-labelledby="titulo-recomendador">
+  <div class="container recommend-layout">
+    <div class="recommend-intro">
+      <h2 id="titulo-recomendador" class="section-title">Which role suits you?</h2>
+      <p>Choose your experience, your field, and the pay you want to find vacancies that fit you.</p>
+      <noscript><a href="/en/jobs/">Browse the open roles</a></noscript>
+    </div>
+    <div id="recommender" class="recommend-panel" hidden>
+      <div class="recommend-questions">
+        <fieldset data-question="experiencia" class="choice-group">
+          <legend>What experience do you have?</legend>
+          <div class="chips-list">
+            <button type="button" class="chip" value="inicio" aria-pressed="false">No experience</button>
+            <button type="button" class="chip" value="intermedia" aria-pressed="false">Some experience</button>
+            <button type="button" class="chip" value="experta" aria-pressed="false">I'm an expert</button>
+          </div>
+        </fieldset>
+        <fieldset data-question="area" class="choice-group">
+          <legend>What are you good at?</legend>
+          <div class="chips-list">
+            <button type="button" class="chip" value="espanol" aria-pressed="false">Spanish</button>
+            <button type="button" class="chip" value="finanzas" aria-pressed="false">Finance and accounting</button>
+            <button type="button" class="chip" value="datos" aria-pressed="false">Data and evaluation</button>
+            <button type="button" class="chip" value="todo" aria-pressed="false">A bit of everything</button>
+          </div>
+        </fieldset>
+        <fieldset data-question="minimo" class="choice-group">
+          <legend>What pay are you looking for?</legend>
+          <div class="chips-list">
+            <button type="button" class="chip" value="0" aria-pressed="false">Any</button>
+            <button type="button" class="chip" value="15" aria-pressed="false">From $15 USD/hr</button>
+            <button type="button" class="chip" value="40" aria-pressed="false">From $40 USD/hr</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="recommend-result">
+        <div aria-live="polite" aria-atomic="true">
+          <strong id="recommend-count">Choose one answer per question</strong>
+          <p id="recommend-note"></p>
+        </div>
+        <a id="recommend-link" class="btn btn--primary" href="/en/jobs/" hidden>See my recommended roles</a>
+      </div>
+    </div>
+    <script type="application/json" id="roles-data">{{{ catalog_json }}}</script>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-categorias">
+  <div class="container">
+    <div class="section-header">
+      <h2 id="titulo-categorias" class="section-title">Browse by type of work</h2>
+    </div>
+    <div class="chips-list">
+      {{{ category_chips_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-plataformas-home">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-plataformas-home" class="section-title">Platform directory</h2>
+        <p class="section-meta">Pay, focus, and requirements of the verified platforms</p>
+      </div>
+      <a class="btn btn--secondary" href="/en/platforms/">See all {{ platforms_count }} platforms</a>
+    </div>
+    <div class="ledger ledger--standalone">
+      {{{ home_platforms_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-faq">
+  <div class="container">
+    <h2 id="titulo-faq" class="section-title">Preguntas frecuentes</h2>
+    <div class="faq-list">
+      <article class="faq-item">
+        <h3>What are AI training jobs?</h3>
+        <p>They are projects to teach and test AI models. You can rate or rewrite answers, annotate text, images, or audio, write instructions, or contribute specialized reviews.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How much do they pay?</h3>
+        <p>{{ faq_pay }} Pay depends on the project and the platform. The posted maximum doesn't guarantee income.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Can I get one with no experience?</h3>
+        <p>Yes. Several roles ask you to read carefully and write clearly. Almost every platform puts an assessment before paid work.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Are they remote?</h3>
+        <p>Almost all are remote and on your own schedule. Every role on this site is eligible from Mexico.</p>
+      </article>
+      <article class="faq-item">
+        <h3>How do I apply?</h3>
+        <p>Each role links to its platform's page, where you apply and where you get paid. Applying is free.</p>
+      </article>
+    </div>
+    <p class="monetization-box">{{ monetization_note }}</p>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container cta-banner-inner">
+    <p class="cta-banner-text">
+      Find your first role or take the next step in your specialty.
+    </p>
+    <div class="cta-banner-actions">
+      <a class="btn btn--accent" href="/en/jobs/">See all roles</a>
+      <a class="btn btn--ghost" href="/en/platforms/">Browse platforms</a>
+    </div>
+  </div>
+</section>
+
+<section class="section newsletter" aria-labelledby="titulo-newsletter">
+  <div class="container newsletter-inner">
+    <div>
+      <h2 class="section-title" id="titulo-newsletter">Tell me when there's a role for me</h2>
+      <p>Free. We only write when a vacancy opens that fits your profile. No spam.</p>
+    </div>
+    <!-- TODO: conectar el backend del newsletter (Formspree o Worker) -->
+    <form action="#" id="newsletter-form" aria-labelledby="titulo-newsletter">
+      <label for="newsletter-email">Your email address</label>
+      <div class="email-row">
+        <input type="email" id="newsletter-email" autocomplete="email" placeholder="you@email.com" required>
+        <button class="btn btn--primary" type="submit" disabled>Notify me</button>
+      </div>
+      <p class="form-note" id="newsletter-status" role="status">Soon you'll be able to receive alerts.</p>
+    </form>
+  </div>
+</section>

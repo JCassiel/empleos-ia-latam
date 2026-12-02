@@ -1,0 +1,31 @@
+<!-- src/templates/glosario.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Glossary of AI training terms</h1>
+    <p class="page-subtitle">The terms you'll see in vacancies — RLHF, rubric, red teaming, SME — explained in plain English, with an example from a real role. No unnecessary jargon: if a definition needs more than three lines, that term deserves a guide, not a glossary entry.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="titulo-glosario">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-glosario" class="section-title">All terms</h2>
+        <p class="section-meta" id="glossary-counter" aria-live="polite">Showing {{ terms_count }} of {{ terms_count }} terms</p>
+      </div>
+    </div>
+    <div class="filter-group glossary-search">
+      <label for="glossary-search">Search for a term</label>
+      <input id="glossary-search" name="q" type="search" placeholder="E.g. RLHF, rubric, red teaming" autocomplete="off">
+    </div>
+    <nav class="glossary-index" aria-label="Alphabetical index">
+      <ul class="glossary-index-list">
+{{{ index_html }}}
+      </ul>
+    </nav>
+    <div id="glossary-list" class="cards-grid">
+{{{ terms_html }}}
+    </div>
+    <p class="empty-state" id="glossary-empty" hidden>No term matches your search. Try another word, e.g. “rubric” or “prompt”.</p>
+    <p class="glossary-contact">Missing a term you saw in a vacancy? Email us at <a href="mailto:{{ contact_email }}">{{ contact_email }}</a> and we'll add it.</p>
+  </div>
+</section>

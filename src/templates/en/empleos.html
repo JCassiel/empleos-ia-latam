@@ -1,0 +1,73 @@
+<!-- src/templates/empleos.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Paid AI training projects</h1>
+    <p class="page-subtitle">Browse {{ roles_count }} open roles eligible from Mexico. Each vacancy includes the requirements and the link to apply.</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="titulo-listado-roles">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-listado-roles" class="section-title">All open roles</h2>
+        <p class="section-meta" id="roles-counter" aria-live="polite">Showing {{ roles_count }} of {{ roles_count }} roles</p>
+      </div>
+    </div>
+    <form class="filters" id="roles-filters" aria-label="Filter roles" hidden>
+      <div class="filter-toolbar">
+        <div class="filter-group">
+          <label for="filter-search">Search by keyword</label>
+          <input id="filter-search" name="q" type="search" placeholder="Title, platform, or skill" autocomplete="off">
+        </div>
+        <div class="filter-group">
+          <label for="sort-roles">Sort by</label>
+          <select id="sort-roles" name="orden">
+            <option value="">By platform</option>
+            <option value="paga">Highest pay</option>
+            <option value="recientes">Most recent</option>
+            <option value="faciles">Easiest</option>
+          </select>
+        </div>
+        <button type="button" id="filter-reset" class="btn btn--secondary">Clear filters</button>
+      </div>
+      <fieldset class="choice-group" data-filter="plataforma">
+        <legend>Platform</legend><div class="chips-list">{{{ platform_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="dificultad">
+        <legend>Difficulty</legend><div class="chips-list">{{{ difficulty_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="tipo">
+        <legend>Type of work</legend><div class="chips-list">{{{ type_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="paga">
+        <legend>Pay</legend><div class="chips-list">{{{ pay_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" id="profile-filters" hidden>
+        <legend>Recommender preferences</legend>
+        <div class="chips-list" id="profile-chips"></div>
+      </fieldset>
+    </form>
+    <div class="hours-control" id="hours-control">
+      <p class="hours-control-label">HOURS PER WEEK · FOR THE MONTHLY ESTIMATE</p>
+      <div class="chips-list" role="group" aria-label="Hours per week">
+        <button type="button" class="chip" data-hours="10" aria-pressed="false">10 h</button>
+        <button type="button" class="chip" data-hours="20" aria-pressed="false">20 h</button>
+        <button type="button" class="chip chip--active" data-hours="25" aria-pressed="true">25 h</button>
+        <button type="button" class="chip" data-hours="40" aria-pressed="false">40 h</button>
+      </div>
+      <p class="hours-control-note">Each role's monthly total is recalculated with the hours you choose.</p>
+    </div>
+    <div class="detail-notes" id="mis-postulaciones" hidden>
+      <h2>My applications</h2>
+      <p class="section-meta" id="mis-postulaciones-count"></p>
+      <ul id="mis-postulaciones-list"></ul>
+      <p class="updated-note">Saved only in this browser.</p>
+    </div>
+    <div id="roles-list" class="platform-groups">
+      {{{ grouped_roles_html }}}
+    </div>
+    <div id="roles-sorted" class="ledger" hidden></div>
+    {{{ ledger_total_html }}}
+    <p class="empty-state" id="roles-empty" hidden>No role matches your filters. Change an option or use “Clear filters” to see all vacancies.</p>
+  </div>
+</section>

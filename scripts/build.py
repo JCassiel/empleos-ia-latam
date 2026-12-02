@@ -67,6 +67,39 @@ DIFFICULTY_CLASSES = {
     "media": "badge badge--media",
     "alta": "badge badge--alta",
 }
+# Etiquetas de dificultad y meses en inglés (Fase 1 /en/, P2-4).
+DIFFICULTY_LABELS_EN = {
+    "sencilla": "Easy",
+    "media": "Medium",
+    "alta": "Advanced",
+}
+MESES_EN = (
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+)
+LOCATION_EN = {"Remoto": "Remote"}
+
+MONETIZATION_NOTE_EN = (
+    "How we make money: if you're accepted through a referral link, "
+    "the platform may pay us a commission. That never changes what they pay you."
+)
+UPDATED_NOTE_EN = (
+    "Reviewed daily. Pay and eligibility are verified against the original posting."
+)
+FOOTER_DISCLAIMER_EN = (
+    "Check the original posting to confirm pay, availability, and "
+    "the countries you can apply from."
+)
 LOGO_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".svg")
 
 MESES_ES = (
@@ -87,6 +120,25 @@ MESES_ES = (
 MONETIZATION_NOTE = (
     "Cómo ganamos dinero: si te aceptan por un enlace de referido, "
     "la plataforma puede pagarnos una comisión. Eso nunca cambia lo que te pagan a ti."
+)
+
+# Navegación principal por idioma: (clave, ruta, etiqueta). Las guías
+# solo existen en español (Fase 2 pendiente): en /en/ enlazan a /guias/.
+NAV_ES = (
+    ("inicio", "/", "Inicio"),
+    ("empleos", "/empleos/", "Empleos"),
+    ("plataformas", "/plataformas/", "Plataformas"),
+    ("guias", "/guias/", "Guías"),
+    ("calculadora", "/calculadora/", "Calculadora"),
+    ("glosario", "/glosario/", "Glosario"),
+)
+NAV_EN = (
+    ("inicio", "/en/", "Home"),
+    ("empleos", "/en/jobs/", "Jobs"),
+    ("plataformas", "/en/platforms/", "Platforms"),
+    ("guias", "/guias/", "Guides"),
+    ("calculadora", "/en/calculator/", "Calculator"),
+    ("glosario", "/en/glossary/", "Glossary"),
 )
 
 
@@ -632,12 +684,30 @@ def format_date_es(iso_date: str) -> str:
     return f"{parsed.day} de {MESES_ES[parsed.month - 1]} de {parsed.year}"
 
 
+def format_date_en(iso_date: str) -> str:
+    """Fecha en inglés, p. ej. "December 2, 2026" (Fase 1 /en/)."""
+    parsed = date.fromisoformat(iso_date)
+    return f"{MESES_EN[parsed.month - 1]} {parsed.day}, {parsed.year}"
+
+
+def pay_to_en(pay: str | None) -> str | None:
+    """Pasa una paga por hora de español a inglés ("$30/hora" -> "$30/hr").
+
+    Las pagas de roles.json usan solo "/hora"; los rangos de plataforma
+    ya tienen su campo pay_range_en propio. Si aparece otra unidad, se
+    deja como está: mejor mostrar el texto original que inventar.
+    """
+    if pay is None:
+        return None
+    return pay.replace("/hora", "/hr")
+
+
 # Frescura (P2-6): días sin re-verificar a partir de los cuales un rol se
 # marca como desactualizado en su página de detalle.
 STALE_DAYS = 30
 
 
-def freshness_label(role: dict[str, Any], today: date | None = None) -> tuple[str, str]:
+def freshness_label(role: dict[str, Any], today: date | None = None, lang: str = "es") -> tuple[str, str]:
     """Etiqueta de frescura de un rol (P2-6). Devuelve (date_iso, date_label).
 
     Con fecha de publicación se muestra esa; si no, la última verificación
@@ -645,6 +715,20 @@ def freshness_label(role: dict[str, Any], today: date | None = None) -> tuple[st
     con la fecha absoluta entre paréntesis. Sin 'last_verified' se usa
     'first_seen': la última fecha en la que se sabe que el rol se vio.
     """
+    if lang == "en":
+        if role.get("published"):
+            return role["published"], f"Published on {format_date_en(role['published'])}"
+        verified = role.get("last_verified") or role["first_seen"]
+        ref = today or date.today()
+        days = (ref - date.fromisoformat(verified)).days
+        absolute = format_date_en(verified)
+        if days <= 0:
+            relative = "Verified today"
+        elif days == 1:
+            relative = "Verified 1 day ago"
+        else:
+            relative = f"Verified {days} days ago"
+        return verified, f"{relative} ({absolute})"
     if role.get("published"):
         return role["published"], f"Publicado el {format_date_es(role['published'])}"
     verified = role.get("last_verified") or role["first_seen"]
@@ -660,6 +744,32 @@ def freshness_label(role: dict[str, Any], today: date | None = None) -> tuple[st
     return verified, f"{relative} ({absolute})"
 
 
+def is_en_ready_role(role: dict[str, Any]) -> bool:
+    """True si un rol tiene sus campos _en para publicarse en /en/.
+
+    Regla del plan (P2-4): sin _en no se publica la ficha en inglés,
+    pero la ficha en español no se bloquea.
+    """
+    return bool(role.get("summary_en") and role.get("type_en"))
+
+
+def is_en_ready_platform(platform: dict[str, Any]) -> bool:
+    """True si una plataforma tiene sus campos _en para publicarse en /en/.
+
+    Exige focus_en + pay_range_en, y notes_en si tiene notes, y
+    test_prep_en con el mismo número de puntos si tiene test_prep.
+    """
+    if not (platform.get("focus_en") and platform.get("pay_range_en")):
+        return False
+    if platform.get("notes") and not platform.get("notes_en"):
+        return False
+    if platform.get("test_prep"):
+        test_prep_en = platform.get("test_prep_en") or []
+        if len(test_prep_en) != len(platform["test_prep"]):
+            return False
+    return True
+
+
 def is_stale(role: dict[str, Any], today: date | None = None) -> bool:
     """True si el rol lleva más de STALE_DAYS sin re-verificarse (P2-6)."""
     verified = role.get("last_verified") or role.get("first_seen")
@@ -669,7 +779,7 @@ def is_stale(role: dict[str, Any], today: date | None = None) -> bool:
     return (ref - date.fromisoformat(verified)).days > STALE_DAYS
 
 
-def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
+def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
     """Genera el bloque JSON-LD JobPosting solo para roles con paga publicada.
 
     La URL es la misma del botón "Aplicar" (role_apply_url): nunca un
@@ -683,7 +793,7 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
         "@context": "https://schema.org",
         "@type": "JobPosting",
         "title": role["title"],
-        "description": role["summary"],
+        "description": (role.get("summary_en") or role["summary"]) if lang == "en" else role["summary"],
         "datePosted": role.get("published") or role["first_seen"],
         "hiringOrganization": {
             "@type": "Organization",
@@ -769,8 +879,33 @@ FAQ_ITEMS: list[tuple[str, str]] = [
 ]
 
 
-def build_faq_jsonld(faq_pay: str) -> str:
+# Preguntas y respuestas visibles de la home en inglés. El texto debe
+# coincidir con lo que ve el visitante (src/templates/en/index.html);
+# la respuesta de paga es dinámica (faq_pay) y se construye igual en
+# ambos lados.
+FAQ_ITEMS_EN: list[tuple[str, str]] = [
+    ("What are AI training jobs?",
+     "They are projects to teach and test AI models. You can rate or "
+     "rewrite answers, annotate text, images, or audio, write "
+     "instructions, or contribute specialized reviews."),
+    ("How much do they pay?",
+     "{faq_pay} Pay depends on the project and the platform. "
+     "The posted maximum doesn't guarantee income."),
+    ("Can I get one with no experience?",
+     "Yes. Several roles ask you to read carefully and write clearly. "
+     "Almost every platform puts an assessment before paid work."),
+    ("Are they remote?",
+     "Almost all are remote and on your own schedule. Every role on this "
+     "site is eligible from Mexico."),
+    ("How do I apply?",
+     "Each role links to its platform's page, where you apply and where "
+     "you get paid. Applying is free."),
+]
+
+
+def build_faq_jsonld(faq_pay: str, lang: str = "es") -> str:
     """Genera el bloque JSON-LD FAQPage de la home con las 5 preguntas visibles."""
+    items = FAQ_ITEMS_EN if lang == "en" else FAQ_ITEMS
     payload: dict[str, Any] = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -783,15 +918,34 @@ def build_faq_jsonld(faq_pay: str) -> str:
                     "text": answer.format(faq_pay=faq_pay),
                 },
             }
-            for question, answer in FAQ_ITEMS
+            for question, answer in items
         ],
     }
     serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
-def role_filter_data(role: dict[str, Any]) -> dict[str, str]:
-    """Campos compartidos por los filtros del catálogo y el recomendador."""
+def role_filter_data(role: dict[str, Any], lang: str = "es") -> dict[str, str]:
+    """Campos compartidos por los filtros del catálogo y el recomendador.
+
+    En inglés el tipo se mantiene en español: es la clave del filtro
+    (los botones de /en/jobs/ llevan el tipo en español como valor y la
+    etiqueta en inglés). La búsqueda y la descripción sí van en inglés.
+    """
+    if lang == "en":
+        return {
+            "id": role["id"],
+            "platform": role["platform"],
+            "difficulty": role["difficulty"],
+            "type": role["type"],
+            "hasPay": "true" if role.get("pay") else "false",
+            "payTop": str(top) if (top := parse_pay_top(role.get("pay"))) is not None else "",
+            "firstSeen": role["first_seen"],
+            "search": " ".join([role["title"], role["platform"], role.get("type_en") or role["type"],
+                                role.get("summary_en") or role["summary"],
+                                DIFFICULTY_LABELS_EN[role["difficulty"]]]),
+            "description": f"{role['title']} {role.get('summary_en') or role['summary']}",
+        }
     return {
         "id": role["id"],
         "platform": role["platform"],
@@ -1118,7 +1272,7 @@ def platform_target_url(platform: dict[str, Any]) -> str:
     return apply_url
 
 
-def role_monthly_html(pay_top: float | None, hours_per_week: Any) -> str:
+def role_monthly_html(pay_top: float | None, hours_per_week: Any, lang: str = "es") -> str:
     """Línea de proyección mensual de un rol.
 
     La proyección siempre se calcula a unas horas concretas: las del rol
@@ -1133,6 +1287,16 @@ def role_monthly_html(pay_top: float | None, hours_per_week: Any) -> str:
     if monthly is None:
         return ""
     hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+    if lang == "en":
+        estimate_html = (
+            "" if hours_known else '<span class="monthly-estimate">estimated at </span>'
+        )
+        return (
+            f'<p class="role-monthly">'
+            f"Up to <strong class=\"monthly-value\">{format_currency(monthly)} USD/mo</strong>"
+            f" approx. <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/week</span>"
+            f"</p>"
+        )
     estimate_html = (
         "" if hours_known else '<span class="monthly-estimate">estimado a </span>'
     )
@@ -1157,7 +1321,7 @@ COUNTRIES = (
 )
 
 
-def platform_trust_html(platform: dict[str, Any], role_count: int) -> str:
+def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "es") -> str:
     """Sección "¿Es confiable?" de la página de plataforma (P1-7).
 
     Solo afirma lo verificado en nuestro tablero: roles listados, paga
@@ -1167,6 +1331,45 @@ def platform_trust_html(platform: dict[str, Any], role_count: int) -> str:
     """
     name = platform["name"]
     mx = platform["mexico_eligible"]
+    if lang == "en":
+        if role_count > 0 and mx is True:
+            roles_label = "1 open role" if role_count == 1 else f"{role_count} open roles"
+            verdict = (
+                f"From what we verified on our board: {name} has {roles_label} "
+                "eligible from Mexico and publishes its pay range. That's not a "
+                "guarantee: always check the original posting before sharing your details."
+            )
+        elif role_count > 0:
+            roles_label = "1 open role" if role_count == 1 else f"{role_count} open roles"
+            verdict = (
+                f"{name} has {roles_label} listed on our board, but its "
+                "eligibility from Mexico isn't confirmed: check its official "
+                "site before applying."
+            )
+        else:
+            verdict = (
+                f"We have no open roles listed from {name} today. Check the "
+                "original posting on its official site and the anti-scam guide "
+                "before sharing your details."
+            )
+        pay_label = platform.get("pay_range_en") or platform.get("pay_range") or "Doesn't publish a pay range on our board"
+        mx_label = "Yes" if mx is True else "Not confirmed"
+        return (
+            '<div class="detail-notes">'
+            f"<h2>Is {html.escape(name)} trustworthy?</h2>"
+            f"<p>{html.escape(verdict)}</p>"
+            "<ul>"
+            f"<li>Open roles listed: {role_count}</li>"
+            f"<li>Posted pay: {html.escape(pay_label)}</li>"
+            f"<li>Accepts Mexico: {mx_label}</li>"
+            "</ul>"
+            "<p>Before sharing your details, read the guide: "
+            '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
+            "How to tell if an AI training platform is trustworthy "
+            "(and how to spot scams)</a> (in Spanish). The golden rule: no "
+            "legitimate platform asks you for money to work.</p>"
+            "</div>"
+        )
     if role_count > 0 and mx is True:
         roles_label = "1 rol abierto" if role_count == 1 else f"{role_count} roles abiertos"
         verdict = (
@@ -1207,14 +1410,26 @@ def platform_trust_html(platform: dict[str, Any], role_count: int) -> str:
     )
 
 
-def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
+def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
     pay = role.get("pay")
-    pay_note = role.get("pay_note")
+    pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
+    if lang == "en" and not pay_note:
+        pay_note = role.get("pay_note")
     pay_top = parse_pay_top(pay)
     pay_low = parse_pay_low(pay)
     has_pay = bool(pay)
 
-    if has_pay and pay_top is not None:
+    if lang == "en":
+        if has_pay and pay_top is not None:
+            pay_display = f"Up to {format_currency(pay_top)} USD/hr"
+            pay_class = "role-pay role-pay--known"
+        elif has_pay:
+            pay_display = str(pay_to_en(pay))
+            pay_class = "role-pay role-pay--known"
+        else:
+            pay_display = "Pay not published"
+            pay_class = "role-pay role-pay--unknown"
+    elif has_pay and pay_top is not None:
         pay_display = f"Hasta {format_currency(pay_top)} USD/hora"
         pay_class = "role-pay role-pay--known"
     elif has_pay:
@@ -1228,21 +1443,31 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     if not has_pay and pay_note:
         pay_note_html = f'<p class="role-pay-note">{html.escape(pay_note)}</p>'
 
-    monthly_html = role_monthly_html(pay_top, role.get("hours_per_week"))
+    monthly_html = role_monthly_html(pay_top, role.get("hours_per_week"), lang)
     monthly = compute_monthly_potential(
         pay_top,
         role.get("hours_per_week") if role.get("hours_per_week") is not None else 25,
     )
 
     difficulty = role["difficulty"]
-    difficulty_label = DIFFICULTY_LABELS[difficulty]
+    difficulty_label = DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty]
     difficulty_class = DIFFICULTY_CLASSES[difficulty]
 
     no_exp_tag_html = ""
     if difficulty == "sencilla":
-        no_exp_tag_html = '<li class="tag tag--entry">Sin experiencia · ideal para empezar</li>'
+        no_exp_tag_html = (
+            '<li class="tag tag--entry">No experience · great to start</li>'
+            if lang == "en" else
+            '<li class="tag tag--entry">Sin experiencia · ideal para empezar</li>'
+        )
 
-    if role.get("published"):
+    if lang == "en":
+        if role.get("published"):
+            date_label = f"Published on {format_date_en(role['published'])}"
+            date_iso = role["published"]
+        else:
+            date_iso, date_label = freshness_label(role, lang="en")
+    elif role.get("published"):
         date_label = f"Publicado el {format_date_es(role['published'])}"
         date_iso = role["published"]
     else:
@@ -1250,13 +1475,40 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
 
     closes_html = ""
     if role.get("closes"):
-        closes_html = (
-            f'<span class="role-date-sep" aria-hidden="true">|</span>'
-            f'<span>Cierra el <time datetime="{html.escape(role["closes"], quote=True)}">'
-            f'{html.escape(format_date_es(role["closes"]))}</time></span>'
-        )
+        if lang == "en":
+            closes_html = (
+                f'<span class="role-date-sep" aria-hidden="true">|</span>'
+                f'<span>Closes on <time datetime="{html.escape(role["closes"], quote=True)}">'
+                f'{html.escape(format_date_en(role["closes"]))}</time></span>'
+            )
+        else:
+            closes_html = (
+                f'<span class="role-date-sep" aria-hidden="true">|</span>'
+                f'<span>Cierra el <time datetime="{html.escape(role["closes"], quote=True)}">'
+                f'{html.escape(format_date_es(role["closes"]))}</time></span>'
+            )
 
-    filter_data = role_filter_data(role)
+    filter_data = role_filter_data(role, lang)
+
+    role_type = role.get("type_en") or role["type"] if lang == "en" else role["type"]
+    if lang == "en":
+        type_url = f"/en/jobs/?tipo={quote(role['type'])}"
+        platform_url = f"/en/platforms/{role['platform_id']}"
+        share_text = (
+            f"{role['title']} — {role['platform']}"
+            + (f" · {pay_display}" if has_pay else "")
+            + " — TrabajaIA"
+        )
+        share_path = f"/en/jobs/{role['id']}/"
+    else:
+        type_url = f"/categorias/{slugify(role['type'])}"
+        platform_url = f"/plataformas/{role['platform_id']}"
+        share_text = (
+            f"{role['title']} — {role['platform']}"
+            + (f" · {pay_display}" if has_pay else "")
+            + " — TrabajaIA"
+        )
+        share_path = f"/empleos/{role['id']}/"
 
     return render_template(
         template,
@@ -1265,11 +1517,11 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "title": role["title"],
             "platform": role["platform"],
             "platform_id": role["platform_id"],
-            "platform_url": f"/plataformas/{role['platform_id']}",
+            "platform_url": platform_url,
             "logo_html": render_platform_logo(role["platform_id"], role["platform"], size=40),
-            "type": role["type"],
-            "type_url": f"/categorias/{slugify(role['type'])}",
-            "location": role["location"],
+            "type": role_type,
+            "type_url": type_url,
+            "location": LOCATION_EN.get(role["location"], role["location"]) if lang == "en" else role["location"],
             "has_pay": filter_data["hasPay"],
             "pay_top": filter_data["payTop"],
             "first_seen": filter_data["firstSeen"],
@@ -1284,19 +1536,14 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "difficulty_label": difficulty_label,
             "difficulty_class": difficulty_class,
             "no_exp_tag_html": no_exp_tag_html,
-            "summary": role["summary"],
+            "summary": role.get("summary_en") or role["summary"] if lang == "en" else role["summary"],
             "search_blob": filter_data["search"],
             "date_iso": date_iso,
             "date_label": date_label,
             "closes_html": closes_html,
             "url": role_apply_url(role, platform),
-            "share_url": whatsapp_share_url(
-                f"{role['title']} — {role['platform']}"
-                + (f" · {pay_display}" if has_pay else "")
-                + " — TrabajaIA",
-                f"/empleos/{role['id']}/",
-            ),
-            "jsonld_html": build_job_posting_jsonld(role, platform),
+            "share_url": whatsapp_share_url(share_text, share_path),
+            "jsonld_html": build_job_posting_jsonld(role, platform, lang),
         },
     )
 
@@ -1309,6 +1556,7 @@ def render_role_detail(
     related_posts: list[dict[str, Any]],
     domain: str,
     test_prep_html: str = "",
+    lang: str = "es",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -1320,7 +1568,17 @@ def render_role_detail(
     pay_top = parse_pay_top(pay)
     pay_low = parse_pay_low(pay)
     has_pay = bool(pay)
-    if has_pay and pay_top is not None:
+    if lang == "en":
+        if has_pay and pay_top is not None:
+            pay_display = f"Up to {format_currency(pay_top)} USD/hr"
+            pay_class = "role-pay role-pay--known"
+        elif has_pay:
+            pay_display = str(pay_to_en(pay))
+            pay_class = "role-pay role-pay--known"
+        else:
+            pay_display = "Pay not published"
+            pay_class = "role-pay role-pay--unknown"
+    elif has_pay and pay_top is not None:
         pay_display = f"Hasta {format_currency(pay_top)} USD/hora"
         pay_class = "role-pay role-pay--known"
     elif has_pay:
@@ -1331,80 +1589,141 @@ def render_role_detail(
         pay_class = "role-pay role-pay--unknown"
 
     pay_note_html = ""
-    if not has_pay and role.get("pay_note"):
-        pay_note_html = f'<p class="role-pay-note">{html.escape(role["pay_note"])}</p>'
+    pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
+    if lang == "en" and not pay_note:
+        pay_note = role.get("pay_note")
+    if not has_pay and pay_note:
+        pay_note_html = f'<p class="role-pay-note">{html.escape(pay_note)}</p>'
 
     difficulty = role["difficulty"]
-    if role.get("published"):
+    if lang == "en":
+        if role.get("published"):
+            date_label = f"Published on {format_date_en(role['published'])}"
+            date_iso = role["published"]
+        else:
+            date_iso, date_label = freshness_label(role, lang="en")
+    elif role.get("published"):
         date_label = f"Publicado el {format_date_es(role['published'])}"
         date_iso = role["published"]
     else:
         date_iso, date_label = freshness_label(role)
     closes_html = ""
     if role.get("closes"):
-        closes_html = (
-            f'<span class="role-date-sep" aria-hidden="true">|</span>'
-            f'<span>Cierra el <time datetime="{html.escape(role["closes"], quote=True)}">'
-            f'{html.escape(format_date_es(role["closes"]))}</time></span>'
-        )
+        if lang == "en":
+            closes_html = (
+                f'<span class="role-date-sep" aria-hidden="true">|</span>'
+                f'<span>Closes on <time datetime="{html.escape(role["closes"], quote=True)}">'
+                f'{html.escape(format_date_en(role["closes"]))}</time></span>'
+            )
+        else:
+            closes_html = (
+                f'<span class="role-date-sep" aria-hidden="true">|</span>'
+                f'<span>Cierra el <time datetime="{html.escape(role["closes"], quote=True)}">'
+                f'{html.escape(format_date_es(role["closes"]))}</time></span>'
+            )
 
     # Aviso honesto de frescura (P2-6): un rol sin re-verificar en más de
     # 30 días sigue listado (nunca se cierra sin verificación), pero se
     # advierte que conviene confirmar que sigue abierto.
     stale_html = ""
     if is_stale(role):
-        stale_html = (
-            '<p class="role-stale">Lleva más de 30 días sin re-verificar: '
-            "confirma que sigue abierto en la publicación original antes de aplicar.</p>"
-        )
+        if lang == "en":
+            stale_html = (
+                '<p class="role-stale">Not re-verified in over 30 days: '
+                "confirm it's still open in the original posting before applying.</p>"
+            )
+        else:
+            stale_html = (
+                '<p class="role-stale">Lleva más de 30 días sin re-verificar: '
+                "confirma que sigue abierto en la publicación original antes de aplicar.</p>"
+            )
 
     hours = role.get("hours_per_week")
     if hours is None:
-        hours_label = "Horas no publicadas"
+        hours_label = "Hours not published" if lang == "en" else "Horas no publicadas"
     else:
         hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-        hours_label = f"{hours_str} h/semana"
+        hours_label = f"{hours_str} h/week" if lang == "en" else f"{hours_str} h/semana"
 
     related_roles_html = ""
     if related_roles:
-        items = "".join(
-            f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/">{html.escape(r["title"])}</a>'
-            f" — {html.escape(r['platform'])} · {html.escape(str(r.get('pay') or 'paga no publicada'))}</li>"
-            for r in related_roles
-        )
-        related_roles_html = (
-            '<section class="detail-related" aria-labelledby="titulo-relacionados">'
-            '<h2 id="titulo-relacionados">Roles relacionados</h2>'
-            f"<ul>{items}</ul>"
-            "</section>"
-        )
+        if lang == "en":
+            items = "".join(
+                f'<li><a href="/en/jobs/{html.escape(r["id"], quote=True)}/">{html.escape(r["title"])}</a>'
+                f" — {html.escape(r['platform'])} · {html.escape(str(pay_to_en(r.get('pay')) or 'pay not published'))}</li>"
+                for r in related_roles
+            )
+            related_roles_html = (
+                '<section class="detail-related" aria-labelledby="titulo-relacionados">'
+                '<h2 id="titulo-relacionados">Related roles</h2>'
+                f"<ul>{items}</ul>"
+                "</section>"
+            )
+        else:
+            items = "".join(
+                f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/">{html.escape(r["title"])}</a>'
+                f" — {html.escape(r['platform'])} · {html.escape(str(r.get('pay') or 'paga no publicada'))}</li>"
+                for r in related_roles
+            )
+            related_roles_html = (
+                '<section class="detail-related" aria-labelledby="titulo-relacionados">'
+                '<h2 id="titulo-relacionados">Roles relacionados</h2>'
+                f"<ul>{items}</ul>"
+                "</section>"
+            )
 
     related_posts_html = ""
     if related_posts:
-        items = "".join(
-            f'<li><a href="/guias/{html.escape(p["slug"], quote=True)}">{html.escape(p["title"])}</a>'
-            f" — {html.escape(p['date_label'])}</li>"
-            for p in related_posts
-        )
-        related_posts_html = (
-            '<section class="detail-related" aria-labelledby="titulo-guias">'
-            '<h2 id="titulo-guias">Guías relacionadas</h2>'
-            f"<ul>{items}</ul>"
-            "</section>"
-        )
+        if lang == "en":
+            # Las guías solo existen en español (Fase 2 pendiente): se
+            # enlazan igual, marcadas "(in Spanish)".
+            items = "".join(
+                f'<li><a href="/guias/{html.escape(p["slug"], quote=True)}">{html.escape(p["title"])}</a>'
+                f" (in Spanish) — {html.escape(p['date_label'])}</li>"
+                for p in related_posts
+            )
+            related_posts_html = (
+                '<section class="detail-related" aria-labelledby="titulo-guias">'
+                '<h2 id="titulo-guias">Related guides</h2>'
+                f"<ul>{items}</ul>"
+                "</section>"
+            )
+        else:
+            items = "".join(
+                f'<li><a href="/guias/{html.escape(p["slug"], quote=True)}">{html.escape(p["title"])}</a>'
+                f" — {html.escape(p['date_label'])}</li>"
+                for p in related_posts
+            )
+            related_posts_html = (
+                '<section class="detail-related" aria-labelledby="titulo-guias">'
+                '<h2 id="titulo-guias">Guías relacionadas</h2>'
+                f"<ul>{items}</ul>"
+                "</section>"
+            )
 
     platform_name = role["platform"]
+    if lang == "en":
+        breadcrumb_items = [
+            ("Home", "/en/"),
+            ("Jobs", "/en/jobs/"),
+            (role["title"], f"/en/jobs/{role['id']}/"),
+        ]
+        share_path = f"/en/jobs/{role['id']}/"
+        type_url = f"/en/jobs/?tipo={quote(role['type'])}"
+        platform_url = f"/en/platforms/{role['platform_id']}"
+    else:
+        breadcrumb_items = [
+            ("Inicio", "/"),
+            ("Empleos", "/empleos/"),
+            (role["title"], f"/empleos/{role['id']}/"),
+        ]
+        share_path = f"/empleos/{role['id']}/"
+        type_url = f"/categorias/{slugify(role['type'])}"
+        platform_url = f"/plataformas/{role['platform_id']}"
     jsonld_html = (
-        build_job_posting_jsonld(role, platform)
+        build_job_posting_jsonld(role, platform, lang)
         + "\n"
-        + build_breadcrumb_jsonld(
-            [
-                ("Inicio", "/"),
-                ("Empleos", "/empleos/"),
-                (role["title"], f"/empleos/{role['id']}/"),
-            ],
-            domain,
-        )
+        + build_breadcrumb_jsonld(breadcrumb_items, domain)
     )
 
     return render_template(
@@ -1414,20 +1733,20 @@ def render_role_detail(
             "title": role["title"],
             "platform": platform_name,
             "platform_id": role["platform_id"],
-            "platform_url": f"/plataformas/{role['platform_id']}",
+            "platform_url": platform_url,
             "logo_html": render_platform_logo(role["platform_id"], platform_name, size=56),
-            "type": role["type"],
-            "type_url": f"/categorias/{slugify(role['type'])}",
-            "location": role["location"],
+            "type": role.get("type_en") or role["type"] if lang == "en" else role["type"],
+            "type_url": type_url,
+            "location": LOCATION_EN.get(role["location"], role["location"]) if lang == "en" else role["location"],
             "hours_label": hours_label,
             "pay_display": pay_display,
             "pay_class": pay_class,
             "pay_bar_html": pay_bar_html(pay_low, pay_top),
             "pay_note_html": pay_note_html,
-            "monthly_html": role_monthly_html(pay_top, hours),
-            "difficulty_label": DIFFICULTY_LABELS[difficulty],
+            "monthly_html": role_monthly_html(pay_top, hours, lang),
+            "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
             "difficulty_class": DIFFICULTY_CLASSES[difficulty],
-            "summary": role["summary"],
+            "summary": role.get("summary_en") or role["summary"] if lang == "en" else role["summary"],
             "date_iso": date_iso,
             "date_label": date_label,
             "closes_html": closes_html,
@@ -1438,10 +1757,10 @@ def render_role_detail(
                 f"{role['title']} — {platform_name}"
                 + (f" · {pay_display}" if has_pay else "")
                 + " — TrabajaIA",
-                f"/empleos/{role['id']}/",
+                share_path,
                 domain,
             ),
-            "monetization_note": MONETIZATION_NOTE,
+            "monetization_note": MONETIZATION_NOTE_EN if lang == "en" else MONETIZATION_NOTE,
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
             "jsonld_html": jsonld_html,
@@ -1460,7 +1779,7 @@ def format_pay_range_display(pay_range: tuple[float | None, float | None]) -> st
 
 
 def build_calculator_role_rows(
-    roles: list[dict[str, Any]], platform_by_id: dict[str, dict[str, Any]]
+    roles: list[dict[str, Any]], platform_by_id: dict[str, dict[str, Any]], lang: str = "es"
 ) -> tuple[str, str]:
     """Filas de la tabla de roles de la calculadora.
 
@@ -1478,39 +1797,47 @@ def build_calculator_role_rows(
     for role in paid:
         low, top = parse_pay_range(role["pay"])  # type: ignore[arg-type]
         assert top is not None
+        monthly_unit = "USD/mo" if lang == "en" else "USD/mes"
         monthly_cells = "".join(
-            f"<td>{format_currency(monthly)} USD/mes</td>"
+            f"<td>{format_currency(monthly)} {monthly_unit}</td>"
             if (monthly := compute_monthly_potential(top, hours)) is not None
             else "<td>—</td>"
             for hours in (10, 20, 40)
         )
+        role_url = f"/en/jobs/{role['id']}/" if lang == "en" else f"/empleos/{role['id']}/"
+        pay_cell = pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+        difficulty_cell = DIFFICULTY_LABELS_EN[role["difficulty"]] if lang == "en" else DIFFICULTY_LABELS[role["difficulty"]]
+        apply_label = "Apply" if lang == "en" else "Aplicar"
         paid_rows.append(
             "<tr>"
-            f"<td><a href=\"/empleos/{html.escape(role['id'], quote=True)}/\">"
+            f"<td><a href=\"{html.escape(role_url, quote=True)}\">"
             f"{html.escape(role['title'])}</a></td>"
             f"<td>{html.escape(role['platform'])}</td>"
-            f"<td>{html.escape(DIFFICULTY_LABELS[role['difficulty']])}</td>"
-            f"<td>{html.escape(role['pay'])}</td>"
+            f"<td>{html.escape(difficulty_cell)}</td>"
+            f"<td>{html.escape(pay_cell)}</td>"
             f"{monthly_cells}"
             f"<td><a href=\"{html.escape(role_apply_url(role, platform_by_id.get(role['platform_id'])), quote=True)}\" "
-            f"target=\"_blank\" rel=\"noopener\">Aplicar</a></td>"
+            f"target=\"_blank\" rel=\"noopener\">{apply_label}</a></td>"
             "</tr>"
         )
     unpaid = [r for r in roles if parse_pay_range(r.get("pay")) is None]
     for role in unpaid:
-        note = f" — {html.escape(role['pay_note'])}" if role.get("pay_note") else ""
+        note_text = (role.get("pay_note_en") or role.get("pay_note")) if lang == "en" else role.get("pay_note")
+        note = f" — {html.escape(note_text)}" if note_text else ""
+        role_url = f"/en/jobs/{role['id']}/" if lang == "en" else f"/empleos/{role['id']}/"
+        unpaid_label = "Pay not published" if lang == "en" else "Paga no publicada"
         unpaid_rows.append(
             "<li>"
-            f"<a href=\"/empleos/{html.escape(role['id'], quote=True)}/\">"
+            f"<a href=\"{html.escape(role_url, quote=True)}\">"
             f"{html.escape(role['title'])}</a> ({html.escape(role['platform'])}) — "
-            f"Paga no publicada{note}"
+            f"{unpaid_label}{note}"
             "</li>"
         )
     return "\n".join(paid_rows), "\n".join(unpaid_rows)
 
 
 def build_calculator_platform_rows(
-    platforms: list[dict[str, Any]],
+    platforms: list[dict[str, Any]], lang: str = "es"
 ) -> tuple[str, str]:
     """Filas de la tabla de plataformas de la calculadora.
 
@@ -1523,29 +1850,35 @@ def build_calculator_platform_rows(
     other_rows: list[str] = []
     ranged = [p for p in platforms if parse_pay_range(p.get("pay_range")) is not None]
     ranged.sort(key=lambda p: parse_pay_range(p["pay_range"])[1] or 0.0, reverse=True)  # type: ignore[index]
+    monthly_unit = "USD/mo" if lang == "en" else "USD/mes"
+    view_label = "View platform" if lang == "en" else "Ver plataforma"
     for platform in ranged:
         low, top = parse_pay_range(platform["pay_range"])  # type: ignore[arg-type]
         assert top is not None
         monthly = compute_monthly_potential(top, 20)
         low_display = format_currency(low) if low is not None else "—"
+        detail_url = f"/en/platforms/{platform['id']}" if lang == "en" else f"/plataformas/{platform['id']}"
+        pay_range = platform.get("pay_range_en") or platform["pay_range"] if lang == "en" else platform["pay_range"]
         ranged_rows.append(
             "<tr>"
-            f"<td><a href=\"/plataformas/{html.escape(platform['id'], quote=True)}\">"
+            f"<td><a href=\"{html.escape(detail_url, quote=True)}\">"
             f"{html.escape(platform['name'])}</a></td>"
-            f"<td>{html.escape(platform['pay_range'])}</td>"
+            f"<td>{html.escape(pay_range)}</td>"
             f"<td>{low_display}</td>"
             f"<td>{format_currency(top)}</td>"
-            f"<td>{format_currency(monthly)} USD/mes</td>"
-            f"<td><a href=\"/plataformas/{html.escape(platform['id'], quote=True)}\">Ver plataforma</a></td>"
+            f"<td>{format_currency(monthly)} {monthly_unit}</td>"
+            f"<td><a href=\"{html.escape(detail_url, quote=True)}\">{view_label}</a></td>"
             "</tr>"
         )
     for platform in platforms:
         if parse_pay_range(platform.get("pay_range")) is None:
+            detail_url = f"/en/platforms/{platform['id']}" if lang == "en" else f"/plataformas/{platform['id']}"
+            pay_range = platform.get("pay_range_en") or platform["pay_range"] if lang == "en" else platform["pay_range"]
             other_rows.append(
                 "<li>"
-                f"<a href=\"/plataformas/{html.escape(platform['id'], quote=True)}\">"
+                f"<a href=\"{html.escape(detail_url, quote=True)}\">"
                 f"{html.escape(platform['name'])}</a> — "
-                f"{html.escape(platform['pay_range'])}"
+                f"{html.escape(pay_range)}"
                 "</li>"
             )
     return "\n".join(ranged_rows), "\n".join(other_rows)
@@ -1555,9 +1888,17 @@ def render_platform_card(
     template: str,
     platform: dict[str, Any],
     role_count: int,
+    lang: str = "es",
 ) -> str:
     mx = platform["mexico_eligible"]
-    if mx is True:
+    if lang == "en":
+        if mx is True:
+            eligibility_label = "Accepts Mexico"
+            eligibility_class = "badge badge--sencilla"
+        else:
+            eligibility_label = "Eligibility not confirmed"
+            eligibility_class = "badge badge--media"
+    elif mx is True:
         eligibility_label = "Acepta México"
         eligibility_class = "badge badge--sencilla"
     else:
@@ -1565,14 +1906,22 @@ def render_platform_card(
         eligibility_class = "badge badge--media"
 
     notes_html = ""
-    if platform.get("notes"):
-        notes_html = f'<p class="platform-notes">{html.escape(platform["notes"])}</p>'
+    notes = platform.get("notes_en") or platform.get("notes") if lang == "en" else platform.get("notes")
+    if notes:
+        notes_html = f'<p class="platform-notes">{html.escape(notes)}</p>'
 
-    roles_badge = (
-        f"{role_count} rol abierto"
-        if role_count == 1
-        else f"{role_count} roles abiertos"
-    )
+    if lang == "en":
+        roles_badge = (
+            f"{role_count} open role"
+            if role_count == 1
+            else f"{role_count} open roles"
+        )
+    else:
+        roles_badge = (
+            f"{role_count} rol abierto"
+            if role_count == 1
+            else f"{role_count} roles abiertos"
+        )
     target_url = platform_target_url(platform)
 
     return render_template(
@@ -1581,13 +1930,13 @@ def render_platform_card(
             "id": platform["id"],
             "name": platform["name"],
             "logo_html": render_platform_logo(platform["id"], platform["name"], size=40),
-            "pay_range": platform["pay_range"],
-            "focus": platform["focus"],
+            "pay_range": platform.get("pay_range_en") or platform["pay_range"] if lang == "en" else platform["pay_range"],
+            "focus": platform.get("focus_en") or platform["focus"] if lang == "en" else platform["focus"],
             "eligibility_label": eligibility_label,
             "eligibility_class": eligibility_class,
             "roles_badge": roles_badge,
             "notes_html": notes_html,
-            "detail_url": f"/plataformas/{platform['id']}",
+            "detail_url": f"/en/platforms/{platform['id']}" if lang == "en" else f"/plataformas/{platform['id']}",
             "target_url": target_url,
         },
     )
@@ -1597,8 +1946,51 @@ def render_glossary_term(
     term: dict[str, Any],
     roles_by_id: dict[str, dict[str, Any]],
     posts_by_slug: dict[str, dict[str, Any]],
+    lang: str = "es",
 ) -> str:
-    """Tarjeta de un término del glosario con enlaces a roles y guías reales."""
+    """Tarjeta de un término del glosario con enlaces a roles y guías reales.
+
+    En inglés el nombre es term_en y el término en español aparece como
+    etiqueta solo cuando difiere; las guías relacionadas NO se enlazan
+    (son solo en español hasta la Fase 2), solo los roles.
+    """
+    if lang == "en":
+        name = term.get("term_en") or term["term"]
+        term_es_html = ""
+        if name != term["term"]:
+            term_es_html = (
+                f'<span class="glossary-term-es">{html.escape(term["term"])}</span>'
+            )
+        related_html = ""
+        links: list[str] = []
+        for rid in term.get("related_roles", []):
+            role = roles_by_id.get(rid)
+            if role is None:
+                continue
+            links.append(
+                f'<li><a href="/en/jobs/#rol-{html.escape(rid, quote=True)}">'
+                f"Role: {html.escape(role['title'])}</a></li>"
+            )
+        if links:
+            related_html = (
+                '<ul class="glossary-related" aria-label="Where this term appears">'
+                + "\n".join(links)
+                + "</ul>"
+            )
+        definition = term.get("definition_en") or term["definition"]
+        example = term.get("example_en") or term["example"]
+        search_blob = " ".join(
+            [name, term["term"], definition, example]
+        )
+        return (
+            f'<article class="card glossary-term" id="{html.escape(term["id"], quote=True)}" '
+            f'data-search="{html.escape(search_blob, quote=True)}">\n'
+            f'  <h2 class="glossary-term-name">{html.escape(name)}{term_es_html}</h2>\n'
+            f'  <p>{html.escape(definition)}</p>\n'
+            f'  <p class="glossary-example"><strong>Example:</strong> {html.escape(example)}</p>\n'
+            f"  {related_html}\n"
+            "</article>"
+        )
     term_es_html = ""
     if term.get("term_es"):
         term_es_html = (
@@ -1675,13 +2067,42 @@ def build_category_chips(
     return "\n".join(chips)
 
 
+def build_category_chips_en(
+    categories_en: list[tuple[str, str, int]],
+) -> str:
+    """Chips de categoría para /en/: etiqueta en inglés, enlace al listado
+    /en/jobs/ filtrado por el tipo en español (la clave del filtro)."""
+    chips: list[str] = []
+    for label_en, type_es, count in categories_en:
+        chips.append(
+            f'<a class="chip" href="/en/jobs/?tipo={html.escape(quote(type_es), quote=True)}">'
+            f'{html.escape(label_en)} <span class="chip-count">{count}</span></a>'
+        )
+    return "\n".join(chips)
+
+
+def hreflang_html(es_path: str, en_path: str, domain: str) -> str:
+    """Enlaces hreflang es/en + x-default (el español) para una página
+    con contraparte en el otro idioma (Fase 1 /en/)."""
+    return (
+        f'<link rel="alternate" hreflang="es" href="https://{domain}{es_path}">\n'
+        f'  <link rel="alternate" hreflang="en" href="https://{domain}{en_path}">\n'
+        f'  <link rel="alternate" hreflang="x-default" href="https://{domain}{es_path}">'
+    )
+
+
 def build_sitemap(domain: str, paths: list[str], lastmod: str) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
     for path in paths:
-        priority = "1.0" if path == "/" else ("0.9" if path in ("/empleos/", "/plataformas/") else "0.7")
+        if path == "/":
+            priority = "1.0"
+        elif path in ("/empleos/", "/plataformas/", "/en/", "/en/jobs/", "/en/platforms/"):
+            priority = "0.9"
+        else:
+            priority = "0.7"
         loc = f"https://{domain}{path}"
         lines.extend(
             [
@@ -1898,6 +2319,27 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         else ""
     )
 
+    footer_nav_es = "\n".join(
+        f'        <a href="{href}">{label}</a>'
+        for href, label in [
+            ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
+            ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
+            ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
+            ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
+        ]
+    )
+    footer_nav_en = "\n".join(
+        f'        <a href="{href}">{label}</a>'
+        for href, label in [
+            ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
+            ("/guias/", "Guides"), ("/en/calculator/", "Calculator"),
+            ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
+        ]
+    )
+    footer_disclaimer_es = (
+        "Consulta la publicación original para confirmar la paga, "
+        "la disponibilidad y los países desde los que puedes postularte."
+    )
     footer_html = render_template(
         footer_tpl,
         {
@@ -1905,6 +2347,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "updated_note_html": updated_note_html,
             "monetization_note": MONETIZATION_NOTE,
             "contact_html": contact_html,
+            "footer_nav_html": footer_nav_es,
+            "footer_disclaimer": footer_disclaimer_es,
+        },
+    )
+    footer_html_en = render_template(
+        footer_tpl,
+        {
+            "site_name": site["site_name"],
+            "updated_note_html": f'<p class="updated-note">{html.escape(UPDATED_NOTE_EN)}</p>',
+            "monetization_note": MONETIZATION_NOTE_EN,
+            "contact_html": contact_html,
+            "footer_nav_html": footer_nav_en,
+            "footer_disclaimer": FOOTER_DISCLAIMER_EN,
         },
     )
 
@@ -1930,19 +2385,26 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         og_image: str = "/og-image.jpg",
         og_image_width: str = "1200",
         og_image_height: str = "630",
+        lang: str = "es",
+        hreflang: str = "",
+        lang_switch_url: str | None = None,
     ) -> str:
+        nav_items = NAV_EN if lang == "en" else NAV_ES
+        if lang_switch_url is None:
+            # Sin contraparte: el cambio de idioma lleva a la home del otro idioma.
+            lang_switch_url = "/" if lang == "en" else "/en/"
         header_html = render_template(
             header_tpl,
             {
                 "site_name": site["site_name"],
+                "brand_href": "/en/" if lang == "en" else "/",
+                "nav_aria_label": "Main navigation" if lang == "en" else "Navegación principal",
+                **{f"nav_{key}_href": path for key, path, _ in nav_items},
+                **{f"nav_{key}_label": label for key, _, label in nav_items},
                 **{f"{key}_current": (
                     ' aria-current="page"' if canonical_path == nav_path else
                     ' aria-current="location"' if active_nav == key else ""
-                ) for key, nav_path in (("inicio", "/"), ("empleos", "/empleos/"),
-                                        ("plataformas", "/plataformas/"),
-                                        ("guias", "/guias/"),
-                                        ("calculadora", "/calculadora/"),
-                                        ("glosario", "/glosario/"))},
+                ) for key, nav_path, _ in nav_items},
 
                 "nav_inicio_class": "nav-link is-active" if active_nav == "inicio" else "nav-link",
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
@@ -1952,12 +2414,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
                 "nav_glosario_class": "nav-link is-active" if active_nav == "glosario" else "nav-link",
 
+                "lang_switch_html": (
+                    f'<a class="nav-link" href="{html.escape(lang_switch_url, quote=True)}">'
+                    f'{"Español" if lang == "en" else "English"}</a>'
+                ),
             },
         )
         return render_template(
             base_tpl,
             {
-                "language": site["language"],
+                "language": "en" if lang == "en" else site["language"],
+                "og_locale": "en_US" if lang == "en" else "es_MX",
+                "skip_link_text": "Skip to main content" if lang == "en" else "Saltar al contenido principal",
+                "hreflang_html": hreflang,
                 "favicon_html": ('<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
                                  if FAVICON_FILE.is_file() else ""),
                 "page_title": page_title,
@@ -1973,7 +2442,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "site_name": site["site_name"],
                 "header_html": header_html,
                 "content_html": content_html,
-                "footer_html": footer_html,
+                "footer_html": footer_html_en if lang == "en" else footer_html,
             },
         )
 
@@ -2021,6 +2490,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/",
         content_html=index_content,
         active_nav="inicio",
+        hreflang=hreflang_html("/", "/en/", site["domain"]),
+        lang_switch_url="/en/",
     )
 
     # 2. Página de empleos (/empleos/index.html) agrupados por plataforma.
@@ -2103,6 +2574,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/empleos/",
         content_html=empleos_content,
         active_nav="empleos",
+        hreflang=hreflang_html("/empleos/", "/en/jobs/", site["domain"]),
+        lang_switch_url="/en/jobs/",
     )
 
     # 2b. Páginas individuales de rol (/empleos/<slug>/, P1-1). Solo roles
@@ -2161,6 +2634,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=f"/empleos/{role['id']}/",
             content_html=role_content,
             active_nav="empleos",
+            hreflang=hreflang_html(f"/empleos/{role['id']}/", f"/en/jobs/{role['id']}/", site["domain"]),
+            lang_switch_url=f"/en/jobs/{role['id']}/",
         )
         sitemap_paths.append(f"/empleos/{role['id']}/")
 
@@ -2186,6 +2661,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/plataformas/",
         content_html=plataformas_content,
         active_nav="plataformas",
+        hreflang=hreflang_html("/plataformas/", "/en/platforms/", site["domain"]),
+        lang_switch_url="/en/platforms/",
     )
 
     # 4. Páginas individuales de plataforma (/plataformas/<id>.html).
@@ -2254,6 +2731,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical_path,
             content_html=p_content,
             active_nav="plataformas",
+            hreflang=hreflang_html(canonical_path, f"/en/platforms/{pid}", site["domain"]),
+            lang_switch_url=f"/en/platforms/{pid}",
         )
 
     # 5. Páginas de categorías (/categorias/<slug>.html). Son las páginas
@@ -2641,6 +3120,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/calculadora/",
         content_html=calc_content,
         active_nav="calculadora",
+        hreflang=hreflang_html("/calculadora/", "/en/calculator/", site["domain"]),
+        lang_switch_url="/en/calculator/",
     )
     sitemap_paths.append("/calculadora/")
 
@@ -2680,8 +3161,416 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/glosario/",
         content_html=glosario_content,
         active_nav="glosario",
+        hreflang=hreflang_html("/glosario/", "/en/glossary/", site["domain"]),
+        lang_switch_url="/en/glossary/",
     )
     sitemap_paths.append("/glosario/")
+
+    # 9. Versión en inglés (Fase 1, P2-4): /en/ — home, jobs, plataformas,
+    # calculadora y glosario. Solo roles/plataformas con campos _en
+    # (sin _en no se publica la ficha en inglés, pero la de español no
+    # se bloquea); las guías no se traducen todavía (Fase 2).
+    en_roles = [r for r in open_roles if is_en_ready_role(r)]
+    en_platforms = [p for p in sorted_platforms if is_en_ready_platform(p)]
+    en_gaps = (
+        [r["id"] for r in open_roles if not is_en_ready_role(r)]
+        + [p["id"] for p in active_platforms if not is_en_ready_platform(p)]
+    )
+    en_roles_by_platform: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    en_roles_by_type: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for role in en_roles:
+        en_roles_by_platform[role["platform_id"]].append(role)
+        en_roles_by_type[role["type"]].append(role)
+    en_categories: list[tuple[str, str, int]] = sorted(
+        [(items[0].get("type_en") or ctype, ctype, len(items))
+         for ctype, items in en_roles_by_type.items()],
+        key=lambda item: (-item[2], item[0].casefold()),
+    )
+    en_catalog_json = json.dumps(
+        [role_filter_data(role, "en") for role in en_roles], ensure_ascii=False, separators=(",", ":")
+    ).replace("<", r"\u003c")
+    en_faq_pay = "Check the posted pay on each vacancy."
+    en_top_stat = ""
+    if valid_pay_tops:
+        en_faq_pay = (f"Posted rates range from {format_currency(min(lower_bounds))} USD "
+                      f"to {format_currency(max(valid_pay_tops))} USD per hour.")
+        en_top_stat = (
+            '<div class="stat-item"><dt class="stat-label">highest posted pay</dt>'
+            f'<dd class="stat-value stat-value--pay">{format_currency(max(valid_pay_tops))} USD/hr</dd></div>'
+        )
+
+    en_index_tpl = load_template(TEMPLATES_DIR / "en" / "index.html")
+    en_empleos_tpl = load_template(TEMPLATES_DIR / "en" / "empleos.html")
+    en_empleo_tpl = load_template(TEMPLATES_DIR / "en" / "empleo.html")
+    en_plataformas_tpl = load_template(TEMPLATES_DIR / "en" / "plataformas.html")
+    en_plataforma_tpl = load_template(TEMPLATES_DIR / "en" / "plataforma.html")
+    en_calculadora_tpl = load_template(TEMPLATES_DIR / "en" / "calculadora.html")
+    en_glosario_tpl = load_template(TEMPLATES_DIR / "en" / "glosario.html")
+    en_role_card_tpl = load_template(TEMPLATES_DIR / "en" / "role_card.html")
+    en_platform_card_tpl = load_template(TEMPLATES_DIR / "en" / "platform_card.html")
+
+    # 9a. Home en inglés (/en/).
+    en_featured_roles = sorted(
+        en_roles,
+        key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+        reverse=True,
+    )[:6]
+    en_featured_roles_html = "\n".join(
+        render_role_card(en_role_card_tpl, r, platform_by_id.get(r["platform_id"]), "en")
+        for r in en_featured_roles
+    )
+    en_home_platforms = en_platforms[:6]
+    en_home_platforms_html = "\n".join(
+        render_platform_card(en_platform_card_tpl, p, len(en_roles_by_platform.get(p["id"], [])), "en")
+        for p in en_home_platforms
+    )
+    en_index_content = render_template(
+        en_index_tpl,
+        {
+            "roles_count": str(len(en_roles)),
+            "platforms_count": str(len(en_platforms)),
+            "top_stat_html": en_top_stat,
+            "faq_pay": en_faq_pay,
+            "hero_title": "AI training jobs for Latin America",
+            "hero_subtitle": "Remote AI training and evaluation roles, verified as eligible from Mexico and Latin America, with transparent pay.",
+            "catalog_json": en_catalog_json,
+            "featured_roles_html": en_featured_roles_html,
+            "category_chips_html": build_category_chips_en(en_categories),
+            "home_platforms_html": en_home_platforms_html,
+            "monetization_note": MONETIZATION_NOTE_EN,
+        },
+    )
+    en_index_content += "\n" + build_faq_jsonld(en_faq_pay, "en")
+    pages["en/index.html"] = render_page(
+        page_title=f"AI training jobs for Latin America — {site['site_name']}",
+        meta_description="Remote AI training and evaluation roles, verified as eligible from Mexico and Latin America, with transparent pay.",
+        canonical_path="/en/",
+        content_html=en_index_content,
+        active_nav="inicio",
+        lang="en",
+        hreflang=hreflang_html("/", "/en/", site["domain"]),
+        lang_switch_url="/",
+    )
+    sitemap_paths.append("/en/")
+
+    # 9b. Listado de empleos en inglés (/en/jobs/).
+    en_grouped_sections: list[str] = []
+    en_platforms_with_roles = [p for p in en_platforms if en_roles_by_platform.get(p["id"])]
+    for platform in en_platforms_with_roles:
+        p_roles = sorted(
+            en_roles_by_platform[platform["id"]],
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+        cards_html = "\n".join(render_role_card(en_role_card_tpl, r, platform, "en") for r in p_roles)
+        p_logo = render_platform_logo(platform["id"], platform["name"], size=36)
+        p_count = len(p_roles)
+        p_count_label = f"{p_count} role" if p_count == 1 else f"{p_count} roles"
+        en_grouped_sections.append(
+            f'<section class="platform-group" data-platform-group="{html.escape(platform["name"], quote=True)}">\n'
+            f'  <div class="platform-group-header">\n'
+            f'    <div class="platform-group-title">\n'
+            f'      {p_logo}\n'
+            f'      <div>\n'
+            f'        <h3><a href="/en/platforms/{html.escape(platform["id"], quote=True)}">{html.escape(platform["name"])}</a></h3>\n'
+            f'        <p class="platform-group-meta">{html.escape(platform.get("pay_range_en") or platform["pay_range"])} · {p_count_label}</p>\n'
+            f"      </div>\n"
+            f"    </div>\n"
+            f'    <a class="link-subtle" href="/en/platforms/{html.escape(platform["id"], quote=True)}">View platform</a>\n'
+            f"  </div>\n"
+            f'  <div class="ledger">\n'
+            f"    {cards_html}\n"
+            f"  </div>\n"
+            f"</section>"
+        )
+    en_role_platforms = sorted({r["platform"] for r in en_roles}, key=str.casefold)
+    en_role_types = sorted(
+        {(r.get("type_en") or r["type"], r["type"]) for r in en_roles},
+        key=lambda item: item[0].casefold(),
+    )
+    en_ledger_total_usd = sum(
+        compute_monthly_potential(
+            parse_pay_top(r.get("pay")),
+            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
+        )
+        or 0
+        for r in en_roles
+    )
+    en_ledger_total_html = (
+        '<p class="ledger-total" id="ledger-total" aria-live="polite">'
+        "ESTIMATED TOTAL · "
+        f'<strong class="ledger-total-value">{format_currency(en_ledger_total_usd)} USD/mo</strong>'
+        '<span class="ledger-total-local"></span>'
+        ' <span class="ledger-total-note">· at <span class="ledger-total-unit"><span class="ledger-total-hours">25</span>'
+        " h/week</span> · visible roles</span>"
+        "</p>"
+    )
+    en_empleos_content = render_template(
+        en_empleos_tpl,
+        {
+            "roles_count": str(len(en_roles)),
+            "platforms_count": str(len(en_platforms)),
+            "category_chips_html": build_category_chips_en(en_categories),
+            "platform_buttons_html": build_filter_buttons([("", "All")] + [(p, p) for p in en_role_platforms]),
+            "difficulty_buttons_html": build_filter_buttons([("", "All")] + [(k, DIFFICULTY_LABELS_EN[k]) for k in VALID_DIFFICULTIES]),
+            "pay_buttons_html": build_filter_buttons([
+                ("", "All"), ("true", "With posted pay"), ("false", "Without posted pay"),
+            ]),
+            "type_buttons_html": build_filter_buttons([("", "All")] + [(es, en) for en, es in en_role_types]),
+            "grouped_roles_html": "\n".join(en_grouped_sections),
+            "ledger_total_html": en_ledger_total_html,
+        },
+    )
+    pages["en/jobs/index.html"] = render_page(
+        page_title=f"Open jobs — {site['site_name']}",
+        meta_description=(
+            f"{len(en_roles)} open AI training roles in {len(en_platforms_with_roles)} "
+            "platforms with vacancies eligible from Mexico."
+        ),
+        canonical_path="/en/jobs/",
+        content_html=en_empleos_content,
+        active_nav="empleos",
+        lang="en",
+        hreflang=hreflang_html("/empleos/", "/en/jobs/", site["domain"]),
+        lang_switch_url="/empleos/",
+    )
+    sitemap_paths.append("/en/jobs/")
+
+    # 9c. Páginas individuales de rol en inglés (/en/jobs/<slug>/).
+    for role in en_roles:
+        platform = platform_by_id.get(role["platform_id"])
+        same_platform = [
+            r for r in en_roles_by_platform.get(role["platform_id"], [])
+            if r["id"] != role["id"]
+        ]
+        same_type = [
+            r for r in en_roles_by_type.get(role["type"], [])
+            if r["id"] != role["id"] and r["platform_id"] != role["platform_id"]
+        ]
+        related_roles = sorted(
+            same_platform + same_type,
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )[:3]
+        related_posts = [
+            p for p in posts if p.get("platform") == role["platform_id"]
+        ][:3]
+        test_prep_html = ""
+        if platform and platform.get("test_prep_en"):
+            guide_slug = platform.get("test_prep_guide")
+            guide_post = next((p for p in posts if p["slug"] == guide_slug), None)
+            if guide_post is None:
+                raise ValueError(
+                    f"la guía de preparación '{guide_slug}' de {platform['id']} "
+                    "no existe en data/posts/"
+                )
+            items = "".join(
+                f"<li>{html.escape(bullet)}</li>" for bullet in platform["test_prep_en"]
+            )
+            test_prep_html = (
+                '<section class="detail-related" aria-labelledby="titulo-prueba">'
+                '<h2 id="titulo-prueba">What to expect in the assessment</h2>'
+                f"<ul>{items}</ul>"
+                f'<p>Full guide: <a href="/guias/{html.escape(guide_slug, quote=True)}">'
+                f"{html.escape(guide_post['title'])}</a> (in Spanish)</p>"
+                "</section>"
+            )
+        role_content = render_role_detail(
+            en_empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
+            test_prep_html, "en",
+        )
+        pages[f"en/jobs/{role['id']}/index.html"] = render_page(
+            page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
+            meta_description=role.get("summary_en") or role["summary"],
+            canonical_path=f"/en/jobs/{role['id']}/",
+            content_html=role_content,
+            active_nav="empleos",
+            lang="en",
+            hreflang=hreflang_html(f"/empleos/{role['id']}/", f"/en/jobs/{role['id']}/", site["domain"]),
+            lang_switch_url=f"/empleos/{role['id']}/",
+        )
+        sitemap_paths.append(f"/en/jobs/{role['id']}/")
+
+    # 9d. Directorio de plataformas en inglés (/en/platforms/).
+    en_all_platform_cards_html = "\n".join(
+        render_platform_card(en_platform_card_tpl, p, len(en_roles_by_platform.get(p["id"], [])), "en")
+        for p in en_platforms
+    )
+    en_plataformas_content = render_template(
+        en_plataformas_tpl,
+        {
+            "platforms_count": str(len(en_platforms)),
+            "roles_count": str(len(en_roles)),
+            "platform_cards_html": en_all_platform_cards_html,
+        },
+    )
+    pages["en/platforms/index.html"] = render_page(
+        page_title=f"Platform directory — {site['site_name']}",
+        meta_description=(
+            f"Directory of {len(en_platforms)} AI training platforms: pay range, "
+            "focus, eligibility from Mexico, and open roles."
+        ),
+        canonical_path="/en/platforms/",
+        content_html=en_plataformas_content,
+        active_nav="plataformas",
+        lang="en",
+        hreflang=hreflang_html("/plataformas/", "/en/platforms/", site["domain"]),
+        lang_switch_url="/plataformas/",
+    )
+    sitemap_paths.append("/en/platforms/")
+
+    # 9e. Páginas individuales de plataforma en inglés (/en/platforms/<id>).
+    for platform in en_platforms:
+        pid = platform["id"]
+        p_roles = sorted(
+            en_roles_by_platform.get(pid, []),
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+        mx = platform["mexico_eligible"]
+        eligibility_label = "Accepts Mexico" if mx is True else "Eligibility not confirmed"
+        eligibility_class = "badge badge--sencilla" if mx is True else "badge badge--media"
+        target_url = platform_target_url(platform)
+
+        notes_html = ""
+        if platform.get("notes_en"):
+            notes_html = (
+                '<div class="detail-notes">'
+                "<h2>What to know before applying</h2>"
+                f"<p>{html.escape(platform['notes_en'])}</p>"
+                "</div>"
+            )
+
+        if p_roles:
+            p_roles_html = (
+                '<div class="ledger ledger--standalone">\n'
+                + "\n".join(render_role_card(en_role_card_tpl, r, platform, "en") for r in p_roles)
+                + "\n</div>"
+            )
+        else:
+            p_roles_html = (
+                '<div class="empty-state">'
+                "<p>We have no individual roles listed for this platform today, "
+                "but you can sign up and check its projects directly on its official board.</p>"
+                f'<a class="btn btn--primary" href="{html.escape(target_url, quote=True)}" '
+                'target="_blank" rel="noopener">Go to the platform</a>'
+                "</div>"
+            )
+
+        p_content = render_template(
+            en_plataforma_tpl,
+            {
+                "name": platform["name"],
+                "logo_html": render_platform_logo(pid, platform["name"], size=56),
+                "pay_range": platform.get("pay_range_en") or platform["pay_range"],
+                "focus": platform.get("focus_en") or platform["focus"],
+                "eligibility_label": eligibility_label,
+                "eligibility_class": eligibility_class,
+                "target_url": target_url,
+                "website_url": platform["website"],
+                "notes_html": notes_html,
+                "roles_count": str(len(p_roles)),
+                "roles_html": p_roles_html,
+                "trust_html": platform_trust_html(platform, len(p_roles), "en"),
+            },
+        )
+        pages[f"en/platforms/{pid}.html"] = render_page(
+            page_title=f"{platform['name']} — {site['site_name']}",
+            meta_description=(
+                f"{platform['name']}: {platform.get('pay_range_en') or platform['pay_range']}. "
+                f"{platform.get('focus_en') or platform['focus']}."
+            ),
+            canonical_path=f"/en/platforms/{pid}",
+            content_html=p_content,
+            active_nav="plataformas",
+            lang="en",
+            hreflang=hreflang_html(f"/plataformas/{pid}", f"/en/platforms/{pid}", site["domain"]),
+            lang_switch_url=f"/plataformas/{pid}",
+        )
+        sitemap_paths.append(f"/en/platforms/{pid}")
+
+    # 9f. Calculadora en inglés (/en/calculator/).
+    en_role_rows_html, en_unpaid_roles_html = build_calculator_role_rows(
+        en_roles, platform_by_id, "en"
+    )
+    en_platform_rows_html, en_other_platforms_html = build_calculator_platform_rows(
+        en_platforms, "en"
+    )
+    en_calc_content = render_template(
+        en_calculadora_tpl,
+        {
+            "roles_count": str(len([r for r in en_roles if parse_pay_range(r.get("pay")) is not None])),
+            "platforms_count": str(len([p for p in en_platforms if parse_pay_range(p.get("pay_range")) is not None])),
+            "currency_options_html": currency_options_html,
+            "default_monthly": format_currency(calc_default_monthly or 0),
+            "rate_date": format_date_en(rates["date"]),
+            "rate_source": html.escape(rates["source"]),
+            "role_rows_html": en_role_rows_html,
+            "unpaid_roles_html": en_unpaid_roles_html,
+            "platform_rows_html": en_platform_rows_html,
+            "other_platforms_html": en_other_platforms_html,
+        },
+    )
+    pages["en/calculator/index.html"] = render_page(
+        page_title=f"Pay calculator: how much would you earn training AI? — {site['site_name']}",
+        meta_description=(
+            "Calculate how much you'd earn training AI: pick your hourly pay and "
+            "hours per week and see the monthly estimate in USD and your currency, "
+            "with real roles and platforms."
+        ),
+        canonical_path="/en/calculator/",
+        content_html=en_calc_content,
+        active_nav="calculadora",
+        lang="en",
+        hreflang=hreflang_html("/calculadora/", "/en/calculator/", site["domain"]),
+        lang_switch_url="/calculadora/",
+    )
+    sitemap_paths.append("/en/calculator/")
+
+    # 9g. Glosario en inglés (/en/glossary/): solo términos con _en;
+    # sin guías relacionadas (solo en español hasta la Fase 2).
+    en_glossary = [
+        t for t in glossary
+        if t.get("term_en") and t.get("definition_en") and t.get("example_en")
+    ]
+    en_glossary_sorted = sorted(en_glossary, key=lambda t: (t.get("term_en") or t["term"]).casefold())
+    en_roles_by_id = {r["id"]: r for r in en_roles}
+    en_terms_html = "\n".join(
+        render_glossary_term(t, en_roles_by_id, {}, "en") for t in en_glossary_sorted
+    )
+    en_index_items: list[str] = []
+    en_seen_letters: set[str] = set()
+    for term in en_glossary_sorted:
+        letter = (term.get("term_en") or term["term"])[0].upper()
+        if letter in en_seen_letters:
+            continue
+        en_seen_letters.add(letter)
+        en_index_items.append(
+            f'<li><a href="#{html.escape(term["id"], quote=True)}">{html.escape(letter)}</a></li>'
+        )
+    en_glosario_content = render_template(
+        en_glosario_tpl,
+        {
+            "terms_count": str(len(en_glossary_sorted)),
+            "index_html": "\n".join(en_index_items),
+            "terms_html": en_terms_html,
+            "contact_email": contact_email,
+        },
+    )
+    pages["en/glossary/index.html"] = render_page(
+        page_title=f"Glossary of AI training terms — {site['site_name']}",
+        meta_description=(
+            "What RLHF, rubric, red teaming, SME, annotation, and the other "
+            "AI training vacancy terms mean, explained in plain English."
+        ),
+        canonical_path="/en/glossary/",
+        content_html=en_glosario_content,
+        active_nav="glosario",
+        lang="en",
+        hreflang=hreflang_html("/glosario/", "/en/glossary/", site["domain"]),
+        lang_switch_url="/glosario/",
+    )
+    sitemap_paths.append("/en/glossary/")
 
 
     for path, content in pages.items():
@@ -2692,11 +3581,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         drafts_text = (
             f" ({drafts} borrador{'es' if drafts != 1 else ''})" if drafts else ""
         )
+        en_pages = sum(1 for p in pages if p.startswith("en/"))
+        gaps_text = (
+            f" Aviso: sin _en (no aparecen en /en/): {', '.join(en_gaps)}."
+            if en_gaps else ""
+        )
         print(
             f"Validación correcta: {len(open_roles)} roles abiertos, "
             f"{len(active_platforms)} plataformas activas, tasas del {rates['date']} "
             f"({len(rates['rates'])} monedas), {len(posts)} guías{drafts_text}, "
-            f"{len(pages)} páginas listas para generar."
+            f"{len(pages)} páginas listas para generar "
+            f"({len(pages) - en_pages} en español + {en_pages} en inglés).{gaps_text}"
         )
         return
 

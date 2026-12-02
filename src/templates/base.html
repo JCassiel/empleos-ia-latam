@@ -11,9 +11,10 @@
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description }}">
   <link rel="canonical" href="{{ canonical_url }}">
+  {{{ hreflang_html }}}
   {{{ favicon_html }}}
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale" content="{{ og_locale }}">
   <meta property="og:site_name" content="{{ site_name }}">
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ meta_description }}">
@@ -29,7 +30,7 @@
   <link rel="alternate" type="application/rss+xml" title="TrabajaIA — Novedades" href="https://{{ domain }}/feed.xml">
 </head>
 <body>
-  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+  <a class="skip-link" href="#contenido-principal">{{ skip_link_text }}</a>
   {{{ header_html }}}
   <main id="contenido-principal" class="site-main">
     {{{ content_html }}}

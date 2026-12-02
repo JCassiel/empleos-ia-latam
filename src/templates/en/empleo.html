@@ -1,0 +1,69 @@
+<!-- src/templates/empleo.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/jobs/">Jobs</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
+    <div class="platform-detail-hero">
+      <div class="platform-detail-id">
+        {{{ logo_html }}}
+        <div>
+          <div class="platform-detail-title-row">
+            <h1 class="page-title">{{ title }}</h1>
+            <span class="{{ difficulty_class }}">{{ difficulty_label }}</span>
+          </div>
+          <p class="platform-detail-pay">{{ pay_display }}</p>
+          <p class="page-subtitle">{{ platform }} · {{ type }} · {{ location }}</p>
+        </div>
+      </div>
+
+      <div class="platform-detail-actions">
+        <a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Apply at {{ platform }}</a>
+        <a class="btn btn--ghost" href="{{ platform_url }}">View platform</a>
+        <a class="btn btn--ghost" href="{{ share_url }}" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <button type="button" class="btn btn--ghost track-btn" data-track-role="{{ id }}" data-label-off="I applied to this role" data-label-on="✓ Applied" aria-pressed="false">I applied to this role</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-detalle">
+  <div class="container">
+    <div class="detail-notes">
+      <h2 id="titulo-detalle">About this role</h2>
+      <p>{{ summary }}</p>
+    </div>
+
+    {{{ pay_bar_html }}}
+    {{{ monthly_html }}}
+    {{{ pay_note_html }}}
+
+    <ul class="card-tags" aria-label="Role details">
+      <li class="tag"><a href="{{ type_url }}">{{ type }}</a></li>
+      <li class="tag">{{ location }}</li>
+      <li class="tag">{{ hours_label }}</li>
+    </ul>
+
+    <p class="card-date">
+      <span class="role-verified"><time datetime="{{ date_iso }}">{{ date_label }}</time></span>
+      {{{ closes_html }}}
+    </p>
+    {{{ stale_html }}}
+
+    <div class="detail-notes">
+      <h2>How to apply</h2>
+      <p>You apply on {{ platform }}'s page, and it's free. {{{ monetization_note }}}</p>
+      <p><a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Apply at {{ platform }}</a></p>
+    </div>
+
+    {{{ related_roles_html }}}
+    {{{ related_posts_html }}}
+    {{{ test_prep_html }}}
+  </div>
+</section>
+{{{ jsonld_html }}}
