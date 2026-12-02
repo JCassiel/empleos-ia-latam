@@ -521,12 +521,21 @@ def test_pay_bar_html_sin_paga_es_vacia():
     assert B.pay_bar_html(None, None) == ""
 
 
-def test_render_platform_logo_sin_archivo_usa_iniciales():
-    # Rise Data Labs no tiene archivo de logo: el fallback es una baldosa
-    # oscura con las iniciales, visible y legible (nunca un hueco vacío).
+def test_render_platform_logo_rise_usa_archivo():
+    # Logo oficial de Rise Data Labs (marca cuadrada de su favicon,
+    # verificada visualmente 2 dic 2026): ya no usa el fallback.
+    assert B.find_platform_logo("rise-data-labs") == "rise-data-labs.png"
     out = B.render_platform_logo("rise-data-labs", "Rise Data Labs")
+    assert 'src="/logos/rise-data-labs.png"' in out
+    assert 'alt="Logo de Rise Data Labs"' in out
+
+
+def test_render_platform_logo_sin_archivo_usa_iniciales():
+    # Sin archivo de logo, el fallback es una baldosa oscura con las
+    # iniciales, visible y legible (nunca un hueco vacío).
+    out = B.render_platform_logo("sin-logo", "Sin Logo")
     assert 'class="platform-logo platform-logo--fallback"' in out
-    assert ">RD<" in out
+    assert ">SL<" in out
 
 
 def test_render_role_card_lleva_barra_y_mensual_con_spans():
