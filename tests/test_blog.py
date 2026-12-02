@@ -90,6 +90,8 @@ def test_load_posts_reales():
     }
     # El post 7 (perfil) sigue siendo borrador (draft: true): no se publica.
     assert "como-armar-tu-perfil-para-que-te-seleccionen" not in {p["slug"] for p in posts}
+    # El post 10 (cobro) también es borrador: no se publica.
+    assert "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos" not in {p["slug"] for p in posts}
     # La comparativa lleva tabla renderizada; el de micro1, el enlace a empleos.
     pay = next(p for p in posts if p["slug"] == "comparativa-pagas-plataformas-ia-2026")
     assert "<table>" in pay["body_html"]
@@ -138,6 +140,7 @@ def test_jpeg_dimensions_reales():
     assert B.jpeg_dimensions(REPO / "src/assets/blog/errores-comunes-al-postular-a-trabajos-de-ia.jpg") == (1125, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/como-es-la-entrevista-de-alignerr.jpg") == (1125, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/como-armar-tu-perfil-para-que-te-seleccionen.jpg") == (1132, 750)
+    assert B.jpeg_dimensions(REPO / "src/assets/blog/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg") == (1125, 750)
     assert B.jpeg_dimensions(REPO / "src/assets/blog/FUENTES.md") is None
 
 
@@ -273,6 +276,9 @@ def test_build_site_incluye_blog(tmp_path):
     # El post 7 (perfil) es borrador: no se genera ni aparece en el índice.
     assert not (out / "guias/como-armar-tu-perfil-para-que-te-seleccionen.html").exists()
     assert "como-armar-tu-perfil-para-que-te-seleccionen" not in index
+    # El post 10 (cobro) es borrador: tampoco se genera ni aparece.
+    assert not (out / "guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.html").exists()
+    assert "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos" not in index
     assert '<img class="post-card-image"' in index
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/guias/</loc>" in sitemap
@@ -285,4 +291,4 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
     assert "8 guías" in out
-    assert "1 borrador" in out
+    assert "2 borradores" in out

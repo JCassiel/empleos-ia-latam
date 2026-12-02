@@ -18,6 +18,7 @@ cada post aunque la licencia no lo exija.
 | Cómo armar tu perfil para que te seleccionen | `como-armar-tu-perfil-para-que-te-seleccionen.jpg` | [Currículum, café y laptop en un escritorio](https://www.pexels.com/photo/white-ceramic-cup-on-brown-wooden-surface-590044/) (foto 590044) | Lukas Blazek |
 | Cuánto tarda cada plataforma en responder | `cuanto-tarda-cada-plataforma-en-responder.jpg` | [Reloj de arena con globo y reloj](https://www.pexels.com/photo/elegant-hourglass-with-globe-and-clock-30480337/) (foto 30480337) | Fernando Capetillo |
 | Cómo saber si una plataforma de IA es confiable | `como-saber-si-una-plataforma-de-ia-es-confiable.jpg` | [Mano sosteniendo un candado](https://www.pexels.com/photo/close-up-of-hand-holding-a-secure-padlock-36740854/) (foto 36740854) | Nathan Thomas |
+| Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos | `como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg` | [Persona con laptop y tarjeta de crédito](https://www.pexels.com/photo/a-person-using-a-laptop-holding-a-credit-card-6700303/) (foto 6700303) | Polina Tankilevitch |
 
 ## Procesado
 
