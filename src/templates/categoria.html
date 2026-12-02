@@ -10,7 +10,7 @@
     </nav>
 
     <h1 class="page-title">{{ category_name }}</h1>
-    <p class="page-subtitle">{{ count_label }} · Trabajo remoto desde México.</p>
+    <p class="page-subtitle">{{ count_label }} · {{ pay_range_label }} · Trabajo remoto desde México.</p>
 
     <nav class="chips-list chips-list--spaced" aria-label="Tipos de trabajo">
       {{{ category_chips_html }}}
@@ -23,5 +23,6 @@
     <div class="ledger ledger--standalone">
       {{{ role_cards_html }}}
     </div>
+    {{{ related_guides_html }}}
   </div>
 </section>

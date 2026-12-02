@@ -1295,6 +1295,7 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "plataformas.html",
         TEMPLATES_DIR / "plataforma.html",
         TEMPLATES_DIR / "categoria.html",
+        TEMPLATES_DIR / "areas.html",
         TEMPLATES_DIR / "guias.html",
         TEMPLATES_DIR / "guia.html",
         PARTIALS_DIR / "header.html",
@@ -1397,6 +1398,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     plataformas_tpl = load_template(TEMPLATES_DIR / "plataformas.html")
     plataforma_tpl = load_template(TEMPLATES_DIR / "plataforma.html")
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
+    areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
@@ -1747,7 +1749,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="plataformas",
         )
 
-    # 5. Páginas de categorías (/categorias/<slug>.html).
+    # 5. Páginas de categorías (/categorias/<slug>.html). Son las páginas
+    # por profesión/área (P1-6): cada una con sus roles, su paga típica
+    # calculada desde los datos y sus guías relacionadas.
+    area_summaries: list[tuple[str, str, str, str]] = []
     for ctype, cslug, count in categories:
         c_roles = sorted(
             roles_by_type[ctype],
@@ -1759,14 +1764,36 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             for r in c_roles
         )
         count_label = f"{count} rol abierto" if count == 1 else f"{count} roles abiertos"
+        tops = [t for t in (parse_pay_top(r.get("pay")) for r in c_roles) if t is not None]
+        if tops:
+            pay_range_label = (
+                f"Paga publicada de {format_currency(min(tops))} a {format_currency(max(tops))} USD/hora"
+            )
+        else:
+            pay_range_label = "Paga no publicada en estos roles"
+        area_summaries.append((ctype, cslug, count_label, pay_range_label))
+        cat_platform_ids = {r["platform_id"] for r in c_roles}
+        related_posts = [p for p in posts if p.get("platform") in cat_platform_ids][:3]
+        if related_posts:
+            related_guides_html = (
+                '<section class="detail-related" aria-labelledby="titulo-guias-area">'
+                '<h2 id="titulo-guias-area">Guías para esta área</h2>'
+                '<div class="cards-grid">\n'
+                + "\n".join(render_post_card(post_card_tpl, p) for p in related_posts)
+                + "\n</div></section>"
+            )
+        else:
+            related_guides_html = ""
 
         c_content = render_template(
             categoria_tpl,
             {
                 "category_name": ctype,
                 "count_label": count_label,
+                "pay_range_label": pay_range_label,
                 "category_chips_html": build_category_chips(categories, active_slug=cslug),
                 "role_cards_html": c_roles_html,
+                "related_guides_html": related_guides_html,
             },
         )
         rel_path = f"categorias/{cslug}.html"
@@ -1781,6 +1808,31 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             content_html=c_content,
             active_nav="empleos",
         )
+
+    # 5b. Índice de áreas (/areas/). Las páginas de área son las de
+    # /categorias/ (ya indexadas); el índice las reúne sin duplicar
+    # contenido bajo otra URL.
+    areas_html = (
+        "<ul>\n"
+        + "\n".join(
+            f'<li><a href="/categorias/{html.escape(slug, quote=True)}">{html.escape(name)}</a>'
+            f" — {html.escape(count_label)} · {html.escape(pay_range_label)}</li>"
+            for name, slug, count_label, pay_range_label in area_summaries
+        )
+        + "\n</ul>"
+    )
+    areas_content = render_template(areas_tpl, {"areas_html": areas_html})
+    pages["areas/index.html"] = render_page(
+        page_title=f"Áreas de trabajo — {site['site_name']}",
+        meta_description=(
+            "Roles de entrenamiento de IA por profesión o área: evaluación en español, "
+            "finanzas, datos, rúbricas e investigación, elegibles desde México."
+        ),
+        canonical_path="/areas/",
+        content_html=areas_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/areas/")
 
     # 6. Blog: índice de guías (/guias/index.html) y posts individuales.
     posts_html = "\n".join(render_post_card(post_card_tpl, p) for p in posts)

@@ -596,7 +596,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 72  # 56 + 15 páginas de rol + 404.html (fuera del sitemap)
+    assert len(html_files) == 73  # 56 + 15 páginas de rol + /areas/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -634,7 +634,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 71  # 56 base + 15 páginas de rol
+    assert sitemap.count("<url>") == 72  # 56 base + 15 páginas de rol + /areas/
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -721,6 +721,22 @@ def test_build_empleos_tiene_panel_mis_postulaciones(tmp_path):
     detail = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
     assert 'data-track-role="rubrics-expert-generalist-mercor"' in detail
     assert "Me postulé a este rol" in detail
+
+
+def test_build_pagina_de_area_con_paga_y_guias(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "categorias" / "finanzas-contabilidad.html").read_text(encoding="utf-8")
+    assert "Finanzas / contabilidad" in page
+    # Paga típica calculada desde los roles del área, no inventada.
+    assert "Paga publicada de" in page
+    assert "USD/hora" in page
+    areas = (out / "areas" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Áreas de trabajo — TrabajaIA</title>" in areas
+    assert 'href="/categorias/finanzas-contabilidad"' in areas
+    assert "Finanzas / contabilidad" in areas
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/areas/" in sitemap
 
 
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
