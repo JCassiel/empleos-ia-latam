@@ -1,6 +1,6 @@
-# Blog (/guias/) — 9 guías publicadas + 9 borradores (2 dic 2026)
+# Blog (/guias/) — 19 guías publicadas + 1 borrador (1 dic 2026)
 
-> Los posts 1–6, 8, 9 y 10 están PUBLICADOS en trabajaia.com/guias/.
+> Los posts 1–6 y 8–20 están PUBLICADOS en trabajaia.com/guias/.
 > Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
 > cifras de paga salen de `data/roles.json` y `data/platforms.json`
 > (verificadas); la experiencia personal es la suya y él la corrige
@@ -39,7 +39,52 @@
     Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos
     (publicado 1 dic 2026).
 
-## Borradores pendientes de revisión
+11. `guia-dataannotation-starter-assessment.md` — Guía de
+    DataAnnotation: la Starter Assessment de un solo intento
+    (hasta $40 USD/hora en español; duración ~1 hora, tracks,
+    elegibilidad desde México sin confirmar).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+12. `guia-terac-anotacion-finanzas.md` — Guía de Terac: anotación a
+    $40 USD/hora y problemas de finanzas a $1,400 por problema
+    aceptado (registro, SMS, contrato, cobro; elegibilidad por
+    oportunidad).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+13. `guia-anyoneai-finanzas-contabilidad.md` — Guía de AnyoneAI: el
+    rol de finanzas de $30–60 USD/hora, 20 h/semana (formulario sin
+    cuenta, entrevista técnica en inglés).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+14. `que-es-una-rubrica-y-como-hacerla-bien.md` — Qué es una rúbrica
+    de evaluación de IA y cómo hacerla bien (criterios, niveles,
+    descriptores; roles de Mercor $80–120 USD/hora).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+15. `como-pasar-la-verificacion-de-identidad.md` — Cómo pasar la
+    verificación de identidad (Persona, documento oficial, SMS;
+    qué piden Alignerr, RemoExperts, Aligned Labs, Terac y OneForma).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+16. `como-elegir-tu-primera-plataforma.md` — Cómo elegir tu primera
+    plataforma según tu perfil (sin experiencia, español, finanzas,
+    técnico; pagas de `platforms.json` y `roles.json`).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+17. `guia-remoexperts-examen-entrada.md` — Guía de RemoExperts: el
+    examen de entrada de 15–20 minutos de un solo intento y la
+    verificación con Persona (generalista $30–70 USD/hora, título
+    universitario obligatorio, cobro mensual por Stripe/Payoneer/Wise;
+    riesgos reportados: plataforma joven, meses sin proyecto).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+18. `guia-surge-ai-consultor-finanzas.md` — Guía de Surge AI:
+    consultor de finanzas desde $60 USD/hora, 10–20+ horas por semana
+    (el formulario corto ya no existe en el sitio: hoy se aplica por
+    correo a talent@surgehq.ai con el CV; evaluación de habilidades).
+    **PUBLICADO 1 dic 2026** — aprobado por Cassiel el 1 dic 2026.
+
+## Borrador pendiente de revisión (solo el post 7)
 
 7. `como-armar-tu-perfil-para-que-te-seleccionen.md` — Cómo armar tu
    perfil para que te seleccionen (qué miran las plataformas:
@@ -49,61 +94,10 @@
    **BORRADOR (`draft: true`) — aprobado por Cassiel 1 dic;
    publicación automática 2 dic ~10:00 (cron `publica-post-7-blog`).**
 
-11. `guia-dataannotation-starter-assessment.md` — Guía de
-    DataAnnotation: la Starter Assessment de un solo intento
-    (hasta $40 USD/hora en español; duración ~1 hora, tracks,
-    elegibilidad desde México sin confirmar).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
 
-12. `guia-terac-anotacion-finanzas.md` — Guía de Terac: anotación a
-    $40 USD/hora y problemas de finanzas a $1,400 por problema
-    aceptado (registro, SMS, contrato, cobro; elegibilidad por
-    oportunidad).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
 
-13. `guia-anyoneai-finanzas-contabilidad.md` — Guía de AnyoneAI: el
-    rol de finanzas de $30–60 USD/hora, 20 h/semana (formulario sin
-    cuenta, entrevista técnica en inglés).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
-
-14. `que-es-una-rubrica-y-como-hacerla-bien.md` — Qué es una rúbrica
-    de evaluación de IA y cómo hacerla bien (criterios, niveles,
-    descriptores; roles de Mercor $80–120 USD/hora).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
-
-15. `como-pasar-la-verificacion-de-identidad.md` — Cómo pasar la
-    verificación de identidad (Persona, documento oficial, SMS;
-    qué piden Alignerr, RemoExperts, Aligned Labs, Terac y OneForma).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
-
-16. `como-elegir-tu-primera-plataforma.md` — Cómo elegir tu primera
-    plataforma según tu perfil (sin experiencia, español, finanzas,
-    técnico; pagas de `platforms.json` y `roles.json`).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
-
-17. `guia-remoexperts-examen-entrada.md` — Guía de RemoExperts: el
-    examen de entrada de 15–20 minutos de un solo intento y la
-    verificación con Persona (generalista $30–70 USD/hora, título
-    universitario obligatorio, cobro mensual por Stripe/Payoneer/Wise;
-    riesgos reportados: plataforma joven, meses sin proyecto).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
-
-18. `guia-surge-ai-consultor-finanzas.md` — Guía de Surge AI:
-    consultor de finanzas desde $60 USD/hora, 10–20+ horas por semana
-    (el formulario corto ya no existe en el sitio: hoy se aplica por
-    correo a talent@surgehq.ai con el CV; evaluación de habilidades).
-    **BORRADOR (`draft: true`) — pendiente de la revisión de Cassiel;
-    no se publica hasta que apruebe el texto exacto.**
-
-**Imágenes (2 dic 2026):** los 10 posts publicados y los 9
-borradores llevan foto de portada de Pexels (licencia libre),
+**Imágenes (1 dic 2026):** los 19 posts publicados y el borrador
+llevan foto de portada de Pexels (licencia libre),
 verificada visualmente, guardada en `src/assets/blog/` y registrada
 en `src/assets/blog/FUENTES.md`. Cada post la muestra como figura
 destacada, como miniatura en la tarjeta de `/guias/` y como su
@@ -129,13 +123,11 @@ destacada, como miniatura en la tarjeta de `/guias/` y como su
 ### Post 10 — PUBLICADO 1 dic 2026
 "Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos" — borrador escrito 2 dic 2026; revisado por Manolo 1 dic (números verificados, marco ajustado a "primero cobrar", matices RESICO 2027 e IVA 0% con intermediación); aprobado por Cassiel 1 dic (confirmó que el RESICO es el régimen y que así se paga poco impuesto) y publicado el mismo día con fecha 2026-12-01.
 
-### Post 11 — EN COLA: guía de DataAnnotation
-- Qué es DataAnnotation y cómo es su Starter Assessment (un solo intento: prepararse antes de empezar).
-- Paga publicada: hasta $40 USD/hora según `platforms.json`; elegibilidad desde México sin confirmar.
-- Esquema pendiente de redactar; verificar antes los requisitos de la evaluación y la elegibilidad para México.
+### Post 11 — PUBLICADO 1 dic 2026
+"Guía de DataAnnotation: la Starter Assessment de un solo intento" — aprobado por Cassiel el 1 dic 2026 y publicado el mismo día.
 
-### Posts 11–16 — BORRADORES escritos 2 dic 2026 (tanda de 6)
-Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente. Pendientes de la revisión de Cassiel; nada se publica sin su visto bueno al texto exacto.
+### Posts 11–16 — PUBLICADOS 1 dic 2026 (tanda de 6)
+Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publicados el mismo día, con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente.
 
 - **Post 11 — Guía de DataAnnotation** (`guia-dataannotation-starter-assessment.md`): Starter Assessment de un solo intento (FAQ oficial: sin retakes), ~1 hora (1–2 h las especializadas), tracks y paga por track (General $25–50, Multilingual $25–40, Coding $40–150+, STEM $40–125+, Professional $40–125+ USD/hora); Spanish Specialist hasta $40 USD/hora; contradicción oficial sobre el título (la FAQ pide título o equivalente, la ficha del rol dice que no se exige); elegibilidad desde México sin confirmar (el rol no publica restricción, a diferencia de Imaging Specialist); verificación de identidad con Persona y cobro por PayPal.
 - **Post 12 — Guía de Terac** (`guia-terac-anotacion-finanzas.md`): Data Annotator $40 USD/hora, Finance Experts $1,400 por problema aceptado (prueba pagada de 10 h a $100/hora); registro con LinkedIn, verificación por SMS (único paso obligatorio), ID con Stripe Identity; elegibilidad por oportunidad y pagos en México habilitados; retiro mínimo $12.50, 1–3 días hábiles.
@@ -144,14 +136,14 @@ Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`
 - **Post 15 — Verificación de identidad** (`como-pasar-la-verificacion-de-identidad.md`): qué piden Alignerr (Persona), RemoExperts (Persona), Aligned Labs (documento oficial), Terac (SMS + contrato) y OneForma (correo); preparación y qué hacer si falla (experiencia propia en Aligned Labs: verificación automática no completada con credencial de elector, cuenta bloqueada).
 - **Post 16 — Elegir tu primera plataforma** (`como-elegir-tu-primera-plataforma.md`): por perfil (sin experiencia: Outlier $6–8, RWS $6, TELUS $9–10; español: Mercor $40, micro1 $16–45, Alignerr $15–35; finanzas: AnyoneAI $30–60, Terac $40, Mercor $120; técnico: Mercor $80–120); advertencias: Begun México sin confirmar, DataAnnotation México sin confirmar + assessment de un solo intento, RemoExperts examen de un solo intento.
 
-### Posts 17–18 — BORRADORES escritos 2 dic 2026 (tanda de 2)
-Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente. Pendientes de la revisión de Cassiel; nada se publica sin su visto bueno al texto exacto.
+### Posts 17–18 — PUBLICADOS 1 dic 2026 (tanda de 2)
+Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publicados el mismo día, con cifras solo de `data/roles.json`, `data/platforms.json` o páginas oficiales citadas en cada post, y foto de portada Pexels verificada visualmente.
 
-- **Post 17 — Guía de RemoExperts** (`guia-remoexperts-examen-entrada.md`): examen de entrada de 15–20 minutos de un solo intento (sin retakes), verificación con Persona, título universitario obligatorio; Generalist AI Trainer $30–65 y Generalist Expert $40–70 USD/hora (generalista $30–70 en `platforms.json`); cobro mensual por Stripe/Payoneer/Wise; riesgos reportados (plataforma de 2025, Trustpilot 3,6/5, meses sin proyecto). Enlaza a la guía de verificación de identidad (borrador 15): publicar 17 junto con 15, o después.
+- **Post 17 — Guía de RemoExperts** (`guia-remoexperts-examen-entrada.md`): examen de entrada de 15–20 minutos de un solo intento (sin retakes), verificación con Persona, título universitario obligatorio; Generalist AI Trainer $30–65 y Generalist Expert $40–70 USD/hora (generalista $30–70 en `platforms.json`); cobro mensual por Stripe/Payoneer/Wise; riesgos reportados (plataforma de 2025, Trustpilot 3,6/5, meses sin proyecto). Enlaza a la guía de verificación de identidad (post 15): publicados juntos el 1 dic 2026.
 - **Post 18 — Guía de Surge AI** (`guia-surge-ai-consultor-finanzas.md`): Finance Consultant part-time desde $60 USD/hora, 10–20+ horas por semana, mínimo 2 años en finanzas (FP&A, tesorería, impuestos, riesgo de crédito, AML); el formulario corto ya no existe en el sitio: hoy se aplica por correo a talent@surgehq.ai con el CV; evaluación de habilidades (proyecto breve); programa gestionado por DataAnnotation; cobro por PayPal.
 
-### Posts 19–20 — BORRADORES escritos 2 dic 2026 (tanda de 2)
-Redactados como borradores (`draft: true`), con cifras solo de `data/roles.json`, `data/platforms.json` o la verificación citada en cada post, y foto de portada Pexels verificada visualmente. Pendientes de la revisión de Cassiel; nada se publica sin su visto bueno al texto exacto.
+### Posts 19–20 — PUBLICADOS 1 dic 2026 (tanda de 2)
+Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publicados el mismo día, con cifras solo de `data/roles.json`, `data/platforms.json` o la verificación citada en cada post, y foto de portada Pexels verificada visualmente.
 
-- **Post 19 — Guía de TELUS Global AI Expert & Evaluator** (`guia-telus-global-ai-expert.md`): programa global de expertos, $45–160 USD/hora, remoto, México elegible; examen de calificación por especialidad + verificación de identidad; título universitario mínimo; especialidades incluyen Finance, Economics, Business y Linguistics; advertencia: la instancia verificada pide Data Science, pero al aplicar hay que elegir la especialidad propia; re-publicación del 8 nov 2026, no aviso nuevo; ~10 roles de especialidad más ($18–50/hora) dentro de la comunidad. Enlaza a la guía de verificación de identidad (borrador 15): publicar 19 junto con 15, o después.
+- **Post 19 — Guía de TELUS Global AI Expert & Evaluator** (`guia-telus-global-ai-expert.md`): programa global de expertos, $45–160 USD/hora, remoto, México elegible; examen de calificación por especialidad + verificación de identidad; título universitario mínimo; especialidades incluyen Finance, Economics, Business y Linguistics; advertencia: la instancia verificada pide Data Science, pero al aplicar hay que elegir la especialidad propia; re-publicación del 8 nov 2026, no aviso nuevo; ~10 roles de especialidad más ($18–50/hora) dentro de la comunidad. Enlaza a la guía de verificación de identidad (post 15): publicados juntos el 1 dic 2026.
 - **Post 20 — Cómo subir de rol sencillo a rol de $100+/hora** (`como-subir-de-rol-sencillo-a-rol-de-100-dolares.md`): escalera en tres niveles con cifras solo de `data/roles.json` — sencillos $6–40 (RWS $6, Outlier $8–10, TELUS QA $9–10, Mercor $35–40), medios $30–80 (micro1 $30, AnyoneAI $30–60, Mercor Data Analysis $80), altos $80–160 (Rubrics $80–120, Market Research $120, TELUS $45–160); honesto sobre el listón (exámenes, dominio, inglés) y sobre que la paga es por hora, sin ingreso mensual prometido. Solo enlaza guías publicadas y páginas de plataforma, sin dependencias de borradores.
