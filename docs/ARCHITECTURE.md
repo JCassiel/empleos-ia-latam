@@ -74,7 +74,7 @@ Desde la v2 (1 dic 2026) el sitio es multipágina: `index.html` (home
 motivadora), `empleos.html` (todos los roles agrupados por plataforma,
 con filtros), `plataformas.html` (directorio), `plataforma.html` (una
 página por plataforma) y `categoria.html` (una página por tipo de
-trabajo). Con 14 roles y 24 plataformas, el build genera 34 páginas.
+trabajo). Con 15 roles y 35 plataformas (dic 2026), el build genera 93 páginas.
 Las tarjetas de rol llevan logo de la plataforma (archivo en
 `src/assets/logos/<id>.png`, o iniciales como fallback cuando no hay
 logo) y badge de dificultad (`sencilla` / `media` / `alta`).
