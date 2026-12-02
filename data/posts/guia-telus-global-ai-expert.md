@@ -40,7 +40,7 @@ Si tu perfil es de finanzas o negocios (como el de un licenciado en administraci
 
 ## El proceso: examen + verificación de identidad
 
-1. **Postula al rol** en el listado ([Global AI Expert & Evaluator](https://aitrainer.work/jobs/telus/global-ai-expert-evaluator)).
+1. **Postula al rol** en la bolsa de empleo de TELUS ([jobs.telusdigital.com](https://jobs.telusdigital.com)).
 2. **Examen de calificación por especialidad.** Es el filtro principal: demuestra experiencia real en el dominio que elegiste. Es un examen de experto, no un cuestionario de cultura general.
 3. **Verificación de identidad.** Como en otras plataformas, hay que verificar quién eres antes de entrar. Prepárate como en [la guía de verificación de identidad](https://trabajaia.com/guias/como-pasar-la-verificacion-de-identidad): documento oficial vigente y nombre exacto.
 
