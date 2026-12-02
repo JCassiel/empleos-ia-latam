@@ -1320,72 +1320,6 @@ input[type="search"] {
   overflow-wrap: anywhere;
 }
 
-/* Nichos en la home */
-.niche-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-.niche-card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-}
-
-.niche-card-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.niche-count {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--ink-mute);
-}
-
-.niche-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.15rem;
-}
-
-.niche-card h3 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.niche-card h3 a:hover {
-  color: var(--blue);
-  text-decoration: underline;
-}
-
-.niche-card-desc {
-  margin: 0;
-  color: var(--ink-mute);
-  font-size: 0.94rem;
-}
-
-.niche-enter {
-  display: inline-block;
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-
-.eyebrow {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--ink-mute);
-}
-
 @media (max-width: 38rem) {
   .header-inner {
     flex-wrap: wrap;
@@ -1426,8 +1360,7 @@ input[type="search"] {
     padding-top: 0.95rem;
   }
   .cards-grid,
-  .faq-list,
-  .niche-grid {
+  .faq-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .faq-item:last-child:nth-child(odd) {
