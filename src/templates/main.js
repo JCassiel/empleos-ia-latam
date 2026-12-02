@@ -628,11 +628,91 @@
     applyHours(hours);
   }
 
+  // Seguimiento de postulaciones en localStorage, sin cuentas (P1-2).
+  function initTracking() {
+    const STORAGE_KEY = "trabajaia:postulaciones";
+    const buttons = Array.from(document.querySelectorAll("[data-track-role]"));
+    const panel = document.querySelector("#mis-postulaciones");
+    const panelList = document.querySelector("#mis-postulaciones-list");
+    const panelCount = document.querySelector("#mis-postulaciones-count");
+    if (!buttons.length && !panel) return;
+
+    function load() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        if (raw && typeof raw === "object" && !Array.isArray(raw)) return raw;
+      } catch {
+        // Datos corruptos: se reinicia el seguimiento.
+      }
+      return {};
+    }
+
+    function save(tracked) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tracked));
+      } catch {
+        // Almacenamiento no disponible (modo privado): el botón no persiste.
+      }
+    }
+
+    let tracked = load();
+
+    function render() {
+      for (const button of buttons) {
+        const id = button.dataset.trackRole;
+        const on = Object.hasOwn(tracked, id);
+        button.setAttribute("aria-pressed", String(on));
+        button.textContent = on ? button.dataset.labelOn : button.dataset.labelOff;
+      }
+      if (!panel) return;
+      const ids = Object.keys(tracked).sort((a, b) => tracked[b].localeCompare(tracked[a]));
+      panel.hidden = ids.length === 0;
+      if (panelCount) {
+        panelCount.textContent = ids.length === 1
+          ? "1 rol marcado como postulado"
+          : ids.length + " roles marcados como postulados";
+      }
+      if (panelList) {
+        panelList.replaceChildren();
+        for (const id of ids) {
+          const card = document.querySelector("#rol-" + CSS.escape(id));
+          const title = card?.querySelector(".card-title a")?.textContent?.trim() || id;
+          const platform = card?.querySelector(".card-platform")?.textContent?.trim() || "";
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = "/empleos/" + id + "/";
+          link.textContent = title + (platform ? " — " + platform : "");
+          item.append(link, " · " + formatShortDateEs(tracked[id]) + " ");
+          const remove = document.createElement("button");
+          remove.type = "button";
+          remove.className = "track-btn";
+          remove.dataset.trackRole = id;
+          remove.textContent = "Quitar";
+          item.append(remove);
+          panelList.append(item);
+        }
+      }
+    }
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest("[data-track-role]");
+      if (!button) return;
+      const id = button.dataset.trackRole;
+      if (Object.hasOwn(tracked, id)) delete tracked[id];
+      else tracked[id] = new Date().toISOString().slice(0, 10);
+      save(tracked);
+      render();
+    });
+
+    render();
+  }
+
   initLocalCurrency();
 
   const catalog = document.querySelector("#roles-filters");
   if (catalog) initCatalog(catalog);
   initHoursSlider();
+  initTracking();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);
   const newsletter = document.querySelector("#newsletter-form");

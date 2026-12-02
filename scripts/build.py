@@ -1145,6 +1145,7 @@ def render_role_detail(
     return render_template(
         template,
         {
+            "id": role["id"],
             "title": role["title"],
             "platform": platform_name,
             "platform_id": role["platform_id"],

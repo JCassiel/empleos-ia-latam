@@ -704,6 +704,25 @@ def test_render_role_card_lleva_compartir_whatsapp():
     assert "trabajaia.com%2Fempleos%2Fspanish-bilingual-expert-mexico-micro1%2F" in html_out
 
 
+def test_render_role_card_lleva_seguimiento():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
+    assert 'data-track-role="spanish-bilingual-expert-mexico-micro1"' in html_out
+    assert 'data-label-off="Me postulé"' in html_out
+    assert 'aria-pressed="false"' in html_out
+
+
+def test_build_empleos_tiene_panel_mis_postulaciones(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    assert 'id="mis-postulaciones"' in page
+    assert 'id="mis-postulaciones-list"' in page
+    assert "Se guarda solo en este navegador." in page
+    detail = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    assert 'data-track-role="rubrics-expert-generalist-mercor"' in detail
+    assert "Me postulé a este rol" in detail
+
+
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)

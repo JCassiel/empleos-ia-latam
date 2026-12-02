@@ -663,6 +663,19 @@ input[type="search"] {
   color: var(--ink-mute);
 }
 
+.track-btn:not(.btn) {
+  padding: 0;
+  font: inherit;
+  color: var(--ink-soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.track-btn[aria-pressed="true"] {
+  color: var(--lime);
+}
+
 .link-subtle {
   font-size: 0.9rem;
   font-weight: 600;
