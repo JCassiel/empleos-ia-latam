@@ -16,6 +16,9 @@
       "Completa tu perfil (experiencia, habilidades, idiomas y CV): un perfil incompleto es la forma más rápida de que no te contesten.",
       "La mayoría de las postulaciones son de un clic con tu perfil y tu CV. Mercor contesta en unas 4 semanas.",
       "Algunos roles piden más pasos: entrevista en video, una evaluación o una verificación de identidad."
+    ],
+    "eligible_countries": [
+      "MX"
     ]
   },
   {
@@ -48,6 +51,9 @@
       "Dura unos 15 minutos en roles generalistas; en roles de especialista, de 20 a 30 minutos.",
       "Evalúa tu experiencia (de tu CV), tu inglés como criterio general y cómo explicas y resumes. El acento no se evalúa.",
       "Si te quedas en silencio más de 2 o 3 segundos, te corta: narra lo que piensas en voz alta. Los retakes son muy limitados."
+    ],
+    "eligible_countries": [
+      "MX"
     ]
   },
   {
@@ -60,7 +66,10 @@
     "pay_range": "Hasta $25 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://joinhandshake.com"
+    "website": "https://joinhandshake.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://www.turing.com",
@@ -72,7 +81,10 @@
     "pay_range": "Varía por rol",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.turing.com"
+    "website": "https://www.turing.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://www.micro1.com",
@@ -91,6 +103,9 @@
       "Evalúa tu dominio del español, tu claridad al explicar ideas y tu capacidad de razonar en voz alta; no es un examen de gramática.",
       "Puedes pedir que la entrevista sea en español. Hay una entrevista de práctica gratuita (unos 18 minutos) que no cuenta como intento: úsala antes de la oficial.",
       "Entra como si fuera tu único intento: no hay una política pública clara de repetición."
+    ],
+    "eligible_countries": [
+      "MX"
     ]
   },
   {
@@ -103,7 +118,10 @@
     "pay_range": "Hasta $20 USD/hora (voz); especialistas hasta $110 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://mindrift.ai"
+    "website": "https://mindrift.ai",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://lilt.com",
@@ -115,7 +133,10 @@
     "pay_range": "No publicada (varía por proyecto)",
     "referral_url": null,
     "status": "active",
-    "website": "https://lilt.com"
+    "website": "https://lilt.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://www.invisible.co",
@@ -127,7 +148,10 @@
     "pay_range": "$8–65 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.invisible.co"
+    "website": "https://www.invisible.co",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://surgehq.ai",
@@ -139,7 +163,10 @@
     "pay_range": "Varía por proyecto",
     "referral_url": null,
     "status": "active",
-    "website": "https://surgehq.ai"
+    "website": "https://surgehq.ai",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://terac.com/opportunities",
@@ -158,6 +185,9 @@
       "Cada rol tiene su propio proceso: el de Data Annotator empieza con una entrevista corta de screening; el de Finance incluye caso de 30 minutos y entrevista pagada en dos etapas.",
       "La elegibilidad es por oportunidad: revisa dentro de cada ficha si el rol está disponible para ti en México.",
       "Se trabaja como contratista independiente, no como empleado; la firma de contrato aparece como paso posible."
+    ],
+    "eligible_countries": [
+      "MX"
     ]
   },
   {
@@ -194,7 +224,10 @@
     "pay_range": "$35–55 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://claru.ai"
+    "website": "https://claru.ai",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://portal.rex.zone",
@@ -206,7 +239,10 @@
     "pay_range": "$30–70 USD/hora (generalista)",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.rex.zone"
+    "website": "https://www.rex.zone",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://jobs.anyoneai.com",
@@ -225,6 +261,9 @@
       "El formulario trae tres preguntas opcionales: idioma de la entrevista, experiencia en el dominio y tarifa por hora esperada.",
       "Pide una tarifa dentro del rango publicado ($30–60 USD/hora): por debajo no te hace más atractivo y por encima te deja fuera.",
       "Los finalistas pasan una entrevista técnica en inglés: te preguntan de finanzas y contabilidad y esperan que respondas en inglés con soltura."
+    ],
+    "eligible_countries": [
+      "MX"
     ]
   },
   {
@@ -237,7 +276,10 @@
     "pay_range": "Por proyecto (verificar cada uno)",
     "referral_url": null,
     "status": "active",
-    "website": "https://appen.com"
+    "website": "https://appen.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://community.transperfect.com/jobs",
@@ -249,7 +291,10 @@
     "pay_range": "$54/tarea (SME)",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.transperfect.com/dataforce"
+    "website": "https://www.transperfect.com/dataforce",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://my.oneforma.com",
@@ -261,7 +306,10 @@
     "pay_range": "Mediana ~$10 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.oneforma.com"
+    "website": "https://www.oneforma.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://www.lionbridge.com",
@@ -273,7 +321,10 @@
     "pay_range": "$10 USD/hora (audio en español)",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.lionbridge.com"
+    "website": "https://www.lionbridge.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://experts.risedatalabs.com/jobs",
@@ -285,7 +336,10 @@
     "pay_range": "$15–45 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://risedatalabs.com"
+    "website": "https://risedatalabs.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://outlier.ai",
@@ -297,7 +351,10 @@
     "pay_range": "$6–8 USD/hora (roles sencillos)",
     "referral_url": null,
     "status": "active",
-    "website": "https://outlier.ai"
+    "website": "https://outlier.ai",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://jobs.telusdigital.com",
@@ -309,7 +366,10 @@
     "pay_range": "$9 USD/hora",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.telusdigital.com"
+    "website": "https://www.telusdigital.com",
+    "eligible_countries": [
+      "MX"
+    ]
   },
   {
     "apply_url": "https://jobs.lever.co/rws",
@@ -321,6 +381,9 @@
     "pay_range": "$6–7 USD/hora (roles sencillos)",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.rws.com"
+    "website": "https://www.rws.com",
+    "eligible_countries": [
+      "MX"
+    ]
   }
 ]

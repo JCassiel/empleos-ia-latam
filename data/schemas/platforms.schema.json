@@ -65,6 +65,13 @@
       "test_prep_guide": {
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
         "type": "string"
+      },
+      "eligible_countries": {
+        "items": {
+          "pattern": "^[A-Z]{2}$",
+          "type": "string"
+        },
+        "type": "array"
       }
     },
     "required": [

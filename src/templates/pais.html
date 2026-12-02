@@ -1,0 +1,21 @@
+<!-- src/templates/pais.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/paises/">Países</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ country_name }}</span>
+    </nav>
+    <h1 class="page-title">Trabajos de entrenamiento de IA en {{ country_name }}</h1>
+    <p class="page-subtitle">{{ count_label }} · Trabajo remoto.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-roles-pais">
+  <div class="container">
+    {{{ roles_html }}}
+    {{{ platforms_html }}}
+  </div>
+</section>

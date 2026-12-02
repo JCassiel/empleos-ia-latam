@@ -336,6 +336,17 @@ def validate_platforms(platforms: Any) -> tuple[list[str], set[str]]:
         if (prep is None) != (guide is None):
             errors.append(f"{prefix} ({pid}): 'test_prep' y 'test_prep_guide' van juntos.")
 
+        countries = item.get("eligible_countries")
+        if countries is not None and (
+            not isinstance(countries, list)
+            or not all(isinstance(c, str) and len(c) == 2 and c.isupper() for c in countries)
+        ):
+            errors.append(f"{prefix} ({pid}): 'eligible_countries' debe ser una lista de códigos ISO de 2 letras en mayúsculas.")
+        if mx is True and (not isinstance(countries, list) or "MX" not in countries):
+            errors.append(f"{prefix} ({pid}): con mexico_eligible true, 'eligible_countries' debe incluir 'MX'.")
+        if mx is False and isinstance(countries, list) and "MX" in countries:
+            errors.append(f"{prefix} ({pid}): con mexico_eligible false, 'eligible_countries' no debe incluir 'MX'.")
+
         status = item.get("status")
         if status not in ("active", "paused"):
             errors.append(f"{prefix} ({pid}): 'status' debe ser 'active' o 'paused'.")
@@ -962,6 +973,15 @@ def role_monthly_html(pay_top: float | None, hours_per_week: Any) -> str:
     )
 
 
+COUNTRIES = (
+    ("MX", "México", "mexico"),
+    ("CO", "Colombia", "colombia"),
+    ("AR", "Argentina", "argentina"),
+    ("CL", "Chile", "chile"),
+    ("PE", "Perú", "peru"),
+)
+
+
 def platform_trust_html(platform: dict[str, Any], role_count: int) -> str:
     """Sección "¿Es confiable?" de la página de plataforma (P1-7).
 
@@ -1399,6 +1419,8 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "categoria.html",
         TEMPLATES_DIR / "areas.html",
         TEMPLATES_DIR / "novedades.html",
+        TEMPLATES_DIR / "pais.html",
+        TEMPLATES_DIR / "paises.html",
         TEMPLATES_DIR / "guias.html",
         TEMPLATES_DIR / "guia.html",
         PARTIALS_DIR / "header.html",
@@ -1503,6 +1525,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
     novedades_tpl = load_template(TEMPLATES_DIR / "novedades.html")
+    pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
+    paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
@@ -2041,6 +2065,106 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         reverse=True,
     )
     feed_xml = build_feed(site["domain"], feed_items)
+
+    # 5d. Páginas por país LATAM (P1-5). El modelo de datos se amplió con
+    # `eligible_countries` en platforms.json, pero solo México tiene
+    # elegibilidad verificada: los demás países muestran un estado vacío
+    # honesto y NO entran al sitemap hasta tener roles verificados.
+    for code, country_name, cslug in COUNTRIES:
+        c_platforms = [
+            p for p in active_platforms
+            if code in (p.get("eligible_countries") or [])
+        ]
+        c_pids = {p["id"] for p in c_platforms}
+        c_roles = [
+            r for r in open_roles if r["platform_id"] in c_pids
+        ]
+        if c_roles:
+            c_roles_html = (
+                '<div class="ledger ledger--standalone">\n'
+                + "\n".join(
+                    render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+                    for r in c_roles
+                )
+                + "\n</div>"
+            )
+            count_label = (
+                f"{len(c_roles)} rol abierto verificado" if len(c_roles) == 1
+                else f"{len(c_roles)} roles abiertos verificados"
+            )
+        else:
+            c_roles_html = (
+                '<div class="empty-state">'
+                f"<p>Aún no tenemos roles con elegibilidad verificada para {country_name}. "
+                "La elegibilidad se verifica plataforma por plataforma; "
+                'mientras tanto, puedes revisar <a href="/empleos/">todos los roles abiertos</a> '
+                "(elegibles desde México).</p>"
+                "</div>"
+            )
+            count_label = "Aún sin roles verificados"
+        if c_platforms:
+            p_items = "".join(
+                f'<li><a href="/plataformas/{html.escape(p["id"], quote=True)}">{html.escape(p["name"])}</a>'
+                f" — {html.escape(p['pay_range'])}</li>"
+                for p in sorted(c_platforms, key=lambda p: p["name"].casefold())
+            )
+            platforms_html = (
+                '<section class="detail-related" aria-labelledby="titulo-plataformas-pais">'
+                f'<h2 id="titulo-plataformas-pais">Plataformas verificadas en {html.escape(country_name)}</h2>'
+                f"<ul>{p_items}</ul>"
+                "</section>"
+            )
+        else:
+            platforms_html = ""
+        pais_content = render_template(
+            pais_tpl,
+            {
+                "country_name": country_name,
+                "count_label": count_label,
+                "roles_html": c_roles_html,
+                "platforms_html": platforms_html,
+            },
+        )
+        pages[f"{cslug}/index.html"] = render_page(
+            page_title=f"Trabajos de entrenamiento de IA en {country_name} — {site['site_name']}",
+            meta_description=(
+                f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}."
+                if c_roles else
+                f"Trabajos de entrenamiento de IA en {country_name}: aún sin roles con elegibilidad verificada."
+            ),
+            canonical_path=f"/{cslug}/",
+            content_html=pais_content,
+            active_nav="",
+        )
+        if c_roles:
+            sitemap_paths.append(f"/{cslug}/")
+    countries_items = []
+    for code, name, slug in COUNTRIES:
+        c_pids = {
+            p["id"] for p in active_platforms
+            if code in (p.get("eligible_countries") or [])
+        }
+        c_count = len([r for r in open_roles if r["platform_id"] in c_pids])
+        status = (
+            f"{c_count} rol verificado" if c_count == 1 else
+            f"{c_count} roles verificados" if c_count > 1 else
+            "Próximamente — aún sin roles verificados"
+        )
+        countries_items.append(
+            f'<li><a href="/{slug}/">{html.escape(name)}</a> — {status}</li>'
+        )
+    countries_html = "<ul>\n" + "\n".join(countries_items) + "\n</ul>"
+    paises_content = render_template(paises_tpl, {"countries_html": countries_html})
+    pages["paises/index.html"] = render_page(
+        page_title=f"Trabajos de entrenamiento de IA por país — {site['site_name']}",
+        meta_description=(
+            "Roles de entrenamiento de IA por país de Latinoamérica, solo con elegibilidad verificada."
+        ),
+        canonical_path="/paises/",
+        content_html=paises_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/paises/")
 
     # 6. Blog: índice de guías (/guias/index.html) y posts individuales.
     posts_html = "\n".join(render_post_card(post_card_tpl, p) for p in posts)

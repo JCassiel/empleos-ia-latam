@@ -596,7 +596,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 74  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 80  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 5 países + /paises/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -634,7 +634,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 73  # 56 base + 15 páginas de rol + /areas/ + /novedades/
+    assert sitemap.count("<url>") == 75  # 56 base + 15 páginas de rol + /areas/ + /novedades/ + /mexico/ + /paises/
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -822,6 +822,30 @@ def test_build_novedades_y_feed(tmp_path):
     assert pub_dates == sorted(pub_dates, reverse=True)
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "/novedades/" in sitemap
+
+
+def test_build_paginas_por_pais(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Trabajos de entrenamiento de IA en México — TrabajaIA</title>" in mexico
+    assert "15 roles abiertos verificados" in mexico
+    assert "Plataformas verificadas en México" in mexico
+    colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
+    assert "Aún no tenemos roles con elegibilidad verificada para Colombia." in colombia
+    assert "Aún sin roles verificados" in colombia
+    paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/mexico/"' in paises
+    assert "15 roles verificados" in paises
+    assert "Próximamente — aún sin roles verificados" in paises
+    # Solo México (con roles) y el índice entran al sitemap.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/mexico/" in sitemap
+    assert "/paises/" in sitemap
+    assert "/colombia/" not in sitemap
+    assert "/argentina/" not in sitemap
+    assert "/chile/" not in sitemap
+    assert "/peru/" not in sitemap
 
 
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
