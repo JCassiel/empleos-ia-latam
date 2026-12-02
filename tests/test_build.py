@@ -139,16 +139,16 @@ def test_calculator_role_rows_paga_por_tarea_no_se_convierte():
     assert "USD/mes" not in unpaid_html
 
 
-def test_calculator_platform_rows_diecinueve_con_rango_y_cinco_sin_rango():
+def test_calculator_platform_rows_veinticinco_con_rango_y_cinco_sin_rango():
     platforms = load("platforms.json")
     ranged_html, other_html = B.build_calculator_platform_rows(platforms)
-    assert ranged_html.count("<tr>") == 19
+    assert ranged_html.count("<tr>") == 25
     assert other_html.count("<li>") == 5
     # DataForce paga por tarea: va aparte con su texto original, sin convertir.
     assert "DataForce" in other_html
     assert "$54/tarea" in other_html
-    # Ordenadas por tope descendente: Mercor ($150) va primera.
-    assert ranged_html.split("<tr>")[1].startswith("<td><a href=\"/plataformas/mercor\">Mercor</a></td>")
+    # Ordenadas por tope descendente: Braintrust ($200) va primera.
+    assert ranged_html.split("<tr>")[1].startswith("<td><a href=\"/plataformas/braintrust\">Braintrust</a></td>")
 
 
 def test_build_site_genera_calculadora(tmp_path):
@@ -825,7 +825,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 82  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 5 países + /paises/ + /calculadora/ + /glosario/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 88  # 56 + 15 páginas de rol + 6 fichas nuevas (lote 1 P2-1) + /areas/ + /novedades/ + 5 países + /paises/ + /calculadora/ + /glosario/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -863,7 +863,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 77  # 56 base + 15 páginas de rol + /areas/ + /novedades/ + /mexico/ + /paises/ + /calculadora/ + /glosario/
+    assert sitemap.count("<url>") == 83  # 56 base + 15 páginas de rol + 6 fichas nuevas (lote 1 P2-1) + /areas/ + /novedades/ + /mexico/ + /paises/ + /calculadora/ + /glosario/
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):

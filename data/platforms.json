@@ -385,5 +385,95 @@
     "eligible_countries": [
       "MX"
     ]
+  },
+  {
+    "id": "superannotate",
+    "name": "SuperAnnotate (SME Careers)",
+    "pay_range": "$15–150 USD/hora (según dominio)",
+    "focus": "Anotación y evaluación de IA por expertos (SME)",
+    "website": "https://sme.careers",
+    "apply_url": "https://sme.careers",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Red de expertos de SuperAnnotate. Entrevista por video con IA + examen de calificación; pago semanal por Deel. Roles en español abiertos para México (p. ej. Spanish Language Expert, $35 USD/hora).",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "afterquery",
+    "name": "AfterQuery",
+    "pay_range": "$45–150 USD/hora (típico; mediana $80)",
+    "focus": "Evaluación de IA por expertos (finanzas, legal, ciencia)",
+    "website": "https://afterquery.com",
+    "apply_url": "https://experts.afterquery.com/apply",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Pago por Stripe; la lista de países excluidos de Stripe no incluye a México.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "braintrust",
+    "name": "Braintrust",
+    "pay_range": "$20–200 USD/hora (según tarea)",
+    "focus": "Entrenamiento y evaluación de IA por talento verificado",
+    "website": "https://www.usebraintrust.com/ai-training",
+    "apply_url": "https://www.usebraintrust.com/ai-training",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Registro + entrevista de habilidades con IA; se requieren 3+ años de experiencia profesional. Pago semanal por Stripe o Wise.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "opentrain",
+    "name": "OpenTrain",
+    "pay_range": "$12–50 USD/hora (típico; mediana $20)",
+    "focus": "Marketplace de proyectos de entrenamiento de IA",
+    "website": "https://www.opentrain.ai",
+    "apply_url": "https://app.opentrain.ai",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Marketplace que agrega proyectos de más de 20 plataformas; registro gratis para freelancers. México entre los 52 países elegibles para pago por Stripe.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "innodata",
+    "name": "Innodata",
+    "pay_range": "$15 USD/hora (asociado de IA generativa; otros roles sin paga publicada)",
+    "focus": "Entrenamiento de IA y evaluación cultural en español",
+    "website": "https://www.innodata.com",
+    "apply_url": "https://job-boards.greenhouse.io/innodatainc",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Roles específicos para México (p. ej. Spanish Cultural Prompt Evaluator). Se aplica por Greenhouse o por formulario de Google según el rol.",
+    "eligible_countries": [
+      "MX"
+    ]
+  },
+  {
+    "id": "prolific",
+    "name": "Prolific",
+    "pay_range": "Desde $8 USD/hora por estudio (mínimo por hora estimada; recomendado $12)",
+    "focus": "Estudios de investigación y evaluación de IA",
+    "website": "https://www.prolific.com",
+    "apply_url": "https://app.prolific.com",
+    "referral_url": null,
+    "mexico_eligible": true,
+    "status": "active",
+    "notes": "Lista de espera para participar; verificación de identidad con selfie-video. Pago solo por PayPal. El trabajo de evaluación de IA corre por el grupo 'AI Taskers' (por invitación).",
+    "eligible_countries": [
+      "MX"
+    ]
   }
 ]
