@@ -1,6 +1,9 @@
 # Versión en inglés `/en/` — alcance y plan (P2-4)
 
-**Estado: SOLO ALCANCE. Nada desplegado, nada traducido todavía.**
+**Estado: FASE 1 DESPLEGADA 2 dic 2026 (deploy 88670f54; verificación
+en vivo OK: /en/ 200, 12 roles, 22 plataformas, calculadora y
+glosario en inglés, hreflang es/en/x-default, referidos en los
+botones de aplicar). Fase 2 (guías) pendiente.**
 Documento de decisión para Cassiel. Cuando él apruebe, se ejecuta
 por fases, con preview en staging antes de tocar producción.
 
@@ -50,10 +53,13 @@ por fases, con preview en staging antes de tocar producción.
 
 ## Decisiones que faltan (de Cassiel)
 
-1. ¿Se hace `/en/`? (Sí / No / Más adelante)
-2. ¿Fase 1 sola, o Fase 1 + 2 juntas?
-3. ¿Quién revisa el inglés? (Él mismo, o se publica la traducción
-   base y se corrige con el uso.)
+1. ¿Se hace `/en/`? **Sí — aprobado 2 dic ~14:06** ("ya lanza la versión
+   en inglés... ya puedes desplegarla").
+2. ¿Fase 1 sola, o Fase 1 + 2 juntas? **Fase 1 sola** (confirmado 2 dic
+   14:10); las guías después.
+3. ¿Quién revisa el inglés? **Manolo** lo revisa después del deploy
+   (decisión 2 dic 14:10) y lo monitorea periódicamente (auditoría
+   semanal).
 
 ## Trabajo técnico estimado
 
@@ -62,6 +68,12 @@ por fases, con preview en staging antes de tocar producción.
   `_en` en los esquemas JSON + validación, tests (conteos por idioma,
   hreflang, sitemap), preview en `empleos-ia-latam-staging`,
   verificación en vivo, y solo entonces deploy a producción.
+- **Realidad 2 dic 2026:** Fase 1 hecha en 2 commits (42dc669 build +
+  plantillas, 6c50426 main.js bilingüe) sobre los datos limpios
+  (22 plataformas, 12 roles, 15 términos de glosario, todos con `_en`);
+  198 tests en verde (11 nuevos EN), 118 páginas (79 ES + 39 EN),
+  sitemap 113 URLs, feed sigue en español. Deploy directo a
+  producción por aprobación expresa de Cassiel (88670f54).
 - Fase 2: ~30–45 min por guía (traducción + revisión + imagen, que
   se reutiliza).
 - Mantenimiento: cada plataforma/rol nuevo lleva su texto `_en`
@@ -74,3 +86,6 @@ por fases, con preview en staging antes de tocar producción.
   en el navegador, y solo con su visto bueno desplegar a producción.
 - Nunca desplegar `/en/` a producción sin que Cassiel haya visto la
   preview.
+- **Excepción 2 dic 2026:** la Fase 1 se desplegó directo a producción
+  por aprobación expresa de Cassiel ("ya puedes desplegarla"); la
+  regla de staging sigue vigente para la Fase 2 y cambios mayores.
