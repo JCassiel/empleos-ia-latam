@@ -951,6 +951,56 @@ def role_monthly_html(pay_top: float | None, hours_per_week: Any) -> str:
     )
 
 
+def platform_trust_html(platform: dict[str, Any], role_count: int) -> str:
+    """Sección "¿Es confiable?" de la página de plataforma (P1-7).
+
+    Solo afirma lo verificado en nuestro tablero: roles listados, paga
+    publicada y elegibilidad desde México. Nunca dice que una plataforma
+    es "100 % segura": la verificación completa está en la guía
+    anti-estafa, que es el enlace de salida de esta sección.
+    """
+    name = platform["name"]
+    mx = platform["mexico_eligible"]
+    if role_count > 0 and mx is True:
+        roles_label = "1 rol abierto" if role_count == 1 else f"{role_count} roles abiertos"
+        verdict = (
+            f"Según lo que verificamos en nuestro tablero: {name} tiene {roles_label} "
+            "elegibles desde México y publica su rango de paga. Eso no es una "
+            "garantía: verifica siempre la publicación original antes de dar tus datos."
+        )
+    elif role_count > 0:
+        roles_label = "1 rol abierto" if role_count == 1 else f"{role_count} roles abiertos"
+        verdict = (
+            f"{name} tiene {roles_label} listados en nuestro tablero, pero su "
+            "elegibilidad desde México no está confirmada: verifica en su sitio "
+            "oficial antes de postularte."
+        )
+    else:
+        verdict = (
+            f"No tenemos roles abiertos listados de {name} hoy. Verifica la "
+            "publicación original en su sitio oficial y la guía anti-estafa "
+            "antes de dar tus datos."
+        )
+    pay_label = platform.get("pay_range") or "No publica un rango de paga en nuestro tablero"
+    mx_label = "Sí" if mx is True else "Sin confirmar"
+    return (
+        '<div class="detail-notes">'
+        f"<h2>¿Es confiable {html.escape(name)}?</h2>"
+        f"<p>{html.escape(verdict)}</p>"
+        "<ul>"
+        f"<li>Roles abiertos listados: {role_count}</li>"
+        f"<li>Paga publicada: {html.escape(pay_label)}</li>"
+        f"<li>Acepta México: {mx_label}</li>"
+        "</ul>"
+        "<p>Antes de dar tus datos, lee la guía: "
+        '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
+        "Cómo saber si una plataforma de entrenamiento de IA es confiable "
+        "(y cómo detectar estafas)</a>. La regla de oro: ninguna plataforma "
+        "legítima te pide dinero para trabajar.</p>"
+        "</div>"
+    )
+
+
 def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
     pay = role.get("pay")
     pay_note = role.get("pay_note")
@@ -1734,6 +1784,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "notes_html": notes_html,
                 "roles_count": str(len(p_roles)),
                 "roles_html": p_roles_html,
+                "trust_html": platform_trust_html(platform, len(p_roles)),
             },
         )
         rel_path = f"plataformas/{pid}.html"

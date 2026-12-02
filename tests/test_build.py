@@ -739,6 +739,41 @@ def test_build_pagina_de_area_con_paga_y_guias(tmp_path):
     assert "/areas/" in sitemap
 
 
+def test_platform_trust_html_veredictos():
+    con_roles = B.platform_trust_html(
+        {"name": "Mercor", "mexico_eligible": True, "pay_range": "$40–150 USD/hora", "website": "https://mercor.com"},
+        5,
+    )
+    assert "¿Es confiable Mercor?" in con_roles
+    assert "5 roles abiertos" in con_roles
+    assert "Acepta México: Sí" in con_roles
+    assert "/guias/como-saber-si-una-plataforma-de-ia-es-confiable" in con_roles
+    assert "ninguna plataforma legítima te pide dinero para trabajar" in con_roles
+    sin_roles = B.platform_trust_html(
+        {"name": "X", "mexico_eligible": True, "pay_range": None, "website": "https://x.com"},
+        0,
+    )
+    assert "No tenemos roles abiertos listados de X hoy." in sin_roles
+    sin_mx = B.platform_trust_html(
+        {"name": "Y", "mexico_eligible": False, "pay_range": "$10 USD/hora", "website": "https://y.com"},
+        2,
+    )
+    assert "elegibilidad desde México no está confirmada" in sin_mx
+
+
+def test_build_pagina_plataforma_lleva_es_confiable(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
+    assert "¿Es confiable Mercor?" in page
+    assert "Roles abiertos listados: 7" in page
+    # Nunca se promete seguridad absoluta.
+    assert "100 % segura" not in page
+    assert "100% segura" not in page
+    for html_file in out.rglob("*.html"):
+        assert "100 % segura" not in html_file.read_text(encoding="utf-8")
+
+
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
