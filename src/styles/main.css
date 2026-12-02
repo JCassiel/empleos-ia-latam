@@ -47,6 +47,11 @@ body {
 
 a {
   color: var(--ink);
+}
+
+::selection {
+  background: var(--lime);
+  color: #0e1513;
   text-underline-offset: 2px;
 }
 
@@ -176,7 +181,7 @@ summary:focus-visible {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: var(--ink-mute);
+  color: var(--lime);
 }
 
 .hero-title {
@@ -338,7 +343,7 @@ summary:focus-visible {
   padding: 1.5rem;
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lime);
   border-radius: var(--radius);
 }
 
@@ -382,7 +387,7 @@ summary:focus-visible {
   width: 2.3rem;
   height: 2.3rem;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--lime);
   color: var(--surface);
   font-family: var(--font-mono);
   font-weight: 700;
@@ -429,7 +434,7 @@ summary:focus-visible {
   color: var(--ink);
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -444,8 +449,8 @@ summary:focus-visible {
    van siempre juntas, en el HTML del servidor y en main.js. */
 .chip--active,
 .chip[aria-pressed="true"] {
-  background-color: var(--ink);
-  border-color: var(--ink);
+  background-color: var(--lime);
+  border-color: var(--lime);
   color: var(--surface);
   font-weight: 700;
 }
@@ -505,6 +510,11 @@ button.chip {
   color: var(--ink);
   font-size: 0.93rem;
   font-weight: 700;
+}
+
+input[type="email"]::placeholder,
+input[type="search"]::placeholder {
+  color: var(--ink-mute);
 }
 
 input[type="email"],
@@ -745,7 +755,7 @@ input[type="search"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--ink);
+  background-color: var(--lime);
   color: var(--surface);
   border-color: var(--ink);
   font-family: var(--font-mono);
@@ -928,7 +938,7 @@ input[type="search"] {
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.22rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 4px;
   text-align: center;
 }
 
@@ -938,13 +948,13 @@ input[type="search"] {
 }
 
 .badge--media {
-  background-color: var(--lime-tint);
-  color: var(--lime);
+  background-color: var(--ink-tint);
+  color: var(--ink);
 }
 
 .badge--alta {
-  background-color: var(--ink-tint);
-  color: var(--ink);
+  background-color: var(--coral-tint);
+  color: var(--coral);
 }
 
 .card-summary,
@@ -1086,7 +1096,7 @@ input[type="search"] {
   margin-bottom: 2rem;
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lime);
   border-radius: var(--radius);
 }
 
@@ -1133,7 +1143,7 @@ input[type="search"] {
   padding: 1rem 1.15rem;
   background-color: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lime);
   border-radius: var(--radius);
   font-size: 0.92rem;
   color: var(--ink-soft);
@@ -1141,9 +1151,11 @@ input[type="search"] {
 
 /* Cierre motivador */
 .cta-banner {
-  background-color: var(--ink);
-  color: var(--surface);
+  background-color: var(--surface);
+  color: var(--ink);
   padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .cta-banner-inner {
@@ -1168,16 +1180,16 @@ input[type="search"] {
 }
 
 .cta-banner .btn--ghost {
-  color: var(--surface);
-  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  border-color: rgba(242, 239, 230, 0.5);
 }
 
 .cta-banner .btn--ghost:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--surface);
+  background-color: rgba(242, 239, 230, 0.1);
+  color: var(--ink);
 }
 
-/* Botones: tinta para navegar, azul SOLO para aplicar. */
+/* Botones: lima SOLO para aplicar; crema para las acciones principales. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1214,7 +1226,7 @@ input[type="search"] {
 }
 
 .btn--accent:hover {
-  background-color: #1a35c8;
+  background-color: #aed61f;
   color: var(--surface);
 }
 
@@ -1480,7 +1492,9 @@ input[type="search"] {
 }
 
 .post-content table {
-  width: 100%;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   margin: 0 0 1.25rem;
   border-collapse: collapse;
   font-size: 0.95rem;
