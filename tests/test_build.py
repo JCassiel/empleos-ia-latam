@@ -1038,6 +1038,113 @@ def test_build_pagina_de_area_con_paga_y_guias(tmp_path):
     assert "/areas/" in sitemap
 
 
+def test_platform_faq_items_tres_preguntas_es():
+    items = B.platform_faq_items(
+        {"name": "Mercor", "mexico_eligible": True, "pay_range": "$40–150 USD/hora"},
+        5,
+    )
+    assert len(items) == 3
+    questions = [q for q, _ in items]
+    assert questions == [
+        "¿Es confiable Mercor?",
+        "¿Cuánto paga Mercor?",
+        "¿Acepta personas en México?",
+    ]
+    assert "5 roles abiertos" in items[0][1]
+    assert "$40–150 USD/hora" in items[1][1]
+    assert items[2][1] == "Sí. Tiene 5 roles abiertos elegibles desde México."
+
+
+def test_platform_faq_items_casos_limite():
+    sin_roles = B.platform_faq_items(
+        {"name": "X", "mexico_eligible": True, "pay_range": None}, 0
+    )
+    assert "No tenemos roles abiertos listados de X hoy." in sin_roles[0][1]
+    assert sin_roles[1][1] == "No publica un rango de paga en nuestro tablero."
+    assert sin_roles[2][1] == "Sí, pero hoy no tenemos roles abiertos listados de X."
+    sin_mx = B.platform_faq_items(
+        {"name": "Y", "mexico_eligible": False, "pay_range": "$10 USD/hora"}, 2
+    )
+    assert "elegibilidad desde México no está confirmada" in sin_mx[0][1]
+    assert "no está confirmada" in sin_mx[2][1]
+    sin_mx_sin_roles = B.platform_faq_items(
+        {"name": "Z", "mexico_eligible": "unverified", "pay_range": "$10 USD/hora"}, 0
+    )
+    assert "No está confirmado" in sin_mx_sin_roles[2][1]
+
+
+def test_platform_faq_items_en():
+    items = B.platform_faq_items(
+        {"name": "Mercor", "mexico_eligible": True, "pay_range": "$40–150 USD/hora",
+         "pay_range_en": "Up to $150 USD/hr"},
+        5,
+        "en",
+    )
+    assert [q for q, _ in items] == [
+        "Is Mercor trustworthy?",
+        "How much does Mercor pay?",
+        "Does it accept people in Mexico?",
+    ]
+    assert "Up to $150 USD/hr" in items[1][1]
+    assert items[2][1] == "Yes. It has 5 open roles eligible from Mexico."
+
+
+def _platform_faq_json(platform, role_count, lang="es"):
+    out = B.build_platform_faq_jsonld(platform, role_count, lang)
+    assert out.startswith('<script type="application/ld+json">')
+    assert out.endswith("</script>")
+    inner = out[len('<script type="application/ld+json">') : -len("</script>")]
+    return json.loads(inner)
+
+
+def test_build_platform_faq_jsonld_valido():
+    data = _platform_faq_json(
+        {"name": "Mercor", "mexico_eligible": True, "pay_range": "$40–150 USD/hora"}, 5
+    )
+    assert data["@type"] == "FAQPage"
+    assert len(data["mainEntity"]) == 3
+    for item in data["mainEntity"]:
+        assert item["@type"] == "Question"
+        assert item["name"]
+        assert item["acceptedAnswer"]["@type"] == "Answer"
+        assert item["acceptedAnswer"]["text"]
+    assert data["mainEntity"][0]["name"] == "¿Es confiable Mercor?"
+
+
+def test_build_platform_faq_jsonld_no_cierra_el_script():
+    # Ningún texto puede romper el bloque <script> con un "</script>".
+    out = B.build_platform_faq_jsonld(
+        {"name": "X</script>", "mexico_eligible": True, "pay_range": "$1</script> USD/hora"}, 1
+    )
+    assert out.count("</script>") == 1
+    assert out.endswith("</script>")
+
+
+def test_build_paginas_plataforma_llevan_faqpage_que_coincide_con_lo_visible(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    for platform_file in sorted((out / "plataformas").glob("*.html")):
+        if platform_file.name == "index.html":
+            continue  # el índice de plataformas no es una ficha
+        page = platform_file.read_text(encoding="utf-8")
+        assert page.count('"@type": "FAQPage"') == 1, platform_file
+        start = page.index('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage"')
+        end = page.index("</script>", start)
+        inner = page[start + len('<script type="application/ld+json">') : end]
+        data = json.loads(inner)
+        assert len(data["mainEntity"]) == 3, platform_file
+        # Cada pregunta y cada respuesta del JSON-LD está visible en la página.
+        for item in data["mainEntity"]:
+            assert item["name"] in page, platform_file
+            assert item["acceptedAnswer"]["text"] in page, platform_file
+    for platform_file in sorted((out / "en" / "platforms").glob("*.html")):
+        if platform_file.name == "index.html":
+            continue  # el índice de plataformas no es una ficha
+        page = platform_file.read_text(encoding="utf-8")
+        assert page.count('"@type": "FAQPage"') == 1, platform_file
+        assert "trustworthy?" in page, platform_file
+
+
 def test_platform_trust_html_veredictos():
     con_roles = B.platform_trust_html(
         {"name": "Mercor", "mexico_eligible": True, "pay_range": "$40–150 USD/hora", "website": "https://mercor.com"},
@@ -1045,7 +1152,8 @@ def test_platform_trust_html_veredictos():
     )
     assert "¿Es confiable Mercor?" in con_roles
     assert "5 roles abiertos" in con_roles
-    assert "Acepta México: Sí" in con_roles
+    assert "¿Cuánto paga Mercor?" in con_roles
+    assert "Sí. Tiene 5 roles abiertos elegibles desde México." in con_roles
     assert "/guias/como-saber-si-una-plataforma-de-ia-es-confiable" in con_roles
     assert "ninguna plataforma legítima te pide dinero para trabajar" in con_roles
     sin_roles = B.platform_trust_html(
@@ -1065,7 +1173,9 @@ def test_build_pagina_plataforma_lleva_es_confiable(tmp_path):
     B.build_site(out)
     page = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
     assert "¿Es confiable Mercor?" in page
-    assert "Roles abiertos listados: 7" in page
+    assert "¿Cuánto paga Mercor?" in page
+    assert "¿Acepta personas en México?" in page
+    assert "Sí. Tiene 7 roles abiertos elegibles desde México." in page
     # Nunca se promete seguridad absoluta.
     assert "100 % segura" not in page
     assert "100% segura" not in page

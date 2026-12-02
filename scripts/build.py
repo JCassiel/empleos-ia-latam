@@ -1392,13 +1392,13 @@ COUNTRIES = (
 )
 
 
-def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "es") -> str:
-    """Sección "¿Es confiable?" de la página de plataforma (P1-7).
+def platform_faq_items(platform: dict[str, Any], role_count: int, lang: str = "es") -> list[tuple[str, str]]:
+    """Preguntas y respuestas de la sección de confianza de una plataforma.
 
-    Solo afirma lo verificado en nuestro tablero: roles listados, paga
-    publicada y elegibilidad desde México. Nunca dice que una plataforma
-    es "100 % segura": la verificación completa está en la guía
-    anti-estafa, que es el enlace de salida de esta sección.
+    Son los mismos datos verificados del tablero que ya mostraba la
+    sección "¿Es confiable?": veredicto, paga publicada y elegibilidad
+    desde México. Cada respuesta es texto plano y es la misma que se ve
+    en la página, para que el JSON-LD FAQPage coincida con lo visible.
     """
     name = platform["name"]
     mx = platform["mexico_eligible"]
@@ -1410,6 +1410,7 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
                 "eligible from Mexico and publishes its pay range. That's not a "
                 "guarantee: always check the original posting before sharing your details."
             )
+            mx_answer = f"Yes. It has {roles_label} eligible from Mexico."
         elif role_count > 0:
             roles_label = "1 open role" if role_count == 1 else f"{role_count} open roles"
             verdict = (
@@ -1417,30 +1418,28 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
                 "eligibility from Mexico isn't confirmed: check its official "
                 "site before applying."
             )
+            mx_answer = "Its eligibility from Mexico isn't confirmed: check its official site before applying."
         else:
             verdict = (
                 f"We have no open roles listed from {name} today. Check the "
                 "original posting on its official site and the anti-scam guide "
                 "before sharing your details."
             )
-        pay_label = platform.get("pay_range_en") or platform.get("pay_range") or "Doesn't publish a pay range on our board"
-        mx_label = "Yes" if mx is True else "Not confirmed"
-        return (
-            '<div class="detail-notes">'
-            f"<h2>Is {html.escape(name)} trustworthy?</h2>"
-            f"<p>{html.escape(verdict)}</p>"
-            "<ul>"
-            f"<li>Open roles listed: {role_count}</li>"
-            f"<li>Posted pay: {html.escape(pay_label)}</li>"
-            f"<li>Accepts Mexico: {mx_label}</li>"
-            "</ul>"
-            "<p>Before sharing your details, read the guide: "
-            '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
-            "How to tell if an AI training platform is trustworthy "
-            "(and how to spot scams)</a> (in Spanish). The golden rule: no "
-            "legitimate platform asks you for money to work.</p>"
-            "</div>"
-        )
+            mx_answer = (
+                f"Yes, but we have no open roles listed from {name} today."
+                if mx is True
+                else f"Not confirmed, and we have no open roles listed from {name} today."
+            )
+        pay_label = platform.get("pay_range_en") or platform.get("pay_range")
+        if pay_label:
+            pay_answer = f"On our board, {name} posts a pay range of {pay_label}."
+        else:
+            pay_answer = "It doesn't post a pay range on our board."
+        return [
+            (f"Is {name} trustworthy?", verdict),
+            (f"How much does {name} pay?", pay_answer),
+            ("Does it accept people in Mexico?", mx_answer),
+        ]
     if role_count > 0 and mx is True:
         roles_label = "1 rol abierto" if role_count == 1 else f"{role_count} roles abiertos"
         verdict = (
@@ -1448,6 +1447,7 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
             "elegibles desde México y publica su rango de paga. Eso no es una "
             "garantía: verifica siempre la publicación original antes de dar tus datos."
         )
+        mx_answer = f"Sí. Tiene {roles_label} elegibles desde México."
     elif role_count > 0:
         roles_label = "1 rol abierto" if role_count == 1 else f"{role_count} roles abiertos"
         verdict = (
@@ -1455,31 +1455,100 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
             "elegibilidad desde México no está confirmada: verifica en su sitio "
             "oficial antes de postularte."
         )
+        mx_answer = "Su elegibilidad desde México no está confirmada: verifica en su sitio oficial antes de postularte."
     else:
         verdict = (
             f"No tenemos roles abiertos listados de {name} hoy. Verifica la "
             "publicación original en su sitio oficial y la guía anti-estafa "
             "antes de dar tus datos."
         )
-    pay_label = platform.get("pay_range") or "No publica un rango de paga en nuestro tablero"
-    mx_label = "Sí" if mx is True else "Sin confirmar"
+        mx_answer = (
+            f"Sí, pero hoy no tenemos roles abiertos listados de {name}."
+            if mx is True
+            else f"No está confirmado y hoy no tenemos roles abiertos listados de {name}."
+        )
+    pay_label = platform.get("pay_range")
+    if pay_label:
+        pay_answer = f"En nuestro tablero, {name} publica un rango de paga de {pay_label}."
+    else:
+        pay_answer = "No publica un rango de paga en nuestro tablero."
+    return [
+        (f"¿Es confiable {name}?", verdict),
+        (f"¿Cuánto paga {name}?", pay_answer),
+        ("¿Acepta personas en México?", mx_answer),
+    ]
+
+
+def build_platform_faq_jsonld(platform: dict[str, Any], role_count: int, lang: str = "es") -> str:
+    """JSON-LD FAQPage de una ficha de plataforma.
+
+    Usa exactamente las preguntas y respuestas visibles de la sección de
+    confianza (platform_faq_items), para que el marcado coincida con lo
+    que ve el visitante.
+    """
+    payload: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": answer,
+                },
+            }
+            for question, answer in platform_faq_items(platform, role_count, lang)
+        ],
+    }
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
+def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "es") -> str:
+    """Sección de confianza de la página de plataforma (P1-7), en Q&A visible.
+
+    Solo afirma lo verificado en nuestro tablero: roles listados, paga
+    publicada y elegibilidad desde México. Nunca dice que una plataforma
+    es "100 % segura": la verificación completa está en la guía
+    anti-estafa, que es el enlace de salida de esta sección. Las
+    preguntas y respuestas son las mismas que lleva el JSON-LD FAQPage
+    de la ficha (platform_faq_items).
+    """
+    name = platform["name"]
+    items = platform_faq_items(platform, role_count, lang)
+    if lang == "en":
+        heading = f"Frequently asked questions about {name}"
+        guide_html = (
+            "Before sharing your details, read the guide: "
+            '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
+            "How to tell if an AI training platform is trustworthy "
+            "(and how to spot scams)</a> (in Spanish). The golden rule: no "
+            "legitimate platform asks you for money to work."
+        )
+    else:
+        heading = f"Preguntas frecuentes sobre {name}"
+        guide_html = (
+            "Antes de dar tus datos, lee la guía: "
+            '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
+            "Cómo saber si una plataforma de entrenamiento de IA es confiable "
+            "(y cómo detectar estafas)</a>. La regla de oro: ninguna plataforma "
+            "legítima te pide dinero para trabajar."
+        )
+    qa_html = "".join(
+        f'<article class="faq-item"><h3>{html.escape(question)}</h3>'
+        f"<p>{html.escape(answer)}</p></article>"
+        for question, answer in items
+    )
     return (
         '<div class="detail-notes">'
-        f"<h2>¿Es confiable {html.escape(name)}?</h2>"
-        f"<p>{html.escape(verdict)}</p>"
-        "<ul>"
-        f"<li>Roles abiertos listados: {role_count}</li>"
-        f"<li>Paga publicada: {html.escape(pay_label)}</li>"
-        f"<li>Acepta México: {mx_label}</li>"
-        "</ul>"
-        "<p>Antes de dar tus datos, lee la guía: "
-        '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
-        "Cómo saber si una plataforma de entrenamiento de IA es confiable "
-        "(y cómo detectar estafas)</a>. La regla de oro: ninguna plataforma "
-        "legítima te pide dinero para trabajar.</p>"
+        f"<h2>{html.escape(heading)}</h2>"
+        '<div class="faq-list">'
+        f"{qa_html}"
+        "</div>"
+        f"<p>{guide_html}</p>"
         "</div>"
     )
-
 
 def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
     pay = role.get("pay")
@@ -2798,6 +2867,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "trust_html": platform_trust_html(platform, len(p_roles)),
             },
         )
+        # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
+        p_content += "\n" + build_platform_faq_jsonld(platform, len(p_roles))
         rel_path = f"plataformas/{pid}.html"
         canonical_path = f"/plataformas/{pid}"
         sitemap_paths.append(canonical_path)
@@ -3550,6 +3621,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "trust_html": platform_trust_html(platform, len(p_roles), "en"),
             },
         )
+        # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
+        p_content += "\n" + build_platform_faq_jsonld(platform, len(p_roles), "en")
         pages[f"en/platforms/{pid}.html"] = render_page(
             page_title=f"{platform['name']} — {site['site_name']}",
             meta_description=build_platform_meta_description(platform, len(p_roles), "en"),
