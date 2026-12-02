@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-02",
+  "results": [
+    {
+      "id": "global-ai-expert-evaluator-telus",
+      "title": "Global AI Expert & Evaluator",
+      "platform": "TELUS Digital AI Community",
+      "url": "https://aitrainer.work/jobs/telus/global-ai-expert-evaluator",
+      "http_status": 200,
+      "final_url": "https://aitrainer.work/jobs/telus/global-ai-expert-evaluator",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+      "title": "Quality Assurance Rater, Spanish speakers in Mexico",
+      "platform": "TELUS Digital AI Community",
+      "url": "https://jobs.telusdigital.com/jobs/17841159-quality-assurance-rater-spanish-mexico",
+      "http_status": null,
+      "final_url": "https://jobs.telusdigital.com/jobs/17841159-quality-assurance-rater-spanish-mexico",
+      "verdict": "blocked",
+      "evidence": "no se pudo pedir la página (Remote end closed connection without response)"
+    },
+    {
+      "id": "search-engine-evaluator-spanish-rws",
+      "title": "Search Engine Evaluator - Spanish",
+      "platform": "RWS TrainAI",
+      "url": "https://jobs.lever.co/rws/18333c4d-fbd7-402e-9fe5-8a7ad1015f4f",
+      "http_status": 200,
+      "final_url": "https://jobs.lever.co/rws/18333c4d-fbd7-402e-9fe5-8a7ad1015f4f",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "android-ai-evaluator-spanish-mexico-outlier",
+      "title": "Android AI Evaluator - Spanish (Mexico)",
+      "platform": "Outlier",
+      "url": "https://aitrainer.work/jobs/outlier/android-ai-evaluator-spanish-mexico",
+      "http_status": 200,
+      "final_url": "https://aitrainer.work/jobs/outlier/android-ai-evaluator-spanish-mexico",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "spanish-bilingual-expert-mexico-micro1",
+      "title": "Spanish Bilingual Expert (Mexico)",
+      "platform": "micro1",
+      "url": "https://aitrainerhq.com/job/2el1eqsi9l-spanish-bilingual-expert-mexico",
+      "http_status": 200,
+      "final_url": "https://aitrainerhq.com/job/2el1eqsi9l-spanish-bilingual-expert-mexico",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "mexican-spanish-linguistic-expert-mercor",
+      "title": "Mexican Spanish Linguistic Expert",
+      "platform": "Mercor",
+      "url": "https://aitrainerhq.com/job/1cumm74v2t-mexican-spanish-linguistic-expert",
+      "http_status": 200,
+      "final_url": "https://aitrainerhq.com/job/1cumm74v2t-mexican-spanish-linguistic-expert",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "market-research-expert-insights-ai-trainer-mercor",
+      "title": "Market Research Expert - Insights - AI Trainer",
+      "platform": "Mercor",
+      "url": "https://remotive.com/remote/jobs/marketing/market-research-expert-insights-ai-trainer-6562508",
+      "http_status": 200,
+      "final_url": "https://remotive.com/remote/jobs/marketing/market-research-expert-insights-ai-trainer-6562508",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "data-analysis-expert-evaluator-mercor",
+      "title": "Data Analysis Expert - Evaluator",
+      "platform": "Mercor",
+      "url": "https://www.talent.com/view?id=633684092129975750",
+      "http_status": 200,
+      "final_url": "https://www.talent.com/view?id=633684092129975750",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "spanish-language-evaluator-rise-data-labs",
+      "title": "Spanish Language Evaluator",
+      "platform": "Rise Data Labs",
+      "url": "https://humanswanted.io/jobs/spanish-language-evaluator-at-rise-data-labs-3189a0d98472",
+      "http_status": 200,
+      "final_url": "https://humanswanted.io/jobs/spanish-language-evaluator-at-rise-data-labs-3189a0d98472",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "generalist-for-queries-testing-vision-mercor",
+      "title": "Generalist for Queries Testing Vision",
+      "platform": "Mercor",
+      "url": "https://aitrainerhq.com/job/26qcw56tyr-generalist-for-queries-testing-vision",
+      "http_status": 200,
+      "final_url": "https://aitrainerhq.com/job/26qcw56tyr-generalist-for-queries-testing-vision",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "rubrics-expert-generalist-mercor",
+      "title": "Rubrics Expert – Generalist",
+      "platform": "Mercor",
+      "url": "https://work.mercor.com/jobs/list_AAABoh_5IzK-FjrYsTBDUpmc/rubrics-expert-generalist",
+      "http_status": 403,
+      "final_url": "https://work.mercor.com/jobs/list_AAABoh_5IzK-FjrYsTBDUpmc/rubrics-expert-generalist",
+      "verdict": "blocked",
+      "evidence": "la página devuelve HTTP 403 (anti-bot o error)"
+    },
+    {
+      "id": "rubrics-expert-technology-software-mercor",
+      "title": "Rubrics Expert – Technology & Software",
+      "platform": "Mercor",
+      "url": "https://work.mercor.com/jobs/list_AAABoh_5Qv09iivLH2lAzYaF/rubrics-expert-technology-software",
+      "http_status": 403,
+      "final_url": "https://work.mercor.com/jobs/list_AAABoh_5Qv09iivLH2lAzYaF/rubrics-expert-technology-software",
+      "verdict": "blocked",
+      "evidence": "la página devuelve HTTP 403 (anti-bot o error)"
+    },
+    {
+      "id": "spanish-linguistic-expert-mercor",
+      "title": "Spanish Linguistic Expert",
+      "platform": "Mercor",
+      "url": "https://aitrainerhq.com/job/j6lydc2oi-spanish-linguistic-expert",
+      "http_status": 200,
+      "final_url": "https://aitrainerhq.com/job/j6lydc2oi-spanish-linguistic-expert",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "ai-training-contributor-spanish-lilt",
+      "title": "AI Training Contributor – Spanish",
+      "platform": "Lilt",
+      "url": "https://aitrainerhq.com/job/j3296srm2-ai-training-contributor-spanish",
+      "http_status": 200,
+      "final_url": "https://aitrainerhq.com/job/j3296srm2-ai-training-contributor-spanish",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    },
+    {
+      "id": "financial-analysis-accounting-expert-anyoneai",
+      "title": "Financial Analysis & Accounting Expert",
+      "platform": "AnyoneAI",
+      "url": "https://aitraining.jobs/jobs/accounting-expert-21ff375a404f",
+      "http_status": 200,
+      "final_url": "https://aitraining.jobs/jobs/accounting-expert-21ff375a404f",
+      "verdict": "listed",
+      "evidence": "el título del rol aparece en la página"
+    }
+  ]
+}
