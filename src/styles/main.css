@@ -438,6 +438,10 @@ summary:focus-visible {
   border-color: var(--ink-mute);
 }
 
+/* Estado activo del chip: una sola regla para todos los grupos (filtros,
+   control de horas, categorías). La clase es la expresión canónica del
+   estado activo y aria-pressed la refleja para tecnología asistiva; ambas
+   van siempre juntas, en el HTML del servidor y en main.js. */
 .chip--active,
 .chip[aria-pressed="true"] {
   background-color: var(--ink);

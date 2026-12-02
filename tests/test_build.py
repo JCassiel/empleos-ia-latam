@@ -481,6 +481,14 @@ def test_render_role_card_sin_paga_no_lleva_barra_ni_mensual():
     assert 'class="role-monthly"' not in html_out
 
 
+def test_filter_buttons_activo_lleva_clase_y_atributo():
+    # El estado activo se expresa igual en todos los grupos: clase
+    # chip--active + aria-pressed="true", como el botón "25 h".
+    out = B.build_filter_buttons([("", "Todas"), ("mercor", "Mercor")])
+    assert '<button class="chip chip--active" type="button" value="" aria-pressed="true">Todas</button>' in out
+    assert '<button class="chip" type="button" value="mercor" aria-pressed="false">Mercor</button>' in out
+
+
 def test_build_v4_recibo_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)

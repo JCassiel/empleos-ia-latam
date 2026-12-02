@@ -986,8 +986,13 @@ def build_filter_buttons(choices: list[tuple[str, str]]) -> str:
     buttons = []
     for value, label in choices:
         pressed = "false" if value else "true"
+        # El estado activo se expresa igual en todos los grupos: clase
+        # chip--active + aria-pressed="true" (como el botón "25 h" del
+        # control de horas). Antes los filtros solo llevaban el atributo y
+        # su activo se veía distinto al de los demás grupos.
+        active_class = " chip--active" if not value else ""
         buttons.append(
-            f'<button class="chip" type="button" value="{html.escape(value, quote=True)}" '
+            f'<button class="chip{active_class}" type="button" value="{html.escape(value, quote=True)}" '
             f'aria-pressed="{pressed}">{html.escape(label)}</button>'
         )
     return "\n".join(buttons)
