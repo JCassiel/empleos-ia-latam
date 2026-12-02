@@ -1053,6 +1053,13 @@ input[type="search"] {
   margin: 0 0.35rem;
 }
 
+.role-stale {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--coral);
+  font-weight: 600;
+}
+
 /* Total estimado al final de la lista. */
 .ledger-total {
   margin: 1.5rem 0 0;

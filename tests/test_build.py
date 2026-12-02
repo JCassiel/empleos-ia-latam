@@ -2,6 +2,8 @@
 
 import copy
 import json
+from datetime import date as _date
+from datetime import timedelta as _timedelta
 from pathlib import Path
 
 import pytest
@@ -419,6 +421,99 @@ def test_validate_roles_rechaza_plataforma_inexistente_y_dificultad_mala():
     bad = copy.deepcopy(roles)
     bad[0]["id"] = bad[1]["id"]
     assert any("duplicado" in e for e in B.validate_roles(bad, platform_ids))
+
+
+# --- Frescura (P2-6) ---
+
+
+def _fresh_role(**overrides):
+    role = {
+        "first_seen": "2026-11-25",
+        "last_verified": "2026-12-01",
+        "published": None,
+    }
+    role.update(overrides)
+    return role
+
+
+def test_freshness_label_hoy_un_dia_y_varios():
+    today = _date(2026, 12, 2)
+    assert B.freshness_label(_fresh_role(last_verified="2026-12-02"), today) == (
+        "2026-12-02",
+        "Verificado hoy (2 de diciembre de 2026)",
+    )
+    assert B.freshness_label(_fresh_role(last_verified="2026-12-01"), today) == (
+        "2026-12-01",
+        "Verificado hace 1 día (1 de diciembre de 2026)",
+    )
+    assert B.freshness_label(_fresh_role(last_verified="2026-11-25"), today) == (
+        "2026-11-25",
+        "Verificado hace 7 días (25 de noviembre de 2026)",
+    )
+
+
+def test_freshness_label_publicado_no_usa_last_verified():
+    today = _date(2026, 12, 2)
+    assert B.freshness_label(
+        _fresh_role(published="2026-11-30", last_verified="2026-12-01"), today
+    ) == ("2026-11-30", "Publicado el 30 de noviembre de 2026")
+
+
+def test_freshness_label_sin_last_verified_usa_first_seen():
+    today = _date(2026, 12, 2)
+    role = _fresh_role()
+    del role["last_verified"]
+    assert B.freshness_label(role, today) == (
+        "2026-11-25",
+        "Verificado hace 7 días (25 de noviembre de 2026)",
+    )
+
+
+def test_is_stale_mas_de_30_dias():
+    today = _date(2026, 12, 2)
+    assert B.is_stale(_fresh_role(last_verified="2026-11-01"), today) is True
+    assert B.is_stale(_fresh_role(last_verified="2026-11-02"), today) is False
+    assert B.is_stale(_fresh_role(last_verified="2026-12-01"), today) is False
+
+
+def test_validate_roles_rechaza_cerrado_sin_motivo_y_abierto_con_cierre():
+    platforms = load("platforms.json")
+    roles = load("roles.json")
+    _, platform_ids = B.validate_platforms(platforms)
+
+    bad = copy.deepcopy(roles)
+    bad[0]["status"] = "closed"
+    bad[0]["closed_reason"] = None
+    assert any("closed_reason" in e for e in B.validate_roles(bad, platform_ids))
+
+    bad = copy.deepcopy(roles)
+    bad[0]["closed_reason"] = "El tablero lo dice"
+    assert any("cerrado" in e or "closed" in e for e in B.validate_roles(bad, platform_ids))
+
+    bad = copy.deepcopy(roles)
+    del bad[0]["last_verified"]
+    assert any("last_verified" in e for e in B.validate_roles(bad, platform_ids))
+
+
+def test_render_role_detail_aviso_si_lleva_mas_de_30_dias():
+    empleo_tpl = (REPO / "src/templates/empleo.html").read_text(encoding="utf-8")
+    old = _date.today() - _timedelta(days=40)
+    role = _card_role(
+        published=None,
+        first_seen=old.isoformat(),
+        last_verified=old.isoformat(),
+    )
+    html_out = B.render_role_detail(
+        empleo_tpl, role, _card_platform(), [], [], "trabajaia.com"
+    )
+    assert "más de 30 días sin re-verificar" in html_out
+    assert "Verificado hace 40 días" in html_out
+
+    fresh = _card_role(published=None, first_seen="2026-12-01", last_verified="2026-12-01")
+    html_fresh = B.render_role_detail(
+        empleo_tpl, fresh, _card_platform(), [], [], "trabajaia.com"
+    )
+    assert "sin re-verificar" not in html_fresh
 
 
 # --- Link de referido por rol (referral_url en roles.json) ---

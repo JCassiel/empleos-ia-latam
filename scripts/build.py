@@ -466,13 +466,31 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
         if not is_valid_date(item.get("first_seen")):
             errors.append(f"{prefix} ({rid}): 'first_seen' debe tener formato AAAA-MM-DD.")
 
-        for opt_date in ("published", "closes"):
+        if not is_valid_date(item.get("last_verified")):
+            errors.append(f"{prefix} ({rid}): 'last_verified' debe tener formato AAAA-MM-DD.")
+
+        for opt_date in ("published", "closes", "closed_on"):
             val = item.get(opt_date)
             if val is not None and not is_valid_date(val):
                 errors.append(f"{prefix} ({rid}): '{opt_date}' debe ser null o AAAA-MM-DD.")
 
         if item.get("status") not in ("open", "closed"):
             errors.append(f"{prefix} ({rid}): 'status' debe ser 'open' o 'closed'.")
+
+        # Regla de frescura (P2-6): un rol cerrado exige la evidencia del
+        # cierre; un rol abierto no debe llevar campos de cierre.
+        if item.get("status") == "closed":
+            if not is_non_empty_str(item.get("closed_reason")):
+                errors.append(
+                    f"{prefix} ({rid}): un rol cerrado requiere 'closed_reason' "
+                    "con la evidencia del cierre."
+                )
+        elif item.get("status") == "open":
+            if item.get("closed_on") is not None or item.get("closed_reason") is not None:
+                errors.append(
+                    f"{prefix} ({rid}): un rol abierto no debe llevar "
+                    "'closed_on' ni 'closed_reason'."
+                )
 
     return errors
 
@@ -612,6 +630,43 @@ def render_template(template: str, context: dict[str, str]) -> str:
 def format_date_es(iso_date: str) -> str:
     parsed = date.fromisoformat(iso_date)
     return f"{parsed.day} de {MESES_ES[parsed.month - 1]} de {parsed.year}"
+
+
+# Frescura (P2-6): días sin re-verificar a partir de los cuales un rol se
+# marca como desactualizado en su página de detalle.
+STALE_DAYS = 30
+
+
+def freshness_label(role: dict[str, Any], today: date | None = None) -> tuple[str, str]:
+    """Etiqueta de frescura de un rol (P2-6). Devuelve (date_iso, date_label).
+
+    Con fecha de publicación se muestra esa; si no, la última verificación
+    en forma relativa ("Verificado hoy" / "hace 1 día" / "hace N días")
+    con la fecha absoluta entre paréntesis. Sin 'last_verified' se usa
+    'first_seen': la última fecha en la que se sabe que el rol se vio.
+    """
+    if role.get("published"):
+        return role["published"], f"Publicado el {format_date_es(role['published'])}"
+    verified = role.get("last_verified") or role["first_seen"]
+    ref = today or date.today()
+    days = (ref - date.fromisoformat(verified)).days
+    absolute = format_date_es(verified)
+    if days <= 0:
+        relative = "Verificado hoy"
+    elif days == 1:
+        relative = "Verificado hace 1 día"
+    else:
+        relative = f"Verificado hace {days} días"
+    return verified, f"{relative} ({absolute})"
+
+
+def is_stale(role: dict[str, Any], today: date | None = None) -> bool:
+    """True si el rol lleva más de STALE_DAYS sin re-verificarse (P2-6)."""
+    verified = role.get("last_verified") or role.get("first_seen")
+    if not verified:
+        return False
+    ref = today or date.today()
+    return (ref - date.fromisoformat(verified)).days > STALE_DAYS
 
 
 def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
@@ -1191,8 +1246,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
         date_label = f"Publicado el {format_date_es(role['published'])}"
         date_iso = role["published"]
     else:
-        date_label = f"Verificado el {format_date_es(role['first_seen'])}"
-        date_iso = role["first_seen"]
+        date_iso, date_label = freshness_label(role)
 
     closes_html = ""
     if role.get("closes"):
@@ -1285,14 +1339,23 @@ def render_role_detail(
         date_label = f"Publicado el {format_date_es(role['published'])}"
         date_iso = role["published"]
     else:
-        date_label = f"Verificado el {format_date_es(role['first_seen'])}"
-        date_iso = role["first_seen"]
+        date_iso, date_label = freshness_label(role)
     closes_html = ""
     if role.get("closes"):
         closes_html = (
             f'<span class="role-date-sep" aria-hidden="true">|</span>'
             f'<span>Cierra el <time datetime="{html.escape(role["closes"], quote=True)}">'
             f'{html.escape(format_date_es(role["closes"]))}</time></span>'
+        )
+
+    # Aviso honesto de frescura (P2-6): un rol sin re-verificar en más de
+    # 30 días sigue listado (nunca se cierra sin verificación), pero se
+    # advierte que conviene confirmar que sigue abierto.
+    stale_html = ""
+    if is_stale(role):
+        stale_html = (
+            '<p class="role-stale">Lleva más de 30 días sin re-verificar: '
+            "confirma que sigue abierto en la publicación original antes de aplicar.</p>"
         )
 
     hours = role.get("hours_per_week")
@@ -1368,6 +1431,7 @@ def render_role_detail(
             "date_iso": date_iso,
             "date_label": date_label,
             "closes_html": closes_html,
+            "stale_html": stale_html,
             "apply_url": role_apply_url(role, platform),
             "test_prep_html": test_prep_html,
             "share_url": whatsapp_share_url(
