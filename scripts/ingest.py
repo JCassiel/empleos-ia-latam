@@ -3,15 +3,23 @@
 """Ingesta determinista de roles para Empleos IA LATAM.
 
 Lee un archivo JSON de roles nuevos (mismo esquema que data/roles.json),
-agrega los roles nuevos por 'id', actualiza los existentes conservando
-su 'first_seen' original y marca como 'closed' los roles abiertos que ya
-no aparecen en la entrada (salvo con --add-only, que nunca cierra).
+agrega los roles nuevos por 'id' y actualiza los existentes conservando
+su 'first_seen' original.
+
+Regla de frescura (P2-6): un rol NUNCA se cierra solo porque no aparece
+en la entrada. La ausencia en una revisión no significa que cerró (la
+revisión diaria no re-verifica los roles viejos). Un rol solo se cierra
+cuando la entrada lo trae explícitamente con status "closed" y un
+'closed_reason' que diga cómo se verificó el cierre (el tablero lo dice
+o la página da 404). Al reabrirse un rol se limpian sus campos de cierre.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import re
+from datetime import date
 from pathlib import Path
 import sys
 from typing import Any
@@ -32,6 +40,7 @@ REQUIRED_ROLE_FIELDS = (
     "difficulty",
     "summary",
     "first_seen",
+    "last_verified",
     "source",
     "status",
 )
@@ -77,6 +86,22 @@ def validate_incoming_roles(
                 "no existe en platforms.json."
             )
 
+        # Cierre verificado (P2-6): cerrar un rol exige decir cómo se
+        # verificó el cierre; sin motivo no se cierra nada.
+        if role.get("status") == "closed":
+            reason = role.get("closed_reason")
+            if not isinstance(reason, str) or not reason.strip():
+                raise ValueError(
+                    f"Entrada[{idx}] ({rid}): para cerrar un rol se requiere "
+                    "'closed_reason' con la evidencia del cierre "
+                    "(el tablero lo dice o la página da 404)."
+                )
+            closed_on = role.get("closed_on")
+            if closed_on is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", closed_on):
+                raise ValueError(
+                    f"Entrada[{idx}] ({rid}): 'closed_on' debe ser AAAA-MM-DD o null."
+                )
+
         # Según DATA_SCHEMA.md, un rol con mexico_eligible: false no entra en roles.json.
         if role.get("mexico_eligible") is not True:
             continue
@@ -89,8 +114,17 @@ def validate_incoming_roles(
 def merge_roles(
     existing: list[dict[str, Any]],
     incoming: list[dict[str, Any]],
-    close_missing: bool = True,
+    today: str | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Fusiona roles entrantes con los existentes.
+
+    Regla de frescura (P2-6): la ausencia en la entrada NUNCA cierra un
+    rol. Solo se cierra cuando la entrada lo trae explícitamente con
+    status "closed" y su 'closed_reason' (validado antes). Al reabrirse
+    un rol se limpian sus campos de cierre. 'last_verified' se conserva
+    si la entrada no lo trae; un rol nuevo lo toma de 'first_seen'.
+    """
+    today = today or date.today().isoformat()
     existing_by_id = {role["id"]: dict(role) for role in existing}
     incoming_by_id = {role["id"]: dict(role) for role in incoming}
 
@@ -104,23 +138,42 @@ def merge_roles(
             updated = dict(incoming_by_id[rid])
             # Conservar la fecha original en que se vio por primera vez.
             updated["first_seen"] = role.get("first_seen") or updated["first_seen"]
-            if role.get("status") == "closed" and updated.get("status") == "open":
+            # Conservar la última verificación si la entrada no trae una.
+            if not updated.get("last_verified"):
+                updated["last_verified"] = (
+                    role.get("last_verified") or updated["first_seen"]
+                )
+            updated.setdefault("closed_on", None)
+            updated.setdefault("closed_reason", None)
+            if updated.get("status") == "closed":
+                updated["closed_on"] = updated.get("closed_on") or today
+                if role.get("status") != "closed":
+                    stats["closed"] += 1
+            elif role.get("status") == "closed":
+                # Reapertura: se limpian los campos de cierre.
+                updated["closed_on"] = None
+                updated["closed_reason"] = None
                 stats["reopened"] += 1
             elif updated != role:
                 stats["updated"] += 1
             merged.append(updated)
         else:
-            current = dict(role)
-            if close_missing and current.get("status") == "open":
-                current["status"] = "closed"
-                stats["closed"] += 1
-            merged.append(current)
+            # Ausente en la entrada: se conserva tal cual. No es un cierre.
+            merged.append(dict(role))
 
     # 2. Agregar roles nuevos al inicio para mantener visibilidad reciente.
     new_roles: list[dict[str, Any]] = []
     for role in incoming:
         if role["id"] not in existing_by_id:
-            new_roles.append(dict(role))
+            new_role = dict(role)
+            if not new_role.get("last_verified"):
+                new_role["last_verified"] = new_role["first_seen"]
+            new_role.setdefault("closed_on", None)
+            new_role.setdefault("closed_reason", None)
+            if new_role.get("status") == "closed":
+                new_role["closed_on"] = new_role.get("closed_on") or today
+                stats["closed"] += 1
+            new_roles.append(new_role)
             stats["added"] += 1
 
     return new_roles + merged, stats
@@ -130,7 +183,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
             "Actualiza data/roles.json a partir de un JSON con los roles vigentes: "
-            "agrega nuevos por id y marca como 'closed' los que ya no aparecen."
+            "agrega nuevos por id y actualiza los existentes. Un rol nunca se "
+            "cierra por ausencia: solo se cierra si la entrada lo trae con "
+            "status 'closed' y su 'closed_reason'."
         )
     )
     parser.add_argument(
@@ -159,10 +214,9 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
         "--add-only",
         action="store_true",
         help=(
-            "Solo agrega roles nuevos y actualiza los que vienen en la entrada; "
-            "nunca cierra roles ausentes de la entrada. Para sincronizaciones "
-            "parciales (p. ej. desde seen_vacancies.json), donde la ausencia no "
-            "significa que el rol cerró."
+            "Sin efecto (se conserva por compatibilidad): la ingesta ya nunca "
+            "cierra roles ausentes de la entrada. El cierre solo ocurre con "
+            "status 'closed' + 'closed_reason' explícitos en la entrada."
         ),
     )
     return parser.parse_args(argv)
@@ -176,9 +230,7 @@ def main(argv: list[str] | None = None) -> int:
         existing_roles = load_json_list(args.roles)
         incoming_raw = load_json_list(args.input_file)
         incoming_valid = validate_incoming_roles(incoming_raw, known_platform_ids)
-        merged, stats = merge_roles(
-            existing_roles, incoming_valid, close_missing=not args.add_only
-        )
+        merged, stats = merge_roles(existing_roles, incoming_valid)
 
         if not args.dry_run:
             formatted = json.dumps(merged, ensure_ascii=False, indent=2, sort_keys=True) + "\n"

@@ -25,6 +25,9 @@ def valid_role(**overrides):
         "hours_per_week": None,
         "summary": "Rol de prueba.",
         "first_seen": "2026-12-01",
+        "last_verified": "2026-12-01",
+        "closed_on": None,
+        "closed_reason": None,
         "source": "Revisión diaria de vacantes 2026-12-01",
         "status": "open",
     }
@@ -73,20 +76,55 @@ def test_merge_conserva_first_seen_original_al_actualizar():
     assert stats["updated"] == 1
 
 
-def test_merge_cierra_los_que_ya_no_aparecen():
+def test_merge_no_cierra_los_que_ya_no_aparecen():
+    # P2-6: la ausencia en la entrada NUNCA cierra un rol.
     merged, stats = I.merge_roles([valid_role()], [])
+    assert merged[0]["status"] == "open"
+    assert stats["closed"] == 0
+    assert merged[0] == valid_role()
+
+
+def test_merge_cierre_explicito_con_motivo():
+    incoming = valid_role(
+        status="closed",
+        closed_reason="El tablero muestra 'No longer accepting applications'",
+    )
+    merged, stats = I.merge_roles([valid_role()], [incoming], today="2026-12-02")
     assert merged[0]["status"] == "closed"
+    assert merged[0]["closed_reason"] == "El tablero muestra 'No longer accepting applications'"
+    assert merged[0]["closed_on"] == "2026-12-02"
     assert stats["closed"] == 1
 
 
-def test_merge_no_cierra_si_close_missing_false():
-    merged, stats = I.merge_roles([valid_role()], [], close_missing=False)
-    assert merged[0]["status"] == "open"
-    assert stats["closed"] == 0
+def test_merge_cierre_sin_motivo_rechazado():
+    with pytest.raises(ValueError, match="closed_reason"):
+        I.validate_incoming_roles([valid_role(status="closed")], KNOWN)
+
+
+def test_merge_preserva_last_verified_si_entrada_no_lo_trae():
+    old = valid_role(last_verified="2026-11-25")
+    incoming = valid_role(pay="$10/hora")
+    del incoming["last_verified"]
+    merged, _ = I.merge_roles([old], [incoming])
+    assert merged[0]["last_verified"] == "2026-11-25"
+
+
+def test_merge_rol_nuevo_toma_last_verified_de_first_seen():
+    incoming = valid_role(id="nuevo-outlier", platform_id="outlier")
+    del incoming["last_verified"]
+    merged, stats = I.merge_roles([], [incoming])
+    assert merged[0]["last_verified"] == "2026-12-01"
+    assert stats["added"] == 1
 
 
 def test_merge_reabre_rol_cerrado_que_vuelve():
-    old = valid_role(status="closed")
+    old = valid_role(
+        status="closed",
+        closed_on="2026-12-01",
+        closed_reason="El tablero muestra 'No longer accepting applications'",
+    )
     merged, stats = I.merge_roles([old], [valid_role(status="open")])
     assert merged[0]["status"] == "open"
+    assert merged[0]["closed_on"] is None
+    assert merged[0]["closed_reason"] is None
     assert stats["reopened"] == 1
