@@ -422,19 +422,29 @@ def test_parse_pay_low_sin_paga_por_hora():
     assert B.parse_pay_low("$54/task") is None
 
 
-def test_pay_bar_html_rango_es_segmento_en_escala_120():
+def test_pay_bar_html_rango_llena_desde_cero_hasta_tope():
+    # v5 "El Radar": la barra llena desde $0 hasta el tope del rango
+    # ($110 de $120 = 91.67 %), con el marcador en esa posición.
     out = B.pay_bar_html(85.0, 110.0)
     assert 'class="pay-bar"' in out
-    assert "left: 70.83%" in out
-    assert "width: 20.83%" in out
+    assert 'class="pay-bar-fill" style="width: 91.67%"' in out
+    assert 'class="pay-bar-marker" style="left: 91.67%"' in out
     assert "Rango de paga de $85 a $110 USD por hora" in out
 
 
-def test_pay_bar_html_valor_unico_es_marcador():
+def test_pay_bar_html_valor_unico_llena_toda_la_pista():
+    # $120/hora llena la pista entera: en v4 quedaba solo un marcador
+    # en el extremo derecho y la barra se veía rota.
     out = B.pay_bar_html(120.0, 120.0)
-    assert 'class="pay-bar-marker"' in out
-    assert "left: 100.00%" in out
+    assert 'class="pay-bar-fill" style="width: 100.00%"' in out
+    assert 'class="pay-bar-marker" style="left: 100.00%"' in out
     assert "Tarifa de $120 USD por hora" in out
+
+
+def test_pay_bar_html_valor_medio_llena_la_mitad():
+    out = B.pay_bar_html(60.0, 60.0)
+    assert 'class="pay-bar-fill" style="width: 50.00%"' in out
+    assert 'class="pay-bar-marker" style="left: 50.00%"' in out
 
 
 def test_pay_bar_html_sin_paga_es_vacia():
@@ -451,19 +461,22 @@ def test_render_platform_logo_sin_archivo_usa_iniciales():
 
 def test_render_role_card_lleva_barra_y_mensual_con_spans():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
-    # $16–45/hora en escala $0–$120: izquierda 13.33 %, ancho 24.17 %.
+    # $16–45/hora en escala $0–$120: la barra llena desde $0 hasta el
+    # tope ($45 = 37.50 %), con el marcador en esa posición.
     assert 'class="pay-bar"' in html_out
-    assert "left: 13.33%" in html_out
-    assert "width: 24.17%" in html_out
+    assert 'class="pay-bar-fill" style="width: 37.50%"' in html_out
+    assert 'class="pay-bar-marker" style="left: 37.50%"' in html_out
     # 45 USD/hora x 20 h/semana = $3,897 USD/mes, con spans para el slider.
     assert '<strong class="monthly-value">$3,897 USD/mes</strong>' in html_out
     assert '<span class="monthly-hours">20</span> h/semana' in html_out
-    # La unidad "20 h/semana" va envuelta en .monthly-unit (nowrap): sin
-    # ella se partía entre líneas ("· 20" / "h/semana").
-    assert '<span class="monthly-unit"><span class="monthly-hours">20</span> h/semana</span>' in html_out
-    # El botón de aplicar es azul: en v4 el azul es solo para aplicar.
+    # La unidad "· 20 h/semana" va envuelta en .monthly-unit (nowrap): sin
+    # ella se partía entre líneas ("· 20" / "h/semana") o el "·" quedaba
+    # colgando al final de la línea del mensual.
+    assert '<span class="monthly-unit">· <span class="monthly-hours">20</span> h/semana</span>' in html_out
+    # El botón de aplicar es lima: en v5 el lima es solo para la paga
+    # y para aplicar.
     assert 'class="btn btn--accent"' in html_out
-    # La fecha de verificación va en verde.
+    # La fecha de verificación va en lima.
     assert 'class="role-verified"' in html_out
 
 
@@ -489,7 +502,7 @@ def test_filter_buttons_activo_lleva_clase_y_atributo():
     assert '<button class="chip" type="button" value="mercor" aria-pressed="false">Mercor</button>' in out
 
 
-def test_build_v4_recibo_completo(tmp_path):
+def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
@@ -519,3 +532,43 @@ def test_build_v4_recibo_completo(tmp_path):
     )
     assert "TOTAL ESTIMADO" in empleos
     assert f"{B.format_currency(esperado)} USD/mes" in empleos
+
+
+# --- v5 "El Radar": identidad oscura de Gangaka ---
+
+
+def test_identidad_v5_tokens_el_radar():
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert "--bg: #0e1513" in css
+    assert "--surface: #141d19" in css
+    assert "--ink: #f2efe6" in css
+    assert "--lime: #c8f542" in css
+    assert "--coral: #ff5c38" in css
+    assert '"Space Grotesk"' in css
+    assert '"IBM Plex Mono"' in css
+    # El verde #0F7A55 y el azul #2547FF de la v4 desaparecen.
+    assert "#0f7a55" not in css.lower()
+    assert "#2547ff" not in css.lower()
+    assert "Archivo" not in css
+    assert "JetBrains Mono" not in css
+    # Contenedor contenido: las filas no se estiran en pantallas anchas.
+    assert "max-width: 1120px" in css
+    # Sin píldoras: El Radar usa radios pequeños.
+    assert "border-radius: 999px" not in css
+
+
+def test_base_html_tema_oscuro_y_fuentes_radar():
+    base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert 'content="#0e1513"' in base
+    assert "Space+Grotesk" in base
+    assert "IBM+Plex+Mono" in base
+
+
+def test_build_v5_css_generado_es_oscuro(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    css = (out / "main.css").read_text(encoding="utf-8")
+    assert "--bg: #0e1513" in css
+    assert "--lime: #c8f542" in css
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'content="#0e1513"' in home

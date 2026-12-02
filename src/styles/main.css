@@ -1,25 +1,28 @@
-/* src/styles/main.css — v4 "La Nómina" (Dirección B).
-   El recibo de pago como documento: fondo claro, tinta, azul solo para
-   aplicar, verde solo para la paga verificada. Sin tarjetas SaaS: cada rol
-   es una fila de libro mayor con su barra de paga y su total mensual. */
+/* src/styles/main.css — v5 "El Radar" (Dirección A de Gangaka).
+   Hermanos, no gemelos: mismo sistema oscuro/mono/crema que Gangaka
+   (fondo #0E1513, superficie #141D19, crema #F2EFE6, lima #C8F542),
+   misma tipografía (Space Grotesk + IBM Plex Mono). La paga es la
+   protagonista y va en lima, como el precio en Gangaka; coral solo
+   para alertas. Sin tarjetas SaaS: cada rol es una fila de libro
+   mayor con su barra de paga y su total mensual. */
 :root {
-  --bg: #f4f6f8;
-  --paper: #ffffff;
-  --ink: #101828;
-  --ink-soft: #344054;
-  --ink-mute: #667085;
-  --line: #d0d5dd;
-  --line-soft: #eaecf0;
-  --blue: #2547ff;
-  --blue-tint: #e8ecff;
-  --green: #0f7a55;
-  --green-tint: #e6f4ee;
-  --ink-tint: #e4e7ec;
+  --bg: #0e1513;
+  --surface: #141d19;
+  --ink: #f2efe6;
+  --ink-soft: #c7cfc6;
+  --ink-mute: #a8b5ac;
+  --line: rgba(242, 239, 230, 0.14);
+  --line-soft: rgba(242, 239, 230, 0.08);
+  --lime: #c8f542;
+  --lime-tint: rgba(200, 245, 66, 0.12);
+  --coral: #ff5c38;
+  --coral-tint: rgba(255, 92, 56, 0.12);
+  --ink-tint: rgba(242, 239, 230, 0.12);
   --radius: 8px;
   --radius-sm: 6px;
   --section-space: clamp(2.5rem, 5vw, 4rem);
-  --font-sans: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *,
@@ -44,11 +47,16 @@ body {
 
 a {
   color: var(--ink);
+}
+
+::selection {
+  background: var(--lime);
+  color: #0e1513;
   text-underline-offset: 2px;
 }
 
 a:hover {
-  color: var(--blue);
+  color: var(--lime);
 }
 
 a:focus-visible,
@@ -56,7 +64,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 
@@ -65,7 +73,7 @@ summary:focus-visible {
   left: -9999px;
   top: 0;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--surface);
   padding: 0.75rem 1rem;
   z-index: 100;
 }
@@ -77,7 +85,7 @@ summary:focus-visible {
 
 .container {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -88,7 +96,7 @@ summary:focus-visible {
 
 /* Cabecera */
 .site-header {
-  background-color: var(--paper);
+  background-color: var(--surface);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
 }
@@ -123,8 +131,8 @@ summary:focus-visible {
   width: 30px;
   height: 30px;
   border-radius: var(--radius-sm);
-  background-color: var(--blue);
-  color: var(--paper);
+  background-color: var(--lime);
+  color: var(--surface);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -148,13 +156,13 @@ summary:focus-visible {
 .nav-link:hover,
 .nav-link.is-active {
   color: var(--ink);
-  border-bottom-color: var(--blue);
+  border-bottom-color: var(--lime);
 }
 
 /* Héroe: cabecera del recibo, sin imagen. El dato es el héroe. */
 .hero {
-  /* El héroe se funde con el fondo de página (--bg): con --paper quedaba
-     una banda blanca sobre el gris-azulado claro del resto de la página. */
+  /* El héroe se funde con el fondo de página (--bg): la banda es el
+     mismo oscuro del resto del sitio, sin imagen de stock. */
   background: var(--bg);
   color: var(--ink);
   padding-block: clamp(1.75rem, 4vw, 3.25rem);
@@ -172,8 +180,8 @@ summary:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--ink-mute);
+  letter-spacing: 0.15em;
+  color: var(--lime);
 }
 
 .hero-title {
@@ -181,9 +189,8 @@ summary:focus-visible {
   max-width: 22ch;
   font-size: clamp(2rem, 4.1vw, 3.45rem);
   font-weight: 800;
-  font-stretch: 125%;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -222,11 +229,11 @@ summary:focus-visible {
   font-size: clamp(1.25rem, 2vw, 1.65rem);
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .stat-value--pay {
-  color: var(--green);
+  color: var(--lime);
 }
 
 .stat-label {
@@ -236,7 +243,7 @@ summary:focus-visible {
 
 /* Encabezados de páginas interiores */
 .page-header {
-  background-color: var(--paper);
+  background-color: var(--surface);
   color: var(--ink);
   padding: 2.25rem 0 2.5rem;
   border-bottom: 1px solid var(--line);
@@ -246,9 +253,8 @@ summary:focus-visible {
   margin: 0 0 0.5rem;
   font-size: clamp(1.6rem, 3.5vw, 2.25rem);
   font-weight: 800;
-  font-stretch: 125%;
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
@@ -275,7 +281,7 @@ summary:focus-visible {
 }
 
 .breadcrumb a:hover {
-  color: var(--blue);
+  color: var(--lime);
   text-decoration: underline;
 }
 
@@ -285,7 +291,7 @@ summary:focus-visible {
 }
 
 .section--alt {
-  background-color: var(--paper);
+  background-color: var(--surface);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -303,9 +309,8 @@ summary:focus-visible {
   margin: 0;
   font-size: clamp(1.55rem, 3vw, 2.15rem);
   font-weight: 800;
-  font-stretch: 125%;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
   color: var(--ink);
 }
@@ -320,7 +325,7 @@ summary:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--lime);
 }
 
 .section-note {
@@ -336,9 +341,9 @@ summary:focus-visible {
   flex-direction: column;
   gap: 1.25rem;
   padding: 1.5rem;
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lime);
   border-radius: var(--radius);
 }
 
@@ -382,8 +387,8 @@ summary:focus-visible {
   width: 2.3rem;
   height: 2.3rem;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--lime);
+  color: var(--surface);
   font-family: var(--font-mono);
   font-weight: 700;
 }
@@ -427,9 +432,9 @@ summary:focus-visible {
   font-weight: 500;
   text-decoration: none;
   color: var(--ink);
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -444,9 +449,9 @@ summary:focus-visible {
    van siempre juntas, en el HTML del servidor y en main.js. */
 .chip--active,
 .chip[aria-pressed="true"] {
-  background-color: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--lime);
+  border-color: var(--lime);
+  color: var(--surface);
   font-weight: 700;
 }
 
@@ -473,13 +478,13 @@ button.chip {
   min-width: 0;
   gap: 1rem;
   padding: clamp(1rem, 3vw, 1.75rem);
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
 .filters {
-  background: var(--paper);
+  background: var(--surface);
   margin-bottom: 2rem;
 }
 
@@ -507,6 +512,11 @@ button.chip {
   font-weight: 700;
 }
 
+input[type="email"]::placeholder,
+input[type="search"]::placeholder {
+  color: var(--ink-mute);
+}
+
 input[type="email"],
 input[type="search"] {
   min-width: 0;
@@ -514,7 +524,7 @@ input[type="search"] {
   padding: 0.66rem 0.85rem;
   font: inherit;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
 }
@@ -527,7 +537,7 @@ input[type="search"] {
 }
 
 .recommend-section {
-  background: var(--paper);
+  background: var(--surface);
   border-block: 1px solid var(--line);
 }
 
@@ -572,7 +582,7 @@ input[type="search"] {
 .hours-control {
   padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
@@ -631,7 +641,7 @@ input[type="search"] {
 }
 
 .platform-group-title h3 a:hover {
-  color: var(--blue);
+  color: var(--lime);
   text-decoration: underline;
 }
 
@@ -650,13 +660,13 @@ input[type="search"] {
 }
 
 .link-subtle:hover {
-  color: var(--blue);
+  color: var(--lime);
   text-decoration: underline;
 }
 
 /* El libro mayor: filas, no tarjetas. */
 .ledger {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 0;
   border-radius: 0 0 var(--radius) var(--radius);
@@ -677,7 +687,7 @@ input[type="search"] {
 .card {
   display: flex;
   flex-direction: column;
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.25rem;
@@ -726,7 +736,7 @@ input[type="search"] {
 
 .card-platform-link:hover .card-platform,
 .card-platform-link:hover .card-title {
-  color: var(--blue);
+  color: var(--lime);
   text-decoration: underline;
 }
 
@@ -736,7 +746,7 @@ input[type="search"] {
   height: 40px;
   border-radius: var(--radius-sm);
   object-fit: contain;
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px solid var(--line);
   padding: 3px;
 }
@@ -745,8 +755,8 @@ input[type="search"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--lime);
+  color: var(--surface);
   border-color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
@@ -789,12 +799,11 @@ input[type="search"] {
   margin: 0;
   font-size: 1.28rem;
   font-weight: 800;
-  font-stretch: 125%;
   letter-spacing: -0.015em;
 }
 
 .role-pay--known {
-  color: var(--green);
+  color: var(--lime);
 }
 
 .role-pay--unknown {
@@ -811,15 +820,16 @@ input[type="search"] {
   position: relative;
   height: 8px;
   background: var(--line-soft);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .pay-bar-fill {
   position: absolute;
   top: 0;
+  left: 0;
   height: 100%;
-  background: var(--green);
-  border-radius: 999px;
+  background: var(--lime);
+  border-radius: 4px;
 }
 
 .pay-bar-marker {
@@ -827,8 +837,8 @@ input[type="search"] {
   top: -2px;
   width: 3px;
   height: 12px;
-  margin-left: -1px;
-  background: var(--green);
+  transform: translateX(-50%);
+  background: var(--lime);
   border-radius: 2px;
 }
 
@@ -867,10 +877,18 @@ input[type="search"] {
 }
 
 /* Equivalentes en moneda local (JS los inserta junto a la cifra USD).
-   Tampoco se parten: "≈ $2,359 / MXN/hora" quedaba a mitad de frase. */
+   Van en su propia línea, debajo de la cifra en USD: así la paga por
+   hora queda en una línea y el mensual en otra, sin cortes a mitad
+   de cifra. El total estimado conserva el equivalente en línea. */
 .role-pay-local,
-.role-monthly-local,
 .platform-pay-local,
+.role-monthly-local {
+  display: block;
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
 .ledger-total-local {
   margin-left: 0.3em;
   white-space: nowrap;
@@ -904,13 +922,13 @@ input[type="search"] {
 }
 
 .tag a:hover {
-  color: var(--blue);
+  color: var(--lime);
   text-decoration: underline;
 }
 
 .tag--entry {
-  background-color: var(--green-tint);
-  color: var(--green);
+  background-color: var(--lime-tint);
+  color: var(--lime);
   font-weight: 600;
 }
 
@@ -920,23 +938,23 @@ input[type="search"] {
   font-size: 0.75rem;
   font-weight: 700;
   padding: 0.22rem 0.6rem;
-  border-radius: 999px;
+  border-radius: 4px;
   text-align: center;
 }
 
 .badge--sencilla {
-  background-color: var(--green-tint);
-  color: var(--green);
+  background-color: var(--lime-tint);
+  color: var(--lime);
 }
 
 .badge--media {
-  background-color: var(--blue-tint);
-  color: var(--blue);
+  background-color: var(--ink-tint);
+  color: var(--ink);
 }
 
 .badge--alta {
-  background-color: var(--ink-tint);
-  color: var(--ink);
+  background-color: var(--coral-tint);
+  color: var(--coral);
 }
 
 .card-summary,
@@ -952,7 +970,7 @@ input[type="search"] {
   font-family: var(--font-mono);
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--lime);
 }
 
 .platform-notes {
@@ -1003,7 +1021,7 @@ input[type="search"] {
 }
 
 .role-verified {
-  color: var(--green);
+  color: var(--lime);
   font-weight: 700;
 }
 
@@ -1015,7 +1033,7 @@ input[type="search"] {
 .ledger-total {
   margin: 1.5rem 0 0;
   padding: 1rem 1.25rem;
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 2px solid var(--ink);
   border-radius: var(--radius);
@@ -1025,7 +1043,7 @@ input[type="search"] {
 }
 
 .ledger-total strong {
-  color: var(--green);
+  color: var(--lime);
   font-weight: 700;
 }
 
@@ -1064,7 +1082,7 @@ input[type="search"] {
   font-family: var(--font-mono);
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--lime);
 }
 
 .platform-detail-actions {
@@ -1076,9 +1094,9 @@ input[type="search"] {
 .detail-notes {
   padding: 1.25rem;
   margin-bottom: 2rem;
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lime);
   border-radius: var(--radius);
 }
 
@@ -1101,7 +1119,7 @@ input[type="search"] {
 }
 
 .faq-item {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-top: 2px solid var(--ink);
   border-radius: var(--radius);
@@ -1123,9 +1141,9 @@ input[type="search"] {
 .monetization-box {
   margin: 1.5rem 0 0;
   padding: 1rem 1.15rem;
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--ink);
+  border-left: 4px solid var(--lime);
   border-radius: var(--radius);
   font-size: 0.92rem;
   color: var(--ink-soft);
@@ -1133,9 +1151,11 @@ input[type="search"] {
 
 /* Cierre motivador */
 .cta-banner {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: var(--surface);
+  color: var(--ink);
   padding-block: var(--section-space);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .cta-banner-inner {
@@ -1149,7 +1169,6 @@ input[type="search"] {
   margin: 0;
   font-size: 1.25rem;
   font-weight: 800;
-  font-stretch: 125%;
   line-height: 1.35;
   max-width: 44ch;
 }
@@ -1161,16 +1180,16 @@ input[type="search"] {
 }
 
 .cta-banner .btn--ghost {
-  color: var(--paper);
-  border-color: rgba(255, 255, 255, 0.6);
+  color: var(--ink);
+  border-color: rgba(242, 239, 230, 0.5);
 }
 
 .cta-banner .btn--ghost:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--paper);
+  background-color: rgba(242, 239, 230, 0.1);
+  color: var(--ink);
 }
 
-/* Botones: tinta para navegar, azul SOLO para aplicar. */
+/* Botones: lima SOLO para aplicar; crema para las acciones principales. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1193,26 +1212,26 @@ input[type="search"] {
 
 .btn--primary {
   background-color: var(--ink);
-  color: var(--paper);
+  color: var(--surface);
 }
 
 .btn--primary:hover {
   background-color: var(--ink-soft);
-  color: var(--paper);
+  color: var(--surface);
 }
 
 .btn--accent {
-  background-color: var(--blue);
-  color: var(--paper);
+  background-color: var(--lime);
+  color: var(--surface);
 }
 
 .btn--accent:hover {
-  background-color: #1a35c8;
-  color: var(--paper);
+  background-color: #aed61f;
+  color: var(--surface);
 }
 
 .btn--secondary {
-  background-color: var(--paper);
+  background-color: var(--surface);
   color: var(--ink);
   border-color: var(--ink);
 }
@@ -1237,7 +1256,7 @@ input[type="search"] {
   padding: 1.75rem;
   text-align: center;
   color: var(--ink-mute);
-  background-color: var(--paper);
+  background-color: var(--surface);
   border: 1px dashed var(--line);
   border-radius: var(--radius);
 }
@@ -1248,7 +1267,7 @@ input[type="search"] {
 
 /* Pie de página */
 .site-footer {
-  background-color: var(--paper);
+  background-color: var(--surface);
   color: var(--ink-mute);
   padding-block: var(--section-space);
   font-size: 0.9rem;
@@ -1291,7 +1310,7 @@ input[type="search"] {
 
 .footer-nav a:hover,
 .site-footer a:hover {
-  color: var(--blue);
+  color: var(--lime);
   text-decoration: underline;
 }
 
@@ -1396,12 +1415,12 @@ input[type="search"] {
     gap: 3rem;
   }
   .ledger-row {
-    grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr) auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 330px) auto;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
   }
   .platform-card .ledger-row {
-    grid-template-columns: minmax(0, 1.6fr) minmax(160px, 0.8fr) auto;
+    grid-template-columns: minmax(0, 1.5fr) minmax(220px, 280px) auto;
   }
 }
 
@@ -1435,7 +1454,6 @@ input[type="search"] {
   margin: 0 0 0.5rem;
   font-size: 1.9rem;
   font-weight: 800;
-  font-stretch: 125%;
   line-height: 1.25;
   color: var(--ink);
 }
@@ -1474,7 +1492,9 @@ input[type="search"] {
 }
 
 .post-content table {
-  width: 100%;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   margin: 0 0 1.25rem;
   border-collapse: collapse;
   font-size: 0.95rem;
@@ -1499,7 +1519,7 @@ input[type="search"] {
 }
 
 .post-card {
-  background: var(--paper);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.25rem;
