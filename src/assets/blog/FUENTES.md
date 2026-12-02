@@ -19,6 +19,7 @@ cada post aunque la licencia no lo exija.
 | Cuánto tarda cada plataforma en responder | `cuanto-tarda-cada-plataforma-en-responder.jpg` | [Reloj de arena con globo y reloj](https://www.pexels.com/photo/elegant-hourglass-with-globe-and-clock-30480337/) (foto 30480337) | Fernando Capetillo |
 | Cómo saber si una plataforma de IA es confiable | `como-saber-si-una-plataforma-de-ia-es-confiable.jpg` | [Mano sosteniendo un candado](https://www.pexels.com/photo/close-up-of-hand-holding-a-secure-padlock-36740854/) (foto 36740854) | Nathan Thomas |
 | Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos | `como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg` | [Persona con laptop y tarjeta de crédito](https://www.pexels.com/photo/a-person-using-a-laptop-holding-a-credit-card-6700303/) (foto 6700303) | Polina Tankilevitch |
+
 | Guía de DataAnnotation: la Starter Assessment de un solo intento | `guia-dataannotation-starter-assessment.jpg` | [Estudiante con laptop estudiando en línea](https://www.pexels.com/photo/ethnic-student-with-laptop-studying-online-7129697/) (foto 7129697) | Michael Burrows |
 | Guía de Terac: anotación y finanzas | `guia-terac-anotacion-finanzas.jpg` | [Personas mirando gráficas en laptop y tablet](https://www.pexels.com/photo/people-looking-at-graphs-on-a-laptop-and-a-digital-tablet-6930432/) (foto 6930432) | Mikhail Nilov |
 | Guía de AnyoneAI: el rol de finanzas | `guia-anyoneai-finanzas-contabilidad.jpg` | [Calculadora y documentos financieros sobre escritorio](https://www.pexels.com/photo/marketing-exit-desk-notebook-7414218/) (foto 7414218) | RDNE Stock project |
@@ -29,6 +30,7 @@ cada post aunque la licencia no lo exija.
 | Guía de Surge AI: consultor de finanzas | `guia-surge-ai-consultor-finanzas.jpg` | [Hombre revisando análisis financiero en una laptop](https://www.pexels.com/photo/a-trader-monitoring-data-online-4911384/) (foto 4911384) | George Morina |
 | Guía de TELUS Global AI Expert & Evaluator | `guia-telus-global-ai-expert.jpg` | [Profesional revisando documentos junto a una laptop con gráficas](https://www.pexels.com/photo/a-man-looking-at-documents-8441818/) (foto 8441818) | Kampus Production |
 | Cómo subir de un rol sencillo a un rol de $100 USD/hora | `como-subir-de-rol-sencillo-a-rol-de-100-dolares.jpg` | [Persona subiendo escaleras con rascacielos de fondo](https://www.pexels.com/photo/person-going-up-using-staircase-9623586/) (foto 9623586) | Lara Jameson |
+
 
 ## Procesado
 

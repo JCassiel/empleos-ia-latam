@@ -1,6 +1,8 @@
+
 # Blog (/guias/) — 19 guías publicadas + 1 borrador (1 dic 2026)
 
 > Los posts 1–6 y 8–20 están PUBLICADOS en trabajaia.com/guias/.
+
 > Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
 > cifras de paga salen de `data/roles.json` y `data/platforms.json`
 > (verificadas); la experiencia personal es la suya y él la corrige
@@ -28,6 +30,8 @@
    entrenador día a día, rangos reales, para quién sí y para quién no).
 5. `errores-comunes-al-postular-a-trabajos-de-ia.md` — Errores comunes
    al postular (8 errores + checklist antes de aplicar).
+
+
 6. `como-es-la-entrevista-de-alignerr.md` — Cómo es la entrevista de
    Alignerr (publicado 1 dic 2026, despliegue 68b791c6).
 8. `cuanto-tarda-cada-plataforma-en-responder.md` — Cuánto tarda cada
@@ -96,12 +100,14 @@
 
 
 
+
 **Imágenes (1 dic 2026):** los 19 posts publicados y el borrador
 llevan foto de portada de Pexels (licencia libre),
 verificada visualmente, guardada en `src/assets/blog/` y registrada
 en `src/assets/blog/FUENTES.md`. Cada post la muestra como figura
 destacada, como miniatura en la tarjeta de `/guias/` y como su
 `og:image` al compartirlo.
+
 
 ## Próxima tanda (esquema)
 
@@ -119,6 +125,7 @@ destacada, como miniatura en la tarjeta de `/guias/` y como su
 
 ### Post 9 — PUBLICADO 1 dic 2026
 "Cómo saber si una plataforma de entrenamiento de IA es confiable (y cómo detectar estafas)" — aprobado por Cassiel y publicado el mismo día (commit abe1cdc).
+
 
 ### Post 10 — PUBLICADO 1 dic 2026
 "Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos" — borrador escrito 2 dic 2026; revisado por Manolo 1 dic (números verificados, marco ajustado a "primero cobrar", matices RESICO 2027 e IVA 0% con intermediación); aprobado por Cassiel 1 dic (confirmó que el RESICO es el régimen y que así se paga poco impuesto) y publicado el mismo día con fecha 2026-12-01.
@@ -147,3 +154,4 @@ Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publ
 
 - **Post 19 — Guía de TELUS Global AI Expert & Evaluator** (`guia-telus-global-ai-expert.md`): programa global de expertos, $45–160 USD/hora, remoto, México elegible; examen de calificación por especialidad + verificación de identidad; título universitario mínimo; especialidades incluyen Finance, Economics, Business y Linguistics; advertencia: la instancia verificada pide Data Science, pero al aplicar hay que elegir la especialidad propia; re-publicación del 8 nov 2026, no aviso nuevo; ~10 roles de especialidad más ($18–50/hora) dentro de la comunidad. Enlaza a la guía de verificación de identidad (post 15): publicados juntos el 1 dic 2026.
 - **Post 20 — Cómo subir de rol sencillo a rol de $100+/hora** (`como-subir-de-rol-sencillo-a-rol-de-100-dolares.md`): escalera en tres niveles con cifras solo de `data/roles.json` — sencillos $6–40 (RWS $6, Outlier $8–10, TELUS QA $9–10, Mercor $35–40), medios $30–80 (micro1 $30, AnyoneAI $30–60, Mercor Data Analysis $80), altos $80–160 (Rubrics $80–120, Market Research $120, TELUS $45–160); honesto sobre el listón (exámenes, dominio, inglés) y sobre que la paga es por hora, sin ingreso mensual prometido. Solo enlaza guías publicadas y páginas de plataforma, sin dependencias de borradores.
+

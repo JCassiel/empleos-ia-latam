@@ -1606,6 +1606,7 @@ input[type="search"] {
   color: var(--ink);
 }
 
+
 /* Calculadora de sueldo (/calculadora/) — variables v5 "El Radar". */
 .calc-panel {
   background: var(--surface);
@@ -1679,3 +1680,76 @@ input[type="search"] {
   color: var(--ink);
 }
 .calc-table td:first-child { white-space: normal; }
+
+/* Glosario (/glosario/): índice alfabético y tarjetas de término — variables v5 "El Radar". */
+.glossary-search {
+  margin-bottom: 1rem;
+}
+
+.glossary-index-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0 0 1.5rem;
+  padding: 0;
+}
+
+.glossary-index-list a {
+  display: inline-block;
+  min-width: 2rem;
+  text-align: center;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.glossary-index-list a:hover {
+  border-color: var(--line);
+  text-decoration: underline;
+}
+
+.glossary-term {
+  scroll-margin-top: 1rem;
+}
+
+.glossary-term-name {
+  font-size: 1.25rem;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+
+.glossary-term-es {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.glossary-example {
+  color: var(--ink-soft);
+}
+
+.glossary-related {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.glossary-related a {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.glossary-contact {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+}
+

@@ -100,11 +100,13 @@ def test_load_posts_reales():
         "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
         "como-armar-tu-perfil-para-que-te-seleccionen",
     }
+
     # El post 7 (perfil) ya está publicado.
     # El post 10 (cobro) ya está publicado: marco "primero cobrar".
     cobro = next(p for p in posts if p["slug"] == "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos")
     assert "Primero lo primero" in cobro["body_html"]
     assert "RESICO" in cobro["body_html"]
+
     # La comparativa lleva tabla renderizada; el de micro1, el enlace a empleos.
     pay = next(p for p in posts if p["slug"] == "comparativa-pagas-plataformas-ia-2026")
     assert "<table>" in pay["body_html"]
@@ -298,10 +300,12 @@ def test_build_site_incluye_blog(tmp_path):
         assert f'src="/blog/{slug}.jpg"' in post_html
         assert f'content="https://trabajaia.com/blog/{slug}.jpg"' in post_html
         assert "Foto:" in post_html
+
     # El post 7 (perfil) ya está publicado: se genera y aparece en el índice
     # (lo cubre el bucle de arriba, con imagen y JSON-LD).
     # El post 10 (cobro) ya está publicado: se genera y aparece en el índice
     # (lo cubre el bucle de arriba, con imagen y JSON-LD).
+
     assert '<img class="post-card-image"' in index
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/guias/</loc>" in sitemap
@@ -313,5 +317,7 @@ def test_build_site_incluye_blog(tmp_path):
 def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
+
     assert "20 guías" in out
     assert "borrador" not in out
+

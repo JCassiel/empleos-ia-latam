@@ -730,7 +730,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 81  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 5 países + /paises/ + /calculadora/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 82  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 5 países + /paises/ + /calculadora/ + /glosario/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -768,7 +768,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 76  # 56 base + 15 páginas de rol + /areas/ + /novedades/ + /mexico/ + /paises/ + /calculadora/
+    assert sitemap.count("<url>") == 77  # 56 base + 15 páginas de rol + /areas/ + /novedades/ + /mexico/ + /paises/ + /calculadora/ + /glosario/
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):

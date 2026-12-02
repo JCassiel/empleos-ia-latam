@@ -562,6 +562,7 @@
   }
 
 
+
   // v4 "La Nómina": el slider de horas recalcula el mensual de cada rol
   // (USD y equivalente local) y el TOTAL ESTIMADO de los roles visibles.
   function initHoursSlider() {
@@ -786,7 +787,31 @@
 
   }
 
+  function initGlossary() {
+    const search = document.querySelector("#glossary-search");
+    const list = document.querySelector("#glossary-list");
+    if (!search || !list) return;
+    const terms = Array.from(list.querySelectorAll(".glossary-term"));
+    const counter = document.querySelector("#glossary-counter");
+    const empty = document.querySelector("#glossary-empty");
+    const total = terms.length;
+    function render() {
+      const query = fold(search.value).trim();
+      let count = 0;
+      for (const term of terms) {
+        const visible = !query || fold(term.dataset.search).includes(query);
+        term.hidden = !visible;
+        if (visible) count++;
+      }
+      if (counter) counter.textContent = "Mostrando " + count + " de " + total + " términos";
+      if (empty) empty.hidden = count > 0;
+    }
+    search.addEventListener("input", render);
+    render();
+  }
+
   initLocalCurrency();
+  initGlossary();
 
   const calculator = document.querySelector("#calculator");
   if (calculator) initCalculator();
