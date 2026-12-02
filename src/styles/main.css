@@ -746,7 +746,11 @@ input[type="search"] {
   border-color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.85rem;
+  /* Iniciales grandes y centradas: la baldosa debe leerse como logotipo
+     a primera vista, no como un hueco vacío (caso Rise Data Labs, sin
+     archivo de logo). */
+  font-size: 1rem;
+  line-height: 1;
   letter-spacing: 0.02em;
 }
 

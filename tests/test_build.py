@@ -441,6 +441,14 @@ def test_pay_bar_html_sin_paga_es_vacia():
     assert B.pay_bar_html(None, None) == ""
 
 
+def test_render_platform_logo_sin_archivo_usa_iniciales():
+    # Rise Data Labs no tiene archivo de logo: el fallback es una baldosa
+    # oscura con las iniciales, visible y legible (nunca un hueco vacío).
+    out = B.render_platform_logo("rise-data-labs", "Rise Data Labs")
+    assert 'class="platform-logo platform-logo--fallback"' in out
+    assert ">RD<" in out
+
+
 def test_render_role_card_lleva_barra_y_mensual_con_spans():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
     # $16–45/hora en escala $0–$120: izquierda 13.33 %, ancho 24.17 %.
