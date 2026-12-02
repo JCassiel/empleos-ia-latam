@@ -2,11 +2,14 @@
   {
     "apply_url": "https://work.mercor.com/jobs",
     "focus": "Evaluación generalista, lingüística y rúbricas",
+    "focus_en": "Generalist, linguistic, and rubric evaluation",
     "id": "mercor",
     "mexico_eligible": true,
     "name": "Mercor",
     "notes": "Bolsa grande y activa; cada rol tiene su propio proceso (entrevista, prueba o rúbrica).",
+    "notes_en": "Large, active job board; each role has its own process (interview, test, or rubric).",
     "pay_range": "$40–150 USD/hora",
+    "pay_range_en": "$40–150 USD/hr",
     "referral_url": "https://work.mercor.com?referralCode=6b1f8df6-9521-4b9c-a742-4ca42c8847c1&utm_campaign=platform&utm_medium=direct&utm_source=referral",
     "status": "active",
     "website": "https://mercor.com",
@@ -17,6 +20,12 @@
       "La mayoría de las postulaciones son de un clic con tu perfil y tu CV. Mercor contesta en unas 4 semanas.",
       "Algunos roles piden más pasos: entrevista en video, una evaluación o una verificación de identidad."
     ],
+    "test_prep_en": [
+      "Create your account with your Google email; sign-in uses a magic link sent to your inbox.",
+      "Complete your profile (experience, skills, languages, and CV): an incomplete profile is the fastest way to get no reply.",
+      "Most applications are one-click with your profile and CV. Mercor replies within about 4 weeks.",
+      "Some roles ask for more steps: a video interview, an assessment, or an identity check."
+    ],
     "eligible_countries": [
       "MX"
     ]
@@ -24,11 +33,14 @@
   {
     "apply_url": "https://www.dataannotation.tech",
     "focus": "Anotación y evaluación de datos, especialista en español",
+    "focus_en": "Data annotation and evaluation, Spanish specialist",
     "id": "dataannotation",
     "mexico_eligible": "unverified",
     "name": "DataAnnotation",
     "notes": "La Starter Assessment es de un solo intento: prepararse antes de empezarla.",
+    "notes_en": "The Starter Assessment is a single attempt: prepare before starting it.",
     "pay_range": "Hasta $40 USD/hora",
+    "pay_range_en": "Up to $40 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://www.dataannotation.tech"
@@ -36,11 +48,14 @@
   {
     "apply_url": "https://alignerr.com",
     "focus": "Evaluación de espacios de trabajo en español",
+    "focus_en": "Spanish-language workspace evaluation",
     "id": "alignerr",
     "mexico_eligible": true,
     "name": "Alignerr",
     "notes": "Entrevista corta con IA en español y verificación de identidad (Persona).",
+    "notes_en": "Short AI interview in Spanish and identity verification (Persona).",
     "pay_range": "$15–35 USD/hora",
+    "pay_range_en": "$15–35 USD/hr",
     "referral_url": "https://app.alignerr.com/signin?referral-code=fd383f23-61a0-4ecd-941b-db3864bce3d6&program=b7f918c0-4ef7-11f1-9dec-3d76718b1a77&referralJobId=952ca34f-ddf2-4cbf-8ac2-bdc3750f628c",
     "status": "active",
     "website": "https://alignerr.com",
@@ -52,6 +67,13 @@
       "Evalúa tu experiencia (de tu CV), tu inglés como criterio general y cómo explicas y resumes. El acento no se evalúa.",
       "Si te quedas en silencio más de 2 o 3 segundos, te corta: narra lo que piensas en voz alta. Los retakes son muy limitados."
     ],
+    "test_prep_en": [
+      "Before the interview: create your account with Google, upload your CV, and verify your identity with Persona (phone + voter ID or passport).",
+      "Live video call with Zara, camera on and from a laptop: without a camera, the interview is marked as failed.",
+      "About 15 minutes for generalist roles; 20 to 30 minutes for specialist roles.",
+      "It assesses your experience (from your CV), your English as a general criterion, and how you explain and summarize. Accent is not assessed.",
+      "If you stay silent for more than 2 or 3 seconds, it cuts you off: narrate your thinking out loud. Retakes are very limited."
+    ],
     "eligible_countries": [
       "MX"
     ]
@@ -59,11 +81,14 @@
   {
     "apply_url": "https://joinhandshake.com",
     "focus": "Evaluación de IA en español",
+    "focus_en": "Spanish-language AI evaluation",
     "id": "handshake",
     "mexico_eligible": true,
     "name": "Handshake",
     "notes": "Requiere cuenta de Handshake.",
+    "notes_en": "Requires a Handshake account.",
     "pay_range": "Hasta $25 USD/hora",
+    "pay_range_en": "Up to $25 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://joinhandshake.com",
@@ -74,11 +99,14 @@
   {
     "apply_url": "https://www.turing.com",
     "focus": "Evaluación de IA y datos, voz",
+    "focus_en": "AI and data evaluation, voice",
     "id": "turing",
     "mexico_eligible": true,
     "name": "Turing",
     "notes": "Bolsa amplia; verificar la elegibilidad desde México en cada rol.",
+    "notes_en": "Broad job board; verify Mexico eligibility on each role.",
     "pay_range": "Varía por rol",
+    "pay_range_en": "Varies by role",
     "referral_url": null,
     "status": "active",
     "website": "https://www.turing.com",
@@ -89,11 +117,14 @@
   {
     "apply_url": "https://www.micro1.com",
     "focus": "Experto en español (México)",
+    "focus_en": "Spanish expert (Mexico)",
     "id": "micro1",
     "mexico_eligible": true,
     "name": "micro1",
     "notes": "Entrevista en video con Zara, su reclutadora de IA.",
+    "notes_en": "Video interview with Zara, its AI recruiter.",
     "pay_range": "$16–45 USD/hora",
+    "pay_range_en": "$16–45 USD/hr",
     "referral_url": "https://refer.micro1.ai/referral/jobs?referralCode=8c7d387a-96e9-4a48-b738-96c314206eec&utm_source=referral&utm_medium=share&utm_campaign=job_referral",
     "status": "active",
     "website": "https://www.micro1.com",
@@ -104,6 +135,12 @@
       "Puedes pedir que la entrevista sea en español. Hay una entrevista de práctica gratuita (unos 18 minutos) que no cuenta como intento: úsala antes de la oficial.",
       "Entra como si fuera tu único intento: no hay una política pública clara de repetición."
     ],
+    "test_prep_en": [
+      "Video interview with Zara, the AI recruiter: 20 to 40 minutes, about 7 minutes per skill.",
+      "It assesses your Spanish proficiency, your clarity explaining ideas, and your ability to reason out loud; it is not a grammar test.",
+      "You can ask for the interview to be in Spanish. There is a free practice interview (about 18 minutes) that does not count as an attempt: use it before the official one.",
+      "Go in as if it were your only attempt: there is no clear public retake policy."
+    ],
     "eligible_countries": [
       "MX"
     ]
@@ -111,11 +148,14 @@
   {
     "apply_url": "https://mindrift.ai",
     "focus": "Grabación de voz bilingüe y proyectos especializados",
+    "focus_en": "Bilingual voice recording and specialist projects",
     "id": "mindrift",
     "mexico_eligible": true,
     "name": "Mindrift",
     "notes": "Los roles de especialista presenciales (p. ej. California) no aplican desde México.",
+    "notes_en": "In-person specialist roles (e.g., California) do not apply from Mexico.",
     "pay_range": "Hasta $20 USD/hora (voz); especialistas hasta $110 USD/hora",
+    "pay_range_en": "Up to $20 USD/hr (voice); specialists up to $110 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://mindrift.ai",
@@ -126,11 +166,14 @@
   {
     "apply_url": "https://lilt.com",
     "focus": "Entrenamiento de IA en español",
+    "focus_en": "Spanish-language AI training",
     "id": "lilt",
     "mexico_eligible": true,
     "name": "Lilt",
     "notes": "Roles de contribuidor y SME; los SME exigen 5+ años de experiencia en el dominio.",
+    "notes_en": "Contributor and SME roles; SME roles require 5+ years of domain experience.",
     "pay_range": "No publicada (varía por proyecto)",
+    "pay_range_en": "Not published (varies by project)",
     "referral_url": null,
     "status": "active",
     "website": "https://lilt.com",
@@ -141,11 +184,14 @@
   {
     "apply_url": "https://www.invisible.co",
     "focus": "Especialista en español y negocios",
+    "focus_en": "Spanish and business specialist",
     "id": "meridial",
     "mexico_eligible": true,
     "name": "Meridial (Invisible Technologies)",
     "notes": "Se postula en su bolsa (Greenhouse). Proceso con pruebas y videoentrevista (3–6 semanas).",
+    "notes_en": "Apply on its job board (Greenhouse). Process with tests and a video interview (3–6 weeks).",
     "pay_range": "$8–65 USD/hora",
+    "pay_range_en": "$8–65 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://www.invisible.co",
@@ -156,11 +202,14 @@
   {
     "apply_url": "https://surgehq.ai",
     "focus": "Consultoría financiera para IA",
+    "focus_en": "Financial consulting for AI",
     "id": "surge-ai",
     "mexico_eligible": true,
     "name": "Surge AI",
     "notes": "El formulario corto de postulación ya no existe; se aplica por correo a talent@surgehq.ai.",
+    "notes_en": "The short application form no longer exists; apply by email to talent@surgehq.ai.",
     "pay_range": "Varía por proyecto",
+    "pay_range_en": "Varies by project",
     "referral_url": null,
     "status": "active",
     "website": "https://surgehq.ai",
@@ -171,11 +220,14 @@
   {
     "apply_url": "https://terac.com/opportunities",
     "focus": "Anotación de datos y expertos en finanzas",
+    "focus_en": "Data annotation and finance experts",
     "id": "terac",
     "mexico_eligible": true,
     "name": "Terac",
     "notes": "Verificación por SMS y firma de contrato antes de empezar.",
+    "notes_en": "SMS verification and contract signing before starting.",
     "pay_range": "$40 USD/hora (anotación); $1,400 por problema aceptado (finanzas)",
+    "pay_range_en": "$40 USD/hr (annotation); $1,400 per accepted problem (finance)",
     "referral_url": "https://terac.com/refer/24a8f6c7",
     "status": "active",
     "website": "https://terac.com",
@@ -186,6 +238,12 @@
       "La elegibilidad es por oportunidad: revisa dentro de cada ficha si el rol está disponible para ti en México.",
       "Se trabaja como contratista independiente, no como empleado; la firma de contrato aparece como paso posible."
     ],
+    "test_prep_en": [
+      "Free signup in 4 steps: basic info, SMS verification (required), connect LinkedIn, and identity verification with Stripe Identity.",
+      "Each role has its own process: the Data Annotator role starts with a short screening interview; the Finance one includes a 30-minute case study and a paid two-stage interview.",
+      "Eligibility is per opportunity: check inside each listing whether the role is available to you in Mexico.",
+      "You work as an independent contractor, not an employee; contract signing appears as a possible step."
+    ],
     "eligible_countries": [
       "MX"
     ]
@@ -193,11 +251,14 @@
   {
     "apply_url": "https://app.begun.com",
     "focus": "Expertos en finanzas y negocios",
+    "focus_en": "Finance and business experts",
     "id": "begun",
     "mexico_eligible": "unverified",
     "name": "Begun (Ethos)",
     "notes": "Perfil con llamada de verificación; la elegibilidad para México aún no está confirmada.",
+    "notes_en": "Profile with a verification call; Mexico eligibility not yet confirmed.",
     "pay_range": "$70–150 USD/hora (finanzas)",
+    "pay_range_en": "$70–150 USD/hr (finance)",
     "referral_url": "https://app.begun.com/refer/4pybm7cy4e8a",
     "status": "active",
     "website": "https://www.begun.com"
@@ -205,11 +266,14 @@
   {
     "apply_url": "https://alignedlabs.com",
     "focus": "Expertos (finanzas con CPA/CFA o posgrado)",
+    "focus_en": "Experts (finance with CPA/CFA or a graduate degree)",
     "id": "aligned-labs",
     "mexico_eligible": "unverified",
     "name": "Aligned Labs",
     "notes": "Verificación de identidad con documento oficial; los roles de finanzas exigen credenciales avanzadas y 5+ años.",
+    "notes_en": "Identity verification with an official document; finance roles require advanced credentials and 5+ years.",
     "pay_range": "$55–125 USD/hora (típico)",
+    "pay_range_en": "$55–125 USD/hr (typical)",
     "referral_url": null,
     "status": "active",
     "website": "https://alignedlabs.com"
@@ -217,11 +281,14 @@
   {
     "apply_url": "https://app.claru.ai",
     "focus": "Calidad de prompts y revisión de código Python",
+    "focus_en": "Prompt quality and Python code review",
     "id": "claru",
     "mexico_eligible": true,
     "name": "Claru",
     "notes": "Registro con Google; paga por Trolley.",
+    "notes_en": "Sign up with Google; paid via Trolley.",
     "pay_range": "$35–55 USD/hora",
+    "pay_range_en": "$35–55 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://claru.ai",
@@ -232,11 +299,14 @@
   {
     "apply_url": "https://portal.rex.zone",
     "focus": "Entrenador generalista de IA",
+    "focus_en": "Generalist AI trainer",
     "id": "remoexperts",
     "mexico_eligible": true,
     "name": "RemoExperts",
     "notes": "Examen de entrada de un solo intento (15–20 min): prepararse antes. Verificación de identidad con Persona. Prohibido usar herramientas de IA durante las tareas.",
+    "notes_en": "Single-attempt entry exam (15–20 min): prepare beforehand. Identity verification with Persona. No AI tools allowed during tasks.",
     "pay_range": "$30–70 USD/hora (generalista)",
+    "pay_range_en": "$30–70 USD/hr (generalist)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.rex.zone",
@@ -247,11 +317,14 @@
   {
     "apply_url": "https://jobs.anyoneai.com",
     "focus": "Finanzas, contabilidad y software",
+    "focus_en": "Finance, accounting, and software",
     "id": "anyoneai",
     "mexico_eligible": true,
     "name": "AnyoneAI",
     "notes": "Sin cuenta: un formulario por rol. Entrevista técnica en inglés para finalistas.",
+    "notes_en": "No account: one form per role. Technical interview in English for finalists.",
     "pay_range": "$30–60 USD/hora (finanzas)",
+    "pay_range_en": "$30–60 USD/hr (finance)",
     "referral_url": "https://jobs.anyoneai.com/?via=jesus-cassiel",
     "status": "active",
     "website": "https://jobs.anyoneai.com",
@@ -262,6 +335,12 @@
       "Pide una tarifa dentro del rango publicado ($30–60 USD/hora): por debajo no te hace más atractivo y por encima te deja fuera.",
       "Los finalistas pasan una entrevista técnica en inglés: te preguntan de finanzas y contabilidad y esperan que respondas en inglés con soltura."
     ],
+    "test_prep_en": [
+      "Apply with a form (Ashby) with your CV, without creating an account or verifying your identity to apply.",
+      "The form has three optional questions: interview language, domain experience, and expected hourly rate.",
+      "Ask for a rate within the published range ($30–60 USD/hr): below it does not make you more attractive, and above it rules you out.",
+      "Finalists go through a technical interview in English: they ask about finance and accounting and expect you to answer in English fluently."
+    ],
     "eligible_countries": [
       "MX"
     ]
@@ -269,11 +348,14 @@
   {
     "apply_url": "https://appen.com",
     "focus": "Proyectos de datos y audio en español",
+    "focus_en": "Spanish-language data and audio projects",
     "id": "appen",
     "mexico_eligible": true,
     "name": "Appen",
     "notes": "La paga es por proyecto: un proyecto de español en México era de $2.75 USD/hora. Verificar la tarifa de cada proyecto antes de comprometerse.",
+    "notes_en": "Pay is per project: a Spanish project in Mexico was $2.75 USD/hr. Check each project's rate before committing.",
     "pay_range": "Por proyecto (verificar cada uno)",
+    "pay_range_en": "Per project (check each one)",
     "referral_url": null,
     "status": "active",
     "website": "https://appen.com",
@@ -284,11 +366,14 @@
   {
     "apply_url": "https://community.transperfect.com/jobs",
     "focus": "Creación de tareas por expertos (SME)",
+    "focus_en": "Expert (SME) task creation",
     "id": "dataforce",
     "mexico_eligible": true,
     "name": "DataForce (TransPerfect)",
     "notes": "Se postula por rol con CV; paga por tarea completada.",
+    "notes_en": "Apply per role with a CV; paid per completed task.",
     "pay_range": "$54/tarea (SME)",
+    "pay_range_en": "$54/task (SME)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.transperfect.com/dataforce",
@@ -299,11 +384,14 @@
   {
     "apply_url": "https://my.oneforma.com",
     "focus": "Proyectos de datos y localización",
+    "focus_en": "Data and localization projects",
     "id": "oneforma",
     "mexico_eligible": true,
     "name": "OneForma",
     "notes": "Perfil de colaborador con verificación de correo; la paga varía por proyecto.",
+    "notes_en": "Contributor profile with email verification; pay varies by project.",
     "pay_range": "Mediana ~$10 USD/hora",
+    "pay_range_en": "Median ~$10 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://www.oneforma.com",
@@ -314,11 +402,14 @@
   {
     "apply_url": "https://www.lionbridge.com",
     "focus": "Tareas de audio en español (México/LATAM)",
+    "focus_en": "Spanish-language audio tasks (Mexico/LATAM)",
     "id": "lionbridge",
     "mexico_eligible": true,
     "name": "Lionbridge",
     "notes": "Postulación en Lever. Después de aplicar, una grabación de voz corta de pre-evaluación.",
+    "notes_en": "Apply on Lever. After applying, a short pre-assessment voice recording.",
     "pay_range": "$10 USD/hora (audio en español)",
+    "pay_range_en": "$10 USD/hr (Spanish audio)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.lionbridge.com",
@@ -329,11 +420,14 @@
   {
     "apply_url": "https://experts.risedatalabs.com/jobs",
     "focus": "Anotación y evaluación en español",
+    "focus_en": "Spanish-language annotation and evaluation",
     "id": "rise-data-labs",
     "mexico_eligible": true,
     "name": "Rise Data Labs",
     "notes": "Plataforma nueva; se aplica en su bolsa propia de expertos (experts.risedatalabs.com).",
+    "notes_en": "New platform; apply on its own experts board (experts.risedatalabs.com).",
     "pay_range": "$15–45 USD/hora",
+    "pay_range_en": "$15–45 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://risedatalabs.com",
@@ -344,11 +438,14 @@
   {
     "apply_url": "https://outlier.ai",
     "focus": "Evaluación y anotación en español; tareas sencillas",
+    "focus_en": "Spanish evaluation and annotation; simple tasks",
     "id": "outlier",
     "mexico_eligible": true,
     "name": "Outlier",
     "notes": "Roles sencillos y accesibles (p. ej. evaluar respuestas en español); paga baja pero entrada fácil. Ideal para empezar sin experiencia.",
+    "notes_en": "Simple, accessible roles (e.g., evaluating responses in Spanish); low pay but easy entry. Ideal to start with no experience.",
     "pay_range": "$6–8 USD/hora (roles sencillos)",
+    "pay_range_en": "$6–8 USD/hr (simple roles)",
     "referral_url": null,
     "status": "active",
     "website": "https://outlier.ai",
@@ -359,11 +456,14 @@
   {
     "apply_url": "https://jobs.telusdigital.com",
     "focus": "Calificación de calidad (QA rater) en español",
+    "focus_en": "Spanish-language quality rating (QA rater)",
     "id": "telus",
     "mexico_eligible": true,
     "name": "TELUS Digital AI Community",
     "notes": "Trabajo sencillo de calificación; su sitio devuelve 403 a bots, se aplica en su bolsa de empleo.",
+    "notes_en": "Simple rating work; its site returns 403 to bots, apply on its job board.",
     "pay_range": "$9 USD/hora",
+    "pay_range_en": "$9 USD/hr",
     "referral_url": null,
     "status": "active",
     "website": "https://www.telusdigital.com",
@@ -374,11 +474,14 @@
   {
     "apply_url": "https://jobs.lever.co/rws",
     "focus": "Evaluación de buscadores y datos en español",
+    "focus_en": "Search engine and data evaluation in Spanish",
     "id": "rws",
     "mexico_eligible": true,
     "name": "RWS TrainAI",
     "notes": "Tareas sencillas de evaluación; paga baja pero entrada fácil. Se aplica vía Lever.",
+    "notes_en": "Simple evaluation tasks; low pay but easy entry. Apply via Lever.",
     "pay_range": "$6–7 USD/hora (roles sencillos)",
+    "pay_range_en": "$6–7 USD/hr (simple roles)",
     "referral_url": null,
     "status": "active",
     "website": "https://www.rws.com",
@@ -390,13 +493,16 @@
     "id": "superannotate",
     "name": "SuperAnnotate (SME Careers)",
     "pay_range": "$15–150 USD/hora (según dominio)",
+    "pay_range_en": "$15–150 USD/hr (by domain)",
     "focus": "Anotación y evaluación de IA por expertos (SME)",
+    "focus_en": "Expert (SME) AI annotation and evaluation",
     "website": "https://sme.careers",
     "apply_url": "https://sme.careers",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Red de expertos de SuperAnnotate. Entrevista por video con IA + examen de calificación; pago semanal por Deel. Roles en español abiertos para México (p. ej. Spanish Language Expert, $35 USD/hora).",
+    "notes_en": "SuperAnnotate's expert network. AI video interview + qualification exam; weekly pay via Deel. Spanish roles open for Mexico (e.g., Spanish Language Expert, $35 USD/hr).",
     "eligible_countries": [
       "MX"
     ]
@@ -405,13 +511,16 @@
     "id": "afterquery",
     "name": "AfterQuery",
     "pay_range": "$45–150 USD/hora (típico; mediana $80)",
+    "pay_range_en": "$45–150 USD/hr (typical; median $80)",
     "focus": "Evaluación de IA por expertos (finanzas, legal, ciencia)",
+    "focus_en": "Expert AI evaluation (finance, legal, science)",
     "website": "https://afterquery.com",
     "apply_url": "https://experts.afterquery.com/apply",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Pago por Stripe; la lista de países excluidos de Stripe no incluye a México.",
+    "notes_en": "Paid via Stripe; Stripe's excluded-countries list does not include Mexico.",
     "eligible_countries": [
       "MX"
     ]
@@ -420,13 +529,16 @@
     "id": "braintrust",
     "name": "Braintrust",
     "pay_range": "$20–200 USD/hora (según tarea)",
+    "pay_range_en": "$20–200 USD/hr (by task)",
     "focus": "Entrenamiento y evaluación de IA por talento verificado",
+    "focus_en": "AI training and evaluation by verified talent",
     "website": "https://www.usebraintrust.com/ai-training",
     "apply_url": "https://www.usebraintrust.com/ai-training",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Registro + entrevista de habilidades con IA; se requieren 3+ años de experiencia profesional. Pago semanal por Stripe o Wise.",
+    "notes_en": "Signup + AI skills interview; 3+ years of professional experience required. Weekly pay via Stripe or Wise.",
     "eligible_countries": [
       "MX"
     ]
@@ -435,13 +547,16 @@
     "id": "opentrain",
     "name": "OpenTrain",
     "pay_range": "$12–50 USD/hora (típico; mediana $20)",
+    "pay_range_en": "$12–50 USD/hr (typical; median $20)",
     "focus": "Marketplace de proyectos de entrenamiento de IA",
+    "focus_en": "AI training project marketplace",
     "website": "https://www.opentrain.ai",
     "apply_url": "https://app.opentrain.ai",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Marketplace que agrega proyectos de más de 20 plataformas; registro gratis para freelancers. México entre los 52 países elegibles para pago por Stripe.",
+    "notes_en": "Marketplace aggregating projects from 20+ platforms; free freelancer signup. Mexico among the 52 countries eligible for Stripe payouts.",
     "eligible_countries": [
       "MX"
     ]
@@ -450,13 +565,16 @@
     "id": "innodata",
     "name": "Innodata",
     "pay_range": "$15 USD/hora (asociado de IA generativa; otros roles sin paga publicada)",
+    "pay_range_en": "$15 USD/hr (generative AI associate; other roles without published pay)",
     "focus": "Entrenamiento de IA y evaluación cultural en español",
+    "focus_en": "AI training and Spanish cultural evaluation",
     "website": "https://www.innodata.com",
     "apply_url": "https://job-boards.greenhouse.io/innodatainc",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Roles específicos para México (p. ej. Spanish Cultural Prompt Evaluator). Se aplica por Greenhouse o por formulario de Google según el rol.",
+    "notes_en": "Mexico-specific roles (e.g., Spanish Cultural Prompt Evaluator). Apply via Greenhouse or a Google form depending on the role.",
     "eligible_countries": [
       "MX"
     ]
@@ -465,13 +583,16 @@
     "id": "prolific",
     "name": "Prolific",
     "pay_range": "Desde $8 USD/hora por estudio (mínimo por hora estimada; recomendado $12)",
+    "pay_range_en": "From $8 USD/hr per study (estimated hourly minimum; $12 recommended)",
     "focus": "Estudios de investigación y evaluación de IA",
+    "focus_en": "Research studies and AI evaluation",
     "website": "https://www.prolific.com",
     "apply_url": "https://app.prolific.com",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Lista de espera para participar; verificación de identidad con selfie-video. Pago solo por PayPal. El trabajo de evaluación de IA corre por el grupo 'AI Taskers' (por invitación).",
+    "notes_en": "Waitlist to join; identity verification with a selfie video. PayPal only. AI evaluation work runs through the 'AI Taskers' group (by invitation).",
     "eligible_countries": [
       "MX"
     ]
@@ -480,13 +601,16 @@
     "id": "elitebrain",
     "name": "EliteBrain",
     "pay_range": "$40–90 USD/hora (finanzas y contabilidad; banca de inversión $120–150)",
+    "pay_range_en": "$40–90 USD/hr (finance and accounting; investment banking $120–150)",
     "focus": "Finanzas, contabilidad y banca de inversión para IA",
+    "focus_en": "Finance, accounting, and investment banking for AI",
     "website": "https://www.elitebrain.ai",
     "apply_url": "https://jobs.smartrecruiters.com/ELITEBRAIN/744000157682009-finance-accounting-expert-ai-training-projects-100-remote",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "100% remoto, candidatos de todos los países. Pago por tarea aprobada (no por hora garantizada); entrevista con IA en el proceso. Se piden 5+ años de experiencia en finanzas.",
+    "notes_en": "100% remote, candidates from all countries. Paid per approved task (not guaranteed hourly); AI interview in the process. 5+ years of finance experience required.",
     "eligible_countries": [
       "MX"
     ]
@@ -495,13 +619,16 @@
     "id": "fleet-ai",
     "name": "Fleet AI",
     "pay_range": "$100–200 USD/hora (según dominio)",
+    "pay_range_en": "$100–200 USD/hr (by domain)",
     "focus": "Evaluación de agentes de IA en entornos de trabajo reales",
+    "focus_en": "Evaluation of AI agents in real work environments",
     "website": "https://fleetai.com",
     "apply_url": "https://fleetai.com/careers",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Roles por dominio (finanzas, consultoría, ML); pago por Deel. OJO: hay reportes de contratistas con horas no pagadas en 2026 — acuerda alcance y tarifa por escrito antes de empezar.",
+    "notes_en": "Roles by domain (finance, consulting, ML); paid via Deel. Heads up: there are 2026 reports from contractors about unpaid hours — agree on scope and rate in writing before starting.",
     "eligible_countries": [
       "MX"
     ]
@@ -510,13 +637,16 @@
     "id": "babel-audio",
     "name": "Babel Audio",
     "pay_range": "$17.50–150 USD por hora de audio (según proyecto)",
+    "pay_range_en": "$17.50–150 USD per hour of audio (by project)",
     "focus": "Datos de voz para IA: conversación, doblaje y transcripción",
+    "focus_en": "Voice data for AI: conversation, dubbing, and transcription",
     "website": "https://babel.audio",
     "apply_url": "https://dashboard.babel.audio",
     "referral_url": null,
     "mexico_eligible": true,
     "status": "active",
     "notes": "Se paga por hora de audio grabado o transcrito, NO por hora trabajada; pago semanal por Dots (PayPal, Venmo o banco). Verificación de identidad; muestra de voz al registrarse.",
+    "notes_en": "Paid per hour of audio recorded or transcribed, NOT per hour worked; weekly pay via Dots (PayPal, Venmo, or bank). Identity verification; voice sample at signup.",
     "eligible_countries": [
       "MX"
     ]
@@ -525,24 +655,30 @@
     "id": "workbolt",
     "name": "Workbolt",
     "pay_range": "$20–150 USD/hora (típico; redes de talento $50–250)",
+    "pay_range_en": "$20–150 USD/hr (typical; talent networks $50–250)",
     "focus": "Tareas de voz y texto; redes de talento experto",
+    "focus_en": "Voice and text tasks; expert talent networks",
     "website": "https://workbolt.ai",
     "apply_url": "https://workbolt.ai/signup",
     "referral_url": null,
     "mexico_eligible": "unverified",
     "status": "active",
-    "notes": "Registro + verificación de identidad; pago semanal por PayPal o transferencia. Las redes de talento son solicitudes abiertas para proyectos futuros, sin trabajo garantizado. Elegibilidad para México sin confirmar: muchos proyectos se limitan a EE. UU., Canadá o Reino Unido."
+    "notes": "Registro + verificación de identidad; pago semanal por PayPal o transferencia. Las redes de talento son solicitudes abiertas para proyectos futuros, sin trabajo garantizado. Elegibilidad para México sin confirmar: muchos proyectos se limitan a EE. UU., Canadá o Reino Unido.",
+    "notes_en": "Signup + identity verification; weekly pay via PayPal or bank transfer. Talent networks are open applications for future projects, with no guaranteed work. Mexico eligibility unconfirmed: many projects are limited to the US, Canada, or the UK."
   },
   {
     "id": "ixo",
     "name": "IXO",
     "pay_range": "$30–500 USD/hora (según dominio y complejidad)",
+    "pay_range_en": "$30–500 USD/hr (by domain and complexity)",
     "focus": "Evaluación de IA por expertos (finanzas, legal, ciencia)",
+    "focus_en": "Expert AI evaluation (finance, legal, science)",
     "website": "https://ixolabs.ai",
     "apply_url": "https://ixolabs.ai",
     "referral_url": null,
     "mexico_eligible": "unverified",
     "status": "active",
-    "notes": "Se requiere título avanzado o experiencia profesional equivalente. Pago semanal. Elegibilidad para México sin confirmar: la plataforma dice contratar expertos en más de 70 países."
+    "notes": "Se requiere título avanzado o experiencia profesional equivalente. Pago semanal. Elegibilidad para México sin confirmar: la plataforma dice contratar expertos en más de 70 países.",
+    "notes_en": "Advanced degree or equivalent professional experience required. Weekly pay. Mexico eligibility unconfirmed: the platform says it hires experts in 70+ countries."
   }
 ]

@@ -72,6 +72,27 @@
           "type": "string"
         },
         "type": "array"
+      },
+      "focus_en": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "notes_en": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pay_range_en": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "test_prep_en": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "type": "array"
       }
     },
     "required": [
