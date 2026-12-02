@@ -319,5 +319,5 @@ def test_build_site_check_only_cuenta_guias(capsys):
     out = capsys.readouterr().out
 
     assert "20 guías" in out
-    assert "borrador" not in out
+    assert "(4 borradores)" in out
 

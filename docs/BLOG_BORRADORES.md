@@ -1,7 +1,12 @@
 
-# Blog (/guias/) — 19 guías publicadas + 1 borrador (1 dic 2026)
+# Blog (/guias/) — 20 guías publicadas + 4 borradores P2-5 (2 dic 2026)
 
-> Los posts 1–6 y 8–20 están PUBLICADOS en trabajaia.com/guias/.
+> Los posts 1–20 están PUBLICADOS en trabajaia.com/guias/.
+> Los posts 21–24 son BORRADORES P2-5 (comparativas): nada se publica
+> sin el visto bueno de Cassiel al texto exacto. Cada borrador lleva
+> `draft: true` y NO tiene imagen de portada todavía: al aprobarlo hay
+> que añadirle foto Pexels verificada visualmente y registrarla en
+> `src/assets/blog/FUENTES.md` antes de quitarle el `draft`.
 
 > Nada se publica sin el visto bueno de Cassiel al texto exacto. Las
 > cifras de paga salen de `data/roles.json` y `data/platforms.json`
@@ -148,6 +153,30 @@ Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publ
 
 - **Post 17 — Guía de RemoExperts** (`guia-remoexperts-examen-entrada.md`): examen de entrada de 15–20 minutos de un solo intento (sin retakes), verificación con Persona, título universitario obligatorio; Generalist AI Trainer $30–65 y Generalist Expert $40–70 USD/hora (generalista $30–70 en `platforms.json`); cobro mensual por Stripe/Payoneer/Wise; riesgos reportados (plataforma de 2025, Trustpilot 3,6/5, meses sin proyecto). Enlaza a la guía de verificación de identidad (post 15): publicados juntos el 1 dic 2026.
 - **Post 18 — Guía de Surge AI** (`guia-surge-ai-consultor-finanzas.md`): Finance Consultant part-time desde $60 USD/hora, 10–20+ horas por semana, mínimo 2 años en finanzas (FP&A, tesorería, impuestos, riesgo de crédito, AML); el formulario corto ya no existe en el sitio: hoy se aplica por correo a talent@surgehq.ai con el CV; evaluación de habilidades (proyecto breve); programa gestionado por DataAnnotation; cobro por PayPal.
+
+### Posts 21–24 — BORRADORES P2-5 (2 dic 2026, sin publicar)
+
+Comparativas, solo como borradores (`draft: true`). Cifras verificadas
+contra `data/platforms.json` y `data/roles.json` (salvo $4.80 de Welo
+Data, documentada en `docs/PLATAFORMAS_NUEVAS_2026-12-02.md`); enlaces
+internos solo a guías publicadas y a páginas de rol/plataforma en vivo.
+Sin imagen de portada todavía (añadir Pexels verificada al publicar).
+
+- **Post 21 — Finanzas para entrenar IA** (`comparativa-finanzas-ia-anyoneai-terac-mercor-elitebrain-fleet-ai.md`):
+  AnyoneAI $30–60 vs Terac $40/hora y $1,400/problema vs Mercor $80–120
+  y $120 vs EliteBrain $40–90 ($120–150 banca de inversión) vs Fleet AI
+  $150; veredicto por perfil; advertencia Fleet AI (horas no pagadas).
+- **Post 22 — Roles sencillos para empezar** (`comparativa-roles-sencillos-outlier-dataannotation-telus-rws.md`):
+  RWS $6 vs Outlier $6–10 vs TELUS QA $9–10 vs Alignerr $15–35 vs
+  DataAnnotation hasta $40 (un solo intento, México sin confirmar) vs
+  Prolific desde $8/estudio; orden recomendado para empezar.
+- **Post 23 — Las 11 plataformas nuevas** (`comparativa-plataformas-nuevas-2026-superannotate-braintrust-innodata.md`):
+  tabla de las 11 (9 con México confirmado, Workbolt e IXO sin
+  confirmar) + descartadas (Vals AI, Perle Labs, Welo Data, DATAmundi).
+- **Post 24 — Mercor vs micro1 vs Alignerr en español** (`comparativa-mercor-micro1-alignerr-espanol.md`):
+  roles en español abiertos, proceso, dificultad y tiempos de respuesta
+  (Mercor ~4 semanas, micro1 hasta 30 días, Alignerr mismo día);
+  orden recomendado para postular.
 
 ### Posts 19–20 — PUBLICADOS 1 dic 2026 (tanda de 2)
 Aprobados por Cassiel el 1 dic 2026 ("Están excelentes. Puedes usarlos") y publicados el mismo día, con cifras solo de `data/roles.json`, `data/platforms.json` o la verificación citada en cada post, y foto de portada Pexels verificada visualmente.
