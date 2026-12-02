@@ -25,7 +25,7 @@ import shutil
 import sys
 import tempfile
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 import unicodedata
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -517,6 +517,17 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
 
     serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
     return f'<script type="application/ld+json">{serialized}</script>'
+
+
+def whatsapp_share_url(text: str, path: str, domain: str = "trabajaia.com") -> str:
+    """Enlace wa.me para compartir una página (P1-13).
+
+    El mensaje es el título + la URL canónica de la página. Se codifica
+    entero: compartir enlaza a nuestra página de detalle, nunca a la
+    página externa de aplicar.
+    """
+    message = f"{text} https://{domain}{path}"
+    return f"https://wa.me/?text={quote(message, safe='')}"
 
 
 def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
@@ -1024,6 +1035,12 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "date_label": date_label,
             "closes_html": closes_html,
             "url": role_apply_url(role, platform),
+            "share_url": whatsapp_share_url(
+                f"{role['title']} — {role['platform']}"
+                + (f" · {pay_display}" if has_pay else "")
+                + " — TrabajaIA",
+                f"/empleos/{role['id']}/",
+            ),
             "jsonld_html": build_job_posting_jsonld(role, platform),
         },
     )
@@ -1149,6 +1166,13 @@ def render_role_detail(
             "date_label": date_label,
             "closes_html": closes_html,
             "apply_url": role_apply_url(role, platform),
+            "share_url": whatsapp_share_url(
+                f"{role['title']} — {platform_name}"
+                + (f" · {pay_display}" if has_pay else "")
+                + " — TrabajaIA",
+                f"/empleos/{role['id']}/",
+                domain,
+            ),
             "monetization_note": MONETIZATION_NOTE,
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
@@ -1817,6 +1841,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "platform_html": platform_html,
                 "body_html": post["body_html"],
                 "image_html": image_html,
+                "share_url": whatsapp_share_url(
+                    f"{post['title']} — TrabajaIA",
+                    f"/guias/{post['slug']}",
+                    site["domain"],
+                ),
                 "more_posts_html": more_posts_html,
             },
         )

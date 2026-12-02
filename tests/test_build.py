@@ -689,6 +689,35 @@ def test_render_role_card_lleva_fecha_para_ordenar():
     assert 'data-difficulty="sencilla"' in html_out
 
 
+def test_whatsapp_share_url_codifica_mensaje_y_pagina():
+    url = B.whatsapp_share_url("Rol de prueba — Mercor · Hasta $40 USD/hora — TrabajaIA", "/empleos/rol-de-prueba/")
+    assert url.startswith("https://wa.me/?text=")
+    assert " " not in url
+    assert "trabajaia.com%2Fempleos%2Frol-de-prueba%2F" in url
+    assert "%E2%80%94" in url  # guion largo codificado
+
+
+def test_render_role_card_lleva_compartir_whatsapp():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
+    assert "https://wa.me/?text=" in html_out
+    assert "Compartir por WhatsApp" in html_out
+    assert "trabajaia.com%2Fempleos%2Fspanish-bilingual-expert-mexico-micro1%2F" in html_out
+
+
+def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    assert "Compartir por WhatsApp" in page
+    assert "wa.me/?text=" in page
+    assert "trabajaia.com%2Fempleos%2Frubrics-expert-generalist-mercor%2F" in page
+    first_post = sorted(B.POSTS_DIR.glob("*.md"))[0]
+    slug = first_post.name.removesuffix(".md")
+    guide = (out / "guias" / f"{slug}.html").read_text(encoding="utf-8")
+    assert "wa.me/?text=" in guide
+    assert f"trabajaia.com%2Fguias%2F{slug}" in guide
+
+
 def test_build_empleos_tiene_orden_y_contador(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
