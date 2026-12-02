@@ -27,6 +27,8 @@ cada post aunque la licencia no lo exija.
 | Cómo elegir tu primera plataforma de entrenamiento de IA | `como-elegir-tu-primera-plataforma.jpg` | [Hombre en sillón trabajando en su laptop](https://www.pexels.com/photo/man-in-red-and-black-plaid-dress-shirt-sitting-on-brown-wooden-armchair-using-laptop-5702301/) (foto 5702301) | Tima Miroshnichenko |
 | Guía de RemoExperts: el examen de entrada de un solo intento | `guia-remoexperts-examen-entrada.jpg` | [Joven estudiando en línea con laptop y cuaderno](https://www.pexels.com/photo/crop-student-at-table-with-laptop-and-notebook-5905878/) (foto 5905878) | Katerina Holmes |
 | Guía de Surge AI: consultor de finanzas | `guia-surge-ai-consultor-finanzas.jpg` | [Hombre revisando análisis financiero en una laptop](https://www.pexels.com/photo/a-trader-monitoring-data-online-4911384/) (foto 4911384) | George Morina |
+| Guía de TELUS Global AI Expert & Evaluator | `guia-telus-global-ai-expert.jpg` | [Profesional revisando documentos junto a una laptop con gráficas](https://www.pexels.com/photo/a-man-looking-at-documents-8441818/) (foto 8441818) | Kampus Production |
+| Cómo subir de un rol sencillo a un rol de $100 USD/hora | `como-subir-de-rol-sencillo-a-rol-de-100-dolares.jpg` | [Persona subiendo escaleras con rascacielos de fondo](https://www.pexels.com/photo/person-going-up-using-staircase-9623586/) (foto 9623586) | Lara Jameson |
 
 ## Procesado
 
