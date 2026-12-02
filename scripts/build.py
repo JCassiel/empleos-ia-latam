@@ -1294,7 +1294,7 @@ def role_monthly_html(pay_top: float | None, hours_per_week: Any, lang: str = "e
         return (
             f'<p class="role-monthly">'
             f"Up to <strong class=\"monthly-value\">{format_currency(monthly)} USD/mo</strong>"
-            f" approx. <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/week</span>"
+            f" <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/week</span>"
             f"</p>"
         )
     estimate_html = (
@@ -2318,6 +2318,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if contact_email
         else ""
     )
+    contact_html_en = (
+        f'<p class="footer-contact">Contact: '
+        f'<a href="mailto:{html.escape(contact_email, quote=True)}">'
+        f'{html.escape(contact_email)}</a></p>'
+        if contact_email
+        else ""
+    )
 
     footer_nav_es = "\n".join(
         f'        <a href="{href}">{label}</a>'
@@ -2357,7 +2364,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "site_name": site["site_name"],
             "updated_note_html": f'<p class="updated-note">{html.escape(UPDATED_NOTE_EN)}</p>',
             "monetization_note": MONETIZATION_NOTE_EN,
-            "contact_html": contact_html,
+            "contact_html": contact_html_en,
             "footer_nav_html": footer_nav_en,
             "footer_disclaimer": FOOTER_DISCLAIMER_EN,
         },
