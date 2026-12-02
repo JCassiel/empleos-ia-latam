@@ -1,6 +1,26 @@
 [
   {
     "closes": null,
+    "difficulty": "alta",
+    "first_seen": "2026-12-01",
+    "hours_per_week": null,
+    "id": "global-ai-expert-evaluator-telus",
+    "location": "Remoto",
+    "mexico_eligible": true,
+    "pay": "$45–$160/hora",
+    "pay_note": null,
+    "platform": "TELUS Digital AI Community",
+    "platform_id": "telus",
+    "published": null,
+    "source": "Revisión diaria de vacantes 2026-12-01",
+    "status": "open",
+    "summary": "Global AI Expert & Evaluator en TELUS Digital AI Community: rol remoto de entrenamiento de IA, elegible desde México.",
+    "title": "Global AI Expert & Evaluator",
+    "type": "Entrenamiento de IA",
+    "url": "https://aitrainer.work/jobs/telus/global-ai-expert-evaluator"
+  },
+  {
+    "closes": null,
     "difficulty": "sencilla",
     "first_seen": "2026-11-25",
     "hours_per_week": null,
