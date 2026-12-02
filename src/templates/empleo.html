@@ -1,0 +1,65 @@
+<!-- src/templates/empleo.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/empleos/">Empleos</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
+    <div class="platform-detail-hero">
+      <div class="platform-detail-id">
+        {{{ logo_html }}}
+        <div>
+          <div class="platform-detail-title-row">
+            <h1 class="page-title">{{ title }}</h1>
+            <span class="{{ difficulty_class }}">{{ difficulty_label }}</span>
+          </div>
+          <p class="platform-detail-pay">{{ pay_display }}</p>
+          <p class="page-subtitle">{{ platform }} · {{ type }} · {{ location }}</p>
+        </div>
+      </div>
+
+      <div class="platform-detail-actions">
+        <a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Aplicar en {{ platform }}</a>
+        <a class="btn btn--ghost" href="{{ platform_url }}">Ver plataforma</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-detalle">
+  <div class="container">
+    <div class="detail-notes">
+      <h2 id="titulo-detalle">Sobre este rol</h2>
+      <p>{{ summary }}</p>
+    </div>
+
+    {{{ pay_bar_html }}}
+    {{{ monthly_html }}}
+    {{{ pay_note_html }}}
+
+    <ul class="card-tags" aria-label="Características del rol">
+      <li class="tag"><a href="{{ type_url }}">{{ type }}</a></li>
+      <li class="tag">{{ location }}</li>
+      <li class="tag">{{ hours_label }}</li>
+    </ul>
+
+    <p class="card-date">
+      <span class="role-verified"><time datetime="{{ date_iso }}">{{ date_label }}</time></span>
+      {{{ closes_html }}}
+    </p>
+
+    <div class="detail-notes">
+      <h2>Cómo aplicar</h2>
+      <p>La postulación es en la página de {{ platform }} y es gratis. {{{ monetization_note }}}</p>
+      <p><a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Aplicar en {{ platform }}</a></p>
+    </div>
+
+    {{{ related_roles_html }}}
+    {{{ related_posts_html }}}
+  </div>
+</section>
+{{{ jsonld_html }}}

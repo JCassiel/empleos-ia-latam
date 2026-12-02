@@ -519,6 +519,25 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
+def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
+    """JSON-LD BreadcrumbList. items: (nombre, ruta relativa)."""
+    payload: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "name": name,
+                "item": f"https://{domain}{path}",
+            }
+            for i, (name, path) in enumerate(items)
+        ],
+    }
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
 # Preguntas y respuestas visibles de la home (src/templates/index.html).
 # El texto debe coincidir con lo que ve el visitante; la respuesta de paga
 # es dinámica (faq_pay) y se construye igual en ambos lados.
@@ -890,6 +909,36 @@ def platform_target_url(platform: dict[str, Any]) -> str:
     return apply_url
 
 
+def role_monthly_html(pay_top: float | None, hours_per_week: Any) -> str:
+    """Línea de proyección mensual de un rol.
+
+    La proyección siempre se calcula a unas horas concretas: las del rol
+    si las publica, 25 h/semana si no. Sin horas publicadas se marca
+    como estimado (P0-5): sin la marca, "· 25 h/semana" se lee como dato
+    del rol. El slider de horas del recibo (main.js) recalcula el valor
+    y oculta la marca al elegir horas.
+    """
+    hours_known = hours_per_week is not None
+    hours = hours_per_week if hours_known else 25
+    monthly = compute_monthly_potential(pay_top, hours)
+    if monthly is None:
+        return ""
+    hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+    estimate_html = (
+        "" if hours_known else '<span class="monthly-estimate">estimado a </span>'
+    )
+    # La unidad "· N h/semana" va en un span nowrap: sin él, en las filas
+    # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
+    # al inicio de la siguiente. El "·" va dentro del span para que no
+    # quede colgando al final de la línea del mensual.
+    return (
+        f'<p class="role-monthly">'
+        f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
+        f" aprox. <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
+        f"</p>"
+    )
+
+
 def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
     pay = role.get("pay")
     pay_note = role.get("pay_note")
@@ -911,33 +960,11 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     if not has_pay and pay_note:
         pay_note_html = f'<p class="role-pay-note">{html.escape(pay_note)}</p>'
 
-    monthly_html = ""
-    # La proyección mensual siempre se calcula a unas horas concretas: las
-    # del rol si las publica, 25 h/semana si no. El slider de horas del
-    # recibo (main.js) recalcula estos dos valores en cliente.
-    hours_known = role.get("hours_per_week") is not None
-    hours = role.get("hours_per_week")
-    if hours is None:
-        hours = 25
-    monthly = compute_monthly_potential(pay_top, hours)
-    if monthly is not None:
-        hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-        # Sin horas publicadas, el mensual se proyecta a 25 h/semana y se
-        # marca como estimado (P0-5): sin la marca, "· 25 h/semana" se lee
-        # como dato del rol. El slider oculta la marca al elegir horas.
-        estimate_html = (
-            "" if hours_known else '<span class="monthly-estimate">estimado a </span>'
-        )
-        monthly_html = (
-            f'<p class="role-monthly">'
-            f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
-            f" aprox. <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
-            f"</p>"
-        )
-        # La unidad "· N h/semana" va en un span nowrap: sin él, en las filas
-        # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
-        # al inicio de la siguiente. El "·" va dentro del span para que no
-        # quede colgando al final de la línea del mensual.
+    monthly_html = role_monthly_html(pay_top, role.get("hours_per_week"))
+    monthly = compute_monthly_potential(
+        pay_top,
+        role.get("hours_per_week") if role.get("hours_per_week") is not None else 25,
+    )
 
     difficulty = role["difficulty"]
     difficulty_label = DIFFICULTY_LABELS[difficulty]
@@ -996,6 +1023,134 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "closes_html": closes_html,
             "url": role_apply_url(role, platform),
             "jsonld_html": build_job_posting_jsonld(role, platform),
+        },
+    )
+
+
+def render_role_detail(
+    template: str,
+    role: dict[str, Any],
+    platform: dict[str, Any] | None,
+    related_roles: list[dict[str, Any]],
+    related_posts: list[dict[str, Any]],
+    domain: str,
+) -> str:
+    """Página de detalle de un rol (/empleos/<slug>/, P1-1).
+
+    Datos del rol + cómo aplicar + roles y guías relacionados. La
+    preparación para la prueba vive en su propio bloque (P1-10); aquí
+    no se inventa contenido de preparación.
+    """
+    pay = role.get("pay")
+    pay_top = parse_pay_top(pay)
+    pay_low = parse_pay_low(pay)
+    has_pay = bool(pay)
+    if has_pay and pay_top is not None:
+        pay_display = f"Hasta {format_currency(pay_top)} USD/hora"
+        pay_class = "role-pay role-pay--known"
+    elif has_pay:
+        pay_display = str(pay)
+        pay_class = "role-pay role-pay--known"
+    else:
+        pay_display = "Paga no publicada"
+        pay_class = "role-pay role-pay--unknown"
+
+    pay_note_html = ""
+    if not has_pay and role.get("pay_note"):
+        pay_note_html = f'<p class="role-pay-note">{html.escape(role["pay_note"])}</p>'
+
+    difficulty = role["difficulty"]
+    if role.get("published"):
+        date_label = f"Publicado el {format_date_es(role['published'])}"
+        date_iso = role["published"]
+    else:
+        date_label = f"Verificado el {format_date_es(role['first_seen'])}"
+        date_iso = role["first_seen"]
+    closes_html = ""
+    if role.get("closes"):
+        closes_html = (
+            f'<span class="role-date-sep" aria-hidden="true">|</span>'
+            f'<span>Cierra el <time datetime="{html.escape(role["closes"], quote=True)}">'
+            f'{html.escape(format_date_es(role["closes"]))}</time></span>'
+        )
+
+    hours = role.get("hours_per_week")
+    if hours is None:
+        hours_label = "Horas no publicadas"
+    else:
+        hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+        hours_label = f"{hours_str} h/semana"
+
+    related_roles_html = ""
+    if related_roles:
+        items = "".join(
+            f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/">{html.escape(r["title"])}</a>'
+            f" — {html.escape(r['platform'])} · {html.escape(str(r.get('pay') or 'paga no publicada'))}</li>"
+            for r in related_roles
+        )
+        related_roles_html = (
+            '<section class="detail-related" aria-labelledby="titulo-relacionados">'
+            '<h2 id="titulo-relacionados">Roles relacionados</h2>'
+            f"<ul>{items}</ul>"
+            "</section>"
+        )
+
+    related_posts_html = ""
+    if related_posts:
+        items = "".join(
+            f'<li><a href="/guias/{html.escape(p["slug"], quote=True)}">{html.escape(p["title"])}</a>'
+            f" — {html.escape(p['date_label'])}</li>"
+            for p in related_posts
+        )
+        related_posts_html = (
+            '<section class="detail-related" aria-labelledby="titulo-guias">'
+            '<h2 id="titulo-guias">Guías relacionadas</h2>'
+            f"<ul>{items}</ul>"
+            "</section>"
+        )
+
+    platform_name = role["platform"]
+    jsonld_html = (
+        build_job_posting_jsonld(role, platform)
+        + "\n"
+        + build_breadcrumb_jsonld(
+            [
+                ("Inicio", "/"),
+                ("Empleos", "/empleos/"),
+                (role["title"], f"/empleos/{role['id']}/"),
+            ],
+            domain,
+        )
+    )
+
+    return render_template(
+        template,
+        {
+            "title": role["title"],
+            "platform": platform_name,
+            "platform_id": role["platform_id"],
+            "platform_url": f"/plataformas/{role['platform_id']}",
+            "logo_html": render_platform_logo(role["platform_id"], platform_name, size=56),
+            "type": role["type"],
+            "type_url": f"/categorias/{slugify(role['type'])}",
+            "location": role["location"],
+            "hours_label": hours_label,
+            "pay_display": pay_display,
+            "pay_class": pay_class,
+            "pay_bar_html": pay_bar_html(pay_low, pay_top),
+            "pay_note_html": pay_note_html,
+            "monthly_html": role_monthly_html(pay_top, hours),
+            "difficulty_label": DIFFICULTY_LABELS[difficulty],
+            "difficulty_class": DIFFICULTY_CLASSES[difficulty],
+            "summary": role["summary"],
+            "date_iso": date_iso,
+            "date_label": date_label,
+            "closes_html": closes_html,
+            "apply_url": role_apply_url(role, platform),
+            "monetization_note": MONETIZATION_NOTE,
+            "related_roles_html": related_roles_html,
+            "related_posts_html": related_posts_html,
+            "jsonld_html": jsonld_html,
         },
     )
 
@@ -1109,6 +1264,7 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "base.html",
         TEMPLATES_DIR / "index.html",
         TEMPLATES_DIR / "empleos.html",
+        TEMPLATES_DIR / "empleo.html",
         TEMPLATES_DIR / "plataformas.html",
         TEMPLATES_DIR / "plataforma.html",
         TEMPLATES_DIR / "categoria.html",
@@ -1210,6 +1366,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     base_tpl = load_template(TEMPLATES_DIR / "base.html")
     index_tpl = load_template(TEMPLATES_DIR / "index.html")
     empleos_tpl = load_template(TEMPLATES_DIR / "empleos.html")
+    empleo_tpl = load_template(TEMPLATES_DIR / "empleo.html")
     plataformas_tpl = load_template(TEMPLATES_DIR / "plataformas.html")
     plataforma_tpl = load_template(TEMPLATES_DIR / "plataforma.html")
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
@@ -1438,6 +1595,40 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
 
+    # 2b. Páginas individuales de rol (/empleos/<slug>/, P1-1). Solo roles
+    # abiertos: al cerrarse un rol, su página desaparece del build.
+    sitemap_paths = ["/", "/empleos/", "/plataformas/"]
+    for role in open_roles:
+        platform = platform_by_id.get(role["platform_id"])
+        same_platform = [
+            r for r in roles_by_platform.get(role["platform_id"], [])
+            if r["id"] != role["id"]
+        ]
+        same_type = [
+            r for r in roles_by_type.get(role["type"], [])
+            if r["id"] != role["id"] and r["platform_id"] != role["platform_id"]
+        ]
+        related_roles = sorted(
+            same_platform + same_type,
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )[:3]
+        related_posts = [
+            p for p in posts if p.get("platform") == role["platform_id"]
+        ][:3]
+        role_content = render_role_detail(
+            empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
+        )
+        rel_path = f"empleos/{role['id']}/index.html"
+        pages[rel_path] = render_page(
+            page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
+            meta_description=role["summary"],
+            canonical_path=f"/empleos/{role['id']}/",
+            content_html=role_content,
+            active_nav="empleos",
+        )
+        sitemap_paths.append(f"/empleos/{role['id']}/")
+
     # 3. Directorio de plataformas (/plataformas/index.html).
     all_platform_cards_html = "\n".join(
         render_platform_card(platform_card_tpl, p, len(roles_by_platform.get(p["id"], [])))
@@ -1463,7 +1654,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
 
     # 4. Páginas individuales de plataforma (/plataformas/<id>.html).
-    sitemap_paths = ["/", "/empleos/", "/plataformas/"]
     for platform in sorted_platforms:
         pid = platform["id"]
         p_roles = sorted(

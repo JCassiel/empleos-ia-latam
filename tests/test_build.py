@@ -596,7 +596,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 57  # 56 + 404.html (fuera del sitemap)
+    assert len(html_files) == 72  # 56 + 15 páginas de rol + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -634,7 +634,52 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 56
+    assert sitemap.count("<url>") == 71  # 56 base + 15 páginas de rol
+
+
+def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Rubrics Expert – Generalist — Mercor — TrabajaIA</title>" in page
+    assert 'rel="canonical" href="https://trabajaia.com/empleos/rubrics-expert-generalist-mercor/"' in page
+    # JobPosting completo con la URL de aplicar (referido, nunca agregador).
+    assert '"@type": "JobPosting"' in page
+    assert '"url": "https://work.mercor.com?referralCode=6b1f8df6-9521-4b9c-a742-4ca42c8847c1&utm_campaign=platform&utm_medium=direct&utm_source=referral"' in page
+    # BreadcrumbList Inicio > Empleos > rol.
+    assert '"@type": "BreadcrumbList"' in page
+    assert "trabajaia.com/empleos/" in page
+    # Botón de aplicar con el referido (con & escapado en el atributo) y
+    # enlace a la plataforma.
+    assert 'href="https://work.mercor.com?referralCode=6b1f8df6-9521-4b9c-a742-4ca42c8847c1&amp;utm_campaign=platform&amp;utm_medium=direct&amp;utm_source=referral"' in page
+    assert 'href="/plataformas/mercor"' in page
+    # Resumen y datos del rol.
+    assert "Rubrics Expert – Generalist" in page
+    assert "Alta" in page
+
+
+def test_build_pagina_de_rol_sin_horas_marca_estimado(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "mexican-spanish-linguistic-expert-mercor" / "index.html").read_text(encoding="utf-8")
+    assert '<span class="monthly-estimate">estimado a </span>' in page
+    assert "Horas no publicadas" in page
+
+
+def test_build_todas_las_paginas_de_rol_en_sitemap(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = B.load_json(B.DATA_DIR / "roles.json")
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"]]
+    for role in open_roles:
+        assert f"/empleos/{role['id']}/" in sitemap
+        assert (out / "empleos" / role["id"] / "index.html").is_file()
+
+
+def test_render_role_card_titulo_enlaza_a_pagina_de_rol():
+    html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
+    assert '<h3 class="card-title"><a href="/empleos/spanish-bilingual-expert-mexico-micro1/">Spanish Bilingual Expert (Mexico)</a></h3>' in html_out
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---
