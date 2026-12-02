@@ -15,7 +15,7 @@ import ctypes
 import errno
 import hashlib
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 import html
 import json
 import os
@@ -1348,6 +1348,45 @@ def build_robots(domain: str) -> str:
     )
 
 
+def rfc2822_date(iso_date: str) -> str:
+    """Fecha ISO (AAAA-MM-DD) a RFC 2822 (GMT) para el RSS."""
+    from email.utils import format_datetime
+
+    dt = datetime.combine(date.fromisoformat(iso_date), datetime.min.time(), tzinfo=timezone.utc)
+    return format_datetime(dt)
+
+
+def build_feed(domain: str, items: list[dict[str, str]]) -> str:
+    """Feed RSS 2.0 de novedades (P1-12): roles nuevos + últimas guías.
+
+    items: (title, path, description, pub_date ISO). Se ordenan por
+    fecha descendente en el llamador.
+    """
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0">',
+        "  <channel>",
+        "    <title>TrabajaIA — Novedades</title>",
+        f"    <link>https://{domain}/novedades/</link>",
+        "    <description>Roles nuevos de entrenamiento de IA y últimas guías de TrabajaIA.</description>",
+        f"    <language>es-MX</language>",
+    ]
+    for item in items:
+        lines.extend(
+            [
+                "    <item>",
+                f"      <title>{html.escape(item['title'])}</title>",
+                f"      <link>https://{domain}{item['path']}</link>",
+                f"      <guid>https://{domain}{item['path']}</guid>",
+                f"      <description>{html.escape(item['description'])}</description>",
+                f"      <pubDate>{rfc2822_date(item['pub_date'])}</pubDate>",
+                "    </item>",
+            ]
+        )
+    lines.extend(["  </channel>", "</rss>"])
+    return "\n".join(lines) + "\n"
+
+
 def check_required_assets() -> list[str]:
     missing: list[str] = []
     required_paths = (
@@ -1359,6 +1398,7 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "plataforma.html",
         TEMPLATES_DIR / "categoria.html",
         TEMPLATES_DIR / "areas.html",
+        TEMPLATES_DIR / "novedades.html",
         TEMPLATES_DIR / "guias.html",
         TEMPLATES_DIR / "guia.html",
         PARTIALS_DIR / "header.html",
@@ -1462,6 +1502,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     plataforma_tpl = load_template(TEMPLATES_DIR / "plataforma.html")
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
+    novedades_tpl = load_template(TEMPLATES_DIR / "novedades.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
@@ -1923,6 +1964,84 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/areas/")
 
+    # 5c. Novedades v1 (/novedades/) + RSS (P1-12, y la parte RSS de P1-3).
+    # Referencia: la primera vista más reciente del tablero (open_roles
+    # va ordenado por first_seen descendente). Con un tablero joven, la
+    # ventana de 7 días cubre casi todo: es honesto mientras la etiqueta
+    # diga desde cuándo se cuenta.
+    newest_seen = open_roles[0]["first_seen"] if open_roles else None
+    if newest_seen:
+        cutoff = (date.fromisoformat(newest_seen) - timedelta(days=7)).isoformat()
+        new_roles = [r for r in open_roles if r["first_seen"] >= cutoff]
+    else:
+        new_roles = []
+    if new_roles:
+        new_roles_html = (
+            '<div class="ledger ledger--standalone">\n'
+            + "\n".join(
+                render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+                for r in new_roles
+            )
+            + "\n</div>"
+        )
+        new_count_label = (
+            f"{len(new_roles)} rol nuevo" if len(new_roles) == 1
+            else f"{len(new_roles)} roles nuevos"
+        )
+    else:
+        new_roles_html = (
+            '<div class="empty-state">'
+            "<p>No hay roles nuevos en los últimos 7 días. "
+            'Revisa <a href="/empleos/">todos los roles abiertos</a>.</p>'
+            "</div>"
+        )
+        new_count_label = "Sin roles nuevos esta semana"
+    latest_posts = posts[:5]
+    novedades_content = render_template(
+        novedades_tpl,
+        {
+            "reference_label": format_date_es(newest_seen) if newest_seen else "sin datos",
+            "new_count_label": new_count_label,
+            "new_roles_html": new_roles_html,
+            "latest_posts_html": "\n".join(
+                render_post_card(post_card_tpl, p) for p in latest_posts
+            ),
+        },
+    )
+    pages["novedades/index.html"] = render_page(
+        page_title=f"Novedades — {site['site_name']}",
+        meta_description=(
+            "Roles nuevos de entrenamiento de IA de los últimos 7 días y las últimas guías de TrabajaIA."
+        ),
+        canonical_path="/novedades/",
+        content_html=novedades_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/novedades/")
+    feed_items = sorted(
+        [
+            {
+                "title": f"{r['title']} — {r['platform']}",
+                "path": f"/empleos/{r['id']}/",
+                "description": r["summary"],
+                "pub_date": r["first_seen"],
+            }
+            for r in new_roles
+        ]
+        + [
+            {
+                "title": p["title"],
+                "path": f"/guias/{p['slug']}",
+                "description": p["description"],
+                "pub_date": p["date"],
+            }
+            for p in latest_posts
+        ],
+        key=lambda i: i["pub_date"],
+        reverse=True,
+    )
+    feed_xml = build_feed(site["domain"], feed_items)
+
     # 6. Blog: índice de guías (/guias/index.html) y posts individuales.
     posts_html = "\n".join(render_post_card(post_card_tpl, p) for p in posts)
     guias_content = render_template(
@@ -2053,6 +2172,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
+        (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
 
         shutil.copy2(STYLES_FILE, tmp_dir / "main.css")
         shutil.copy2(JS_FILE, tmp_dir / "main.js")

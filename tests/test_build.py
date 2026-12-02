@@ -596,7 +596,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 73  # 56 + 15 páginas de rol + /areas/ + 404.html (fuera del sitemap)
+    assert len(html_files) == 74  # 56 + 15 páginas de rol + /areas/ + /novedades/ + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -634,7 +634,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 72  # 56 base + 15 páginas de rol + /areas/
+    assert sitemap.count("<url>") == 73  # 56 base + 15 páginas de rol + /areas/ + /novedades/
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -790,6 +790,38 @@ def test_build_pagina_de_rol_sin_guia_no_lleva_que_esperar(tmp_path):
     # TELUS no tiene guía de preparación: el bloque no aparece.
     page = (out / "empleos" / "global-ai-expert-evaluator-telus" / "index.html").read_text(encoding="utf-8")
     assert "Qué esperar en la prueba" not in page
+
+
+def test_build_novedades_y_feed(tmp_path):
+    import xml.etree.ElementTree as ET
+
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "novedades" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Novedades — TrabajaIA</title>" in page
+    assert "Roles nuevos" in page
+    assert "Últimas guías" in page
+    assert "Última actualización del tablero: 1 de diciembre de 2026" in page
+    assert 'href="/feed.xml"' in page
+    # El feed es XML válido, con los roles nuevos y las últimas guías.
+    feed = (out / "feed.xml").read_text(encoding="utf-8")
+    root = ET.fromstring(feed)
+    assert root.tag == "rss"
+    channel = root.find("channel")
+    assert channel.find("title").text == "TrabajaIA — Novedades"
+    items = channel.findall("item")
+    assert len(items) == 20  # 15 roles nuevos + 5 guías
+    links = [i.find("link").text for i in items]
+    assert "https://trabajaia.com/empleos/market-research-expert-insights-ai-trainer-mercor/" in links
+    assert all("https://trabajaia.com/" in link for link in links)
+    # Fechas en RFC 2822 y en orden cronológico descendente.
+    from email.utils import parsedate_to_datetime
+
+    pub_dates = [parsedate_to_datetime(i.find("pubDate").text) for i in items]
+    assert all(pub.tzinfo is not None for pub in pub_dates)
+    assert pub_dates == sorted(pub_dates, reverse=True)
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/novedades/" in sitemap
 
 
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
