@@ -1926,6 +1926,72 @@ def test_build_empleos_tiene_filtros_colapsables(tmp_path):
     assert "filters-count" in js
 
 
+def test_filtro_paga_minima_en_empleos(tmp_path):
+    # T-FILT 3 dic 2026: grupo "Paga mínima" visible en /empleos/ y
+    # /en/jobs/, con las mismas opciones y la nota honesta que avisa
+    # que los roles sin paga publicada no aparecen con el filtro activo.
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    assert 'data-filter="minimo"' in page
+    assert "<legend>Paga mínima por hora</legend>" in page
+    for value in ("10", "15", "20", "30"):
+        assert f'value="{value}"' in page
+    assert "Desde $10/hora" in page
+    assert "Desde $30/hora" in page
+    assert 'id="minpay-note"' in page
+    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
+    assert 'data-filter="minimo"' in en_page
+    assert "<legend>Minimum pay per hour</legend>" in en_page
+    assert "From $10/hr" in en_page
+    assert "From $30/hr" in en_page
+    assert 'id="minpay-note"' in en_page
+    # El JS acepta las 4 opciones visibles + el 40 del recomendador, y
+    # la nota honesta existe en ambos idiomas.
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert 'MINPAY_OPTIONS = ["10", "15", "20", "30", "40"]' in js
+    assert "meetsMinPay(role.payTop, minimum)" in js
+    assert "minPayNote:" in js
+    assert "Los roles sin paga publicada no aparecen con este filtro." in js
+    assert "Roles without posted pay do not appear with this filter." in js
+    assert "minpay-note" in js
+    # El CSS de la nota existe (mismo tratamiento que las demás notas).
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".filter-note {" in css
+    # Conteos reales del catálogo con la semántica del filtro (tope del
+    # rango >= mínimo): 13 roles, todos con paga publicada.
+    roles = load("roles.json")
+    tops = [B.parse_pay_top(r.get("pay")) for r in roles if r.get("status") == "open"]
+    assert len(tops) == 13
+    assert all(t is not None for t in tops)
+    counts = {m: sum(1 for t in tops if t >= m) for m in (10, 15, 20, 30, 40)}
+    assert counts == {10: 13, 15: 11, 20: 11, 30: 10, 40: 8}
+
+
+def test_filtro_paga_minima_nodo(tmp_path):
+    # El predicado real del build (window.__trabajaiaMinPay) con los
+    # topes reales del catálogo: semántica + conteos.
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = load("roles.json")
+    tops = [B.parse_pay_top(r.get("pay")) for r in roles if r.get("status") == "open"]
+    harness = Path(__file__).resolve().parent / "fixtures" / "minpay_filter.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js"), json.dumps(tops)],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Paga mínima OK" in run.stdout
+    assert "Counts: 10=13 15=11 20=11 30=10 40=8" in run.stdout
+
+
 def test_badge_filtros_contraste():
     # 3 dic 2026: el badge llevaba lima sobre crema (ilegible). Par
     # invertido tinta/fondo: legible en oscuro y seguirá siéndolo en
