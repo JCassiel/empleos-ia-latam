@@ -12,6 +12,7 @@
         <h2 id="titulo-listado-roles" class="section-title">Todos los roles abiertos</h2>
         <p class="section-meta" id="roles-counter" aria-live="polite">Mostrando {{ roles_count }} de {{ roles_count }} roles</p>
         <p class="filter-note" id="minpay-note" hidden></p>
+        <p class="filter-note" id="noexp-note" hidden></p>
       </div>
     </div>
     <button type="button" class="btn btn--accent filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="roles-filters">
@@ -50,6 +51,9 @@
       </fieldset>
       <fieldset class="choice-group" data-filter="minimo">
         <legend>Paga mínima por hora</legend><div class="chips-list">{{{ minpay_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="sin_experiencia">
+        <legend>Sin experiencia</legend><div class="chips-list">{{{ noexp_buttons_html }}}</div>
       </fieldset>
       <fieldset class="choice-group" id="profile-filters" hidden>
         <legend>Preferencias del recomendador</legend>

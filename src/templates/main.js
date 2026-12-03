@@ -14,6 +14,7 @@
       rolesCounter: (count, total) => "Mostrando " + count + " de " + total + " roles",
       fromPay: value => "Desde $" + value + " USD/hora",
       minPayNote: value => "Solo se muestran roles con paga publicada que puede llegar al menos a $" + value + " USD/hora. Los roles sin paga publicada no aparecen con este filtro.",
+      noexpNote: () => "Solo se muestran roles documentados como que no piden título ni experiencia previa. Los roles que no documentan sus requisitos no aparecen con este filtro. <a href=\"/guias/como-postularse-sin-experiencia/\">Cómo postularse sin experiencia</a>.",
       removeFilter: label => "Quitar filtro: " + label,
       recommendOneLeft: "Falta una respuesta",
       recommendTwoLeft: "Faltan dos respuestas",
@@ -50,6 +51,7 @@
       rolesCounter: (count, total) => "Showing " + count + " of " + total + " roles",
       fromPay: value => "From $" + value + " USD/hr",
       minPayNote: value => "Only roles with posted pay that can reach at least $" + value + " USD/hr are shown. Roles without posted pay do not appear with this filter.",
+      noexpNote: () => "Only roles documented as not requiring a degree or previous experience are shown. Roles that do not document their requirements do not appear with this filter. <a href=\"/guias/como-postularse-sin-experiencia/\">How to apply with no experience</a> (in Spanish).",
       removeFilter: label => "Remove filter: " + label,
       recommendOneLeft: "One answer left",
       recommendTwoLeft: "Two answers left",
@@ -87,7 +89,8 @@
     plataforma: "platform",
     dificultad: "difficulty",
     tipo: "type",
-    paga: "hasPay"
+    paga: "hasPay",
+    sin_experiencia: "sinExperiencia"
   };
   // Paga mínima (T-FILT): opciones del filtro visible en /empleos/ y
   // /en/jobs/. El 40 solo llega por el recomendador, que ya lo usaba.
@@ -526,6 +529,7 @@
     const search = form.querySelector("#filter-search");
     const counter = document.querySelector("#roles-counter");
     const minPayNote = document.querySelector("#minpay-note");
+    const noexpNote = document.querySelector("#noexp-note");
     const empty = document.querySelector("#roles-empty");
     const profile = form.querySelector("#profile-filters");
     const profileChips = form.querySelector("#profile-chips");
@@ -614,6 +618,14 @@
         const min = params.get("minimo");
         minPayNote.hidden = !min;
         if (min) minPayNote.textContent = T.minPayNote(min);
+      }
+      // Nota honesta del filtro sin experiencia: con el filtro activo
+      // solo aparecen los roles documentados como que no piden título
+      // ni experiencia previa; la nota enlaza la guía.
+      if (noexpNote) {
+        const noexp = params.get("sin_experiencia") === "true";
+        noexpNote.hidden = !noexp;
+        if (noexp) noexpNote.innerHTML = T.noexpNote();
       }
       empty.hidden = count > 0;
       updateFilterCount();
