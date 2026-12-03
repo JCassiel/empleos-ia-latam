@@ -1183,6 +1183,19 @@ def test_build_pagina_plataforma_lleva_es_confiable(tmp_path):
         assert "100 % segura" not in html_file.read_text(encoding="utf-8")
 
 
+def test_build_paginas_plataforma_llevan_breadcrumb_jsonld(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
+    assert '"@type": "BreadcrumbList"' in page
+    assert '"name": "Plataformas"' in page
+    assert "https://trabajaia.com/plataformas/mercor" in page
+    en_page = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
+    assert '"@type": "BreadcrumbList"' in en_page
+    assert '"name": "Platforms"' in en_page
+    assert "https://trabajaia.com/en/platforms/mercor" in en_page
+
+
 def test_build_pagina_de_rol_con_guia_lleva_que_esperar(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)

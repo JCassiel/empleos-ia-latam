@@ -2927,6 +2927,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
         p_content += "\n" + build_platform_faq_jsonld(platform, len(p_roles))
+        # JSON-LD BreadcrumbList (misma ruta que el breadcrumb visible).
+        p_content += "\n" + build_breadcrumb_jsonld(
+            [
+                ("Inicio", "/"),
+                ("Plataformas", "/plataformas/"),
+                (platform["name"], f"/plataformas/{pid}"),
+            ],
+            site["domain"],
+        )
         rel_path = f"plataformas/{pid}.html"
         canonical_path = f"/plataformas/{pid}"
         sitemap_paths.append(canonical_path)
@@ -3255,7 +3264,18 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         post_content = render_template(
             guia_tpl,
             {
-                "jsonld_html": build_post_jsonld(post, site["domain"]),
+                "jsonld_html": (
+                    build_post_jsonld(post, site["domain"])
+                    + "\n"
+                    + build_breadcrumb_jsonld(
+                        [
+                            ("Inicio", "/"),
+                            ("Guías", "/guias/"),
+                            (post["title"], f"/guias/{post['slug']}"),
+                        ],
+                        site["domain"],
+                    )
+                ),
                 "title": post["title"],
                 "author": post["author"],
                 "date_iso": post["date"],
@@ -3681,6 +3701,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
         p_content += "\n" + build_platform_faq_jsonld(platform, len(p_roles), "en")
+        # JSON-LD BreadcrumbList (misma ruta que el breadcrumb visible).
+        p_content += "\n" + build_breadcrumb_jsonld(
+            [
+                ("Home", "/en/"),
+                ("Platforms", "/en/platforms/"),
+                (platform["name"], f"/en/platforms/{pid}"),
+            ],
+            site["domain"],
+        )
         pages[f"en/platforms/{pid}.html"] = render_page(
             page_title=f"{platform['name']} — {site['site_name']}",
             meta_description=build_platform_meta_description(platform, len(p_roles), "en"),

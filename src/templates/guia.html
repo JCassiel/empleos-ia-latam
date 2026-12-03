@@ -2,6 +2,14 @@
 {{{ jsonld_html }}}
 <article class="post">
   <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/guias/">Guías</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
     <h1 class="post-title">{{ title }}</h1>
     <p class="post-meta">Por {{ author }} · <time datetime="{{ date_iso }}">{{ date_label }}</time>{{{ platform_html }}}</p>
   </header>

@@ -228,6 +228,19 @@ def test_build_post_jsonld_con_imagen():
     assert payload["image"] == "https://trabajaia.com/blog/post-de-prueba.jpg"
 
 
+def test_build_pagina_guia_lleva_breadcrumb_jsonld_y_visible(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "guias" / "como-postular-a-mercor-desde-mexico.html").read_text(
+        encoding="utf-8"
+    )
+    assert '"@type": "BreadcrumbList"' in page
+    assert '"name": "Guías"' in page
+    assert "https://trabajaia.com/guias/como-postular-a-mercor-desde-mexico" in page
+    assert 'aria-label="Ruta de navegación"' in page
+    assert 'href="/guias/"' in page
+
+
 def test_render_post_card_con_imagen():
     tpl = (REPO / "src/templates/partials/post_card.html").read_text(encoding="utf-8")
     post = {
