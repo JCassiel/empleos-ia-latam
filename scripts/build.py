@@ -2886,19 +2886,27 @@ def rfc2822_date(iso_date: str) -> str:
     return format_datetime(dt)
 
 
-def build_feed(domain: str, items: list[dict[str, str]]) -> str:
+def build_feed(
+    domain: str,
+    items: list[dict[str, str]],
+    title: str = "TrabajaIA — Novedades",
+    link_path: str = "/novedades/",
+    description: str = "Roles nuevos de entrenamiento de IA y últimas guías de TrabajaIA.",
+) -> str:
     """Feed RSS 2.0 de novedades (P1-12): roles nuevos + últimas guías.
 
     items: (title, path, description, pub_date ISO). Se ordenan por
-    fecha descendente en el llamador.
+    fecha descendente en el llamador. Los valores por defecto son el
+    feed general; los feeds por área (T-RSS) pasan su propio título,
+    enlace y descripción.
     """
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0">',
         "  <channel>",
-        "    <title>TrabajaIA — Novedades</title>",
-        f"    <link>https://{domain}/novedades/</link>",
-        "    <description>Roles nuevos de entrenamiento de IA y últimas guías de TrabajaIA.</description>",
+        f"    <title>{html.escape(title)}</title>",
+        f"    <link>https://{domain}{link_path}</link>",
+        f"    <description>{html.escape(description)}</description>",
         f"    <language>es-MX</language>",
     ]
     for item in items:
@@ -3155,6 +3163,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang: str = "es",
         hreflang: str = "",
         lang_switch_url: str | None = None,
+        extra_head_html: str = "",
     ) -> str:
         nav_items = NAV_EN if lang == "en" else NAV_ES
         if lang_switch_url is None:
@@ -3225,6 +3234,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "header_html": header_html,
                 "content_html": content_html,
                 "footer_html": footer_html_en if lang == "en" else footer_html,
+                "extra_head_html": extra_head_html,
             },
         )
 
@@ -3542,6 +3552,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # 5. Páginas de categorías (/categorias/<slug>.html). Son las páginas
     # por profesión/área (P1-6): cada una con sus roles, su paga típica
     # calculada desde los datos y sus guías relacionadas.
+    # RSS por área (T-RSS, 3 dic 2026): un feed por área con TODOS sus
+    # roles abiertos (no solo los nuevos: el suscriptor sigue el área),
+    # ordenados por first_seen descendente. Se escriben junto al feed
+    # general en el bloque de publicación; no van al sitemap, como
+    # tampoco va /feed.xml, y no cuentan como páginas HTML.
+    area_feeds: dict[str, str] = {}
     area_summaries: list[tuple[str, str, str, str]] = []
     for ctype, cslug, count in categories:
         c_roles = sorted(
@@ -3579,6 +3595,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             categoria_tpl,
             {
                 "category_name": ctype,
+                "category_slug": cslug,
                 "count_label": count_label,
                 "pay_range_label": pay_range_label,
                 "pay_stats_html": pay_stats_html(
@@ -3592,6 +3609,27 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         rel_path = f"categorias/{cslug}.html"
         canonical_path = f"/categorias/{cslug}"
         sitemap_paths.append(canonical_path)
+        area_feeds[cslug] = build_feed(
+            site["domain"],
+            sorted(
+                [
+                    {
+                        "title": f"{r['title']} — {r['platform']}",
+                        "path": f"/empleos/{r['id']}/",
+                        "description": r["summary"],
+                        "pub_date": r["first_seen"],
+                    }
+                    for r in c_roles
+                ],
+                key=lambda i: (i["pub_date"], i["path"]),
+                reverse=True,
+            ),
+            title=f"TrabajaIA — {ctype}",
+            link_path=canonical_path,
+            description=(
+                f"Roles abiertos de {ctype} en TrabajaIA, elegibles desde México."
+            ),
+        )
         pages[rel_path] = render_page(
             page_title=f"{ctype} — {site['site_name']}",
             meta_description=(
@@ -3600,6 +3638,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical_path,
             content_html=c_content,
             active_nav="empleos",
+            extra_head_html=(
+                '<link rel="alternate" type="application/rss+xml" '
+                f'title="TrabajaIA — {html.escape(ctype)}" '
+                f'href="https://{site["domain"]}/categorias/{cslug}/feed.xml">'
+            ),
         )
 
     # 5b. Índice de áreas (/areas/). Las páginas de área son las de
@@ -4568,6 +4611,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+        for feed_slug, feed_content in area_feeds.items():
+            feed_path = tmp_dir / "categorias" / feed_slug / "feed.xml"
+            feed_path.parent.mkdir(parents=True, exist_ok=True)
+            feed_path.write_text(feed_content, encoding="utf-8")
 
         shutil.copy2(STYLES_FILE, tmp_dir / "main.css")
         shutil.copy2(JS_FILE, tmp_dir / "main.js")
