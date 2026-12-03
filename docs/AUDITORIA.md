@@ -793,3 +793,24 @@ referido donde exista. Nunca regalar tráfico.
 - Commits 4491a2c (datos: 5 roles + esquema + guía + imagen) +
   3448d4d (sitio) + 002e869 (tests: conteos actualizados); 265 tests
   en verde (1 nuevo); 129 páginas, sitemap 124 URLs, 24 guías.
+
+## RSS por área (T-RSS) — 3 dic 2026
+
+- Un feed por área en /categorias/<slug>/feed.xml (8 áreas): TODOS los
+  roles abiertos del área, ordenados por first_seen descendente (desempate
+  por id, como open_roles), solo roles del catálogo. Título
+  "TrabajaIA — <área>", enlace a la página del área, descripción con
+  "elegibles desde México".
+- Enlazado desde cada página de área: enlace visible "Suscribirse por
+  RSS" en el encabezado (mismo patrón que /novedades/) + autodiscovery
+  en el head (parámetro extra_head_html en render_page; el enlace
+  general a /feed.xml sigue en todas las páginas).
+- build_feed() generalizado con título/enlace/descripción opcionales; el
+  feed general no cambia (15 ítems). Los feeds por área no entran al
+  sitemap ni suman páginas HTML, como /feed.xml (129 páginas, sitemap
+  124 URLs sin cambio).
+- No se tocaron la Academia, las estadísticas de paga, la ficha de
+  aplicación, /mexico/, la tabla de cobro ni los filtros de paga mínima
+  y sin experiencia.
+- Commits 4fe8bde (sitio) + 3a1f7e0 (tests: 1 nuevo test_rss_por_area);
+  266 tests en verde.
