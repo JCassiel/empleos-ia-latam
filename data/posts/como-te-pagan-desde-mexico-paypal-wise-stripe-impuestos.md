@@ -12,7 +12,7 @@ image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
 ---
 
-Te aceptan en una plataforma, trabajas tus horas y un día llega el primer pago. La pregunta que casi nadie hace antes de postular es: ¿cómo llega ese dinero a mi cuenta en México, cuánto se pierde en el camino y qué tengo que declarar? La respuesta corta: la plataforma te paga en dólares por uno de tres medios — PayPal, Wise o Stripe —, tú lo conviertes a pesos y lo retiras a tu banco. Lo de los impuestos viene después, cuando ya estés cobrando: al final te digo qué hay que tener en cuenta, sin que te frene el primer pago. Si quieres el panorama completo de trabajar desde México — roles, cobro, impuestos y qué español piden — está en [la página de México](https://trabajaia.com/paises/mexico/).
+Te aceptan en una plataforma, trabajas tus horas y un día llega el primer pago. La pregunta que casi nadie hace antes de postular es: ¿cómo llega ese dinero a mi cuenta en México, cuánto se pierde en el camino y qué tengo que declarar? La respuesta corta: la plataforma te paga en dólares por uno de tres medios — PayPal, Wise o Stripe —, tú lo conviertes a pesos y lo retiras a tu banco. Lo de los impuestos viene después, cuando ya estés cobrando: al final te digo qué hay que tener en cuenta, sin que te frene el primer pago. Si quieres el panorama completo de trabajar desde México — roles, cobro, impuestos y qué español piden — está en [la página de México](https://trabajaia.com/mexico/).
 
 ## Lo primero: la plataforma elige el medio, tú pones la cuenta
 
