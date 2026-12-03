@@ -1,7 +1,7 @@
 ---
 title: "Cómo elegir tu primera plataforma de entrenamiento de IA (según tu perfil)"
 slug: "como-elegir-tu-primera-plataforma"
-description: "Sin experiencia, con español fuerte, con perfil de finanzas o con perfil técnico: qué plataforma te conviene primero, cuánto paga cada una y en qué orden postular."
+description: "Sin experiencia, con español fuerte, con perfil de finanzas o técnico: qué plataforma te conviene primero, cuánto paga y en qué orden postular."
 date: 2026-12-01
 author: Cassiel
 platform: null

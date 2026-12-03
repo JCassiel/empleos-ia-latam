@@ -1,7 +1,7 @@
 ---
 title: "Mercor vs micro1 vs Alignerr: dónde postular primero si hablas español"
 slug: "comparativa-mercor-micro1-alignerr-espanol"
-description: "Las tres plataformas donde el español de México paga mejor: Mercor ($40–150), micro1 ($16–45) y Alignerr ($15–35). Proceso, dificultad y tiempos de respuesta, con cifras verificadas."
+description: "Donde el español de México paga mejor: Mercor ($40–150), micro1 ($16–45) y Alignerr ($15–35). Proceso, dificultad y tiempos, con cifras verificadas."
 date: 2026-12-02
 author: Cassiel
 platform: null

@@ -1578,3 +1578,37 @@ def test_validate_post_file_updated():
     fm = dict(base, updated="2 dic 2026")
     errors, _, _ = B.validate_post_file(fm, "Cuerpo.", "mi-post", {}, set())
     assert any("actualización inválida" in e for e in errors)
+
+
+def test_validate_post_file_description_larga_es_error():
+    fm = {
+        "title": "T",
+        "slug": "mi-post",
+        "description": "x" * 161,
+        "date": "2026-12-02",
+        "author": "Cassiel",
+        "platform": None,
+    }
+    errors, _, _ = B.validate_post_file(fm, "Cuerpo.", "mi-post", {}, set())
+    assert any("160" in e for e in errors)
+
+
+def test_build_todas_las_paginas_con_meta_description_corta(tmp_path):
+    import html as html_lib
+    import re
+
+    out = tmp_path / "site"
+    B.build_site(out)
+    pat = re.compile(r'<meta name="description" content="([^"]*)"')
+    sin: list[str] = []
+    largas: list[tuple[str, int]] = []
+    for html_file in sorted(out.rglob("*.html")):
+        text = html_file.read_text(encoding="utf-8")
+        match = pat.search(text)
+        rel = str(html_file.relative_to(out))
+        if not match:
+            sin.append(rel)
+        elif len(html_lib.unescape(match.group(1))) > 160:
+            largas.append((rel, len(html_lib.unescape(match.group(1)))))
+    assert sin == []
+    assert largas == []

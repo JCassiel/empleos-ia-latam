@@ -515,3 +515,36 @@ referido donde exista. Nunca regalar tráfico.
 - Al fusionar (2 dic): CSS adaptado de las variables v4 (--navy-*, --white)
   a las variables v5 "El Radar" (--ink, --surface, --line, --lime, --coral);
   la calculadora entra en la navegación principal.
+
+## 2026-12-02 — Monitoreo de la tarde (~19:00 CST)
+
+- Sitio en vivo, sin errores (DoH + `curl --resolve` a 172.67.175.31):
+  home, /empleos/, /plataformas/, /plataformas/mercor,
+  /categorias/evaluacion-en-espanol, /en/, /calculadora/, /novedades/,
+  /sitemap.xml, /robots.txt y /feed.xml en 200. Assets en 200:
+  main.css, main.js, favicon.svg, logos (mercor, anyoneai, telus) y el
+  script de email-decode de Cloudflare. Contenido actual: tasas con fecha
+  2026-12-02 y 5 novedades fechadas 2026-12-02. Las URLs con `/` final
+  devuelven 308 a la versión sin slash (canónica); sin slash, 200 directo.
+- Roles: 12 en `data/roles.json`, todos con status `open`, y 12 tarjetas
+  en /empleos/. Sin roles desactualizados según el sync de hoy.
+- Sync diario de hoy (sync-log-2026-12-02): 88 roles revisados, 0 nuevos
+  para el sitio, sin ingest, build ni deploy. Ninguna plataforma marcada
+  como ausente de `platforms.json`; nada que agregar.
+- Muestreo de enlaces de salida por curl: AnyoneAI 200, Outlier 200;
+  Mercor 403 y TELUS 403 (bot-protection, comportamiento conocido, no
+  rotos); AfterQuery 429 (rate limit transitorio desde la VM); referido
+  general de micro1 404 (artefacto de SPA, conocido).
+- Re-verificación en navegador (pendiente de la auditoría de referidos de
+  hoy, ya resuelta): el referido general de micro1 SÍ carga —
+  «Jesus invited you to apply for these roles», 24 vacantes visibles, sin
+  error ni 404. jobs.telusdigital.com SÍ carga — «Careers at TELUS» con
+  buscador y categorías — tras superar el Turnstile de Cloudflare; en el
+  primer entorno el reto falló 3 veces y solo se superó al cambiar de
+  entorno. Para un visitante real no es un bloqueo, pero el reto es
+  agresivo: el botón de TELUS depende de que el usuario lo pase.
+- SEO sin huecos nuevos detectados: home con meta description, canonical,
+  og:image, 7 bloques JSON-LD; sitemap y feed en 200.
+- Sin errores, sin roles ni plataformas nuevos que agregar, sin mejora
+  concreta que valga avisar: no se mandó mensaje a Cassiel (regla de
+  silencio del monitoreo).

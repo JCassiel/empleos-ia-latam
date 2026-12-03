@@ -1,7 +1,7 @@
 ---
 title: "Las plataformas nuevas de diciembre 2026: AfterQuery, Prolific y Babel Audio — ¿cuál vale la pena desde México?"
 slug: "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio"
-description: "El directorio creció con 3 plataformas nuevas en diciembre de 2026: AfterQuery, Prolific y Babel Audio, con su paga real, si aceptan desde México y a quién le conviene cada una."
+description: "3 plataformas nuevas en diciembre de 2026: AfterQuery, Prolific y Babel Audio, con su paga real, si aceptan desde México y a quién le conviene cada una."
 date: 2026-12-02
 author: Cassiel
 platform: null

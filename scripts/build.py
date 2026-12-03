@@ -1145,6 +1145,11 @@ def validate_post_file(
         value = frontmatter.get(field)
         if not isinstance(value, str) or not value.strip():
             file_errors.append(f"campo '{field}' vacío o ausente")
+    description = frontmatter.get("description")
+    if isinstance(description, str) and len(description) > 160:
+        file_errors.append(
+            f"'description' tiene {len(description)} caracteres (tope 160 para la meta description)"
+        )
     date_value = frontmatter.get("date")
     date_ok = False
     if not isinstance(date_value, str) or not DATE_RE.fullmatch(date_value):
@@ -3348,8 +3353,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         page_title=f"Calculadora de sueldo: ¿cuánto ganarías entrenando IA? — {site['site_name']}",
         meta_description=(
             "Calcula cuánto ganarías entrenando IA: elige tu paga por hora y tus "
-            "horas por semana y ve el estimado mensual en USD y en tu moneda, con "
-            "roles y plataformas reales."
+            "horas por semana y ve el estimado mensual en USD y en tu moneda."
         ),
         canonical_path="/calculadora/",
         content_html=calc_content,
@@ -3757,8 +3761,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         page_title=f"Pay calculator: how much would you earn training AI? — {site['site_name']}",
         meta_description=(
             "Calculate how much you'd earn training AI: pick your hourly pay and "
-            "hours per week and see the monthly estimate in USD and your currency, "
-            "with real roles and platforms."
+            "hours per week and see the monthly estimate in USD and your currency."
         ),
         canonical_path="/en/calculator/",
         content_html=en_calc_content,

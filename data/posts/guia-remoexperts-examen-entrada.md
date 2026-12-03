@@ -1,7 +1,7 @@
 ---
 title: "Guía de RemoExperts: el examen de entrada de un solo intento y la verificación con Persona"
 slug: "guia-remoexperts-examen-entrada"
-description: "Cómo entrar a RemoExperts (REX): cuenta, examen de entrada de 15–20 minutos sin retakes, verificación de identidad con Persona y roles generalistas de $30–70 USD/hora. Qué preparar antes de empezar y qué riesgos conocer."
+description: "Cómo entrar a RemoExperts (REX): examen de 15–20 minutos sin retakes, verificación con Persona y roles de $30–70 USD/hora. Qué preparar antes."
 date: 2026-12-01
 author: Cassiel
 platform: remoexperts

@@ -1,7 +1,7 @@
 ---
 title: "Finanzas para entrenar IA: AnyoneAI vs Terac vs Mercor"
 slug: "comparativa-finanzas-ia-anyoneai-terac-mercor"
-description: "Si sabes de finanzas y contabilidad, estas tres plataformas pagan por ese conocimiento para entrenar IA: de $30 a $150 USD/hora, con cifras verificadas y el proceso de cada una."
+description: "Finanzas y contabilidad: tres plataformas que pagan por ese conocimiento para entrenar IA, de $30 a $150 USD/hora, con cifras verificadas."
 date: 2026-12-02
 author: Cassiel
 platform: null

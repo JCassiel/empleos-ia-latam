@@ -1,6 +1,6 @@
 # Contenido social — Tanda 2 (2 dic 2026)
 
-**Borrador, 2 dic 2026. NADA de esto está publicado ni programado.** Todo texto requiere la aprobación de Cassiel al texto exacto antes de publicarse.
+**APROBADO por Cassiel 2 dic ~18:20 ("Sí, aprueba los 9 textos tal cual") y PROGRAMADO con crons runonce:** G1 `social-tanda2-g1-skullcandy-3dic` (3 dic 18:00), T1 `social-tanda2-t1-rubrics-5dic` (5 dic 11:00), T2 `social-tanda2-t2-tip-aplicar-16dic` (16 dic 11:00), G2 `social-tanda2-g2-jbl-flip7-16dic` (16 dic 18:00), T3 `social-tanda2-t3-como-es-trabajo-17dic` (17 dic 11:00), G3 `social-tanda2-g3-space-one-pro-17dic` (17 dic 18:00), T4 `social-tanda2-t4-guia-entrenamiento-18dic` (18 dic 11:00), G4 `social-tanda2-g4-tip-compra-19dic` (19 dic 11:00), G5 `social-tanda2-g5-juegos-digitales-20dic` (20 dic 12:00). Cada cron re-verifica precio/rol el día de la publicación antes de publicar; G1 tiene fallback a $559 oficial si el $279 se acabó. Imágenes G1/T1: ~/workspace/social-img/g1-skullcandy.png y t1-rubrics.png (verificadas por Manolo 2 dic).
 
 ## Fuentes verificadas hoy (2 dic 2026)
 
@@ -294,7 +294,7 @@ El calendario ya ocupado (tanda 1 + alertas por cron) cubre 2, 4, 6, 7, 8, 9, 10
 > 2. Que el precio esté verificado en vivo ese día, no copiado de otro lado.
 > 3. Que el modelo exacto coincida: color, SKU y características.
 >
-> Si algo no cuadra, no se publica. Así es como llegamos a 129 productos verificados.
+> Si algo no cuadra, no se publica. Así es como llegamos a 152 productos verificados.
 >
 > https://gangaka.com
 

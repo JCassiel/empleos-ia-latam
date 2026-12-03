@@ -1,7 +1,7 @@
 ---
 title: "Guía de Terac: anotación a $40 USD/hora y problemas de finanzas a $1,400"
 slug: "guia-terac-anotacion-finanzas"
-description: "Cómo entrar a Terac: registro con LinkedIn, verificación por SMS, entrevista corta y contrato. Data Annotator a $40 USD/hora y Finance Experts a $1,400 por problema aceptado."
+description: "Cómo entrar a Terac: registro con LinkedIn, verificación por SMS, entrevista y contrato. Data Annotator $40 USD/hora y Finance Experts $1,400 por problema."
 date: 2026-12-01
 author: Cassiel
 platform: terac
