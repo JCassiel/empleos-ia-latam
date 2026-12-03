@@ -1,9 +1,7 @@
 # Contenido social — TrabajaIA (Instagram / Facebook / TikTok / WhatsApp)
 
-**Borrador, 1 dic 2026. NADA de esto está publicado.**
-Todo texto aquí requiere la aprobación de Cassiel al texto exacto antes de
-publicarse. No se crea ninguna cuenta ni página con este documento: solo
-contenido preparado. No se entra al Meta Business Suite de Tiendas Platino.
+**Actualizado 2 dic 2026. AUTO-PUBLICACIÓN (decisión de Cassiel, 2 dic ~20:19): las piezas se publican sin pedirle aprobación; Manolo verifica las cifras el día de la publicación y usa imágenes de ChatGPT. Calidad de página grande.**
+No se crea ninguna cuenta ni página con este documento: solo contenido preparado. No se entra al Meta Business Suite de Tiendas Platino. TikTok OMITIDO por decisión de Cassiel (1 dic 22:04): los Reels salen solo en Instagram y Facebook.
 
 ## Base: lo que se adapta
 
@@ -20,7 +18,7 @@ plataforma, sin cambiar los hechos:
 >
 > Por eso hice TrabajaIA: una página con trabajos de entrenamiento de IA para Latinoamérica, con la paga por hora publicada, la dificultad de cada rol y si aceptan desde México.
 >
-> Hoy tiene 14 roles y 24 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas — y lo ves antes de postularte, no después.
+> Hoy tiene 12 roles y 22 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas — y lo ves antes de postularte, no después.
 >
 > Es gratis y sin registro. Si ya trabajas en IA o quieres empezar, échale un ojo: trabajaia.com
 >
@@ -29,7 +27,7 @@ plataforma, sin cambiar los hechos:
 ### Hechos de marca (única fuente: `data/roles.json`, `data/platforms.json`, MEMORY.md)
 
 - Marca: **TrabajaIA**. Dominio: **trabajaia.com**. Gratis y sin registro.
-- Inventario del sitio: **14 roles, 24 plataformas** (verificado 1 dic 2026).
+- Inventario del sitio: **12 roles, 22 plataformas** (verificado 2 dic 2026; el 2 dic se eliminaron 13 plataformas sin programa de referidos).
 - Cifras usadas en este documento, todas reales:
   - Mexican Spanish Linguistic Expert (Mercor): **$40 USD/hora**, dificultad sencilla.
   - Spanish Linguistic Expert (Mercor): **$40 USD/hora**, dificultad sencilla.
@@ -38,7 +36,6 @@ plataforma, sin cambiar los hechos:
   - Data Analysis Expert – Evaluator (Mercor): **$80 USD/hora**, dificultad media.
   - Market Research Expert – Insights (Mercor): **$120 USD/hora**, dificultad alta. No se cita como ejemplo normal (es el caso extremo).
   - Rangos por plataforma: Mercor $40–150 USD/hora; micro1 $16–45 USD/hora; Alignerr $15–35 USD/hora.
-  - Spanish Language Evaluator (Rise Data Labs) y AI Training Contributor – Spanish (Lilt): **paga no publicada** — nunca se les pone cifra.
 - **No se cita el rango $40–150 USD/hora de Mercor**: ningún rol del sitio
   pasa de $120 USD/hora (discrepancia detectada 1 dic 2026 en
   `data/platforms.json`; no citar $150 hasta verificarlo).
@@ -93,7 +90,7 @@ que el lanzamiento de LinkedIn.
 > Gratis y sin registro.
 
 **Lámina 4 (las cifras):**
-> 14 roles y 24 plataformas.
+> 12 roles y 22 plataformas.
 > $40 USD/hora evaluando en español.
 > $80–120 USD/hora en rúbricas.
 > La paga antes de postularte, no después.
@@ -111,7 +108,7 @@ que el lanzamiento de LinkedIn.
 >
 > Por eso hice TrabajaIA: una página con trabajos de entrenamiento de IA para Latinoamérica, con la paga por hora publicada, la dificultad de cada rol y si aceptan desde México.
 >
-> Hoy tiene 14 roles y 24 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas — y lo ves antes de postularte, no después.
+> Hoy tiene 12 roles y 22 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas — y lo ves antes de postularte, no después.
 >
 > Es gratis y sin registro. El enlace está en la bio: trabajaia.com
 >
@@ -145,7 +142,7 @@ salvo que el grupo lo permita.
 >
 > Por eso hice TrabajaIA: una página con trabajos de entrenamiento de IA para Latinoamérica, con la paga por hora publicada, la dificultad de cada rol y si aceptan desde México.
 >
-> Hoy tiene 14 roles y 24 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas — y lo ves antes de postularte, no después.
+> Hoy tiene 12 roles y 22 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas — y lo ves antes de postularte, no después.
 >
 > Es gratis y sin registro. Aquí está: https://trabajaia.com
 >
@@ -153,9 +150,9 @@ salvo que el grupo lo permita.
 
 **Variante corta para grupos (si el grupo pide publicaciones breves):**
 
-> ¿Trabajas entrenando IA o quieres empezar? Hice TrabajaIA, una página con 14 roles y 24 plataformas para Latinoamérica, con la paga por hora publicada antes de postularte: hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas. Gratis y sin registro: https://trabajaia.com
+> ¿Trabajas entrenando IA o quieres empezar? Hice TrabajaIA, una página con 12 roles y 22 plataformas para Latinoamérica, con la paga por hora publicada antes de postularte: hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas. Gratis y sin registro: https://trabajaia.com
 
-### 1C. TikTok — Video de lanzamiento, 30–45 s (grabación de pantalla)
+### 1C. TikTok — OMITIDO (decisión de Cassiel, 1 dic 22:04: no se crea TikTok por ahora). Guion guardado por si se retoma. Video de lanzamiento, 30–45 s (grabación de pantalla)
 
 **Formato:** grabación de pantalla del sitio en el móvil + texto grande en
 pantalla + voz en off. Sin salir en cámara. Enlace en bio (@trabajaia.lat).
@@ -166,12 +163,12 @@ pantalla + voz en off. Sin salir en cámara. Enlace en bio (@trabajaia.lat).
 | 0–3 s | Home de trabajaia.com | "Aplicar a ciegas ya no es la única opción" | "Llevo desde 2024 entrenando IA." |
 | 3–12 s | Scroll lento por la home | "10 vacantes. No sabes cuánto pagan." | "Aplicaba a diez vacantes sin saber cuánto pagaban, y cuando un proyecto se cerraba, volvía a empezar de cero." |
 | 12–20 s | Lista de empleos, pausa en un rol de $40 USD/hora | "La paga antes de postularte" | "Por eso hice TrabajaIA: la paga por hora, la dificultad y si aceptan desde México, antes de postularte." |
-| 20–32 s | Scroll por /empleos/ y /plataformas/ | "14 roles. 24 plataformas. $40 USD/hora en español." | "Hoy tiene 14 roles y 24 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas." |
+| 20–32 s | Scroll por /empleos/ y /plataformas/ | "12 roles. 22 plataformas. $40 USD/hora en español." | "Hoy tiene 12 roles y 22 plataformas. Hay roles de $40 USD/hora evaluando en español y otros de $80–120 USD/hora en rúbricas." |
 | 32–40 s | Pantalla final: home del sitio | "trabajaia.com — gratis, sin registro" | "Es gratis y sin registro. El enlace está en la bio." |
 
 **Descripción del video (texto exacto propuesto):**
 
-> Hice TrabajaIA porque aplicar a ciegas no debería ser lo normal: 14 roles y 24 plataformas de entrenamiento de IA para Latinoamérica, con la paga publicada antes de postularte. Gratis y sin registro, enlace en bio.
+> Hice TrabajaIA porque aplicar a ciegas no debería ser lo normal: 12 roles y 22 plataformas de entrenamiento de IA para Latinoamérica, con la paga publicada antes de postularte. Gratis y sin registro, enlace en bio.
 >
 > ¿A ti también te ha pasado aplicar sin saber cuánto pagan?
 
@@ -335,15 +332,9 @@ en la revisión diaria. Nunca más de un aviso por rol. Sin spam.
 > Crear y evaluar rúbricas para medir la calidad de las respuestas de la IA. Paga alta, listón alto.
 > Verlo en: trabajaia.com/empleos/
 
-### Ejemplo real 2 — Plantilla A (rol sin paga publicada)
+### Ejemplo real 2 — ELIMINADO 2 dic 2026
 
-> Nuevo rol en TrabajaIA:
-> Spanish Language Evaluator — Rise Data Labs
-> Paga: no publicada
-> Dificultad: sencilla
-> Desde México: sí
-> Evaluar contenido generado por IA en español, sin experiencia requerida. Proyecto corto que empieza pronto.
-> Verlo en: trabajaia.com/empleos/
+Rise Data Labs salió del sitio el 2 dic (sin programa de referidos). Hoy los 12 roles del sitio tienen paga publicada, así que esta plantilla de rol sin paga no se usa hasta que aparezca un rol real sin paga.
 
 ### Ejemplo real 3 — Plantilla C (resumen con los datos de hoy)
 
@@ -351,7 +342,7 @@ en la revisión diaria. Nunca más de un aviso por rol. Sin spam.
 > • Rubrics Expert – Generalist — Mercor — $85–110 USD/hora
 > • Rubrics Expert – Technology & Software — Mercor — $80–120 USD/hora
 > • Spanish Linguistic Expert — Mercor — $40 USD/hora
-> Hoy el sitio tiene 14 roles y 24 plataformas, con la paga publicada.
+> Hoy el sitio tiene 12 roles y 22 plataformas, con la paga publicada.
 > Verlos todos: trabajaia.com/empleos/
 
 ---
@@ -377,10 +368,10 @@ postularme" pasa al martes 8 dic.
 | Vie 4 dic | ~11:00 | LinkedIn personal | **Lanzamiento de TrabajaIA** (texto aprobado, sección 1; cron `linkedin-launch-post-trabajaia`) | Programado |
 | Vie 4 dic | tarde | — | Nada más. No se duplica el lanzamiento en otras redes el mismo día | — |
 | Sáb 5 dic | ~12:00 | TikTok (@trabajaia.lat) | **Video de lanzamiento** (guion 1C) — solo TikTok | Borrador listo (este doc) |
-| Dom 6 dic | ~12:00 | Instagram + Facebook + TikTok | **Reel 1** del plan: "3 roles en español que pagan $40 USD/hora o más" (mismo video en las tres redes; es una sola pieza, no tres) | Guion en el plan de difusión, sección 3 idea 1 |
-| Lun 7 dic | ~11:00 | Instagram (@trabajaia) | **Carrusel de lanzamiento** (adaptación 1A) — solo Instagram | Borrador listo (este doc) |
+| Dom 6 dic | ~12:00 | Instagram + Facebook | **Reel 1** del plan: "3 roles en español que pagan $40 USD/hora o más" (mismo video en las dos redes; TikTok omitido) | Programado (cron social-tanda1-reel1-6dic) |
+| Lun 7 dic | ~11:00 | Instagram (@trabajaia) | **Carrusel de lanzamiento** (adaptación 1A) — solo Instagram | Programado (cron social-tanda1-carrusel-7dic) |
 | Mar 8 dic | ~11:00 | LinkedIn personal | Post de marca personal "Cómo elijo a qué postularme" (apoya al sitio sin ser anuncio; sin enlace) | Borrador en el plan de difusión |
-| Mar 8 dic | tarde | Facebook | **Texto de lanzamiento** (adaptación 1B, página o grupos) — solo Facebook | Borrador listo (este doc) |
+| Mié 2 dic | ~20:30 | Facebook | **Texto de lanzamiento** (adaptación 1B, solo página) | Publicado por Manolo (auto-publicación, 2 dic) |
 
 **Si las cuentas de IG/FB aún no existen el día que les toca:** la pieza
 se pospone, no se improvisa en otra cuenta. El Reel 1 del domingo sale
@@ -393,14 +384,14 @@ no antes.
 
 | Día | Plataforma | Pieza |
 |-----|-----------|-------|
-| Mié 9 dic | TikTok + Instagram (+ Facebook) | **Reel 2** (sección 2): 3 roles de $40 USD/hora o más |
-| Sáb 12 dic | TikTok + Instagram (+ Facebook) | **Reel 3** (sección 3): cómo saber si una plataforma es confiable |
+| Mié 9 dic | Instagram (+ Facebook) | **Reel 2** (sección 2): 3 roles de $40 USD/hora o más — Programado (cron social-tanda1-reel2-9dic) |
+| Sáb 12 dic | Instagram (+ Facebook) | **Reel 3** (sección 3): cómo saber si una plataforma es confiable — Programado (cron social-tanda1-reel3-12dic) |
 
 ---
 
 ## 6. Checklist antes de publicar (cada pieza)
 
-1. [ ] Cassiel aprueba el texto exacto de la pieza.
+1. [x] Aprobación: NO se pide (auto-publicación, decisión de Cassiel 2 dic ~20:19). Manolo verifica las cifras el día de la publicación.
 2. [ ] trabajaia.com carga bien y la home se ve correcta (revisión visual,
        no solo 200).
 3. [ ] Los roles y cifras citados siguen abiertos y vigentes en el sitio
@@ -413,7 +404,6 @@ no antes.
 
 ## 7. Pendiente de decisión de Cassiel
 
-- [ ] Aprobar (o corregir) el texto exacto de cada pieza de este documento.
 - [ ] Crear las cuentas bajo su perfil personal: TikTok @trabajaia.lat
       (correo Gmail jcasielromanmartinez@gmail.com o correo de
       trabajaia.com), Instagram @trabajaia y Facebook @trabajaia (cuenta
