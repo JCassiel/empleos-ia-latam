@@ -87,6 +87,42 @@
         "minLength": 1,
         "type": "string"
       },
+      "pay_method": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pay_method_en": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pay_frequency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pay_frequency_en": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pay_day": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pay_day_en": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "test_prep_en": {
         "items": {
           "minLength": 1,
