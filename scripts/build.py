@@ -2541,7 +2541,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         f'        <a href="{href}">{label}</a>'
         for href, label in [
             ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
-            ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
             ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
         ]
