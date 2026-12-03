@@ -1115,16 +1115,109 @@ def render_post_markdown(md_text: str) -> str:
     return markdown.markdown(md_text, extensions=["tables"])
 
 
+def validate_post_file(
+    frontmatter: dict[str, Any],
+    body: str,
+    stem: str,
+    platforms_by_id: dict[str, str],
+    seen_slugs: set[str],
+    register_slug: bool = True,
+) -> tuple[list[str], int | None, int | None]:
+    """Valida un archivo de post (publicado o borrador) con las mismas reglas.
+
+    Devuelve (errores, ancho de imagen, alto de imagen). Cuando
+    `register_slug` es True, un slug válido se registra en `seen_slugs`
+    (pasa de publicados); los borradores solo consultan el conjunto, no
+    lo modifican, para que un borrador nunca le robe el slug a un
+    publicado que se procesa después.
+    """
+    file_errors: list[str] = []
+    slug = frontmatter.get("slug")
+    if not isinstance(slug, str) or not SLUG_ID_RE.fullmatch(slug):
+        file_errors.append("slug inválido o ausente")
+    elif slug != stem:
+        file_errors.append(f"el slug '{slug}' no coincide con el nombre del archivo")
+    elif slug in seen_slugs:
+        file_errors.append(f"slug duplicado '{slug}'")
+    elif register_slug:
+        seen_slugs.add(slug)
+    for field in ("title", "description", "author"):
+        value = frontmatter.get(field)
+        if not isinstance(value, str) or not value.strip():
+            file_errors.append(f"campo '{field}' vacío o ausente")
+    date_value = frontmatter.get("date")
+    date_ok = False
+    if not isinstance(date_value, str) or not DATE_RE.fullmatch(date_value):
+        file_errors.append("fecha inválida (usa AAAA-MM-DD)")
+    else:
+        try:
+            date.fromisoformat(date_value)
+            date_ok = True
+        except ValueError:
+            file_errors.append(f"fecha no existe: {date_value}")
+    updated_value = frontmatter.get("updated")
+    if updated_value is not None:
+        if not isinstance(updated_value, str) or not DATE_RE.fullmatch(updated_value):
+            file_errors.append("fecha de actualización inválida (usa AAAA-MM-DD)")
+        else:
+            try:
+                updated_date = date.fromisoformat(updated_value)
+            except ValueError:
+                file_errors.append(f"fecha de actualización no existe: {updated_value}")
+            else:
+                if date_ok and updated_date < date.fromisoformat(date_value):
+                    file_errors.append(
+                        "la fecha de actualización es anterior a la de publicación"
+                    )
+    platform = frontmatter.get("platform")
+    if platform is not None and platform not in platforms_by_id:
+        file_errors.append(f"plataforma desconocida: {platform!r}")
+    tags = frontmatter.get("tags")
+    if tags is not None and (
+        not isinstance(tags, list) or not all(isinstance(t, str) for t in tags)
+    ):
+        file_errors.append("'tags' debe ser una lista de textos")
+    image = frontmatter.get("image")
+    image_alt = frontmatter.get("image_alt")
+    image_credit = frontmatter.get("image_credit")
+    image_width = image_height = None
+    if image is not None:
+        if not isinstance(image, str) or not image.strip() or "/" in image or "\\" in image:
+            file_errors.append("'image' debe ser solo el nombre del archivo (sin rutas)")
+        elif not (BLOG_IMAGES_DIR / image).is_file():
+            file_errors.append(f"imagen no encontrada en src/assets/blog/: {image!r}")
+        else:
+            dims = jpeg_dimensions(BLOG_IMAGES_DIR / image)
+            if dims is None:
+                file_errors.append(f"no se pudo leer las dimensiones del JPEG: {image!r}")
+            else:
+                image_width, image_height = dims
+        if not isinstance(image_alt, str) or not image_alt.strip():
+            file_errors.append("'image_alt' es obligatorio cuando el post tiene imagen")
+    if image_credit is not None and not isinstance(image_credit, str):
+        file_errors.append("'image_credit' debe ser texto")
+    if not body.strip():
+        file_errors.append("cuerpo vacío")
+    if "<!-- REVISAR:" in body:
+        count = body.count("<!-- REVISAR:")
+        file_errors.append(
+            f"tiene {count} punto(s) por revisar (<!-- REVISAR: -->) — resuélvelos antes de publicar"
+        )
+    return file_errors, image_width, image_height
+
+
 def load_posts(
     posts_dir: Path, platforms_by_id: dict[str, str]
 ) -> tuple[list[dict[str, Any]], list[str], int]:
     """Carga y valida los posts de data/posts/*.md.
 
     Devuelve (posts ordenados por fecha descendente, errores, borradores).
-    Un post con `draft: true` en el frontmatter es un borrador: se excluye
-    del build sin validarlo (sirve para escribir la siguiente tanda sin
-    bloquear los despliegues). Un post con puntos por revisar
-    (<!-- REVISAR: -->) es un error: no se publica contenido con
+    Un post con `draft: true` en el frontmatter es un borrador: se valida
+    con las mismas reglas que un publicado (slug, fechas, plataforma,
+    imagen, cuerpo, sin puntos por revisar) pero no se genera. Un error
+    en un borrador también rompe el build: un borrador inválido solo
+    falla al publicar si nadie lo detecta antes. Un post con puntos por
+    revisar (<!-- REVISAR: -->) es un error: no se publica contenido con
     preguntas abiertas.
     """
     errors: list[str] = []
@@ -1133,6 +1226,7 @@ def load_posts(
     if not posts_dir.is_dir():
         return posts, errors, drafts
     seen_slugs: set[str] = set()
+    parsed: list[tuple[Path, str, dict[str, Any], str]] = []
     for path in sorted(posts_dir.glob("*.md")):
         label = f"posts/{path.name}"
         try:
@@ -1140,79 +1234,43 @@ def load_posts(
         except (OSError, ValueError) as exc:
             errors.append(f"{label}: {exc}")
             continue
+        parsed.append((path, label, frontmatter, body))
+    # Pasa 1: publicados (registran sus slugs).
+    for path, label, frontmatter, body in parsed:
         if str(frontmatter.get("draft", "")).strip().lower() == "true":
-            drafts += 1
             continue
-        file_errors: list[str] = []
-        slug = frontmatter.get("slug")
-        if not isinstance(slug, str) or not SLUG_ID_RE.fullmatch(slug):
-            file_errors.append("slug inválido o ausente")
-        elif slug != path.stem:
-            file_errors.append(f"el slug '{slug}' no coincide con el nombre del archivo")
-        elif slug in seen_slugs:
-            file_errors.append(f"slug duplicado '{slug}'")
-        else:
-            seen_slugs.add(slug)
-        for field in ("title", "description", "author"):
-            value = frontmatter.get(field)
-            if not isinstance(value, str) or not value.strip():
-                file_errors.append(f"campo '{field}' vacío o ausente")
-        date_value = frontmatter.get("date")
-        if not isinstance(date_value, str) or not DATE_RE.fullmatch(date_value):
-            file_errors.append("fecha inválida (usa AAAA-MM-DD)")
-        else:
-            try:
-                date.fromisoformat(date_value)
-            except ValueError:
-                file_errors.append(f"fecha no existe: {date_value}")
-        platform = frontmatter.get("platform")
-        if platform is not None and platform not in platforms_by_id:
-            file_errors.append(f"plataforma desconocida: {platform!r}")
-        tags = frontmatter.get("tags")
-        if tags is not None and (
-            not isinstance(tags, list) or not all(isinstance(t, str) for t in tags)
-        ):
-            file_errors.append("'tags' debe ser una lista de textos")
-        image = frontmatter.get("image")
-        image_alt = frontmatter.get("image_alt")
-        image_credit = frontmatter.get("image_credit")
-        image_width = image_height = None
-        if image is not None:
-            if not isinstance(image, str) or not image.strip() or "/" in image or "\\" in image:
-                file_errors.append("'image' debe ser solo el nombre del archivo (sin rutas)")
-            elif not (BLOG_IMAGES_DIR / image).is_file():
-                file_errors.append(f"imagen no encontrada en src/assets/blog/: {image!r}")
-            else:
-                dims = jpeg_dimensions(BLOG_IMAGES_DIR / image)
-                if dims is None:
-                    file_errors.append(f"no se pudo leer las dimensiones del JPEG: {image!r}")
-                else:
-                    image_width, image_height = dims
-            if not isinstance(image_alt, str) or not image_alt.strip():
-                file_errors.append("'image_alt' es obligatorio cuando el post tiene imagen")
-        if image_credit is not None and not isinstance(image_credit, str):
-            file_errors.append("'image_credit' debe ser texto")
-        if not body.strip():
-            file_errors.append("cuerpo vacío")
-        if "<!-- REVISAR:" in body:
-            count = body.count("<!-- REVISAR:")
-            file_errors.append(
-                f"tiene {count} punto(s) por revisar (<!-- REVISAR: -->) — resuélvelos antes de publicar"
-            )
+        file_errors, image_width, image_height = validate_post_file(
+            frontmatter, body, path.stem, platforms_by_id, seen_slugs
+        )
         if file_errors:
             errors.extend(f"{label}: {msg}" for msg in file_errors)
             continue
         posts.append(
             {
                 **frontmatter,
-                "platform_name": platforms_by_id.get(platform, "") if platform else "",
+                "platform_name": (
+                    platforms_by_id.get(frontmatter.get("platform"), "")
+                    if frontmatter.get("platform")
+                    else ""
+                ),
                 "body_html": render_post_markdown(body),
-                "date_label": format_date_es(date_value),
-                "image_url": f"/blog/{image}" if image else "",
+                "date_label": format_date_es(frontmatter.get("date")),
+                "image_url": f"/blog/{frontmatter.get('image')}" if frontmatter.get("image") else "",
                 "image_width": image_width,
                 "image_height": image_height,
             }
         )
+    # Pasa 2: borradores (se validan igual, no se generan ni registran slugs).
+    for path, label, frontmatter, body in parsed:
+        if str(frontmatter.get("draft", "")).strip().lower() != "true":
+            continue
+        file_errors, _, _ = validate_post_file(
+            frontmatter, body, path.stem, platforms_by_id, seen_slugs, register_slug=False
+        )
+        if file_errors:
+            errors.extend(f"{label}: {msg}" for msg in file_errors)
+            continue
+        drafts += 1
     posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
     return posts, errors, drafts
 

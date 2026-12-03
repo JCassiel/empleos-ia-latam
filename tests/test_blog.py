@@ -186,11 +186,11 @@ def test_load_posts_borrador_se_excluye(tmp_path):
     assert posts == []
     assert errors == []
     assert drafts == 1
-    # Un borrador roto tampoco bloquea: se excluye sin validar.
+    # Un borrador roto SÍ se valida: rompe el build como un publicado.
     write_post(tmp_path, "roto.md", '---\nslug: "no-coincide"\ndraft: true\n---\n\n')
     posts, errors, drafts = B.load_posts(tmp_path, PLATFORMS_BY_ID)
-    assert drafts == 2
-    assert errors == []
+    assert drafts == 1
+    assert any("roto.md" in e and "no coincide" in e for e in errors)
     content = valid_post_md(image="como-postular-a-mercor-desde-mexico.jpg")
     write_post(tmp_path, "post-de-prueba.md", content)
     _, errors, _ = B.load_posts(tmp_path, PLATFORMS_BY_ID)

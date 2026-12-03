@@ -1469,3 +1469,99 @@ def test_en_sitemap_incluye_en(tmp_path):
     open_roles, _ = _open_roles_and_platforms()
     for role in open_roles:
         assert f"/en/jobs/{role['id']}/" in sitemap
+
+
+# --- Validación de borradores (load_posts) ---
+
+
+def _escribir_post_fixture(posts_dir, stem, draft=False, **overrides):
+    body = overrides.pop("_body", None) or "Cuerpo de prueba.\n"
+    fm = {
+        "title": "Post de prueba",
+        "slug": stem,
+        "description": "Descripción de prueba.",
+        "date": "2026-12-02",
+        "author": "Cassiel",
+        "platform": None,
+        "tags": '["prueba"]',
+    }
+    fm.update(overrides)
+    lines = []
+    for key, value in fm.items():
+        if value is None:
+            lines.append(f"{key}: null")
+        elif isinstance(value, str) and value.startswith("["):
+            lines.append(f"{key}: {value}")
+        elif isinstance(value, bool):
+            lines.append(f"{key}: {'true' if value else 'false'}")
+        else:
+            lines.append(f'{key}: "{value}"')
+    if draft:
+        lines.append("draft: true")
+    (posts_dir / f"{stem}.md").write_text(
+        "---\n" + "\n".join(lines) + "\n---\n\n" + body, encoding="utf-8"
+    )
+
+
+def test_load_posts_borrador_valido_cuenta_pero_no_se_genera(tmp_path):
+    posts_dir = tmp_path / "posts"
+    posts_dir.mkdir()
+    _escribir_post_fixture(posts_dir, "post-publicado")
+    _escribir_post_fixture(posts_dir, "post-borrador", draft=True)
+    posts, errors, drafts = B.load_posts(posts_dir, {"mercor": "Mercor"})
+    assert errors == []
+    assert drafts == 1
+    assert [p["slug"] for p in posts] == ["post-publicado"]
+
+
+def test_load_posts_borrador_con_revisar_rompe_el_build(tmp_path):
+    posts_dir = tmp_path / "posts"
+    posts_dir.mkdir()
+    _escribir_post_fixture(
+        posts_dir, "post-borrador", draft=True, _body="Texto <!-- REVISAR: falta el precio -->\n"
+    )
+    _, errors, drafts = B.load_posts(posts_dir, {"mercor": "Mercor"})
+    assert drafts == 0
+    assert any("post-borrador" in e and "revisar" in e for e in errors)
+
+
+def test_load_posts_borrador_con_slug_invalido_rompe_el_build(tmp_path):
+    posts_dir = tmp_path / "posts"
+    posts_dir.mkdir()
+    _escribir_post_fixture(posts_dir, "post-borrador", draft=True, slug="otro-slug")
+    _, errors, drafts = B.load_posts(posts_dir, {"mercor": "Mercor"})
+    assert drafts == 0
+    assert any("post-borrador" in e and "no coincide" in e for e in errors)
+
+
+def test_load_posts_borrador_no_roba_slug_a_publicado(tmp_path):
+    # El borrador se procesa en segunda pasada: el publicado conserva su
+    # slug y el borrador con slug de otro archivo da error, no al revés.
+    posts_dir = tmp_path / "posts"
+    posts_dir.mkdir()
+    _escribir_post_fixture(posts_dir, "a-borrador", draft=True, slug="mi-post")
+    _escribir_post_fixture(posts_dir, "mi-post")
+    posts, errors, drafts = B.load_posts(posts_dir, {"mercor": "Mercor"})
+    assert [p["slug"] for p in posts] == ["mi-post"]
+    assert drafts == 0
+    assert any("a-borrador" in e for e in errors)
+
+
+def test_validate_post_file_updated():
+    base = {
+        "title": "T",
+        "slug": "mi-post",
+        "description": "D",
+        "date": "2026-12-01",
+        "author": "Cassiel",
+        "platform": None,
+    }
+    fm = dict(base, updated="2026-12-02")
+    errors, _, _ = B.validate_post_file(fm, "Cuerpo.", "mi-post", {}, set())
+    assert errors == []
+    fm = dict(base, updated="2026-11-30")
+    errors, _, _ = B.validate_post_file(fm, "Cuerpo.", "mi-post", {}, set())
+    assert any("anterior a la de publicación" in e for e in errors)
+    fm = dict(base, updated="2 dic 2026")
+    errors, _, _ = B.validate_post_file(fm, "Cuerpo.", "mi-post", {}, set())
+    assert any("actualización inválida" in e for e in errors)
