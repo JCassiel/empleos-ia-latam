@@ -1354,6 +1354,34 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     assert "Mostrando 13 de 13 roles" in page
 
 
+def test_build_empleos_tiene_filtros_colapsables(tmp_path):
+    # Mobile-first 3 dic 2026: botón «Filtros» de marca con contador de
+    # filtros activos y panel desplegable (colapsado en móvil, abierto
+    # en escritorio). El formulario y sus hooks no cambian.
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    assert 'id="filters-toggle"' in page
+    assert 'aria-controls="roles-filters"' in page
+    assert 'aria-expanded=' in page
+    assert 'id="filters-count"' in page
+    assert 'class="btn btn--accent filters-toggle"' in page
+    assert 'id="roles-filters"' in page
+    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
+    assert 'id="filters-toggle"' in en_page
+    assert 'aria-controls="roles-filters"' in en_page
+    assert 'id="filters-count"' in en_page
+    assert ">Filters<" in en_page
+    # El CSS solo colapsa el panel en móvil (<768 px): en escritorio
+    # sigue visible aunque lleve la clase.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".filters.filters--collapsed" in css
+    assert "@media (max-width: 767px)" in css
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "filters--collapsed" in js
+    assert "filters-count" in js
+
+
 # --- v5 "El Radar": identidad oscura de Gangaka ---
 
 

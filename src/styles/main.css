@@ -488,6 +488,46 @@ button.chip {
   margin-bottom: 2rem;
 }
 
+/* Botón «Filtros» (mobile-first, 3 dic 2026): en móvil el panel arranca
+   colapsado para que lo primero que se vea sean los roles; en escritorio
+   el panel está siempre visible y el botón solo lo pliega a voluntad.
+   El badge cuenta los filtros activos; el chevron gira con el estado. */
+.filters-toggle {
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filters-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.filters-toggle-chevron {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.filters-toggle[aria-expanded="true"] .filters-toggle-chevron {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 767px) {
+  .filters.filters--collapsed {
+    display: none;
+  }
+}
+
 .filter-toolbar {
   display: flex;
   align-items: end;

@@ -431,6 +431,32 @@
     // Ordenación del listado (P1-11): el select vive en el formulario.
     const sortSelect = form.querySelector("#sort-roles");
     const sortedList = document.querySelector("#roles-sorted");
+    // Filtros colapsables (mobile-first, 3 dic 2026): el botón vive fuera
+    // del formulario para seguir visible con el panel plegado.
+    const filtersToggle = document.querySelector("#filters-toggle");
+    const filtersCount = document.querySelector("#filters-count");
+    let filtersInitDone = false;
+
+    function countActiveFilters() {
+      let count = 0;
+      for (const key of Object.keys(filterFields)) count += params.getAll(key).length;
+      if (params.get("area")) count++;
+      if (params.get("minimo")) count++;
+      if (params.get("q")) count++;
+      return count;
+    }
+
+    function updateFilterCount() {
+      if (!filtersCount) return;
+      const count = countActiveFilters();
+      filtersCount.textContent = String(count);
+      filtersCount.hidden = count === 0;
+    }
+
+    function setFiltersCollapsed(collapsed) {
+      form.classList.toggle("filters--collapsed", collapsed);
+      if (filtersToggle) filtersToggle.setAttribute("aria-expanded", String(!collapsed));
+    }
     const SORTS = ["", "paga", "recientes", "faciles"];
     const difficultyRank = {sencilla: 0, media: 1, alta: 2};
     // Grupo original de cada tarjeta, para restaurar el listado
@@ -481,6 +507,7 @@
       for (const group of groups) group.hidden = !group.querySelector(".role-card:not([hidden])");
       counter.textContent = T.rolesCounter(count, cards.length);
       empty.hidden = count > 0;
+      updateFilterCount();
       // Ordenación (P1-11): con un orden elegido, las tarjetas visibles
       // se mueven a la lista plana ordenada y se ocultan los grupos; sin
       // orden, cada tarjeta vuelve a su grupo original.
@@ -578,6 +605,18 @@
     window.addEventListener("pageshow", restore);
     window.addEventListener("popstate", restore);
     restore();
+    // Estado inicial del panel: colapsado en móvil (<768 px) salvo que
+    // ya haya filtros activos en la URL (entonces se muestra para que
+    // se vean); abierto en escritorio. Solo se fija una vez: después
+    // manda el botón, no cada restore/popstate.
+    if (filtersToggle && !filtersInitDone) {
+      filtersInitDone = true;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      setFiltersCollapsed(isMobile && countActiveFilters() === 0);
+      filtersToggle.addEventListener("click", () => {
+        setFiltersCollapsed(!form.classList.contains("filters--collapsed"));
+      });
+    }
     form.hidden = false;
   }
 
