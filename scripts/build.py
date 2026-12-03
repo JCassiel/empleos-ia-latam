@@ -460,6 +460,25 @@ def validate_platforms(platforms: Any) -> tuple[list[str], set[str]]:
         if warns is not None and steps is None:
             errors.append(f"{prefix} ({pid}): 'apply_warnings' sin 'apply_steps' no tiene sentido.")
 
+        # Términos de cobro (T-PAYTAB): medio, frecuencia y día de pago,
+        # solo con datos documentados. El EN debe espejar al ES, como
+        # apply_steps; el día de pago sin frecuencia no tiene sentido.
+        for field, field_en in (
+            ("pay_method", "pay_method_en"),
+            ("pay_frequency", "pay_frequency_en"),
+            ("pay_day", "pay_day_en"),
+        ):
+            val = item.get(field)
+            if val is not None and not is_non_empty_str(val):
+                errors.append(f"{prefix} ({pid}): '{field}' debe ser texto o null.")
+            val_en = item.get(field_en)
+            if val is not None and not is_non_empty_str(val_en):
+                errors.append(f"{prefix} ({pid}): '{field_en}' debe espejar a '{field}'.")
+            if val is None and val_en is not None:
+                errors.append(f"{prefix} ({pid}): '{field_en}' sin '{field}' no tiene sentido.")
+        if item.get("pay_day") is not None and item.get("pay_frequency") is None:
+            errors.append(f"{prefix} ({pid}): 'pay_day' sin 'pay_frequency' no tiene sentido.")
+
         countries = item.get("eligible_countries")
         if countries is not None and (
             not isinstance(countries, list)
@@ -1996,6 +2015,136 @@ def apply_steps_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
     )
 
 
+def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
+    """Bloque "Cómo te pagan" (T-PAYTAB) para la ficha de una plataforma.
+
+    Medio, frecuencia y día de pago desde el catálogo, solo con datos
+    documentados: lo no publicado se dice así en vez de inventarlo.
+    Enlaza a la tabla completa del directorio de plataformas. Sin cifras
+    de paga: esto habla de cómo y cuándo se cobra, no de cuánto.
+    """
+    if platform is None:
+        return ""
+    if lang == "en":
+        title = "How you get paid"
+        method_label = "Method"
+        frequency_label = "Frequency"
+        day_label = "Pay day"
+        unpublished = "Not published"
+        table_link = "See the pay table for all platforms"
+        table_url = "/en/platforms/#pay-table"
+        method = platform.get("pay_method_en") or None
+        frequency = platform.get("pay_frequency_en") or None
+        day = platform.get("pay_day_en") or None
+    else:
+        title = "Cómo te pagan"
+        method_label = "Medio"
+        frequency_label = "Frecuencia"
+        day_label = "Día de pago"
+        unpublished = "No publicado"
+        table_link = "Ver la tabla de cobro de todas las plataformas"
+        table_url = "/plataformas/#tabla-cobro"
+        method = platform.get("pay_method") or None
+        frequency = platform.get("pay_frequency") or None
+        day = platform.get("pay_day") or None
+    items = "".join(
+        '<div class="stat-item">'
+        f'<dt class="stat-label">{html.escape(label)}</dt>'
+        f'<dd class="stat-value">{html.escape(value or unpublished)}</dd>'
+        "</div>"
+        for label, value in (
+            (method_label, method),
+            (frequency_label, frequency),
+            (day_label, day),
+        )
+    )
+    return (
+        '<section class="detail-related" aria-labelledby="titulo-cobro">'
+        f'<h2 id="titulo-cobro">{title}</h2>'
+        f'<dl class="hero-stats" aria-label="{html.escape(title, quote=True)}">'
+        f"{items}"
+        "</dl>"
+        f'<p><a href="{table_url}">{table_link}</a></p>'
+        "</section>"
+    )
+
+
+def pay_terms_table_html(platforms: list[dict[str, Any]], lang: str = "es") -> str:
+    """Tabla de cobro por plataforma (T-PAYTAB) para el directorio.
+
+    Medio, frecuencia y día de pago desde el catálogo; lo no documentado
+    se marca "No publicado" en vez de inventarse. Sin cifras de paga.
+    """
+    if lang == "en":
+        title = "How each platform pays"
+        anchor = "pay-table"
+        col_platform = "Platform"
+        col_method = "Method"
+        col_frequency = "Frequency"
+        col_day = "Pay day"
+        unpublished = "Not published"
+        note = (
+            "Method and frequency come from each platform's official FAQ "
+            "and its listing on aitrainer.work. When a detail is not "
+            "published, the table says so. Terms can change: confirm them "
+            "on the platform before applying."
+        )
+    else:
+        title = "Cómo cobra cada plataforma"
+        anchor = "tabla-cobro"
+        col_platform = "Plataforma"
+        col_method = "Medio"
+        col_frequency = "Frecuencia"
+        col_day = "Día de pago"
+        unpublished = "No publicado"
+        note = (
+            "Medio y frecuencia según las FAQ oficiales de cada plataforma "
+            "y su ficha en aitrainer.work. Cuando un dato no está publicado, "
+            "la tabla lo dice. Las condiciones pueden cambiar: confírmalas "
+            "en la plataforma antes de postularte."
+        )
+    rows = ""
+    for p in platforms:
+        if lang == "en":
+            detail_url = f"/en/platforms/{p['id']}"
+            method = p.get("pay_method_en") or None
+            frequency = p.get("pay_frequency_en") or None
+            day = p.get("pay_day_en") or None
+        else:
+            detail_url = f"/plataformas/{p['id']}"
+            method = p.get("pay_method") or None
+            frequency = p.get("pay_frequency") or None
+            day = p.get("pay_day") or None
+        rows += (
+            "<tr>"
+            f'<td><a href="{html.escape(detail_url, quote=True)}">{html.escape(p["name"])}</a></td>'
+            f"<td>{html.escape(method or unpublished)}</td>"
+            f"<td>{html.escape(frequency or unpublished)}</td>"
+            f"<td>{html.escape(day or unpublished)}</td>"
+            "</tr>"
+        )
+    return (
+        f'<section class="section" aria-labelledby="{anchor}">'
+        '<div class="container">'
+        '<div class="section-header">'
+        f'<h2 class="section-title" id="{anchor}">{html.escape(title)}</h2>'
+        "</div>"
+        '<div class="table-scroll">'
+        '<table class="calc-table">'
+        "<thead><tr>"
+        f"<th>{html.escape(col_platform)}</th>"
+        f"<th>{html.escape(col_method)}</th>"
+        f"<th>{html.escape(col_frequency)}</th>"
+        f"<th>{html.escape(col_day)}</th>"
+        "</tr></thead>"
+        f"<tbody>{rows}</tbody>"
+        "</table>"
+        "</div>"
+        f'<p class="section-note">{html.escape(note)}</p>'
+        "</div></section>"
+    )
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -3280,6 +3429,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "platforms_count": str(len(sorted_platforms)),
             "roles_count": str(len(open_roles)),
             "platform_cards_html": all_platform_cards_html,
+            "pay_terms_table_html": pay_terms_table_html(sorted_platforms, "es"),
         },
     )
     pages["plataformas/index.html"] = render_page(
@@ -3350,6 +3500,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "pay_stats_html": pay_stats_html(
                     pay_stats_from_roles(p_roles), "es", heading=True
                 ),
+                "pay_terms_html": pay_terms_html(platform, "es"),
                 "trust_html": platform_trust_html(platform, len(p_roles)),
             },
         )
@@ -4160,6 +4311,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "platforms_count": str(len(en_platforms)),
             "roles_count": str(len(en_roles)),
             "platform_cards_html": en_all_platform_cards_html,
+            "pay_terms_table_html": pay_terms_table_html(en_platforms, "en"),
         },
     )
     pages["en/platforms/index.html"] = render_page(
@@ -4232,6 +4384,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "pay_stats_html": pay_stats_html(
                     pay_stats_from_roles(p_roles), "en", heading=True
                 ),
+                "pay_terms_html": pay_terms_html(platform, "en"),
                 "trust_html": platform_trust_html(platform, len(p_roles), "en"),
             },
         )
