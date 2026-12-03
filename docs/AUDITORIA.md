@@ -604,3 +604,23 @@ referido donde exista. Nunca regalar tráfico.
   verde; 128 páginas, sitemap 123 URLs, feed 15 (sin cambios). Deploy
   7fae949d, verificado en vivo (home 200, /academia/ 200, módulos 200,
   sitemap con 7 URLs /academia/, gangaka.com intacto).
+
+## 3 dic 2026 ~17:00 — Academia v1.1: voz de insider (pedido de Cassiel 16:44)
+- Los 6 módulos reescritos con voz de consejos de alguien que ya estuvo
+  adentro: qué estudiar, qué sí puedes y qué no, errores reales de su
+  propia búsqueda. Todo rastreable a MEMORY.md (su recorrido), al plan de
+  competencia y a las FAQ oficiales de las plataformas.
+- Hechos usados (documentados): entrevista con Zara en Alignerr el 1 dic,
+  calificado el mismo día, Stripe listo; rechazo "Not selected" en el rol
+  AI Evaluation Rubric Reviewer de Mercor (sin motivo declarado); Terac
+  atorado en verificación por SMS y login solo por LinkedIn; OneForma y
+  Appen bloqueados por dirección de calle; Aligned Labs con INE rechazada
+  y cuenta bloqueada; Lionbridge sin enviar por el hCaptcha; Begun en 4/5
+  pasos con la llamada de perfil pendiente; DataForce enviado el 29 nov.
+- Aviso explícito en el índice y en el módulo 6: no hay certificado, no
+  hay garantía de contratación ni de paga — la Academia prepara, no
+  certifica ni coloca. Fijado por el test
+  test_academia_sin_certificado_ni_garantias. Sin cifras de paga nuevas:
+  todas siguen saliendo del catálogo (test existente en verde).
+- Commits 025b20e (datos) + addfdc4 (sitio) + 916ddf6 (tests); 235 tests
+  en verde; 128 páginas, sitemap 123 URLs (sin cambios de conteo).
