@@ -1457,6 +1457,12 @@ input[type="search"] {
     white-space: nowrap;
     flex-shrink: 0;
   }
+  /* El footer-nav también era una fila sin wrap: 7 enlaces ensanchaban
+     la página a 873 px a 390 px de viewport. En móvil envuelve. */
+  .footer-nav {
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
   .container {
     padding-inline: 1rem;
   }

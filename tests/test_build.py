@@ -1421,6 +1421,10 @@ def test_nav_movil_no_desborda():
     assert "overflow-x: auto" in mobile
     assert "scrollbar-width: none" in mobile
     assert "flex: 1 1 100%" in mobile
+    # El footer-nav también desbordaba (7 enlaces en una fila sin wrap
+    # ensanchaban la página a 873 px a 390 px de viewport).
+    assert ".footer-nav {" in mobile
+    assert "flex-wrap: wrap" in mobile
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---
