@@ -644,3 +644,38 @@ referido donde exista. Nunca regalar tráfico.
 - Commits cec85f8 (sitio) + 0893b66 (tests); 246 tests en verde (11 nuevos,
   incl. el guardián de que AfterQuery/OneForma/DataAnnotation nunca
   muestren típica); 128 páginas, sitemap 123 URLs (sin cambios de conteo).
+
+## 3 dic 2026 ~17:05 — Ficha de aplicación por rol (T-PROC, plan de competencia)
+- Cada ficha de rol (/empleos/<slug>/ y /en/jobs/<slug>/) lleva la sección
+  "Pasos para postularte" / "Steps to apply", justo después del botón de
+  aplicar: pasos ordenados + advertencias, y nota honesta de que los pasos
+  son de la plataforma y pueden cambiar (confirmar en la publicación
+  original).
+- Proceso documentado en 8 plataformas (campos apply_steps /
+  apply_steps_en / apply_warnings / apply_warnings_en en platforms.json,
+  con schema + validación ES/EN): Mercor (6 pasos: cuenta Google con enlace
+  mágico, perfil + CV, un clic, entrevista IA/evaluación/ID, contrato +
+  fiscal + background check, cobro semanal; avisos: contesta en ~4 semanas,
+  bloqueo de VPN/proxy/iCloud Private Relay desde julio 2026, checklist por
+  rol), micro1 (práctica gratuita con Zara antes de la oficial; sin política
+  pública de repetición), AnyoneAI (formulario Ashby sin cuenta; tarifa
+  dentro del rango publicado $30–60 USD/hora, del catálogo; técnica en
+  inglés), Outlier (screenings + ID, onboarding 30–90 min, onboarding de
+  proyecto no pagado, cobro martes), Alignerr (Persona, Zara en vivo con
+  cámara desde laptop, assessment, calibración), Terac (SMS obligatorio,
+  LinkedIn, Stripe Identity), DataAnnotation (Starter Assessment de un solo
+  intento; requisitos por track) y RemoExperts (examen de entrada de un solo
+  intento; título universitario).
+- Sin proceso documentado no se inventa nada: TELUS (2 roles) muestra el
+  aviso honesto "no publica un paso a paso en esta ficha: revisa la
+  publicación original". Las demás plataformas sin roles quedan igual hasta
+  que aparezca un rol suyo.
+- Diseño: el proceso es por plataforma (no por rol), para no duplicar el
+  mismo proceso 7 veces en Mercor; la sección se titula "Pasos para
+  postularte" porque la plantilla ya tiene un bloque "Cómo aplicar" con el
+  botón. Reutiliza la clase .detail-related del bloque "Qué esperar en la
+  prueba"; no se tocó la Academia, las estadísticas de paga ni el header.
+- Commits 81741dd (datos) + efa35eb (sitio) + 0578319 (tests); 252 tests en
+  verde (6 nuevos: sección en los 13 roles ES+EN, aviso honesto TELUS,
+  validación de pasos/avisos ES/EN); 128 páginas, sitemap 123 URLs (sin
+  cambios de conteo).
