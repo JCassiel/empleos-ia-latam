@@ -1153,6 +1153,28 @@ def render_post_markdown(md_text: str) -> str:
     return markdown.markdown(md_text, extensions=["tables"])
 
 
+def load_country_extra(slug: str) -> str:
+    """Contenido profundo opcional de una página de país (T-MX).
+
+    Si existe `data/countries/<slug>.md` se renderiza a HTML y se envuelve
+    en una sección con id `que-esperar`; si no existe, devuelve "" y la
+    página de país se construye igual que antes (roles + plataformas).
+    El contenido es solo Markdown de datos: nunca lleva cifras de paga
+    (esas salen de roles.json/platforms.json).
+    """
+    extra_path = DATA_DIR / "countries" / f"{slug}.md"
+    if not extra_path.exists():
+        return ""
+    body_html = render_post_markdown(extra_path.read_text(encoding="utf-8"))
+    return (
+        '<section class="section" id="que-esperar">\n'
+        '<div class="container">\n'
+        f"{body_html}\n"
+        "</div>\n"
+        "</section>"
+    )
+
+
 def validate_post_file(
     frontmatter: dict[str, Any],
     body: str,
@@ -3571,22 +3593,34 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             )
         else:
             platforms_html = ""
+        extra_html = load_country_extra(cslug)
         pais_content = render_template(
             pais_tpl,
             {
                 "country_name": country_name,
                 "count_label": count_label,
+                "extra_html": extra_html,
                 "roles_html": c_roles_html,
                 "platforms_html": platforms_html,
             },
         )
+        if extra_html:
+            meta_description = (
+                f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}: "
+                "cómo te pagan, impuestos (SAT/RESICO) y qué español piden."
+            )
+        elif c_roles:
+            meta_description = (
+                f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}."
+            )
+        else:
+            meta_description = (
+                f"Trabajos de entrenamiento de IA en {country_name}: "
+                "aún sin roles con elegibilidad verificada."
+            )
         pages[f"{cslug}/index.html"] = render_page(
             page_title=f"Trabajos de entrenamiento de IA en {country_name} — {site['site_name']}",
-            meta_description=(
-                f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}."
-                if c_roles else
-                f"Trabajos de entrenamiento de IA en {country_name}: aún sin roles con elegibilidad verificada."
-            ),
+            meta_description=meta_description,
             canonical_path=f"/{cslug}/",
             content_html=pais_content,
             active_nav="",
@@ -3605,8 +3639,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f"{c_count} roles verificados" if c_count > 1 else
             "Próximamente — aún sin roles verificados"
         )
+        extra_link = (
+            f' — <a href="/{slug}/#que-esperar">Qué esperar trabajando desde {html.escape(name)}</a>'
+            if (DATA_DIR / "countries" / f"{slug}.md").exists() else ""
+        )
         countries_items.append(
-            f'<li><a href="/{slug}/">{html.escape(name)}</a> — {status}</li>'
+            f'<li><a href="/{slug}/">{html.escape(name)}</a> — {status}{extra_link}</li>'
         )
     countries_html = "<ul>\n" + "\n".join(countries_items) + "\n</ul>"
     paises_content = render_template(paises_tpl, {"countries_html": countries_html})
