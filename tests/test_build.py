@@ -1003,7 +1003,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 128  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /academia/ (1 + 6 módulos) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 40) + 404.html (fuera del sitemap)
+    assert len(html_files) == 129  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 24 guías) + /academia/ (1 + 6 módulos) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 40) + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1044,7 +1044,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 123  # 128 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 40 /en/ sí entran
+    assert sitemap.count("<url>") == 124  # 129 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 40 /en/ sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1990,6 +1990,57 @@ def test_filtro_paga_minima_nodo(tmp_path):
     assert run.returncode == 0, run.stdout + run.stderr
     assert "Paga mínima OK" in run.stdout
     assert "Counts: 10=13 15=11 20=11 30=10 40=8" in run.stdout
+
+
+def test_filtro_sin_experiencia_en_empleos(tmp_path):
+    # T-NOEXP 3 dic 2026: grupo "Sin experiencia" visible en /empleos/ y
+    # /en/jobs/, con la nota honesta que avisa que solo aparecen los roles
+    # documentados como que no piden título ni experiencia previa.
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    assert 'data-filter="sin_experiencia"' in page
+    assert "<legend>Sin experiencia</legend>" in page
+    assert "Solo sin experiencia" in page
+    assert 'id="noexp-note"' in page
+    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
+    assert 'data-filter="sin_experiencia"' in en_page
+    assert "<legend>No experience</legend>" in en_page
+    assert "No experience only" in en_page
+    assert 'id="noexp-note"' in en_page
+    # El JS registra el campo en filterFields y la nota existe en ambos idiomas.
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert 'sin_experiencia: "sinExperiencia"' in js
+    assert "noexpNote:" in js
+    assert "no documentan sus requisitos" in js
+    assert "do not document their requirements" in js
+    assert "noexp-note" in js
+    # La nota enlaza la guía (en español en ambos idiomas, como las demás guías).
+    assert "/guias/como-postularse-sin-experiencia/" in js
+    # Las tarjetas llevan el dato: 5 verdaderos (los del Nivel 1 de la guía
+    # de niveles) y 8 falsos; el de grabación de voz de micro1 es sencillo
+    # pero sus requisitos no están documentados, así que queda fuera.
+    assert page.count('data-sin-experiencia="true"') == 5
+    assert page.count('data-sin-experiencia="false"') == 8
+    roles = load("roles.json")
+    assert [r["id"] for r in roles if r.get("sin_experiencia")] == [
+        "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+        "android-ai-evaluator-spanish-mexico-outlier",
+        "mexican-spanish-linguistic-expert-mercor",
+        "generalist-for-queries-testing-vision-mercor",
+        "spanish-linguistic-expert-mercor",
+    ]
+    audio = next(r for r in roles if r["id"] == "spanish-audio-recording-expert-mexico-micro1")
+    assert not audio.get("sin_experiencia")
+    # El esquema acepta el campo booleano y rechaza un valor no booleano.
+    assert B.validate_jsonschema(roles, REPO / "data/schemas/roles.schema.json", "roles.json") == []
+    bad = [dict(roles[0], sin_experiencia="sí")]
+    assert B.validate_jsonschema(bad, REPO / "data/schemas/roles.schema.json", "roles.json") != []
+    # La guía existe, es válida y su imagen también.
+    guide = (out / "guias" / "como-postularse-sin-experiencia.html").read_text(encoding="utf-8")
+    assert "Cómo postularse sin experiencia" in guide
+    assert "Mexican Spanish Linguistic Expert" in guide
+    assert "no está en el filtro" in guide
 
 
 def test_badge_filtros_contraste():

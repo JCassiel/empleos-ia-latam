@@ -102,6 +102,7 @@ def test_load_posts_reales():
         "comparativa-roles-sencillos-outlier-dataannotation-telus",
         "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio",
         "comparativa-mercor-micro1-alignerr-espanol",
+        "como-postularse-sin-experiencia",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -358,6 +359,6 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "23 guías" in out
+    assert "24 guías" in out
     assert "borrador" not in out
 
