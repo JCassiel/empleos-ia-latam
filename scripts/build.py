@@ -2619,6 +2619,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "site_name": site["site_name"],
                 "brand_href": "/en/" if lang == "en" else "/",
                 "nav_aria_label": "Main navigation" if lang == "en" else "Navegación principal",
+                "theme_toggle_aria": "Switch theme" if lang == "en" else "Cambiar tema",
+                "theme_toggle_label": "Theme" if lang == "en" else "Tema",
                 **{f"nav_{key}_href": path for key, path, _ in nav_items},
                 **{f"nav_{key}_label": label for key, _, label in nav_items},
                 **{f"{key}_current": (

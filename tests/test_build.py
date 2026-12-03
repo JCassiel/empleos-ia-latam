@@ -2,6 +2,7 @@
 
 import copy
 import json
+import re
 from datetime import date as _date
 from datetime import timedelta as _timedelta
 from pathlib import Path
@@ -1410,6 +1411,74 @@ def test_badge_filtros_contraste():
     block = css.split(".filters-count {", 1)[1].split("}", 1)[0]
     assert "background: var(--ink)" in block
     assert "color: var(--bg)" in block
+
+
+def _theme_tokens(css, selector):
+    block = css.split(selector, 1)[1].split("}", 1)[0]
+    return dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})", block))
+
+
+def _luminance(hex_color):
+    rgb = [int(hex_color[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def _contrast(fg, bg):
+    lo, hi = sorted((_luminance(fg), _luminance(bg)))
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def test_tema_claro_y_oscuro_contraste_aa():
+    # Tema claro/oscuro 3 dic 2026: ningún texto principal por debajo
+    # de WCAG AA (4.5:1) en ningún tema, sobre fondo ni sobre superficie.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    dark = _theme_tokens(css, ":root {")
+    # El claro hereda de :root lo que no redefine (lima y coral de marca).
+    light = {**dark, **_theme_tokens(css, 'html[data-theme="light"] {')}
+    # Misma identidad: la lima y el coral de marca no cambian; solo se
+    # invierte el contraste (el fondo claro ES la crema del oscuro).
+    assert dark["lime"] == light["lime"] == "#c8f542"
+    assert dark["coral"] == light["coral"] == "#ff5c38"
+    assert light["bg"] == dark["ink"] == "#f2efe6"
+    assert light["ink"] == dark["bg"] == "#0e1513"
+    for name, tokens in (("oscuro", dark), ("claro", light)):
+        for fg_key in ("ink", "ink-soft", "ink-mute", "lime-text", "coral-text"):
+            for bg_key in ("bg", "surface"):
+                ratio = _contrast(tokens[fg_key], tokens[bg_key])
+                assert ratio >= 4.5, f"{name}: {fg_key} sobre {bg_key} = {ratio:.2f}"
+        # Texto sobre lima (marca, chips activos, Aplicar y su hover).
+        assert _contrast(tokens["on-lime"], tokens["lime"]) >= 4.5, name
+        assert _contrast(tokens["on-lime"], "#aed61f") >= 4.5, name
+
+
+def test_tema_toggle_y_persistencia(tmp_path):
+    # Toggle en el header (ES y EN), script inline anti-FOUC en base.html
+    # (elección guardada > hora del día, ?tema= solo previsualiza) y
+    # persistencia en localStorage desde main.js.
+    base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert "trabajaia:tema" in base
+    assert 'setAttribute("data-theme"' in base
+    assert "getHours()" in base
+    assert 'tema' in base and '"claro"' in base and '"oscuro"' in base
+    header = (REPO / "src" / "templates" / "partials" / "header.html").read_text(encoding="utf-8")
+    assert 'id="theme-toggle"' in header
+    assert 'class="btn btn--ghost theme-toggle"' in header
+    assert 'aria-label="{{ theme_toggle_aria }}"' in header
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert 'localStorage.getItem' in js or 'localStorage.setItem' in js
+    assert 'localStorage.setItem(THEME_KEY, theme)' in js
+    assert "themeToLight" in js and "themeToDark" in js
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    assert 'id="theme-toggle"' in page
+    assert "Cambiar tema" in page
+    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
+    assert 'id="theme-toggle"' in en_page
+    assert "Switch theme" in en_page
+    # El script inline va antes de la hoja de estilos (si no, hay flash).
+    assert base.index("trabajaia:tema") < base.index('rel="stylesheet"')
 
 
 def test_nav_movil_no_desborda():

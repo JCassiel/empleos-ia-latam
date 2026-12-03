@@ -37,7 +37,9 @@
       calcRolesFrom: min => "Ver roles desde $" + min + "/hora →",
       calcRolesAll: "Ver todos los roles →",
       glossaryCounter: (count, total) => "Mostrando " + count + " de " + total + " términos",
-      newsletterUnavailable: "Las alertas aún no están disponibles. Tu correo no se guardó."
+      newsletterUnavailable: "Las alertas aún no están disponibles. Tu correo no se guardó.",
+      themeToLight: "Cambiar a tema claro",
+      themeToDark: "Cambiar a tema oscuro"
     },
     en: {
       areaLabels: { espanol: "Spanish", finanzas: "Finance and accounting", datos: "Data and evaluation" },
@@ -68,7 +70,9 @@
       calcRolesFrom: min => "See roles from $" + min + "/hr →",
       calcRolesAll: "See all roles →",
       glossaryCounter: (count, total) => "Showing " + count + " of " + total + " terms",
-      newsletterUnavailable: "Alerts aren't available yet. Your email wasn't saved."
+      newsletterUnavailable: "Alerts aren't available yet. Your email wasn't saved.",
+      themeToLight: "Switch to light theme",
+      themeToDark: "Switch to dark theme"
     }
   };
   const T = STR[LANG];
@@ -299,6 +303,44 @@
     const topStr = match[2] || match[1];
     const value = Number(topStr.replace(/,/g, ""));
     return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
+  // Tema claro/oscuro (3 dic 2026): el script inline de base.html ya
+  // fijó data-theme antes de pintar (guardado > hora del día, con
+  // ?tema=claro|oscuro solo para esa carga). Aquí solo se cablea el
+  // toggle del header y se persiste la elección manual, que manda
+  // siempre sobre la hora del día.
+  const THEME_KEY = "trabajaia:tema";
+  const THEME_META = { claro: "#f2efe6", oscuro: "#0e1513" };
+  function initTheme() {
+    const toggle = document.querySelector("#theme-toggle");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    function currentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "light" ? "claro" : "oscuro";
+    }
+    function applyTheme(theme, save) {
+      document.documentElement.setAttribute("data-theme", theme === "claro" ? "light" : "dark");
+      if (meta) meta.setAttribute("content", THEME_META[theme]);
+      if (toggle) {
+        const toLight = theme === "oscuro";
+        toggle.setAttribute("aria-label", toLight ? T.themeToLight : T.themeToDark);
+        const icon = toggle.querySelector(".theme-toggle-icon");
+        if (icon) icon.textContent = toLight ? "☀" : "☾";
+      }
+      if (save) {
+        try {
+          localStorage.setItem(THEME_KEY, theme);
+        } catch (_) {
+          // Almacenamiento no disponible: el tema solo dura esta carga.
+        }
+      }
+    }
+    if (toggle) {
+      toggle.addEventListener("click", () => {
+        applyTheme(currentTheme() === "claro" ? "oscuro" : "claro", true);
+      });
+    }
+    applyTheme(currentTheme(), false);
   }
 
   function initLocalCurrency() {
@@ -908,6 +950,7 @@
     render();
   }
 
+  initTheme();
   initLocalCurrency();
   initGlossary();
 

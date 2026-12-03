@@ -4,6 +4,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="theme-color" content="#0e1513">
+  <!-- Tema claro/oscuro (3 dic 2026): se fija ANTES de la hoja de estilos
+       para no pintar un flash del tema contrario. La elección guardada
+       manda; sin ella, claro de 07:00 a 19:00 y oscuro el resto.
+       ?tema=claro|oscuro solo previsualiza esa carga, no se guarda. -->
+  <script>
+    (function () {
+      try {
+        var param = new URLSearchParams(location.search).get("tema");
+        var saved = localStorage.getItem("trabajaia:tema");
+        var theme = (param === "claro" || param === "oscuro") ? param
+          : (saved === "claro" || saved === "oscuro") ? saved
+          : (function () { var h = new Date().getHours(); return (h >= 7 && h < 19) ? "claro" : "oscuro"; })();
+        document.documentElement.setAttribute("data-theme", theme === "claro" ? "light" : "dark");
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "claro" ? "#f2efe6" : "#0e1513");
+      } catch (e) { /* Sin almacenamiento: queda el oscuro por defecto. */ }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

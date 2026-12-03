@@ -15,14 +15,42 @@
   --line-soft: rgba(242, 239, 230, 0.08);
   --lime: #c8f542;
   --lime-tint: rgba(200, 245, 66, 0.12);
+  /* Texto en lima/coral: en oscuro son la lima y el coral de marca; en
+     claro, versiones oscurecidas con contraste AA (ver tests). Los
+     rellenos y bordes decorativos siguen usando --lime/--coral. */
+  --lime-text: #c8f542;
+  --coral-text: #ff5c38;
+  /* Texto sobre fondo lima (marca, chips activos, botones Aplicar):
+     oscuro fijo en ambos temas. */
+  --on-lime: #0e1513;
   --coral: #ff5c38;
   --coral-tint: rgba(255, 92, 56, 0.12);
   --ink-tint: rgba(242, 239, 230, 0.12);
+  color-scheme: dark;
   --radius: 8px;
   --radius-sm: 6px;
   --section-space: clamp(2.5rem, 5vw, 4rem);
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Tema claro (3 dic 2026): misma identidad y mismos colores de marca,
+   solo se invierte el contraste. Un solo sistema de tokens: el oscuro
+   de :root sigue siendo el tema por defecto; el claro vive aquí. */
+html[data-theme="light"] {
+  --bg: #f2efe6;
+  --surface: #fffdf6;
+  --ink: #0e1513;
+  --ink-soft: #33413a;
+  --ink-mute: #55655d;
+  --line: rgba(14, 21, 19, 0.16);
+  --line-soft: rgba(14, 21, 19, 0.08);
+  --lime-text: #4a6800;
+  --lime-tint: rgba(74, 104, 0, 0.12);
+  --coral-text: #b3271e;
+  --coral-tint: rgba(179, 39, 30, 0.10);
+  --ink-tint: rgba(14, 21, 19, 0.10);
+  color-scheme: light;
 }
 
 *,
@@ -56,7 +84,7 @@ a {
 }
 
 a:hover {
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 a:focus-visible,
@@ -64,7 +92,7 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 summary:focus-visible {
-  outline: 2px solid var(--lime);
+  outline: 2px solid var(--lime-text);
   outline-offset: 2px;
 }
 
@@ -132,7 +160,7 @@ summary:focus-visible {
   height: 30px;
   border-radius: var(--radius-sm);
   background-color: var(--lime);
-  color: var(--surface);
+  color: var(--on-lime);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -159,6 +187,21 @@ summary:focus-visible {
   border-bottom-color: var(--lime);
 }
 
+/* Toggle de tema claro/oscuro (3 dic 2026): pequeño, en el header,
+   a la derecha del nav en escritorio; en móvil sube a la fila de la
+   marca (el nav ocupa su propia fila con scroll). */
+.theme-toggle {
+  margin-left: auto;
+  flex-shrink: 0;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+}
+
+.theme-toggle-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
 /* Héroe: cabecera del recibo, sin imagen. El dato es el héroe. */
 .hero {
   /* El héroe se funde con el fondo de página (--bg): la banda es el
@@ -181,7 +224,7 @@ summary:focus-visible {
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .hero-title {
@@ -233,7 +276,7 @@ summary:focus-visible {
 }
 
 .stat-value--pay {
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .stat-label {
@@ -281,7 +324,7 @@ summary:focus-visible {
 }
 
 .breadcrumb a:hover {
-  color: var(--lime);
+  color: var(--lime-text);
   text-decoration: underline;
 }
 
@@ -325,7 +368,7 @@ summary:focus-visible {
   font-family: var(--font-mono);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .section-note {
@@ -388,7 +431,7 @@ summary:focus-visible {
   height: 2.3rem;
   border-radius: 50%;
   background: var(--lime);
-  color: var(--surface);
+  color: var(--on-lime);
   font-family: var(--font-mono);
   font-weight: 700;
 }
@@ -451,7 +494,7 @@ summary:focus-visible {
 .chip[aria-pressed="true"] {
   background-color: var(--lime);
   border-color: var(--lime);
-  color: var(--surface);
+  color: var(--on-lime);
   font-weight: 700;
 }
 
@@ -692,7 +735,7 @@ input[type="search"] {
 }
 
 .platform-group-title h3 a:hover {
-  color: var(--lime);
+  color: var(--lime-text);
   text-decoration: underline;
 }
 
@@ -713,7 +756,7 @@ input[type="search"] {
 }
 
 .track-btn[aria-pressed="true"] {
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .link-subtle {
@@ -724,7 +767,7 @@ input[type="search"] {
 }
 
 .link-subtle:hover {
-  color: var(--lime);
+  color: var(--lime-text);
   text-decoration: underline;
 }
 
@@ -800,7 +843,7 @@ input[type="search"] {
 
 .card-platform-link:hover .card-platform,
 .card-platform-link:hover .card-title {
-  color: var(--lime);
+  color: var(--lime-text);
   text-decoration: underline;
 }
 
@@ -820,7 +863,7 @@ input[type="search"] {
   align-items: center;
   justify-content: center;
   background-color: var(--lime);
-  color: var(--surface);
+  color: var(--on-lime);
   border-color: var(--ink);
   font-family: var(--font-mono);
   font-weight: 700;
@@ -867,7 +910,7 @@ input[type="search"] {
 }
 
 .role-pay--known {
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .role-pay--unknown {
@@ -988,13 +1031,13 @@ input[type="search"] {
 }
 
 .tag a:hover {
-  color: var(--lime);
+  color: var(--lime-text);
   text-decoration: underline;
 }
 
 .tag--entry {
   background-color: var(--lime-tint);
-  color: var(--lime);
+  color: var(--lime-text);
   font-weight: 600;
 }
 
@@ -1010,7 +1053,7 @@ input[type="search"] {
 
 .badge--sencilla {
   background-color: var(--lime-tint);
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .badge--media {
@@ -1020,7 +1063,7 @@ input[type="search"] {
 
 .badge--alta {
   background-color: var(--coral-tint);
-  color: var(--coral);
+  color: var(--coral-text);
 }
 
 .card-summary,
@@ -1036,7 +1079,7 @@ input[type="search"] {
   font-family: var(--font-mono);
   font-size: 1.08rem;
   font-weight: 700;
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .platform-notes {
@@ -1087,7 +1130,7 @@ input[type="search"] {
 }
 
 .role-verified {
-  color: var(--lime);
+  color: var(--lime-text);
   font-weight: 700;
 }
 
@@ -1098,7 +1141,7 @@ input[type="search"] {
 .role-stale {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
-  color: var(--coral);
+  color: var(--coral-text);
   font-weight: 600;
 }
 
@@ -1116,7 +1159,7 @@ input[type="search"] {
 }
 
 .ledger-total strong {
-  color: var(--lime);
+  color: var(--lime-text);
   font-weight: 700;
 }
 
@@ -1155,7 +1198,7 @@ input[type="search"] {
   font-family: var(--font-mono);
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--lime);
+  color: var(--lime-text);
 }
 
 .platform-detail-actions {
@@ -1295,12 +1338,12 @@ input[type="search"] {
 
 .btn--accent {
   background-color: var(--lime);
-  color: var(--surface);
+  color: var(--on-lime);
 }
 
 .btn--accent:hover {
   background-color: #aed61f;
-  color: var(--surface);
+  color: var(--on-lime);
 }
 
 .btn--secondary {
@@ -1383,7 +1426,7 @@ input[type="search"] {
 
 .footer-nav a:hover,
 .site-footer a:hover {
-  color: var(--lime);
+  color: var(--lime-text);
   text-decoration: underline;
 }
 
@@ -1446,6 +1489,7 @@ input[type="search"] {
   .site-nav {
     gap: 0.75rem;
     flex: 1 1 100%;
+    order: 3;
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -1456,6 +1500,10 @@ input[type="search"] {
   .nav-link {
     white-space: nowrap;
     flex-shrink: 0;
+  }
+  /* El toggle sube a la fila de la marca; el nav queda en su fila. */
+  .theme-toggle {
+    order: 2;
   }
   /* El footer-nav también era una fila sin wrap: 7 enlaces ensanchaban
      la página a 873 px a 390 px de viewport. En móvil envuelve. */
