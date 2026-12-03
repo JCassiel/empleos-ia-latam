@@ -241,6 +241,27 @@ def test_build_pagina_guia_lleva_breadcrumb_jsonld_y_visible(tmp_path):
     assert 'href="/guias/"' in page
 
 
+def test_build_pagina_guia_actualizada_muestra_actualizado_el(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "guias" / "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.html").read_text(
+        encoding="utf-8"
+    )
+    assert "Actualizado el" in page
+    assert '<time datetime="2026-12-02">2 de diciembre de 2026</time>' in page
+    assert '"dateModified": "2026-12-02"' in page
+
+
+def test_build_pagina_guia_sin_actualizar_no_muestra_actualizado_el(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "guias" / "como-postular-a-mercor-desde-mexico.html").read_text(
+        encoding="utf-8"
+    )
+    assert "Actualizado el" not in page
+    assert '"dateModified"' not in page
+
+
 def test_render_post_card_con_imagen():
     tpl = (REPO / "src/templates/partials/post_card.html").read_text(encoding="utf-8")
     post = {

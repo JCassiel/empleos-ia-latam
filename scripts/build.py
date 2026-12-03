@@ -1289,6 +1289,8 @@ def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
             "@id": f"https://{domain}/guias/{post['slug']}",
         },
     }
+    if post.get("updated") and post["updated"] != post["date"]:
+        payload["dateModified"] = post["updated"]
     if post.get("image_url"):
         payload["image"] = f"https://{domain}{post['image_url']}"
     serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
@@ -3261,6 +3263,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f'width="{post["image_width"]}" height="{post["image_height"]}" decoding="async">'
                 f"{credit_html}</figure>"
             )
+        updated_html = ""
+        if post.get("updated") and post["updated"] != post["date"]:
+            updated_html = (
+                f' · Actualizado el <time datetime="{post["updated"]}">'
+                f"{format_date_es(post['updated'])}</time>"
+            )
         post_content = render_template(
             guia_tpl,
             {
@@ -3280,6 +3288,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "author": post["author"],
                 "date_iso": post["date"],
                 "date_label": post["date_label"],
+                "updated_html": updated_html,
                 "platform_html": platform_html,
                 "body_html": post["body_html"],
                 "image_html": image_html,
