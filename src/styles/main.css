@@ -506,7 +506,7 @@ button.chip {
   padding: 0 0.4rem;
   border-radius: var(--radius-sm);
   background: var(--ink);
-  color: var(--lime);
+  color: var(--bg);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;

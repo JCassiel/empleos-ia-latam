@@ -1402,6 +1402,16 @@ def test_build_empleos_tiene_filtros_colapsables(tmp_path):
     assert "filters-count" in js
 
 
+def test_badge_filtros_contraste():
+    # 3 dic 2026: el badge llevaba lima sobre crema (ilegible). Par
+    # invertido tinta/fondo: legible en oscuro y seguirá siéndolo en
+    # el tema claro (los tokens se invierten juntos).
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    block = css.split(".filters-count {", 1)[1].split("}", 1)[0]
+    assert "background: var(--ink)" in block
+    assert "color: var(--bg)" in block
+
+
 def test_nav_movil_no_desborda():
     # Mobile-first 3 dic 2026: a 390 px «Calculadora» quedaba fuera de
     # pantalla. En móvil el nav ocupa su fila y desliza horizontalmente
