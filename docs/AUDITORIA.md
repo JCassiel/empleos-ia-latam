@@ -679,3 +679,25 @@ referido donde exista. Nunca regalar tráfico.
   verde (6 nuevos: sección en los 13 roles ES+EN, aviso honesto TELUS,
   validación de pasos/avisos ES/EN); 128 páginas, sitemap 123 URLs (sin
   cambios de conteo).
+
+## 3 dic 2026 ~17:20 — Página México profunda (T-MX, plan de competencia)
+
+- Decisión: no se creó una segunda guía de cobros/impuestos — esa profundidad ya
+  existe en "Cómo te pagan desde México (PayPal, Wise y Stripe) e impuestos".
+  T-MX profundiza /mexico/ como el equivalente en español de
+  aitrainer.work/jobs/mexico: sección "Qué esperar trabajando desde México"
+  (cómo te pagan, impuestos en resumen, español mexicano, FAQ propia) con
+  enlace a la guía para el detalle.
+- Contenido en data/countries/mexico.md, renderizado por load_country_extra()
+  (vacío si no hay archivo: los demás países no cambian). Tabla de cobro solo
+  con medios/frecuencias documentadas: Mercor (Stripe, semanal), Outlier
+  (PayPal/Airtm/ACH, semanal cada martes — FAQ oficial outlier.ai/faq),
+  Babel Audio (solo PayPal), Prolific (Dots, semanal). Aviso fiscal explícito:
+  "información general, no asesoría fiscal; consulta a un contador". Sin
+  cifras de paga en el contenido (test que prohíbe "$" en el archivo).
+- La guía de cobros ahora enlaza a /mexico/ y lleva updated 2026-12-03; /paises/
+  enlaza a /mexico/#que-esperar. Meta descripción de México enriquecida
+  (SAT/RESICO, ≤160). Sin JSON-LD FAQ en v1 (seguimiento).
+- Commits a558d2e (datos) + d518ea3 (sitio) + d1b2400 (fix enlace) + a338123
+  (tests); 255 tests en verde (3 nuevos); 128 páginas, sitemap 123 URLs (sin
+  cambios de conteo).
