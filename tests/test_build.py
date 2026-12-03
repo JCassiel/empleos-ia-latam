@@ -932,7 +932,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 121  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 40) + 404.html (fuera del sitemap)
+    assert len(html_files) == 128  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /academia/ (1 + 6 módulos) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 40) + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -973,7 +973,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 116  # 121 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 40 /en/ sí entran
+    assert sitemap.count("<url>") == 123  # 128 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 40 /en/ sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1321,6 +1321,128 @@ def test_build_novedades_y_feed(tmp_path):
     assert "/novedades/" in sitemap
 
 
+def test_academia_indice_y_seis_modulos(tmp_path):
+    """Academia v1 (3 dic 2026): índice /academia/ + 6 módulos, cada uno
+    con dificultad y tiempo estimado; enlazada desde el menú, el pie y la home."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    index = (out / "academia" / "index.html").read_text(encoding="utf-8")
+    assert "<title>Academia: prepárate para los assessments — TrabajaIA</title>" in index
+    assert "6 módulos publicados" in index
+    slugs = [
+        "como-leer-una-rubrica-de-evaluacion",
+        "como-pasar-un-assessment-de-entrenamiento-de-ia",
+        "que-es-un-golden-response-y-como-escribirlo",
+        "python-basico-para-evaluar-codigo",
+        "revision-de-codigo-que-miran-los-evaluadores",
+        "errores-comunes-al-postularse",
+    ]
+    for slug in slugs:
+        assert f'href="/academia/{slug}"' in index
+        page = (out / "academia" / f"{slug}.html").read_text(encoding="utf-8")
+        assert 'href="/academia/"' in page  # breadcrumb + pie del módulo
+        assert "min de lectura" in page
+        assert 'class="badge badge--' in page
+        assert "Más módulos de la Academia" in page
+        assert "Compartir:" in page
+    # Orden pedagógico en el índice: rúbrica, assessment, golden,
+    # Python, revisión de código, errores.
+    posiciones = [index.index(f'href="/academia/{s}"') for s in slugs]
+    assert posiciones == sorted(posiciones)
+    # En el sitemap: índice + 6 módulos.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/academia/" in sitemap
+    for slug in slugs:
+        assert f"/academia/{slug}" in sitemap
+    # Enlazada desde la home, el menú y el pie.
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/academia/"' in home
+    assert "Ir a la Academia" in home
+    home_header = home.split("<header", 1)[1].split("</header>", 1)[0]
+    assert 'href="/academia/"' in home_header
+    assert 'href="/academia/"' in home.split("<footer", 1)[1]
+
+
+def test_load_modules_rechaza_dificultad_tiempo_y_orden(tmp_path):
+    """El loader de la Academia rechaza dificultad inválida, tiempo
+    ausente y orden duplicado; un módulo válido pasa."""
+    import textwrap
+
+    base = textwrap.dedent('''\
+        ---
+        title: "Módulo de prueba"
+        slug: "{slug}"
+        description: "Descripción corta."
+        date: 2026-12-03
+        author: Cassiel
+        platform: null
+        tags: ["prueba"]
+        dificultad: {dificultad}
+        tiempo_min: {tiempo}
+        orden: {orden}
+        ---
+
+        Cuerpo del módulo.
+        ''')
+    d = tmp_path / "academia"
+    d.mkdir()
+    (d / "modulo-bueno.md").write_text(
+        base.format(slug="modulo-bueno", dificultad="media", tiempo="5", orden="1"),
+        encoding="utf-8",
+    )
+    modules, errors = B.load_modules(d, set())
+    assert errors == []
+    assert [m["slug"] for m in modules] == ["modulo-bueno"]
+    assert modules[0]["tiempo_min"] == 5
+    assert modules[0]["orden"] == 1
+    (d / "modulo-malo.md").write_text(
+        base.format(slug="modulo-malo", dificultad="difícil", tiempo="0", orden="1"),
+        encoding="utf-8",
+    )
+    _, errors = B.load_modules(d, set())
+    assert any("dificultad" in e for e in errors)
+    assert any("tiempo_min" in e for e in errors)
+    assert any("orden" in e for e in errors)
+
+
+def test_academia_cifras_de_paga_salen_del_catalogo():
+    """Regla dura: ninguna cifra de paga inventada en la Academia.
+    Cada cantidad con $ (incluidos los extremos de un rango $A–B) tiene
+    que aparecer en la paga de algún rol o en el rango de alguna plataforma."""
+    import re
+
+    def pay_numbers(text):
+        nums = set(re.findall(r"\$([\d,]+)", text))
+        nums |= set(re.findall(r"–\s*\$?([\d,]+)", text))
+        return nums
+
+    roles = load("roles.json")
+    platforms = load("platforms.json")
+    catalogo = set()
+    for r in roles:
+        catalogo |= pay_numbers(r.get("pay", ""))
+    for p in platforms:
+        catalogo |= pay_numbers(p.get("pay_range", ""))
+    assert catalogo, "el catálogo no tiene cifras de paga"
+    for path in sorted((REPO / "data" / "academia").glob("*.md")):
+        body = path.read_text(encoding="utf-8").split("---", 2)[2]
+        fuera = pay_numbers(body) - catalogo
+        assert fuera == set(), f"{path.name}: cifras fuera del catálogo: {sorted(fuera)}"
+
+
+def test_academia_modulos_enlazan_al_catalogo():
+    """Cada módulo enlaza al menos a un rol, plataforma o guía real
+    (nada de módulos huérfanos): el test global de enlaces rotos ya
+    verifica que esos enlaces resuelvan."""
+    for path in sorted((REPO / "data" / "academia").glob("*.md")):
+        body = path.read_text(encoding="utf-8")
+        assert (
+            "https://trabajaia.com/empleos/" in body
+            or "https://trabajaia.com/plataformas/" in body
+            or "https://trabajaia.com/guias/" in body
+        ), f"{path.name}: sin enlaces al catálogo"
+
+
 def test_build_paginas_por_pais(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
@@ -1530,11 +1652,11 @@ def test_header_movil_compacto(tmp_path):
     assert 'href="{{ nav_calculadora_href }}"' in header
     assert 'href="{{ nav_glosario_href }}"' in header
     assert 'href="{{ nav_novedades_href }}"' in header
-    # El panel contiene a Plataformas/Guías/Calculadora/Glosario/
-    # Novedades y la cápsula; Empleos está fuera de él.
+    # El panel contiene a Plataformas/Guías/Academia/Calculadora/
+    # Glosario/Novedades y la cápsula; Empleos está fuera de él.
     panel = header.split('id="menu-panel"', 1)[1]
     assert 'nav_empleos_href' not in panel
-    for key in ("plataformas", "guias", "calculadora", "glosario", "novedades"):
+    for key in ("plataformas", "guias", "academia", "calculadora", "glosario", "novedades"):
         assert f"nav_{key}_href" in panel
     # Cápsula de idioma: una en el header (escritorio) y una en el
     # panel (móvil); ambas enlazan a la misma página en el otro
