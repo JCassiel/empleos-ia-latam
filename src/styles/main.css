@@ -124,6 +124,8 @@ summary:focus-visible {
 
 /* Cabecera */
 .site-header {
+  /* position: relative ancla el panel del menú móvil (absolute). */
+  position: relative;
   background-color: var(--surface);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
@@ -132,9 +134,9 @@ summary:focus-visible {
 .header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 64px;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  padding-block: 0.625rem;
 }
 
 .brand {
@@ -146,6 +148,7 @@ summary:focus-visible {
   font-weight: 800;
   font-size: 1.05rem;
   letter-spacing: -0.01em;
+  flex-shrink: 0;
 }
 
 .brand:hover {
@@ -187,19 +190,332 @@ summary:focus-visible {
   border-bottom-color: var(--lime);
 }
 
-/* Toggle de tema claro/oscuro (3 dic 2026): pequeño, en el header,
-   a la derecha del nav en escritorio; en móvil sube a la fila de la
-   marca (el nav ocupa su propia fila con scroll). */
-.theme-toggle {
+/* Navegación principal en móvil: solo Empleos, en la misma fila que
+   la marca. Enlaces compactos, sin salto de línea. */
+.site-nav--primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+
+.site-nav--primary a {
+  font-size: 0.85rem;
+  padding: 8px 7px;
+  white-space: nowrap;
+}
+
+/* Acciones del header: cápsula de idioma + toggle de tema +
+   hamburguesa, a la derecha. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
   flex-shrink: 0;
+}
+
+/* Toggle de tema claro/oscuro (3 dic 2026): pequeño, en el header.
+   En móvil solo el icono (la etiqueta «Tema» vuelve en escritorio)
+   para que la fila quepa en 390 px. Selector .btn.theme-toggle:
+   .btn llega después en el archivo y con la misma especificidad
+   ganaría su padding. */
+.btn.theme-toggle {
+  flex-shrink: 0;
   gap: 0.4rem;
-  padding: 0.45rem 0.8rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.theme-toggle-label {
+  display: none;
 }
 
 .theme-toggle-icon {
   font-size: 1rem;
   line-height: 1;
+}
+
+/* Cápsula de idioma (3 dic 2026): píldora pequeña con el idioma
+   destino (EN en el sitio en español, ES en el inglés). Sin
+   border-radius 999px: El Radar usa radios pequeños. La del header
+   solo se ve en escritorio; la del panel solo en móvil. */
+.lang-capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.6rem;
+  background: transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lang-capsule:hover {
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+.lang-capsule--header {
+  display: none;
+}
+
+.site-nav--menu .lang-capsule {
+  align-self: flex-start;
+  margin: 2px 12px 8px;
+}
+
+/* Botón hamburguesa (móvil): tres líneas que se transforman en X
+   cuando el menú está abierto (aria-expanded="true").
+   Selector .btn.menu-toggle: .btn llega después en el archivo y con
+   la misma especificidad ganaría su padding. */
+.btn.menu-toggle {
+  flex-shrink: 0;
+  min-width: 36px;
+  height: 36px;
+  padding: 8px 9px;
+}
+
+.menu-toggle-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 18px;
+}
+
+.menu-toggle-lines span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Panel del menú (móvil): desplegable bajo el header, flotando sobre
+   el contenido (no empuja la página). Apertura con deslizamiento +
+   fundido; los enlaces entran escalonados. Cerrado queda invisible
+   y fuera del orden de tabulación (visibility). */
+.site-nav--menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease,
+    visibility 0s linear 0.32s;
+}
+
+.site-nav--menu.menu--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease,
+    visibility 0s;
+}
+
+.menu-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 1rem 12px;
+}
+
+.menu-panel-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  padding: 10px 12px 6px;
+}
+
+.site-nav--menu a {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.site-nav--menu a.nav-link {
+  padding: 0.7rem 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav--menu a.nav-link:last-child {
+  border-bottom: 0;
+}
+
+.site-nav--menu.menu--open a {
+  opacity: 1;
+  transform: none;
+}
+
+.site-nav--menu a:nth-of-type(1) { transition-delay: 0.03s; }
+.site-nav--menu a:nth-of-type(2) { transition-delay: 0.06s; }
+.site-nav--menu a:nth-of-type(3) { transition-delay: 0.09s; }
+.site-nav--menu a:nth-of-type(4) { transition-delay: 0.12s; }
+.site-nav--menu a:nth-of-type(5) { transition-delay: 0.15s; }
+.site-nav--menu a:nth-of-type(6) { transition-delay: 0.18s; }
+
+/* Sin JS el menú no debe dejar la navegación rota: la hamburguesa se
+   esconde y el panel queda como segunda fila de enlaces visibles. */
+@media (max-width: 767px) {
+  html:not(.js) .menu-toggle {
+    display: none;
+  }
+
+  html:not(.js) .site-nav--menu {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    grid-template-rows: none;
+    opacity: 1;
+    visibility: visible;
+    background: none;
+    border-bottom: 0;
+    box-shadow: none;
+    flex-basis: 100%;
+    transition: none;
+  }
+
+  html:not(.js) .menu-panel-inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 0;
+  }
+
+  html:not(.js) .menu-panel-kicker {
+    display: none;
+  }
+
+  html:not(.js) .site-nav--menu a {
+    opacity: 1;
+    transform: none;
+    border-bottom: 0;
+  }
+
+  html:not(.js) .site-nav--menu .lang-capsule {
+    margin: 0;
+  }
+}
+
+/* Escritorio (≥768 px): nav completo en fila, sin hamburguesa, y el
+   panel de menú pasa a ser enlaces en línea. En tablet (768–1023 px)
+   el menú baja a segunda fila por ancho (degradación planeada, sin
+   desborde); en ≥1024 px todo cabe en una sola fila y el toggle
+   queda en ella. */
+@media (min-width: 768px) {
+  .header-inner {
+    gap: 1rem;
+    padding-block: 0.75rem;
+    min-height: 64px;
+  }
+
+  .site-nav--primary {
+    flex: 0 1 auto;
+  }
+
+  .site-nav--primary a {
+    font-size: 0.95rem;
+    padding: 0.25rem 0;
+  }
+
+  .btn.theme-toggle {
+    padding: 0.45rem 0.8rem;
+  }
+
+  .theme-toggle-label {
+    display: inline;
+  }
+
+  .lang-capsule--header {
+    display: inline-flex;
+  }
+
+  .lang-capsule--menu {
+    display: none;
+  }
+
+  .btn.menu-toggle {
+    display: none;
+  }
+
+  .site-nav--menu {
+    position: static;
+    display: flex;
+    grid-template-rows: none;
+    opacity: 1;
+    visibility: visible;
+    background: none;
+    border-bottom: 0;
+    box-shadow: none;
+    transition: none;
+  }
+
+  .menu-panel-inner {
+    display: contents;
+  }
+
+  .menu-panel-kicker {
+    display: none;
+  }
+
+  .site-nav--menu a {
+    opacity: 1;
+    transform: none;
+    border-bottom: 0;
+    transition-delay: 0s;
+  }
+
+  .site-nav--menu a.nav-link {
+    padding: 0.25rem 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* En tablet el menú baja a segunda fila: la primera fila queda
+     marca + Empleos + cápsula + toggle, sin desborde. */
+  .site-nav--menu {
+    flex-basis: 100%;
+    order: 4;
+  }
 }
 
 /* Héroe: cabecera del recibo, sin imagen. El dato es el héroe. */
@@ -1477,34 +1793,9 @@ input[type="search"] {
 }
 
 @media (max-width: 38rem) {
-  .header-inner {
-    flex-wrap: wrap;
-    padding-block: 0.7rem;
-    gap: 0.45rem 1rem;
-  }
-  /* Mobile-first 3 dic 2026: a 390 px los 5 enlaces no caben en una
-     fila («Calculadora» quedaba fuera de pantalla). El nav ocupa su
-     propia fila y desliza horizontalmente con la scrollbar oculta,
-     en vez de desbordar; en escritorio no cambia nada. */
-  .site-nav {
-    gap: 0.75rem;
-    flex: 1 1 100%;
-    order: 3;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  .site-nav::-webkit-scrollbar {
-    display: none;
-  }
-  .nav-link {
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  /* El toggle sube a la fila de la marca; el nav queda en su fila. */
-  .theme-toggle {
-    order: 2;
-  }
+  /* Menú hamburguesa 3 dic 2026: el nav con scroll horizontal
+     desaparece — en móvil solo quedan marca + Empleos + toggle +
+     hamburguesa en una fila y el resto vive en el panel. */
   /* El footer-nav también era una fila sin wrap: 7 enlaces ensanchaban
      la página a 873 px a 390 px de viewport. En móvil envuelve. */
   .footer-nav {

@@ -124,8 +124,9 @@ MONETIZATION_NOTE = (
 
 # Navegación principal por idioma: (clave, ruta, etiqueta). Las guías
 # solo existen en español (Fase 2 pendiente): en /en/ enlazan a /guias/.
+# «Inicio» no va en el nav (3 dic 2026): la marca lleva al inicio.
+# Novedades no está en el nav principal: vive en el menú hamburguesa.
 NAV_ES = (
-    ("inicio", "/", "Inicio"),
     ("empleos", "/empleos/", "Empleos"),
     ("plataformas", "/plataformas/", "Plataformas"),
     ("guias", "/guias/", "Guías"),
@@ -133,7 +134,6 @@ NAV_ES = (
     ("glosario", "/glosario/", "Glosario"),
 )
 NAV_EN = (
-    ("inicio", "/en/", "Home"),
     ("empleos", "/en/jobs/", "Jobs"),
     ("plataformas", "/en/platforms/", "Platforms"),
     ("guias", "/guias/", "Guides"),
@@ -2617,9 +2617,24 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "site_name": site["site_name"],
                 "brand_href": "/en/" if lang == "en" else "/",
+                "brand_aria_label": "TrabajaIA — Home" if lang == "en" else "TrabajaIA — Inicio",
                 "nav_aria_label": "Main navigation" if lang == "en" else "Navegación principal",
+                "menu_aria_label": "More sections" if lang == "en" else "Más secciones",
+                "menu_kicker": "MORE FROM TRABAJAIA" if lang == "en" else "MÁS DE TRABAJAIA",
+                "menu_toggle_aria_open": "Open menu" if lang == "en" else "Abrir menú",
                 "theme_toggle_aria": "Switch theme" if lang == "en" else "Cambiar tema",
                 "theme_toggle_label": "Theme" if lang == "en" else "Tema",
+                # Cápsula de idioma (3 dic 2026): píldora pequeña con el
+                # idioma destino; en escritorio va junto al toggle de
+                # tema, en móvil dentro del menú. Sustituye al enlace
+                # directo «English»/«Español» del nav.
+                "lang_switch_url": lang_switch_url,
+                "lang_capsule_label": "ES" if lang == "en" else "EN",
+                "lang_capsule_aria": "Switch to Spanish" if lang == "en" else "Cambiar a English",
+                # Novedades no tiene versión /en/: en inglés enlaza a
+                # /novedades/ (mismo precedente que Guías → /guias/).
+                "nav_novedades_href": "/novedades/",
+                "nav_novedades_label": "News" if lang == "en" else "Novedades",
                 **{f"nav_{key}_href": path for key, path, _ in nav_items},
                 **{f"nav_{key}_label": label for key, _, label in nav_items},
                 **{f"{key}_current": (
@@ -2627,18 +2642,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     ' aria-current="location"' if active_nav == key else ""
                 ) for key, nav_path, _ in nav_items},
 
-                "nav_inicio_class": "nav-link is-active" if active_nav == "inicio" else "nav-link",
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
                 "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
 
                 "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
                 "nav_glosario_class": "nav-link is-active" if active_nav == "glosario" else "nav-link",
-
-                "lang_switch_html": (
-                    f'<a class="nav-link" href="{html.escape(lang_switch_url, quote=True)}">'
-                    f'{"Español" if lang == "en" else "English"}</a>'
-                ),
             },
         )
         return render_template(

@@ -1,22 +1,39 @@
 <!-- src/templates/partials/header.html -->
+<!-- Header móvil compacto con menú hamburguesa (3 dic 2026, como Gangaka):
+     en móvil una sola fila — marca (a inicio, sin enlace «Inicio»),
+     Empleos, cápsula de idioma en el panel, toggle de tema solo icono y
+     hamburguesa; Plataformas, Guías, Calculadora, Glosario y Novedades
+     viven en el panel. En escritorio el nav completo sigue visible,
+     sin hamburguesa, y la cápsula de idioma queda junto al toggle. -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="{{ brand_href }}">
+    <a class="brand" href="{{ brand_href }}" aria-label="{{ brand_aria_label }}">
       <span class="brand-mark" aria-hidden="true">IA</span>
       <span class="brand-name">{{ site_name }}</span>
     </a>
-    <nav class="site-nav" aria-label="{{ nav_aria_label }}">
-      <a class="{{ nav_inicio_class }}"{{{ inicio_current }}} href="{{ nav_inicio_href }}">{{ nav_inicio_label }}</a>
+    <nav class="site-nav site-nav--primary" aria-label="{{ nav_aria_label }}">
       <a class="{{ nav_empleos_class }}"{{{ empleos_current }}} href="{{ nav_empleos_href }}">{{ nav_empleos_label }}</a>
-      <a class="{{ nav_plataformas_class }}"{{{ plataformas_current }}} href="{{ nav_plataformas_href }}">{{ nav_plataformas_label }}</a>
-      <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="{{ nav_guias_href }}">{{ nav_guias_label }}</a>
-      <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="{{ nav_calculadora_href }}">{{ nav_calculadora_label }}</a>
-      <a class="{{ nav_glosario_class }}"{{{ glosario_current }}} href="{{ nav_glosario_href }}">{{ nav_glosario_label }}</a>
-      {{{ lang_switch_html }}}
     </nav>
-    <button type="button" class="btn btn--ghost theme-toggle" id="theme-toggle" aria-label="{{ theme_toggle_aria }}">
-      <span class="theme-toggle-icon" aria-hidden="true">◐</span>
-      <span class="theme-toggle-label">{{ theme_toggle_label }}</span>
-    </button>
+    <nav class="site-nav site-nav--menu" id="menu-panel" aria-label="{{ menu_aria_label }}">
+      <span class="menu-panel-inner">
+        <span class="menu-panel-kicker" aria-hidden="true">{{ menu_kicker }}</span>
+        <a class="lang-capsule lang-capsule--menu" href="{{ lang_switch_url }}" aria-label="{{ lang_capsule_aria }}">{{ lang_capsule_label }}</a>
+        <a class="{{ nav_plataformas_class }}"{{{ plataformas_current }}} href="{{ nav_plataformas_href }}">{{ nav_plataformas_label }}</a>
+        <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="{{ nav_guias_href }}">{{ nav_guias_label }}</a>
+        <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="{{ nav_calculadora_href }}">{{ nav_calculadora_label }}</a>
+        <a class="{{ nav_glosario_class }}"{{{ glosario_current }}} href="{{ nav_glosario_href }}">{{ nav_glosario_label }}</a>
+        <a class="nav-link" href="{{ nav_novedades_href }}">{{ nav_novedades_label }}</a>
+      </span>
+    </nav>
+    <div class="header-actions">
+      <a class="lang-capsule lang-capsule--header" href="{{ lang_switch_url }}" aria-label="{{ lang_capsule_aria }}">{{ lang_capsule_label }}</a>
+      <button type="button" class="btn btn--ghost theme-toggle" id="theme-toggle" aria-label="{{ theme_toggle_aria }}">
+        <span class="theme-toggle-icon" aria-hidden="true">◐</span>
+        <span class="theme-toggle-label">{{ theme_toggle_label }}</span>
+      </button>
+      <button type="button" class="btn btn--ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="{{ menu_toggle_aria_open }}">
+        <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
   </div>
 </header>

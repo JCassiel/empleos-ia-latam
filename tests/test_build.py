@@ -1481,19 +1481,151 @@ def test_tema_toggle_y_persistencia(tmp_path):
     assert base.index("trabajaia:tema") < base.index('rel="stylesheet"')
 
 
-def test_nav_movil_no_desborda():
-    # Mobile-first 3 dic 2026: a 390 px «Calculadora» quedaba fuera de
-    # pantalla. En móvil el nav ocupa su fila y desliza horizontalmente
-    # con la scrollbar oculta, sin tocar el escritorio.
+def test_nav_movil_menu_hamburguesa():
+    # Menú hamburguesa 3 dic 2026 (como Gangaka, captura de Cassiel
+    # 15:42): el nav con scroll horizontal desaparece. En móvil una
+    # sola fila — marca, Empleos, toggle y hamburguesa — y el resto
+    # vive en el panel. La cápsula de idioma va en el panel en móvil
+    # y junto al toggle en escritorio (nunca como enlace directo).
     css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    # El nav ya no desliza horizontalmente en móvil.
     mobile = css.split("@media (max-width: 38rem)", 1)[1].split("@media", 1)[0]
-    assert "overflow-x: auto" in mobile
-    assert "scrollbar-width: none" in mobile
-    assert "flex: 1 1 100%" in mobile
+    assert "overflow-x: auto" not in mobile
+    assert "scrollbar-width: none" not in mobile
     # El footer-nav también desbordaba (7 enlaces en una fila sin wrap
     # ensanchaban la página a 873 px a 390 px de viewport).
     assert ".footer-nav {" in mobile
     assert "flex-wrap: wrap" in mobile
+    # Panel del menú: existe y es flotante en móvil, en línea en
+    # escritorio, con segunda fila en tablet (768–1023 px).
+    assert ".site-nav--menu" in css
+    assert "grid-template-rows: 0fr" in css
+    assert "grid-template-rows: 1fr" in css
+    assert "@media (min-width: 768px) and (max-width: 1023px)" in css
+    assert "flex-basis: 100%" in css
+
+
+def test_header_movil_compacto(tmp_path):
+    """Header móvil compacto con menú hamburguesa (3 dic 2026, como
+    Gangaka): antes 103 px de alto a 390 px (marca + toggle en una
+    fila, nav con scroll en otra). Ahora una sola fila: marca (enlace
+    a inicio, sin botón «Inicio»), Empleos, toggle Tema solo icono y
+    hamburguesa; Plataformas, Guías, Calculadora, Glosario y Novedades
+    viven en el panel, con la cápsula de idioma en su fila superior.
+    En escritorio el nav completo sigue visible, sin hamburguesa, y la
+    cápsula queda junto al toggle."""
+    header = (REPO / "src" / "templates" / "partials" / "header.html").read_text(
+        encoding="utf-8")
+    # Sin botón «Inicio»: la marca lleva al inicio.
+    assert ">Inicio<" not in header
+    assert ">Home<" not in header
+    assert 'href="{{ brand_href }}"' in header
+    assert 'aria-label="{{ brand_aria_label }}"' in header
+    assert "nav_inicio_class" not in header
+    assert "nav_inicio_href" not in header
+    # Empleos fuera del menú; el resto dentro del panel.
+    assert 'href="{{ nav_empleos_href }}"' in header
+    assert 'href="{{ nav_plataformas_href }}"' in header
+    assert 'href="{{ nav_guias_href }}"' in header
+    assert 'href="{{ nav_calculadora_href }}"' in header
+    assert 'href="{{ nav_glosario_href }}"' in header
+    assert 'href="{{ nav_novedades_href }}"' in header
+    # El panel contiene a Plataformas/Guías/Calculadora/Glosario/
+    # Novedades y la cápsula; Empleos está fuera de él.
+    panel = header.split('id="menu-panel"', 1)[1]
+    assert 'nav_empleos_href' not in panel
+    for key in ("plataformas", "guias", "calculadora", "glosario", "novedades"):
+        assert f"nav_{key}_href" in panel
+    # Cápsula de idioma: una en el header (escritorio) y una en el
+    # panel (móvil); ambas enlazan a la misma página en el otro
+    # idioma. Nada de enlace directo «English»/«Español» en el nav.
+    assert "lang_switch_html" not in header
+    assert 'class="lang-capsule lang-capsule--header"' in header
+    assert 'class="lang-capsule lang-capsule--menu"' in header
+    assert header.count('href="{{ lang_switch_url }}"') == 2
+    assert 'aria-label="{{ lang_capsule_aria }}"' in header
+    assert "{{ lang_capsule_label }}" in header
+    # La cápsula es el primer enlace del panel (antes de Plataformas).
+    assert panel.index("lang-capsule--menu") < panel.index("nav_plataformas_href")
+    # Hamburguesa con su panel (aria).
+    assert 'id="menu-toggle"' in header
+    assert 'aria-expanded="false"' in header
+    assert 'aria-controls="menu-panel"' in header
+    assert 'aria-label="{{ menu_toggle_aria_open }}"' in header
+    assert 'id="menu-panel"' in header
+    assert 'class="menu-toggle-lines"' in header
+    assert 'class="btn btn--ghost theme-toggle"' in header
+    # Sin JS el menú no deja la navegación rota: la clase se pone en
+    # el script inline de base.html, antes de pintar.
+    base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
+    assert 'classList.add("js")' in base
+    # Lógica en main.js: máquina de estados + cierre por enlace,
+    # Escape y clic fuera.
+    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
+    assert "menuNextState" in js
+    assert "initMenu()" in js
+    assert "__trabajaiaMenu" in js
+    assert '"Escape"' in js
+    assert 'closest("#menu-panel")' in js
+    assert 'closest("a")' in js
+    assert "menuClose" in js and "menuOpen" in js
+    # CSS: hamburguesa a X, panel con animación y sin-JS visible.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    assert ".menu-toggle" in css
+    assert 'menu-toggle[aria-expanded="true"]' in css
+    assert "grid-template-rows: 0fr" in css
+    assert "grid-template-rows: 1fr" in css
+    assert "menu--open" in css
+    assert "html:not(.js) .menu-toggle" in css
+    assert "html:not(.js) .site-nav--menu" in css
+    assert "@media (min-width: 768px)" in css
+    assert ".lang-capsule" in css
+    assert ".lang-capsule--header" in css
+    assert ".lang-capsule--menu" in css
+    # Sin píldoras redondas: El Radar usa radios pequeños.
+    assert "border-radius: 999px" not in css
+    # En el sitio construido: header con hamburguesa y panel, cápsula
+    # a /en/ en la home y a /empleos/ en la versión inglesa. (El pie
+    # sí enlaza «Inicio»/«Home»: las aserciones van sobre el header.)
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    home_header = home.split("<header", 1)[1].split("</header>", 1)[0]
+    assert 'id="menu-toggle"' in home_header
+    assert 'id="menu-panel"' in home_header
+    assert 'href="/en/"' in home_header
+    assert home_header.count("lang-capsule--header") == 1
+    assert home_header.count("lang-capsule--menu") == 1
+    assert ">English<" not in home_header
+    assert ">Inicio<" not in home_header
+    en_jobs = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
+    en_header = en_jobs.split("<header", 1)[1].split("</header>", 1)[0]
+    assert 'id="menu-toggle"' in en_header
+    assert 'href="/empleos/"' in en_header
+    assert ">Español<" not in en_header
+    assert ">Home<" not in en_header
+
+
+def test_menu_movil_nodo(tmp_path):
+    """La máquina de estados del menú (main.js real del build):
+    toggle invierte; Escape, clic fuera y tocar un enlace cierran;
+    un evento desconocido no cambia nada."""
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "menu_toggle.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Menú OK" in run.stdout
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---

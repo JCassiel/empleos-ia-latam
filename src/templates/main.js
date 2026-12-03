@@ -39,7 +39,9 @@
       glossaryCounter: (count, total) => "Mostrando " + count + " de " + total + " términos",
       newsletterUnavailable: "Las alertas aún no están disponibles. Tu correo no se guardó.",
       themeToLight: "Cambiar a tema claro",
-      themeToDark: "Cambiar a tema oscuro"
+      themeToDark: "Cambiar a tema oscuro",
+      menuOpen: "Abrir menú",
+      menuClose: "Cerrar menú"
     },
     en: {
       areaLabels: { espanol: "Spanish", finanzas: "Finance and accounting", datos: "Data and evaluation" },
@@ -72,7 +74,9 @@
       glossaryCounter: (count, total) => "Showing " + count + " of " + total + " terms",
       newsletterUnavailable: "Alerts aren't available yet. Your email wasn't saved.",
       themeToLight: "Switch to light theme",
-      themeToDark: "Switch to dark theme"
+      themeToDark: "Switch to dark theme",
+      menuOpen: "Open menu",
+      menuClose: "Close menu"
     }
   };
   const T = STR[LANG];
@@ -341,6 +345,47 @@
       });
     }
     applyTheme(currentTheme(), false);
+  }
+
+  // Menú móvil (3 dic 2026, como Gangaka): estado puro para el
+  // harness Node (window.__trabajaiaMenu). "toggle" invierte;
+  // "escape", "outside" y "link" cierran; cualquier otro evento no
+  // cambia el estado.
+  function menuNextState(isOpen, event) {
+    if (event === "toggle") return !isOpen;
+    if (event === "escape" || event === "outside" || event === "link") return false;
+    return isOpen;
+  }
+
+  function initMenu() {
+    const toggle = document.querySelector("#menu-toggle");
+    const panel = document.querySelector("#menu-panel");
+    if (!toggle || !panel) return;
+    let isOpen = false;
+    function setOpen(open) {
+      isOpen = open;
+      panel.classList.toggle("menu--open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? T.menuClose : T.menuOpen);
+    }
+    toggle.addEventListener("click", () => {
+      setOpen(menuNextState(isOpen, "toggle"));
+    });
+    panel.addEventListener("click", event => {
+      if (event.target.closest("a")) setOpen(menuNextState(isOpen, "link"));
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && isOpen) {
+        setOpen(menuNextState(isOpen, "escape"));
+        toggle.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (isOpen && !event.target.closest("#menu-panel")
+          && !event.target.closest("#menu-toggle")) {
+        setOpen(menuNextState(isOpen, "outside"));
+      }
+    });
   }
 
   function initLocalCurrency() {
@@ -951,6 +996,7 @@
   }
 
   initTheme();
+  initMenu();
   initLocalCurrency();
   initGlossary();
 
@@ -970,5 +1016,10 @@
       document.querySelector("#newsletter-status").textContent = T.newsletterUnavailable;
     });
     newsletter.querySelector("button").disabled = false;
+  }
+
+  // Harness Node del menú móvil (tests/fixtures/menu_toggle.js).
+  if (typeof window !== "undefined") {
+    window.__trabajaiaMenu = { menuNextState };
   }
 })();
