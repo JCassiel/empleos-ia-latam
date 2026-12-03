@@ -1641,6 +1641,65 @@ def test_build_novedades_y_feed(tmp_path):
     assert "/novedades/" in sitemap
 
 
+def test_rss_por_area(tmp_path):
+    """RSS por área (T-RSS, 3 dic 2026): un feed por área con TODOS sus
+    roles abiertos (no solo los nuevos), ordenados por first_seen
+    descendente, enlazado desde la página del área (visible + autodiscovery
+    en el head). El feed general sigue igual (15 ítems) y los feeds por
+    área no entran al sitemap ni suman páginas HTML, como /feed.xml."""
+    import xml.etree.ElementTree as ET
+
+    from email.utils import parsedate_to_datetime
+
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = load("roles.json")
+    platforms = load("platforms.json")
+    active_ids = {
+        p["id"]
+        for p in platforms
+        if p["status"] == "active" and p["mexico_eligible"] is not False
+    }
+    open_roles = [
+        r
+        for r in roles
+        if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids
+    ]
+    areas = sorted({r["type"] for r in open_roles})
+    assert len(areas) == 8
+    for ctype in areas:
+        slug = B.slugify(ctype)
+        page = (out / "categorias" / f"{slug}.html").read_text(encoding="utf-8")
+        assert f'href="/categorias/{slug}/feed.xml"' in page  # enlace visible
+        assert f'title="TrabajaIA — {ctype}"' in page  # autodiscovery en el head
+        feed = (out / "categorias" / slug / "feed.xml").read_text(encoding="utf-8")
+        root = ET.fromstring(feed)
+        assert root.tag == "rss"
+        channel = root.find("channel")
+        assert channel.find("title").text == f"TrabajaIA — {ctype}"
+        assert channel.find("link").text == f"https://trabajaia.com/categorias/{slug}"
+        assert "elegibles desde México" in channel.find("description").text
+        expected = sorted(
+            [r for r in open_roles if r["type"] == ctype],
+            key=lambda r: (r["first_seen"], r["id"]),
+            reverse=True,
+        )
+        items = channel.findall("item")
+        assert len(items) == len(expected)
+        links = [i.find("link").text for i in items]
+        assert links == [f"https://trabajaia.com/empleos/{r['id']}/" for r in expected]
+        pub_dates = [parsedate_to_datetime(i.find("pubDate").text) for i in items]
+        assert all(pub.tzinfo is not None for pub in pub_dates)
+        assert pub_dates == sorted(pub_dates, reverse=True)
+    # El feed general no cambia: 15 ítems.
+    feed = (out / "feed.xml").read_text(encoding="utf-8")
+    assert len(ET.fromstring(feed).find("channel").findall("item")) == 15
+    # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "feed.xml" not in sitemap
+    assert len(list(out.rglob("*.html"))) == 129
+
+
 def test_academia_indice_y_seis_modulos(tmp_path):
     """Academia v1 (3 dic 2026): índice /academia/ + 6 módulos, cada uno
     con dificultad y tiempo estimado; enlazada desde el menú, el pie y la home."""
