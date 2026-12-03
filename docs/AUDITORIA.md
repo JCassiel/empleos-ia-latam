@@ -729,3 +729,29 @@ referido donde exista. Nunca regalar tráfico.
   .calc-table (sin CSS nuevo).
 - Commits 7634b18 (datos) + 3ecd23f (sitio) + ed6b63d (tests); 262 tests en
   verde (7 nuevos); 128 páginas, sitemap 123 URLs (sin cambios de conteo).
+
+## 3 dic 2026 — Filtro por paga mínima (T-FILT)
+
+- Grupo "Paga mínima por hora" en /empleos/ (ES) y /en/jobs/ (EN), con
+  opciones Desde $10/$15/$20/$30 por hora; funciona con los filtros y la
+  ordenación que ya existen y se lee desde la URL (?minimo=15) para poder
+  compartirse; el botón «Filtros» colapsable en móvil no cambia.
+- La lógica ya existía para el recomendador (?minimo=15 o 40): el rol
+  califica si su paga puede llegar al menos al mínimo (tope del rango >=
+  mínimo). El filtro visible solo añade las opciones 10/20/30 al
+  parámetro y el grupo en la página.
+- Honestidad: con el filtro activo los roles sin paga publicada no
+  aparecen, y la nota #minpay-note lo dice mientras está activo ("Solo
+  se muestran roles con paga publicada que puede llegar al menos a $X
+  USD/hora. Los roles sin paga publicada no aparecen con este filtro.").
+  Hoy los 13 roles tienen paga publicada.
+- Conteos reales del catálogo (tope >= mínimo): $10 → 13, $15 → 11,
+  $20 → 11, $30 → 10, $40 → 8.
+- Implementación: fieldset data-filter="minimo" en ambas plantillas;
+  minpay_buttons_html en build.py; predicado puro meetsMinPay() +
+  MINPAY_OPTIONS en main.js (hook window.__trabajaiaMinPay para el
+  harness Node); regla .filter-note en main.css.
+- Commits 7a1d352 (fix: nota de la tabla de cobro sin nombrar
+  agregadores, cambio preexistente de T-PAYTAB) + 2a862fe (sitio) +
+  a370b86 (tests); 264 tests en verde (2 nuevos); 128 páginas, sitemap
+  123 URLs (sin cambios de conteo).
