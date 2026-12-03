@@ -1681,6 +1681,7 @@ def test_build_paginas_por_pais(tmp_path):
     assert 'href="/mexico/"' in paises
     assert "13 roles verificados" in paises
     assert "Próximamente — aún sin roles verificados" in paises
+    assert 'href="/mexico/#que-esperar"' in paises
     # Solo México (con roles) y el índice entran al sitemap.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "/mexico/" in sitemap
@@ -1689,6 +1690,70 @@ def test_build_paginas_por_pais(tmp_path):
     assert "/argentina/" not in sitemap
     assert "/chile/" not in sitemap
     assert "/peru/" not in sitemap
+
+
+def test_mexico_profunda_que_esperar(tmp_path):
+    """T-MX: /paises/mexico/ es la página profunda (qué esperar, cobro,
+    impuestos, español mexicano, FAQ) y los demás países no llevan extra."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
+    assert "Qué esperar trabajando desde México" in mexico
+    assert "no asesoría fiscal" in mexico
+    assert "consulta a un contador" in mexico
+    # Cobro: tabla con medios y frecuencias documentadas, sin cifras.
+    assert "guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos" in mexico
+    assert "outlier.ai/faq" in mexico
+    for row in ("Mercor", "Outlier", "Babel Audio", "Prolific"):
+        assert row in mexico
+    assert "cada martes" in mexico
+    # Español mexicano: los 5 roles que lo piden explícitamente.
+    for rid in (
+        "mexican-spanish-linguistic-expert-mercor",
+        "spanish-audio-recording-expert-mexico-micro1",
+        "spanish-bilingual-expert-mexico-micro1",
+        "android-ai-evaluator-spanish-mexico-outlier",
+        "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+    ):
+        assert f"/empleos/{rid}/" in mexico
+    # FAQ propia de la página.
+    for q in (
+        "¿Puedo trabajar entrenando IA desde México?",
+        "¿Cómo me pagan?",
+        "¿Necesito RFC para empezar?",
+        "¿Piden español de México o sirve el español neutro?",
+        "¿Cuánto se gana?",
+    ):
+        assert q in mexico
+    # Meta descripción enriquecida (≤160 caracteres).
+    meta = mexico.split('name="description" content="', 1)[1].split('"', 1)[0]
+    assert "SAT/RESICO" in meta
+    assert len(meta) <= 160
+    # Los demás países no llevan contenido extra.
+    colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
+    assert "Qué esperar" not in colombia
+    assert "asesoría fiscal" not in colombia
+
+
+def test_mexico_profunda_sin_cifras_de_paga(tmp_path):
+    """T-MX: el contenido de país nunca introduce cifras de paga: esas
+    salen solo de roles.json/platforms.json."""
+    extra = (B.DATA_DIR / "countries" / "mexico.md").read_text(encoding="utf-8")
+    assert "$" not in extra
+    assert B.load_country_extra("colombia") == ""
+    assert "Qué esperar" in B.load_country_extra("mexico")
+
+
+def test_guia_cobros_enlaza_pagina_mexico(tmp_path):
+    """T-MX: la guía de cobros enlaza a la página de México y lleva
+    fecha de actualización."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    guia = (
+        out / "guias" / "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.html"
+    ).read_text(encoding="utf-8")
+    assert 'href="https://trabajaia.com/mexico/"' in guia
+    assert "Actualizado el" in guia
 
 
 def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
