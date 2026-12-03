@@ -701,3 +701,31 @@ referido donde exista. Nunca regalar tráfico.
 - Commits a558d2e (datos) + d518ea3 (sitio) + d1b2400 (fix enlace) + a338123
   (tests); 255 tests en verde (3 nuevos); 128 páginas, sitemap 123 URLs (sin
   cambios de conteo).
+
+## 3 dic 2026 — Tabla de cobro por plataforma (T-PAYTAB)
+
+- Tabla "Cómo cobra cada plataforma" en /plataformas/ (ES) y /en/platforms/
+  (EN), con medio, frecuencia y día de pago por plataforma; cada ficha de
+  plataforma lleva el bloque "Cómo te pagan" con sus tres datos y enlace a
+  la tabla. Sin cifras de paga: la tabla habla de cómo y cuándo se cobra,
+  no de cuánto (test que prohíbe "$" y "USD" en la tabla).
+- Solo términos documentados; lo no publicado se marca "No publicado":
+  Mercor (Stripe, semanal), Outlier (PayPal/Airtm/ACH, semanal cada martes),
+  Alignerr (Stripe o PayPal, semanal, viernes), Handshake (Stripe, semanal,
+  miércoles), Turing (mensual, medio no publicado), Claru (quincenal, medio
+  no publicado), DataAnnotation (PayPal, frecuencia no publicada),
+  Babel Audio (PayPal, frecuencia no publicada), Prolific (Dots, semanal).
+  Las 13 restantes sin términos documentados muestran "No publicado".
+- Fuentes por plataforma: Mercor, Outlier (FAQ oficial outlier.ai/faq),
+  Babel Audio y Prolific — página /mexico/ y sus fuentes; Alignerr y
+  Handshake — FAQ oficiales vía el plan de competencia (B7/B8);
+  Turing y Claru — frecuencia publicada en las fichas de aitrainer.work
+  (vía el plan de competencia §B, fuente secundaria; la tabla visible no
+  nombra agregadores por la regla durable y el test anti-agregadores).
+- Implementación: campos pay_method/pay_frequency/pay_day (+_en) en
+  platforms.json + schema; helpers pay_terms_html() y
+  pay_terms_table_html() en build.py; validación ES/EN espejada y
+  pay_day sin pay_frequency rechazado; tabla con .table-scroll +
+  .calc-table (sin CSS nuevo).
+- Commits 7634b18 (datos) + 3ecd23f (sitio) + ed6b63d (tests); 262 tests en
+  verde (7 nuevos); 128 páginas, sitemap 123 URLs (sin cambios de conteo).
