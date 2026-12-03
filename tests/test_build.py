@@ -865,13 +865,18 @@ def test_render_platform_logo_en_usa_alt_en_ingles():
     assert "Logo de" not in out
 
 
-def test_render_role_card_lleva_barra_y_mensual_con_spans():
+def test_render_role_card_simplificada_sin_barra_con_mensual():
+    # Mobile-first 3 dic 2026: la tarjeta de lista ya no lleva barra de
+    # paga, resumen, fecha de verificación ni WhatsApp (eso vive en la
+    # página de detalle). Conserva paga + mensual con spans, aplicar y
+    # los data-* de filtros/orden. La barra sigue existiendo como helper
+    # (pay_bar_html) y en la página de detalle.
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
-    # $16–45/hora en escala $0–$120: la barra llena desde $0 hasta el
-    # tope ($45 = 37.50 %), con el marcador en esa posición.
-    assert 'class="pay-bar"' in html_out
-    assert 'class="pay-bar-fill" style="width: 37.50%"' in html_out
-    assert 'class="pay-bar-marker" style="left: 37.50%"' in html_out
+    assert 'class="pay-bar"' not in html_out
+    assert 'class="role-verified"' not in html_out
+    assert 'class="card-summary"' not in html_out
+    assert "wa.me" not in html_out
+    assert "Compartir por WhatsApp" not in html_out
     # 45 USD/hora x 20 h/semana = $3,897 USD/mes, con spans para el slider.
     assert '<strong class="monthly-value">$3,897 USD/mes</strong>' in html_out
     assert '<span class="monthly-hours">20</span> h/semana' in html_out
@@ -882,8 +887,11 @@ def test_render_role_card_lleva_barra_y_mensual_con_spans():
     # El botón de aplicar es lima: en v5 el lima es solo para la paga
     # y para aplicar.
     assert 'class="btn btn--accent"' in html_out
-    # La fecha de verificación va en lima.
-    assert 'class="role-verified"' in html_out
+    # Lo esencial sigue: título, plataforma, dificultad, elegibilidad.
+    assert "Spanish Bilingual Expert (Mexico)" in html_out
+    assert "micro1" in html_out
+    assert "sencilla" in html_out
+    assert "Remoto" in html_out
 
 
 def test_render_role_card_sin_horas_proyecta_a_25():
@@ -933,8 +941,11 @@ def test_build_v5_radar_completo(tmp_path):
 
     empleos = (out / "empleos" / "index.html").read_text(encoding="utf-8")
     roles = load("roles.json")
-    con_paga = sum(1 for r in roles if B.parse_pay_top(r.get("pay")) is not None)
-    assert empleos.count('class="pay-bar"') == con_paga
+    # Mobile-first 3 dic 2026: las tarjetas de lista ya no llevan barra
+    # de paga (sigue en la página de detalle de cada rol).
+    assert empleos.count('class="pay-bar"') == 0
+    # ...pero sí llevan paga + mensual, y el JSON-LD sigue ahí.
+    assert empleos.count('class="role-monthly"') == len(roles)
     assert "application/ld+json" in empleos
     assert 'id="hours-control"' in empleos
     assert 'data-hours="40"' in empleos
@@ -1024,11 +1035,14 @@ def test_whatsapp_share_url_codifica_mensaje_y_pagina():
     assert "%E2%80%94" in url  # guion largo codificado
 
 
-def test_render_role_card_lleva_compartir_whatsapp():
+def test_render_role_card_sin_compartir_whatsapp_en_lista():
+    # Mobile-first 3 dic 2026: el compartir por WhatsApp salió de la
+    # tarjeta de lista; sigue en la página de detalle del rol (ver
+    # test_build_pagina_de_rol_y_guia_llevan_compartir). El helper
+    # whatsapp_share_url tampoco se toca.
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
-    assert "https://wa.me/?text=" in html_out
-    assert "Compartir por WhatsApp" in html_out
-    assert "trabajaia.com%2Fempleos%2Fspanish-bilingual-expert-mexico-micro1%2F" in html_out
+    assert "https://wa.me/?text=" not in html_out
+    assert "Compartir por WhatsApp" not in html_out
 
 
 def test_render_role_card_lleva_seguimiento():
@@ -1233,7 +1247,13 @@ def test_build_ficha_en_sin_espanol_en_alt_ni_etiquetas(tmp_path):
     en_page = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
     assert 'alt="Mercor logo"' in en_page
     assert 'aria-label="Footer links"' in en_page
-    assert "Pay range of" in en_page or "Rate of" in en_page
+    # Mobile-first 3 dic 2026: las tarjetas de la ficha ya no llevan
+    # barra de paga, así que su aria-label en inglés se verifica en la
+    # página de detalle del rol, donde la barra sigue.
+    en_role = (out / "en" / "jobs" / "spanish-linguistic-expert-mercor" / "index.html").read_text(encoding="utf-8")
+    assert "Pay range of" in en_role or "Rate of" in en_role
+    assert "Rango de paga de" not in en_role
+    assert "Tarifa de" not in en_role
     assert 'alt="Logo de' not in en_page
     assert "Rango de paga de" not in en_page
     assert "Tarifa de" not in en_page
@@ -1380,6 +1400,17 @@ def test_build_empleos_tiene_filtros_colapsables(tmp_path):
     js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
     assert "filters--collapsed" in js
     assert "filters-count" in js
+
+
+def test_nav_movil_no_desborda():
+    # Mobile-first 3 dic 2026: a 390 px «Calculadora» quedaba fuera de
+    # pantalla. En móvil el nav ocupa su fila y desliza horizontalmente
+    # con la scrollbar oculta, sin tocar el escritorio.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    mobile = css.split("@media (max-width: 38rem)", 1)[1].split("@media", 1)[0]
+    assert "overflow-x: auto" in mobile
+    assert "scrollbar-width: none" in mobile
+    assert "flex: 1 1 100%" in mobile
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---

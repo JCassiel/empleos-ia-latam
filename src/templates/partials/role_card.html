@@ -1,7 +1,10 @@
-<!-- src/templates/partials/role_card.html — v4 "La Nómina": el rol es una
-     fila de libro mayor: título | barra de paga + total mensual | aplicar.
-     Se conservan la clase .role-card, los data-* de filtros/FX y el botón
-     .btn.btn--primary que fijan los tests y main.js. -->
+<!-- src/templates/partials/role_card.html — v5.1 mobile-first (3 dic 2026):
+     tarjeta simplificada en lista: título | plataforma + dificultad |
+     paga + mensual | elegibilidad | aplicar. Sin resumen, sin barra de
+     paga, sin nota de paga, sin fecha/verificado y sin WhatsApp (eso
+     vive en la página de detalle /empleos/<slug>/). Se conservan la
+     clase .role-card, los data-* de filtros/FX, el JSON-LD y el botón
+     .btn que fijan los tests y main.js. -->
 <article
   class="card role-card"
   id="rol-{{ id }}"
@@ -26,32 +29,21 @@
       </div>
 
       <h3 class="card-title"><a href="/empleos/{{ id }}/">{{ title }}</a></h3>
-      <p class="card-summary">{{ summary }}</p>
 
       <ul class="card-tags" aria-label="Características del rol">
-        {{{ no_exp_tag_html }}}
-        <li class="tag"><a href="{{ type_url }}">{{ type }}</a></li>
         <li class="tag">{{ location }}</li>
       </ul>
-
-      <p class="card-date">
-        <span class="role-verified"><time datetime="{{ date_iso }}">{{ date_label }}</time></span>
-        {{{ closes_html }}}
-      </p>
     </div>
 
     <div class="ledger-pay">
       <div class="role-pay-block">
         <p class="{{ pay_class }}">{{ pay_display }}</p>
-        {{{ pay_bar_html }}}
         {{{ monthly_html }}}
-        {{{ pay_note_html }}}
       </div>
     </div>
 
     <div class="ledger-action">
       <a class="btn btn--accent" href="{{ url }}" target="_blank" rel="noopener">Aplicar</a>
-      <a class="link-subtle" href="{{ share_url }}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
       <button type="button" class="track-btn" data-track-role="{{ id }}" data-label-off="Me postulé" data-label-on="✓ Postulado" aria-pressed="false">Me postulé</button>
     </div>
   </div>

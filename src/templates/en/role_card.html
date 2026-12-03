@@ -1,7 +1,9 @@
-<!-- src/templates/partials/role_card.html — v4 "La Nómina": el rol es una
-     fila de libro mayor: título | barra de paga + total mensual | aplicar.
-     Se conservan la clase .role-card, los data-* de filtros/FX y el botón
-     .btn.btn--primary que fijan los tests y main.js. -->
+<!-- src/templates/en/role_card.html — v5.1 mobile-first (3 dic 2026):
+     simplified list card: title | platform + difficulty | pay + monthly
+     | eligibility | apply. No summary, no pay bar, no pay note, no
+     verified date and no WhatsApp (those live on the role detail page
+     /en/jobs/<slug>/). Keeps .role-card, the filter/FX data-* attrs,
+     the JSON-LD and the .btn button fixed by tests and main.js. -->
 <article
   class="card role-card"
   id="rol-{{ id }}"
@@ -26,32 +28,21 @@
       </div>
 
       <h3 class="card-title"><a href="/en/jobs/{{ id }}/">{{ title }}</a></h3>
-      <p class="card-summary">{{ summary }}</p>
 
       <ul class="card-tags" aria-label="Role details">
-        {{{ no_exp_tag_html }}}
-        <li class="tag"><a href="{{ type_url }}">{{ type }}</a></li>
         <li class="tag">{{ location }}</li>
       </ul>
-
-      <p class="card-date">
-        <span class="role-verified"><time datetime="{{ date_iso }}">{{ date_label }}</time></span>
-        {{{ closes_html }}}
-      </p>
     </div>
 
     <div class="ledger-pay">
       <div class="role-pay-block">
         <p class="{{ pay_class }}">{{ pay_display }}</p>
-        {{{ pay_bar_html }}}
         {{{ monthly_html }}}
-        {{{ pay_note_html }}}
       </div>
     </div>
 
     <div class="ledger-action">
       <a class="btn btn--accent" href="{{ url }}" target="_blank" rel="noopener">Apply</a>
-      <a class="link-subtle" href="{{ share_url }}" target="_blank" rel="noopener">Share on WhatsApp</a>
       <button type="button" class="track-btn" data-track-role="{{ id }}" data-label-off="I applied" data-label-on="✓ Applied" aria-pressed="false">I applied</button>
     </div>
   </div>
