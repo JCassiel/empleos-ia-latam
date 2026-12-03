@@ -1497,6 +1497,118 @@ def test_apply_steps_html_sin_plataforma():
     assert B.apply_steps_html(None, "en") == ""
 
 
+def test_build_tabla_de_cobro_en_directorio(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "plataformas" / "index.html").read_text(encoding="utf-8")
+    assert "Cómo cobra cada plataforma" in page
+    assert 'id="tabla-cobro"' in page
+    # Filas documentadas: medio, frecuencia y día de pago.
+    assert "Mercor" in page and "Stripe" in page and "Semanal" in page
+    assert "Cada martes" in page  # Outlier
+    assert "Viernes" in page  # Alignerr
+    assert "Mensual" in page  # Turing: frecuencia sí, medio no
+    assert "Quincenal" in page  # Claru
+    # Lo no documentado se marca, no se inventa.
+    assert "No publicado" in page
+    # La tabla habla de cómo y cuándo se cobra, no de cuánto: sin cifras.
+    table = page[page.find('id="tabla-cobro"'):]
+    table = table[: table.find("</table>")]
+    assert "$" not in table
+    assert "USD" not in table
+    # Nota honesta de fuentes y de que las condiciones pueden cambiar.
+    assert "pueden cambiar" in page
+
+
+def test_build_ficha_de_plataforma_lleva_como_te_pagan(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
+    assert "Cómo te pagan" in page
+    assert "Stripe" in page
+    assert "Semanal" in page
+    assert "Ver la tabla de cobro de todas las plataformas" in page
+    assert "/plataformas/#tabla-cobro" in page
+    # micro1 no tiene términos documentados: los tres campos dicen
+    # "No publicado" en vez de inventar.
+    page_micro1 = (out / "plataformas" / "micro1.html").read_text(encoding="utf-8")
+    assert "Cómo te pagan" in page_micro1
+    assert page_micro1.count("No publicado") == 3
+
+
+def test_build_todas_las_fichas_llevan_como_te_pagan(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    platforms = load("platforms.json")
+    assert len(platforms) == 22
+    for p in platforms:
+        es = (out / "plataformas" / f"{p['id']}.html").read_text(encoding="utf-8")
+        assert "Cómo te pagan" in es, p["id"]
+    for en_page in sorted((out / "en" / "platforms").glob("*.html")):
+        if en_page.name == "index.html":
+            continue  # El directorio lleva la tabla, no el bloque de ficha.
+        text = en_page.read_text(encoding="utf-8")
+        assert "How you get paid" in text, en_page.name
+
+
+def test_en_tabla_de_cobro(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "en" / "platforms" / "index.html").read_text(encoding="utf-8")
+    assert "How each platform pays" in page
+    assert 'id="pay-table"' in page
+    assert "Every Tuesday" in page  # Outlier
+    assert "Weekly" in page
+    assert "Monthly" in page  # Turing
+    assert "Not published" in page
+    table = page[page.find('id="pay-table"'):]
+    table = table[: table.find("</table>")]
+    assert "$" not in table
+    page_mercor = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
+    assert "How you get paid" in page_mercor
+    assert "See the pay table for all platforms" in page_mercor
+
+
+def test_validate_platforms_pay_terms():
+    platforms = load("platforms.json")
+    mercor = next(p for p in platforms if p["id"] == "mercor")
+    errors, _ = B.validate_platforms([mercor])
+    assert errors == []
+
+    bad_en = copy.deepcopy(mercor)
+    bad_en["pay_method_en"] = ""
+    errors, _ = B.validate_platforms([bad_en])
+    assert any("pay_method_en" in e for e in errors)
+
+    bad_day = copy.deepcopy(mercor)
+    bad_day["pay_day"] = "Viernes"
+    bad_day["pay_day_en"] = "Friday"
+    del bad_day["pay_frequency"]
+    del bad_day["pay_frequency_en"]
+    errors, _ = B.validate_platforms([bad_day])
+    assert any("pay_day" in e and "sin 'pay_frequency'" in e for e in errors)
+
+    bad_orphan_en = copy.deepcopy(mercor)
+    del bad_orphan_en["pay_method"]
+    errors, _ = B.validate_platforms([bad_orphan_en])
+    assert any("pay_method_en" in e for e in errors)
+
+
+def test_pay_terms_html_sin_plataforma():
+    assert B.pay_terms_html(None) == ""
+    assert B.pay_terms_html(None, "en") == ""
+
+
+def test_pay_terms_table_sin_cifras_de_paga():
+    # Guardián: la tabla solo usa medio/frecuencia/día; nunca el pay_range.
+    platforms = load("platforms.json")
+    html_es = B.pay_terms_table_html(platforms, "es")
+    assert "$" not in html_es
+    assert "USD" not in html_es
+    html_en = B.pay_terms_table_html(platforms, "en")
+    assert "$" not in html_en
+
+
 def test_build_novedades_y_feed(tmp_path):
     import xml.etree.ElementTree as ET
 
