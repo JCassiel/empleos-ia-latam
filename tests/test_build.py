@@ -837,6 +837,17 @@ def test_render_platform_logo_sin_archivo_usa_iniciales():
     assert ">SL<" in out
 
 
+def test_ledger_action_tiene_espacio_entre_botones():
+    # 3 dic 2026: en la ficha de Mercor, "Compartir por WhatsApp" y
+    # "Me postulé" se veían pegados ("Compartir por WhatsAppMe postulé")
+    # porque .ledger-action era flex sin gap. El mismo gap que ya tenía
+    # .platform-detail-actions (0.75rem) + wrap para pantallas angostas.
+    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
+    block = css.split(".ledger-action {", 1)[1].split("}", 1)[0]
+    assert "gap: 0.75rem" in block
+    assert "flex-wrap: wrap" in block
+
+
 def test_render_role_card_lleva_barra_y_mensual_con_spans():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
     # $16–45/hora en escala $0–$120: la barra llena desde $0 hasta el

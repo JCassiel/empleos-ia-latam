@@ -920,6 +920,8 @@ input[type="search"] {
 
 .ledger-action {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   align-items: flex-start;
 }
 
