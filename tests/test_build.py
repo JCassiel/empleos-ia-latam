@@ -1612,3 +1612,40 @@ def test_build_todas_las_paginas_con_meta_description_corta(tmp_path):
             largas.append((rel, len(html_lib.unescape(match.group(1)))))
     assert sin == []
     assert largas == []
+
+
+def _existe_destino_interno(out: Path, href: str) -> bool:
+    """Un href interno (/ruta o /ruta#ancla o /ruta?query) resuelve a un archivo del build."""
+    path = href.split("?", 1)[0].split("#", 1)[0]
+    if not path:
+        return True
+    if path.startswith("/"):
+        target = out / path.lstrip("/")
+    else:
+        return True  # enlaces relativos: el sitio solo usa absolutos; no bloquear por ellos
+    if target.is_file():
+        return True
+    if (target / "index.html").is_file():
+        return True
+    if target.with_suffix(".html").is_file():
+        return True
+    return False
+
+
+def test_build_sin_enlaces_internos_rotos(tmp_path):
+    import re
+
+    out = tmp_path / "site"
+    B.build_site(out)
+    pat = re.compile(r'''(?:href|src|content)="(https://trabajaia\.com/[^"]+|/[^"]+)"''')
+    rotos: list[tuple[str, str]] = []
+    for html_file in sorted(out.rglob("*.html")):
+        text = html_file.read_text(encoding="utf-8")
+        for href in pat.findall(text):
+            if href.startswith("https://trabajaia.com/"):
+                href = href[len("https://trabajaia.com"):]
+            if href.startswith(("mailto:", "tel:", "data:", "javascript:", "//", "#")):
+                continue
+            if not _existe_destino_interno(out, href):
+                rotos.append((str(html_file.relative_to(out)), href))
+    assert rotos == []
