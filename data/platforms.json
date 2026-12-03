@@ -28,6 +28,32 @@
     ],
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Crea tu cuenta con tu correo de Google; entras con un enlace mágico que te llega al correo.",
+      "Completa tu perfil y sube tu CV: experiencia, habilidades, idiomas.",
+      "Postúlate al rol: en la mayoría es un clic con tu perfil y tu CV.",
+      "Si el rol lo pide, pasa la entrevista en video con IA, una evaluación o una verificación de identidad.",
+      "Si te seleccionan, firma el contrato, completa el formulario fiscal y pasa la verificación de identidad y el background check.",
+      "Empieza a trabajar con seguimiento en la app y cobra semanal."
+    ],
+    "apply_steps_en": [
+      "Create your account with your Google email; you sign in with a magic link sent to your inbox.",
+      "Complete your profile and upload your CV: experience, skills, languages.",
+      "Apply to the role: most are one click with your profile and CV.",
+      "If the role asks for it, pass the AI video interview, an assessment, or an identity check.",
+      "If you are selected, sign the contract, complete the tax form, and pass the identity check and background check.",
+      "Start working with app tracking and get paid weekly."
+    ],
+    "apply_warnings": [
+      "Mercor contesta en unas 4 semanas: que no te respondan rápido no es un rechazo.",
+      "Entra sin VPN, proxy ni iCloud Private Relay: Mercor bloquea esos inicios de sesión desde julio de 2026.",
+      "Cada rol tiene su propio checklist: revisa qué pide el rol antes de postularte."
+    ],
+    "apply_warnings_en": [
+      "Mercor replies within about 4 weeks: a slow reply is not a rejection.",
+      "Sign in without a VPN, proxy, or iCloud Private Relay: Mercor blocks those sign-ins since July 2026.",
+      "Each role has its own checklist: check what the role asks for before applying."
     ]
   },
   {
@@ -43,7 +69,29 @@
     "pay_range_en": "Up to $40 USD/hr",
     "referral_url": null,
     "status": "active",
-    "website": "https://www.dataannotation.tech"
+    "website": "https://www.dataannotation.tech",
+    "apply_steps": [
+      "Regístrate y elige tu track de especialidad: general, multilingüe, coding, STEM o profesional.",
+      "Haz la Starter Assessment (alrededor de 1 hora; las especializadas, 1 a 2 horas).",
+      "Espera el aviso por correo: llega en pocos días.",
+      "Verifica tu identidad con Persona (ID oficial + selfie).",
+      "Entra a tu dashboard y elige proyectos: no hay bolsa pública de vacantes."
+    ],
+    "apply_steps_en": [
+      "Register and choose your specialty track: general, multilingual, coding, STEM, or professional.",
+      "Take the Starter Assessment (about 1 hour; specialized ones, 1 to 2 hours).",
+      "Wait for the email notice: it arrives within a few days.",
+      "Verify your identity with Persona (official ID + selfie).",
+      "Go to your dashboard and choose projects: there is no public job board."
+    ],
+    "apply_warnings": [
+      "La Starter Assessment es de un solo intento, sin retakes: prepárate antes de empezarla.",
+      "Requisitos por track: general exige bachelor's o experiencia equivalente; STEM exige máster o PhD, o bachelor's + 10 años; profesional exige credenciales licenciadas."
+    ],
+    "apply_warnings_en": [
+      "The Starter Assessment is a single attempt, with no retakes: prepare before starting it.",
+      "Requirements per track: general requires a bachelor's or equivalent experience; STEM requires a master's or PhD, or a bachelor's + 10 years; professional requires licensed credentials."
+    ]
   },
   {
     "apply_url": "https://alignerr.com",
@@ -76,6 +124,30 @@
     ],
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Crea la cuenta con Google, sube tu CV y verifica tu identidad con Persona.",
+      "Haz la videollamada en vivo con Zara, con la cámara encendida y desde una laptop.",
+      "Pasa el assessment de dominio.",
+      "Pasa la ronda de calibración y empieza el proyecto en vivo."
+    ],
+    "apply_steps_en": [
+      "Create your account with Google, upload your CV, and verify your identity with Persona.",
+      "Do the live video call with Zara, camera on, from a laptop.",
+      "Pass the domain assessment.",
+      "Pass the calibration round and start the live project."
+    ],
+    "apply_warnings": [
+      "Sin cámara, la entrevista se marca como fallida; desde el celular también.",
+      "Los retakes son muy limitados: entra como si fuera tu único intento.",
+      "Dura unos 15 minutos en roles generalistas y de 20 a 30 minutos en roles de especialista.",
+      "Evalúa tu experiencia, tu inglés como criterio general y cómo explicas y resumes; el acento no se evalúa."
+    ],
+    "apply_warnings_en": [
+      "Without a camera, the interview is marked as failed; from a phone too.",
+      "Retakes are very limited: go in as if it were your only attempt.",
+      "It lasts about 15 minutes for generalist roles and 20 to 30 minutes for specialist roles.",
+      "It assesses your experience, your English as a general criterion, and how you explain and summarize; accent is not assessed."
     ]
   },
   {
@@ -143,6 +215,28 @@
     ],
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Crea tu cuenta en micro1.",
+      "Haz primero la entrevista de práctica gratuita con Zara (unos 18 minutos): no cuenta como intento.",
+      "Haz la videoentrevista oficial con Zara (20 a 40 minutos, unos 7 minutos por habilidad).",
+      "Si calificas, completa el onboarding y empieza a recibir proyectos."
+    ],
+    "apply_steps_en": [
+      "Create your micro1 account.",
+      "Do the free practice interview with Zara first (about 18 minutes): it does not count as an attempt.",
+      "Do the official video interview with Zara (20 to 40 minutes, about 7 minutes per skill).",
+      "If you qualify, complete onboarding and start receiving projects."
+    ],
+    "apply_warnings": [
+      "No hay una política pública clara de repetición: entra como si fuera tu único intento.",
+      "Puedes pedir que la entrevista sea en español.",
+      "La entrevista evalúa cómo explicas y razonas en voz alta, no es un examen de gramática."
+    ],
+    "apply_warnings_en": [
+      "There is no clear public retake policy: go in as if it were your only attempt.",
+      "You can ask for the interview in Spanish.",
+      "The interview assesses how you explain and reason out loud; it is not a grammar exam."
     ]
   },
   {
@@ -210,6 +304,28 @@
     ],
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Regístrate gratis: datos básicos, verificación por SMS, conectar LinkedIn y verificación de identidad con Stripe Identity.",
+      "Postúlate al rol: cada rol tiene su propio proceso.",
+      "Para Data Annotator, el proceso empieza con una entrevista corta de screening.",
+      "Firma el contrato como contratista independiente."
+    ],
+    "apply_steps_en": [
+      "Register for free: basic details, SMS verification, connect LinkedIn, and identity verification with Stripe Identity.",
+      "Apply to the role: each role has its own process.",
+      "For Data Annotator, the process starts with a short screening interview.",
+      "Sign the contract as an independent contractor."
+    ],
+    "apply_warnings": [
+      "La verificación por SMS es obligatoria: sin un número que reciba el código no se completa el registro.",
+      "La elegibilidad es por oportunidad: revisa dentro de cada ficha si el rol está disponible para ti en México.",
+      "Se trabaja como contratista independiente, no como empleado."
+    ],
+    "apply_warnings_en": [
+      "SMS verification is mandatory: without a number that receives the code, registration cannot be completed.",
+      "Eligibility is per opportunity: check inside each listing whether the role is available to you in Mexico.",
+      "You work as an independent contractor, not as an employee."
     ]
   },
   {
@@ -261,6 +377,26 @@
     "website": "https://www.rex.zone",
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Crea tu cuenta.",
+      "Haz el examen de entrada (15 a 20 minutos).",
+      "Verifica tu identidad con Persona.",
+      "Desbloquea los roles y postúlate a proyectos."
+    ],
+    "apply_steps_en": [
+      "Create your account.",
+      "Take the entry exam (15 to 20 minutes).",
+      "Verify your identity with Persona.",
+      "Unlock roles and apply to projects."
+    ],
+    "apply_warnings": [
+      "El examen de entrada es de un solo intento, sin retakes: prepárate antes de hacerlo.",
+      "Piden título universitario."
+    ],
+    "apply_warnings_en": [
+      "The entry exam is a single attempt, with no retakes: prepare before taking it.",
+      "A university degree is required."
     ]
   },
   {
@@ -292,6 +428,24 @@
     ],
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Postúlate con el formulario (Ashby) y tu CV: no necesitas crear cuenta.",
+      "En el formulario, indica tu tarifa por hora esperada dentro del rango publicado ($30–60 USD/hora).",
+      "Si eres finalista, pasa la entrevista técnica en inglés."
+    ],
+    "apply_steps_en": [
+      "Apply with the form (Ashby) and your CV: you do not need to create an account.",
+      "In the form, state your expected hourly rate within the published range ($30–60 USD/hr).",
+      "If you are a finalist, pass the technical interview in English."
+    ],
+    "apply_warnings": [
+      "Pide una tarifa dentro del rango publicado: por debajo no te hace más atractivo y por encima te deja fuera.",
+      "La entrevista técnica es en inglés: te preguntan de finanzas y contabilidad y esperan que respondas en inglés con soltura."
+    ],
+    "apply_warnings_en": [
+      "Ask for a rate within the published range: below it does not make you more attractive, above it leaves you out.",
+      "The technical interview is in English: they ask about finance and accounting and expect you to answer in fluent English."
     ]
   },
   {
@@ -382,6 +536,28 @@
     "website": "https://outlier.ai",
     "eligible_countries": [
       "MX"
+    ],
+    "apply_steps": [
+      "Crea tu cuenta y elige tus áreas.",
+      "Pasa los screenings de habilidad y la verificación de identidad: el onboarding toma de 30 a 90 minutos.",
+      "Completa el onboarding propio de cada proyecto (no es pagado).",
+      "Empieza a trabajar en el proyecto y cobra semanal cada martes."
+    ],
+    "apply_steps_en": [
+      "Create your account and choose your areas.",
+      "Pass the skill screenings and the identity check: onboarding takes 30 to 90 minutes.",
+      "Complete each project's own onboarding (it is not paid).",
+      "Start working on the project and get paid weekly every Tuesday."
+    ],
+    "apply_warnings": [
+      "Requisitos: identificación y móvil del país de residencia, CV y perfil de LinkedIn; mínimo un associate degree (título universitario de 2 años).",
+      "El onboarding de cada proyecto no se paga: tenlo en cuenta antes de empezar.",
+      "México está en su lista de países elegibles."
+    ],
+    "apply_warnings_en": [
+      "Requirements: ID and phone from your country of residence, CV, and LinkedIn profile; associate degree minimum.",
+      "Each project's onboarding is unpaid: keep that in mind before starting.",
+      "Mexico is on its list of eligible countries."
     ]
   },
   {
