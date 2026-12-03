@@ -848,6 +848,23 @@ def test_ledger_action_tiene_espacio_entre_botones():
     assert "flex-wrap: wrap" in block
 
 
+def test_pay_bar_html_en_usa_etiquetas_en_ingles():
+    # 3 dic 2026: la barra de paga y el alt del logo se generaban en
+    # español también en /en/ ("Rango de paga…", "Logo de Mercor").
+    out = B.pay_bar_html(85.0, 110.0, "en")
+    assert "Pay range of $85 to $110 USD per hour" in out
+    assert "Rango de paga" not in out
+    out = B.pay_bar_html(120.0, 120.0, "en")
+    assert "Rate of $120 USD per hour" in out
+    assert "Tarifa de" not in out
+
+
+def test_render_platform_logo_en_usa_alt_en_ingles():
+    out = B.render_platform_logo("mercor", "Mercor", lang="en")
+    assert 'alt="Mercor logo"' in out
+    assert "Logo de" not in out
+
+
 def test_render_role_card_lleva_barra_y_mensual_con_spans():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
     # $16–45/hora en escala $0–$120: la barra llena desde $0 hasta el
@@ -1205,6 +1222,32 @@ def test_build_paginas_plataforma_llevan_breadcrumb_jsonld(tmp_path):
     assert '"@type": "BreadcrumbList"' in en_page
     assert '"name": "Platforms"' in en_page
     assert "https://trabajaia.com/en/platforms/mercor" in en_page
+
+
+def test_build_ficha_en_sin_espanol_en_alt_ni_etiquetas(tmp_path):
+    # 3 dic 2026: la ficha EN de Mercor llevaba el alt del logo y el
+    # aria-label de la barra en español, y el pie "Enlaces del pie".
+    # La ficha ES conserva sus textos en español.
+    out = tmp_path / "site"
+    B.build_site(out)
+    en_page = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
+    assert 'alt="Mercor logo"' in en_page
+    assert 'aria-label="Footer links"' in en_page
+    assert "Pay range of" in en_page or "Rate of" in en_page
+    assert 'alt="Logo de' not in en_page
+    assert "Rango de paga de" not in en_page
+    assert "Tarifa de" not in en_page
+    assert 'aria-label="Enlaces del pie"' not in en_page
+    es_page = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
+    assert 'alt="Logo de Mercor"' in es_page
+    assert 'aria-label="Enlaces del pie"' in es_page
+    # Mismo defecto en otras páginas EN: home y calculadora.
+    en_home = (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert 'aria-label="Catalog summary"' in en_home
+    assert "Resumen del catálogo" not in en_home
+    en_calc = (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+    assert 'aria-label="Pay shortcuts"' in en_calc
+    assert "Atajos de paga" not in en_calc
 
 
 def test_build_pagina_de_rol_con_guia_lleva_que_esperar(tmp_path):

@@ -242,7 +242,7 @@ def parse_pay_range(pay: str | None) -> tuple[float | None, float | None] | None
 PAY_SCALE_MAX = 120.0
 
 
-def pay_bar_html(pay_low: float | None, pay_top: float | None) -> str:
+def pay_bar_html(pay_low: float | None, pay_top: float | None, lang: str = "es") -> str:
     """Barra de paga en escala fija $0–$120/hora (v5 "El Radar").
 
     La barra siempre llena desde $0 hasta el valor: un rol de $120/hora
@@ -254,7 +254,12 @@ def pay_bar_html(pay_low: float | None, pay_top: float | None) -> str:
     if pay_low is None or pay_top is None:
         return ""
     pct = max(0.0, min(100.0, pay_top / PAY_SCALE_MAX * 100.0))
-    if pay_low == pay_top:
+    if lang == "en":
+        if pay_low == pay_top:
+            label = f"Rate of ${pay_top:g} USD per hour"
+        else:
+            label = f"Pay range of ${pay_low:g} to ${pay_top:g} USD per hour"
+    elif pay_low == pay_top:
         label = f"Tarifa de ${pay_top:g} USD por hora"
     else:
         label = f"Rango de paga de ${pay_low:g} a ${pay_top:g} USD por hora"
@@ -304,10 +309,11 @@ def find_platform_logo(platform_id: str) -> str | None:
     return None
 
 
-def render_platform_logo(platform_id: str, platform_name: str, size: int = 40) -> str:
+def render_platform_logo(platform_id: str, platform_name: str, size: int = 40, lang: str = "es") -> str:
     filename = find_platform_logo(platform_id)
     if filename:
-        alt = html.escape(f"Logo de {platform_name}", quote=True)
+        alt_text = f"{platform_name} logo" if lang == "en" else f"Logo de {platform_name}"
+        alt = html.escape(alt_text, quote=True)
         src = html.escape(f"/logos/{filename}", quote=True)
         return (
             f'<img class="platform-logo" src="{src}" alt="{alt}" '
@@ -1723,7 +1729,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "platform": role["platform"],
             "platform_id": role["platform_id"],
             "platform_url": platform_url,
-            "logo_html": render_platform_logo(role["platform_id"], role["platform"], size=40),
+            "logo_html": render_platform_logo(role["platform_id"], role["platform"], size=40, lang=lang),
             "type": role_type,
             "type_url": type_url,
             "location": LOCATION_EN.get(role["location"], role["location"]) if lang == "en" else role["location"],
@@ -1734,7 +1740,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "description": filter_data["description"],
             "pay_display": pay_display,
             "pay_class": pay_class,
-            "pay_bar_html": pay_bar_html(pay_low, pay_top),
+            "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
             "monthly_html": monthly_html,
             "difficulty": difficulty,
@@ -1939,14 +1945,14 @@ def render_role_detail(
             "platform": platform_name,
             "platform_id": role["platform_id"],
             "platform_url": platform_url,
-            "logo_html": render_platform_logo(role["platform_id"], platform_name, size=56),
+            "logo_html": render_platform_logo(role["platform_id"], platform_name, size=56, lang=lang),
             "type": role.get("type_en") or role["type"] if lang == "en" else role["type"],
             "type_url": type_url,
             "location": LOCATION_EN.get(role["location"], role["location"]) if lang == "en" else role["location"],
             "hours_label": hours_label,
             "pay_display": pay_display,
             "pay_class": pay_class,
-            "pay_bar_html": pay_bar_html(pay_low, pay_top),
+            "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
             "monthly_html": role_monthly_html(pay_top, hours, lang),
             "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
@@ -2134,7 +2140,7 @@ def render_platform_card(
         {
             "id": platform["id"],
             "name": platform["name"],
-            "logo_html": render_platform_logo(platform["id"], platform["name"], size=40),
+            "logo_html": render_platform_logo(platform["id"], platform["name"], size=40, lang=lang),
             "pay_range": platform.get("pay_range_en") or platform["pay_range"] if lang == "en" else platform["pay_range"],
             "focus": platform.get("focus_en") or platform["focus"] if lang == "en" else platform["focus"],
             "eligibility_label": eligibility_label,
@@ -2560,6 +2566,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "monetization_note": MONETIZATION_NOTE,
             "contact_html": contact_html,
             "footer_nav_html": footer_nav_es,
+            "footer_nav_label": "Enlaces del pie",
             "footer_disclaimer": footer_disclaimer_es,
         },
     )
@@ -2571,6 +2578,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "monetization_note": MONETIZATION_NOTE_EN,
             "contact_html": contact_html_en,
             "footer_nav_html": footer_nav_en,
+            "footer_nav_label": "Footer links",
             "footer_disclaimer": FOOTER_DISCLAIMER_EN,
         },
     )
@@ -3501,7 +3509,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             reverse=True,
         )
         cards_html = "\n".join(render_role_card(en_role_card_tpl, r, platform, "en") for r in p_roles)
-        p_logo = render_platform_logo(platform["id"], platform["name"], size=36)
+        p_logo = render_platform_logo(platform["id"], platform["name"], size=36, lang="en")
         p_count = len(p_roles)
         p_count_label = f"{p_count} role" if p_count == 1 else f"{p_count} roles"
         en_grouped_sections.append(
@@ -3699,7 +3707,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             en_plataforma_tpl,
             {
                 "name": platform["name"],
-                "logo_html": render_platform_logo(pid, platform["name"], size=56),
+                "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
                 "pay_range": platform.get("pay_range_en") or platform["pay_range"],
                 "focus": platform.get("focus_en") or platform["focus"],
                 "eligibility_label": eligibility_label,
