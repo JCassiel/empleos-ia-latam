@@ -13,6 +13,8 @@ orden: 5
 
 Revisar código no es decir si "se ve bien". Es verificar, dimensión por dimensión, si el código hace lo que la tarea pedía y si lo hace de forma que otros puedan confiar en él. Los evaluadores miran cinco cosas, en este orden de importancia.
 
+En Mercor Studio me tocó verificar documentación y flujos de trabajo, y aprendí lo mismo que aplica aquí: el que revisa no opina, verifica. No se trata de si el código te gusta, sino de si cumple lo que pedía la tarea y si alguien más puede confiar en él después.
+
 ## Las cinco dimensiones
 
 **1. Corrección.** ¿Hace lo que pedía la tarea? Es la primera y la que más pesa: un código que corre pero responde mal está mal, aunque sea elegante. Compara siempre el resultado con lo pedido, no con lo que el código parece hacer.

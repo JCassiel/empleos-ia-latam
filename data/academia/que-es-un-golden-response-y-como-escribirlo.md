@@ -13,6 +13,8 @@ orden: 3
 
 Un "golden response" es la respuesta ideal de referencia: el ejemplo de lo que una buena respuesta debe ser para una pregunta o instrucción dada. Los modelos aprenden de estos ejemplos (es parte de [RLHF](https://trabajaia.com/glosario/)) y los evaluadores los usan para comparar: una respuesta generada se mide contra la golden. Escribir buenas golden responses es uno de los trabajos más comunes del entrenamiento de IA.
 
+Yo me postulé a los roles de español donde esto es el trabajo diario, y es lo primero que tienes que dominar: si no sabes escribir una buena respuesta de referencia, no hay forma de evaluar las demás. No es redacción creativa, es precisión: responder lo pedido, con datos correctos, completo y sin rodeos.
+
 ## Anatomía de un buen golden response
 
 1. **Responde lo preguntado.** Ni más ni menos: si la instrucción pide tres puntos, da tres puntos. Si pide un resumen, resume; no agregues una introducción que nadie pidió.

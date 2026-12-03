@@ -11,7 +11,9 @@ tiempo_min: 8
 orden: 1
 ---
 
-En casi todas las evaluaciones de entrenamiento de IA hay una rúbrica detrás: la tabla que dice qué se va a medir y qué significa cada puntaje. Si la lees bien antes de empezar, sabes exactamente qué tienes que hacer. Si no la lees, trabajas a ciegas y te sorprende el resultado.
+Yo trabajo entrenando IA y te lo digo directo: la rúbrica no es un trámite, es el trabajo mismo. En casi todas las evaluaciones hay una rúbrica detrás: la tabla que dice qué se va a medir y qué significa cada puntaje. Si la lees bien antes de empezar, sabes exactamente qué tienes que hacer. Si no la lees, trabajas a ciegas y te sorprende el resultado.
+
+Yo me postulé a los dos roles de rúbricas de Mercor, y ahí entendí por qué esto importa tanto: evaluar no es opinar, es verificar contra un criterio escrito. En Mercor Studio también me tocó verificar documentación y flujos de trabajo, y es lo mismo: el que evalúa no dice "me parece bien", dice "cumple o no cumple, y aquí está el porqué".
 
 Ojo: esto es leer una rúbrica, no crearla. Crear rúbricas es otra habilidad (y una de las mejor pagadas): está en la guía [Qué es una rúbrica de evaluación de IA y cómo hacerla bien](https://trabajaia.com/guias/que-es-una-rubrica-y-como-hacerla-bien).
 

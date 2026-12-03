@@ -13,6 +13,8 @@ orden: 2
 
 Un assessment es la prueba que casi todas las plataformas ponen antes del trabajo pagado. No es un examen de conocimientos generales: te pone a hacer el tipo de trabajo real de la plataforma y mira cómo lo haces. La diferencia entre entrar o no suele ser la preparación, no el talento.
 
+Yo pasé por esto. Me postulé a roles en casi todas las plataformas del sitio y la entrevista con Zara en Alignerr la hice yo mismo el 1 de diciembre: califiqué el mismo día. También me atoré en otros lados por cosas tontas, como la verificación por SMS en Terac. Lo que sigue es lo que aprendí de cada proceso, sin inventar nada de lo que no viví: si un paso no lo pasé yo, te digo de dónde sale la información.
+
 ## Reglas que valen para todas las plataformas
 
 1. **Lee las instrucciones completas antes de empezar.** En varias evaluaciones el tiempo corre desde que arrancas y no se puede pausar.
@@ -34,6 +36,12 @@ Un assessment es la prueba que casi todas las plataformas ponen antes del trabaj
 | [AnyoneAI](https://trabajaia.com/plataformas/anyoneai) | Formulario con tu CV, sin crear cuenta; los finalistas pasan una entrevista técnica en inglés | Depende del rol |
 
 Las guías completas de cada proceso están en [Guías](https://trabajaia.com/guias/): la [Starter Assessment de DataAnnotation](https://trabajaia.com/guias/guia-dataannotation-starter-assessment), el [examen de entrada de RemoExperts](https://trabajaia.com/guias/guia-remoexperts-examen-entrada), [cómo es la entrevista de micro1 con Zara](https://trabajaia.com/guias/como-es-la-entrevista-de-micro1-con-zara), [cómo es la entrevista de Alignerr](https://trabajaia.com/guias/como-es-la-entrevista-de-alignerr), [cómo postular a Mercor desde México](https://trabajaia.com/guias/como-postular-a-mercor-desde-mexico), la [guía de Terac](https://trabajaia.com/guias/guia-terac-anotacion-finanzas) y la [guía de AnyoneAI](https://trabajaia.com/guias/guia-anyoneai-finanzas-contabilidad).
+
+## De mi experiencia: la entrevista con Zara
+
+En Alignerr la entrevista es con Zara, una entrevistadora de IA, en videollamada en vivo con la cámara encendida y desde una laptop (desde el celular se marca como fallida). Yo la hice el 1 de diciembre para el rol de Spanish Workspace Evaluator y califiqué el mismo día: me desbloquearon los referidos y completé el onboarding, listo para trabajar y cobrar por Stripe.
+
+Mi consejo, de quien ya la pasó: entra como si fuera tu único intento, aunque la plataforma no diga claro si se puede repetir. Cuarto callado, internet estable, audífonos y cámara prendida. Y si la plataforma ofrece una entrevista de práctica gratuita, como micro1, úsala antes de la oficial: es gratis y no cuenta como intento.
 
 ## Checklist antes de empezar
 

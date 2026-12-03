@@ -13,6 +13,8 @@ orden: 4
 
 Varios de los roles mejor pagados piden evaluar código, no escribirlo desde cero. La habilidad es otra: leer un programa, entender qué se supone que hace y decir qué está mal, dónde y por qué. No necesitas ser programador profesional: necesitas lo básico de Python y criterio para revisar.
 
+Yo no soy programador: estudié Administración de Empresas y estoy aprendiendo Python porque es lo que piden estos roles. Hice el Data Analyst en Python de DataCamp y me sirvió justo para esto: leer código y decir qué está mal, no para construir aplicaciones. Si yo pude entrarle así, tú también: empieza por leer código, no por escribirlo.
+
 ## Lo mínimo para leer Python
 
 - **Variables y tipos:** un nombre guarda un valor (`total = 0`, `nombre = "Ana"`, `precios = [10, 20, 30]`).
@@ -74,6 +76,10 @@ Un buen comentario tiene cuatro partes, en este orden:
 4. **Cómo se arregla:** "cambiar a `range(len(precios))`".
 
 Sin el "por qué", el comentario no enseña nada. Sin el "cómo se arregla", obliga a adivinar. Y nunca escribas "está mal" sin señalar dónde: eso no es evaluar, es opinar.
+
+## Qué estudiar si puedes
+
+Mi ruta, por si te sirve de referencia: primero SQL y Python a nivel analista — yo completé el Associate Data Analyst en SQL y el Data Analyst en Python de DataCamp. El Associate Data Engineer en SQL lo tengo en curso, no terminado: nunca lo listes como terminado en tu CV, ni este ni ningún certificado en curso. Para evaluar código no necesitas ser ingeniero: con leer Python, detectar errores y explicarlos ya tienes lo que piden los roles. Si quieres ir más allá, el siguiente paso es practicar con código real, no otro curso.
 
 ## Dónde se usa esto
 
