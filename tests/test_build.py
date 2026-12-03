@@ -1443,6 +1443,22 @@ def test_academia_modulos_enlazan_al_catalogo():
         ), f"{path.name}: sin enlaces al catálogo"
 
 
+def test_academia_sin_certificado_ni_garantias(tmp_path):
+    """Academia v1.1 (3 dic 2026, pedido de Cassiel): la Academia nunca
+    promete certificación ni contratación. El aviso está en el índice
+    y en el módulo de errores comunes."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    index = (out / "academia" / "index.html").read_text(encoding="utf-8")
+    assert "no hay certificado" in index
+    assert "no hay garantía de contratación ni de paga" in index
+    errores = (REPO / "data" / "academia" / "errores-comunes-al-postularse.md").read_text(
+        encoding="utf-8"
+    )
+    assert "no da certificado" in errores
+    assert "No hay garantía de contratación ni de paga" in errores
+
+
 def test_build_paginas_por_pais(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
