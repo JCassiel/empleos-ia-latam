@@ -548,3 +548,44 @@ referido donde exista. Nunca regalar tráfico.
 - Sin errores, sin roles ni plataformas nuevos que agregar, sin mejora
   concreta que valga avisar: no se mandó mensaje a Cassiel (regla de
   silencio del monitoreo).
+
+## 2026-12-03 — Monitoreo de la mañana (~09:30 CST)
+
+- Sitio en vivo, sin errores (DoH + `curl --resolve` a 104.21.56.5):
+  home, /empleos/, /plataformas/, /plataformas/mercor (308 a la
+  canónica sin slash, 200), /categorias/entrenamiento-de-ia, /en/,
+  /novedades/, /sitemap.xml, /robots.txt y /feed.xml en 200. Assets en
+  200: main.css, main.js, favicon.svg, logos (mercor, anyoneai, micro1,
+  outlier, telus). Contenido actual: tasas con fecha 2026-12-03 y 1
+  novedad fechada 2026-12-03.
+- Roles: 12 en `data/roles.json`, todos con status `open`, y 12 tarjetas
+  en /empleos/. Sitemap: 113 URLs.
+- Sync diario de hoy (sync-log-2026-12-03): 97 roles revisados, 0 nuevos
+  para el sitio; solo actualizó tasas de cambio (deploy OK).
+- Plataformas marcadas "no está en platforms.json": RWS TrainAI, Lilt,
+  Rise Data Labs — ya excluidas por la regla durable (sin programa de
+  referidos; eliminadas 2 dic). Nada que agregar.
+- Sovrano (nueva, del sync): evaluada y NO recomendada por ahora. Sus
+  roles de experto y waitlists son solo EE. UU./Canadá/RU/Australia/
+  Irlanda/UE/Turquía; México no aparece como elegible. Sí tiene programa
+  de referidos (otros agregadores cobran comisión por ella), 36 roles
+  abiertos, $40–$125 USD/hora en experto, pero la elegibilidad México
+  del rol Spanish Speech Data Specialist no está verificada y la
+  plataforma es de 2026 con historial de pago corto. Queda como
+  candidata a verificar, no se agrega.
+- HALLAZGO — rol que el sync no revisó: micro1 "Spanish Audio Recording
+  Expert (Mexico)", $10–$20 USD/hora, remoto, publicado 2026-08-04 y
+  todavía listado hoy (verificado en jobs.micro1.ai, rastreado
+  2026-12-03 09:29 UTC). Grabar audio en español mexicano + transcribir
+  + anotar; pide experiencia en grabación/transcripción. micro1 ya está
+  en el sitio con referido funcionando. Candidato a agregar; se avisa a
+  Cassiel (publicado hace 4 meses, tipo grabación de voz — requiere su
+  decisión).
+- Muestreo de enlaces de salida por curl: AnyoneAI 200, Outlier 200,
+  micro1 (post con referralCode) 200. Mercor/TELUS 403 conocidos
+  (bot-protection, no rotos).
+- Mejora menor: 11 de 12 roles tienen `last_verified` entre 25–30 nov
+  (solo 1 en 1 dic); el sync los revisa a diario pero no actualiza la
+  fecha, así que el "Verificado hace X días" envejece. Idea: que el sync
+  actualice `last_verified` cuando confirma que el rol sigue listado.
+- Sin errores. Se avisa a Cassiel solo por el rol candidato de micro1.
