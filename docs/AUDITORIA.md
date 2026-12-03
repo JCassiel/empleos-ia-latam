@@ -755,3 +755,41 @@ referido donde exista. Nunca regalar tráfico.
   agregadores, cambio preexistente de T-PAYTAB) + 2a862fe (sitio) +
   a370b86 (tests); 264 tests en verde (2 nuevos); 128 páginas, sitemap
   123 URLs (sin cambios de conteo).
+
+## 3 dic 2026 — Filtro sin experiencia + guía (T-NOEXP)
+
+- Grupo "Sin experiencia" en /empleos/ (ES) y /en/jobs/ (EN), con
+  opciones Todas / Solo sin experiencia; funciona con los filtros y la
+  ordenación que ya existen y se lee desde la URL
+  (?sin_experiencia=true) para poder compartirse; el botón «Filtros»
+  colapsable en móvil no cambia.
+- El filtro usa un campo explícito `sin_experiencia` en roles.json (5
+  roles), no la dificultad: los 5 son los del Nivel 1 de la guía de
+  niveles publicada, que dice que no piden título universitario ni
+  experiencia especializada (Outlier Android $8–10, TELUS QA $9–10,
+  Mercor Generalist $35, Mercor Mexican Spanish $40, Mercor Spanish
+  Linguistic $40). El rol de grabación de voz de micro1 es sencillo
+  pero sus requisitos no están documentados, así que queda fuera del
+  filtro; la guía lo dice.
+- Honestidad: con el filtro activo solo aparecen los roles
+  documentados, y la nota #noexp-note lo dice mientras está activo y
+  enlaza la guía nueva "Cómo postularse sin experiencia"
+  (/guias/como-postularse-sin-experiencia/, foto Pexels de Vlada
+  Karpovich, 1125x750, verificada visualmente, sin texto).
+- La guía no promete contratación ni paga: qué piden los 5 roles, qué
+  preparar (perfil completo, español, evaluación), errores (roles de
+  experto sin dominio, DataAnnotation de un solo intento, perfil a
+  medias, comparar solo la tarifa) y el orden para empezar. Alignerr
+  se recomienda primero pero se advierte que ahora mismo no tiene un
+  rol abierto en el directorio.
+- Implementación: campo `sin_experiencia` (booleano, opcional) en
+  roles.json + roles.schema.json; `sinExperiencia` en
+  role_filter_data() y data-sin-experiencia en ambas tarjetas;
+  noexp_buttons_html en build.py; `sin_experiencia` en filterFields de
+  main.js (mecanismo genérico, sin predicado nuevo); nota con enlace
+  en ambos idiomas. No se tocaron la Academia, las estadísticas de
+  paga, la ficha de aplicación, /mexico/, la tabla de cobro ni el
+  filtro de paga mínima.
+- Commits 4491a2c (datos: 5 roles + esquema + guía + imagen) +
+  3448d4d (sitio) + 002e869 (tests: conteos actualizados); 265 tests
+  en verde (1 nuevo); 129 páginas, sitemap 124 URLs, 24 guías.
