@@ -589,3 +589,18 @@ referido donde exista. Nunca regalar tráfico.
   fecha, así que el "Verificado hace X días" envejece. Idea: que el sync
   actualice `last_verified` cuando confirma que el rol sigue listado.
 - Sin errores. Se avisa a Cassiel solo por el rol candidato de micro1.
+
+## 3 dic 2026 ~17:00 — Academia TrabajaIA v1 (T-ACAD, plan de competencia)
+- Sección nueva /academia/ (solo español, /en/ Fase 2 pendiente): índice + 6 módulos
+  (leer una rúbrica, pasar un assessment, golden response, Python para evaluar
+  código, revisión de código, errores comunes al postularse). Cada módulo con
+  dificultad, tiempo estimado, fecha de actualización y enlaces al catálogo.
+- Reglas: ninguna cifra de paga fuera de roles.json/platforms.json (test
+  test_academia_cifras_de_paga_salen_del_catalogo); sin reviews inventadas;
+  módulo 6 reutiliza y enlaza las guías existentes en vez de duplicarlas.
+- Enlaces: menú hamburguesa (tras Guías), pie (ES/EN) y sección en la home.
+  Sin certificado en v1 (eso es v2).
+- Commits 076ed79 (datos) + 70ae81c (sitio) + 20087b2 (tests); 234 tests en
+  verde; 128 páginas, sitemap 123 URLs, feed 15 (sin cambios). Deploy
+  7fae949d, verificado en vivo (home 200, /academia/ 200, módulos 200,
+  sitemap con 7 URLs /academia/, gangaka.com intacto).
