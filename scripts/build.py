@@ -2085,7 +2085,7 @@ def pay_terms_table_html(platforms: list[dict[str, Any]], lang: str = "es") -> s
         unpublished = "Not published"
         note = (
             "Method and frequency come from each platform's official FAQ "
-            "and its listing on aitrainer.work. When a detail is not "
+            "and public reference listings. When a detail is not "
             "published, the table says so. Terms can change: confirm them "
             "on the platform before applying."
         )
@@ -2099,9 +2099,9 @@ def pay_terms_table_html(platforms: list[dict[str, Any]], lang: str = "es") -> s
         unpublished = "No publicado"
         note = (
             "Medio y frecuencia según las FAQ oficiales de cada plataforma "
-            "y su ficha en aitrainer.work. Cuando un dato no está publicado, "
-            "la tabla lo dice. Las condiciones pueden cambiar: confírmalas "
-            "en la plataforma antes de postularte."
+            "y fichas públicas de referencia. Cuando un dato no está "
+            "publicado, la tabla lo dice. Las condiciones pueden cambiar: "
+            "confírmalas en la plataforma antes de postularte."
         )
     rows = ""
     for p in platforms:
