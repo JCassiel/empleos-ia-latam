@@ -66,6 +66,77 @@ def test_parse_pay_range_multiples_segmentos_solo_cuenta_los_por_hora():
     assert B.parse_pay_range("Mediana ~$10 USD/hora") == (10.0, 10.0)
 
 
+def test_pay_stats_from_roles_mediana_rango_y_n():
+    # La típica es la mediana de los puntos medios: ($30–60 -> 45),
+    # ($40 -> 40), ($85–110 -> 97.5) => mediana 45.
+    roles = [
+        {"pay": "$30–60/hora"},
+        {"pay": "$40/hora"},
+        {"pay": "$85–110/hora"},
+    ]
+    stats = B.pay_stats_from_roles(roles)
+    assert stats == {"n": 3, "typical": 45.0, "low": 30.0, "top": 110.0}
+
+
+def test_pay_stats_from_roles_un_solo_rol():
+    stats = B.pay_stats_from_roles([{"pay": "$10–$20/hora"}])
+    assert stats == {"n": 1, "typical": 15.0, "low": 10.0, "top": 20.0}
+
+
+def test_pay_stats_from_roles_hasta_usa_el_tope_como_punto():
+    stats = B.pay_stats_from_roles([{"pay": "Hasta $40 USD/hora"}])
+    assert stats == {"n": 1, "typical": 40.0, "low": 40.0, "top": 40.0}
+
+
+def test_pay_stats_from_roles_sin_paga_por_hora_devuelve_none():
+    assert B.pay_stats_from_roles([]) is None
+    assert B.pay_stats_from_roles([{"pay": "$54/tarea (SME)"}]) is None
+    assert B.pay_stats_from_roles([{"pay": "Varía por rol"}]) is None
+    assert B.pay_stats_from_roles([{"pay": None}]) is None
+    # Un rol sin paga no contamina a los que sí la tienen.
+    stats = B.pay_stats_from_roles([{"pay": "$54/tarea"}, {"pay": "$20/hora"}])
+    assert stats == {"n": 1, "typical": 20.0, "low": 20.0, "top": 20.0}
+
+
+def test_pay_stats_html_con_stats_es_y_muestra_pequena():
+    html = B.pay_stats_html({"n": 1, "typical": 45.0, "low": 30.0, "top": 60.0}, "es", heading=True)
+    assert "Estadísticas de paga" in html
+    assert "Paga típica (mediana)" in html
+    assert "$45 USD/hora" in html
+    assert "$30–$60 USD/hora" in html
+    assert "Paga declarada en los roles listados" in html
+    assert "Muestra pequeña: solo 1 tarifa publicada" in html
+
+
+def test_pay_stats_html_con_stats_sin_aviso_cuando_muestra_suficiente():
+    html = B.pay_stats_html({"n": 5, "typical": 30.0, "low": 8.0, "top": 40.0}, "es", heading=False)
+    assert "Paga típica (mediana)" in html
+    assert "$30 USD/hora" in html
+    assert "Muestra pequeña" not in html
+    # Sin encabezado no hay sección con título.
+    assert "<h2" not in html
+
+
+def test_pay_stats_html_sin_stats_no_inventa_cifras():
+    html = B.pay_stats_html(None, "es", heading=True)
+    assert "Todavía no hay tarifas publicadas" in html
+    assert "Paga típica (mediana)" not in html
+    assert "$" not in html
+    html_en = B.pay_stats_html(None, "en", heading=True)
+    assert "No rates have been posted" in html_en
+    assert "Typical pay (median)" not in html_en
+
+
+def test_pay_stats_html_en():
+    html = B.pay_stats_html({"n": 7, "typical": 80.0, "low": 35.0, "top": 120.0}, "en", heading=True)
+    assert "Pay statistics" in html
+    assert "Typical pay (median)" in html
+    assert "$80 USD/hr" in html
+    assert "$35–$120 USD/hr" in html
+    assert "Pay posted in the listed roles" in html
+    assert "Small sample" not in html
+
+
 def test_validate_roles_rechaza_paga_por_hora_no_parseable():
     roles = load("roles.json")
     bad = copy.deepcopy(roles)
@@ -1079,6 +1150,58 @@ def test_build_pagina_de_area_con_paga_y_guias(tmp_path):
     assert "Finanzas / contabilidad" in areas
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "/areas/" in sitemap
+
+
+def test_build_estadisticas_de_paga_en_pagina_de_area(tmp_path):
+    # Finanzas (n=1): típica del único rol, con aviso de muestra pequeña.
+    # Evaluación en español (n=5): típica de 5 tarifas, sin aviso.
+    out = tmp_path / "site"
+    B.build_site(out)
+    finanzas = (out / "categorias" / "finanzas-contabilidad.html").read_text(encoding="utf-8")
+    assert "Estadísticas de paga" in finanzas
+    assert "Paga típica (mediana)" in finanzas
+    assert "$45 USD/hora" in finanzas
+    assert "$30–$60 USD/hora" in finanzas
+    assert "Paga declarada en los roles listados" in finanzas
+    assert "Muestra pequeña: solo 1 tarifa publicada" in finanzas
+    espanol = (out / "categorias" / "evaluacion-en-espanol.html").read_text(encoding="utf-8")
+    assert "$30 USD/hora" in espanol
+    assert "$8–$40 USD/hora" in espanol
+    assert "Tarifas publicadas" in espanol
+    assert "Muestra pequeña" not in espanol
+
+
+def test_build_estadisticas_de_paga_en_ficha_de_plataforma(tmp_path):
+    # Mercor (n=7): típica, rango y nº de tarifas desde sus roles listados.
+    out = tmp_path / "site"
+    B.build_site(out)
+    mercor = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
+    assert "Estadísticas de paga" in mercor
+    assert "$80 USD/hora" in mercor
+    assert "$35–$120 USD/hora" in mercor
+    assert "Tarifas publicadas" in mercor
+    assert "Muestra pequeña" not in mercor
+    mercor_en = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
+    assert "Pay statistics" in mercor_en
+    assert "Typical pay (median)" in mercor_en
+    assert "$80 USD/hr" in mercor_en
+    assert "$35–$120 USD/hr" in mercor_en
+    assert "Small sample" not in mercor_en
+
+
+def test_build_estadisticas_de_paga_sin_roles_no_inventa_cifras(tmp_path):
+    # DataAnnotation no tiene roles listados: estado honesto, sin típica.
+    # AfterQuery y OneForma traen estimados en su pay_range ("típico;
+    # mediana $80", "Mediana ~$10"): jamás se publican como típica.
+    out = tmp_path / "site"
+    B.build_site(out)
+    for pid in ("dataannotation", "afterquery", "oneforma"):
+        page = (out / "plataformas" / f"{pid}.html").read_text(encoding="utf-8")
+        assert "Todavía no hay tarifas publicadas" in page
+        assert "Paga típica (mediana)" not in page
+        page_en = (out / "en" / "platforms" / f"{pid}.html").read_text(encoding="utf-8")
+        assert "No rates have been posted" in page_en
+        assert "Typical pay (median)" not in page_en
 
 
 def test_platform_faq_items_tres_preguntas_es():
