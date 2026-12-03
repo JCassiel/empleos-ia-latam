@@ -22,6 +22,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import statistics
 import sys
 import tempfile
 from typing import Any
@@ -2112,6 +2113,156 @@ def format_pay_range_display(pay_range: tuple[float | None, float | None]) -> st
     return f"{format_currency(low)}–{format_currency(top)} USD/hora"
 
 
+# Umbral de muestra pequeña (T-PAYSTATS): con menos de 3 tarifas
+# publicadas la típica es solo una referencia y se dice así en la página.
+PAY_STATS_MIN_SAMPLE = 3
+
+
+def pay_stats_from_roles(roles: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Estadísticas de paga desde los roles listados de un área o plataforma.
+
+    Solo usa tarifas publicadas por hora (el `pay` de cada rol, declarado
+    en su propia vacante): nunca se calcula nada desde el `pay_range`
+    general de la plataforma, que puede traer estimados ("Mediana ~$10",
+    "mínimo por hora estimada") — y los estimados no se publican como paga
+    (AUDITORIA.md, 1 dic 2026 ~14:55). Devuelve None si ningún rol tiene
+    paga por hora parseable.
+    Típica = mediana de los puntos medios de cada rol (un rol "$30–60/hora"
+    aporta $45); rango = mínimo de los mínimos a máximo de los máximos;
+    n = nº de roles con tarifa por hora.
+    """
+    points: list[float] = []
+    lows: list[float] = []
+    tops: list[float] = []
+    for role in roles:
+        parsed = parse_pay_range(role.get("pay"))
+        if parsed is None:
+            continue
+        low, top = parsed
+        low = top if low is None else low
+        points.append((low + top) / 2.0)
+        lows.append(low)
+        tops.append(top)
+    if not points:
+        return None
+    return {
+        "n": len(points),
+        "typical": statistics.median(points),
+        "low": min(lows),
+        "top": max(tops),
+    }
+
+
+def pay_stats_html(
+    stats: dict[str, Any] | None, lang: str = "es", *, heading: bool = True
+) -> str:
+    """Bloque de estadísticas de paga para una página de área o de plataforma.
+
+    Con stats: típica (mediana), rango publicado y nº de tarifas, con su
+    etiqueta de origen ("Paga declarada en los roles listados") y el aviso
+    de muestra pequeña cuando n < PAY_STATS_MIN_SAMPLE. Sin stats (ningún
+    rol con tarifa por hora): mensaje honesto, sin ninguna cifra.
+    Con heading=True el bloque es una sección con título (fichas de
+    plataforma); con heading=False es solo la lista de estadísticas
+    (páginas de área, dentro del encabezado).
+    """
+    unit = "USD/hr" if lang == "en" else "USD/hora"
+    if lang == "en":
+        title = "Pay statistics"
+        provenance = "Pay posted in the listed roles"
+        typical_label = "Typical pay (median)"
+        range_label = "Posted range"
+        rates_label = "Posted rates"
+        empty = (
+            "No rates have been posted on TrabajaIA yet, so there is no "
+            "typical pay to show: once roles are listed, their typical pay, "
+            "range, and number of rates will appear here."
+        )
+    else:
+        title = "Estadísticas de paga"
+        provenance = "Paga declarada en los roles listados"
+        typical_label = "Paga típica (mediana)"
+        range_label = "Rango publicado"
+        rates_label = "Tarifas publicadas"
+        empty = (
+            "Todavía no hay tarifas publicadas en TrabajaIA para calcular "
+            "la paga típica: cuando se listen roles, aquí aparecerán la "
+            "típica, el rango y el número de tarifas."
+        )
+    if stats is None:
+        body = f'<p class="section-note">{html.escape(empty)}</p>'
+        if not heading:
+            return body
+        return (
+            '<section class="section" aria-labelledby="titulo-paga">'
+            '<div class="container">'
+            '<div class="section-header">'
+            f'<h2 class="section-title" id="titulo-paga">{html.escape(title)}</h2>'
+            f'<p class="section-meta">{html.escape(provenance)}</p>'
+            "</div>"
+            f"{body}"
+            "</div></section>"
+        )
+    n = stats["n"]
+    typical = f"{format_currency(stats['typical'])} {unit}"
+    if stats["low"] == stats["top"]:
+        range_text = f"{format_currency(stats['low'])} {unit}"
+    else:
+        range_text = (
+            f"{format_currency(stats['low'])}–{format_currency(stats['top'])} {unit}"
+        )
+    small = ""
+    if n < PAY_STATS_MIN_SAMPLE:
+        if lang == "en":
+            plural = "rate" if n == 1 else "rates"
+            small = (
+                f"Small sample: only {n} posted {plural}; the typical may "
+                "change as more roles are listed."
+            )
+        else:
+            plural = "tarifa publicada" if n == 1 else "tarifas publicadas"
+            small = (
+                f"Muestra pequeña: solo {n} {plural}; la típica puede "
+                "cambiar cuando se listen más roles."
+            )
+    stats_dl = (
+        f'<dl class="hero-stats" aria-label="{html.escape(title, quote=True)}">'
+        '<div class="stat-item">'
+        f'<dt class="stat-label">{html.escape(typical_label)}</dt>'
+        f'<dd class="stat-value stat-value--pay">{html.escape(typical)}</dd>'
+        "</div>"
+        '<div class="stat-item">'
+        f'<dt class="stat-label">{html.escape(range_label)}</dt>'
+        f'<dd class="stat-value">{html.escape(range_text)}</dd>'
+        "</div>"
+        '<div class="stat-item">'
+        f'<dt class="stat-label">{html.escape(rates_label)}</dt>'
+        f'<dd class="stat-value">{n}</dd>'
+        "</div>"
+        "</dl>"
+    )
+    if not heading:
+        # Sin encabezado (páginas de área): la procedencia va en la nota.
+        note = f"{provenance}. {small}" if small else provenance
+        return stats_dl + f'\n<p class="section-note">{html.escape(note)}</p>'
+    # Con encabezado (fichas de plataforma): la procedencia ya está en el
+    # subtítulo; la nota solo aparece con el aviso de muestra pequeña.
+    note_html = (
+        f'\n<p class="section-note">{html.escape(small)}</p>' if small else ""
+    )
+    return (
+        '<section class="section" aria-labelledby="titulo-paga">'
+        '<div class="container">'
+        '<div class="section-header">'
+        f'<h2 class="section-title" id="titulo-paga">{html.escape(title)}</h2>'
+        f'<p class="section-meta">{html.escape(provenance)}</p>'
+        "</div>"
+        f"{stats_dl}"
+        f"{note_html}"
+        "</div></section>"
+    )
+
+
 def build_calculator_role_rows(
     roles: list[dict[str, Any]], platform_by_id: dict[str, dict[str, Any]], lang: str = "es"
 ) -> tuple[str, str]:
@@ -3081,6 +3232,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "notes_html": notes_html,
                 "roles_count": str(len(p_roles)),
                 "roles_html": p_roles_html,
+                "pay_stats_html": pay_stats_html(
+                    pay_stats_from_roles(p_roles), "es", heading=True
+                ),
                 "trust_html": platform_trust_html(platform, len(p_roles)),
             },
         )
@@ -3150,6 +3304,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "category_name": ctype,
                 "count_label": count_label,
                 "pay_range_label": pay_range_label,
+                "pay_stats_html": pay_stats_html(
+                    pay_stats_from_roles(c_roles), "es", heading=False
+                ),
                 "category_chips_html": build_category_chips(categories, active_slug=cslug),
                 "role_cards_html": c_roles_html,
                 "related_guides_html": related_guides_html,
@@ -3941,6 +4098,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "notes_html": notes_html,
                 "roles_count": str(len(p_roles)),
                 "roles_html": p_roles_html,
+                "pay_stats_html": pay_stats_html(
+                    pay_stats_from_roles(p_roles), "en", heading=True
+                ),
                 "trust_html": platform_trust_html(platform, len(p_roles), "en"),
             },
         )
