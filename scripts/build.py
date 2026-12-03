@@ -438,6 +438,28 @@ def validate_platforms(platforms: Any) -> tuple[list[str], set[str]]:
         if (prep is None) != (guide is None):
             errors.append(f"{prefix} ({pid}): 'test_prep' y 'test_prep_guide' van juntos.")
 
+        # Proceso de aplicación por rol (T-PROC): pasos ordenados +
+        # advertencias, solo con procesos documentados. El EN debe
+        # espejar al ES en número de puntos, como test_prep.
+        steps = item.get("apply_steps")
+        if steps is not None and (
+            not isinstance(steps, list) or not steps or not all(is_non_empty_str(s) for s in steps)
+        ):
+            errors.append(f"{prefix} ({pid}): 'apply_steps' debe ser una lista no vacía de textos.")
+        steps_en = item.get("apply_steps_en")
+        if steps is not None and (not isinstance(steps_en, list) or len(steps_en or []) != len(steps)):
+            errors.append(f"{prefix} ({pid}): 'apply_steps_en' debe tener el mismo número de pasos que 'apply_steps'.")
+        warns = item.get("apply_warnings")
+        if warns is not None and (
+            not isinstance(warns, list) or not warns or not all(is_non_empty_str(w) for w in warns)
+        ):
+            errors.append(f"{prefix} ({pid}): 'apply_warnings' debe ser una lista no vacía de textos.")
+        warns_en = item.get("apply_warnings_en")
+        if warns is not None and (not isinstance(warns_en, list) or len(warns_en or []) != len(warns)):
+            errors.append(f"{prefix} ({pid}): 'apply_warnings_en' debe tener el mismo número de avisos que 'apply_warnings'.")
+        if warns is not None and steps is None:
+            errors.append(f"{prefix} ({pid}): 'apply_warnings' sin 'apply_steps' no tiene sentido.")
+
         countries = item.get("eligible_countries")
         if countries is not None and (
             not isinstance(countries, list)
@@ -845,6 +867,14 @@ def is_en_ready_platform(platform: dict[str, Any]) -> bool:
     if platform.get("test_prep"):
         test_prep_en = platform.get("test_prep_en") or []
         if len(test_prep_en) != len(platform["test_prep"]):
+            return False
+    if platform.get("apply_steps"):
+        apply_steps_en = platform.get("apply_steps_en") or []
+        if len(apply_steps_en) != len(platform["apply_steps"]):
+            return False
+    if platform.get("apply_warnings"):
+        apply_warnings_en = platform.get("apply_warnings_en") or []
+        if len(apply_warnings_en) != len(platform["apply_warnings"]):
             return False
     return True
 
@@ -1883,6 +1913,67 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     )
 
 
+def apply_steps_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
+    """Sección "Pasos para postularte" (T-PROC) para la ficha de un rol.
+
+    Pasos ordenados + advertencias de la plataforma, solo con procesos
+    documentados (test_prep del catálogo, Academia, guías y el plan de
+    competencia). Si la plataforma no tiene proceso documentado, la
+    sección lo dice con honestidad en vez de inventar pasos.
+    """
+    if platform is None:
+        return ""
+    name = platform["name"]
+    if lang == "en":
+        title = "Steps to apply"
+        warnings_label = "Watch out for:"
+        note = (
+            "These steps are the platform's, not TrabajaIA's, and they can "
+            "change: confirm each step in the original posting before applying."
+        )
+        fallback = (
+            f"{name} does not publish a step-by-step of its process in this "
+            "listing: check the original posting for the steps and "
+            "requirements before applying."
+        )
+        steps = platform.get("apply_steps_en") or []
+        warnings = platform.get("apply_warnings_en") or []
+    else:
+        title = "Pasos para postularte"
+        warnings_label = "Advertencias:"
+        note = (
+            "Estos pasos son los de la plataforma, no los de TrabajaIA, y "
+            "pueden cambiar: confirma cada paso en la publicación original "
+            "antes de postularte."
+        )
+        fallback = (
+            f"{name} no publica un paso a paso de su proceso en esta "
+            "ficha: revisa la publicación original para ver los pasos y "
+            "requisitos antes de postularte."
+        )
+        steps = platform.get("apply_steps") or []
+        warnings = platform.get("apply_warnings") or []
+    if not steps:
+        return (
+            '<section class="detail-related" aria-labelledby="titulo-postularse">'
+            f'<h2 id="titulo-postularse">{title}</h2>'
+            f"<p>{html.escape(fallback)}</p>"
+            "</section>"
+        )
+    items = "".join(f"<li>{html.escape(step)}</li>" for step in steps)
+    body = f"<ol>{items}</ol>"
+    if warnings:
+        warn_items = "".join(f"<li>{html.escape(w)}</li>" for w in warnings)
+        body += f"<p><strong>{warnings_label}</strong></p><ul>{warn_items}</ul>"
+    body += f"<p>{html.escape(note)}</p>"
+    return (
+        '<section class="detail-related" aria-labelledby="titulo-postularse">'
+        f'<h2 id="titulo-postularse">{title}</h2>'
+        f"{body}"
+        "</section>"
+    )
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -1891,6 +1982,7 @@ def render_role_detail(
     related_posts: list[dict[str, Any]],
     domain: str,
     test_prep_html: str = "",
+    apply_steps_html_text: str = "",
     lang: str = "es",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
@@ -2088,6 +2180,7 @@ def render_role_detail(
             "stale_html": stale_html,
             "apply_url": role_apply_url(role, platform),
             "test_prep_html": test_prep_html,
+            "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
                 f"{role['title']} — {platform_name}"
                 + (f" · {pay_display}" if has_pay else "")
@@ -3140,7 +3233,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             )
         role_content = render_role_detail(
             empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
-            test_prep_html,
+            test_prep_html, apply_steps_html(platform),
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -4004,7 +4097,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             )
         role_content = render_role_detail(
             en_empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
-            test_prep_html, "en",
+            test_prep_html, apply_steps_html(platform, "en"), "en",
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
