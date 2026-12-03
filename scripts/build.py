@@ -32,6 +32,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 SCHEMAS_DIR = DATA_DIR / "schemas"
 POSTS_DIR = DATA_DIR / "posts"
+ACADEMIA_DIR = DATA_DIR / "academia"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
 PARTIALS_DIR = TEMPLATES_DIR / "partials"
@@ -1343,6 +1344,128 @@ def render_post_card(template: str, post: dict[str, Any]) -> str:
     )
 
 
+def _frontmatter_int(value: Any) -> int | None:
+    """Entero desde un valor de frontmatter (texto o entero); None si no es entero."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        try:
+            return int(value.strip())
+        except ValueError:
+            return None
+    return None
+
+
+def load_modules(
+    academia_dir: Path, post_slugs: set[str]
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Carga y valida los módulos de la Academia (data/academia/*.md).
+
+    Reutiliza el pipeline de posts (mismo frontmatter mínimo, mismo
+    render Markdown, mismas reglas de descripción ≤160 y cuerpo sin
+    puntos por revisar) y añade los campos propios del módulo:
+    `dificultad` (sencilla/media/alta), `tiempo_min` (entero positivo,
+    minutos estimados de lectura) y `orden` (entero, orden pedagógico
+    en el índice; único). Los slugs de módulo no pueden chocar con los
+    de las guías, aunque vivan en otra ruta, para no confundir.
+    Devuelve (módulos ordenados por `orden`, errores).
+    """
+    errors: list[str] = []
+    modules: list[dict[str, Any]] = []
+    if not academia_dir.is_dir():
+        return modules, errors
+    seen_slugs: set[str] = set(post_slugs)
+    seen_orders: set[int] = set()
+    parsed: list[tuple[Path, str, dict[str, Any], str]] = []
+    for path in sorted(academia_dir.glob("*.md")):
+        label = f"academia/{path.name}"
+        try:
+            frontmatter, body = parse_post_file(path)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{label}: {exc}")
+            continue
+        parsed.append((path, label, frontmatter, body))
+    for path, label, frontmatter, body in parsed:
+        file_errors, _, _ = validate_post_file(
+            frontmatter, body, path.stem, {}, seen_slugs
+        )
+        dificultad = frontmatter.get("dificultad")
+        if dificultad not in ("sencilla", "media", "alta"):
+            file_errors.append(
+                "'dificultad' debe ser sencilla, media o alta"
+            )
+        # El frontmatter llega como texto: normalizar a entero aquí.
+        tiempo = _frontmatter_int(frontmatter.get("tiempo_min"))
+        if tiempo is None or tiempo <= 0:
+            file_errors.append("'tiempo_min' debe ser un entero positivo (minutos)")
+        else:
+            frontmatter["tiempo_min"] = tiempo
+        orden = _frontmatter_int(frontmatter.get("orden"))
+        if orden is None or orden <= 0:
+            file_errors.append("'orden' debe ser un entero positivo")
+        elif orden in seen_orders:
+            file_errors.append(f"'orden' duplicado: {orden}")
+        else:
+            seen_orders.add(orden)
+            frontmatter["orden"] = orden
+        if file_errors:
+            errors.extend(f"{label}: {msg}" for msg in file_errors)
+            continue
+        modules.append(
+            {
+                **frontmatter,
+                "body_html": render_post_markdown(body),
+                "date_label": format_date_es(frontmatter.get("date")),
+            }
+        )
+    modules.sort(key=lambda m: (m["orden"], m["slug"]))
+    return modules, errors
+
+
+def build_module_jsonld(module: dict[str, Any], domain: str) -> str:
+    """JSON-LD BlogPosting de un módulo de la Academia (igual que las guías)."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": module["title"],
+        "description": module["description"],
+        "datePublished": module["date"],
+        "author": {"@type": "Person", "name": module["author"]},
+        "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": f"https://{domain}/academia/{module['slug']}",
+        },
+    }
+    if module.get("updated") and module["updated"] != module["date"]:
+        payload["dateModified"] = module["updated"]
+    serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
+DIFICULTAD_LABEL = {
+    "sencilla": "Sencilla",
+    "media": "Media",
+    "alta": "Alta",
+}
+
+
+def render_module_card(module: dict[str, Any]) -> str:
+    """Tarjeta de un módulo en el índice de la Academia: título,
+    descripción, dificultad y tiempo estimado de lectura."""
+    dificultad = DIFICULTAD_LABEL.get(module["dificultad"], module["dificultad"])
+    return (
+        '<article class="post-card module-card">'
+        f'<h3><a href="/academia/{html.escape(module["slug"], quote=True)}">'
+        f"{html.escape(module['title'])}</a></h3>"
+        f'<p class="post-meta"><span class="badge badge--{html.escape(module["dificultad"], quote=True)}">{html.escape(dificultad)}</span>'
+        f' · {int(module["tiempo_min"])} min de lectura</p>'
+        f"<p>{html.escape(module['description'])}</p>"
+        "</article>"
+    )
+
+
 # Agregadores competidores de empleo de IA: ningún botón "Aplicar" ni
 # URL de JobPosting puede apuntar a ellos (regla durable 2 dic 2026:
 # nunca regalar tráfico). Si la URL de origen de un rol es de un
@@ -2429,6 +2552,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     }
     posts, post_errors, drafts = load_posts(POSTS_DIR, platforms_by_id)
     errors.extend(post_errors)
+    modules, module_errors = load_modules(
+        ACADEMIA_DIR, {p["slug"] for p in posts}
+    )
+    errors.extend(module_errors)
     errors.extend(validate_glossary(
         glossary, roles, {p["slug"] for p in posts}
     ))
@@ -2504,6 +2631,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
+    academia_tpl = load_template(TEMPLATES_DIR / "academia.html")
+    modulo_tpl = load_template(TEMPLATES_DIR / "modulo.html")
 
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
     glosario_tpl = load_template(TEMPLATES_DIR / "glosario.html")
@@ -2542,6 +2671,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         for href, label in [
             ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
             ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
+            ("/academia/", "Academia"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
         ]
     )
@@ -2549,7 +2679,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         f'        <a href="{href}">{label}</a>'
         for href, label in [
             ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
-            ("/guias/", "Guides"), ("/en/calculator/", "Calculator"),
+            ("/guias/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
             ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
         ]
     )
@@ -2635,6 +2765,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 # /novedades/ (mismo precedente que Guías → /guias/).
                 "nav_novedades_href": "/novedades/",
                 "nav_novedades_label": "News" if lang == "en" else "Novedades",
+                # Academia: solo en español por ahora (Fase 2 pendiente);
+                # en inglés enlaza a /academia/ con etiqueta «Academy».
+                "nav_academia_href": "/academia/",
+                "nav_academia_label": "Academy" if lang == "en" else "Academia",
                 **{f"nav_{key}_href": path for key, path, _ in nav_items},
                 **{f"nav_{key}_label": label for key, _, label in nav_items},
                 **{f"{key}_current": (
@@ -3337,6 +3471,86 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             og_image_height=str(post["image_height"] or 630),
         )
 
+    # 6b. Academia (/academia/ + /academia/<slug>/). Solo español por
+    # ahora (Fase 2 pendiente, como las guías): sin versión /en/.
+    modules_html = "\n".join(render_module_card(m) for m in modules)
+    academia_content = render_template(
+        academia_tpl,
+        {
+            "modules_count": str(len(modules)),
+            "modules_html": modules_html,
+        },
+    )
+    pages["academia/index.html"] = render_page(
+        page_title=f"Academia: prepárate para los assessments — {site['site_name']}",
+        meta_description=(
+            "Academia gratuita de TrabajaIA: aprende a leer rúbricas, pasar "
+            "assessments, escribir golden responses y evaluar código."
+        ),
+        canonical_path="/academia/",
+        content_html=academia_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/academia/")
+    for module in modules:
+        others = [m for m in modules if m["slug"] != module["slug"]]
+        more_modules_html = ""
+        if others:
+            more_modules_html = (
+                '<section class="more-posts"><h2>Más módulos de la Academia</h2>'
+                '<div class="cards-grid">'
+                + "\n".join(render_module_card(m) for m in others)
+                + "</div></section>"
+            )
+        updated_html = ""
+        if module.get("updated") and module["updated"] != module["date"]:
+            updated_html = (
+                f' · Actualizado el <time datetime="{module["updated"]}">'
+                f"{format_date_es(module['updated'])}</time>"
+            )
+        dificultad = DIFICULTAD_LABEL.get(module["dificultad"], module["dificultad"])
+        module_content = render_template(
+            modulo_tpl,
+            {
+                "jsonld_html": (
+                    build_module_jsonld(module, site["domain"])
+                    + "\n"
+                    + build_breadcrumb_jsonld(
+                        [
+                            ("Inicio", "/"),
+                            ("Academia", "/academia/"),
+                            (module["title"], f"/academia/{module['slug']}"),
+                        ],
+                        site["domain"],
+                    )
+                ),
+                "title": module["title"],
+                "author": module["author"],
+                "date_iso": module["date"],
+                "date_label": module["date_label"],
+                "updated_html": updated_html,
+                "difficulty": dificultad,
+                "difficulty_class": module["dificultad"],
+                "time_min": str(int(module["tiempo_min"])),
+                "body_html": module["body_html"],
+                "share_url": whatsapp_share_url(
+                    f"{module['title']} — TrabajaIA",
+                    f"/academia/{module['slug']}",
+                    site["domain"],
+                ),
+                "more_modules_html": more_modules_html,
+            },
+        )
+        rel_path = f"academia/{module['slug']}.html"
+        canonical_path = f"/academia/{module['slug']}"
+        sitemap_paths.append(canonical_path)
+        pages[rel_path] = render_page(
+            page_title=f"{module['title']} — Academia {site['site_name']}",
+            meta_description=module["description"],
+            canonical_path=canonical_path,
+            content_html=module_content,
+            active_nav="",
+        )
 
     # 7. Calculadora de sueldo (/calculadora/index.html).
     calc_tpl = load_template(TEMPLATES_DIR / "calculadora.html")

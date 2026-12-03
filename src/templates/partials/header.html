@@ -2,8 +2,8 @@
 <!-- Header móvil compacto con menú hamburguesa (3 dic 2026, como Gangaka):
      en móvil una sola fila — marca (a inicio, sin enlace «Inicio»),
      Empleos, cápsula de idioma en el panel, toggle de tema solo icono y
-     hamburguesa; Plataformas, Guías, Calculadora, Glosario y Novedades
-     viven en el panel. En escritorio el nav completo sigue visible,
+     hamburguesa; Plataformas, Guías, Academia, Calculadora, Glosario y
+     Novedades viven en el panel. En escritorio el nav completo sigue visible,
      sin hamburguesa, y la cápsula de idioma queda junto al toggle. -->
 <header class="site-header">
   <div class="container header-inner">
@@ -20,6 +20,7 @@
         <a class="lang-capsule lang-capsule--menu" href="{{ lang_switch_url }}" aria-label="{{ lang_capsule_aria }}">{{ lang_capsule_label }}</a>
         <a class="{{ nav_plataformas_class }}"{{{ plataformas_current }}} href="{{ nav_plataformas_href }}">{{ nav_plataformas_label }}</a>
         <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="{{ nav_guias_href }}">{{ nav_guias_label }}</a>
+        <a class="nav-link" href="{{ nav_academia_href }}">{{ nav_academia_label }}</a>
         <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="{{ nav_calculadora_href }}">{{ nav_calculadora_label }}</a>
         <a class="{{ nav_glosario_class }}"{{{ glosario_current }}} href="{{ nav_glosario_href }}">{{ nav_glosario_label }}</a>
         <a class="nav-link" href="{{ nav_novedades_href }}">{{ nav_novedades_label }}</a>

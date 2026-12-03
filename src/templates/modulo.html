@@ -1,0 +1,24 @@
+<!-- src/templates/modulo.html -->
+{{{ jsonld_html }}}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/academia/">Academia</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
+    <h1 class="post-title">{{ title }}</h1>
+    <p class="post-meta">Por {{ author }} · <time datetime="{{ date_iso }}">{{ date_label }}</time>{{{ updated_html }}} · <span class="badge badge--{{ difficulty_class }}">{{ difficulty }}</span> · {{ time_min }} min de lectura</p>
+  </header>
+  <div class="post-content">
+{{{ body_html }}}
+  </div>
+  <footer class="post-footer">
+    <p>¿Te sirvió este módulo? Sigue con el resto de la <a href="/academia/">Academia</a> o <a href="/empleos/">ver los roles abiertos</a> y postularte.</p>
+    <p>Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a></p>
+  </footer>
+</article>
+{{{ more_modules_html }}}
