@@ -1412,6 +1412,91 @@ def test_build_pagina_de_rol_sin_guia_no_lleva_que_esperar(tmp_path):
     assert "Qué esperar en la prueba" not in page
 
 
+def test_build_pagina_de_rol_lleva_pasos_para_postularte(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    assert "Pasos para postularte" in page
+    assert "enlace mágico" in page
+    assert "background check" in page
+    assert "Advertencias:" in page
+    assert "sin VPN" in page
+    assert "4 semanas" in page
+    # Nota honesta: el proceso es de la plataforma y puede cambiar.
+    assert "pueden cambiar" in page
+    page_micro1 = (out / "empleos" / "spanish-bilingual-expert-mexico-micro1" / "index.html").read_text(encoding="utf-8")
+    assert "Crea tu cuenta en micro1" in page_micro1
+    assert "tu único intento" in page_micro1
+
+
+def test_build_pagina_de_rol_sin_proceso_documentado_lleva_aviso_honesto(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    # TELUS no tiene proceso documentado: la sección lo dice en vez de
+    # inventar pasos.
+    page = (out / "empleos" / "global-ai-expert-evaluator-telus" / "index.html").read_text(encoding="utf-8")
+    assert "Pasos para postularte" in page
+    assert "no publica un paso a paso" in page
+    assert "revisa la publicación original" in page
+
+
+def test_build_todos_los_roles_llevan_pasos_para_postularte(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = [r for r in load("roles.json") if r.get("status") == "open"]
+    assert len(roles) == 13
+    for role in roles:
+        es = (out / "empleos" / role["id"] / "index.html").read_text(encoding="utf-8")
+        assert "Pasos para postularte" in es, role["id"]
+        en = (out / "en" / "jobs" / role["id"] / "index.html").read_text(encoding="utf-8")
+        assert "Steps to apply" in en, role["id"]
+
+
+def test_en_pagina_de_rol_lleva_steps_to_apply(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "en" / "jobs" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    assert "Steps to apply" in page
+    assert "magic link" in page
+    assert "without a VPN" in page
+    assert "Watch out for:" in page
+    head, _, _ = page.partition('<h2 id="titulo-guias">')
+    assert "USD/hora" not in head
+
+
+def test_validate_platforms_apply_steps():
+    platforms = load("platforms.json")
+    mercor = next(p for p in platforms if p["id"] == "mercor")
+    errors, _ = B.validate_platforms([mercor])
+    assert errors == []
+
+    bad_en = copy.deepcopy(mercor)
+    bad_en["apply_steps_en"] = bad_en["apply_steps_en"][:-1]
+    errors, _ = B.validate_platforms([bad_en])
+    assert any("apply_steps_en" in e for e in errors)
+
+    bad_empty = copy.deepcopy(mercor)
+    bad_empty["apply_steps"] = []
+    errors, _ = B.validate_platforms([bad_empty])
+    assert any("apply_steps" in e for e in errors)
+
+    bad_warn = copy.deepcopy(mercor)
+    del bad_warn["apply_steps"]
+    del bad_warn["apply_steps_en"]
+    errors, _ = B.validate_platforms([bad_warn])
+    assert any("apply_warnings" in e and "sin 'apply_steps'" in e for e in errors)
+
+    bad_warn_en = copy.deepcopy(mercor)
+    bad_warn_en["apply_warnings_en"] = bad_warn_en["apply_warnings_en"][:-1]
+    errors, _ = B.validate_platforms([bad_warn_en])
+    assert any("apply_warnings_en" in e for e in errors)
+
+
+def test_apply_steps_html_sin_plataforma():
+    assert B.apply_steps_html(None) == ""
+    assert B.apply_steps_html(None, "en") == ""
+
+
 def test_build_novedades_y_feed(tmp_path):
     import xml.etree.ElementTree as ET
 
