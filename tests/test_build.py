@@ -2015,8 +2015,9 @@ def test_filtro_sin_experiencia_en_empleos(tmp_path):
     assert "no documentan sus requisitos" in js
     assert "do not document their requirements" in js
     assert "noexp-note" in js
-    # La nota enlaza la guía (en español en ambos idiomas, como las demás guías).
-    assert "/guias/como-postularse-sin-experiencia/" in js
+    # La nota enlaza la guía (en español en ambos idiomas, como las demás guías),
+    # en su forma canónica sin barra final (como enlaza el índice de guías).
+    assert '/guias/como-postularse-sin-experiencia">' in js
     # Las tarjetas llevan el dato: 5 verdaderos (los del Nivel 1 de la guía
     # de niveles) y 8 falsos; el de grabación de voz de micro1 es sencillo
     # pero sus requisitos no están documentados, así que queda fuera.
