@@ -624,3 +624,23 @@ referido donde exista. Nunca regalar tráfico.
   todas siguen saliendo del catálogo (test existente en verde).
 - Commits 025b20e (datos) + addfdc4 (sitio) + 916ddf6 (tests); 235 tests
   en verde; 128 páginas, sitemap 123 URLs (sin cambios de conteo).
+
+## 3 dic 2026 ~17:00 — Estadísticas de paga en áreas y plataformas (T-PAYSTATS, plan de competencia)
+- En cada página de área (/categorias/<área>/) y en cada ficha de plataforma
+  (ES y EN): paga típica (mediana de los puntos medios de cada rol), rango
+  publicado y nº de tarifas, calculados solo desde el `pay` publicado de
+  los roles listados en esa página. Etiqueta de origen: "Paga declarada en
+  los roles listados".
+- Solo declarado, nunca estimado: nada se calcula desde el `pay_range`
+  general de la plataforma (puede traer estimados: "Mediana ~$10" en
+  OneForma, "mínimo por hora estimada" en Prolific, "típico; mediana $80"
+  en AfterQuery), en línea con la regla del 1 dic ~14:55 (los estimados no
+  se publican como paga). Plataformas sin roles listados (17 de 22) muestran
+  el estado honesto sin ninguna cifra.
+- Muestra pequeña: con menos de 3 tarifas se avisa ("Muestra pequeña: solo
+  N tarifa(s) publicada(s)..."). Hoy 6 de 8 áreas y 3 de 5 plataformas con
+  roles caen en ese aviso; solo Evaluación en español (n=5, típica $30,
+  rango $8–$40) y Mercor (n=7, típica $80, rango $35–$120) no lo llevan.
+- Commits cec85f8 (sitio) + 0893b66 (tests); 246 tests en verde (11 nuevos,
+  incl. el guardián de que AfterQuery/OneForma/DataAnnotation nunca
+  muestren típica); 128 páginas, sitemap 123 URLs (sin cambios de conteo).
