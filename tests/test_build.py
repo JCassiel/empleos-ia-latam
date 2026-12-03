@@ -96,10 +96,10 @@ def _platforms_by_id():
     return {p["id"]: p for p in load("platforms.json")}
 
 
-def test_calculator_role_rows_doce_con_paga_y_cero_sin_paga():
+def test_calculator_role_rows_trece_con_paga_y_cero_sin_paga():
     roles = load("roles.json")
     paid_html, unpaid_html = B.build_calculator_role_rows(roles, _platforms_by_id())
-    assert paid_html.count("<tr>") == 12
+    assert paid_html.count("<tr>") == 13
     assert unpaid_html.count("<li>") == 0
     # Los dos roles sin paga (Rise, Lilt) se eliminaron con la limpieza
     # de plataformas sin referido: hoy todos los roles tienen paga.
@@ -923,7 +923,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 118  # índice + /empleos/ (1 + 12 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /areas/ + 7 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 12 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 39) + 404.html (fuera del sitemap)
+    assert len(html_files) == 121  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 23 guías) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 40) + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -961,7 +961,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 113  # 118 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 39 /en/ sí entran
+    assert sitemap.count("<url>") == 116  # 121 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 40 /en/ sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1277,7 +1277,7 @@ def test_build_novedades_y_feed(tmp_path):
     assert "<title>Novedades — TrabajaIA</title>" in page
     assert "Roles nuevos" in page
     assert "Últimas guías" in page
-    assert "Última actualización del tablero: 1 de diciembre de 2026" in page
+    assert "Última actualización del tablero: 3 de diciembre de 2026" in page
     assert 'href="/feed.xml"' in page
     # El feed es XML válido, con los roles nuevos y las últimas guías.
     feed = (out / "feed.xml").read_text(encoding="utf-8")
@@ -1286,7 +1286,7 @@ def test_build_novedades_y_feed(tmp_path):
     channel = root.find("channel")
     assert channel.find("title").text == "TrabajaIA — Novedades"
     items = channel.findall("item")
-    assert len(items) == 17  # 12 roles nuevos + 5 guías
+    assert len(items) == 15  # 10 roles nuevos en la ventana de 7 días (first_seen >= 2026-11-26) + 5 guías
     links = [i.find("link").text for i in items]
     assert "https://trabajaia.com/empleos/market-research-expert-insights-ai-trainer-mercor/" in links
     assert all("https://trabajaia.com/" in link for link in links)
@@ -1305,14 +1305,14 @@ def test_build_paginas_por_pais(tmp_path):
     B.build_site(out)
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "<title>Trabajos de entrenamiento de IA en México — TrabajaIA</title>" in mexico
-    assert "12 roles abiertos verificados" in mexico
+    assert "13 roles abiertos verificados" in mexico
     assert "Plataformas verificadas en México" in mexico
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Aún no tenemos roles con elegibilidad verificada para Colombia." in colombia
     assert "Aún sin roles verificados" in colombia
     paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
     assert 'href="/mexico/"' in paises
-    assert "12 roles verificados" in paises
+    assert "13 roles verificados" in paises
     assert "Próximamente — aún sin roles verificados" in paises
     # Solo México (con roles) y el índice entran al sitemap.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
@@ -1351,7 +1351,7 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     assert '<div id="roles-sorted" class="ledger" hidden></div>' in page
     # Contador de resultados (ya existía: se actualiza con los filtros).
     assert 'id="roles-counter"' in page
-    assert "Mostrando 12 de 12 roles" in page
+    assert "Mostrando 13 de 13 roles" in page
 
 
 # --- v5 "El Radar": identidad oscura de Gangaka ---
