@@ -1011,6 +1011,11 @@ input[type="search"] {
   font-size: 0.88rem;
   color: var(--ink-mute);
 }
+.filter-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-mute);
+}
 
 /* Grupos por plataforma en /empleos/ */
 .platform-groups {

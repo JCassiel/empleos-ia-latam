@@ -13,6 +13,7 @@
       monthsShort: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
       rolesCounter: (count, total) => "Mostrando " + count + " de " + total + " roles",
       fromPay: value => "Desde $" + value + " USD/hora",
+      minPayNote: value => "Solo se muestran roles con paga publicada que puede llegar al menos a $" + value + " USD/hora. Los roles sin paga publicada no aparecen con este filtro.",
       removeFilter: label => "Quitar filtro: " + label,
       recommendOneLeft: "Falta una respuesta",
       recommendTwoLeft: "Faltan dos respuestas",
@@ -48,6 +49,7 @@
       monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       rolesCounter: (count, total) => "Showing " + count + " of " + total + " roles",
       fromPay: value => "From $" + value + " USD/hr",
+      minPayNote: value => "Only roles with posted pay that can reach at least $" + value + " USD/hr are shown. Roles without posted pay do not appear with this filter.",
       removeFilter: label => "Remove filter: " + label,
       recommendOneLeft: "One answer left",
       recommendTwoLeft: "Two answers left",
@@ -87,6 +89,18 @@
     tipo: "type",
     paga: "hasPay"
   };
+  // Paga mínima (T-FILT): opciones del filtro visible en /empleos/ y
+  // /en/jobs/. El 40 solo llega por el recomendador, que ya lo usaba.
+  const MINPAY_OPTIONS = ["10", "15", "20", "30", "40"];
+  // Semántica del filtro: el rol califica si su paga puede llegar al
+  // menos al mínimo (tope del rango >= mínimo). Sin paga publicada el
+  // rol nunca cumple un mínimo: no se esconde en silencio, la nota
+  // #minpay-note lo dice mientras el filtro está activo.
+  function meetsMinPay(payTop, minimum) {
+    if (!(minimum > 0)) return true;
+    if (payTop === "" || payTop === null || payTop === undefined) return false;
+    return Number(payTop) >= minimum;
+  }
   const fold = text => (text || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
   // Mapa de zonas horarias IANA a moneda local (sin IP ni backend).
@@ -497,7 +511,7 @@
       if (values.length && !values.includes(role[field])) return false;
     }
     const minimum = Number(params.get("minimo"));
-    if (minimum > 0 && (role.payTop === "" || Number(role.payTop) < minimum)) return false;
+    if (!meetsMinPay(role.payTop, minimum)) return false;
     return matchesArea(role, params.get("area")) &&
       fold(role.search).includes(fold(params.get("q")).trim());
   }
@@ -511,6 +525,7 @@
     const groups = list.querySelectorAll("[data-platform-group]");
     const search = form.querySelector("#filter-search");
     const counter = document.querySelector("#roles-counter");
+    const minPayNote = document.querySelector("#minpay-note");
     const empty = document.querySelector("#roles-empty");
     const profile = form.querySelector("#profile-filters");
     const profileChips = form.querySelector("#profile-chips");
@@ -578,7 +593,7 @@
         selected.forEach(value => params.append(key, value));
       }
       if (!Object.hasOwn(areaLabels, params.get("area"))) params.delete("area");
-      if (!["15", "40"].includes(params.get("minimo"))) params.delete("minimo");
+      if (!MINPAY_OPTIONS.includes(params.get("minimo"))) params.delete("minimo");
       if (!SORTS.includes(params.get("orden") || "")) params.delete("orden");
       return params;
     }
@@ -593,6 +608,13 @@
       }
       for (const group of groups) group.hidden = !group.querySelector(".role-card:not([hidden])");
       counter.textContent = T.rolesCounter(count, cards.length);
+      // Nota honesta del filtro de paga mínima: con el filtro activo
+      // los roles sin paga publicada no aparecen; la nota lo dice.
+      if (minPayNote) {
+        const min = params.get("minimo");
+        minPayNote.hidden = !min;
+        if (min) minPayNote.textContent = T.minPayNote(min);
+      }
       empty.hidden = count > 0;
       updateFilterCount();
       // Ordenación (P1-11): con un orden elegido, las tarjetas visibles
@@ -1021,5 +1043,7 @@
   // Harness Node del menú móvil (tests/fixtures/menu_toggle.js).
   if (typeof window !== "undefined") {
     window.__trabajaiaMenu = { menuNextState };
+    // Harness Node del filtro de paga mínima (tests/fixtures/minpay_filter.js).
+    window.__trabajaiaMinPay = { meetsMinPay, MINPAY_OPTIONS };
   }
 })();

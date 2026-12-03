@@ -3339,6 +3339,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "pay_buttons_html": build_filter_buttons([
                 ("", "Todas"), ("true", "Con paga publicada"), ("false", "Sin paga publicada"),
             ]),
+            "minpay_buttons_html": build_filter_buttons([
+                ("", "Todas"),
+                ("10", "Desde $10/hora"), ("15", "Desde $15/hora"),
+                ("20", "Desde $20/hora"), ("30", "Desde $30/hora"),
+            ]),
             "type_buttons_html": build_filter_buttons([("", "Todos")] + [(t, t) for t in role_types]),
             "grouped_roles_html": "\n".join(grouped_sections),
             "ledger_total_html": ledger_total_html,
@@ -4224,6 +4229,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "difficulty_buttons_html": build_filter_buttons([("", "All")] + [(k, DIFFICULTY_LABELS_EN[k]) for k in VALID_DIFFICULTIES]),
             "pay_buttons_html": build_filter_buttons([
                 ("", "All"), ("true", "With posted pay"), ("false", "Without posted pay"),
+            ]),
+            "minpay_buttons_html": build_filter_buttons([
+                ("", "All"),
+                ("10", "From $10/hr"), ("15", "From $15/hr"),
+                ("20", "From $20/hr"), ("30", "From $30/hr"),
             ]),
             "type_buttons_html": build_filter_buttons([("", "All")] + [(es, en) for en, es in en_role_types]),
             "grouped_roles_html": "\n".join(en_grouped_sections),
