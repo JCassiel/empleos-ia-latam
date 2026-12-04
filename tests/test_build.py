@@ -1010,7 +1010,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 204  # 202 anteriores + simulador ES + EN (Top 9)
+    assert len(html_files) == 206  # 204 anteriores + saturación ES + EN (índice de saturación)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1051,7 +1051,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 199  # 204 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad y las 2 del simulador sí entran
+    assert sitemap.count("<url>") == 201  # 206 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador y las 2 de saturación sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1704,7 +1704,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 204
+    assert len(list(out.rglob("*.html"))) == 206
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2318,6 +2318,129 @@ def test_simulador_paginas(tmp_path):
     assert 'href="/simulador/"' in academia
     assert 'href="/simulador/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
     assert 'href="/en/simulator/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+
+
+def test_saturacion_por_plataforma_puro():
+    # Índice de saturación: orden por roles abiertos desc, desempate por
+    # rol más reciente; nuevos = first_seen dentro de los últimos 30 días
+    # (el día del corte incluido); plataformas sin roles al final, con
+    # ultimo_rol y dias_desde_ultimo en None.
+    hoy = _date(2026, 12, 4)
+    platforms = [
+        {"id": "a", "name": "A"},
+        {"id": "b", "name": "B"},
+        {"id": "c", "name": "C"},
+        {"id": "d", "name": "D"},
+        {"id": "e", "name": "E"},
+    ]
+
+    def rol(pid, first_seen):
+        return {"platform_id": pid, "status": "open", "first_seen": first_seen}
+
+    roles = [
+        rol("a", "2026-12-03"), rol("a", "2026-11-20"), rol("a", "2026-11-03"),
+        rol("b", "2026-12-01"), rol("b", "2026-11-25"),
+        rol("c", "2026-12-03"), rol("c", "2026-11-30"),
+        rol("e", "2026-11-04"),
+    ]
+    filas = B.saturacion_por_plataforma(platforms, roles, today=hoy)
+    assert [f["platform"]["id"] for f in filas] == ["a", "c", "b", "e", "d"]
+    por_id = {f["platform"]["id"]: f for f in filas}
+    assert por_id["a"]["roles_abiertos"] == 3
+    assert por_id["a"]["nuevos_30d"] == 2  # el del 2026-11-03 queda fuera
+    assert por_id["a"]["ultimo_rol"] == "2026-12-03"
+    assert por_id["a"]["dias_desde_ultimo"] == 1
+    assert por_id["c"]["roles_abiertos"] == 2  # empate con B, más reciente
+    assert por_id["b"]["dias_desde_ultimo"] == 3
+    assert por_id["e"]["nuevos_30d"] == 1  # justo en el corte (hoy - 30 días)
+    assert por_id["e"]["dias_desde_ultimo"] == 30
+    assert por_id["d"]["roles_abiertos"] == 0
+    assert por_id["d"]["nuevos_30d"] == 0
+    assert por_id["d"]["ultimo_rol"] is None
+    assert por_id["d"]["dias_desde_ultimo"] is None
+
+
+def test_saturacion_dias_label():
+    assert B.saturacion_dias_label(None) == "—"
+    assert B.saturacion_dias_label(0) == "Hoy"
+    assert B.saturacion_dias_label(0, "en") == "Today"
+    assert B.saturacion_dias_label(1) == "Hace 1 día"
+    assert B.saturacion_dias_label(1, "en") == "1 day ago"
+    assert B.saturacion_dias_label(5) == "Hace 5 días"
+    assert B.saturacion_dias_label(5, "en") == "5 days ago"
+
+
+def test_indice_saturacion_paginas(tmp_path):
+    # Índice de saturación, 4 dic 2026: /saturacion/ y /en/saturation/
+    # con una fila por plataforma activa, orden del helper, enlaces a
+    # ficha y a roles, ventana de observación y avisos de honestidad.
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = [r for r in load("roles.json") if r.get("status") == "open"]
+    platforms = load("platforms.json")
+    hoy = _date.today()
+    page = (out / "saturacion" / "index.html").read_text(encoding="utf-8")
+    en_page = (out / "en" / "saturation" / "index.html").read_text(encoding="utf-8")
+    # El orden de filas del HTML es el del helper puro.
+    esperado = B.saturacion_por_plataforma(platforms, roles, today=hoy)
+    orden_html = re.findall(r'<tr data-platform="([^"]+)">', page)
+    assert orden_html == [f["platform"]["id"] for f in esperado]
+    assert re.findall(r'<tr data-platform="([^"]+)">', en_page) == orden_html
+    assert len(orden_html) == len(platforms)
+    # Resumen y ventana, calculados desde los datos reales.
+    n_con_roles = sum(1 for f in esperado if f["roles_abiertos"] > 0)
+    ventana_inicio = min(r["first_seen"] for r in roles)
+    for body, inicio in (
+        (page, B.format_date_es(ventana_inicio)),
+        (en_page, B.format_date_en(ventana_inicio)),
+    ):
+        assert f"{len(roles)} roles abiertos" in body or f"{len(roles)} open roles" in body
+        assert inicio in body
+        assert "Sin roles publicados" in body or "No roles published" in body
+    assert page.count("<td>Sin roles publicados</td>") == len(platforms) - n_con_roles
+    assert en_page.count("<td>No roles published</td>") == len(platforms) - n_con_roles
+    # La primera fila es la plataforma con más roles abiertos.
+    top = max(esperado, key=lambda f: f["roles_abiertos"])
+    assert orden_html[0] == top["platform"]["id"]
+    assert top["roles_abiertos"] == sum(
+        1 for r in roles if r["platform_id"] == top["platform"]["id"]
+    )
+    # Cada plataforma enlaza a su ficha y (si tiene roles) a sus roles.
+    for f in esperado:
+        pid = f["platform"]["id"]
+        assert f'href="/plataformas/{pid}"' in page
+        assert f'href="/en/platforms/{pid}"' in en_page
+        if f["roles_abiertos"] > 0:
+            assert f'href="/empleos/?platform={pid}"' in page
+            assert f'href="/en/jobs/?platform={pid}"' in en_page
+            assert f">{f['roles_abiertos']}</a>" in page
+    # Días desde el último rol nuevo de la plataforma más reciente.
+    mas_reciente = max(
+        (f for f in esperado if f["ultimo_rol"]), key=lambda f: f["ultimo_rol"]
+    )
+    dias = (hoy - _date.fromisoformat(mas_reciente["ultimo_rol"])).days
+    assert B.saturacion_dias_label(dias) in page
+    # Honestidad: el índice mide solo lo publicado en TrabajaIA, la
+    # ventana es corta y el ritmo no es una tasa estable; sin promesas.
+    for body in (page, en_page):
+        assert "solo los roles publicados en TrabajaIA" in body or "only the roles published on TrabajaIA" in body
+        assert "volumen total de proyectos" in body or "total project volume" in body
+        assert "tasa estable" in body or "stable rate" in body
+        assert "probabilidad" not in body.lower()
+        assert "garantizado" not in body.lower()
+        assert "seguro que te contratan" not in body.lower()
+        assert "promesa de contratación" in body or "promise of hiring" in body
+    # Sitemap, hreflang, menú y pie.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/saturacion/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/saturation/</loc>" in sitemap
+    assert 'hreflang="en" href="https://trabajaia.com/en/saturation/"' in page
+    assert 'hreflang="es" href="https://trabajaia.com/saturacion/"' in en_page
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/saturacion/"' in home
+    assert 'href="/en/saturation/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/saturacion/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/en/saturation/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
 
 
 def test_simulador_nodo(tmp_path):
