@@ -3534,22 +3534,27 @@ def poder_adquisitivo_neto_mxn(
 def poder_adquisitivo_rol_default(
     roles: list[dict[str, Any]], platform_by_id: dict[str, dict[str, Any]]
 ) -> dict[str, Any] | None:
-    """Rol por defecto del panel: el rol mediano entre los roles con paga
-    por hora cuyo medio de cobro documentado permite estimar el neto
-    (pay_method_options no vacío). Sin neto no hay respuesta a «¿qué me
-    compra mi trabajo?», así que esos roles no pueden ser el valor
-    inicial.
+    """Rol por defecto del panel: el rol de MENOR paga entre los roles
+    con paga por hora cuyo medio de cobro documentado permite estimar
+    el neto (pay_method_options no vacío). Sin neto no hay respuesta a
+    «¿qué me compra mi trabajo?», así que esos roles no pueden ser el
+    valor inicial.
 
-    Mediana sobre los topes de paga: con un número par de candidatos es
-    el promedio de los dos topes centrales, y ningún rol tiene por qué
-    coincidir con ella. Se elige el rol cuyo tope esté más cerca de la
-    mediana; en caso de empate, mayor piso de paga y luego menor id,
-    para que el resultado sea determinista.
+    Es el punto de entrada realista del público de la página: quien
+    empieza en entrenamiento de IA entra por los roles de menor paga.
+    Además es el único criterio que deja ver el gradiente en la primera
+    impresión con los datos reales: con la mediana anterior ($80/hora,
+    neto MX$135,592) los 173 productos cabían en un mes y la tabla era
+    plana; con el rol más bajo el resumen ya muestra productos en 2
+    meses. No se baja la carga a 5 h/semana para fabricar el gradiente:
+    las 20 h/semana se mantienen.
 
-    Hoy (8 candidatos, topes 10, 35, 40, 40, 80, 110, 120, 120):
-    mediana 60; empatan a distancia 20 el de $40/hora y el de $80/hora;
-    gana Data Analysis Expert – Evaluator (Mercor, $80/hora plano,
-    Stripe) por mayor piso ($80 frente a $40).
+    Desempate determinista: menor tope, luego menor piso y luego menor
+    id.
+
+    Hoy (8 candidatos, topes 10, 35, 40, 40, 80, 110, 120, 120): gana
+    Android AI Evaluator - Spanish (Mexico) (Outlier, $8–$10/hora,
+    PayPal) con tope $10/hora.
     """
     candidates = []
     for role in roles:
@@ -3563,14 +3568,11 @@ def poder_adquisitivo_rol_default(
         candidates.append(role)
     if not candidates:
         return None
-    tops = sorted(parse_pay_top(r.get("pay")) or 0.0 for r in candidates)
-    n = len(tops)
-    median = tops[n // 2] if n % 2 == 1 else (tops[n // 2 - 1] + tops[n // 2]) / 2
     return sorted(
         candidates,
         key=lambda r: (
-            abs((parse_pay_top(r.get("pay")) or 0.0) - median),
-            -(parse_pay_low(r.get("pay")) or 0.0),
+            parse_pay_top(r.get("pay")) or 0.0,
+            parse_pay_low(r.get("pay")) or 0.0,
             r["id"],
         ),
     )[0]
