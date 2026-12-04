@@ -1950,6 +1950,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "pay_class": pay_class,
             "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
+            "semaforo_badge_html": semaforo_badge_html(role, platform, lang),
             "monthly_html": monthly_html,
             "difficulty": difficulty,
             "difficulty_label": difficulty_label,
@@ -2158,6 +2159,122 @@ def pay_terms_table_html(platforms: list[dict[str, Any]], lang: str = "es") -> s
     )
 
 
+# --- Semáforo de veracidad y estabilidad del rol (auditoría Gemini Top 2) ---
+# El color mide CUÁNTA información documentada tiene el rol en esta página,
+# no si el rol es confiable ni si la contratación está garantizada. Solo
+# hechos de roles.json / platforms.json: paga publicada, elegibilidad desde
+# México, proceso de postulación (apply_steps) y duración del proyecto.
+
+SEMAFORO_CHECKS_ES = (
+    ("pay", "Paga publicada"),
+    ("mexico", "Elegibilidad desde México documentada"),
+    ("steps", "Proceso de postulación documentado"),
+    ("duration", "Duración del proyecto documentada"),
+)
+SEMAFORO_CHECKS_EN = (
+    ("pay", "Posted pay"),
+    ("mexico", "Eligibility from Mexico documented"),
+    ("steps", "Application process documented"),
+    ("duration", "Project duration documented"),
+)
+SEMAFORO_LEVEL_ES = {
+    "verde": "Información completa",
+    "ambar": "Información parcial",
+    "rojo": "Información incompleta",
+}
+SEMAFORO_LEVEL_EN = {
+    "verde": "Complete information",
+    "ambar": "Partial information",
+    "rojo": "Incomplete information",
+}
+
+
+def truth_semaphore(role: dict[str, Any], platform: dict[str, Any] | None) -> tuple[int, list[tuple[str, bool]]]:
+    """Puntuación 0-4 de información documentada de un rol.
+
+    Cuatro hechos, todos de roles.json / platforms.json. La duración solo
+    cuenta si el rol trae project_duration (hoy solo AnyoneAI lo documenta).
+    """
+    checks = [
+        ("pay", bool(role.get("pay"))),
+        ("mexico", role.get("mexico_eligible") is True),
+        ("steps", bool(platform and platform.get("apply_steps"))),
+        ("duration", bool(role.get("project_duration"))),
+    ]
+    return sum(1 for _, ok in checks if ok), checks
+
+
+def semaforo_level(score: int) -> str:
+    """Color del semáforo: 4 verde, 3 ámbar, 2 o menos rojo."""
+    if score >= 4:
+        return "verde"
+    if score == 3:
+        return "ambar"
+    return "rojo"
+
+
+def semaforo_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: str = "es") -> str:
+    """Bloque del semáforo para la ficha de un rol (ES+EN).
+
+    Lista los 4 datos con su estado y deja claro que es según lo
+    documentado en la página, nunca una garantía.
+    """
+    score, checks = truth_semaphore(role, platform)
+    level = semaforo_level(score)
+    if lang == "en":
+        title = "Role truthfulness and stability traffic light"
+        level_label = SEMAFORO_LEVEL_EN[level]
+        count_label = f"{score} of 4 facts documented"
+        ok_label = "Documented"
+        no_label = "Not documented"
+        note = (
+            "Based on what is documented on this page. This is not a guarantee "
+            "of hiring, pay, or stability: the platform sets the terms and they "
+            "can change."
+        )
+        checks_labels = dict(SEMAFORO_CHECKS_EN)
+    else:
+        title = "Semáforo de veracidad y estabilidad del rol"
+        level_label = SEMAFORO_LEVEL_ES[level]
+        count_label = f"{score} de 4 datos documentados"
+        ok_label = "Documentado"
+        no_label = "No documentado"
+        note = (
+            "Según lo documentado en esta página. No es una garantía de "
+            "contratación, paga ni estabilidad: las condiciones las pone la "
+            "plataforma y pueden cambiar."
+        )
+        checks_labels = dict(SEMAFORO_CHECKS_ES)
+    items = "".join(
+        '<li class="semaforo-check--ok">✓ '
+        f"{html.escape(checks_labels[key])} · {ok_label}</li>"
+        if ok
+        else '<li class="semaforo-check--no">✗ '
+        f"{html.escape(checks_labels[key])} · {no_label}</li>"
+        for key, ok in checks
+    )
+    return (
+        f'<section class="detail-related semaforo semaforo--{level}" aria-labelledby="titulo-semaforo">'
+        f'<h2 id="titulo-semaforo">{html.escape(title)}</h2>'
+        f'<p class="semaforo-level"><span class="semaforo-dot" aria-hidden="true"></span>'
+        f"<strong>{html.escape(level_label)}</strong> · {html.escape(count_label)}</p>"
+        f'<ul class="semaforo-checks">{items}</ul>'
+        f'<p class="semaforo-note">{html.escape(note)}</p>'
+        "</section>"
+    )
+
+
+def semaforo_badge_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: str = "es") -> str:
+    """Insignia compacta del semáforo para las tarjetas de rol en listados."""
+    score, _ = truth_semaphore(role, platform)
+    level = semaforo_level(score)
+    label = SEMAFORO_LEVEL_EN[level] if lang == "en" else SEMAFORO_LEVEL_ES[level]
+    return (
+        f'<p class="semaforo-badge semaforo-badge--{level}">'
+        f'<span class="semaforo-dot" aria-hidden="true"></span>{html.escape(label)}</p>'
+    )
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -2352,6 +2469,7 @@ def render_role_detail(
             "pay_class": pay_class,
             "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
+            "semaforo_html": semaforo_html(role, platform, lang),
             "monthly_html": role_monthly_html(pay_top, hours, lang),
             "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
             "difficulty_class": DIFFICULTY_CLASSES[difficulty],

@@ -20,6 +20,7 @@
      rellenos y bordes decorativos siguen usando --lime/--coral. */
   --lime-text: #c8f542;
   --coral-text: #ff5c38;
+  --amber-text: #f2b234;
   /* Texto sobre fondo lima (marca, chips activos, botones Aplicar):
      oscuro fijo en ambos temas. */
   --on-lime: #0e1513;
@@ -48,6 +49,7 @@ html[data-theme="light"] {
   --lime-text: #4a6800;
   --lime-tint: rgba(74, 104, 0, 0.12);
   --coral-text: #b3271e;
+  --amber-text: #8a6100;
   --coral-tint: rgba(179, 39, 30, 0.10);
   --ink-tint: rgba(14, 21, 19, 0.10);
   color-scheme: light;
@@ -1361,6 +1363,36 @@ input[type="search"] {
   color: var(--lime-text);
   font-weight: 600;
 }
+
+/* Semáforo de veracidad (auditoría Gemini Top 2): el color mide cuánta
+   información documentada tiene el rol, no su confiabilidad. */
+.semaforo {
+  border-left: 4px solid var(--line);
+  padding-left: 1rem;
+}
+.semaforo--verde { border-left-color: var(--lime-text); }
+.semaforo--ambar { border-left-color: var(--amber-text); }
+.semaforo--rojo { border-left-color: var(--coral-text); }
+.semaforo-level { margin: 0.25rem 0 0.5rem; }
+.semaforo-dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: baseline;
+}
+.semaforo--verde .semaforo-dot,
+.semaforo-badge--verde .semaforo-dot { background: var(--lime-text); }
+.semaforo--ambar .semaforo-dot,
+.semaforo-badge--ambar .semaforo-dot { background: var(--amber-text); }
+.semaforo--rojo .semaforo-dot,
+.semaforo-badge--rojo .semaforo-dot { background: var(--coral-text); }
+.semaforo-checks { list-style: none; padding: 0; margin: 0.5rem 0; }
+.semaforo-checks li { margin-bottom: 0.25rem; }
+.semaforo-check--no { color: var(--ink-mute); }
+.semaforo-note { color: var(--ink-mute); font-size: 0.9rem; margin-bottom: 0; }
+.semaforo-badge { margin: 0.4rem 0 0; font-size: 0.85rem; color: var(--ink-mute); }
 
 .badge {
   display: inline-block;
