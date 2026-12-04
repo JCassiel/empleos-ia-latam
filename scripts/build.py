@@ -2275,6 +2275,286 @@ def semaforo_badge_html(role: dict[str, Any], platform: dict[str, Any] | None, l
     )
 
 
+# --- Calculadora de ingreso neto real (auditoría Gemini Top 2) ---
+# Comisiones documentadas en la guía de pagos
+# (data/posts/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md):
+# PayPal: recibir un pago comercial internacional cuesta 4,45% + US$0,30
+# (3,95% + 0,50%), más IVA del 16% sobre la comisión; convertir a pesos
+# cuesta 3,5% más IVA. Costo total ~9%. Wise: conversión USD→MXN 0,4%–1%;
+# recibir por ACH es gratis. Stripe: sin comisión de cobro documentada en
+# la guía (el pago llega en pesos al banco). Impuestos: solo una nota
+# general (RESICO 1%–2,5%), nunca una deducción calculada.
+PAYPAL_RECEIVE_RATE = 0.0445
+PAYPAL_RECEIVE_FIXED_USD = 0.30
+PAYPAL_FX_RATE = 0.035
+IVA_MX = 0.16
+WISE_FX_MIN = 0.004
+WISE_FX_MAX = 0.01
+PAYMENTS_PER_MONTH = {"Semanal": 4.33, "Quincenal": 2, "Mensual": 1}
+
+
+def pay_method_options(pay_method: str | None) -> list[str]:
+    """Medios de cobro con comisión conocida, del medio documentado.
+
+    Devuelve claves ("stripe" / "paypal" / "wise") en el orden del texto.
+    Un medio sin comisión documentada (Airtm, ACH, Dots, Venmo) no genera
+    opción: se dice "no publicado", no se inventa.
+    """
+    if not pay_method:
+        return []
+    m = pay_method.strip().lower()
+    options = []
+    if "stripe" in m:
+        options.append("stripe")
+    if m.startswith("paypal") or " o paypal" in m:
+        options.append("paypal")
+    if "wise" in m:
+        options.append("wise")
+    return options
+
+
+def compute_net(gross_usd: float, method: str, payments_per_month: float | None = None) -> dict[str, Any] | None:
+    """Bruto vs neto de un mes, con las comisiones documentadas.
+
+    method: "paypal" | "stripe" | "wise". payments_per_month: pagos al mes
+    según la frecuencia documentada (4.33 semanal, 2 quincenal, 1 mensual);
+    None si no está publicada: la parte fija (US$0,30 por pago) no se resta
+    y se avisa. Devuelve el desglose, o None si el método no tiene comisión
+    documentada. La guía lo valida: US$100 por PayPal en un pago dan
+    US$94,49 tras la recepción y ~US$90,65 tras la conversión.
+    """
+    if method == "stripe":
+        return {
+            "gross": gross_usd, "receive_fee": 0.0, "fixed_fee": 0.0,
+            "fixed_included": True, "fx_fee": 0.0,
+            "net": gross_usd, "net_min": None, "net_max": None,
+        }
+    if method == "paypal":
+        receive_fee = gross_usd * PAYPAL_RECEIVE_RATE * (1 + IVA_MX)
+        fixed_included = payments_per_month is not None
+        fixed_fee = (
+            PAYPAL_RECEIVE_FIXED_USD * (1 + IVA_MX) * payments_per_month
+            if fixed_included else 0.0
+        )
+        after_receive = gross_usd - receive_fee - fixed_fee
+        fx_fee = after_receive * PAYPAL_FX_RATE * (1 + IVA_MX)
+        return {
+            "gross": gross_usd, "receive_fee": receive_fee, "fixed_fee": fixed_fee,
+            "fixed_included": fixed_included, "fx_fee": fx_fee,
+            "net": after_receive - fx_fee, "net_min": None, "net_max": None,
+        }
+    if method == "wise":
+        return {
+            "gross": gross_usd, "receive_fee": 0.0, "fixed_fee": 0.0,
+            "fixed_included": True, "fx_fee": None,
+            "net": None,
+            "net_min": gross_usd * (1 - WISE_FX_MAX),
+            "net_max": gross_usd * (1 - WISE_FX_MIN),
+        }
+    return None
+
+
+def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: str = "es") -> str:
+    """Bloque "Bruto vs neto" para la ficha de un rol (ES+EN).
+
+    Bruto mensual = tope de paga × horas (las del rol o 25 h estimadas,
+    misma convención que role_monthly_html). El neto resta solo las
+    comisiones documentadas en la guía de pagos según el medio de cobro
+    documentado de la plataforma. Sin medio documentado, no hay cifra de
+    neto: se dice "no publicado". El onboarding sin paga (Outlier) se
+    avisa aparte: no es mensual. Impuestos: solo una nota general con
+    enlace a /mexico/ (RESICO), nunca una deducción calculada.
+    """
+    pay_top = parse_pay_top(role.get("pay"))
+    if pay_top is None:
+        return ""
+    hours = role.get("hours_per_week")
+    hours_known = hours is not None
+    hours = hours if hours_known else 25
+    gross = compute_monthly_potential(pay_top, hours)
+    if gross is None:
+        return ""
+    hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+    pay_method = platform.get("pay_method") if platform else None
+    pay_method_en = platform.get("pay_method_en") if platform else None
+    payments_per_month = (
+        PAYMENTS_PER_MONTH.get(platform.get("pay_frequency"))
+        if platform else None
+    )
+    options = pay_method_options(pay_method)
+    if lang == "en":
+        title = "Gross vs net for this role"
+        method_col = "Payment method"
+        gross_col = "Gross"
+        fees_col = "Fees"
+        net_col = "Net"
+        if hours_known:
+            intro = (
+                f"Gross of up to <strong>{format_currency(gross)} USD/mo</strong> "
+                f"(top pay {format_currency(pay_top)}/hr · {hours_str} h/week)."
+            )
+        else:
+            intro = (
+                f"Gross of up to <strong>{format_currency(gross)} USD/mo</strong> "
+                f"(top pay {format_currency(pay_top)}/hr · {hours_str} h/week, estimated)."
+            )
+        method_label = {
+            "stripe": "Stripe",
+            "paypal": "PayPal",
+            "wise": "Wise",
+        }
+        no_fee = "No collection fee documented"
+        receive_label = "Receiving"
+        fixed_label = "Fixed fee"
+        fx_label = "Conversion"
+        fixed_not_included = (
+            "Fixed fee US$0.30 per payment not subtracted: "
+            "payment frequency not published"
+        )
+        stripe_note = "No collection fee documented in the pay guide; the payment arrives in pesos to your bank."
+        wise_note = "Conversion only (0.4%–1%); receiving by ACH is free."
+        no_method = (
+            "Payment method not published: this listing does not say how the "
+            "platform pays you, so the net cannot be estimated."
+        )
+        onboarding_label = "Unpaid onboarding"
+        fiscal_note = (
+            "Taxes: this is before taxes. In Mexico this income is declared; "
+            "RESICO applies 1% to 2.5% on what you actually collect. General "
+            "information, not tax advice — ask an accountant. "
+        )
+        fiscal_link_text = "More on the Mexico page"
+        guide_link_text = "How you get paid from Mexico (guide)"
+        calc_link_text = "Gross vs net calculator"
+        guide_url = "/en/guides/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos"
+        mexico_url = "/mexico/"
+        calc_url = "/en/calculator/"
+        method_display = pay_method_en or pay_method or ""
+    else:
+        title = "Bruto vs neto en este rol"
+        method_col = "Medio de cobro"
+        gross_col = "Bruto"
+        fees_col = "Comisiones"
+        net_col = "Neto"
+        if hours_known:
+            intro = (
+                f"Bruto de hasta <strong>{format_currency(gross)} USD/mes</strong> "
+                f"(tope {format_currency(pay_top)}/hora · {hours_str} h/semana)."
+            )
+        else:
+            intro = (
+                f"Bruto de hasta <strong>{format_currency(gross)} USD/mes</strong> "
+                f"(tope {format_currency(pay_top)}/hora · {hours_str} h/semana, estimado)."
+            )
+        method_label = {
+            "stripe": "Stripe",
+            "paypal": "PayPal",
+            "wise": "Wise",
+        }
+        no_fee = "Sin comisión de cobro documentada"
+        receive_label = "Recepción"
+        fixed_label = "Comisión fija"
+        fx_label = "Conversión"
+        fixed_not_included = (
+            "Comisión fija US$0,30 por pago no restada: "
+            "frecuencia de pago no publicada"
+        )
+        stripe_note = "Sin comisión de cobro documentada en la guía; el pago llega en pesos a tu banco."
+        wise_note = "Solo conversión (0,4%–1%); recibir por ACH es gratis."
+        no_method = (
+            "Medio de cobro no publicado: la ficha no dice por dónde te paga "
+            "la plataforma, así que no se puede estimar el neto."
+        )
+        onboarding_label = "Onboarding sin paga"
+        fiscal_note = (
+            "Impuestos: esto es antes de impuestos. En México el ingreso se "
+            "declara; el RESICO aplica de 1% a 2,5% sobre lo cobrado. "
+            "Información general, no asesoría fiscal — consulta a un contador. "
+        )
+        fiscal_link_text = "Más en la página de México"
+        guide_link_text = "Cómo te pagan desde México (guía)"
+        calc_link_text = "Calculadora de bruto vs neto"
+        guide_url = "/guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos"
+        mexico_url = "/mexico/"
+        calc_url = "/calculadora/"
+        method_display = pay_method or ""
+    rows = ""
+    for option in options:
+        result = compute_net(float(gross), option, payments_per_month)
+        if result is None:
+            continue
+        if option == "stripe":
+            fees = f"{no_fee}. {stripe_note}"
+            net_display = f"<strong>{format_currency(result['net'])} USD</strong>"
+        elif option == "wise":
+            fees = wise_note
+            net_display = (
+                f"<strong>{format_currency(result['net_min'])}–{format_currency(result['net_max'])} USD</strong>"
+            )
+        else:
+            parts = [
+                f"{receive_label} {format_currency(result['receive_fee'])}",
+            ]
+            if result["fixed_included"]:
+                parts.append(f"{fixed_label} {format_currency(result['fixed_fee'])}")
+            else:
+                parts.append(fixed_not_included)
+            parts.append(f"{fx_label} {format_currency(result['fx_fee'])}")
+            fees = " + ".join(parts)
+            net_display = f"<strong>{format_currency(result['net'])} USD</strong>"
+        rows += (
+            "<tr>"
+            f"<td>{html.escape(method_label[option])}</td>"
+            f"<td>{format_currency(result['gross'])} USD</td>"
+            f"<td>{html.escape(fees)}</td>"
+            f"<td>{net_display}</td>"
+            "</tr>"
+        )
+    if not rows:
+        body = f"<p>{html.escape(no_method)}</p>"
+        if method_display:
+            body += (
+                '<p class="semaforo-note">'
+                f"{html.escape(method_display)}"
+                "</p>"
+            )
+    else:
+        body = (
+            '<div class="table-scroll"><table class="calc-table">'
+            "<thead><tr>"
+            f"<th>{html.escape(method_col)}</th>"
+            f"<th>{html.escape(gross_col)}</th>"
+            f"<th>{html.escape(fees_col)}</th>"
+            f"<th>{html.escape(net_col)}</th>"
+            "</tr></thead>"
+            f"<tbody>{rows}</tbody>"
+            "</table></div>"
+        )
+    onboarding_html = ""
+    onboarding = None
+    if platform:
+        onboarding = platform.get("unpaid_onboarding_en") if lang == "en" else platform.get("unpaid_onboarding")
+        if lang == "en" and not onboarding:
+            onboarding = platform.get("unpaid_onboarding")
+    if onboarding:
+        onboarding_html = (
+            f'<p><strong>{html.escape(onboarding_label)}:</strong> '
+            f"{html.escape(onboarding)}</p>"
+        )
+    return (
+        '<section class="detail-related" aria-labelledby="titulo-neto">'
+        f'<h2 id="titulo-neto">{html.escape(title)}</h2>'
+        f"<p>{intro}</p>"
+        f"{body}"
+        f"{onboarding_html}"
+        f'<p class="semaforo-note">{html.escape(fiscal_note)}'
+        f'<a href="{mexico_url}">{html.escape(fiscal_link_text)}</a>.</p>'
+        f'<p><a href="{guide_url}">{html.escape(guide_link_text)}</a> · '
+        f'<a href="{calc_url}">{html.escape(calc_link_text)}</a></p>'
+        "</section>"
+    )
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -2470,6 +2750,7 @@ def render_role_detail(
             "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
             "semaforo_html": semaforo_html(role, platform, lang),
+            "neto_html": role_net_html(role, platform, lang),
             "monthly_html": role_monthly_html(pay_top, hours, lang),
             "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
             "difficulty_class": DIFFICULTY_CLASSES[difficulty],
