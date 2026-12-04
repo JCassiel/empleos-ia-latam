@@ -1010,7 +1010,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 198  # 154 anteriores + 44 páginas «Trabajar en [Plataforma] desde México» (22 ES + 22 EN)
+    assert len(html_files) == 200  # 198 anteriores + guía «Setup remoto para entrenar IA» ES + EN
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1051,7 +1051,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 193  # 198 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…» sí entran
+    assert sitemap.count("<url>") == 195  # 200 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…» sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1704,7 +1704,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 198
+    assert len(list(out.rglob("*.html"))) == 200
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2445,9 +2445,9 @@ def test_en_paginas_existen_con_hreflang(tmp_path):
     assert (out / "en" / "guides" / "index.html").is_file()
     guides_index = (out / "en" / "guides" / "index.html").read_text(encoding="utf-8")
     assert "Guides for working training AI" in guides_index
-    assert "24 guides published" in guides_index
+    assert "25 guides published" in guides_index
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
-    assert len(es_slugs) == 24
+    assert len(es_slugs) == 25
     for slug in es_slugs:
         guide = (out / "en" / "guides" / f"{slug}.html").read_text(encoding="utf-8")
         assert f'hreflang="es" href="https://trabajaia.com/guias/{slug}"' in guide
@@ -2542,7 +2542,7 @@ def test_en_sitemap_incluye_en(tmp_path):
 
 
 def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
-    """Fase 2 /en/: las 24 guías ES tienen su versión EN con el mismo
+    """Fase 2 /en/: las 25 guías ES tienen su versión EN con el mismo
     slug, y el marcador "(in Spanish)" no aparece en ninguna página del
     sitio (ni en main.js)."""
     out = tmp_path / "site"
@@ -2550,7 +2550,7 @@ def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
     en_slugs = sorted(p.stem for p in (REPO / "data" / "posts_en").glob("*.md"))
     assert es_slugs == en_slugs
-    assert len(en_slugs) == 24
+    assert len(en_slugs) == 25
     for html_file in out.rglob("*.html"):
         text = html_file.read_text(encoding="utf-8")
         assert "(in Spanish)" not in text, f"(in Spanish) en {html_file.relative_to(out)}"
@@ -2580,7 +2580,7 @@ def test_en_guias_descripciones_max_160():
     platforms_by_id = {p["id"]: p["name"] for p in platforms}
     posts_en, errors, _ = B.load_posts(REPO / "data" / "posts_en", platforms_by_id, lang="en")
     assert errors == []
-    assert len(posts_en) == 24
+    assert len(posts_en) == 25
     for post in posts_en:
         assert len(post["description"]) <= 160, post["slug"]
 

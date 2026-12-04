@@ -103,6 +103,7 @@ def test_load_posts_reales():
         "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio",
         "comparativa-mercor-micro1-alignerr-espanol",
         "como-postularse-sin-experiencia",
+        "setup-remoto-para-entrenar-ia",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -373,6 +374,31 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "24 guías" in out
+    assert "25 guías" in out
     assert "borrador" not in out
+
+
+def test_guia_setup_remoto_requisitos_documentados_y_enlace_gangaka(tmp_path):
+    """Top 6 (3 dic 2026): la guía «Setup remoto para entrenar IA» existe
+    en ES y EN con el mismo slug, cita solo requisitos documentados en
+    platforms.json (Alignerr: laptop + cámara; Mercor: sin VPN) y enlaza
+    a la página de setup de Gangaka. Sin cifras de paga inventadas."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    slug = "setup-remoto-para-entrenar-ia"
+    es = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
+    en = (out / f"en/guides/{slug}.html").read_text(encoding="utf-8")
+    assert "Setup remoto para entrenar IA" in es
+    assert "Remote setup for AI training" in en
+    assert "Sin cámara, la entrevista se marca como fallida" in es
+    assert "Without a camera, the interview is marked as failed" in en
+    assert "desde julio de 2026" in es
+    assert "since July 2026" in en
+    assert "https://gangaka.com/setup-remoto/" in es
+    assert "https://gangaka.com/setup-remoto/" in en
+    assert "USD/hora" not in es
+    assert "USD/hr" not in en
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert f"<loc>https://trabajaia.com/guias/{slug}</loc>" in sitemap
+    assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" in sitemap
 
