@@ -38,6 +38,14 @@
       calcPerMonth: "/mes",
       calcRolesFrom: min => "Ver roles desde $" + min + "/hora →",
       calcRolesAll: "Ver todos los roles →",
+      netGross: "Bruto mensual",
+      netReceive: "Menos recepción (4,45% + IVA)",
+      netFixed: "Menos comisión fija (US$0,30 por pago + IVA)",
+      netFx: "Menos conversión (3,5% + IVA)",
+      netTotal: "Neto mensual",
+      netNoFee: "Sin comisión de cobro documentada",
+      netWise: "Menos conversión (0,4%–1%)",
+      netFixedNote: "Comisión fija no restada: frecuencia no publicada",
       glossaryCounter: (count, total) => "Mostrando " + count + " de " + total + " términos",
       newsletterUnavailable: "Las alertas aún no están disponibles. Tu correo no se guardó.",
       themeToLight: "Cambiar a tema claro",
@@ -75,6 +83,14 @@
       calcPerMonth: "/mo",
       calcRolesFrom: min => "See roles from $" + min + "/hr →",
       calcRolesAll: "See all roles →",
+      netGross: "Gross per month",
+      netReceive: "Less receiving fee (4.45% + VAT)",
+      netFixed: "Less fixed fee (US$0.30 per payment + VAT)",
+      netFx: "Less conversion (3.5% + VAT)",
+      netTotal: "Net per month",
+      netNoFee: "No collection fee documented",
+      netWise: "Less conversion (0.4%–1%)",
+      netFixedNote: "Fixed fee not subtracted: payment frequency not published",
       glossaryCounter: (count, total) => "Showing " + count + " of " + total + " terms",
       newsletterUnavailable: "Alerts aren't available yet. Your email wasn't saved.",
       themeToLight: "Switch to light theme",
@@ -951,6 +967,11 @@
     const monthlyUsd = panel.querySelector("#calc-monthly-usd");
     const monthlyLocal = panel.querySelector("#calc-monthly-local");
     const rolesLink = panel.querySelector("#calc-roles-link");
+    const netMethod = panel.querySelector("#net-method");
+    const netFrequency = panel.querySelector("#net-frequency");
+    const netLines = panel.querySelector("#net-lines");
+    const netLocal = panel.querySelector("#net-local");
+    const netUnavailable = panel.querySelector("#net-unavailable");
 
     // La moneda local se autodetecta como en el resto del sitio
     // (zona horaria + idioma); si no está en rates.json, queda USD.
@@ -962,6 +983,78 @@
 
     function formatUsd(amount) {
       return "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(amount) + " USD";
+    }
+
+    // Neto con las comisiones documentadas en la guía de pagos (mismas
+    // constantes que build.py: PAYPAL_RECEIVE_RATE y compañía). Sin medio
+    // documentado no hay neto: se dice así, no se inventa.
+    const NET = { receive: 0.0445, fixed: 0.30, fx: 0.035, iva: 0.16, wiseMin: 0.004, wiseMax: 0.01 };
+    const NET_PAYMENTS = { weekly: 4.33, biweekly: 2, monthly: 1 };
+    const fmtNum = n => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(n));
+    const fmtUsd = n => "$" + fmtNum(n) + " USD";
+
+    function updateNet(monthly) {
+      if (!netLines) return;
+      const method = netMethod ? netMethod.value : "paypal";
+      const freq = netFrequency ? netFrequency.value : "weekly";
+      const code = currencySelect ? currencySelect.value : "USD";
+      if (method === "other") {
+        netLines.hidden = true;
+        if (netLocal) netLocal.textContent = "";
+        if (netUnavailable) netUnavailable.hidden = false;
+        return;
+      }
+      if (netUnavailable) netUnavailable.hidden = true;
+      netLines.hidden = false;
+      let rows = "";
+      let netValue = null;
+      let netRange = null;
+      if (method === "stripe") {
+        rows += "<div><dt>" + T.netGross + "</dt><dd>" + fmtUsd(monthly) + "</dd></div>";
+        rows += "<div><dt>" + T.netNoFee + "</dt><dd>" + fmtUsd(0) + "</dd></div>";
+        netValue = monthly;
+      } else if (method === "wise") {
+        const netMin = monthly * (1 - NET.wiseMax);
+        const netMax = monthly * (1 - NET.wiseMin);
+        rows += "<div><dt>" + T.netGross + "</dt><dd>" + fmtUsd(monthly) + "</dd></div>";
+        rows += "<div><dt>" + T.netWise + "</dt><dd>−$" + fmtNum(monthly - netMax) + "–$" + fmtNum(monthly - netMin) + " USD</dd></div>";
+        netRange = [netMin, netMax];
+      } else {
+        const receive = monthly * NET.receive * (1 + NET.iva);
+        const payments = NET_PAYMENTS[freq];
+        const fixed = payments ? NET.fixed * (1 + NET.iva) * payments : 0;
+        const afterReceive = monthly - receive - fixed;
+        const fx = afterReceive * NET.fx * (1 + NET.iva);
+        netValue = afterReceive - fx;
+        rows += "<div><dt>" + T.netGross + "</dt><dd>" + fmtUsd(monthly) + "</dd></div>";
+        rows += "<div><dt>" + T.netReceive + "</dt><dd>−" + fmtUsd(receive) + "</dd></div>";
+        if (payments) {
+          rows += "<div><dt>" + T.netFixed + "</dt><dd>−" + fmtUsd(fixed) + "</dd></div>";
+        } else {
+          rows += "<div><dt>" + T.netFixedNote + "</dt><dd>—</dd></div>";
+        }
+        rows += "<div><dt>" + T.netFx + "</dt><dd>−" + fmtUsd(fx) + "</dd></div>";
+      }
+      const netText = netRange
+        ? "$" + fmtNum(netRange[0]) + "–$" + fmtNum(netRange[1]) + " USD"
+        : fmtUsd(netValue);
+      rows += '<div class="net-total"><dt>' + T.netTotal + "</dt><dd><strong>" + netText + "</strong></dd></div>";
+      netLines.innerHTML = rows;
+      if (netLocal) {
+        let localText = "";
+        if (rates && code && code !== "USD") {
+          const rate = Number(rates[code]);
+          if (Number.isFinite(rate) && rate > 0) {
+            const locale = navigator.language || FALLBACK_LOCALE;
+            if (netRange) {
+              localText = "(≈ " + formatLocalAmount(netRange[0] * rate, code, locale, 0) + "–" + formatLocalAmount(netRange[1] * rate, code, locale, 0) + T.localPerMonth;
+            } else {
+              localText = "(≈ " + formatLocalAmount(netValue * rate, code, locale, 0) + T.localPerMonth;
+            }
+          }
+        }
+        netLocal.textContent = localText;
+      }
     }
 
     function update() {
@@ -991,11 +1084,15 @@
           ? T.calcRolesFrom(minimo)
           : T.calcRolesAll;
       }
+
+      updateNet(monthly);
     }
 
     payInput.addEventListener("input", update);
     hoursInput.addEventListener("input", update);
     if (currencySelect) currencySelect.addEventListener("change", update);
+    if (netMethod) netMethod.addEventListener("change", update);
+    if (netFrequency) netFrequency.addEventListener("change", update);
     for (const button of panel.querySelectorAll(".calc-shortcuts [data-pay]")) {
       button.addEventListener("click", () => {
         payInput.value = button.dataset.pay;

@@ -231,8 +231,13 @@ def test_build_site_genera_calculadora(tmp_path):
     assert "Calculadora de sueldo" in calc
     # Aviso visible, junto al resultado.
     assert "Estimado, no garantizado." in calc
-    # 19 opciones de moneda: USD + las 18 de rates.json.
-    assert calc.count("<option value=") == 19
+    # 19 opciones de moneda: USD + las 18 de rates.json (solo el select de
+    # moneda; el bloque bruto vs neto tiene sus propios selects).
+    currency_select = re.search(
+        r'<select id="calc-currency">(.*?)</select>', calc, re.S
+    )
+    assert currency_select is not None
+    assert currency_select.group(1).count("<option value=") == 19
     # Resultado por defecto (30 USD/hora, 20 h/semana) precalculado en el build.
     assert "$2,598 USD/mes" in calc
     # Las filas enlazan a la página de detalle del rol y a aplicar.

@@ -39,6 +39,36 @@
       <div class="calc-warning" role="note">
         <p><strong>Estimate, not guaranteed.</strong> This is a gross estimate: actual pay depends on the role and the platform. Most platforms pay per hour worked or per task, there's no fixed salary, and task availability varies.</p>
       </div>
+
+      <div class="net-calc" id="net-calc">
+        <h3 class="calc-subheading">From gross to net</h3>
+        <p class="section-meta">What you lose to collection fees, using the figures documented in the pay guide. If the method isn't published, there's no net: we say so.</p>
+        <div class="calc-field">
+          <label for="net-method">Payment method</label>
+          <select id="net-method">
+            <option value="paypal" selected>PayPal</option>
+            <option value="wise">Wise</option>
+            <option value="stripe">Stripe</option>
+            <option value="other">Other or not published</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="net-frequency">Pay frequency</label>
+          <select id="net-frequency">
+            <option value="weekly" selected>Weekly</option>
+            <option value="biweekly">Every two weeks</option>
+            <option value="monthly">Monthly</option>
+            <option value="unknown">Not published</option>
+          </select>
+        </div>
+        <dl class="net-lines" id="net-lines">
+{{{ net_default_html }}}
+        </dl>
+        <p class="calc-result"><span id="net-local"></span></p>
+        <p id="net-unavailable" class="calc-note" hidden>Payment method not published: without knowing how you get paid, the net can't be estimated. Check the role page or the pay guide.</p>
+        <p class="calc-note">Taxes: this is before taxes. In Mexico this income is declared; RESICO applies 1% to 2.5% on what you actually collect. General information, not tax advice. <a href="/mexico/">More on the Mexico page</a>.</p>
+        <p class="calc-link"><a href="/en/guides/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos">How you get paid from Mexico (guide) →</a></p>
+      </div>
     </div>
   </div>
 </section>

@@ -2101,6 +2101,23 @@ input[type="search"] {
   padding: 0.9rem 1rem;
 }
 .calc-warning p { margin: 0; }
+
+/* Bruto vs neto (auditoría Gemini Top 2): desglose de comisiones de cobro
+   con las cifras documentadas en la guía de pagos. */
+.net-calc {
+  display: grid;
+  gap: 1rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 1rem;
+}
+.net-lines { margin: 0; display: grid; gap: 0.4rem; }
+.net-lines[hidden] { display: none; }
+.net-lines > div { display: flex; justify-content: space-between; gap: 1rem; }
+.net-lines dt { color: var(--ink-mute); }
+.net-lines dd { margin: 0; font-family: var(--font-mono); font-weight: 600; }
+.net-total { border-top: 1px solid var(--line); padding-top: 0.4rem; font-size: 1.1rem; }
+.net-total dt { color: var(--ink); }
+.calc-note { margin: 0; color: var(--ink-mute); }
 .calc-subheading {
   margin: 1.75rem 0 0.5rem;
   font-size: 1.1rem;

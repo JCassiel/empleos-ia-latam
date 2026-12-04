@@ -2555,6 +2555,79 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
     )
 
 
+def net_breakdown_html(gross_usd: float, method: str, payments_per_month: float | None, lang: str = "es") -> str:
+    """Filas del desglose bruto vs neto para la calculadora (ES+EN).
+
+    El servidor pinta el estado por defecto (paga $30, 20 h/semana,
+    PayPal, semanal); main.js lo recalcula en vivo con las mismas
+    constantes (ver PAYPAL_RECEIVE_RATE y compañía, y la guía de pagos).
+    """
+    if lang == "en":
+        gross_label = "Gross per month"
+        receive_label = "Less receiving fee (4.45% + VAT)"
+        fixed_label = "Less fixed fee (US$0.30 per payment + VAT)"
+        fx_label = "Less conversion (3.5% + VAT)"
+        total_label = "Net per month"
+        no_fee = "No collection fee documented"
+        wise_label = "Less conversion (0.4%–1%)"
+        fixed_note = "Fixed fee not subtracted: payment frequency not published"
+    else:
+        gross_label = "Bruto mensual"
+        receive_label = "Menos recepción (4,45% + IVA)"
+        fixed_label = "Menos comisión fija (US$0,30 por pago + IVA)"
+        fx_label = "Menos conversión (3,5% + IVA)"
+        total_label = "Neto mensual"
+        no_fee = "Sin comisión de cobro documentada"
+        wise_label = "Menos conversión (0,4%–1%)"
+        fixed_note = "Comisión fija no restada: frecuencia de pago no publicada"
+    result = compute_net(gross_usd, method, payments_per_month)
+    if result is None:
+        return ""
+    rows = [
+        f"<div><dt>{html.escape(gross_label)}</dt>"
+        f"<dd>{format_currency(gross_usd)} USD</dd></div>"
+    ]
+    if method == "stripe":
+        rows.append(
+            f"<div><dt>{html.escape(no_fee)}</dt>"
+            f"<dd>{format_currency(0)} USD</dd></div>"
+        )
+        total = f"<strong>{format_currency(result['net'])} USD</strong>"
+    elif method == "wise":
+        rows.append(
+            f"<div><dt>{html.escape(wise_label)}</dt>"
+            f"<dd>−{format_currency(gross_usd - result['net_max'])}–"
+            f"{format_currency(gross_usd - result['net_min'])} USD</dd></div>"
+        )
+        total = (
+            f"<strong>{format_currency(result['net_min'])}–"
+            f"{format_currency(result['net_max'])} USD</strong>"
+        )
+    else:
+        rows.append(
+            f"<div><dt>{html.escape(receive_label)}</dt>"
+            f"<dd>−{format_currency(result['receive_fee'])} USD</dd></div>"
+        )
+        if result["fixed_included"]:
+            rows.append(
+                f"<div><dt>{html.escape(fixed_label)}</dt>"
+                f"<dd>−{format_currency(result['fixed_fee'])} USD</dd></div>"
+            )
+        else:
+            rows.append(
+                f"<div><dt>{html.escape(fixed_note)}</dt><dd>—</dd></div>"
+            )
+        rows.append(
+            f"<div><dt>{html.escape(fx_label)}</dt>"
+            f"<dd>−{format_currency(result['fx_fee'])} USD</dd></div>"
+        )
+        total = f"<strong>{format_currency(result['net'])} USD</strong>"
+    rows.append(
+        f'<div class="net-total"><dt>{html.escape(total_label)}</dt><dd>{total}</dd></div>'
+    )
+    return "\n".join(rows)
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -4612,6 +4685,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "unpaid_roles_html": unpaid_roles_html,
             "platform_rows_html": platform_rows_html,
             "other_platforms_html": other_platforms_html,
+            "net_default_html": net_breakdown_html(calc_default_monthly or 0, "paypal", 4.33),
         },
     )
     pages["calculadora/index.html"] = render_page(
@@ -5033,6 +5107,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "unpaid_roles_html": en_unpaid_roles_html,
             "platform_rows_html": en_platform_rows_html,
             "other_platforms_html": en_other_platforms_html,
+            "net_default_html": net_breakdown_html(calc_default_monthly or 0, "paypal", 4.33, "en"),
         },
     )
     pages["en/calculator/index.html"] = render_page(

@@ -39,6 +39,36 @@
       <div class="calc-warning" role="note">
         <p><strong>Estimado, no garantizado.</strong> Es una estimación bruta: la paga real depende del rol y de la plataforma. La mayoría de plataformas pagan por hora trabajada o por tarea, no hay sueldo fijo, y la disponibilidad de tareas varía.</p>
       </div>
+
+      <div class="net-calc" id="net-calc">
+        <h3 class="calc-subheading">De bruto a neto</h3>
+        <p class="section-meta">Lo que se pierde en comisiones de cobro, con las cifras documentadas en la guía de pagos. Si el medio no está publicado, no hay neto: se dice así.</p>
+        <div class="calc-field">
+          <label for="net-method">Medio de cobro</label>
+          <select id="net-method">
+            <option value="paypal" selected>PayPal</option>
+            <option value="wise">Wise</option>
+            <option value="stripe">Stripe</option>
+            <option value="other">Otro o no publicado</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label for="net-frequency">Frecuencia de pago</label>
+          <select id="net-frequency">
+            <option value="weekly" selected>Semanal</option>
+            <option value="biweekly">Quincenal</option>
+            <option value="monthly">Mensual</option>
+            <option value="unknown">No publicada</option>
+          </select>
+        </div>
+        <dl class="net-lines" id="net-lines">
+{{{ net_default_html }}}
+        </dl>
+        <p class="calc-result"><span id="net-local"></span></p>
+        <p id="net-unavailable" class="calc-note" hidden>Medio de cobro no publicado: sin saber por dónde te pagan no se puede estimar el neto. Revisa la ficha del rol o la guía de pagos.</p>
+        <p class="calc-note">Impuestos: esto es antes de impuestos. En México el ingreso se declara; el RESICO aplica de 1% a 2,5% sobre lo cobrado. Información general, no asesoría fiscal. <a href="/mexico/">Más en la página de México</a>.</p>
+        <p class="calc-link"><a href="/guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos">Cómo te pagan desde México (guía) →</a></p>
+      </div>
     </div>
   </div>
 </section>
