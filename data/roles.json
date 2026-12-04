@@ -3,6 +3,29 @@
     "closed_on": null,
     "closed_reason": null,
     "closes": null,
+    "difficulty": "sencilla",
+    "first_seen": "2026-12-04",
+    "hours_per_week": null,
+    "id": "ai-trainer-specialist-alignerr",
+    "last_verified": "2026-12-04",
+    "location": "Remoto",
+    "mexico_eligible": true,
+    "pay": null,
+    "pay_note": "No publicada.",
+    "platform": "Alignerr",
+    "platform_id": "alignerr",
+    "published": null,
+    "source": "Revisión diaria de vacantes 2026-12-04",
+    "status": "open",
+    "summary": "AI Trainer Specialist en Alignerr: rol remoto de entrenamiento de IA, elegible desde México.",
+    "title": "AI Trainer Specialist",
+    "type": "Entrenamiento de IA",
+    "url": "https://humanswanted.io/jobs/ai-trainer-specialist-at-alignerr-2609fc659830"
+  },
+  {
+    "closed_on": null,
+    "closed_reason": null,
+    "closes": null,
     "difficulty": "alta",
     "first_seen": "2026-12-01",
     "hours_per_week": null,
@@ -40,6 +63,7 @@
     "platform": "TELUS Digital AI Community",
     "platform_id": "telus",
     "published": null,
+    "sin_experiencia": true,
     "source": "Revisión diaria de vacantes 2026-11-25",
     "status": "open",
     "summary": "Quality Assurance Rater, Spanish speakers in Mexico en TELUS Digital AI Community: rol remoto de entrenamiento de IA, elegible desde México.",
@@ -47,8 +71,7 @@
     "title": "Quality Assurance Rater, Spanish speakers in Mexico",
     "type": "Evaluación en español",
     "type_en": "Spanish Evaluation",
-    "url": "https://jobs.telusdigital.com/jobs/17841159-quality-assurance-rater-spanish-mexico",
-    "sin_experiencia": true
+    "url": "https://jobs.telusdigital.com/jobs/17841159-quality-assurance-rater-spanish-mexico"
   },
   {
     "closed_on": null,
@@ -66,6 +89,7 @@
     "platform": "Outlier",
     "platform_id": "outlier",
     "published": null,
+    "sin_experiencia": true,
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Android AI Evaluator - Spanish (Mexico) en Outlier: rol remoto de entrenamiento de IA, elegible desde México.",
@@ -73,8 +97,7 @@
     "title": "Android AI Evaluator - Spanish (Mexico)",
     "type": "Evaluación en español",
     "type_en": "Spanish Evaluation",
-    "url": "https://aitrainer.work/jobs/outlier/android-ai-evaluator-spanish-mexico",
-    "sin_experiencia": true
+    "url": "https://aitrainer.work/jobs/outlier/android-ai-evaluator-spanish-mexico"
   },
   {
     "closed_on": null,
@@ -118,6 +141,7 @@
     "platform": "Mercor",
     "platform_id": "mercor",
     "published": null,
+    "sin_experiencia": true,
     "source": "Revisión diaria de vacantes 2026-11-25",
     "status": "open",
     "summary": "Mexican Spanish Linguistic Expert en Mercor: rol remoto de entrenamiento de IA, elegible desde México.",
@@ -125,8 +149,7 @@
     "title": "Mexican Spanish Linguistic Expert",
     "type": "Evaluación en español",
     "type_en": "Spanish Evaluation",
-    "url": "https://aitrainerhq.com/job/1cumm74v2t-mexican-spanish-linguistic-expert",
-    "sin_experiencia": true
+    "url": "https://aitrainerhq.com/job/1cumm74v2t-mexican-spanish-linguistic-expert"
   },
   {
     "closed_on": null,
@@ -194,6 +217,7 @@
     "platform": "Mercor",
     "platform_id": "mercor",
     "published": "2026-11-19",
+    "sin_experiencia": true,
     "source": "Revisión diaria de vacantes 2026-11-30",
     "status": "open",
     "summary": "Escribir preguntas visuales cortas con una sola respuesta verificable, para evaluar modelos de visión.",
@@ -201,8 +225,7 @@
     "title": "Generalist for Queries Testing Vision",
     "type": "Evaluación generalista",
     "type_en": "Generalist Evaluation",
-    "url": "https://aitrainerhq.com/job/26qcw56tyr-generalist-for-queries-testing-vision",
-    "sin_experiencia": true
+    "url": "https://aitrainerhq.com/job/26qcw56tyr-generalist-for-queries-testing-vision"
   },
   {
     "closed_on": null,
@@ -270,6 +293,7 @@
     "platform": "Mercor",
     "platform_id": "mercor",
     "published": null,
+    "sin_experiencia": true,
     "source": "Revisión diaria de vacantes 2026-11-29",
     "status": "open",
     "summary": "Evaluación lingüística en español para entrenar modelos de IA.",
@@ -277,8 +301,7 @@
     "title": "Spanish Linguistic Expert",
     "type": "Evaluación en español",
     "type_en": "Spanish Evaluation",
-    "url": "https://aitrainerhq.com/job/j6lydc2oi-spanish-linguistic-expert",
-    "sin_experiencia": true
+    "url": "https://aitrainerhq.com/job/j6lydc2oi-spanish-linguistic-expert"
   },
   {
     "closed_on": null,
@@ -293,10 +316,10 @@
     "mexico_eligible": true,
     "pay": "$30–60/hora",
     "pay_note": "Proyecto de 2 meses, 20 horas por semana.",
-    "project_duration": "2 meses",
-    "project_duration_en": "2 months",
     "platform": "AnyoneAI",
     "platform_id": "anyoneai",
+    "project_duration": "2 meses",
+    "project_duration_en": "2 months",
     "published": null,
     "source": "Investigación de plataformas 2026-11-30",
     "status": "open",
