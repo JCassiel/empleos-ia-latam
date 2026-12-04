@@ -85,3 +85,23 @@ siendo solo en español, como en la Fase 1.
 4. La descripción EN de la comparativa de plataformas nuevas se acortó a
    126 caracteres para quedar bajo el tope de 160 (la traducción literal
    llegaba justo a 160).
+
+## Corrección de las 4 banderas (3 dic 2026, aprobada por Cassiel)
+
+Commits: `b67588e` (bandera 1), `71996ad` (bandera 2), `3e8ad9a` (bandera 3),
+`0f37e0b` (bandera 4). Las 4 en ES y EN.
+
+1. Rechazo Rubrics Reviewer: ya no hay motivo inventado. Ambas guías dicen
+   ahora solo que llegó un «Not selected» y que no dijeron por qué (misma
+   formulación que la Academia v1.1). `updated: 2026-12-03` en los 4 archivos.
+2. Guía de niveles: «13 roles abiertos, revisión del 3 dic 2026» (antes 15,
+   1 dic). La mención histórica de la ficha TELUS verificada en la revisión
+   del 1 dic 2026 se deja tal cual (es un hecho pasado, no la cifra actual).
+3. Guía de pagos: verificada contra la página de comisiones de PayPal México
+   (consultada 3 dic 2026): nacionales 3,95% + comisión fija (MX$4,00 en
+   pesos); internacionales +0,50% adicional; conversión 3,5%. El cuerpo
+   (4,45% + US$0,30 para recibir un pago comercial desde el extranjero) era
+   correcto: 3,95% + 0,50% = 4,45% y la fija en USD es US$0,30. Las Fuentes
+   ahora explicitan ese desglose para que cuerpo y Fuentes estén de acuerdo.
+4. Descripción EN de la comparativa: restablecida la traducción fiel, 160
+   caracteres exactos (tope: 160).
