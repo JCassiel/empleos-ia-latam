@@ -2750,3 +2750,181 @@ def test_build_sin_enlaces_internos_rotos(tmp_path):
             if not _existe_destino_interno(out, href):
                 rotos.append((str(html_file.relative_to(out)), href))
     assert rotos == []
+
+
+# --- Calculadora de ingreso neto real + semáforo (auditoría Gemini Top 2) ---
+
+
+def test_compute_net_paypal_coincide_con_ejemplo_de_la_guia():
+    # La guía: US$100 por PayPal en un pago -> US$94,49 tras la recepción
+    # (4,45% + US$0,30 + IVA) y ~US$90,65 tras la conversión (~9% total).
+    result = B.compute_net(100.0, "paypal", 1)
+    assert result is not None
+    assert result["receive_fee"] + result["fixed_fee"] == pytest.approx(5.51, abs=0.01)
+    assert result["fixed_included"] is True
+    assert result["net"] == pytest.approx(90.65, abs=0.01)
+
+
+def test_compute_net_paypal_sin_frecuencia_no_resta_la_fija():
+    sin_freq = B.compute_net(100.0, "paypal", None)
+    con_freq = B.compute_net(100.0, "paypal", 1)
+    assert sin_freq is not None and con_freq is not None
+    assert sin_freq["fixed_included"] is False
+    assert sin_freq["fixed_fee"] == 0.0
+    assert sin_freq["net"] > con_freq["net"]
+
+
+def test_compute_net_stripe_sin_comision_documentada():
+    result = B.compute_net(1000.0, "stripe", 4.33)
+    assert result is not None
+    assert result["net"] == 1000.0
+    assert result["receive_fee"] == 0.0
+    assert result["fx_fee"] == 0.0
+
+
+def test_compute_net_wise_devuelve_rango():
+    result = B.compute_net(1000.0, "wise")
+    assert result is not None
+    assert result["net"] is None
+    assert result["net_min"] == pytest.approx(990.0)
+    assert result["net_max"] == pytest.approx(996.0)
+
+
+def test_compute_net_metodo_sin_comision_documentada_devuelve_none():
+    assert B.compute_net(1000.0, "airtm") is None
+    assert B.compute_net(1000.0, "dots") is None
+
+
+def test_pay_method_options_solo_medios_con_comision_conocida():
+    assert B.pay_method_options("Stripe") == ["stripe"]
+    assert B.pay_method_options("PayPal") == ["paypal"]
+    assert B.pay_method_options("Stripe o PayPal") == ["stripe", "paypal"]
+    assert B.pay_method_options("PayPal, Airtm o transferencia ACH") == ["paypal"]
+    assert B.pay_method_options("Dots (PayPal, Venmo y tarjetas)") == []
+    assert B.pay_method_options(None) == []
+
+
+def test_truth_semaphore_niveles_con_datos_reales():
+    roles = {r["id"]: r for r in load("roles.json")}
+    plats = {p["id"]: p for p in load("platforms.json")}
+    anyoneai = roles["financial-analysis-accounting-expert-anyoneai"]
+    score, _ = B.truth_semaphore(anyoneai, plats["anyoneai"])
+    assert score == 4
+    assert B.semaforo_level(score) == "verde"
+    mercor = roles["rubrics-expert-generalist-mercor"]
+    score, _ = B.truth_semaphore(mercor, plats["mercor"])
+    assert score == 3
+    assert B.semaforo_level(score) == "ambar"
+    telus = roles["global-ai-expert-evaluator-telus"]
+    score, _ = B.truth_semaphore(telus, plats["telus"])
+    assert score == 2
+    assert B.semaforo_level(score) == "rojo"
+
+
+def test_truth_semaphore_sin_plataforma_no_inventa_pasos():
+    role = _card_role()
+    _, checks = B.truth_semaphore(role, None)
+    assert ("steps", False) in checks
+
+
+def test_semaforo_html_muestra_los_cuatro_datos_y_el_aviso():
+    empleo_tpl = (REPO / "src/templates/empleo.html").read_text(encoding="utf-8")
+    role = _card_role(mexico_eligible=True, project_duration="2 meses")
+    html_out = B.render_role_detail(
+        empleo_tpl, role, _card_platform(apply_steps=["Paso 1"]), [], [], "trabajaia.com"
+    )
+    assert "Semáforo de veracidad y estabilidad del rol" in html_out
+    assert "Información completa" in html_out
+    assert "4 de 4 datos documentados" in html_out
+    assert "Paga publicada · Documentado" in html_out
+    assert "Duración del proyecto documentada · Documentado" in html_out
+    assert "No es una garantía de contratación, paga ni estabilidad" in html_out
+
+
+def test_semaforo_badge_en_tarjeta_de_rol():
+    html_out = B.render_role_card(
+        ROLE_CARD_TPL,
+        _card_role(mexico_eligible=True),
+        _card_platform(apply_steps=["Paso 1"]),
+    )
+    assert "Información parcial" in html_out
+    assert "semaforo-badge--ambar" in html_out
+
+
+def test_role_net_html_stripe_sin_comision_y_con_nota_fiscal():
+    role = _card_role(pay="$80/hora", hours_per_week=25)
+    platform = _card_platform(pay_method="Stripe", pay_frequency="Semanal")
+    html_out = B.role_net_html(role, platform)
+    assert "Bruto vs neto en este rol" in html_out
+    assert "$8,660 USD/mes" in html_out  # 80 × 25 × 4,33
+    assert "Sin comisión de cobro documentada" in html_out
+    assert "RESICO" in html_out
+    assert "/mexico/" in html_out
+
+
+def test_role_net_html_paypal_muestra_desglose_y_onboarding():
+    roles = {r["id"]: r for r in load("roles.json")}
+    plats = {p["id"]: p for p in load("platforms.json")}
+    role = roles["android-ai-evaluator-spanish-mexico-outlier"]
+    html_out = B.role_net_html(role, plats["outlier"])
+    assert "PayPal" in html_out
+    assert "Recepción" in html_out
+    assert "Conversión" in html_out
+    assert "Onboarding sin paga" in html_out
+    assert "30–90 minutos por proyecto" in html_out
+
+
+def test_role_net_html_sin_medio_no_inventa_neto():
+    role = _card_role(pay="$30/hora", hours_per_week=20)
+    html_out = B.role_net_html(role, _card_platform())
+    assert "Medio de cobro no publicado" in html_out
+    assert "no se puede estimar el neto" in html_out
+    assert "<table" not in html_out
+
+
+def test_role_net_html_y_semaforo_en():
+    roles = {r["id"]: r for r in load("roles.json")}
+    plats = {p["id"]: p for p in load("platforms.json")}
+    role = roles["rubrics-expert-generalist-mercor"]
+    net_en = B.role_net_html(role, plats["mercor"], "en")
+    assert "Gross vs net for this role" in net_en
+    assert "No collection fee documented" in net_en
+    assert "RESICO" in net_en
+    assert "/mexico/" in net_en
+    sem_en = B.semaforo_html(role, plats["mercor"], "en")
+    assert "Role truthfulness and stability traffic light" in sem_en
+    assert "Partial information" in sem_en
+    assert "This is not a guarantee of hiring, pay, or stability" in sem_en
+
+
+def test_build_site_calculadora_tiene_bruto_vs_neto(tmp_path):
+    B.build_site(tmp_path)
+    calc = (tmp_path / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert "De bruto a neto" in calc
+    assert 'id="net-method"' in calc
+    assert 'id="net-frequency"' in calc
+    assert "$2,598 USD" in calc  # bruto por defecto (30 × 20 × 4,33)
+    assert "Neto mensual" in calc
+    assert "RESICO" in calc
+    calc_en = (tmp_path / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+    assert "From gross to net" in calc_en
+    assert 'id="net-method"' in calc_en
+    assert "Net per month" in calc_en
+
+
+def test_build_site_fichas_tienen_semaforo_y_neto(tmp_path):
+    B.build_site(tmp_path)
+    for lang_path, level_label, net_title in (
+        ("empleos/rubrics-expert-generalist-mercor", "Información parcial", "Bruto vs neto"),
+        ("en/jobs/rubrics-expert-generalist-mercor", "Partial information", "Gross vs net"),
+    ):
+        page = (tmp_path / lang_path / "index.html").read_text(encoding="utf-8")
+        assert "semaforo--ambar" in page
+        assert level_label in page
+        assert net_title in page
+    telus = (tmp_path / "empleos" / "global-ai-expert-evaluator-telus" / "index.html").read_text(encoding="utf-8")
+    assert "semaforo--rojo" in telus
+    assert "Medio de cobro no publicado" in telus
+    assert "no se puede estimar el neto" in telus
+    anyoneai = (tmp_path / "empleos" / "financial-analysis-accounting-expert-anyoneai" / "index.html").read_text(encoding="utf-8")
+    assert "semaforo--verde" in anyoneai
