@@ -1,0 +1,42 @@
+<!-- src/templates/compatibilidad.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Mapa de compatibilidad: ¿qué roles de IA te encajan?</h1>
+    <p class="page-subtitle">Responde 3 preguntas sobre tu perfil y mira qué roles abiertos te encajan mejor, con el porqué de cada uno. Solo usamos datos documentados de las vacantes.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-perfil">
+  <div class="container">
+    <h2 id="titulo-perfil" class="section-title">Tu perfil</h2>
+    <div id="compat-panel" class="calc-panel">
+{{{ experiencia_question_html }}}
+{{{ area_question_html }}}
+{{{ dificultad_question_html }}}
+      <p class="compat-status" id="compat-status" aria-live="polite">Responde las preguntas para ver qué roles encajan con tu perfil. Sin JavaScript, los roles se muestran ordenados por tope de paga.</p>
+      <p class="compat-hidden-note" id="compat-hidden-note" hidden></p>
+    </div>
+    <p class="calc-note">Esto ordena los roles abiertos según lo documentado en esta página. No predice que te contraten: cada plataforma decide con su propio proceso. La paga es la publicada por la plataforma.</p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-roles-compat">
+  <div class="container">
+    <h2 id="titulo-roles-compat" class="section-title">Roles ordenados para ti</h2>
+    <p class="section-meta">{{ roles_count }} roles abiertos, ordenados por tope de paga hasta que respondas.</p>
+    <div id="compat-results" class="cards-grid">
+{{{ compat_items_html }}}
+    </div>
+    <p class="compat-empty" id="compat-empty" hidden>Ningún rol abierto encaja con esos filtros. Prueba a subir la dificultad máxima o a elegir «Cualquiera» en el área. <a href="/empleos/">Ver todos los roles →</a></p>
+    <p><a href="/empleos/">Ver todos los roles →</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-como-funciona">
+  <div class="container">
+    <h2 id="titulo-como-funciona" class="section-title">Cómo se calcula la compatibilidad</h2>
+    <p>La puntuación es transparente: <strong>+30 puntos</strong> si el rol es de tu área y <strong>+20 puntos</strong> si no tienes experiencia y el rol está marcado como apto sin experiencia. La dificultad máxima que elijas es un filtro: los roles más difíciles que ese no se muestran. En caso de empate manda el tope de paga publicada.</p>
+    <p>Que un rol no traiga la marca «apto sin experiencia» no significa que exija experiencia: solo significa que no está documentado. En ese caso la tarjeta lo dice así.</p>
+    <p>El semáforo de cada tarjeta es el mismo de las fichas: verde, ámbar o rojo según cuántos de los 4 datos están documentados (paga, elegibilidad desde México, pasos para postularse y duración). <a href="/calculadora/">Calcula cuánto ganarías con cada rol →</a></p>
+  </div>
+</section>

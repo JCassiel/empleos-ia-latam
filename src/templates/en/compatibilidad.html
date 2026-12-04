@@ -1,0 +1,42 @@
+<!-- src/templates/en/compatibilidad.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Profile compatibility map: which AI roles fit you?</h1>
+    <p class="page-subtitle">Answer 3 questions about your profile and see which open roles fit you best, with the reason for each one. We only use documented data from the listings.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-perfil">
+  <div class="container">
+    <h2 id="titulo-perfil" class="section-title">Your profile</h2>
+    <div id="compat-panel" class="calc-panel">
+{{{ experiencia_question_html }}}
+{{{ area_question_html }}}
+{{{ dificultad_question_html }}}
+      <p class="compat-status" id="compat-status" aria-live="polite">Answer the questions to see which roles fit your profile. Without JavaScript, roles are shown sorted by top pay.</p>
+      <p class="compat-hidden-note" id="compat-hidden-note" hidden></p>
+    </div>
+    <p class="calc-note">This ranks the open roles according to what is documented on this page. It does not predict that you will be hired: each platform decides with its own process. Pay is the published pay from the platform.</p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-roles-compat">
+  <div class="container">
+    <h2 id="titulo-roles-compat" class="section-title">Roles ranked for you</h2>
+    <p class="section-meta">{{ roles_count }} open roles, sorted by top pay until you answer.</p>
+    <div id="compat-results" class="cards-grid">
+{{{ compat_items_html }}}
+    </div>
+    <p class="compat-empty" id="compat-empty" hidden>No open role fits those filters. Try raising the maximum difficulty or choosing “Any” for the area. <a href="/en/jobs/">See all roles →</a></p>
+    <p><a href="/en/jobs/">See all roles →</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-como-funciona">
+  <div class="container">
+    <h2 id="titulo-como-funciona" class="section-title">How compatibility is calculated</h2>
+    <p>The score is transparent: <strong>+30 points</strong> if the role is in your area and <strong>+20 points</strong> if you have no experience and the role is marked as suitable with no experience. The maximum difficulty you pick is a filter: harder roles are not shown. On a tie, the published top pay decides.</p>
+    <p>A role without the “suitable with no experience” mark does not mean it requires experience: it only means it is not documented. In that case the card says so.</p>
+    <p>The traffic light on each card is the same as on the role pages: green, amber, or red depending on how many of the 4 facts are documented (pay, eligibility from Mexico, steps to apply, and duration). <a href="/en/calculator/">Calculate what you would earn in each role →</a></p>
+  </div>
+</section>

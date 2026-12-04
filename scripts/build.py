@@ -2454,6 +2454,137 @@ def semaforo_badge_html(role: dict[str, Any], platform: dict[str, Any] | None, l
     )
 
 
+# --- Mapa de Compatibilidad de Perfil (auditoría Gemini Top 8) ---
+# Puntuación transparente: +30 si el tipo del rol es el área elegida,
+# +20 si el visitante no tiene experiencia y el rol trae sin_experiencia.
+# La dificultad es un filtro duro (None = excluido). La ausencia del flag
+# sin_experiencia NUNCA significa que el rol exija experiencia: solo
+# significa que no está documentado, y así se dice en la razón.
+COMPAT_DIFF_RANK = {"sencilla": 0, "media": 1, "alta": 2}
+COMPAT_AREA_POINTS = 30
+COMPAT_NOEXP_POINTS = 20
+COMPAT_LABELS_ES = (
+    (50, "Encaja con tu perfil", "compat-label--alta"),
+    (20, "Te puede encajar", "compat-label--media"),
+    (0, "Fuera de tu área", "compat-label--baja"),
+)
+COMPAT_LABELS_EN = (
+    (50, "Strong match", "compat-label--alta"),
+    (20, "Possible match", "compat-label--media"),
+    (0, "Outside your area", "compat-label--baja"),
+)
+
+
+def compat_score(
+    role: dict[str, Any],
+    area: str | None,
+    no_experience: bool,
+    max_difficulty: str,
+) -> int | None:
+    """Puntos de compatibilidad de un rol con un perfil.
+
+    area: tipo elegido (o None / "cualquiera" = sin preferencia).
+    Devuelve None si la dificultad del rol supera la máxima elegida.
+    """
+    if COMPAT_DIFF_RANK[role["difficulty"]] > COMPAT_DIFF_RANK[max_difficulty]:
+        return None
+    score = 0
+    if area and area != "cualquiera" and role.get("type") == area:
+        score += COMPAT_AREA_POINTS
+    if no_experience and role.get("sin_experiencia"):
+        score += COMPAT_NOEXP_POINTS
+    return score
+
+
+def compat_label(score: int, lang: str = "es") -> tuple[str, str]:
+    """Etiqueta y clase de compatibilidad por puntos."""
+    labels = COMPAT_LABELS_EN if lang == "en" else COMPAT_LABELS_ES
+    for minimum, label, css_class in labels:
+        if score >= minimum:
+            return label, css_class
+    return labels[-1][1], labels[-1][2]
+
+
+def compat_reasons(role: dict[str, Any], area: str | None, no_experience: bool, lang: str = "es") -> list[tuple[str, str]]:
+    """Razones de compatibilidad de un rol, solo con hechos documentados.
+
+    Devuelve (clave, texto). La clave «none» se usa cuando el rol puntúa 0
+    con las etiquetas activas; el JS decide qué razones se muestran.
+    """
+    reasons: list[tuple[str, str]] = []
+    type_label = role.get("type_en") or role["type"] if lang == "en" else role["type"]
+    if area and area != "cualquiera" and role.get("type") == area:
+        reasons.append(("area", f"De tu área: {type_label}" if lang == "es" else f"In your area: {type_label}"))
+    if no_experience:
+        if role.get("sin_experiencia"):
+            reasons.append(("noexp", "Marcado como apto sin experiencia" if lang == "es" else "Marked as suitable with no experience"))
+        else:
+            reasons.append(("noexp-unknown", "No documentado si exige experiencia: revisa la ficha del rol" if lang == "es" else "Not documented whether it requires experience: check the role page"))
+    return reasons
+
+
+def compat_role_card_html(
+    template: str, role: dict[str, Any], platform: dict[str, Any] | None, lang: str = "es"
+) -> str:
+    """Tarjeta de rol para el mapa de compatibilidad.
+
+    Reutiliza la tarjeta estándar (misma paga, semáforo y botón de
+    aplicar) dentro de un envoltorio con los data-* que lee el JS para
+    ordenar y etiquetar. Las razones se renderizan todas y el JS muestra
+    solo las que aplican a las respuestas; sin JS la lista queda oculta
+    y la página sigue mostrando los roles ordenados por paga.
+    """
+    pay_top = parse_pay_top(role.get("pay"))
+    # Se pre-renderizan TODAS las razones posibles: se pasa el propio
+    # tipo como área elegida y no_experience=True para que existan las
+    # líneas «area», «noexp» y «noexp-unknown»; el JS muestra solo las
+    # que aplican a las respuestas reales (o ninguna, sin JS).
+    reasons = compat_reasons(role, role.get("type"), True, lang)
+    none_text = (
+        "No coincide con tu área ni con tu experiencia"
+        if lang == "es" else "Doesn't match your area or your experience"
+    )
+    reasons_html = "\n".join(
+        f'<li data-reason="{key}">{html.escape(text)}</li>' for key, text in reasons
+    )
+    reasons_html += f'\n<li data-reason="none">{html.escape(none_text)}</li>'
+    card = render_role_card(template, role, platform, lang)
+    return (
+        f'<div class="compat-item" data-type="{html.escape(role["type"], quote=True)}" '
+        f'data-difficulty="{html.escape(role["difficulty"], quote=True)}" '
+        f'data-sin-experiencia="{"true" if role.get("sin_experiencia") else "false"}" '
+        f'data-pay-top="{pay_top if pay_top is not None else ""}" '
+        f'data-title="{html.escape(role["title"], quote=True)}">'
+        '<p class="compat-label" hidden></p>'
+        f"{card}"
+        f'<ul class="compat-reasons" hidden>\n{reasons_html}\n</ul>'
+        "</div>"
+    )
+
+
+def compat_question_html(question: str, choices: list[tuple[str, str]], legend: str, default: str = "") -> str:
+    """Grupo de respuestas del cuestionario (chips como los filtros).
+
+    La opción con value == default arranca activa (normalmente
+    «Cualquiera», salvo en dificultad máxima, que arranca en «alta»).
+    El JS lee data-question y el value del botón.
+    """
+    buttons = []
+    for value, label in choices:
+        pressed = "true" if value == default else "false"
+        active_class = " chip--active" if value == default else ""
+        buttons.append(
+            f'<button class="chip{active_class}" type="button" value="{html.escape(value, quote=True)}" '
+            f'aria-pressed="{pressed}">{html.escape(label)}</button>'
+        )
+    return (
+        f'<fieldset class="compat-question" data-question="{html.escape(question, quote=True)}">'
+        f"<legend>{html.escape(legend)}</legend>"
+        f'<div class="chips-list">{"".join(buttons)}</div>'
+        "</fieldset>"
+    )
+
+
 # --- Calculadora de ingreso neto real (auditoría Gemini Top 2) ---
 # Comisiones documentadas en la guía de pagos
 # (data/posts/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md):
@@ -3738,6 +3869,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_post_card_tpl = load_template(TEMPLATES_DIR / "en" / "post_card.html")
     academia_tpl = load_template(TEMPLATES_DIR / "academia.html")
     modulo_tpl = load_template(TEMPLATES_DIR / "modulo.html")
+    compat_tpl = load_template(TEMPLATES_DIR / "compatibilidad.html")
+    en_compat_tpl = load_template(TEMPLATES_DIR / "en" / "compatibilidad.html")
 
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
     glosario_tpl = load_template(TEMPLATES_DIR / "glosario.html")
@@ -3776,7 +3909,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         for href, label in [
             ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
             ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
-            ("/academia/", "Academia"),
+            ("/academia/", "Academia"), ("/compatibilidad/", "Compatibilidad"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
         ]
     )
@@ -3785,6 +3918,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         for href, label in [
             ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
+            ("/en/compatibility/", "Compatibility"),
             ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
         ]
     )
@@ -3888,6 +4022,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
                 "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
                 "nav_glosario_class": "nav-link is-active" if active_nav == "glosario" else "nav-link",
+                # Mapa de Compatibilidad (Top 8): vive en el menú, como
+                # la Calculadora; no entra al nav principal de 5.
+                "nav_compatibilidad_href": "/en/compatibility/" if lang == "en" else "/compatibilidad/",
+                "nav_compatibilidad_label": "Compatibility" if lang == "en" else "Compatibilidad",
+                "nav_compatibilidad_class": "nav-link is-active" if active_nav == "compatibilidad" else "nav-link",
+                "compatibilidad_current": ' aria-current="page"' if canonical_path in ("/compatibilidad/", "/en/compatibility/") else "",
             },
         )
         return render_template(
@@ -5002,6 +5142,66 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/calculadora/")
 
+    # 7b. Mapa de Compatibilidad de Perfil (/compatibilidad/index.html).
+    # Auditoría Gemini Top 8: cuestionario de 3 preguntas que ordena los
+    # roles abiertos por compatibilidad con el perfil, con el «por qué»
+    # de cada rol. Sin JS la página muestra todos los roles ordenados por
+    # tope de paga; el JS reordena y etiqueta (main.js: initCompat).
+    compat_areas = sorted(
+        {(r["type"], r.get("type_en") or r["type"]) for r in open_roles},
+        key=lambda pair: (
+            -sum(1 for r in open_roles if r["type"] == pair[0]),
+            pair[0],
+        ),
+    )
+    compat_items_html = "\n".join(
+        compat_role_card_html(
+            role_card_tpl, r, platform_by_id.get(r["platform_id"])
+        )
+        for r in sorted(
+            open_roles,
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+    )
+    compat_content = render_template(
+        compat_tpl,
+        {
+            "roles_count": str(len(open_roles)),
+            "experiencia_question_html": compat_question_html(
+                "experiencia",
+                [("", "Cualquiera"), ("sin", "Sin experiencia previa"), ("con", "Con experiencia")],
+                "¿Tienes experiencia previa entrenando IA?",
+            ),
+            "area_question_html": compat_question_html(
+                "area",
+                [("", "Cualquiera")] + [(t, t) for t, _ in compat_areas],
+                "¿En qué área te sientes más fuerte?",
+            ),
+            "dificultad_question_html": compat_question_html(
+                "dificultad",
+                [("sencilla", "Sencilla"), ("media", "Media"), ("alta", "Alta")],
+                "¿Hasta qué dificultad quieres ver?",
+                default="alta",
+            ),
+            "compat_items_html": compat_items_html,
+        },
+    )
+    pages["compatibilidad/index.html"] = render_page(
+        page_title=f"Mapa de compatibilidad: ¿qué roles de IA te encajan? — {site['site_name']}",
+        meta_description=(
+            "Responde 3 preguntas sobre tu perfil y mira qué roles de "
+            "entrenamiento de IA te encajan mejor, con el porqué de cada "
+            "uno. Solo datos documentados."
+        ),
+        canonical_path="/compatibilidad/",
+        content_html=compat_content,
+        active_nav="compatibilidad",
+        hreflang=hreflang_html("/compatibilidad/", "/en/compatibility/", site["domain"]),
+        lang_switch_url="/en/compatibility/",
+    )
+    sitemap_paths.append("/compatibilidad/")
+
     # 8. Glosario de términos (/glosario/index.html): una sola página larga,
     # ordenada alfabéticamente, con buscador en vivo (main.js: initGlossary).
     glossary_sorted = sorted(glossary, key=lambda t: t["term"].casefold())
@@ -5522,6 +5722,56 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/calculadora/",
     )
     sitemap_paths.append("/en/calculator/")
+
+    # 9f2. Mapa de Compatibilidad en inglés (/en/compatibility/).
+    en_compat_items_html = "\n".join(
+        compat_role_card_html(
+            role_card_tpl, r, platform_by_id.get(r["platform_id"]), "en"
+        )
+        for r in sorted(
+            en_roles,
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+    )
+    en_compat_content = render_template(
+        en_compat_tpl,
+        {
+            "roles_count": str(len(en_roles)),
+            "experiencia_question_html": compat_question_html(
+                "experiencia",
+                [("", "Any"), ("sin", "No previous experience"), ("con", "With experience")],
+                "Do you have previous experience training AI?",
+            ),
+            "area_question_html": compat_question_html(
+                "area",
+                [("", "Any")] + [(t, t_en) for t, t_en in compat_areas],
+                "Which area are you strongest in?",
+            ),
+            "dificultad_question_html": compat_question_html(
+                "dificultad",
+                [("sencilla", "Easy"), ("media", "Medium"), ("alta", "Advanced")],
+                "What is the hardest difficulty you want to see?",
+                default="alta",
+            ),
+            "compat_items_html": en_compat_items_html,
+        },
+    )
+    pages["en/compatibility/index.html"] = render_page(
+        page_title=f"Profile compatibility map: which AI roles fit you? — {site['site_name']}",
+        meta_description=(
+            "Answer 3 questions about your profile and see which AI "
+            "training roles fit you best, with the reason for each one. "
+            "Documented data only."
+        ),
+        canonical_path="/en/compatibility/",
+        content_html=en_compat_content,
+        active_nav="compatibilidad",
+        lang="en",
+        hreflang=hreflang_html("/compatibilidad/", "/en/compatibility/", site["domain"]),
+        lang_switch_url="/compatibilidad/",
+    )
+    sitemap_paths.append("/en/compatibility/")
 
     # 9g. Glosario en inglés (/en/glossary/): solo términos con _en;
     # con guías relacionadas en /en/guides/ (Fase 2).

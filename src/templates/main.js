@@ -51,7 +51,11 @@
       themeToLight: "Cambiar a tema claro",
       themeToDark: "Cambiar a tema oscuro",
       menuOpen: "Abrir menú",
-      menuClose: "Cerrar menú"
+      menuClose: "Cerrar menú",
+      compatStatusDefault: "Responde las preguntas para ver qué roles encajan con tu perfil.",
+      compatStatusRanked: (shown, total) => "Mostrando " + shown + " de " + total + " roles, ordenados por compatibilidad",
+      compatHidden: n => n + (n === 1 ? " rol oculto" : " roles ocultos") + " porque su dificultad supera la máxima que elegiste.",
+      compatLabels: { alta: "Encaja con tu perfil", media: "Te puede encajar", baja: "Fuera de tu área" }
     },
     en: {
       areaLabels: { espanol: "Spanish", finanzas: "Finance and accounting", datos: "Data and evaluation" },
@@ -96,7 +100,11 @@
       themeToLight: "Switch to light theme",
       themeToDark: "Switch to dark theme",
       menuOpen: "Open menu",
-      menuClose: "Close menu"
+      menuClose: "Close menu",
+      compatStatusDefault: "Answer the questions to see which roles fit your profile.",
+      compatStatusRanked: (shown, total) => "Showing " + shown + " of " + total + " roles, ranked by fit",
+      compatHidden: n => n + (n === 1 ? " role hidden" : " roles hidden") + " because their difficulty is above the maximum you picked.",
+      compatLabels: { alta: "Strong match", media: "Possible match", baja: "Outside your area" }
     }
   };
   const T = STR[LANG];
@@ -798,6 +806,125 @@
 
 
 
+  // Mapa de Compatibilidad de Perfil (auditoría Gemini Top 8, 3 dic 2026):
+  // 3 preguntas -> ordena los roles abiertos por puntos transparentes.
+  // +30 si el tipo del rol es el área elegida; +20 si el visitante no
+  // tiene experiencia y el rol trae sin_experiencia. La dificultad es un
+  // filtro duro. La ausencia del flag sin_experiencia NO significa que el
+  // rol exija experiencia: solo no está documentado (la tarjeta lo dice).
+  const COMPAT_DIFF_RANK = { sencilla: 0, media: 1, alta: 2 };
+  const COMPAT_AREA_POINTS = 30;
+  const COMPAT_NOEXP_POINTS = 20;
+  function compatScore(role, answers) {
+    if (COMPAT_DIFF_RANK[role.difficulty] > COMPAT_DIFF_RANK[answers.dificultadMax]) return null;
+    let score = 0;
+    if (answers.area && answers.area !== "cualquiera" && role.type === answers.area) score += COMPAT_AREA_POINTS;
+    if (answers.experiencia === "sin" && role.sinExperiencia === "true") score += COMPAT_NOEXP_POINTS;
+    return score;
+  }
+  function compatLabelFor(score) {
+    if (score >= 50) return "alta";
+    if (score >= 20) return "media";
+    return "baja";
+  }
+  function initCompat(panel) {
+    const results = document.querySelector("#compat-results");
+    const status = document.querySelector("#compat-status");
+    const hiddenNote = document.querySelector("#compat-hidden-note");
+    const empty = document.querySelector("#compat-empty");
+    if (!results) return;
+    const items = Array.from(results.querySelectorAll(".compat-item"));
+    const answers = { experiencia: "", area: "", dificultadMax: "alta" };
+    function labelsActive() {
+      return answers.experiencia !== "" || answers.area !== "";
+    }
+    function render() {
+      const active = labelsActive();
+      let shown = 0;
+      let hidden = 0;
+      const scored = items.map(item => {
+        const role = {
+          type: item.dataset.type,
+          difficulty: item.dataset.difficulty,
+          sinExperiencia: item.dataset.sinExperiencia,
+          payTop: item.dataset.payTop === "" ? null : Number(item.dataset.payTop),
+          title: item.dataset.title
+        };
+        return { item, role, score: compatScore(role, answers) };
+      });
+      scored.sort((a, b) => {
+        if (a.score === null && b.score === null) return 0;
+        if (a.score === null) return 1;
+        if (b.score === null) return -1;
+        if (b.score !== a.score) return b.score - a.score;
+        const payA = a.role.payTop === null ? -1 : a.role.payTop;
+        const payB = b.role.payTop === null ? -1 : b.role.payTop;
+        if (payB !== payA) return payB - payA;
+        return a.role.title.localeCompare(b.role.title);
+      });
+      for (const entry of scored) {
+        const label = entry.item.querySelector(".compat-label");
+        const reasons = entry.item.querySelector(".compat-reasons");
+        if (entry.score === null) {
+          entry.item.hidden = true;
+          hidden++;
+          continue;
+        }
+        entry.item.hidden = false;
+        shown++;
+        results.appendChild(entry.item);
+        if (!active) {
+          if (label) label.hidden = true;
+          if (reasons) reasons.hidden = true;
+          continue;
+        }
+        const level = compatLabelFor(entry.score);
+        if (label) {
+          label.textContent = T.compatLabels[level];
+          label.className = "compat-label compat-label--" + level;
+          label.hidden = false;
+        }
+        if (reasons) {
+          let anyVisible = false;
+          for (const li of reasons.querySelectorAll("[data-reason]")) {
+            const key = li.dataset.reason;
+            let show = false;
+            if (key === "area") show = answers.area !== "" && entry.role.type === answers.area;
+            else if (key === "noexp") show = answers.experiencia === "sin" && entry.role.sinExperiencia === "true";
+            else if (key === "noexp-unknown") show = answers.experiencia === "sin" && entry.role.sinExperiencia !== "true";
+            else if (key === "none") show = entry.score === 0;
+            li.hidden = !show;
+            if (show) anyVisible = true;
+          }
+          reasons.hidden = !anyVisible;
+        }
+      }
+      if (status) {
+        status.textContent = active
+          ? T.compatStatusRanked(shown, items.length)
+          : T.compatStatusDefault;
+      }
+      if (hiddenNote) {
+        hiddenNote.hidden = hidden === 0;
+        if (hidden > 0) hiddenNote.textContent = T.compatHidden(hidden);
+      }
+      if (empty) empty.hidden = shown > 0;
+    }
+    panel.addEventListener("click", event => {
+      const button = event.target.closest("[data-question] button");
+      if (!button) return;
+      const group = button.closest("[data-question]");
+      const key = group.dataset.question === "dificultad" ? "dificultadMax" : group.dataset.question;
+      answers[key] = button.value;
+      for (const option of group.querySelectorAll("button")) {
+        option.setAttribute("aria-pressed", String(option === button));
+        option.classList.toggle("chip--active", option === button);
+      }
+      render();
+    });
+    render();
+  }
+
   // v4 "La Nómina": el slider de horas recalcula el mensual de cada rol
   // (USD y equivalente local) y el TOTAL ESTIMADO de los roles visibles.
   function initHoursSlider() {
@@ -1140,6 +1267,8 @@
   initTracking();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);
+  const compatPanel = document.querySelector("#compat-panel");
+  if (compatPanel) initCompat(compatPanel);
   const newsletter = document.querySelector("#newsletter-form");
   if (newsletter) {
     newsletter.addEventListener("submit", event => {
@@ -1154,5 +1283,7 @@
     window.__trabajaiaMenu = { menuNextState };
     // Harness Node del filtro de paga mínima (tests/fixtures/minpay_filter.js).
     window.__trabajaiaMinPay = { meetsMinPay, MINPAY_OPTIONS };
+    // Harness Node del mapa de compatibilidad (tests/fixtures/compat_score.js).
+    window.__trabajaiaCompat = { compatScore, compatLabelFor, COMPAT_DIFF_RANK };
   }
 })();
