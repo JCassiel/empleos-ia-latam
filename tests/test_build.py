@@ -2510,19 +2510,18 @@ def test_poder_adquisitivo_neto_mxn():
 
 
 def test_poder_adquisitivo_rol_default():
-    # Rol mediano entre roles con medio documentado; los de TELUS, micro1
-    # y AnyoneAI quedan fuera (sin pay_method). Hoy 8 candidatos, topes
-    # 10, 35, 40, 40, 80, 110, 120, 120: mediana 60; empatan a distancia
-    # 20 el de $40 y el de $80; gana Data Analysis Expert $80/hora plano
-    # (Mercor, Stripe) por mayor piso ($80 frente a $40).
+    # Rol de MENOR paga entre roles con medio documentado; los de TELUS,
+    # micro1 y AnyoneAI quedan fuera (sin pay_method). Hoy 8 candidatos,
+    # topes 10, 35, 40, 40, 80, 110, 120, 120: gana Android AI Evaluator
+    # - Spanish (Mexico) (Outlier, $8–$10/hora, PayPal) con tope $10/hora.
     roles = load("roles.json")
     platforms = {p["id"]: p for p in load("platforms.json")}
     open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"]]
     default = B.poder_adquisitivo_rol_default(open_roles, platforms)
     assert default is not None
-    assert default["id"] == "data-analysis-expert-evaluator-mercor"
-    assert B.parse_pay_top(default["pay"]) == 80.0
-    # Mediana con n par y empate de distancia: gana el de mayor piso.
+    assert default["id"] == "android-ai-evaluator-spanish-mexico-outlier"
+    assert B.parse_pay_top(default["pay"]) == 10.0
+    # Menor tope gana, sin importar la mediana.
     sinteticos = [
         {"id": "a-bajo", "platform_id": "mercor", "pay": "$10/hora"},
         {"id": "b-medio-bajo", "platform_id": "mercor", "pay": "$40/hora"},
@@ -2531,12 +2530,18 @@ def test_poder_adquisitivo_rol_default():
     ]
     assert (
         B.poder_adquisitivo_rol_default(sinteticos, platforms)["id"]
-        == "c-medio-alto"
+        == "a-bajo"
     )
-    # Mediana con n impar: el tope central exacto.
+    # Empate de tope: gana el de menor piso; luego menor id.
     assert (
-        B.poder_adquisitivo_rol_default(sinteticos[:3], platforms)["id"]
-        == "b-medio-bajo"
+        B.poder_adquisitivo_rol_default(
+            [
+                {"id": "a-rango", "platform_id": "mercor", "pay": "$8–$10/hora"},
+                {"id": "b-plano", "platform_id": "mercor", "pay": "$10/hora"},
+            ],
+            platforms,
+        )["id"]
+        == "a-rango"
     )
     # Sin roles con neto no hay valor inicial.
     sin_neto = [r for r in open_roles if r["platform_id"] in ("telus", "micro1", "anyoneai")]
@@ -2623,10 +2628,10 @@ def test_poder_adquisitivo_paginas(tmp_path):
         assert 'id="pap-roles-data"' in body
         assert 'id="pap-cuerpo"' in body
         # 13 roles con paga por hora en el selector; el valor inicial es
-        # el rol mediano con neto documentado: Data Analysis Expert
-        # $80/hora (Mercor, Stripe).
+        # el rol de menor paga con neto documentado: Android AI Evaluator
+        # $8–$10/hora (Outlier, PayPal).
         assert body.count("<option value=") >= 13
-        assert 'value="data-analysis-expert-evaluator-mercor" selected' in body
+        assert 'value="android-ai-evaluator-spanish-mexico-outlier" selected' in body
         # Tabla: una fila por producto del snapshot, con ficha en Gangaka.
         assert body.count("<tr data-product-id=") == 173
         assert body.count('href="https://gangaka.com/producto/') == 173
@@ -2637,14 +2642,17 @@ def test_poder_adquisitivo_paginas(tmp_path):
         assert "3 de diciembre de 2026" in body or "December 3, 2026" in body
         assert "19.5716 MXN" in body
         assert "ExchangeRate-API" in body
-        # El neto del rol por defecto: $80 × 20 h × 4,33 = $6,928 USD
-        # (Stripe, sin comisión documentada) ≈ MX$135,592.
-        assert "$6,928 USD" in body
-        assert "MX$135,592" in body
-        # Resumen: el neto sigue por encima del producto más caro del
-        # snapshot (MX$26,999), así que los 173 siguen cabiendo en un
-        # mes; el gradiente aparece al bajar de rol o de horas.
-        assert 'id="pap-alcanzan">173<' in body
+        # El neto del rol por defecto: $10 × 20 h × 4,33 = $866 USD
+        # (PayPal semanal: 4,45% + US$0,30 por pago + IVA + conversión
+        # 3,5% + IVA) ≈ MX$15,393.
+        assert "$866 USD" in body
+        assert "MX$15,393" in body
+        # Resumen: el neto queda por debajo de los 4 productos más caros
+        # del snapshot (MX$26,999, MX$25,690.24, MX$18,904 y MX$15,499),
+        # así que 169 caben en un mes y 4 necesitan 2 meses: el gradiente
+        # ya se ve en la primera impresión.
+        assert 'id="pap-alcanzan">169<' in body
+        assert body.count('data-meses="2"') == 4
         # Sin promesas de contratación ni de precios futuros: «garantizado»
         # solo aparece dentro del disclaimer «No son un salario garantizado».
         assert "probabilidad" not in body.lower()
