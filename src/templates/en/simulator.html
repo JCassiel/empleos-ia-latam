@@ -1,0 +1,44 @@
+<!-- src/templates/en/simulator.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">AI test and interview simulator</h1>
+    <p class="page-subtitle">Practice before you apply: score answers with a rubric, write your golden response, and rehearse each platform's interview. All with examples created for training.</p>
+    <p class="sim-disclaimer"><strong>Practicing does not guarantee you will be selected.</strong> Each platform decides with its own process; this is practice, not the real test.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-rubrica">
+  <div class="container">
+    <h2 id="titulo-rubrica" class="section-title">A. Practice reading a rubric</h2>
+    <p><span class="sim-badge">Practice example</span> This is NOT the real test or a real question from the platform: the text and answers were created for training.</p>
+    <p>Your task: summarize the text below in under 100 words. The rubric has the 3 criteria from the Academy guide <a href="/academia/como-leer-una-rubrica-de-evaluacion">How to read an evaluation rubric</a>: fidelity, coverage, and brevity. Remember: criteria do not compensate for each other.</p>
+    <div id="simulador-rubrica">
+{{{ rubrica_ejercicio_html }}}
+    </div>
+    <p class="calc-note">Score each answer per criterion (Meets it / Does not meet it) and see whether your score matches the guide. Without JavaScript, the text, the rubric, and the answers stay visible, with the reason for each score.</p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-golden">
+  <div class="container">
+    <h2 id="titulo-golden" class="section-title">B. Write your golden response</h2>
+    <p><span class="sim-badge">Practice example</span> This is NOT the real test or a real question from the platform: the prompt was created for training, with the 5 points from the guide <a href="/academia/que-es-un-golden-response-y-como-escribirlo">What a golden response is and how to write one</a>.</p>
+    <p>No AI grades your answer: check it yourself with the list. At the end you have the guide's bad vs. good example as a reference.</p>
+    <div id="simulador-golden">
+{{{ golden_ejercicio_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-entrevista">
+  <div class="container">
+    <h2 id="titulo-entrevista" class="section-title">C. Rehearse the interview</h2>
+    <p><span class="sim-badge">Practice example</span> This is NOT the real test or a real question from the platform: each card summarizes that platform's documented process, not a simulation of its questions.</p>
+    <p class="section-meta">Only processes documented in the site's listings. What happens, what they assess, and the tips come from each platform; where it is not documented, it says so.</p>
+    <div id="simulador-entrevista" class="cards-grid">
+{{{ entrevista_tarjetas_html }}}
+    </div>
+    <p class="calc-note">Undocumented process: TELUS, Handshake, Meridial, Lionbridge, Prolific, and Babel Audio (among others) have no interview process documented on this site, so they do not appear as a simulation: we do not invent their scenario.</p>
+    <p>Done practicing? Open roles are in <a href="/en/jobs/">jobs</a>. If you don't know where to start, see the <a href="/en/compatibility/">compatibility map</a>.</p>
+  </div>
+</section>

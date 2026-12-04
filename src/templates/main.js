@@ -55,7 +55,11 @@
       compatStatusDefault: "Responde las preguntas para ver qué roles encajan con tu perfil.",
       compatStatusRanked: (shown, total) => "Mostrando " + shown + " de " + total + " roles, ordenados por compatibilidad",
       compatHidden: n => n + (n === 1 ? " rol oculto" : " roles ocultos") + " porque su dificultad supera la máxima que elegiste.",
-      compatLabels: { alta: "Encaja con tu perfil", media: "Te puede encajar", baja: "Fuera de tu área" }
+      compatLabels: { alta: "Encaja con tu perfil", media: "Te puede encajar", baja: "Fuera de tu área" },
+      simuladorCorrecto: "Correcto: tu puntuación coincide con la guía.",
+      simuladorIncorrecto: "No es así: lee el porqué abajo.",
+      simuladorGoldenInicial: "Marca los puntos que cumple tu respuesta.",
+      simuladorGoldenConteo: n => "Marcaste " + n + " de 5 puntos." + (n === 5 ? " Si cumple los cinco, ya sabes escribir una." : "")
     },
     en: {
       areaLabels: { espanol: "Spanish", finanzas: "Finance and accounting", datos: "Data and evaluation" },
@@ -104,7 +108,11 @@
       compatStatusDefault: "Answer the questions to see which roles fit your profile.",
       compatStatusRanked: (shown, total) => "Showing " + shown + " of " + total + " roles, ranked by fit",
       compatHidden: n => n + (n === 1 ? " role hidden" : " roles hidden") + " because their difficulty is above the maximum you picked.",
-      compatLabels: { alta: "Strong match", media: "Possible match", baja: "Outside your area" }
+      compatLabels: { alta: "Strong match", media: "Possible match", baja: "Outside your area" },
+      simuladorCorrecto: "Correct: your score matches the guide.",
+      simuladorIncorrecto: "Not quite: read why below.",
+      simuladorGoldenInicial: "Check the points your answer meets.",
+      simuladorGoldenConteo: n => "You checked " + n + " of 5 points." + (n === 5 ? " If it meets all five, you know how to write one." : "")
     }
   };
   const T = STR[LANG];
@@ -925,6 +933,66 @@
     render();
   }
 
+  // Simulador de pruebas/entrevistas (auditoría Gemini Top 9, 3 dic 2026):
+  // (A) puntuar 2 respuestas con una rúbrica de 3 criterios; la
+  // retroalimentación se pre-renderiza en el HTML y el JS solo la revela.
+  // (B) auto-revisión del golden response: el JS solo cuenta los puntos
+  // marcados, no califica nada. Espejo en Python (build.py).
+  const SIMULADOR_RUBRICA_ESPERADA = {
+    "respuesta-buena": { fidelidad: true, cobertura: true, brevedad: true },
+    "respuesta-mala": { fidelidad: false, cobertura: false, brevedad: true }
+  };
+  function simuladorContarPalabras(texto) {
+    return String(texto || "").split(/\s+/).filter(Boolean).length;
+  }
+  function simuladorEvaluarRubrica(respuestaId, elecciones) {
+    const esperado = SIMULADOR_RUBRICA_ESPERADA[respuestaId] || {};
+    const resultado = {};
+    for (const criterio of Object.keys(esperado)) {
+      resultado[criterio] = elecciones[criterio] === esperado[criterio];
+    }
+    return resultado;
+  }
+  function initSimulador() {
+    const rubrica = document.querySelector("#simulador-rubrica");
+    if (rubrica) {
+      rubrica.addEventListener("click", event => {
+        const button = event.target.closest(".sim-criterio button");
+        if (!button) return;
+        const grupo = button.closest(".sim-criterio");
+        const respuestaId = grupo.dataset.respuesta;
+        const criterio = grupo.dataset.criterio;
+        const elegido = button.dataset.valor === "si";
+        for (const option of grupo.querySelectorAll("button")) {
+          option.setAttribute("aria-pressed", String(option === button));
+          option.classList.toggle("chip--active", option === button);
+        }
+        const acierto = simuladorEvaluarRubrica(respuestaId, { [criterio]: elegido })[criterio];
+        const resultado = grupo.querySelector(".sim-resultado");
+        if (resultado) {
+          resultado.textContent = acierto ? T.simuladorCorrecto : T.simuladorIncorrecto;
+          resultado.className = "sim-resultado sim-resultado--" + (acierto ? "ok" : "no");
+          resultado.hidden = false;
+        }
+        const feedback = grupo.querySelector(".sim-feedback");
+        if (feedback) feedback.hidden = false;
+      });
+    }
+    const golden = document.querySelector("#simulador-golden");
+    if (golden) {
+      const estado = golden.querySelector("#simulador-golden-estado");
+      const checks = Array.from(golden.querySelectorAll(".sim-check"));
+      if (estado && checks.length) {
+        golden.addEventListener("change", () => {
+          const marcados = checks.filter(c => c.checked).length;
+          estado.textContent = marcados === 0
+            ? T.simuladorGoldenInicial
+            : T.simuladorGoldenConteo(marcados);
+        });
+      }
+    }
+  }
+
   // v4 "La Nómina": el slider de horas recalcula el mensual de cada rol
   // (USD y equivalente local) y el TOTAL ESTIMADO de los roles visibles.
   function initHoursSlider() {
@@ -1269,6 +1337,7 @@
   if (recommender) initRecommender(recommender);
   const compatPanel = document.querySelector("#compat-panel");
   if (compatPanel) initCompat(compatPanel);
+  initSimulador();
   const newsletter = document.querySelector("#newsletter-form");
   if (newsletter) {
     newsletter.addEventListener("submit", event => {
@@ -1285,5 +1354,7 @@
     window.__trabajaiaMinPay = { meetsMinPay, MINPAY_OPTIONS };
     // Harness Node del mapa de compatibilidad (tests/fixtures/compat_score.js).
     window.__trabajaiaCompat = { compatScore, compatLabelFor, COMPAT_DIFF_RANK };
+    // Harness Node del simulador (tests/fixtures/simulador.js).
+    window.__trabajaiaSimulador = { simuladorContarPalabras, simuladorEvaluarRubrica, SIMULADOR_RUBRICA_ESPERADA };
   }
 })();

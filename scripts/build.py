@@ -2585,6 +2585,411 @@ def compat_question_html(question: str, choices: list[tuple[str, str]], legend: 
     )
 
 
+# --- Simulador de pruebas/entrevistas (auditoría Gemini Top 9) ---
+# Ejercicio A: rúbrica de la guía de Academia
+# data/academia/como-leer-una-rubrica-de-evaluacion.md (fidelidad: no
+# inventar nada; cobertura: todos los puntos clave; brevedad: menos de 100
+# palabras; «los criterios no se compensan entre sí»). El texto a resumir y
+# las dos respuestas de ejemplo son creados para entrenar, no son preguntas
+# reales de ninguna plataforma. Ejercicio B: guía
+# data/academia/que-es-un-golden-response-y-como-escribirlo.md (instrucción,
+# 5 puntos de la anatomía, ejemplo mala vs. buena). Sección C: solo
+# platforms.json (test_prep / apply_steps); el reparto proceso / evalúan /
+# consejos son índices sobre esos ítems, nunca texto nuevo. Diseño completo
+# en docs/SIMULADOR_PRUEBA.md.
+SIMULADOR_TEXTO = {
+    "es": (
+        "Entrenar IA es escribir respuestas de referencia, evaluar las "
+        "respuestas de un modelo y crear rúbricas que digan qué es una "
+        "buena respuesta. El trabajo se hace por internet, desde casa, y "
+        "se cobra por hora o por tarea. Para entrar hay que pasar una "
+        "entrevista o una evaluación, y las plataformas revisan el trabajo "
+        "con criterios escritos antes de pagarlo."
+    ),
+    "en": (
+        "Training AI means writing reference answers, evaluating a "
+        "model's answers, and creating rubrics that say what a good "
+        "answer is. The work is done online, from home, and paid by the "
+        "hour or by task. To get in you have to pass an interview or an "
+        "assessment, and platforms review the work against written "
+        "criteria before paying."
+    ),
+}
+SIMULADOR_CRITERIOS = {
+    "es": (
+        ("fidelidad", "Fidelidad", "No inventar nada."),
+        ("cobertura", "Cobertura", "Todos los puntos clave."),
+        ("brevedad", "Brevedad", "Menos de 100 palabras."),
+    ),
+    "en": (
+        ("fidelidad", "Fidelity", "Do not invent anything."),
+        ("cobertura", "Coverage", "All the key points."),
+        ("brevedad", "Brevity", "Under 100 words."),
+    ),
+}
+# Respuestas de ejemplo creadas para entrenar. La buena cumple los 3
+# criterios (53 palabras ES / 49 EN); la mala inventa un dato («200 dólares
+# por hora desde el primer día, sin entrevista y sin revisión») y omite
+# puntos clave, pero es breve (41 palabras): enseña que los criterios no se
+# compensan.
+SIMULADOR_RESPUESTAS = {
+    "es": (
+        {
+            "id": "respuesta-buena",
+            "titulo": "Respuesta 1",
+            "texto": (
+                "Entrenar IA es escribir respuestas de referencia, evaluar "
+                "las respuestas de un modelo y crear rúbricas. El trabajo "
+                "es por internet, desde casa, y se cobra por hora o por "
+                "tarea. Para entrar hay que pasar una entrevista o una "
+                "evaluación, y las plataformas revisan el trabajo con "
+                "criterios escritos antes de pagarlo."
+            ),
+            "feedback": {
+                "fidelidad": "Cumple: no inventa nada; todo lo que dice está en el texto.",
+                "cobertura": "Cumple: cubre los tres puntos clave: qué es entrenar IA, cómo y dónde se trabaja, y cómo se entra y se revisa el trabajo.",
+                "brevedad": "Cumple: 53 palabras, menos de 100.",
+            },
+        },
+        {
+            "id": "respuesta-mala",
+            "titulo": "Respuesta 2",
+            "texto": (
+                "Entrenar IA es escribir respuestas y evaluar modelos. Se "
+                "trabaja desde casa y se cobra por hora. Desde el primer "
+                "día se ganan 200 dólares por hora, sin entrevista y sin "
+                "que nadie revise nada: el dinero llega solo por registrarse."
+            ),
+            "feedback": {
+                "fidelidad": "No cumple: inventa que se ganan 200 dólares por hora desde el primer día, sin entrevista y sin revisión. Nada de eso está en el texto. La guía dice que un resumen que inventa un dato falla en fidelidad, aunque cubra todo lo demás.",
+                "cobertura": "No cumple: omite las rúbricas, el cobro por tarea y que el trabajo se revisa con criterios escritos antes de pagarlo.",
+                "brevedad": "Cumple: 41 palabras, menos de 100. Pero la guía avisa: los criterios no se compensan; fallar en fidelidad y cobertura no se arregla siendo breve.",
+            },
+        },
+    ),
+    "en": (
+        {
+            "id": "respuesta-buena",
+            "titulo": "Answer 1",
+            "texto": (
+                "Training AI means writing reference answers, evaluating "
+                "a model's answers, and creating rubrics. The work is "
+                "online, from home, and paid by the hour or by task. To "
+                "get in you have to pass an interview or an assessment, "
+                "and platforms review the work against written criteria "
+                "before paying."
+            ),
+            "feedback": {
+                "fidelidad": "Meets it: it invents nothing; everything it says is in the text.",
+                "cobertura": "Meets it: it covers the three key points: what training AI is, how and where the work happens, and how you get in and how the work is reviewed.",
+                "brevedad": "Meets it: 49 words, under 100.",
+            },
+        },
+        {
+            "id": "respuesta-mala",
+            "titulo": "Answer 2",
+            "texto": (
+                "Training AI means writing answers and evaluating models. "
+                "You work from home and get paid by the hour. From day "
+                "one you earn 200 dollars an hour, with no interview and "
+                "nobody reviewing anything: the money arrives just for "
+                "signing up."
+            ),
+            "feedback": {
+                "fidelidad": "Does not meet it: it invents earning 200 dollars an hour from day one, with no interview and no review. None of that is in the text. The guide says a summary that invents a fact fails on fidelity, even if it covers everything else.",
+                "cobertura": "Does not meet it: it leaves out rubrics, pay per task, and that the work is reviewed against written criteria before paying.",
+                "brevedad": "Meets it: 41 words, under 100. But the guide warns: criteria do not compensate each other; failing fidelity and coverage is not fixed by being brief.",
+            },
+        },
+    ),
+}
+SIMULADOR_RUBRICA_ESPERADA = {
+    "respuesta-buena": {"fidelidad": True, "cobertura": True, "brevedad": True},
+    "respuesta-mala": {"fidelidad": False, "cobertura": False, "brevedad": True},
+}
+SIMULADOR_GOLDEN_INSTRUCCION = {
+    "es": "Explica en dos frases cómo hacer un presupuesto mensual.",
+    "en": "Explain in two sentences how to make a monthly budget.",
+}
+SIMULADOR_GOLDEN_PUNTOS = {
+    "es": (
+        "Responde lo pedido",
+        "Datos correctos",
+        "Completa",
+        "Clara y directa",
+        "Con el tono y formato pedidos",
+    ),
+    "en": (
+        "Answers what was asked",
+        "Correct facts",
+        "Complete",
+        "Clear and direct",
+        "With the tone and format requested",
+    ),
+}
+# Ejemplo mala vs. buena de la guía de golden responses (ES textual; EN
+# traducción del mismo ejemplo).
+SIMULADOR_GOLDEN_MALA = {
+    "es": (
+        "«Hacer un presupuesto es muy importante para tus finanzas y te "
+        "ayuda a organizarte mejor en la vida. Mucha gente no lo hace y "
+        "luego se pregunta en qué se le fue el dinero, por eso es bueno "
+        "empezar cuanto antes con esta práctica tan útil.»"
+    ),
+    "en": (
+        "“Making a budget is very important for your finances and helps "
+        "you organize yourself better in life. Many people don't do it "
+        "and then wonder where their money went, so it's good to start as "
+        "soon as possible with this very useful practice.”"
+    ),
+}
+SIMULADOR_GOLDEN_BUENA = {
+    "es": (
+        "«Primero anota todo lo que ganas en el mes y luego lista todos "
+        "tus gastos, del más grande al más pequeño. Aparta un porcentaje "
+        "fijo para ahorro antes de gastar en lo demás, y lo que queda es "
+        "lo que puedes gastar sin pasarte.»"
+    ),
+    "en": (
+        "“First write down everything you earn in the month, then list "
+        "all your expenses, from largest to smallest. Set aside a fixed "
+        "percentage for savings before spending on anything else, and "
+        "what is left is what you can spend without going over.”"
+    ),
+}
+# (platform_id, fuente, proceso_idx | None (= todos), evalua_idx,
+# consejos_idx, guia_override). Fuente «test_prep» para las 5 con proceso
+# documentado ahí; «apply_steps» para outlier, dataannotation y
+# remoexperts. RemoExperts no la nombra el brief, pero su apply_steps
+# documenta un examen de entrada y tiene guía: entra como octava tarjeta
+# (docs/SIMULADOR_PRUEBA.md).
+SIMULADOR_TARJETAS = (
+    ("mercor", "test_prep", (0, 2, 3), (), (1,), None),
+    ("alignerr", "test_prep", (0, 1, 2), (3,), (4,), None),
+    ("micro1", "test_prep", (0,), (1,), (2, 3), None),
+    ("terac", "test_prep", (0,), (1,), (2, 3), None),
+    ("anyoneai", "test_prep", (0, 1), (3,), (2,), None),
+    ("outlier", "apply_steps", None, (), (), "comparativa-roles-sencillos-outlier-dataannotation-telus"),
+    ("dataannotation", "apply_steps", None, (), (), "guia-dataannotation-starter-assessment"),
+    ("remoexperts", "apply_steps", None, (), (), "guia-remoexperts-examen-entrada"),
+)
+# Qué evalúan cuando el campo no lo dice: se nombra lo que sí describen
+# los pasos y se aclara que no está documentado qué miden exactamente.
+SIMULADOR_EVALUA_FALLBACK = {
+    "es": {
+        "mercor": (
+            "No está documentado qué evalúan exactamente: la ficha describe "
+            "los pasos (registro, postulación de un clic y, en algunos "
+            "roles, entrevista en video, evaluación o verificación de "
+            "identidad), no los criterios."
+        ),
+        "outlier": (
+            "Screenings de habilidad y verificación de identidad; el "
+            "onboarding toma de 30 a 90 minutos. No está documentado qué "
+            "miden exactamente los screenings."
+        ),
+        "dataannotation": (
+            "La Starter Assessment (alrededor de 1 hora; las "
+            "especializadas, 1 a 2 horas). No está documentado qué mide "
+            "exactamente."
+        ),
+        "remoexperts": (
+            "Examen de entrada (15 a 20 minutos) y verificación de "
+            "identidad con Persona. No está documentado qué mide "
+            "exactamente el examen."
+        ),
+    },
+    "en": {
+        "mercor": (
+            "It is not documented what exactly they assess: the listing "
+            "describes the steps (sign-up, one-click application and, for "
+            "some roles, a video interview, an assessment, or an identity "
+            "check), not the criteria."
+        ),
+        "outlier": (
+            "Skill screenings and identity verification; onboarding takes "
+            "30 to 90 minutes. It is not documented what exactly the "
+            "screenings measure."
+        ),
+        "dataannotation": (
+            "The Starter Assessment (about 1 hour; specialized ones, 1 to "
+            "2 hours). It is not documented what exactly it measures."
+        ),
+        "remoexperts": (
+            "Entry exam (15 to 20 minutes) and identity verification with "
+            "Persona. It is not documented what exactly the exam measures."
+        ),
+    },
+}
+SIMULADOR_CONSEJOS_FALLBACK = {
+    "es": "Sin consejos documentados en la ficha: consulta la guía enlazada.",
+    "en": "No documented tips in the listing: see the linked guide.",
+}
+
+
+def simulador_contar_palabras(texto: str) -> int:
+    """Palabras de un texto (separadas por espacios en blanco)."""
+    return len(texto.split())
+
+
+def simulador_evaluar_rubrica(respuesta_id: str, elecciones: dict[str, bool]) -> dict[str, bool]:
+    """Si la puntuación del visitante coincide con la esperada, por criterio.
+
+    elecciones: {criterio: True si marcó «Cumple»}. Falta de elección
+    cuenta como no coincidente. Espejo en JS (window.__trabajaiaSimulador).
+    """
+    esperado = SIMULADOR_RUBRICA_ESPERADA.get(respuesta_id, {})
+    return {criterio: elecciones.get(criterio) == valor for criterio, valor in esperado.items()}
+
+
+def simulador_rubrica_html(lang: str = "es") -> str:
+    """Ejercicio A: texto a resumir + rúbrica + 2 respuestas puntuables.
+
+    La retroalimentación se pre-renderiza oculta (hidden): sin JS el
+    contenido sigue legible en la página y el JS solo la revela al puntuar.
+    """
+    cumple = "Cumple" if lang == "es" else "Meets it"
+    no_cumple = "No cumple" if lang == "es" else "Does not meet it"
+    palabras_label = "palabras" if lang == "es" else "words"
+    piezas: list[str] = []
+    piezas.append(
+        f'<blockquote class="sim-texto"><p>{html.escape(SIMULADOR_TEXTO[lang])}</p></blockquote>'
+    )
+    piezas.append(
+        "<ul class=\"sim-criterios\">"
+        + "".join(
+            f"<li><strong>{html.escape(nombre)}</strong> — {html.escape(descripcion)}</li>"
+            for _, nombre, descripcion in SIMULADOR_CRITERIOS[lang]
+        )
+        + "</ul>"
+    )
+    for respuesta in SIMULADOR_RESPUESTAS[lang]:
+        n_palabras = simulador_contar_palabras(respuesta["texto"])
+        criterios_html = []
+        for clave, nombre, descripcion in SIMULADOR_CRITERIOS[lang]:
+            criterios_html.append(
+                f'<div class="sim-criterio" data-respuesta="{html.escape(respuesta["id"], quote=True)}" '
+                f'data-criterio="{html.escape(clave, quote=True)}">'
+                f"<p><strong>{html.escape(nombre)}</strong> — {html.escape(descripcion)}</p>"
+                '<div class="chips-list">'
+                f'<button class="chip" type="button" data-valor="si" aria-pressed="false">{html.escape(cumple)}</button>'
+                f'<button class="chip" type="button" data-valor="no" aria-pressed="false">{html.escape(no_cumple)}</button>'
+                "</div>"
+                '<p class="sim-resultado" aria-live="polite" hidden></p>'
+                f'<p class="sim-feedback" hidden>{html.escape(respuesta["feedback"][clave])}</p>'
+                "</div>"
+            )
+        piezas.append(
+            f'<article class="sim-respuesta" id="sim-{html.escape(respuesta["id"], quote=True)}">'
+            f"<h3>{html.escape(respuesta['titulo'])}</h3>"
+            f"<p>{html.escape(respuesta['texto'])}</p>"
+            f'<p class="sim-palabras">{n_palabras} {palabras_label}</p>'
+            + "".join(criterios_html)
+            + "</article>"
+        )
+    return "\n".join(piezas)
+
+
+def simulador_golden_html(lang: str = "es") -> str:
+    """Ejercicio B: instrucción + textarea + auto-revisión de 5 puntos."""
+    puntos_html = "".join(
+        f'<label class="sim-check-label"><input type="checkbox" class="sim-check"> {html.escape(punto)}</label>'
+        for punto in SIMULADOR_GOLDEN_PUNTOS[lang]
+    )
+    mala_label = "Mala respuesta" if lang == "es" else "Bad answer"
+    buena_label = "Buena respuesta" if lang == "es" else "Good answer"
+    mala_porque = (
+        "Falla en todo: no explica cómo se hace, repite lo obvio y gasta las dos frases sin decir nada."
+        if lang == "es"
+        else "It fails on everything: it does not explain how to do it, it repeats the obvious, and it spends both sentences saying nothing."
+    )
+    buena_porque = (
+        "Responde lo pedido, en dos frases, con pasos concretos y sin inventar nada."
+        if lang == "es"
+        else "It answers what was asked, in two sentences, with concrete steps and without inventing anything."
+    )
+    estado_inicial = (
+        "Marca los puntos que cumple tu respuesta."
+        if lang == "es"
+        else "Check the points your answer meets."
+    )
+    return (
+        f'<p class="sim-instruccion">{html.escape(SIMULADOR_GOLDEN_INSTRUCCION[lang])}</p>'
+        '<label class="sim-textarea-label" for="simulador-golden-texto">'
+        + ("Tu respuesta" if lang == "es" else "Your answer")
+        + "</label>"
+        '<textarea id="simulador-golden-texto" rows="4"></textarea>'
+        '<fieldset class="sim-checklist"><legend>'
+        + ("Auto-revisión: marca lo que cumple tu respuesta" if lang == "es" else "Self-check: mark what your answer meets")
+        + "</legend>"
+        + puntos_html
+        + "</fieldset>"
+        f'<p class="sim-estado" id="simulador-golden-estado" aria-live="polite">{html.escape(estado_inicial)}</p>'
+        '<div class="sim-ejemplos">'
+        f"<h3>{html.escape(mala_label)}</h3>"
+        f"<p>{html.escape(SIMULADOR_GOLDEN_MALA[lang])}</p>"
+        f"<p>{html.escape(mala_porque)}</p>"
+        f"<h3>{html.escape(buena_label)}</h3>"
+        f"<p>{html.escape(SIMULADOR_GOLDEN_BUENA[lang])}</p>"
+        f"<p>{html.escape(buena_porque)}</p>"
+        "</div>"
+    )
+
+
+def simulador_tarjetas_html(
+    platform_by_id: dict[str, dict[str, Any]], posts_by_slug: dict[str, dict[str, Any]], lang: str = "es"
+) -> str:
+    """Sección C: una tarjeta por plataforma con proceso documentado.
+
+    Qué pasa = ítems de test_prep / apply_steps; qué evalúan y consejos =
+    los ítems clasificados por SIMULADOR_TARJETAS; si no hay ítem que lo
+    diga, la línea honesta de SIMULADOR_EVALUA_FALLBACK /
+    SIMULADOR_CONSEJOS_FALLBACK. La guía enlazada existe en data/posts
+    (y en data/posts_en para EN): los tests lo comprueban.
+    """
+    que_pasa = "Qué pasa" if lang == "es" else "What happens"
+    que_evaluan = "Qué evalúan" if lang == "es" else "What they assess"
+    consejos = "Consejos" if lang == "es" else "Tips"
+    guia_label = "Guía" if lang == "es" else "Guide"
+    tarjetas: list[str] = []
+    for platform_id, fuente, proceso_idx, evalua_idx, consejos_idx, guia_override in SIMULADOR_TARJETAS:
+        platform = platform_by_id[platform_id]
+        items = platform.get(fuente if lang == "es" else f"{fuente}_en") or platform.get(fuente) or []
+        if proceso_idx is None:
+            proceso = list(items)
+        else:
+            proceso = [items[i] for i in proceso_idx]
+        proceso_html = "".join(f"<li>{html.escape(paso)}</li>" for paso in proceso)
+        if evalua_idx:
+            evalua_html = "<ul>" + "".join(
+                f"<li>{html.escape(items[i])}</li>" for i in evalua_idx
+            ) + "</ul>"
+        else:
+            evalua_html = f"<p>{html.escape(SIMULADOR_EVALUA_FALLBACK[lang][platform_id])}</p>"
+        if consejos_idx:
+            consejos_html = "<ul>" + "".join(
+                f"<li>{html.escape(items[i])}</li>" for i in consejos_idx
+            ) + "</ul>"
+        else:
+            consejos_html = f"<p>{html.escape(SIMULADOR_CONSEJOS_FALLBACK[lang])}</p>"
+        slug = guia_override or platform.get("test_prep_guide")
+        guia = posts_by_slug.get(slug, {})
+        guia_titulo = guia.get("title") or slug
+        guia_href = (
+            f"/en/guides/{slug}/" if lang == "en" else f"/guias/{slug}/"
+        )
+        tarjetas.append(
+            f'<article class="sim-card" data-platform="{html.escape(platform_id, quote=True)}">'
+            f"<h3>{html.escape(platform['name'])}</h3>"
+            f"<h4>{html.escape(que_pasa)}</h4><ol>{proceso_html}</ol>"
+            f"<h4>{html.escape(que_evaluan)}</h4>{evalua_html}"
+            f"<h4>{html.escape(consejos)}</h4>{consejos_html}"
+            f'<p><a href="{html.escape(guia_href, quote=True)}">{html.escape(guia_label)}: {html.escape(guia_titulo)} →</a></p>'
+            "</article>"
+        )
+    return "\n".join(tarjetas)
+
+
 # --- Calculadora de ingreso neto real (auditoría Gemini Top 2) ---
 # Comisiones documentadas en la guía de pagos
 # (data/posts/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md):
@@ -3871,6 +4276,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     modulo_tpl = load_template(TEMPLATES_DIR / "modulo.html")
     compat_tpl = load_template(TEMPLATES_DIR / "compatibilidad.html")
     en_compat_tpl = load_template(TEMPLATES_DIR / "en" / "compatibilidad.html")
+    simulador_tpl = load_template(TEMPLATES_DIR / "simulador.html")
+    en_simulador_tpl = load_template(TEMPLATES_DIR / "en" / "simulator.html")
 
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
     glosario_tpl = load_template(TEMPLATES_DIR / "glosario.html")
@@ -3910,6 +4317,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
             ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
             ("/academia/", "Academia"), ("/compatibilidad/", "Compatibilidad"),
+            ("/simulador/", "Simulador"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
         ]
     )
@@ -3918,7 +4326,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         for href, label in [
             ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
-            ("/en/compatibility/", "Compatibility"),
+            ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
             ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
         ]
     )
@@ -4028,6 +4436,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_compatibilidad_label": "Compatibility" if lang == "en" else "Compatibilidad",
                 "nav_compatibilidad_class": "nav-link is-active" if active_nav == "compatibilidad" else "nav-link",
                 "compatibilidad_current": ' aria-current="page"' if canonical_path in ("/compatibilidad/", "/en/compatibility/") else "",
+                # Simulador de pruebas/entrevistas (Top 9): mismo sitio
+                # en el menú que la Compatibilidad.
+                "nav_simulador_href": "/en/simulator/" if lang == "en" else "/simulador/",
+                "nav_simulador_label": "Simulator" if lang == "en" else "Simulador",
+                "nav_simulador_class": "nav-link is-active" if active_nav == "simulador" else "nav-link",
+                "simulador_current": ' aria-current="page"' if canonical_path in ("/simulador/", "/en/simulator/") else "",
             },
         )
         return render_template(
@@ -5202,6 +5616,39 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/compatibilidad/")
 
+    # 7c. Simulador de pruebas/entrevistas (/simulador/index.html).
+    # Auditoría Gemini Top 9: ejercicio A (puntuar con una rúbrica),
+    # ejercicio B (escribir un golden response) y sección C (tarjetas de
+    # entrevista desde platforms.json). Sin JS todo el contenido estático
+    # está visible; el JS solo revela la retroalimentación (A) y cuenta los
+    # puntos marcados (B). Sin calificación automática fingida.
+    simulador_posts_by_slug = {p["slug"]: p for p in posts}
+    simulador_platforms_by_id = {p["id"]: p for p in platforms}
+    simulador_content = render_template(
+        simulador_tpl,
+        {
+            "rubrica_ejercicio_html": simulador_rubrica_html("es"),
+            "golden_ejercicio_html": simulador_golden_html("es"),
+            "entrevista_tarjetas_html": simulador_tarjetas_html(
+                simulador_platforms_by_id, simulador_posts_by_slug, "es"
+            ),
+        },
+    )
+    pages["simulador/index.html"] = render_page(
+        page_title=f"Simulador de pruebas y entrevistas de IA — {site['site_name']}",
+        meta_description=(
+            "Practica antes de postularte: puntúa respuestas con una "
+            "rúbrica, escribe tu golden response y simula la entrevista "
+            "de cada plataforma."
+        ),
+        canonical_path="/simulador/",
+        content_html=simulador_content,
+        active_nav="simulador",
+        hreflang=hreflang_html("/simulador/", "/en/simulator/", site["domain"]),
+        lang_switch_url="/en/simulator/",
+    )
+    sitemap_paths.append("/simulador/")
+
     # 8. Glosario de términos (/glosario/index.html): una sola página larga,
     # ordenada alfabéticamente, con buscador en vivo (main.js: initGlossary).
     glossary_sorted = sorted(glossary, key=lambda t: t["term"].casefold())
@@ -5772,6 +6219,34 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/compatibilidad/",
     )
     sitemap_paths.append("/en/compatibility/")
+
+    # 9f3. Simulador de pruebas/entrevistas en inglés (/en/simulator/).
+    simulador_posts_en_by_slug = {p["slug"]: p for p in posts_en}
+    en_simulador_content = render_template(
+        en_simulador_tpl,
+        {
+            "rubrica_ejercicio_html": simulador_rubrica_html("en"),
+            "golden_ejercicio_html": simulador_golden_html("en"),
+            "entrevista_tarjetas_html": simulador_tarjetas_html(
+                simulador_platforms_by_id, simulador_posts_en_by_slug, "en"
+            ),
+        },
+    )
+    pages["en/simulator/index.html"] = render_page(
+        page_title=f"AI test and interview simulator — {site['site_name']}",
+        meta_description=(
+            "Practice before you apply: score answers with a rubric, "
+            "write your golden response, and rehearse each platform's "
+            "interview."
+        ),
+        canonical_path="/en/simulator/",
+        content_html=en_simulador_content,
+        active_nav="simulador",
+        lang="en",
+        hreflang=hreflang_html("/simulador/", "/en/simulator/", site["domain"]),
+        lang_switch_url="/simulador/",
+    )
+    sitemap_paths.append("/en/simulator/")
 
     # 9g. Glosario en inglés (/en/glossary/): solo términos con _en;
     # con guías relacionadas en /en/guides/ (Fase 2).
