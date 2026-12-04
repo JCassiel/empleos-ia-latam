@@ -1,0 +1,25 @@
+<!-- src/templates/en/guia.html -->
+{{{ jsonld_html }}}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/en/guides/">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
+    <h1 class="post-title">{{ title }}</h1>
+    <p class="post-meta">By {{ author }} · <time datetime="{{ date_iso }}">{{ date_label }}</time>{{{ updated_html }}}{{{ platform_html }}}</p>
+  </header>
+  {{{ image_html }}}
+  <div class="post-content">
+{{{ body_html }}}
+  </div>
+  <footer class="post-footer">
+    <p>Did this guide help? <a href="/en/jobs/">See the open roles</a> and apply.</p>
+    <p>Share: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a></p>
+  </footer>
+</article>
+{{{ more_posts_html }}}

@@ -33,6 +33,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 SCHEMAS_DIR = DATA_DIR / "schemas"
 POSTS_DIR = DATA_DIR / "posts"
+POSTS_EN_DIR = DATA_DIR / "posts_en"
 ACADEMIA_DIR = DATA_DIR / "academia"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
@@ -125,7 +126,7 @@ MONETIZATION_NOTE = (
 )
 
 # Navegación principal por idioma: (clave, ruta, etiqueta). Las guías
-# solo existen en español (Fase 2 pendiente): en /en/ enlazan a /guias/.
+# tienen versión en inglés desde la Fase 2 (/en/guides/).
 # «Inicio» no va en el nav (3 dic 2026): la marca lleva al inicio.
 # Novedades no está en el nav principal: vive en el menú hamburguesa.
 NAV_ES = (
@@ -138,7 +139,7 @@ NAV_ES = (
 NAV_EN = (
     ("empleos", "/en/jobs/", "Jobs"),
     ("plataformas", "/en/platforms/", "Platforms"),
-    ("guias", "/guias/", "Guides"),
+    ("guias", "/en/guides/", "Guides"),
     ("calculadora", "/en/calculator/", "Calculator"),
     ("glosario", "/en/glossary/", "Glossary"),
 )
@@ -1293,7 +1294,7 @@ def validate_post_file(
 
 
 def load_posts(
-    posts_dir: Path, platforms_by_id: dict[str, str]
+    posts_dir: Path, platforms_by_id: dict[str, str], lang: str = "es"
 ) -> tuple[list[dict[str, Any]], list[str], int]:
     """Carga y valida los posts de data/posts/*.md.
 
@@ -1340,7 +1341,11 @@ def load_posts(
                     else ""
                 ),
                 "body_html": render_post_markdown(body),
-                "date_label": format_date_es(frontmatter.get("date")),
+                "date_label": (
+                    format_date_en(frontmatter.get("date"))
+                    if lang == "en"
+                    else format_date_es(frontmatter.get("date"))
+                ),
                 "image_url": f"/blog/{frontmatter.get('image')}" if frontmatter.get("image") else "",
                 "image_width": image_width,
                 "image_height": image_height,
@@ -1361,7 +1366,7 @@ def load_posts(
     return posts, errors, drafts
 
 
-def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
+def build_post_jsonld(post: dict[str, Any], domain: str, lang: str = "es") -> str:
     """JSON-LD BlogPosting de un post (mismo patrón que los roles)."""
     payload = {
         "@context": "https://schema.org",
@@ -1372,7 +1377,7 @@ def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
         "author": {"@type": "Person", "name": post["author"]},
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": f"https://{domain}/guias/{post['slug']}",
+            "@id": f"https://{domain}/en/guides/{post['slug']}" if lang == "en" else f"https://{domain}/guias/{post['slug']}",
         },
     }
     if post.get("updated") and post["updated"] != post["date"]:
@@ -1383,11 +1388,16 @@ def build_post_jsonld(post: dict[str, Any], domain: str) -> str:
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
-def render_post_card(template: str, post: dict[str, Any]) -> str:
+def render_post_card(template: str, post: dict[str, Any], lang: str = "es") -> str:
     platform_html = ""
     if post.get("platform_name"):
+        platform_url = (
+            f"/en/platforms/{html.escape(post['platform'], quote=True)}"
+            if lang == "en"
+            else f"/plataformas/{html.escape(post['platform'], quote=True)}"
+        )
         platform_html = (
-            f' · <a href="/plataformas/{html.escape(post["platform"], quote=True)}">'
+            f' · <a href="{platform_url}">'
             f"{html.escape(post['platform_name'])}</a>"
         )
     tags_html = ""
@@ -1789,9 +1799,9 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
         heading = f"Frequently asked questions about {name}"
         guide_html = (
             "Before sharing your details, read the guide: "
-            '<a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">'
+            '<a href="/en/guides/como-saber-si-una-plataforma-de-ia-es-confiable">'
             "How to tell if an AI training platform is trustworthy "
-            "(and how to spot scams)</a> (in Spanish). The golden rule: no "
+            "(and how to spot scams)</a>. The golden rule: no "
             "legitimate platform asks you for money to work."
         )
     else:
@@ -2276,11 +2286,9 @@ def render_role_detail(
     related_posts_html = ""
     if related_posts:
         if lang == "en":
-            # Las guías solo existen en español (Fase 2 pendiente): se
-            # enlazan igual, marcadas "(in Spanish)".
             items = "".join(
-                f'<li><a href="/guias/{html.escape(p["slug"], quote=True)}">{html.escape(p["title"])}</a>'
-                f" (in Spanish) — {html.escape(p['date_label'])}</li>"
+                f'<li><a href="/en/guides/{html.escape(p["slug"], quote=True)}">{html.escape(p["title"])}</a>'
+                f" — {html.escape(p['date_label'])}</li>"
                 for p in related_posts
             )
             related_posts_html = (
@@ -2703,8 +2711,8 @@ def render_glossary_term(
     """Tarjeta de un término del glosario con enlaces a roles y guías reales.
 
     En inglés el nombre es term_en y el término en español aparece como
-    etiqueta solo cuando difiere; las guías relacionadas NO se enlazan
-    (son solo en español hasta la Fase 2), solo los roles.
+    etiqueta solo cuando difiere; las guías relacionadas enlazan a sus
+    versiones /en/guides/ (Fase 2).
     """
     if lang == "en":
         name = term.get("term_en") or term["term"]
@@ -2722,6 +2730,14 @@ def render_glossary_term(
             links.append(
                 f'<li><a href="/en/jobs/#rol-{html.escape(rid, quote=True)}">'
                 f"Role: {html.escape(role['title'])}</a></li>"
+            )
+        for slug in term.get("related_posts", []):
+            post = posts_by_slug.get(slug)
+            if post is None:
+                continue
+            links.append(
+                f'<li><a href="/en/guides/{html.escape(slug, quote=True)}">'
+                f"Guide: {html.escape(post['title'])}</a></li>"
             )
         if links:
             related_html = (
@@ -2941,6 +2957,9 @@ def check_required_assets() -> list[str]:
         TEMPLATES_DIR / "paises.html",
         TEMPLATES_DIR / "guias.html",
         TEMPLATES_DIR / "guia.html",
+        TEMPLATES_DIR / "en" / "guias.html",
+        TEMPLATES_DIR / "en" / "guia.html",
+        TEMPLATES_DIR / "en" / "post_card.html",
         TEMPLATES_DIR / "glosario.html",
         PARTIALS_DIR / "header.html",
         PARTIALS_DIR / "footer.html",
@@ -2978,6 +2997,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     }
     posts, post_errors, drafts = load_posts(POSTS_DIR, platforms_by_id)
     errors.extend(post_errors)
+    posts_en, posts_en_errors, drafts_en = load_posts(
+        POSTS_EN_DIR, platforms_by_id, lang="en"
+    )
+    errors.extend(posts_en_errors)
+    drafts += drafts_en
     modules, module_errors = load_modules(
         ACADEMIA_DIR, {p["slug"] for p in posts}
     )
@@ -3057,6 +3081,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
     guia_tpl = load_template(TEMPLATES_DIR / "guia.html")
+    en_guias_tpl = load_template(TEMPLATES_DIR / "en" / "guias.html")
+    en_guia_tpl = load_template(TEMPLATES_DIR / "en" / "guia.html")
+    en_post_card_tpl = load_template(TEMPLATES_DIR / "en" / "post_card.html")
     academia_tpl = load_template(TEMPLATES_DIR / "academia.html")
     modulo_tpl = load_template(TEMPLATES_DIR / "modulo.html")
 
@@ -3105,7 +3132,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         f'        <a href="{href}">{label}</a>'
         for href, label in [
             ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
-            ("/guias/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
+            ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
             ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
         ]
     )
@@ -3189,10 +3216,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "lang_capsule_label": "ES" if lang == "en" else "EN",
                 "lang_capsule_aria": "Switch to Spanish" if lang == "en" else "Cambiar a English",
                 # Novedades no tiene versión /en/: en inglés enlaza a
-                # /novedades/ (mismo precedente que Guías → /guias/).
+                # /novedades/ (mismo precedente que Academia → /academia/).
                 "nav_novedades_href": "/novedades/",
                 "nav_novedades_label": "News" if lang == "en" else "Novedades",
-                # Academia: solo en español por ahora (Fase 2 pendiente);
+                # Academia: solo en español por ahora (fase aparte);
                 # en inglés enlaza a /academia/ con etiqueta «Academy».
                 "nav_academia_href": "/academia/",
                 "nav_academia_label": "Academy" if lang == "en" else "Academia",
@@ -3882,6 +3909,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/guias/",
         content_html=guias_content,
         active_nav="guias",
+        hreflang=hreflang_html("/guias/", "/en/guides/", site["domain"]),
+        lang_switch_url="/en/guides/",
     )
     sitemap_paths.append("/guias/")
     for post in posts:
@@ -3962,10 +3991,122 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             og_image=post["image_url"] or "/og-image.jpg",
             og_image_width=str(post["image_width"] or 1200),
             og_image_height=str(post["image_height"] or 630),
+            hreflang=hreflang_html(canonical_path, f"/en/guides/{post['slug']}", site["domain"]),
+            lang_switch_url=f"/en/guides/{post['slug']}",
+        )
+
+    # 6c. Guías en inglés (/en/guides/ + /en/guides/<slug>.html).
+    # Espejo de la sección 6 con data/posts_en/ (Fase 2): mismas
+    # plantillas EN, fechas en inglés y enlaces internos /en/.
+    en_posts_html = "\n".join(
+        render_post_card(en_post_card_tpl, p, "en") for p in posts_en
+    )
+    en_guias_content = render_template(
+        en_guias_tpl,
+        {
+            "posts_count": str(len(posts_en)),
+            "posts_html": en_posts_html,
+        },
+    )
+    pages["en/guides/index.html"] = render_page(
+        page_title=f"Guides for working training AI — {site['site_name']}",
+        meta_description=(
+            "Practical guides for applying to AI training jobs from Latin "
+            "America: what they pay, how to apply, and how hard each process is."
+        ),
+        canonical_path="/en/guides/",
+        content_html=en_guias_content,
+        active_nav="guias",
+        lang="en",
+        hreflang=hreflang_html("/guias/", "/en/guides/", site["domain"]),
+        lang_switch_url="/guias/",
+    )
+    sitemap_paths.append("/en/guides/")
+    for post in posts_en:
+        others = [p for p in posts_en if p["slug"] != post["slug"]][:3]
+        en_more_posts_html = ""
+        if others:
+            en_more_posts_html = (
+                '<section class="more-posts"><h2>More guides</h2><div class="cards-grid">'
+                + "\n".join(render_post_card(en_post_card_tpl, p, "en") for p in others)
+                + "</div></section>"
+            )
+        en_platform_html = ""
+        if post.get("platform_name"):
+            en_platform_html = (
+                f' · <a href="/en/platforms/{html.escape(post["platform"], quote=True)}">'
+                f"{html.escape(post['platform_name'])}</a>"
+            )
+        en_image_html = ""
+        if post.get("image_url"):
+            en_credit_html = ""
+            if post.get("image_credit"):
+                en_credit_html = (
+                    f'<figcaption>Photo: {html.escape(post["image_credit"])}</figcaption>'
+                )
+            en_image_html = (
+                '<figure class="post-hero">'
+                f'<img src="{html.escape(post["image_url"], quote=True)}" '
+                f'alt="{html.escape(post.get("image_alt", ""), quote=True)}" '
+                f'width="{post["image_width"]}" height="{post["image_height"]}" decoding="async">'
+                f"{en_credit_html}</figure>"
+            )
+        en_updated_html = ""
+        if post.get("updated") and post["updated"] != post["date"]:
+            en_updated_html = (
+                f' · Updated on <time datetime="{post["updated"]}">'
+                f"{format_date_en(post['updated'])}</time>"
+            )
+        en_post_content = render_template(
+            en_guia_tpl,
+            {
+                "jsonld_html": (
+                    build_post_jsonld(post, site["domain"], "en")
+                    + "\n"
+                    + build_breadcrumb_jsonld(
+                        [
+                            ("Home", "/en/"),
+                            ("Guides", "/en/guides/"),
+                            (post["title"], f"/en/guides/{post['slug']}"),
+                        ],
+                        site["domain"],
+                    )
+                ),
+                "title": post["title"],
+                "author": post["author"],
+                "date_iso": post["date"],
+                "date_label": post["date_label"],
+                "updated_html": en_updated_html,
+                "platform_html": en_platform_html,
+                "body_html": post["body_html"],
+                "image_html": en_image_html,
+                "share_url": whatsapp_share_url(
+                    f"{post['title']} — TrabajaIA",
+                    f"/en/guides/{post['slug']}",
+                    site["domain"],
+                ),
+                "more_posts_html": en_more_posts_html,
+            },
+        )
+        en_rel_path = f"en/guides/{post['slug']}.html"
+        en_canonical_path = f"/en/guides/{post['slug']}"
+        sitemap_paths.append(en_canonical_path)
+        pages[en_rel_path] = render_page(
+            page_title=f"{post['title']} — {site['site_name']}",
+            meta_description=post["description"],
+            canonical_path=en_canonical_path,
+            content_html=en_post_content,
+            active_nav="guias",
+            lang="en",
+            og_image=post["image_url"] or "/og-image.jpg",
+            og_image_width=str(post["image_width"] or 1200),
+            og_image_height=str(post["image_height"] or 630),
+            hreflang=hreflang_html(f"/guias/{post['slug']}", en_canonical_path, site["domain"]),
+            lang_switch_url=f"/guias/{post['slug']}",
         )
 
     # 6b. Academia (/academia/ + /academia/<slug>/). Solo español por
-    # ahora (Fase 2 pendiente, como las guías): sin versión /en/.
+    # ahora (fase aparte, no la Fase 2 de guías): sin versión /en/.
     modules_html = "\n".join(render_module_card(m) for m in modules)
     academia_content = render_template(
         academia_tpl,
@@ -4324,16 +4465,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             reverse=True,
         )[:3]
         related_posts = [
-            p for p in posts if p.get("platform") == role["platform_id"]
+            p for p in posts_en if p.get("platform") == role["platform_id"]
         ][:3]
         test_prep_html = ""
         if platform and platform.get("test_prep_en"):
             guide_slug = platform.get("test_prep_guide")
-            guide_post = next((p for p in posts if p["slug"] == guide_slug), None)
+            guide_post = next((p for p in posts_en if p["slug"] == guide_slug), None)
             if guide_post is None:
                 raise ValueError(
                     f"la guía de preparación '{guide_slug}' de {platform['id']} "
-                    "no existe en data/posts/"
+                    "no existe en data/posts_en/"
                 )
             items = "".join(
                 f"<li>{html.escape(bullet)}</li>" for bullet in platform["test_prep_en"]
@@ -4342,8 +4483,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 '<section class="detail-related" aria-labelledby="titulo-prueba">'
                 '<h2 id="titulo-prueba">What to expect in the assessment</h2>'
                 f"<ul>{items}</ul>"
-                f'<p>Full guide: <a href="/guias/{html.escape(guide_slug, quote=True)}">'
-                f"{html.escape(guide_post['title'])}</a> (in Spanish)</p>"
+                f'<p>Full guide: <a href="/en/guides/{html.escape(guide_slug, quote=True)}">'
+                f"{html.escape(guide_post['title'])}</a></p>"
                 "</section>"
             )
         role_content = render_role_detail(
@@ -4511,15 +4652,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sitemap_paths.append("/en/calculator/")
 
     # 9g. Glosario en inglés (/en/glossary/): solo términos con _en;
-    # sin guías relacionadas (solo en español hasta la Fase 2).
+    # con guías relacionadas en /en/guides/ (Fase 2).
     en_glossary = [
         t for t in glossary
         if t.get("term_en") and t.get("definition_en") and t.get("example_en")
     ]
     en_glossary_sorted = sorted(en_glossary, key=lambda t: (t.get("term_en") or t["term"]).casefold())
     en_roles_by_id = {r["id"]: r for r in en_roles}
+    posts_en_by_slug = {p["slug"]: p for p in posts_en}
     en_terms_html = "\n".join(
-        render_glossary_term(t, en_roles_by_id, {}, "en") for t in en_glossary_sorted
+        render_glossary_term(t, en_roles_by_id, posts_en_by_slug, "en") for t in en_glossary_sorted
     )
     en_index_items: list[str] = []
     en_seen_letters: set[str] = set()

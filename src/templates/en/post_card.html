@@ -1,0 +1,8 @@
+<!-- src/templates/en/post_card.html -->
+<article class="post-card">
+  {{{ image_html }}}
+  <h3><a href="/en/guides/{{ slug }}">{{ title }}</a></h3>
+  <p class="post-meta"><time datetime="{{ date_iso }}">{{ date_label }}</time>{{{ platform_html }}}</p>
+  <p>{{ description }}</p>
+  {{{ tags_html }}}
+</article>
