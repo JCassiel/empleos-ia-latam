@@ -168,13 +168,15 @@ def _platforms_by_id():
     return {p["id"]: p for p in load("platforms.json")}
 
 
-def test_calculator_role_rows_trece_con_paga_y_cero_sin_paga():
+def test_calculator_role_rows_trece_con_paga_y_uno_sin_paga():
     roles = load("roles.json")
     paid_html, unpaid_html = B.build_calculator_role_rows(roles, _platforms_by_id())
     assert paid_html.count("<tr>") == 13
-    assert unpaid_html.count("<li>") == 0
+    assert unpaid_html.count("<li>") == 1
     # Los dos roles sin paga (Rise, Lilt) se eliminaron con la limpieza
-    # de plataformas sin referido: hoy todos los roles tienen paga.
+    # de plataformas sin referido. Desde el 4 dic 2026 hay uno sin paga
+    # publicada: AI Trainer Specialist (Alignerr).
+    assert "AI Trainer Specialist" in unpaid_html
     # Sin paga no hay ninguna cifra mensual.
     assert "USD/mes" not in unpaid_html
 
@@ -358,7 +360,10 @@ def test_build_role_meta_description_larga_con_paga_y_dificultad():
             assert len(desc) <= 160, f"{role['id']} {lang}: {len(desc)}"
             assert len(desc) >= 100, f"{role['id']} {lang}: {len(desc)}"
             pay = B.pay_to_en(role["pay"]) if lang == "en" else role["pay"]
-            assert pay in desc, role["id"]
+            # Sin paga publicada (AI Trainer Specialist, Alignerr, 4 dic):
+            # el builder omite la frase de paga; no hay nada que exigir.
+            if pay:
+                assert pay in desc, role["id"]
 
 
 def test_build_platform_meta_description_larga_con_roles_y_elegibilidad():
@@ -1010,7 +1015,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 208  # 206 anteriores + poder adquisitivo ES + EN (calculadora conjunta)
+    assert len(html_files) == 210  # 208 anteriores + fichas ES y EN del rol nuevo (4 dic 2026)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1024,7 +1029,9 @@ def test_build_v5_radar_completo(tmp_path):
     # de paga (sigue en la página de detalle de cada rol).
     assert empleos.count('class="pay-bar"') == 0
     # ...pero sí llevan paga + mensual, y el JSON-LD sigue ahí.
-    assert empleos.count('class="role-monthly"') == len(roles)
+    # Solo los roles con paga publicada llevan mensual (el de Alignerr
+    # del 4 dic no publica paga).
+    assert empleos.count('class="role-monthly"') == len([r for r in roles if r.get("pay")])
     assert "application/ld+json" in empleos
     assert 'id="hours-control"' in empleos
     assert 'data-hours="40"' in empleos
@@ -1051,7 +1058,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 203  # 208 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
+    assert sitemap.count("<url>") == 205  # 210 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1451,7 +1458,7 @@ def test_build_todos_los_roles_llevan_pasos_para_postularte(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     roles = [r for r in load("roles.json") if r.get("status") == "open"]
-    assert len(roles) == 13
+    assert len(roles) == 14
     for role in roles:
         es = (out / "empleos" / role["id"] / "index.html").read_text(encoding="utf-8")
         assert "Pasos para postularte" in es, role["id"]
@@ -1625,7 +1632,7 @@ def test_build_novedades_y_feed(tmp_path):
     assert "<title>Novedades — TrabajaIA</title>" in page
     assert "Roles nuevos" in page
     assert "Últimas guías" in page
-    assert "Última actualización del tablero: 3 de diciembre de 2026" in page
+    assert "Última actualización del tablero: 4 de diciembre de 2026" in page
     assert 'href="/feed.xml"' in page
     # El feed es XML válido, con los roles nuevos y las últimas guías.
     feed = (out / "feed.xml").read_text(encoding="utf-8")
@@ -1634,7 +1641,7 @@ def test_build_novedades_y_feed(tmp_path):
     channel = root.find("channel")
     assert channel.find("title").text == "TrabajaIA — Novedades"
     items = channel.findall("item")
-    assert len(items) == 15  # 10 roles nuevos en la ventana de 7 días (first_seen >= 2026-11-26) + 5 guías
+    assert len(items) == 16  # 11 roles nuevos en la ventana de 7 días (first_seen >= 2026-11-26) + 5 guías
     links = [i.find("link").text for i in items]
     assert "https://trabajaia.com/empleos/market-research-expert-insights-ai-trainer-mercor/" in links
     assert all("https://trabajaia.com/" in link for link in links)
@@ -1652,7 +1659,7 @@ def test_rss_por_area(tmp_path):
     """RSS por área (T-RSS, 3 dic 2026): un feed por área con TODOS sus
     roles abiertos (no solo los nuevos), ordenados por first_seen
     descendente, enlazado desde la página del área (visible + autodiscovery
-    en el head). El feed general sigue igual (15 ítems) y los feeds por
+    en el head). El feed general sigue igual (16 ítems) y los feeds por
     área no entran al sitemap ni suman páginas HTML, como /feed.xml."""
     import xml.etree.ElementTree as ET
 
@@ -1698,13 +1705,13 @@ def test_rss_por_area(tmp_path):
         pub_dates = [parsedate_to_datetime(i.find("pubDate").text) for i in items]
         assert all(pub.tzinfo is not None for pub in pub_dates)
         assert pub_dates == sorted(pub_dates, reverse=True)
-    # El feed general no cambia: 15 ítems.
+    # El feed general no cambia: 16 ítems.
     feed = (out / "feed.xml").read_text(encoding="utf-8")
-    assert len(ET.fromstring(feed).find("channel").findall("item")) == 15
+    assert len(ET.fromstring(feed).find("channel").findall("item")) == 16
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 208
+    assert len(list(out.rglob("*.html"))) == 210
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -1806,7 +1813,7 @@ def test_academia_cifras_de_paga_salen_del_catalogo():
     platforms = load("platforms.json")
     catalogo = set()
     for r in roles:
-        catalogo |= pay_numbers(r.get("pay", ""))
+        catalogo |= pay_numbers(r.get("pay") or "")
     for p in platforms:
         catalogo |= pay_numbers(p.get("pay_range", ""))
     assert catalogo, "el catálogo no tiene cifras de paga"
@@ -1850,14 +1857,14 @@ def test_build_paginas_por_pais(tmp_path):
     B.build_site(out)
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "<title>Trabajos de entrenamiento de IA en México — TrabajaIA</title>" in mexico
-    assert "13 roles abiertos verificados" in mexico
+    assert "14 roles abiertos verificados" in mexico
     assert "Plataformas verificadas en México" in mexico
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Aún no tenemos roles con elegibilidad verificada para Colombia." in colombia
     assert "Aún sin roles verificados" in colombia
     paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
     assert 'href="/mexico/"' in paises
-    assert "13 roles verificados" in paises
+    assert "14 roles verificados" in paises
     assert "Próximamente — aún sin roles verificados" in paises
     assert 'href="/mexico/#que-esperar"' in paises
     # Solo México (con roles) y el índice entran al sitemap.
@@ -1961,7 +1968,7 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     assert '<div id="roles-sorted" class="ledger" hidden></div>' in page
     # Contador de resultados (ya existía: se actualiza con los filtros).
     assert 'id="roles-counter"' in page
-    assert "Mostrando 13 de 13 roles" in page
+    assert "Mostrando 14 de 14 roles" in page
 
 
 def test_build_empleos_tiene_filtros_colapsables(tmp_path):
@@ -2025,12 +2032,14 @@ def test_filtro_paga_minima_en_empleos(tmp_path):
     css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
     assert ".filter-note {" in css
     # Conteos reales del catálogo con la semántica del filtro (tope del
-    # rango >= mínimo): 13 roles, todos con paga publicada.
+    # rango >= mínimo): 14 roles, 13 con paga publicada (el de Alignerr
+    # del 4 dic no publica paga y no aparece con el filtro activo).
     roles = load("roles.json")
     tops = [B.parse_pay_top(r.get("pay")) for r in roles if r.get("status") == "open"]
-    assert len(tops) == 13
-    assert all(t is not None for t in tops)
-    counts = {m: sum(1 for t in tops if t >= m) for m in (10, 15, 20, 30, 40)}
+    assert len(tops) == 14
+    paid_tops = [t for t in tops if t is not None]
+    assert len(paid_tops) == 13
+    counts = {m: sum(1 for t in paid_tops if t >= m) for m in (10, 15, 20, 30, 40)}
     assert counts == {10: 13, 15: 11, 20: 11, 30: 10, 40: 8}
 
 
@@ -2086,10 +2095,10 @@ def test_filtro_sin_experiencia_en_empleos(tmp_path):
     # En el archivo la comilla va escapada (\"), así se lee el literal.
     assert '/guias/como-postularse-sin-experiencia\\">' in js
     # Las tarjetas llevan el dato: 5 verdaderos (los del Nivel 1 de la guía
-    # de niveles) y 8 falsos; el de grabación de voz de micro1 es sencillo
+    # de niveles) y 9 falsos; el de grabación de voz de micro1 es sencillo
     # pero sus requisitos no están documentados, así que queda fuera.
     assert page.count('data-sin-experiencia="true"') == 5
-    assert page.count('data-sin-experiencia="false"') == 8
+    assert page.count('data-sin-experiencia="false"') == 9
     roles = load("roles.json")
     assert [r["id"] for r in roles if r.get("sin_experiencia")] == [
         "quality-assurance-rater-spanish-speakers-in-mexico-telus",
@@ -2194,7 +2203,7 @@ def test_simulador_tarjetas_solo_datos_documentados():
 
 def test_mapa_compatibilidad_paginas(tmp_path):
     # Top 8, 3 dic 2026: /compatibilidad/ y /en/compatibility/ con las 3
-    # preguntas, los 13 roles abiertos y el semáforo de cada uno.
+    # preguntas, los 14 roles abiertos y el semáforo de cada uno.
     out = tmp_path / "site"
     B.build_site(out)
     roles = [r for r in load("roles.json") if r.get("status") == "open"]
@@ -2209,11 +2218,11 @@ def test_mapa_compatibilidad_paginas(tmp_path):
         assert "No predice que te contraten" in body or "does not predict" in body
         for role in roles:
             assert f"/empleos/{role['id']}/" in body
-    # 5 roles con el flag sin experiencia, 8 sin él (como en /empleos/).
+    # 5 roles con el flag sin experiencia, 9 sin él (como en /empleos/).
     assert page.count("Marcado como apto sin experiencia") == 5
-    assert page.count("No documentado si exige experiencia") == 8
+    assert page.count("No documentado si exige experiencia") == 9
     assert en_page.count("Marked as suitable with no experience") == 5
-    assert en_page.count("Not documented whether it requires experience") == 8
+    assert en_page.count("Not documented whether it requires experience") == 9
     # Sin JS el orden es por tope de paga: primero el TELUS de $160/hora.
     first = page.index('class="compat-item"')
     assert 'data-title="Global AI Expert &amp; Evaluator"' in page[first:first + 400]
@@ -2470,17 +2479,19 @@ def test_frescura_usa_fecha_de_mexico_por_defecto(monkeypatch):
 
 def test_build_saturacion_ventana_en_hora_de_mexico(tmp_path, monkeypatch):
     # El build fecha la ventana de saturación en hora de México: con la
-    # VM en 4 dic UTC y México aún en 3 dic, la página dice «3 de
-    # diciembre de 2026», no «4 de diciembre de 2026».
+    # VM en 4 dic UTC y México aún en 3 dic, la ventana dice «3 de
+    # diciembre de 2026», no «4 de diciembre de 2026». La tabla sí puede
+    # mostrar el 4 dic: es la fecha del rol más reciente (Alignerr, 4 dic),
+    # un dato, no la fecha de la ventana.
     monkeypatch.setattr(B, "hoy_mexico", lambda: _date(2026, 12, 3))
     out = tmp_path / "site"
     B.build_site(out)
     page = (out / "saturacion" / "index.html").read_text(encoding="utf-8")
     en_page = (out / "en" / "saturation" / "index.html").read_text(encoding="utf-8")
     assert "ventana del 25 de noviembre de 2026 al 3 de diciembre de 2026" in page
-    assert "4 de diciembre de 2026" not in page
+    assert "al 4 de diciembre de 2026" not in page
     assert "December 3, 2026" in en_page
-    assert "December 4, 2026" not in en_page
+    assert "to December 4, 2026" not in en_page
 
 
 def test_simulador_nodo(tmp_path):
@@ -2680,13 +2691,13 @@ def test_poder_adquisitivo_paginas(tmp_path):
         assert "4 de diciembre de 2026" in body or "December 4, 2026" in body
         assert "no el precio actual" in body or "not the current price" in body
         assert "3 de diciembre de 2026" in body or "December 3, 2026" in body
-        assert "19.5716 MXN" in body
+        assert "19.6817 MXN" in body
         assert "ExchangeRate-API" in body
         # El neto del rol por defecto: $10 × 20 h × 4,33 = $866 USD
         # (PayPal semanal: 4,45% + US$0,30 por pago + IVA + conversión
-        # 3,5% + IVA) ≈ MX$15,393.
+        # 3,5% + IVA) ≈ MX$15,480 con la tasa del 4 dic (19.6817).
         assert "$866 USD" in body
-        assert "MX$15,393" in body
+        assert "MX$15,480" in body
         # Resumen: el neto queda por debajo de los 4 productos más caros
         # del snapshot (MX$26,999, MX$25,690.24, MX$18,904 y MX$15,499),
         # así que 169 caben en un mes y 4 necesitan 2 meses: el gradiente
@@ -3088,6 +3099,31 @@ def test_en_paginas_existen_con_hreflang(tmp_path):
     es_home = (out / "index.html").read_text(encoding="utf-8")
     assert 'hreflang="en" href="https://trabajaia.com/en/"' in es_home
     assert 'href="/en/"' in es_home  # cambio de idioma en la cabecera
+
+
+def test_rol_sin_en_no_enlaza_a_pagina_inglesa_inexistente(tmp_path, monkeypatch):
+    # Regresión 4 dic 2026: la ficha ES de un rol sin _en emitía hreflang
+    # y cápsula hacia /en/jobs/<id>/, que no existe (404). Sin _en no debe
+    # haber ningún enlace a esa ruta; la cápsula cae a /en/ (existe).
+    real_load = B.load_json
+
+    def load_sin_en(path):
+        data = real_load(path)
+        if path.name == "roles.json":
+            data = [dict(r) for r in data]
+            for role in data:
+                if role["id"] == "ai-trainer-specialist-alignerr":
+                    role.pop("summary_en", None)
+                    role.pop("type_en", None)
+        return data
+
+    monkeypatch.setattr(B, "load_json", load_sin_en)
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "empleos" / "ai-trainer-specialist-alignerr" / "index.html").read_text(encoding="utf-8")
+    assert 'href="https://trabajaia.com/en/jobs/ai-trainer-specialist-alignerr/"' not in page
+    assert 'href="/en/jobs/ai-trainer-specialist-alignerr/"' not in page
+    assert not (out / "en" / "jobs" / "ai-trainer-specialist-alignerr" / "index.html").is_file()
 
 
 def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
