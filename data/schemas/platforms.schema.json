@@ -159,6 +159,18 @@
           "type": "string"
         },
         "type": "array"
+      },
+      "unpaid_onboarding": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "unpaid_onboarding_en": {
+        "type": [
+          "string",
+          "null"
+        ]
       }
     },
     "required": [

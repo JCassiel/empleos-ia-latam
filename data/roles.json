@@ -293,6 +293,8 @@
     "mexico_eligible": true,
     "pay": "$30–60/hora",
     "pay_note": "Proyecto de 2 meses, 20 horas por semana.",
+    "project_duration": "2 meses",
+    "project_duration_en": "2 months",
     "platform": "AnyoneAI",
     "platform_id": "anyoneai",
     "published": null,

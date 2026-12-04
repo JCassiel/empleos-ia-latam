@@ -559,6 +559,8 @@
     "pay_frequency_en": "Weekly",
     "pay_day": "Cada martes",
     "pay_day_en": "Every Tuesday",
+    "unpaid_onboarding": "30–90 minutos por proyecto",
+    "unpaid_onboarding_en": "30–90 minutes per project",
     "referral_url": null,
     "status": "active",
     "website": "https://outlier.ai",
