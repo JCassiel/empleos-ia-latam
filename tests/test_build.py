@@ -2510,17 +2510,34 @@ def test_poder_adquisitivo_neto_mxn():
 
 
 def test_poder_adquisitivo_rol_default():
-    # Mayor tope entre roles con medio documentado; los de TELUS, micro1
-    # y AnyoneAI quedan fuera (sin pay_method). Hoy: Mercor $120/hora
-    # plano (Stripe), que empata en tope con Rubrics Tech $80–120 pero
-    # gana por piso ($120 frente a $80).
+    # Rol mediano entre roles con medio documentado; los de TELUS, micro1
+    # y AnyoneAI quedan fuera (sin pay_method). Hoy 8 candidatos, topes
+    # 10, 35, 40, 40, 80, 110, 120, 120: mediana 60; empatan a distancia
+    # 20 el de $40 y el de $80; gana Data Analysis Expert $80/hora plano
+    # (Mercor, Stripe) por mayor piso ($80 frente a $40).
     roles = load("roles.json")
     platforms = {p["id"]: p for p in load("platforms.json")}
     open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"]]
     default = B.poder_adquisitivo_rol_default(open_roles, platforms)
     assert default is not None
-    assert default["id"] == "market-research-expert-insights-ai-trainer-mercor"
-    assert B.parse_pay_top(default["pay"]) == 120.0
+    assert default["id"] == "data-analysis-expert-evaluator-mercor"
+    assert B.parse_pay_top(default["pay"]) == 80.0
+    # Mediana con n par y empate de distancia: gana el de mayor piso.
+    sinteticos = [
+        {"id": "a-bajo", "platform_id": "mercor", "pay": "$10/hora"},
+        {"id": "b-medio-bajo", "platform_id": "mercor", "pay": "$40/hora"},
+        {"id": "c-medio-alto", "platform_id": "mercor", "pay": "$80/hora"},
+        {"id": "d-alto", "platform_id": "mercor", "pay": "$120/hora"},
+    ]
+    assert (
+        B.poder_adquisitivo_rol_default(sinteticos, platforms)["id"]
+        == "c-medio-alto"
+    )
+    # Mediana con n impar: el tope central exacto.
+    assert (
+        B.poder_adquisitivo_rol_default(sinteticos[:3], platforms)["id"]
+        == "b-medio-bajo"
+    )
     # Sin roles con neto no hay valor inicial.
     sin_neto = [r for r in open_roles if r["platform_id"] in ("telus", "micro1", "anyoneai")]
     assert B.poder_adquisitivo_rol_default(sin_neto, platforms) is None
@@ -2606,9 +2623,10 @@ def test_poder_adquisitivo_paginas(tmp_path):
         assert 'id="pap-roles-data"' in body
         assert 'id="pap-cuerpo"' in body
         # 13 roles con paga por hora en el selector; el valor inicial es
-        # el de Mercor $120/hora con neto documentado (Stripe).
+        # el rol mediano con neto documentado: Data Analysis Expert
+        # $80/hora (Mercor, Stripe).
         assert body.count("<option value=") >= 13
-        assert 'value="market-research-expert-insights-ai-trainer-mercor" selected' in body
+        assert 'value="data-analysis-expert-evaluator-mercor" selected' in body
         # Tabla: una fila por producto del snapshot, con ficha en Gangaka.
         assert body.count("<tr data-product-id=") == 173
         assert body.count('href="https://gangaka.com/producto/') == 173
@@ -2619,11 +2637,13 @@ def test_poder_adquisitivo_paginas(tmp_path):
         assert "3 de diciembre de 2026" in body or "December 3, 2026" in body
         assert "19.5716 MXN" in body
         assert "ExchangeRate-API" in body
-        # El neto del rol por defecto: $120 × 20 h × 4,33 = $10,392 USD
-        # (Stripe, sin comisión documentada) ≈ MX$203,388.
-        assert "$10,392 USD" in body
-        assert "MX$203,388" in body
-        # Resumen: con ese neto, los 173 productos alcanzan en un mes.
+        # El neto del rol por defecto: $80 × 20 h × 4,33 = $6,928 USD
+        # (Stripe, sin comisión documentada) ≈ MX$135,592.
+        assert "$6,928 USD" in body
+        assert "MX$135,592" in body
+        # Resumen: el neto sigue por encima del producto más caro del
+        # snapshot (MX$26,999), así que los 173 siguen cabiendo en un
+        # mes; el gradiente aparece al bajar de rol o de horas.
         assert 'id="pap-alcanzan">173<' in body
         # Sin promesas de contratación ni de precios futuros: «garantizado»
         # solo aparece dentro del disclaimer «No son un salario garantizado».
