@@ -3,6 +3,7 @@ title: "Common mistakes when applying for AI jobs (and how to avoid them)"
 slug: "errores-comunes-al-postular-a-trabajos-de-ia"
 description: "The mistakes that cost the most when applying for AI training jobs — and a checklist to avoid them."
 date: 2026-12-01
+updated: 2026-12-03
 author: Cassiel
 platform: null
 tags: ["mistakes", "guide", "applying"]
@@ -15,7 +16,7 @@ I have been training AI since 2024 and I have applied for dozens of roles. I lea
 
 ## 1. Applying without reading the requirements
 
-It is the number one mistake. You see "$120 an hour", you hit apply and done. I did it with the AI Evaluation Rubric Reviewer role at Mercor: they rejected me because I was not the profile they were looking for. Read the full role before applying: what they ask for, what level of English, how many hours, what kind of work. A rejection costs you nothing, but applying blindly wastes the time you could use on a role that does suit you.
+It is the number one mistake. You see "$120 an hour", you hit apply and done. I did it with the AI Evaluation Rubric Reviewer role at Mercor: they rejected me ("Not selected"). They did not tell me why. Read the full role before applying: what they ask for, what level of English, how many hours, what kind of work. A rejection costs you nothing, but applying blindly wastes the time you could use on a role that does suit you.
 
 ## 2. Having a half-finished profile
 

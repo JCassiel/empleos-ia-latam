@@ -3,6 +3,7 @@ title: "Cómo postular a Mercor desde México: guía con lo que yo hice"
 slug: "como-postular-a-mercor-desde-mexico"
 description: "Guía práctica para postular a Mercor desde México: cuánto paga, requisitos, pasos para aplicar y qué esperar después."
 date: 2026-12-01
+updated: 2026-12-03
 author: Cassiel
 platform: mercor
 tags: ["mercor", "guía", "postular"]
@@ -45,7 +46,7 @@ No hay una lista única: cada rol pide lo suyo. En general, necesitas inglés (p
 
 ## Errores que yo cometí (para que no los repitas)
 
-- **Postular a todo sin leer los requisitos.** Yo me postulé al rol de AI Evaluation Rubric Reviewer y me lo rechazaron: no era el perfil que buscaban. Lee el rol completo antes de aplicar.
+- **Postular a todo sin leer los requisitos.** Yo me postulé al rol de AI Evaluation Rubric Reviewer y me lo rechazaron («Not selected»). No me dijeron por qué. Lee el rol completo antes de aplicar.
 - **Dejar el perfil a medias.** Tu perfil es tu carta de presentación; si está vacío, no hay forma de que te elijan.
 - **Esperar sentado una sola postulación.** Postúlate a varios roles y en varias plataformas. Yo lo hago así y por eso tengo trabajo.
 

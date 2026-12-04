@@ -3,6 +3,7 @@ title: "How to apply to Mercor from Mexico: a guide with what I did"
 slug: "como-postular-a-mercor-desde-mexico"
 description: "A practical guide to applying to Mercor from Mexico: what it pays, requirements, steps to apply, and what to expect after."
 date: 2026-12-01
+updated: 2026-12-03
 author: Cassiel
 platform: mercor
 tags: ["mercor", "guide", "applying"]
@@ -45,7 +46,7 @@ There is no single list: each role asks for its own thing. In general, you need 
 
 ## Mistakes I made (so you do not repeat them)
 
-- **Applying to everything without reading the requirements.** I applied for the AI Evaluation Rubric Reviewer role and got rejected: I was not the profile they were looking for. Read the full role before applying.
+- **Applying to everything without reading the requirements.** I applied for the AI Evaluation Rubric Reviewer role and got rejected ("Not selected"). They did not tell me why. Read the full role before applying.
 - **Leaving the profile half-finished.** Your profile is your cover letter; if it is empty, there is no way they pick you.
 - **Waiting on a single application.** Apply for several roles and on several platforms. That is how I do it and why I have work.
 

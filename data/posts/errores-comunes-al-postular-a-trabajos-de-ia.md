@@ -3,6 +3,7 @@ title: "Errores comunes al postular a trabajos de IA (y cómo evitarlos)"
 slug: "errores-comunes-al-postular-a-trabajos-de-ia"
 description: "Los errores que más cuestan al postular a trabajos de entrenamiento de IA — y un checklist para no cometerlos."
 date: 2026-12-01
+updated: 2026-12-03
 author: Cassiel
 platform: null
 tags: ["errores", "guía", "postular"]
@@ -15,7 +16,7 @@ Yo llevo desde 2024 entrenando IA y me he postulado a decenas de roles. Aprendí
 
 ## 1. Postular sin leer los requisitos
 
-Es el error número uno. Ves "$120 la hora", le das a aplicar y listo. Yo lo hice con el rol de AI Evaluation Rubric Reviewer en Mercor: me lo rechazaron porque no era el perfil que buscaban. Lee el rol completo antes de aplicar: qué piden, qué nivel de inglés, cuántas horas, qué tipo de trabajo. Un rechazo no te quita nada, pero postular a ciegas te hace perder el tiempo que podrías usar en un rol que sí te conviene.
+Es el error número uno. Ves "$120 la hora", le das a aplicar y listo. Yo lo hice con el rol de AI Evaluation Rubric Reviewer en Mercor: me lo rechazaron («Not selected»). No me dijeron por qué. Lee el rol completo antes de aplicar: qué piden, qué nivel de inglés, cuántas horas, qué tipo de trabajo. Un rechazo no te quita nada, pero postular a ciegas te hace perder el tiempo que podrías usar en un rol que sí te conviene.
 
 ## 2. Tener el perfil a medias
 
