@@ -1010,7 +1010,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 200  # 198 anteriores + guía «Setup remoto para entrenar IA» ES + EN
+    assert len(html_files) == 202  # 200 anteriores + mapa de compatibilidad ES + EN (Top 8)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1051,7 +1051,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 195  # 200 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…» sí entran
+    assert sitemap.count("<url>") == 197  # 202 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…» y las 2 de compatibilidad sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1704,7 +1704,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 200
+    assert len(list(out.rglob("*.html"))) == 202
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2109,6 +2109,98 @@ def test_filtro_sin_experiencia_en_empleos(tmp_path):
     assert "Cómo postularse sin experiencia" in guide
     assert "Mexican Spanish Linguistic Expert" in guide
     assert "no está en el filtro" in guide
+
+
+def test_compat_score_puro():
+    # Top 8, 3 dic 2026: la puntuación de referencia (Python) con los
+    # mismos casos que el harness Node (tests/fixtures/compat_score.js).
+    # +30 área, +20 sin experiencia con flag, dificultad = filtro duro.
+    espanol_sin_exp = {"type": "Evaluación en español", "difficulty": "sencilla", "sin_experiencia": True}
+    finanzas_media = {"type": "Finanzas / contabilidad", "difficulty": "media", "sin_experiencia": None}
+    rubricas_alta = {"type": "Rúbricas / evaluación", "difficulty": "alta", "sin_experiencia": None}
+    assert B.compat_score(espanol_sin_exp, "Evaluación en español", True, "alta") == 50
+    # Sin flag no suma, pero tampoco se excluye: la ausencia del flag no
+    # significa que el rol exija experiencia.
+    assert B.compat_score(finanzas_media, "Evaluación en español", True, "alta") == 0
+    assert B.compat_score(rubricas_alta, None, False, "sencilla") is None
+    assert B.compat_score(espanol_sin_exp, None, False, "alta") == 0
+    assert B.compat_label(50) == ("Encaja con tu perfil", "compat-label--alta")
+    assert B.compat_label(30) == ("Te puede encajar", "compat-label--media")
+    assert B.compat_label(0) == ("Fuera de tu área", "compat-label--baja")
+    # Razones: solo hechos documentados; el rol sin flag avisa que no
+    # está documentado si exige experiencia, no lo afirma.
+    assert B.compat_reasons(espanol_sin_exp, "Evaluación en español", True) == [
+        ("area", "De tu área: Evaluación en español"),
+        ("noexp", "Marcado como apto sin experiencia"),
+    ]
+    assert B.compat_reasons(finanzas_media, "Finanzas / contabilidad", True) == [
+        ("area", "De tu área: Finanzas / contabilidad"),
+        ("noexp-unknown", "No documentado si exige experiencia: revisa la ficha del rol"),
+    ]
+
+
+def test_mapa_compatibilidad_paginas(tmp_path):
+    # Top 8, 3 dic 2026: /compatibilidad/ y /en/compatibility/ con las 3
+    # preguntas, los 13 roles abiertos y el semáforo de cada uno.
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = [r for r in load("roles.json") if r.get("status") == "open"]
+    page = (out / "compatibilidad" / "index.html").read_text(encoding="utf-8")
+    en_page = (out / "en" / "compatibility" / "index.html").read_text(encoding="utf-8")
+    for body in (page, en_page):
+        assert body.count('class="compat-item"') == len(roles)
+        assert 'data-question="experiencia"' in body
+        assert 'data-question="area"' in body
+        assert 'data-question="dificultad"' in body
+        assert body.count("semaforo-badge--") == len(roles)
+        assert "No predice que te contraten" in body or "does not predict" in body
+        for role in roles:
+            assert f"/empleos/{role['id']}/" in body
+    # 5 roles con el flag sin experiencia, 8 sin él (como en /empleos/).
+    assert page.count("Marcado como apto sin experiencia") == 5
+    assert page.count("No documentado si exige experiencia") == 8
+    assert en_page.count("Marked as suitable with no experience") == 5
+    assert en_page.count("Not documented whether it requires experience") == 8
+    # Sin JS el orden es por tope de paga: primero el TELUS de $160/hora.
+    first = page.index('class="compat-item"')
+    assert 'data-title="Global AI Expert &amp; Evaluator"' in page[first:first + 400]
+    # Sitemap, hreflang, menú, pie y cruce desde la calculadora.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/compatibilidad/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/compatibility/</loc>" in sitemap
+    assert 'hreflang="en" href="https://trabajaia.com/en/compatibility/"' in page
+    assert 'hreflang="es" href="https://trabajaia.com/compatibilidad/"' in en_page
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/compatibilidad/"' in home
+    assert 'href="/en/compatibility/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/compatibilidad/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/en/compatibility/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+    # Sin promesas de contratación ni probabilidades inventadas.
+    for body in (page, en_page):
+        assert "probabilidad" not in body.lower()
+        assert "garantizado" not in body.lower() or "no garantizado" in body.lower()
+        assert "seguro que te contratan" not in body.lower()
+
+
+def test_mapa_compatibilidad_nodo(tmp_path):
+    # El predicado real del build (window.__trabajaiaCompat) con los
+    # mismos casos que test_compat_score_puro.
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "compat_score.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Compatibilidad OK" in run.stdout
 
 
 def test_badge_filtros_contraste():
