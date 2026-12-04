@@ -68,7 +68,7 @@ This is not tax advice: fees and rules change, and every case has its details. B
 
 ## Sources
 
-- PayPal Mexico, merchant fee page: 3.95% + domestic fixed fee, +0.50% per international payment, 3.5% conversion — [paypal.com/mx/business/paypal-business-fees](https://www.paypal.com/mx/business/paypal-business-fees)
+- PayPal Mexico, merchant fee page: 3.95% + fixed fee for domestic payments (MX$4.00 if received in pesos); international payments: 3.95% + 0.50% = 4.45% + US$0.30 fixed fee; 3.5% conversion — [paypal.com/mx/business/paypal-business-fees](https://www.paypal.com/mx/business/paypal-business-fees)
 - Stripe, payout documentation for Mexico: first deposit 7 to 14 days, 18-digit CLABE, settlement in MXN — [docs.stripe.com/payouts](https://docs.stripe.com/payouts?account-country=MX&locale=es-ES)
 - SAT, article 29 of the VAT Law (0% rate on service exports) — [sat.gob.mx](https://wwwmat.sat.gob.mx/cs/Satellite?c=Articulo&childpagename=SatTyR%2FArticulo%2FSAT_LandingArticulo&cid=1462228580321&packedargs=d%3DTouch&pagename=TySWrapper)
 - SAT, monthly and final RESICO payment returns (17th of the following month, art. 113-E LISR) — [sat.gob.mx](https://wwwmat.sat.gob.mx/declaracion/53359/simulador-de-declaraciones-de-pagos-mensuales-y-definitivos)

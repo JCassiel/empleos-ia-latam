@@ -68,7 +68,7 @@ Esto no es asesoría fiscal: las comisiones y las reglas cambian, y cada caso ti
 
 ## Fuentes
 
-- PayPal México, página de comisiones para comercios: 3,95% + comisión fija nacional, +0,50% por pago internacional, conversión 3,5% — [paypal.com/mx/business/paypal-business-fees](https://www.paypal.com/mx/business/paypal-business-fees)
+- PayPal México, página de comisiones para comercios: 3,95% + comisión fija para pagos nacionales (MX$4,00 si se recibe en pesos); pagos internacionales: 3,95% + 0,50% = 4,45% + US$0,30 de comisión fija; conversión 3,5% — [paypal.com/mx/business/paypal-business-fees](https://www.paypal.com/mx/business/paypal-business-fees)
 - Stripe, documentación de payouts para México: primer depósito de 7 a 14 días, CLABE de 18 dígitos, liquidación en MXN — [docs.stripe.com/payouts](https://docs.stripe.com/payouts?account-country=MX&locale=es-ES)
 - SAT, artículo 29 de la Ley del IVA (tasa 0% a la exportación de servicios) — [sat.gob.mx](https://wwwmat.sat.gob.mx/cs/Satellite?c=Articulo&childpagename=SatTyR%2FArticulo%2FSAT_LandingArticulo&cid=1462228580321&packedargs=d%3DTouch&pagename=TySWrapper)
 - SAT, declaraciones de pagos mensuales y definitivos del RESICO (día 17 del mes siguiente, art. 113-E LISR) — [sat.gob.mx](https://wwwmat.sat.gob.mx/declaracion/53359/simulador-de-declaraciones-de-pagos-mensuales-y-definitivos)
