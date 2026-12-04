@@ -5272,8 +5272,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=f"/empleos/{role['id']}/",
             content_html=role_content,
             active_nav="empleos",
-            hreflang=hreflang_html(f"/empleos/{role['id']}/", f"/en/jobs/{role['id']}/", site["domain"]),
-            lang_switch_url=f"/en/jobs/{role['id']}/",
+            # Sin _en no hay ficha en inglés (is_en_ready_role): no emitir
+            # hreflang ni cápsula hacia /en/jobs/<id>/ porque sería un 404.
+            # lang_switch_url=None lleva la cápsula a /en/ (existe).
+            hreflang=(
+                hreflang_html(f"/empleos/{role['id']}/", f"/en/jobs/{role['id']}/", site["domain"])
+                if is_en_ready_role(role)
+                else ""
+            ),
+            lang_switch_url=f"/en/jobs/{role['id']}/" if is_en_ready_role(role) else None,
         )
         sitemap_paths.append(f"/empleos/{role['id']}/")
 
