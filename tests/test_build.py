@@ -644,7 +644,7 @@ def test_validate_roles_rechaza_cerrado_sin_motivo_y_abierto_con_cierre():
 
 def test_render_role_detail_aviso_si_lleva_mas_de_30_dias():
     empleo_tpl = (REPO / "src/templates/empleo.html").read_text(encoding="utf-8")
-    old = _date.today() - _timedelta(days=40)
+    old = B.hoy_mexico() - _timedelta(days=40)
     role = _card_role(
         published=None,
         first_seen=old.isoformat(),
@@ -2378,7 +2378,7 @@ def test_indice_saturacion_paginas(tmp_path):
     B.build_site(out)
     roles = [r for r in load("roles.json") if r.get("status") == "open"]
     platforms = load("platforms.json")
-    hoy = _date.today()
+    hoy = B.hoy_mexico()
     page = (out / "saturacion" / "index.html").read_text(encoding="utf-8")
     en_page = (out / "en" / "saturation" / "index.html").read_text(encoding="utf-8")
     # El orden de filas del HTML es el del helper puro.
@@ -2441,6 +2441,46 @@ def test_indice_saturacion_paginas(tmp_path):
     assert 'href="/en/saturation/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
     assert 'href="/saturacion/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
     assert 'href="/en/saturation/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+
+
+# --- Zona horaria del build (America/Mexico_City) ---
+
+
+def test_hoy_mexico_es_la_fecha_en_america_mexico_city():
+    from datetime import datetime as _datetime
+    from zoneinfo import ZoneInfo as _ZoneInfo
+
+    assert B.hoy_mexico() == _datetime.now(_ZoneInfo("America/Mexico_City")).date()
+
+
+def test_frescura_usa_fecha_de_mexico_por_defecto(monkeypatch):
+    # Sin `today` explícito, la frescura se calcula desde la fecha en
+    # México, no desde la UTC de la VM: un rol verificado «hoy» en México
+    # no puede salir como «hace 1 día» por un build de madrugada UTC.
+    monkeypatch.setattr(B, "hoy_mexico", lambda: _date(2026, 12, 3))
+    role = _card_role(
+        published=None, first_seen="2026-12-03", last_verified="2026-12-03"
+    )
+    assert B.freshness_label(role) == (
+        "2026-12-03",
+        "Verificado hoy (3 de diciembre de 2026)",
+    )
+    assert B.is_stale(role) is False
+
+
+def test_build_saturacion_ventana_en_hora_de_mexico(tmp_path, monkeypatch):
+    # El build fecha la ventana de saturación en hora de México: con la
+    # VM en 4 dic UTC y México aún en 3 dic, la página dice «3 de
+    # diciembre de 2026», no «4 de diciembre de 2026».
+    monkeypatch.setattr(B, "hoy_mexico", lambda: _date(2026, 12, 3))
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "saturacion" / "index.html").read_text(encoding="utf-8")
+    en_page = (out / "en" / "saturation" / "index.html").read_text(encoding="utf-8")
+    assert "ventana del 25 de noviembre de 2026 al 3 de diciembre de 2026" in page
+    assert "4 de diciembre de 2026" not in page
+    assert "December 3, 2026" in en_page
+    assert "December 4, 2026" not in en_page
 
 
 def test_simulador_nodo(tmp_path):
