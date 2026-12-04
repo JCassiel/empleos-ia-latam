@@ -823,6 +823,185 @@ def build_platform_meta_description(platform: dict[str, Any], roles_count: int,
     return desc
 
 
+# --- Páginas programáticas «Trabajar en [Plataforma] desde México» ---
+# (auditoría Gemini Top 5, 3 dic 2026). Una página por plataforma en ES
+# (/trabajar-en-<id>-desde-mexico/) y EN (/en/work-at-<id>-from-mexico/),
+# generadas solo desde platforms.json + roles.json (+ el contexto general
+# de México de /mexico/). Solo México tiene elegibilidad documentada:
+# el slug y la plantilla dependen del país (MX hoy) y el bloque de
+# /mexico/ se generaliza cuando otro país tenga elegibilidad verificada.
+
+
+def trabajar_slug(platform_id: str, lang: str = "es") -> str:
+    """Slug de la página «Trabajar en [Plataforma] desde México» (ES/EN)."""
+    if lang == "en":
+        return f"work-at-{platform_id}-from-mexico"
+    return f"trabajar-en-{platform_id}-desde-mexico"
+
+
+def build_trabajar_meta_description(platform: dict[str, Any], roles_count: int,
+                                    lang: str = "es") -> str:
+    """Meta description de la página «Trabajar en [Plataforma] desde
+    México», con tope de 160 caracteres (mismo patrón que
+    build_platform_meta_description)."""
+    if lang == "en":
+        pay_range = platform.get("pay_range_en") or platform.get("pay_range")
+        focus = platform.get("focus_en") or platform.get("focus")
+        eligibility = ("Accepts Mexico." if platform.get("mexico_eligible") is True
+                       else "Eligibility unconfirmed.")
+        roles_sentence = (
+            f"{roles_count} open role{'s' if roles_count != 1 else ''} listed here."
+            if roles_count else ""
+        )
+        first = f"Work at {platform['name']} from Mexico: {pay_range}."
+    else:
+        pay_range = platform.get("pay_range")
+        focus = platform.get("focus")
+        eligibility = ("Acepta México." if platform.get("mexico_eligible") is True
+                       else "Elegibilidad sin confirmar.")
+        roles_sentence = (
+            f"{roles_count} {'rol abierto' if roles_count == 1 else 'roles abiertos'} en TrabajaIA."
+            if roles_count else ""
+        )
+        first = f"Trabajar en {platform['name']} desde México: {pay_range}."
+    sentences = [first, f"{focus}."]
+    if roles_sentence:
+        sentences.append(roles_sentence)
+    sentences.append(eligibility)
+    desc = sentences[0]
+    for sentence in sentences[1:]:
+        if len(desc) + 1 + len(sentence) <= 160:
+            desc += " " + sentence
+    return desc
+
+
+def trabajar_page_blocks(platform: dict[str, Any], roles: list[dict[str, Any]],
+                         lang: str = "es") -> dict[str, str]:
+    """Bloques propios de la página «Trabajar en [Plataforma] desde México».
+
+    Elegibilidad (documentada o «no verificado» honesto), paga declarada
+    por la plataforma (etiquetada como tal, nunca como estadística) y nota
+    del semáforo (por rol; sin roles listados no se inventa uno de
+    plataforma). Todo desde platforms.json / roles.json.
+    """
+    name = platform["name"]
+    mx = platform.get("mexico_eligible")
+    if lang == "en":
+        title_elig = "Eligibility from Mexico"
+        title_pay = "Pay stated by the platform"
+        if mx is True:
+            if roles:
+                n = len(roles)
+                elig_body = (
+                    f"TrabajaIA verified that {name} accepts people in Mexico: "
+                    f"it has {n} open role{'s' if n != 1 else ''} listed here "
+                    "with eligibility verified from Mexico."
+                )
+            else:
+                elig_body = (
+                    f"TrabajaIA verified that {name} accepts people in Mexico. "
+                    "There are no individual roles listed here today."
+                )
+        else:
+            elig_body = (
+                "Eligibility from Mexico not verified: TrabajaIA has not yet "
+                f"confirmed that {name} accepts people in Mexico. Check the "
+                "original posting before applying."
+            )
+        pay_range = platform.get("pay_range_en") or platform.get("pay_range")
+        if pay_range:
+            pay_body = (
+                f"{pay_range}. This is the pay the platform states on its "
+                "listing, not a statistic computed from the roles below."
+            )
+        else:
+            pay_body = (
+                f"No posted pay: {name} does not post a pay range on its "
+                "TrabajaIA listing."
+            )
+        if roles:
+            semaforo_note = (
+                "Each listed role carries its own truthfulness traffic light: "
+                "it measures how much information is documented on the page "
+                "(pay, eligibility, process, and duration), not a guarantee "
+                "of hiring or pay."
+            )
+        else:
+            semaforo_note = (
+                "With no roles listed there is no traffic light: the traffic "
+                f"light is per role, not per platform, so none is invented for {name}. "
+                "When roles are listed, each one will carry its own."
+            )
+    else:
+        title_elig = "Elegibilidad desde México"
+        title_pay = "Paga declarada por la plataforma"
+        if mx is True:
+            if roles:
+                n = len(roles)
+                elig_body = (
+                    f"TrabajaIA verificó que {name} acepta personas en México: "
+                    f"tiene {n} {'rol abierto' if n == 1 else 'roles abiertos'} "
+                    "listados aquí con elegibilidad verificada desde México."
+                )
+            else:
+                elig_body = (
+                    f"TrabajaIA verificó que {name} acepta personas en México. "
+                    "Hoy no hay roles individuales listados aquí."
+                )
+        else:
+            elig_body = (
+                "Elegibilidad desde México no verificada: TrabajaIA aún no ha "
+                f"confirmado que {name} acepte personas en México. Revisa la "
+                "publicación original antes de postularte."
+            )
+        pay_range = platform.get("pay_range")
+        if pay_range:
+            pay_body = (
+                f"{pay_range}. Es la paga que la plataforma declara en su "
+                "ficha, no una estadística calculada desde los roles de abajo."
+            )
+        else:
+            pay_body = (
+                f"Sin paga publicada: {name} no publica un rango de paga en su "
+                "ficha de TrabajaIA."
+            )
+        if roles:
+            semaforo_note = (
+                "Cada rol listado lleva su semáforo de veracidad: mide cuánta "
+                "información está documentada en la página (paga, elegibilidad, "
+                "proceso y duración), no es una garantía de contratación ni de paga."
+            )
+        else:
+            semaforo_note = (
+                "Sin roles listados no hay semáforo: el semáforo es por rol, no "
+                f"por plataforma, así que no se inventa uno para {name}. Cuando se "
+                "listen roles, cada uno llevará el suyo."
+            )
+    link_label = ("What to expect working from Mexico" if lang == "en"
+                  else "Qué esperar trabajando desde México")
+    eligibility_html = (
+        '<section class="section" aria-labelledby="titulo-elegibilidad">'
+        '<div class="container">'
+        f'<h2 class="section-title" id="titulo-elegibilidad">{html.escape(title_elig)}</h2>'
+        f"<p>{html.escape(elig_body)} "
+        f'<a href="/mexico/">{html.escape(link_label)}</a></p>'
+        "</div></section>"
+    )
+    declared_pay_html = (
+        '<section class="section" aria-labelledby="titulo-paga-declarada">'
+        '<div class="container">'
+        f'<h2 class="section-title" id="titulo-paga-declarada">{html.escape(title_pay)}</h2>'
+        f"<p>{html.escape(pay_body)}</p>"
+        "</div></section>"
+    )
+    semaforo_note_html = f'<p class="section-note">{html.escape(semaforo_note)}</p>'
+    return {
+        "eligibility_html": eligibility_html,
+        "declared_pay_html": declared_pay_html,
+        "semaforo_note_html": semaforo_note_html,
+    }
+
+
 # Frescura (P2-6): días sin re-verificar a partir de los cuales un rol se
 # marca como desactualizado en su página de detalle.
 STALE_DAYS = 30
@@ -3546,6 +3725,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     empleo_tpl = load_template(TEMPLATES_DIR / "empleo.html")
     plataformas_tpl = load_template(TEMPLATES_DIR / "plataformas.html")
     plataforma_tpl = load_template(TEMPLATES_DIR / "plataforma.html")
+    trabajar_tpl = load_template(TEMPLATES_DIR / "trabajar.html")
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
     novedades_tpl = load_template(TEMPLATES_DIR / "novedades.html")
@@ -4006,6 +4186,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         p_content = render_template(
             plataforma_tpl,
             {
+                "id": pid,
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56),
                 "pay_range": platform["pay_range"],
@@ -4046,6 +4227,104 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="plataformas",
             hreflang=hreflang_html(canonical_path, f"/en/platforms/{pid}", site["domain"]),
             lang_switch_url=f"/en/platforms/{pid}",
+        )
+
+    # 4b. Páginas programáticas «Trabajar en <Plataforma> desde México»
+    # (/trabajar-en-<id>-desde-mexico/). Una por plataforma activa, solo
+    # desde platforms.json + roles.json: qué es (focus + notes),
+    # elegibilidad, paga (estadísticas desde los roles listados + paga
+    # declarada por la plataforma), pasos para postularse, cómo te pagan
+    # y semáforo por rol (badge en cada tarjeta de rol). Sin roles
+    # listados: estado vacío honesto y sin semáforo inventado; sin
+    # elegibilidad verificada: nota honesta. La contraparte EN está en 9h.
+    for platform in sorted_platforms:
+        pid = platform["id"]
+        p_roles = sorted(
+            roles_by_platform.get(pid, []),
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+        mx = platform["mexico_eligible"]
+        eligibility_label = "Acepta México" if mx is True else "Elegibilidad sin confirmar"
+        eligibility_class = "badge badge--sencilla" if mx is True else "badge badge--media"
+        target_url = platform_target_url(platform)
+
+        notes_html = ""
+        if platform.get("notes"):
+            notes_html = (
+                '<div class="detail-notes">'
+                "<h2>Qué conviene saber antes de aplicar</h2>"
+                f"<p>{html.escape(platform['notes'])}</p>"
+                "</div>"
+            )
+
+        if p_roles:
+            p_roles_html = (
+                '<div class="ledger ledger--standalone">\n'
+                + "\n".join(render_role_card(role_card_tpl, r, platform) for r in p_roles)
+                + "\n</div>"
+            )
+        else:
+            p_roles_html = (
+                '<div class="empty-state">'
+                "<p>No tenemos roles individuales listados para esta plataforma hoy, "
+                "pero puedes registrarte y revisar sus proyectos directamente en su bolsa oficial.</p>"
+                f'<a class="btn btn--primary" href="{html.escape(target_url, quote=True)}" '
+                'target="_blank" rel="noopener">Ir a la plataforma</a>'
+                "</div>"
+            )
+
+        blocks = trabajar_page_blocks(platform, p_roles, "es")
+        es_slug = trabajar_slug(pid, "es")
+        en_slug = trabajar_slug(pid, "en")
+        t_content = render_template(
+            trabajar_tpl,
+            {
+                "id": pid,
+                "name": platform["name"],
+                "logo_html": render_platform_logo(pid, platform["name"], size=56),
+                "pay_range": platform["pay_range"],
+                "focus": platform["focus"],
+                "eligibility_label": eligibility_label,
+                "eligibility_class": eligibility_class,
+                "target_url": target_url,
+                "website_url": platform["website"],
+                "platform_url": f"/plataformas/{pid}",
+                "notes_html": notes_html,
+                "eligibility_html": blocks["eligibility_html"],
+                "pay_stats_html": pay_stats_html(
+                    pay_stats_from_roles(p_roles), "es", heading=True
+                ),
+                "declared_pay_html": blocks["declared_pay_html"],
+                "apply_steps_html": apply_steps_html(platform, "es"),
+                "pay_terms_html": pay_terms_html(platform, "es"),
+                "roles_count": str(len(p_roles)),
+                "roles_html": p_roles_html,
+                "semaforo_note_html": blocks["semaforo_note_html"],
+                "trust_html": platform_trust_html(platform, len(p_roles), "es"),
+            },
+        )
+        # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
+        t_content += "\n" + build_platform_faq_jsonld(platform, len(p_roles), "es")
+        # JSON-LD BreadcrumbList (misma ruta que el breadcrumb visible).
+        t_content += "\n" + build_breadcrumb_jsonld(
+            [
+                ("Inicio", "/"),
+                ("Trabajar desde México", "/mexico/"),
+                (platform["name"], f"/{es_slug}/"),
+            ],
+            site["domain"],
+        )
+        canonical_path = f"/{es_slug}/"
+        sitemap_paths.append(canonical_path)
+        pages[f"{es_slug}/index.html"] = render_page(
+            page_title=f"Trabajar en {platform['name']} desde México — {site['site_name']}",
+            meta_description=build_trabajar_meta_description(platform, len(p_roles), "es"),
+            canonical_path=canonical_path,
+            content_html=t_content,
+            active_nav="",
+            hreflang=hreflang_html(canonical_path, f"/en/{en_slug}/", site["domain"]),
+            lang_switch_url=f"/en/{en_slug}/",
         )
 
     # 5. Páginas de categorías (/categorias/<slug>.html). Son las páginas
@@ -4297,6 +4576,26 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             )
         else:
             platforms_html = ""
+        # Bloque «Trabajar en [Plataforma] desde México»: solo México tiene
+        # páginas programáticas por plataforma (4b). Para otros países el
+        # bloque queda vacío hasta que tengan elegibilidad documentada.
+        if code == "MX":
+            t_items = "".join(
+                f'<li><a href="/{html.escape(trabajar_slug(p["id"], "es"), quote=True)}/">'
+                f'Trabajar en {html.escape(p["name"])}</a>'
+                f" — {'Acepta México' if p['mexico_eligible'] is True else 'Elegibilidad sin confirmar'}</li>"
+                for p in sorted(sorted_platforms, key=lambda p: p["name"].casefold())
+            )
+            trabajar_html = (
+                '<section class="detail-related" aria-labelledby="titulo-trabajar-pais">'
+                '<h2 id="titulo-trabajar-pais">Trabajar en cada plataforma desde México</h2>'
+                "<p>Una página por plataforma con su elegibilidad, su paga, "
+                "sus pasos para postularse y sus roles listados.</p>"
+                f"<ul>{t_items}</ul>"
+                "</section>"
+            )
+        else:
+            trabajar_html = ""
         extra_html = load_country_extra(cslug)
         pais_content = render_template(
             pais_tpl,
@@ -4304,6 +4603,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "country_name": country_name,
                 "count_label": count_label,
                 "extra_html": extra_html,
+                "trabajar_html": trabajar_html,
                 "roles_html": c_roles_html,
                 "platforms_html": platforms_html,
             },
@@ -4781,6 +5081,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_empleo_tpl = load_template(TEMPLATES_DIR / "en" / "empleo.html")
     en_plataformas_tpl = load_template(TEMPLATES_DIR / "en" / "plataformas.html")
     en_plataforma_tpl = load_template(TEMPLATES_DIR / "en" / "plataforma.html")
+    en_trabajar_tpl = load_template(TEMPLATES_DIR / "en" / "trabajar.html")
     en_calculadora_tpl = load_template(TEMPLATES_DIR / "en" / "calculadora.html")
     en_glosario_tpl = load_template(TEMPLATES_DIR / "en" / "glosario.html")
     en_role_card_tpl = load_template(TEMPLATES_DIR / "en" / "role_card.html")
@@ -5046,6 +5347,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         p_content = render_template(
             en_plataforma_tpl,
             {
+                "id": pid,
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
                 "pay_range": platform.get("pay_range_en") or platform["pay_range"],
@@ -5086,6 +5388,102 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             lang_switch_url=f"/plataformas/{pid}",
         )
         sitemap_paths.append(f"/en/platforms/{pid}")
+
+    # 9h. Páginas programáticas EN «Work at [Platform] from Mexico»
+    # (/en/work-at-<id>-from-mexico/). Espejo de la sección 4b: mismas
+    # plantillas EN, fechas y enlaces internos /en/. Sin página de país
+    # /en/mexico/: el breadcrumb visible y el JSON-LD van por
+    # Home > Platforms. Solo plataformas con campos _en (hoy las 22).
+    for platform in en_platforms:
+        pid = platform["id"]
+        p_roles = sorted(
+            en_roles_by_platform.get(pid, []),
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+        mx = platform["mexico_eligible"]
+        eligibility_label = "Accepts Mexico" if mx is True else "Eligibility not confirmed"
+        eligibility_class = "badge badge--sencilla" if mx is True else "badge badge--media"
+        target_url = platform_target_url(platform)
+
+        notes_html = ""
+        if platform.get("notes_en"):
+            notes_html = (
+                '<div class="detail-notes">'
+                "<h2>What to know before applying</h2>"
+                f"<p>{html.escape(platform['notes_en'])}</p>"
+                "</div>"
+            )
+
+        if p_roles:
+            p_roles_html = (
+                '<div class="ledger ledger--standalone">\n'
+                + "\n".join(render_role_card(en_role_card_tpl, r, platform, "en") for r in p_roles)
+                + "\n</div>"
+            )
+        else:
+            p_roles_html = (
+                '<div class="empty-state">'
+                "<p>We have no individual roles listed for this platform today, "
+                "but you can sign up and check its projects directly on its official board.</p>"
+                f'<a class="btn btn--primary" href="{html.escape(target_url, quote=True)}" '
+                'target="_blank" rel="noopener">Go to the platform</a>'
+                "</div>"
+            )
+
+        blocks = trabajar_page_blocks(platform, p_roles, "en")
+        es_slug = trabajar_slug(pid, "es")
+        en_slug = trabajar_slug(pid, "en")
+        t_content = render_template(
+            en_trabajar_tpl,
+            {
+                "id": pid,
+                "name": platform["name"],
+                "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
+                "pay_range": platform.get("pay_range_en") or platform["pay_range"],
+                "focus": platform.get("focus_en") or platform["focus"],
+                "eligibility_label": eligibility_label,
+                "eligibility_class": eligibility_class,
+                "target_url": target_url,
+                "website_url": platform["website"],
+                "platform_url": f"/en/platforms/{pid}",
+                "notes_html": notes_html,
+                "eligibility_html": blocks["eligibility_html"],
+                "pay_stats_html": pay_stats_html(
+                    pay_stats_from_roles(p_roles), "en", heading=True
+                ),
+                "declared_pay_html": blocks["declared_pay_html"],
+                "apply_steps_html": apply_steps_html(platform, "en"),
+                "pay_terms_html": pay_terms_html(platform, "en"),
+                "roles_count": str(len(p_roles)),
+                "roles_html": p_roles_html,
+                "semaforo_note_html": blocks["semaforo_note_html"],
+                "trust_html": platform_trust_html(platform, len(p_roles), "en"),
+            },
+        )
+        # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
+        t_content += "\n" + build_platform_faq_jsonld(platform, len(p_roles), "en")
+        # JSON-LD BreadcrumbList (misma ruta que el breadcrumb visible).
+        t_content += "\n" + build_breadcrumb_jsonld(
+            [
+                ("Home", "/en/"),
+                ("Platforms", "/en/platforms/"),
+                (platform["name"], f"/en/{en_slug}/"),
+            ],
+            site["domain"],
+        )
+        en_canonical_path = f"/en/{en_slug}/"
+        sitemap_paths.append(en_canonical_path)
+        pages[f"en/{en_slug}/index.html"] = render_page(
+            page_title=f"Work at {platform['name']} from Mexico — {site['site_name']}",
+            meta_description=build_trabajar_meta_description(platform, len(p_roles), "en"),
+            canonical_path=en_canonical_path,
+            content_html=t_content,
+            active_nav="",
+            lang="en",
+            hreflang=hreflang_html(f"/{es_slug}/", en_canonical_path, site["domain"]),
+            lang_switch_url=f"/{es_slug}/",
+        )
 
     # 9f. Calculadora en inglés (/en/calculator/).
     en_role_rows_html, en_unpaid_roles_html = build_calculator_role_rows(

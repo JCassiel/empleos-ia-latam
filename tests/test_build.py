@@ -1010,7 +1010,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 154  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 24 guías) + /academia/ (1 + 6 módulos) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary + 1 guides + 24 guías = 65) + 404.html (fuera del sitemap)
+    assert len(html_files) == 198  # 154 anteriores + 44 páginas «Trabajar en [Plataforma] desde México» (22 ES + 22 EN)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1051,7 +1051,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 149  # 154 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 65 /en/ sí entran
+    assert sitemap.count("<url>") == 193  # 198 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…» sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1704,7 +1704,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 154
+    assert len(list(out.rglob("*.html"))) == 198
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2928,3 +2928,118 @@ def test_build_site_fichas_tienen_semaforo_y_neto(tmp_path):
     assert "no se puede estimar el neto" in telus
     anyoneai = (tmp_path / "empleos" / "financial-analysis-accounting-expert-anyoneai" / "index.html").read_text(encoding="utf-8")
     assert "semaforo--verde" in anyoneai
+
+
+# --- Páginas programáticas «Trabajar en [Plataforma] desde México» ---
+
+
+def test_trabajar_slug_es_y_en():
+    assert B.trabajar_slug("mercor") == "trabajar-en-mercor-desde-mexico"
+    assert B.trabajar_slug("mercor", "en") == "work-at-mercor-from-mexico"
+    assert B.trabajar_slug("babel-audio", "en") == "work-at-babel-audio-from-mexico"
+
+
+def test_build_trabajar_meta_description_corta_todas_las_plataformas():
+    platforms = load("platforms.json")
+    for platform in platforms:
+        for lang in ("es", "en"):
+            for n in (0, 7):
+                desc = B.build_trabajar_meta_description(platform, n, lang)
+                assert len(desc) <= 160, f"{platform['id']} {lang} {n}: {len(desc)}"
+    mercor = next(p for p in platforms if p["id"] == "mercor")
+    assert B.build_trabajar_meta_description(mercor, 7).startswith(
+        "Trabajar en Mercor desde México: $40–150 USD/hora."
+    )
+    assert "7 roles abiertos en TrabajaIA" in B.build_trabajar_meta_description(mercor, 7)
+    assert "Acepta México" in B.build_trabajar_meta_description(mercor, 7)
+
+
+def test_trabajar_page_blocks_elegibilidad_y_semaforo():
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    roles = load("roles.json")
+    mercor_roles = [r for r in roles if r["platform_id"] == "mercor"]
+    blocks = B.trabajar_page_blocks(platforms["mercor"], mercor_roles)
+    assert "acepta personas en México" in blocks["eligibility_html"]
+    assert "7 roles abiertos" in blocks["eligibility_html"]
+    assert "Paga declarada por la plataforma" in blocks["declared_pay_html"]
+    assert "$40–150 USD/hora" in blocks["declared_pay_html"]
+    assert "Cada rol listado lleva su semáforo" in blocks["semaforo_note_html"]
+    # Sin elegibilidad verificada: nota honesta, nunca afirmar que sí.
+    for pid in ("dataannotation", "begun"):
+        blocks = B.trabajar_page_blocks(platforms[pid], [])
+        assert "Elegibilidad desde México no verificada" in blocks["eligibility_html"]
+        assert "Sin roles listados no hay semáforo" in blocks["semaforo_note_html"]
+        assert "no se inventa uno para" in blocks["semaforo_note_html"]
+    # Sin pay_range: estado vacío honesto (ninguna plataforma hoy, pero
+    # el código no debe inventar una paga).
+    sin_paga = dict(platforms["claru"])
+    sin_paga["pay_range"] = None
+    sin_paga["pay_range_en"] = None
+    blocks = B.trabajar_page_blocks(sin_paga, [], "en")
+    assert "No posted pay" in blocks["declared_pay_html"]
+
+
+def test_build_trabajar_paginas_es_y_en(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    platforms = load("platforms.json")
+    assert len(platforms) == 22
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    for platform in platforms:
+        pid = platform["id"]
+        es_path = f"/trabajar-en-{pid}-desde-mexico/"
+        en_path = f"/en/work-at-{pid}-from-mexico/"
+        assert es_path in sitemap
+        assert en_path in sitemap
+        es_file = out / f"trabajar-en-{pid}-desde-mexico" / "index.html"
+        en_file = out / "en" / f"work-at-{pid}-from-mexico" / "index.html"
+        assert es_file.is_file()
+        assert en_file.is_file()
+        es = es_file.read_text(encoding="utf-8")
+        en = en_file.read_text(encoding="utf-8")
+        assert f"<title>Trabajar en {platform['name']} desde México — TrabajaIA</title>" in es
+        assert f"<title>Work at {platform['name']} from Mexico — TrabajaIA</title>" in en
+        # hreflang ES <-> EN en ambas.
+        assert f'hreflang="en" href="https://trabajaia.com{en_path}"' in es
+        assert f'hreflang="es" href="https://trabajaia.com{es_path}"' in en
+        # Enlace de vuelta a la ficha de plataforma.
+        assert f'href="/plataformas/{pid}"' in es
+        assert f'href="/en/platforms/{pid}"' in en
+        # Paga declarada por la plataforma, etiquetada como tal.
+        assert "Paga declarada por la plataforma" in es
+        assert "Pay stated by the platform" in en
+        # Cómo te pagan (con datos o «No publicado», nunca inventado).
+        assert "Cómo te pagan" in es
+        assert "How you get paid" in en
+    # Con roles (Mercor, 7): estadísticas desde los roles, pasos y
+    # semáforo por rol (un badge por tarjeta de rol).
+    mercor = (out / "trabajar-en-mercor-desde-mexico" / "index.html").read_text(encoding="utf-8")
+    assert "Paga típica (mediana)" in mercor
+    assert "Pasos para postularte" in mercor
+    assert mercor.count('class="semaforo-badge') == 7  # un badge por rol
+    assert "7 roles listados" in mercor
+    # Sin roles (Claru): estado vacío honesto, sin semáforo inventado,
+    # proceso no documentado.
+    claru = (out / "trabajar-en-claru-desde-mexico" / "index.html").read_text(encoding="utf-8")
+    assert "No tenemos roles individuales listados" in claru
+    assert "Sin roles listados no hay semáforo" in claru
+    assert "semaforo-badge" not in claru
+    assert "no publica un paso a paso" in claru
+    # Sin elegibilidad verificada: nota honesta en la propia página.
+    dataannotation = (out / "trabajar-en-dataannotation-desde-mexico" / "index.html").read_text(encoding="utf-8")
+    assert "Elegibilidad desde México no verificada" in dataannotation
+    assert "Elegibilidad sin confirmar" in dataannotation
+    # TELUS no tiene proceso documentado: nota honesta, no pasos inventados.
+    telus = (out / "trabajar-en-telus-desde-mexico" / "index.html").read_text(encoding="utf-8")
+    assert "no publica un paso a paso" in telus
+    assert "Paga típica (mediana)" in telus  # sí tiene 2 roles con paga
+    # Enlace desde cada ficha de plataforma (ES + EN).
+    ficha = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
+    assert 'href="/trabajar-en-mercor-desde-mexico/"' in ficha
+    ficha_en = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
+    assert 'href="/en/work-at-mercor-from-mexico/"' in ficha_en
+    # Enlace desde /mexico/: las 22 plataformas.
+    mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
+    assert "Trabajar en cada plataforma desde México" in mexico
+    for platform in platforms:
+        assert f'href="/trabajar-en-{platform["id"]}-desde-mexico/"' in mexico

@@ -1,0 +1,63 @@
+<!-- src/templates/trabajar.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/mexico/">Trabajar desde México</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Trabajar en {{ name }} desde México</span>
+    </nav>
+
+    <div class="platform-detail-hero">
+      <div class="platform-detail-id">
+        {{{ logo_html }}}
+        <div>
+          <div class="platform-detail-title-row">
+            <h1 class="page-title">Trabajar en {{ name }} desde México</h1>
+            <span class="{{ eligibility_class }}">{{ eligibility_label }}</span>
+          </div>
+          <p class="platform-detail-pay">{{ pay_range }}</p>
+          <p class="page-subtitle">{{ focus }}</p>
+        </div>
+      </div>
+
+      <div class="platform-detail-actions">
+        <a class="btn btn--accent" href="{{ target_url }}" target="_blank" rel="noopener">Postularme en {{ name }}</a>
+        <a class="btn btn--ghost" href="{{ website_url }}" target="_blank" rel="noopener">Sitio oficial</a>
+        <a class="btn btn--ghost" href="{{ platform_url }}">Ver ficha de {{ name }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{{ notes_html }}}
+
+{{{ eligibility_html }}}
+
+{{{ pay_stats_html }}}
+
+{{{ declared_pay_html }}}
+
+{{{ apply_steps_html }}}
+
+{{{ pay_terms_html }}}
+
+<section class="section" aria-labelledby="titulo-roles-trabajar">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" id="titulo-roles-trabajar">Roles abiertos en {{ name }}</h2>
+      <p class="section-meta">{{ roles_count }} roles listados</p>
+    </div>
+
+    {{{ roles_html }}}
+
+    {{{ semaforo_note_html }}}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-confiable">
+  <div class="container">
+    {{{ trust_html }}}
+  </div>
+</section>
