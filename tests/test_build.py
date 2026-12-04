@@ -1010,7 +1010,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 206  # 204 anteriores + saturación ES + EN (índice de saturación)
+    assert len(html_files) == 208  # 206 anteriores + poder adquisitivo ES + EN (calculadora conjunta)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1051,7 +1051,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 201  # 206 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador y las 2 de saturación sí entran
+    assert sitemap.count("<url>") == 203  # 208 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1704,7 +1704,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 206
+    assert len(list(out.rglob("*.html"))) == 208
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2462,6 +2462,214 @@ def test_simulador_nodo(tmp_path):
     )
     assert run.returncode == 0, run.stdout + run.stderr
     assert "Simulador OK" in run.stdout
+
+
+# --- Calculadora de Poder Adquisitivo Local (conjunta, «la siguiente
+# ola», 3 dic 2026) ---
+
+
+def test_poder_adquisitivo_meses():
+    # Mismos casos que el harness Node (tests/fixtures/poder_adquisitivo.js).
+    assert B.poder_adquisitivo_meses(279, 203388) == 1
+    assert B.poder_adquisitivo_meses(26999, 203388) == 1
+    assert B.poder_adquisitivo_meses(26999, 15000) == 2
+    assert B.poder_adquisitivo_meses(27000, 9000) == 3
+    assert B.poder_adquisitivo_meses(27001, 9000) == 4
+    assert B.poder_adquisitivo_meses(15000, 15000) == 1
+    assert B.poder_adquisitivo_meses(100, None) is None
+    assert B.poder_adquisitivo_meses(100, 0) is None
+    assert B.poder_adquisitivo_meses(100, -5) is None
+    assert B.poder_adquisitivo_meses(0, 100) is None
+    assert B.poder_adquisitivo_meses("26999", "15000") == 2
+    assert B.poder_adquisitivo_meses("no-numerico", 100) is None
+
+
+def test_poder_adquisitivo_alcanza():
+    # Mismos casos que el harness Node.
+    assert B.poder_adquisitivo_alcanza(279, 203388) is True
+    assert B.poder_adquisitivo_alcanza(26999, 15000) is False
+    assert B.poder_adquisitivo_alcanza(15000, 15000) is True
+    assert B.poder_adquisitivo_alcanza(100, None) is None
+
+
+def test_poder_adquisitivo_neto_mxn():
+    # Reutiliza compute_net: Stripe neto = bruto; Wise rango; PayPal
+    # con el ejemplo de la guía (US$100 en un pago -> ~US$90,65).
+    rate = 19.5716
+    assert B.poder_adquisitivo_neto_mxn(B.compute_net(1000, "stripe"), rate) == (
+        1000 * rate, 1000 * rate,
+    )
+    wise = B.poder_adquisitivo_neto_mxn(B.compute_net(1000, "wise"), rate)
+    assert wise == (1000 * 0.99 * rate, 1000 * 0.996 * rate)
+    paypal = B.poder_adquisitivo_neto_mxn(B.compute_net(100, "paypal", 1), rate)
+    assert paypal is not None
+    assert abs(paypal[0] / rate - 90.65) < 0.01
+    assert B.poder_adquisitivo_neto_mxn(None, rate) is None
+    assert B.poder_adquisitivo_neto_mxn(B.compute_net(100, "stripe"), None) is None
+    assert B.poder_adquisitivo_neto_mxn(B.compute_net(100, "stripe"), 0) is None
+
+
+def test_poder_adquisitivo_rol_default():
+    # Mayor tope entre roles con medio documentado; los de TELUS, micro1
+    # y AnyoneAI quedan fuera (sin pay_method). Hoy: Mercor $120/hora
+    # plano (Stripe), que empata en tope con Rubrics Tech $80–120 pero
+    # gana por piso ($120 frente a $80).
+    roles = load("roles.json")
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"]]
+    default = B.poder_adquisitivo_rol_default(open_roles, platforms)
+    assert default is not None
+    assert default["id"] == "market-research-expert-insights-ai-trainer-mercor"
+    assert B.parse_pay_top(default["pay"]) == 120.0
+    # Sin roles con neto no hay valor inicial.
+    sin_neto = [r for r in open_roles if r["platform_id"] in ("telus", "micro1", "anyoneai")]
+    assert B.poder_adquisitivo_rol_default(sin_neto, platforms) is None
+    assert B.poder_adquisitivo_rol_default([], platforms) is None
+
+
+def test_poder_adquisitivo_resumen():
+    products = [
+        {"id": "a", "name": "A", "category": "audio", "price_mxn": 279},
+        {"id": "b", "name": "B", "category": "audio", "price_mxn": 15000},
+        {"id": "c", "name": "C", "category": "tv", "price_mxn": 26999},
+    ]
+    resumen = B.poder_adquisitivo_resumen(products, 15000)
+    assert resumen["total"] == 3
+    assert resumen["alcanzan"] == 2
+    assert resumen["mas_barato"]["id"] == "a"
+    assert resumen["mas_caro"]["id"] == "c"
+    assert resumen["meses_mas_caro"] == 2
+    # Sin neto no hay conteo de «alcanzan», pero sí total y extremos.
+    sin_neto = B.poder_adquisitivo_resumen(products, None)
+    assert sin_neto["alcanzan"] is None
+    assert sin_neto["meses_mas_caro"] is None
+    assert sin_neto["total"] == 3
+
+
+def test_poder_adquisitivo_filas_html():
+    products = [
+        {"id": "skullcandy-smokin-buds-xt", "name": "Skullcandy Smokin' Buds XT",
+         "category": "audio", "price_mxn": 279, "source_date": "2026-12-02"},
+        {"id": "rog-xbox-ally-x20-2026", "name": "ROG Xbox Ally X20 (2026)",
+         "category": "handhelds", "price_mxn": 26999, "source_date": "2026-12-01"},
+    ]
+    rows = B.poder_adquisitivo_filas_html(products, 15000)
+    # Orden por precio, ficha en gangaka.com, badge solo si alcanza.
+    assert rows.index("skullcandy-smokin-buds-xt") < rows.index("rog-xbox-ally-x20-2026")
+    assert 'href="https://gangaka.com/producto/skullcandy-smokin-buds-xt/"' in rows
+    assert 'href="https://gangaka.com/producto/rog-xbox-ally-x20-2026/"' in rows
+    assert "$279 MXN" in rows
+    assert "$26,999 MXN" in rows
+    assert "Te alcanza en 1 mes" in rows
+    assert "2 meses" in rows
+    assert 'data-price-mxn="279"' in rows
+    # Sin neto: meses en «—», sin badge ni cifras inventadas.
+    sin_neto = B.poder_adquisitivo_filas_html(products, None)
+    assert "Te alcanza en 1 mes" not in sin_neto
+    assert "<td class=\"pap-meses\">—</td>" in sin_neto
+    en_rows = B.poder_adquisitivo_filas_html(products, 15000, "en")
+    assert "Fits in 1 month" in en_rows
+    assert "2 months" in en_rows
+
+
+def test_poder_adquisitivo_snapshot():
+    # La foto fechada: 173 productos verificados en MXN, ids únicos,
+    # precios positivos y fecha de snapshot válida.
+    snapshot = load("gangaka_snapshot.json")
+    assert snapshot["currency"] == "MXN"
+    assert B.is_valid_date(snapshot["snapshot_date"])
+    products = snapshot["products"]
+    assert len(products) == 173
+    assert len({p["id"] for p in products}) == len(products)
+    for product in products:
+        assert product["name"] and product["category"]
+        assert isinstance(product["price_mxn"], (int, float))
+        assert product["price_mxn"] > 0
+        assert B.is_valid_date(product["source_date"])
+    assert min(p["price_mxn"] for p in products) == 169
+    assert max(p["price_mxn"] for p in products) == 26999
+
+
+def test_poder_adquisitivo_paginas(tmp_path):
+    # Calculadora de Poder Adquisitivo Local, 3 dic 2026: /poder-adquisitivo/
+    # y /en/purchasing-power/ con panel, 13 roles, tabla de 173 productos
+    # del snapshot, foto fechada y cruces (menú, pie, calculadora).
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "poder-adquisitivo" / "index.html").read_text(encoding="utf-8")
+    en_page = (out / "en" / "purchasing-power" / "index.html").read_text(encoding="utf-8")
+    snapshot = load("gangaka_snapshot.json")
+    for body in (page, en_page):
+        assert 'id="poder-adquisitivo"' in body
+        assert 'id="pap-rol"' in body
+        assert 'id="pap-horas"' in body
+        assert 'id="pap-roles-data"' in body
+        assert 'id="pap-cuerpo"' in body
+        # 13 roles con paga por hora en el selector; el valor inicial es
+        # el de Mercor $120/hora con neto documentado (Stripe).
+        assert body.count("<option value=") >= 13
+        assert 'value="market-research-expert-insights-ai-trainer-mercor" selected' in body
+        # Tabla: una fila por producto del snapshot, con ficha en Gangaka.
+        assert body.count("<tr data-product-id=") == 173
+        assert body.count('href="https://gangaka.com/producto/') == 173
+        assert "$26,999 MXN" in body
+        # Foto fechada, nunca precio actual; tasa con fecha y fuente.
+        assert "4 de diciembre de 2026" in body or "December 4, 2026" in body
+        assert "no el precio actual" in body or "not the current price" in body
+        assert "3 de diciembre de 2026" in body or "December 3, 2026" in body
+        assert "19.5716 MXN" in body
+        assert "ExchangeRate-API" in body
+        # El neto del rol por defecto: $120 × 20 h × 4,33 = $10,392 USD
+        # (Stripe, sin comisión documentada) ≈ MX$203,388.
+        assert "$10,392 USD" in body
+        assert "MX$203,388" in body
+        # Resumen: con ese neto, los 173 productos alcanzan en un mes.
+        assert 'id="pap-alcanzan">173<' in body
+        # Sin promesas de contratación ni de precios futuros: «garantizado»
+        # solo aparece dentro del disclaimer «No son un salario garantizado».
+        assert "probabilidad" not in body.lower()
+        assert "probability" not in body.lower()
+        assert "garantizado" not in body.lower() or "no son un salario garantizado" in body.lower()
+        assert "guaranteed" not in body.lower() or "not a guaranteed salary" in body.lower()
+        assert "seguro que te contratan" not in body.lower()
+        assert "precio futuro" not in body.lower()
+    # El rol sin medio (TELUS $45–$160) está en el selector pero el JSON
+    # lo marca sin medios: al elegirlo el JS muestra «no publicado».
+    assert '"id":"global-ai-expert-evaluator-telus","pay_top":160.0,"methods":[]' in page
+    assert '"id":"market-research-expert-insights-ai-trainer-mercor","pay_top":120.0,"methods":["stripe"]' in page
+    # Sitemap, hreflang, menú, pie y cruces desde la calculadora.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/poder-adquisitivo/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/purchasing-power/</loc>" in sitemap
+    assert 'hreflang="en" href="https://trabajaia.com/en/purchasing-power/"' in page
+    assert 'hreflang="es" href="https://trabajaia.com/poder-adquisitivo/"' in en_page
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/poder-adquisitivo/"' in home
+    assert 'href="/en/purchasing-power/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/poder-adquisitivo/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/en/purchasing-power/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+
+
+def test_poder_adquisitivo_nodo(tmp_path):
+    # La lógica pura real del build (window.__trabajaiaPoderAdquisitivo)
+    # con los mismos casos que test_poder_adquisitivo_meses y
+    # test_poder_adquisitivo_alcanza.
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "poder_adquisitivo.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Poder adquisitivo OK" in run.stdout
 
 
 def test_badge_filtros_contraste():
