@@ -787,13 +787,15 @@ def test_platform_target_url_apply_agregador_usa_sitio_oficial():
 
 
 def test_build_sin_agregadores_fuera_de_guias(tmp_path):
-    # Las guías citan agregadores como fuentes; fuera de ellas, ningún
-    # href ni JSON-LD puede apuntar a un competidor.
+    # Las guías (ES y EN) citan agregadores como fuentes; fuera de ellas,
+    # ningún href ni JSON-LD puede apuntar a un competidor.
     out = tmp_path / "site"
     B.build_site(out)
     for html_file in out.rglob("*.html"):
         rel = html_file.relative_to(out)
         if rel.parts and rel.parts[0] == "guias":
+            continue
+        if rel.parts[:2] == ("en", "guides"):
             continue
         text = html_file.read_text(encoding="utf-8")
         for domain in AGREGADOR_DOMAINS:
@@ -1003,7 +1005,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 129  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 24 guías) + /academia/ (1 + 6 módulos) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary = 40) + 404.html (fuera del sitemap)
+    assert len(html_files) == 154  # índice + /empleos/ (1 + 13 roles) + /plataformas/ (1 + 22 fichas) + /guias/ (1 + 24 guías) + /academia/ (1 + 6 módulos) + /areas/ + 8 /categorias/ + /paises/ + 5 países + /calculadora/ + /glosario/ + /novedades/ + /en/ (1 home + 1 jobs + 13 roles + 1 platforms + 22 fichas + 1 calculator + 1 glossary + 1 guides + 24 guías = 65) + 404.html (fuera del sitemap)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1044,7 +1046,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 124  # 129 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 40 /en/ sí entran
+    assert sitemap.count("<url>") == 149  # 154 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 65 /en/ sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1697,7 +1699,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 129
+    assert len(list(out.rglob("*.html"))) == 154
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2435,6 +2437,20 @@ def test_en_paginas_existen_con_hreflang(tmp_path):
         assert (out / "en" / "platforms" / f"{platform['id']}.html").is_file()
     assert (out / "en" / "calculator" / "index.html").is_file()
     assert (out / "en" / "glossary" / "index.html").is_file()
+    assert (out / "en" / "guides" / "index.html").is_file()
+    guides_index = (out / "en" / "guides" / "index.html").read_text(encoding="utf-8")
+    assert "Guides for working training AI" in guides_index
+    assert "24 guides published" in guides_index
+    es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
+    assert len(es_slugs) == 24
+    for slug in es_slugs:
+        guide = (out / "en" / "guides" / f"{slug}.html").read_text(encoding="utf-8")
+        assert f'hreflang="es" href="https://trabajaia.com/guias/{slug}"' in guide
+        assert f'hreflang="en" href="https://trabajaia.com/en/guides/{slug}"' in guide
+    sample = (out / "en" / "guides" / "guia-telus-global-ai-expert.html").read_text(encoding="utf-8")
+    assert "December 1, 2026" in sample
+    assert "More guides" in sample
+    assert 'href="/en/platforms/telus"' in sample
     es_home = (out / "index.html").read_text(encoding="utf-8")
     assert 'hreflang="en" href="https://trabajaia.com/en/"' in es_home
     assert 'href="/en/"' in es_home  # cambio de idioma en la cabecera
@@ -2451,15 +2467,15 @@ def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
     assert "Apply at Mercor" in page
     assert '<p class="platform-detail-pay">Up to $110 USD/hr</p>' in page
     assert "USD/mo" in page
-    # La única "USD/hora" admisible en una página EN es el título de una
-    # guía en español enlazada (Fase 2 pendiente): antes de esa sección,
-    # todo es inglés.
-    head, _, _ = page.partition('<h2 id="titulo-guias">')
-    assert "USD/hora" not in head
-    assert "USD/mes" not in head
+    # Desde la Fase 2 las guías relacionadas también son en inglés: ni
+    # "USD/hora" ni "USD/mes" aparecen en toda la página.
+    assert "USD/hora" not in page
+    assert "USD/mes" not in page
     assert "6b1f8df6-9521-4b9c-a742-4ca42c8847c1" in page  # referido de Mercor
     assert "What to expect in the assessment" in page
-    assert "(in Spanish)" in page
+    assert "(in Spanish)" not in page
+    assert 'href="/en/guides/como-postular-a-mercor-desde-mexico"' in page
+    assert "How to apply to Mercor from Mexico" in page
 
 
 def test_en_pagina_de_plataforma_lleva_referido_y_confianza(tmp_path):
@@ -2470,7 +2486,10 @@ def test_en_pagina_de_plataforma_lleva_referido_y_confianza(tmp_path):
     assert "Accepts Mexico" in page
     assert "$40–150 USD/hr" in page
     assert "6b1f8df6-9521-4b9c-a742-4ca42c8847c1" in page
-    assert "(in Spanish)" in page  # la guía anti-estafa es en español
+    assert "(in Spanish)" not in page
+    # La guía anti-estafa ya existe en inglés (Fase 2).
+    assert 'href="/en/guides/como-saber-si-una-plataforma-de-ia-es-confiable"' in page
+    assert "How to tell if an AI training platform is trustworthy" in page
 
 
 def test_en_glosario_usa_term_en_y_solo_roles(tmp_path):
@@ -2511,6 +2530,54 @@ def test_en_sitemap_incluye_en(tmp_path):
     open_roles, _ = _open_roles_and_platforms()
     for role in open_roles:
         assert f"/en/jobs/{role['id']}/" in sitemap
+    assert "<loc>https://trabajaia.com/en/guides/</loc>" in sitemap
+    es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
+    for slug in es_slugs:
+        assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" in sitemap
+
+
+def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
+    """Fase 2 /en/: las 24 guías ES tienen su versión EN con el mismo
+    slug, y el marcador "(in Spanish)" no aparece en ninguna página del
+    sitio (ni en main.js)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
+    en_slugs = sorted(p.stem for p in (REPO / "data" / "posts_en").glob("*.md"))
+    assert es_slugs == en_slugs
+    assert len(en_slugs) == 24
+    for html_file in out.rglob("*.html"):
+        text = html_file.read_text(encoding="utf-8")
+        assert "(in Spanish)" not in text, f"(in Spanish) en {html_file.relative_to(out)}"
+    main_js = (out / "main.js").read_text(encoding="utf-8")
+    assert "(in Spanish)" not in main_js
+
+
+def test_en_guias_enlaces_internos_son_en():
+    """Fase 2 /en/: los cuerpos de las guías EN solo enlazan a /en/
+    (salvo /academia/ y /mexico/, sin versión inglesa)."""
+    for path in (REPO / "data" / "posts_en").glob("*.md"):
+        text = path.read_text(encoding="utf-8")
+        for url in re.findall(r"https://trabajaia\.com(/[^)\s\"']*)", text):
+            assert url.startswith("/en/") or url.startswith("/academia") or url.startswith("/mexico"), (
+                f"{url} en {path.name}"
+            )
+        for url in re.findall(r"\]\((/[^)\s]+)\)", text):
+            assert url.startswith("/en/") or url.startswith("/academia") or url.startswith("/mexico"), (
+                f"{url} en {path.name}"
+            )
+
+
+def test_en_guias_descripciones_max_160():
+    """Fase 2 /en/: la meta description de cada guía EN tiene ≤160
+    caracteres (tope de validación de build.py)."""
+    platforms = load("platforms.json")
+    platforms_by_id = {p["id"]: p["name"] for p in platforms}
+    posts_en, errors, _ = B.load_posts(REPO / "data" / "posts_en", platforms_by_id, lang="en")
+    assert errors == []
+    assert len(posts_en) == 24
+    for post in posts_en:
+        assert len(post["description"]) <= 160, post["slug"]
 
 
 # --- Validación de borradores (load_posts) ---
