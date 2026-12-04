@@ -1,0 +1,1219 @@
+{
+  "snapshot_date": "2026-12-04",
+  "source": "gangaka.com — data/products.json (solo lectura)",
+  "source_note": "Foto de precios verificados por Gangaka: cada precio es el verificado en su source_date; snapshot_date es el día en que se copió la foto a este repo. El precio vivo está en la ficha de cada producto en gangaka.com.",
+  "currency": "MXN",
+  "products": [
+    {
+      "id": "signa-hervidor-electrico-18l",
+      "name": "SIGNA Hervidor Eléctrico 1.8L",
+      "category": "cocina",
+      "price_mxn": 169,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "ugreen-wifi-6-ax900",
+      "name": "UGREEN Adaptador WiFi 6 AX900",
+      "category": "pc-hardware",
+      "price_mxn": 223.98,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "tapete-monzo-pvc",
+      "name": "Tapete MONZO PVC 183×61 cm",
+      "category": "equipo",
+      "price_mxn": 249,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-smart-tag",
+      "name": "UGREEN Smart Tag",
+      "category": "localizadores",
+      "price_mxn": 265.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "redmi-buds-6-play",
+      "name": "Redmi Buds 6 Play",
+      "category": "audio",
+      "price_mxn": 279.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "skullcandy-smokin-buds-xt",
+      "name": "Skullcandy Smokin' Buds XT",
+      "category": "audio",
+      "price_mxn": 279,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-cargador-30w-gan",
+      "name": "UGREEN Cargador 30W GaN",
+      "category": "pc-hardware",
+      "price_mxn": 281.04,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "kz-zsn-pro-x",
+      "name": "KZ ZSN Pro X",
+      "category": "audio",
+      "price_mxn": 288.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "realme-techlife-buds",
+      "name": "realme TechLife Buds",
+      "category": "audio",
+      "price_mxn": 289.06,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-p20i",
+      "name": "Soundcore P20i",
+      "category": "audio",
+      "price_mxn": 329.01,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "shaker-joyee-acero-720ml",
+      "name": "Shaker Joyee Acero Inoxidable 720 ml",
+      "category": "equipo",
+      "price_mxn": 334.95,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "cubot-c28",
+      "name": "CUBOT C28 Smartwatch",
+      "category": "wearables",
+      "price_mxn": 338.32,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "creatina-hs-hero-sport-creapure",
+      "name": "Creatina HS Hero Sport Creapure 330 g",
+      "category": "suplementos",
+      "price_mxn": 349,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "anker-soundcore-select-4-go",
+      "name": "Anker Soundcore Select 4 Go",
+      "category": "audio",
+      "price_mxn": 359.79,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "baseus-cargador-coche-160w",
+      "name": "Baseus Cargador de Coche 160W",
+      "category": "pc-hardware",
+      "price_mxn": 362.17,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "infinix-xwatch-h4",
+      "name": "Infinix Xwatch H4",
+      "category": "wearables",
+      "price_mxn": 370.89,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "1more-sonoflow-mini-hq20",
+      "name": "1MORE SonoFlow MINI HQ20",
+      "category": "audio",
+      "price_mxn": 373.64,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-watch-faro",
+      "name": "HAYLOU Watch Faro",
+      "category": "wearables",
+      "price_mxn": 374.51,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "moondrop-chu-ii",
+      "name": "MOONDROP CHU II",
+      "category": "audio",
+      "price_mxn": 403.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "8bitdo-ultimate-2c-bluetooth",
+      "name": "8BitDo Ultimate 2C Bluetooth",
+      "category": "juegos",
+      "price_mxn": 412.49,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "8bitdo-ultimate-2c",
+      "name": "8BitDo Ultimate 2C",
+      "category": "juegos",
+      "price_mxn": 414.6,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "aiwa-awtwsgprob",
+      "name": "AIWA AWTWSGPROB",
+      "category": "audio",
+      "price_mxn": 418,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-q11i",
+      "name": "Soundcore Q11i",
+      "category": "audio",
+      "price_mxn": 426.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "colmi-r02",
+      "name": "COLMI R02 Smart Ring",
+      "category": "wearables",
+      "price_mxn": 431.65,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "birdman-creatina-450g",
+      "name": "Birdman Creatina Monohidratada 450 g",
+      "category": "suplementos",
+      "price_mxn": 441,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "baseus-bowie-h1i",
+      "name": "Baseus Bowie H1i",
+      "category": "audio",
+      "price_mxn": 445.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "tangzu-waner-sg-ii",
+      "name": "TANGZU Wan’er SG II",
+      "category": "audio",
+      "price_mxn": 452.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ajazz-ak820",
+      "name": "AJAZZ AK820 Teclado Mecánico",
+      "category": "pc-hardware",
+      "price_mxn": 453.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "baseus-ep10-pro-anc",
+      "name": "Baseus EP10 Pro ANC",
+      "category": "audio",
+      "price_mxn": 455.92,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "optimum-nutrition-creatine-300g",
+      "name": "Optimum Nutrition Micronized Creatine 300 g",
+      "category": "suplementos",
+      "price_mxn": 459,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "logitech-combo-mk250",
+      "name": "Logitech Combo MK250 Teclado + Mouse",
+      "category": "pc-hardware",
+      "price_mxn": 462.44,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-uno-hub-6-en-1",
+      "name": "UGREEN Uno USB C Hub 6-en-1",
+      "category": "pc-hardware",
+      "price_mxn": 463.17,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "birdman-creatine-for-women",
+      "name": "Birdman Creatine For Women 348 g Pink Lemonade",
+      "category": "suplementos",
+      "price_mxn": 479.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-flowbuds-n55",
+      "name": "HAYLOU Flowbuds N55",
+      "category": "audio",
+      "price_mxn": 480.91,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-solar-lite-2",
+      "name": "HAYLOU Solar Lite 2",
+      "category": "wearables",
+      "price_mxn": 481.83,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "colmi-r09",
+      "name": "COLMI R09 Smart Ring",
+      "category": "wearables",
+      "price_mxn": 505.69,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "amazon-fire-tv-stick-4k-select",
+      "name": "Amazon Fire TV Stick 4K Select",
+      "category": "pc-hardware",
+      "price_mxn": 517,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "soundcore-p30i",
+      "name": "Soundcore P30i",
+      "category": "audio",
+      "price_mxn": 519.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "moondrop-space-travel-2",
+      "name": "MOONDROP Space Travel 2",
+      "category": "audio",
+      "price_mxn": 526.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-nexode-65w-cd244",
+      "name": "UGREEN Nexode 65W GaN CD244",
+      "category": "pc-hardware",
+      "price_mxn": 551.4,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-watch-3",
+      "name": "HAYLOU Watch 3",
+      "category": "wearables",
+      "price_mxn": 557.95,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "tapo-c200",
+      "name": "TP-Link Tapo C200",
+      "category": "hogar-inteligente",
+      "price_mxn": 558.16,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "qcy-melobuds-pro",
+      "name": "QCY MeloBuds Pro",
+      "category": "audio",
+      "price_mxn": 559.1,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-magflow-qi2-2-25w",
+      "name": "UGREEN MagFlow Qi2.2 25W",
+      "category": "pc-hardware",
+      "price_mxn": 561.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-cargador-65w-gan",
+      "name": "UGREEN Cargador 65W GaN",
+      "category": "pc-hardware",
+      "price_mxn": 567.89,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "tp-link-tapo-c210",
+      "name": "TP-Link Tapo C210",
+      "category": "hogar-inteligente",
+      "price_mxn": 593.42,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-smart-band-9-active",
+      "name": "Xiaomi Smart Band 9 Active",
+      "category": "wearables",
+      "price_mxn": 599,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "soundcore-p31i",
+      "name": "Soundcore P31i",
+      "category": "audio",
+      "price_mxn": 599.01,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-q20i",
+      "name": "Soundcore Q20i",
+      "category": "audio",
+      "price_mxn": 599.01,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-solar-neo-2",
+      "name": "HAYLOU Solar Neo 2",
+      "category": "wearables",
+      "price_mxn": 604.33,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "fifine-headset-71",
+      "name": "FIFINE Headset 7.1 con micrófono",
+      "category": "pc-hardware",
+      "price_mxn": 607.87,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "ugreen-caja-ssd-m2-20gbps",
+      "name": "UGREEN Caja SSD M.2 20Gbps",
+      "category": "pc-hardware",
+      "price_mxn": 617.9,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "gamesir-x5-lite",
+      "name": "GameSir X5 Lite",
+      "category": "juegos",
+      "price_mxn": 619.32,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "colmi-v76-gps",
+      "name": "COLMI V76 GPS Smartwatch AMOLED 1.43\"",
+      "category": "wearables",
+      "price_mxn": 623.75,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "huawei-band-10",
+      "name": "Huawei Band 10",
+      "category": "wearables",
+      "price_mxn": 641,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "1more-open-ear-s21",
+      "name": "1MORE Open Ear S21",
+      "category": "audio",
+      "price_mxn": 647.84,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-c50i",
+      "name": "Soundcore C50i",
+      "category": "audio",
+      "price_mxn": 649.01,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "colmi-r12",
+      "name": "COLMI R12 Smart Ring",
+      "category": "wearables",
+      "price_mxn": 657.12,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "magcubic-hy300-pro",
+      "name": "Magcubic HY300 Pro",
+      "category": "hogar-inteligente",
+      "price_mxn": 670.9,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "8bitdo-ultimate-3c-plus",
+      "name": "8BitDo Ultimate 3C+",
+      "category": "juegos",
+      "price_mxn": 673.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "sony-wh-ch520",
+      "name": "Sony WH-CH520",
+      "category": "audio",
+      "price_mxn": 699.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-max5c",
+      "name": "UGREEN Max5c",
+      "category": "audio",
+      "price_mxn": 701.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-100w-gan-6-en-1",
+      "name": "UGREEN 100W GaN 6-en-1 Escritorio",
+      "category": "pc-hardware",
+      "price_mxn": 727.82,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundpeats-pearlclip-pro",
+      "name": "SoundPEATS PearlClip Pro",
+      "category": "audio",
+      "price_mxn": 743.66,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "gamesir-g7-se",
+      "name": "GameSir G7 SE",
+      "category": "juegos",
+      "price_mxn": 768.52,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "ugreen-nexode-100w-gan-pared",
+      "name": "UGREEN Nexode 100W GaN Pared",
+      "category": "pc-hardware",
+      "price_mxn": 773.57,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "1more-sonoflow-se-hq31",
+      "name": "1MORE SonoFlow SE HQ31",
+      "category": "audio",
+      "price_mxn": 781.03,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "mountup-soporte-doble-brazo-mc8014b",
+      "name": "Mountup Soporte Doble Brazo MC8014B",
+      "category": "pc-hardware",
+      "price_mxn": 782.29,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "haylou-s40-anc",
+      "name": "HAYLOU S40 ANC",
+      "category": "audio",
+      "price_mxn": 782.84,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "honor-watch-x5i",
+      "name": "HONOR Watch X5i",
+      "category": "wearables",
+      "price_mxn": 795.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-microfono-usb-rgb",
+      "name": "UGREEN Micrófono USB con RGB",
+      "category": "pc-hardware",
+      "price_mxn": 798.71,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "cellucor-c4-original",
+      "name": "Cellucor C4 Original 455 g",
+      "category": "suplementos",
+      "price_mxn": 799,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "8bitdo-ultimate-2",
+      "name": "8BitDo Ultimate 2",
+      "category": "juegos",
+      "price_mxn": 806.04,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "haylou-watch-4s-gps",
+      "name": "HAYLOU Watch 4S GPS",
+      "category": "wearables",
+      "price_mxn": 808.32,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "kettlebell-12kg-hierro",
+      "name": "Kettlebell 12 kg de Hierro Fundido",
+      "category": "equipo",
+      "price_mxn": 839,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "aiwa-aws10bt",
+      "name": "Aiwa AWS10BT",
+      "category": "audio",
+      "price_mxn": 856.35,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "qcy-h3-pro",
+      "name": "QCY H3 Pro",
+      "category": "audio",
+      "price_mxn": 864.34,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "gamesir-cyclone-2",
+      "name": "GameSir Cyclone 2",
+      "category": "juegos",
+      "price_mxn": 869.83,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundpeats-cove-pro",
+      "name": "SoundPEATS Cove Pro",
+      "category": "audio",
+      "price_mxn": 882.08,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundpeats-clip1",
+      "name": "SoundPEATS Clip1",
+      "category": "audio",
+      "price_mxn": 897.94,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "anker-soundcore-life-q30",
+      "name": "Anker Soundcore Life Q30",
+      "category": "audio",
+      "price_mxn": 899.01,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-steam-deck-dock-6-en-1",
+      "name": "UGREEN Steam Deck Dock 6-in-1",
+      "category": "pc-hardware",
+      "price_mxn": 905.91,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "amazon-echo-pop",
+      "name": "Amazon Echo Pop con Alexa",
+      "category": "audio",
+      "price_mxn": 929,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "qcy-melobuds-n70",
+      "name": "QCY MeloBuds N70",
+      "category": "audio",
+      "price_mxn": 930.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "amazon-echo-dot-5",
+      "name": "Amazon Echo Dot 5ª gen con Alexa",
+      "category": "audio",
+      "price_mxn": 949,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "anker-soundcore-boom-go-3i",
+      "name": "Anker Soundcore Boom Go 3i",
+      "category": "audio",
+      "price_mxn": 949,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "anker-soundcore-space-one",
+      "name": "Anker Soundcore Space One",
+      "category": "audio",
+      "price_mxn": 969.04,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "birdman-falcon-performance",
+      "name": "Birdman Falcon Performance 1.14 kg",
+      "category": "suplementos",
+      "price_mxn": 979,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "gamesir-g8-plus",
+      "name": "GameSir G8+",
+      "category": "juegos",
+      "price_mxn": 983.72,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "banco-ejercicio-bywell",
+      "name": "Banco de Ejercicio Bywell",
+      "category": "equipo",
+      "price_mxn": 987,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "ugreen-uno-100w-robot",
+      "name": "UGREEN Uno 100W Robot",
+      "category": "pc-hardware",
+      "price_mxn": 1005.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "cubot-gt-5",
+      "name": "Cubot GT 5 Smartwatch",
+      "category": "wearables",
+      "price_mxn": 1033.36,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "gamesir-tarantula-pro",
+      "name": "GameSir Tarantula Pro",
+      "category": "juegos",
+      "price_mxn": 1075.32,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-liberty-4-nc",
+      "name": "Soundcore Liberty 4 NC",
+      "category": "audio",
+      "price_mxn": 1099,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "vention-power-bank-100w",
+      "name": "Vention Power Bank 100W 20000mAh",
+      "category": "pc-hardware",
+      "price_mxn": 1126.14,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-steam-deck-dock-9-en-1",
+      "name": "UGREEN Steam Deck Dock 9-in-1",
+      "category": "pc-hardware",
+      "price_mxn": 1134.38,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ninja-nutri-blender-bn300",
+      "name": "Ninja Nutri-Blender BN300",
+      "category": "cocina",
+      "price_mxn": 1178.78,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "anbernic-rg35xx-pro",
+      "name": "Anbernic RG35XX PRO",
+      "category": "handhelds",
+      "price_mxn": 1195.28,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "realme-buds-air8",
+      "name": "realme Buds Air8",
+      "category": "audio",
+      "price_mxn": 1245.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-smart-band-10-pro",
+      "name": "Xiaomi Smart Band 10 Pro",
+      "category": "wearables",
+      "price_mxn": 1260.03,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "baseus-bowie-mh1",
+      "name": "Baseus Bowie MH1",
+      "category": "audio",
+      "price_mxn": 1263.75,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-solar-ultra-gps",
+      "name": "HAYLOU Solar Ultra GPS",
+      "category": "wearables",
+      "price_mxn": 1266.97,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "redmi-buds-8-pro",
+      "name": "Redmi Buds 8 Pro",
+      "category": "audio",
+      "price_mxn": 1269,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "altera-mancuernas-40kg",
+      "name": "Set Mancuernas Ajustables Altera 40 kg",
+      "category": "equipo",
+      "price_mxn": 1319,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-200w-gan",
+      "name": "UGREEN 200W GaN Travel Charger",
+      "category": "pc-hardware",
+      "price_mxn": 1323.81,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-nexode-130w-20000mah",
+      "name": "UGREEN Nexode 130W 20000mAh",
+      "category": "pc-hardware",
+      "price_mxn": 1355.15,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "mario-kart-world-switch-2",
+      "name": "Mario Kart World (Switch 2)",
+      "category": "juegos",
+      "price_mxn": 1364.75,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "magcubic-hy320pro",
+      "name": "Magcubic HY320PRO",
+      "category": "hogar-inteligente",
+      "price_mxn": 1390.96,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "haylou-watch-hyper",
+      "name": "HAYLOU Watch Hyper",
+      "category": "wearables",
+      "price_mxn": 1402.76,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-13-en-1-hub",
+      "name": "UGREEN 13-in-1 Hub Triple Monitor",
+      "category": "pc-hardware",
+      "price_mxn": 1406.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "oneodio-monitor-60",
+      "name": "OneOdio Monitor 60 audífonos de estudio con cable",
+      "category": "audio",
+      "price_mxn": 1427.48,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "ninja-bl610",
+      "name": "Licuadora Ninja BL610 Profesional 1000W 2.1L",
+      "category": "cocina",
+      "price_mxn": 1460.88,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ugreen-nexode-165w-25000mah",
+      "name": "UGREEN Nexode 165W 25000mAh",
+      "category": "pc-hardware",
+      "price_mxn": 1497.64,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-redmi-watch-6",
+      "name": "Xiaomi Redmi Watch 6",
+      "category": "wearables",
+      "price_mxn": 1512,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ninja-professional-plus-bn701laa",
+      "name": "Ninja Professional Plus BN701LAA",
+      "category": "cocina",
+      "price_mxn": 1585.52,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "anker-soundcore-space-q45",
+      "name": "Anker Soundcore Space Q45",
+      "category": "audio",
+      "price_mxn": 1599.01,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "amazfit-bip-6",
+      "name": "Amazfit Bip 6",
+      "category": "wearables",
+      "price_mxn": 1619,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-tv-box-s-3rd-gen",
+      "name": "Xiaomi TV Box S (3rd Gen)",
+      "category": "hogar-inteligente",
+      "price_mxn": 1689,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "soundcore-boom-2",
+      "name": "Soundcore Boom 2",
+      "category": "audio",
+      "price_mxn": 1719,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "on-whey-gold-standard-5lb",
+      "name": "Optimum Nutrition Gold Standard 100% Whey 5 lb",
+      "category": "suplementos",
+      "price_mxn": 1842.99,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "samsung-galaxy-buds-fe",
+      "name": "Samsung Galaxy Buds FE",
+      "category": "audio",
+      "price_mxn": 1879,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-robot-vacuum-e5",
+      "name": "Xiaomi Robot Vacuum E5",
+      "category": "hogar-inteligente",
+      "price_mxn": 1899,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundpeats-h3",
+      "name": "SoundPEATS H3",
+      "category": "audio",
+      "price_mxn": 1924.44,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "huawei-freeclip",
+      "name": "Huawei FreeClip (open-ear)",
+      "category": "audio",
+      "price_mxn": 1925,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "1more-penta-driver-p50",
+      "name": "1MORE Penta Driver P50",
+      "category": "audio",
+      "price_mxn": 1934.09,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "huawei-watch-fit-4",
+      "name": "Huawei Watch Fit 4",
+      "category": "wearables",
+      "price_mxn": 1979,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "altera-vortex",
+      "name": "Bicicleta Estática Spinning Altera Vortex",
+      "category": "equipo",
+      "price_mxn": 1999,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-space-2",
+      "name": "Soundcore Space 2",
+      "category": "audio",
+      "price_mxn": 1999.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "soundcore-space-one-pro",
+      "name": "Soundcore Space One Pro",
+      "category": "audio",
+      "price_mxn": 1999.01,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ninja-pro-4-en-1-freidora-aire-5qt",
+      "name": "Ninja Pro 4 en 1 Freidora de Aire 5 qt",
+      "category": "cocina",
+      "price_mxn": 2077.96,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "mancuerna-ajustable-lincky-24kg",
+      "name": "Mancuerna Ajustable Lincky 2.5–24 kg",
+      "category": "equipo",
+      "price_mxn": 2098,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "jbl-flip-7",
+      "name": "JBL Flip 7",
+      "category": "audio",
+      "price_mxn": 2144.35,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "huawei-watch-fit-5",
+      "name": "Huawei Watch Fit 5",
+      "category": "wearables",
+      "price_mxn": 2271.29,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "xiaomi-poco-c71",
+      "name": "Xiaomi POCO C71 64GB/3GB RAM",
+      "category": "celulares",
+      "price_mxn": 2359,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "cubot-tab-65",
+      "name": "Cubot Tab 65 10.1\" 12GB/128GB con Teclado y Mouse Bluetooth",
+      "category": "tablets",
+      "price_mxn": 2398.77,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "huawei-freeclip-2",
+      "name": "Huawei FreeClip 2 (open-ear)",
+      "category": "audio",
+      "price_mxn": 2451.34,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "signa-df16c1",
+      "name": "Caminadora Portátil Plegable Eléctrica SIGNA DF16C1",
+      "category": "equipo",
+      "price_mxn": 2499,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "signa-df26c1",
+      "name": "Caminadora Eléctrica Plegable SIGNA DF26C1",
+      "category": "equipo",
+      "price_mxn": 2598.25,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "walking-pad-bluelander",
+      "name": "Walking Pad Bluelander",
+      "category": "equipo",
+      "price_mxn": 2599,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "bose-soundlink-flex-ii",
+      "name": "Bose SoundLink Flex II",
+      "category": "audio",
+      "price_mxn": 2762,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "nothing-ear",
+      "name": "Nothing Ear",
+      "category": "audio",
+      "price_mxn": 2790.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "hifiman-sundara",
+      "name": "HIFIMAN SUNDARA",
+      "category": "audio",
+      "price_mxn": 2797.48,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ninja-crispi-freidora-aire",
+      "name": "Ninja Crispi Freidora de Aire 4-en-1",
+      "category": "cocina",
+      "price_mxn": 3146,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "jbl-charge-6",
+      "name": "JBL Charge 6",
+      "category": "audio",
+      "price_mxn": 3519.2,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "cubot-kingkong-es-3",
+      "name": "Cubot KingKong ES 3 256GB/6GB RAM",
+      "category": "celulares",
+      "price_mxn": 3586.91,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "huawei-watch-gt-5",
+      "name": "Huawei Watch GT 5 41 mm",
+      "category": "wearables",
+      "price_mxn": 3699,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "marshall-emberton-iii",
+      "name": "Marshall Emberton III",
+      "category": "audio",
+      "price_mxn": 3749.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ninja-creami-nc301laa",
+      "name": "Ninja Creami NC301LAA",
+      "category": "cocina",
+      "price_mxn": 3857.72,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-robot-vacuum-s40",
+      "name": "Xiaomi Robot Vacuum S40",
+      "category": "robot-aspirador",
+      "price_mxn": 3899.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "dreame-d15",
+      "name": "Dreame Robot Vacuum D15",
+      "category": "robot-aspirador",
+      "price_mxn": 3958.12,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ninja-crispi-pro-6-en-1",
+      "name": "Ninja Crispi Pro 6-en-1",
+      "category": "cocina",
+      "price_mxn": 4403.56,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "roborock-q7-l5",
+      "name": "Roborock Q7 L5",
+      "category": "robot-aspirador",
+      "price_mxn": 4499.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5",
+      "category": "audio",
+      "price_mxn": 4699,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "xreal-gafas-ar",
+      "name": "XREAL (gafas AR)",
+      "category": "pc-hardware",
+      "price_mxn": 4870.39,
+      "source_date": "2026-11-27"
+    },
+    {
+      "id": "garmin-vivoactive-6",
+      "name": "Garmin Vivoactive 6",
+      "category": "wearables",
+      "price_mxn": 5039.2,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "realme-15",
+      "name": "realme 15 8/256 GB",
+      "category": "celulares",
+      "price_mxn": 5457.12,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "hifiman-ananda-nano",
+      "name": "HIFIMAN ANANDA NANO",
+      "category": "audio",
+      "price_mxn": 5476.83,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "samsung-galaxy-watch9",
+      "name": "Samsung Galaxy Watch9 44mm",
+      "category": "wearables",
+      "price_mxn": 6129.7,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "moondrop-blessing3",
+      "name": "MOONDROP Blessing3 IEM tribrid 2DD+4BA",
+      "category": "audio",
+      "price_mxn": 6278.9,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "hisense-55qd6qv",
+      "name": "Hisense 55QD6QV 55\" QLED 4K",
+      "category": "tv",
+      "price_mxn": 6538.68,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ayn-thor-base",
+      "name": "AYN Thor Base 8+128",
+      "category": "handhelds",
+      "price_mxn": 7314.9,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "dreame-d15-plus",
+      "name": "Dreame D15 Plus",
+      "category": "robot-aspirador",
+      "price_mxn": 7499.0,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-pad-7",
+      "name": "Xiaomi Pad 7 8/256 GB",
+      "category": "tablets",
+      "price_mxn": 7499,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "tcl-qm6k-55",
+      "name": "TCL QM6K 55\" QD-Mini LED 4K",
+      "category": "tv",
+      "price_mxn": 7900,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "xiaomi-poco-x8-pro",
+      "name": "Xiaomi POCO X8 Pro",
+      "category": "celulares",
+      "price_mxn": 8379.9,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "ayn-thor-max",
+      "name": "AYN Thor Max",
+      "category": "handhelds",
+      "price_mxn": 10534.9,
+      "source_date": "2026-12-03"
+    },
+    {
+      "id": "nintendo-switch-2",
+      "name": "Nintendo Switch 2",
+      "category": "handhelds",
+      "price_mxn": 10999,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "playstation-5-slim-digital-825gb",
+      "name": "PlayStation 5 Slim Digital 825 GB",
+      "category": "consolas",
+      "price_mxn": 12499.55,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "samsung-galaxy-s26-fe",
+      "name": "Samsung Galaxy S26 FE 5G 256 GB",
+      "category": "celulares",
+      "price_mxn": 14159.18,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "samsung-galaxy-s25-ultra",
+      "name": "Samsung Galaxy S25 Ultra 256 GB",
+      "category": "celulares",
+      "price_mxn": 15499,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "msi-claw-8-ai-plus-nueva",
+      "name": "MSI Claw 8 AI+ (nueva)",
+      "category": "handhelds",
+      "price_mxn": 18904,
+      "source_date": "2026-12-01"
+    },
+    {
+      "id": "samsung-galaxy-s26-ultra",
+      "name": "Samsung Galaxy S26 Ultra 512 GB",
+      "category": "celulares",
+      "price_mxn": 25690.24,
+      "source_date": "2026-12-02"
+    },
+    {
+      "id": "rog-xbox-ally-x20-2026",
+      "name": "ROG Xbox Ally X20 (2026)",
+      "category": "handhelds",
+      "price_mxn": 26999,
+      "source_date": "2026-12-01"
+    }
+  ]
+}
