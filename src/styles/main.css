@@ -2183,6 +2183,16 @@ input[type="search"] {
 .sim-card ol, .sim-card ul { margin: 0; padding-left: 1.25rem; }
 .sim-card p { margin: 0.25rem 0; }
 
+/* Calculadora de Poder Adquisitivo Local (/poder-adquisitivo/) —
+   conjunta TrabajaIA × Gangaka, «la siguiente ola», 3 dic 2026. */
+.pap-foto { font-weight: 600; }
+.pap-resumen { font-size: 1.05rem; }
+.pap-filtros { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0; }
+.pap-filtros .calc-field { margin: 0; min-width: 12rem; }
+.pap-check { font-weight: 600; display: flex; align-items: center; gap: 0.4rem; padding-bottom: 0.6rem; }
+.pap-badge { display: inline-block; font-weight: 700; font-size: 0.85rem; padding: 0.1rem 0.5rem; border: 1px solid var(--lime-text); border-radius: 0.5rem; color: var(--lime-text); white-space: nowrap; }
+.pap-tabla td:nth-child(3), .pap-tabla td:nth-child(4) { white-space: nowrap; }
+
 /* Glosario (/glosario/): índice alfabético y tarjetas de término — variables v5 "El Radar". */
 .glossary-search {
   margin-bottom: 1rem;

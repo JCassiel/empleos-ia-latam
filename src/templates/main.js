@@ -59,7 +59,11 @@
       simuladorCorrecto: "Correcto: tu puntuación coincide con la guía.",
       simuladorIncorrecto: "No es así: lee el porqué abajo.",
       simuladorGoldenInicial: "Marca los puntos que cumple tu respuesta.",
-      simuladorGoldenConteo: n => "Marcaste " + n + " de 5 puntos." + (n === 5 ? " Si cumple los cinco, ya sabes escribir una." : "")
+      simuladorGoldenConteo: n => "Marcaste " + n + " de 5 puntos." + (n === 5 ? " Si cumple los cinco, ya sabes escribir una." : ""),
+      papPerWeek: " h/semana",
+      papMesSingular: "1 mes",
+      papMesesPlural: n => n + " meses",
+      papBadge: "Te alcanza en 1 mes"
     },
     en: {
       areaLabels: { espanol: "Spanish", finanzas: "Finance and accounting", datos: "Data and evaluation" },
@@ -112,7 +116,11 @@
       simuladorCorrecto: "Correct: your score matches the guide.",
       simuladorIncorrecto: "Not quite: read why below.",
       simuladorGoldenInicial: "Check the points your answer meets.",
-      simuladorGoldenConteo: n => "You checked " + n + " of 5 points." + (n === 5 ? " If it meets all five, you know how to write one." : "")
+      simuladorGoldenConteo: n => "You checked " + n + " of 5 points." + (n === 5 ? " If it meets all five, you know how to write one." : ""),
+      papPerWeek: " h/week",
+      papMesSingular: "1 month",
+      papMesesPlural: n => n + " months",
+      papBadge: "Fits in 1 month"
     }
   };
   const T = STR[LANG];
@@ -1298,6 +1306,185 @@
 
   }
 
+  // Calculadora de Poder Adquisitivo Local (conjunta TrabajaIA × Gangaka,
+  // «la siguiente ola», 3 dic 2026): el neto usa las mismas constantes
+  // que la calculadora (NET de arriba) y los precios vienen de la tabla
+  // (foto fechada del snapshot de Gangaka). Espejo en Python (build.py:
+  // poder_adquisitivo_meses / poder_adquisitivo_alcanza). Sin medio
+  // documentado no hay neto: se dice así y la tabla queda sin meses.
+  function poderAdquisitivoMeses(precioMxn, netoMxn) {
+    const precio = Number(precioMxn);
+    const neto = Number(netoMxn);
+    if (!Number.isFinite(precio) || !Number.isFinite(neto) || precio <= 0 || neto <= 0) return null;
+    return Math.ceil(precio / neto);
+  }
+  function poderAdquisitivoAlcanza(precioMxn, netoMxn) {
+    if (precioMxn === null || precioMxn === undefined || netoMxn === null || netoMxn === undefined) return null;
+    const precio = Number(precioMxn);
+    const neto = Number(netoMxn);
+    if (!Number.isFinite(precio) || !Number.isFinite(neto)) return null;
+    return precio <= neto;
+  }
+  function initPoderAdquisitivo() {
+    const panel = document.querySelector("#poder-adquisitivo");
+    if (!panel) return;
+    const roleSelect = panel.querySelector("#pap-rol");
+    const hoursInput = panel.querySelector("#pap-horas");
+    const hoursValue = panel.querySelector("#pap-horas-value");
+    const brutoEl = panel.querySelector("#pap-bruto");
+    const metodoEl = panel.querySelector("#pap-metodo");
+    const netoEl = panel.querySelector("#pap-neto");
+    const netoMxnEl = panel.querySelector("#pap-neto-mxn");
+    const sinNeto = panel.querySelector("#pap-sin-neto");
+    const resumen = panel.querySelector("#pap-resumen");
+    const alcanzanEl = panel.querySelector("#pap-alcanzan");
+    const mesesMaxEl = panel.querySelector("#pap-meses-max");
+    const soloAlcanza = panel.querySelector("#pap-solo-alcanzan");
+    const categoriaSelect = panel.querySelector("#pap-categoria");
+    const cuerpo = panel.querySelector("#pap-cuerpo");
+    const vacio = panel.querySelector("#pap-vacio");
+    const rolesDataEl = panel.querySelector("#pap-roles-data");
+    if (!roleSelect || !hoursInput || !cuerpo) return;
+
+    let roles = [];
+    try {
+      roles = JSON.parse(rolesDataEl ? rolesDataEl.textContent : "[]");
+    } catch (_) {
+      roles = [];
+    }
+    const rolesById = {};
+    for (const role of roles) rolesById[role.id] = role;
+
+    let rateMxn = null;
+    const ratesEl = document.querySelector("#rates-data");
+    if (ratesEl) {
+      try {
+        const data = JSON.parse(ratesEl.textContent);
+        const rate = data && data.rates ? Number(data.rates.MXN) : NaN;
+        if (Number.isFinite(rate) && rate > 0) rateMxn = rate;
+      } catch (_) {
+        // Sin tasa no hay equivalente en pesos.
+      }
+    }
+
+    const NET = { receive: 0.0445, fixed: 0.30, fx: 0.035, iva: 0.16, wiseMin: 0.004, wiseMax: 0.01 };
+    const fmtNum = n => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(n));
+    const fmtUsd = n => "$" + fmtNum(n) + " USD";
+    const fmtUsdRange = (a, b) => "$" + fmtNum(a) + "–$" + fmtNum(b) + " USD";
+    const fmtMxn = n => "MX$" + fmtNum(n);
+    const fmtMxnRange = (a, b) => "MX$" + fmtNum(a) + "–MX$" + fmtNum(b);
+
+    // Mismas constantes que compute_net() en el build.
+    function computeNetUsd(gross, method, paymentsPerMonth) {
+      if (method === "stripe") return { net: gross };
+      if (method === "wise") return { netMin: gross * (1 - NET.wiseMax), netMax: gross * (1 - NET.wiseMin) };
+      if (method === "paypal") {
+        const receive = gross * NET.receive * (1 + NET.iva);
+        const fixed = paymentsPerMonth ? NET.fixed * (1 + NET.iva) * paymentsPerMonth : 0;
+        const afterReceive = gross - receive - fixed;
+        const fx = afterReceive * NET.fx * (1 + NET.iva);
+        return { net: afterReceive - fx };
+      }
+      return null;
+    }
+
+    function mesesTexto(meses) {
+      if (meses === null) return "—";
+      return meses === 1 ? T.papMesSingular : T.papMesesPlural(meses);
+    }
+
+    function update() {
+      const role = rolesById[roleSelect.value];
+      const hours = Number(hoursInput.value);
+      if (hoursValue) hoursValue.textContent = hours + T.papPerWeek;
+      if (!role) return;
+      // Misma fórmula que compute_monthly_potential() en el build.
+      const gross = Math.round(role.pay_top * hours * 4.33);
+      const method = role.methods && role.methods.length ? role.methods[0] : null;
+      const net = method ? computeNetUsd(gross, method, role.payments_per_month) : null;
+      let netMinUsd = null;
+      let netMaxUsd = null;
+      if (net) {
+        if (net.net !== undefined) {
+          netMinUsd = net.net;
+          netMaxUsd = net.net;
+        } else {
+          netMinUsd = net.netMin;
+          netMaxUsd = net.netMax;
+        }
+      }
+      // Wise da un rango: para decidir qué alcanza se usa el mínimo
+      // (cifra conservadora), como en el build.
+      const netoMxnMin = netMinUsd !== null && rateMxn !== null ? netMinUsd * rateMxn : null;
+      const netoMxnMax = netMaxUsd !== null && rateMxn !== null ? netMaxUsd * rateMxn : null;
+
+      if (brutoEl) brutoEl.textContent = fmtUsd(gross);
+      if (metodoEl) metodoEl.textContent = role.method_label || "—";
+      if (netoEl) {
+        netoEl.innerHTML = net
+          ? "<strong>" + (netMinUsd === netMaxUsd ? fmtUsd(netMinUsd) : fmtUsdRange(netMinUsd, netMaxUsd)) + "</strong>"
+          : "—";
+      }
+      if (netoMxnEl) {
+        netoMxnEl.innerHTML = netoMxnMin !== null
+          ? "<strong>" + (netoMxnMin === netoMxnMax ? fmtMxn(netoMxnMin) : fmtMxnRange(netoMxnMin, netoMxnMax)) + "</strong>"
+          : "—";
+      }
+
+      const solo = soloAlcanza ? soloAlcanza.checked : false;
+      const categoria = categoriaSelect ? categoriaSelect.value : "";
+      let alcanzan = 0;
+      let maxMeses = 0;
+      let shown = 0;
+      for (const row of cuerpo.querySelectorAll("tr")) {
+        const precio = Number(row.dataset.priceMxn);
+        const meses = poderAdquisitivoMeses(precio, netoMxnMin);
+        const alcanza = poderAdquisitivoAlcanza(precio, netoMxnMin);
+        const celda = row.querySelector(".pap-meses");
+        if (celda) {
+          if (meses === null) {
+            celda.textContent = "—";
+            celda.removeAttribute("data-meses");
+          } else if (meses === 1) {
+            celda.textContent = "";
+            celda.append(document.createTextNode(T.papMesSingular + " "));
+            const badge = document.createElement("span");
+            badge.className = "pap-badge";
+            badge.textContent = T.papBadge;
+            celda.append(badge);
+            celda.setAttribute("data-meses", "1");
+          } else {
+            celda.textContent = T.papMesesPlural(meses);
+            celda.setAttribute("data-meses", String(meses));
+          }
+        }
+        row.dataset.alcanza = alcanza ? "1" : "0";
+        if (alcanza) alcanzan++;
+        if (meses !== null && meses > maxMeses) maxMeses = meses;
+        const visible = (!solo || alcanza) && (!categoria || row.dataset.category === categoria);
+        row.hidden = !visible;
+        if (visible) shown++;
+      }
+      if (resumen) {
+        if (netoMxnMin === null) {
+          resumen.hidden = true;
+        } else {
+          resumen.hidden = false;
+          if (alcanzanEl) alcanzanEl.textContent = String(alcanzan);
+          if (mesesMaxEl) mesesMaxEl.textContent = mesesTexto(maxMeses);
+        }
+      }
+      if (sinNeto) sinNeto.hidden = netoMxnMin !== null;
+      if (vacio) vacio.hidden = shown > 0;
+    }
+
+    roleSelect.addEventListener("change", update);
+    hoursInput.addEventListener("input", update);
+    if (soloAlcanza) soloAlcanza.addEventListener("change", update);
+    if (categoriaSelect) categoriaSelect.addEventListener("change", update);
+    update();
+  }
+
   function initGlossary() {
     const search = document.querySelector("#glossary-search");
     const list = document.querySelector("#glossary-list");
@@ -1338,6 +1525,7 @@
   const compatPanel = document.querySelector("#compat-panel");
   if (compatPanel) initCompat(compatPanel);
   initSimulador();
+  initPoderAdquisitivo();
   const newsletter = document.querySelector("#newsletter-form");
   if (newsletter) {
     newsletter.addEventListener("submit", event => {
@@ -1356,5 +1544,7 @@
     window.__trabajaiaCompat = { compatScore, compatLabelFor, COMPAT_DIFF_RANK };
     // Harness Node del simulador (tests/fixtures/simulador.js).
     window.__trabajaiaSimulador = { simuladorContarPalabras, simuladorEvaluarRubrica, SIMULADOR_RUBRICA_ESPERADA };
+    // Harness Node del poder adquisitivo (tests/fixtures/poder_adquisitivo.js).
+    window.__trabajaiaPoderAdquisitivo = { poderAdquisitivoMeses, poderAdquisitivoAlcanza };
   }
 })();

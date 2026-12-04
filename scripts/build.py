@@ -18,6 +18,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 import html
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -3464,6 +3465,429 @@ def net_breakdown_html(gross_usd: float, method: str, payments_per_month: float 
     return "\n".join(rows)
 
 
+# Calculadora de Poder Adquisitivo Local (conjunta TrabajaIA × Gangaka,
+# auditoría Gemini «la siguiente ola», Conjuntas, 3 dic 2026): horas de
+# trabajo en TrabajaIA → compras en Gangaka. REUTILIZA compute_net /
+# parse_pay_top / compute_monthly_potential / pay_method_options de la
+# Calculadora de Ingreso Neto Real; no duplica sus tarifas ni inventa
+# ninguna. Los precios de Gangaka son una FOTO FECHADA
+# (data/gangaka_snapshot.json, generada con scripts/snapshot_gangaka.py):
+# nunca se presentan como precio actual; cada producto enlaza a su ficha
+# en gangaka.com para el precio vivo.
+GANGAKA_FICHA_URL = "https://gangaka.com/producto/"
+GANGAKA_SNAPSHOT_FILE = "gangaka_snapshot.json"
+
+
+def poder_adquisitivo_meses(precio_mxn: Any, neto_mxn: Any) -> int | None:
+    """Meses completos de ingreso neto que cuesta un producto.
+
+    ceil(precio / neto): un producto que cuesta lo mismo o menos que un
+    mes de ingreso neto = 1 mes. None si no hay neto (medio de cobro sin
+    publicar: sin neto no hay cálculo de poder adquisitivo) o si alguno
+    de los dos valores no es un número positivo.
+    """
+    try:
+        precio = float(precio_mxn)  # type: ignore[arg-type]
+        neto = float(neto_mxn)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    if precio <= 0 or neto <= 0 or not math.isfinite(precio) or not math.isfinite(neto):
+        return None
+    return math.ceil(precio / neto)
+
+
+def poder_adquisitivo_alcanza(precio_mxn: Any, neto_mxn: Any) -> bool | None:
+    """True si el precio cabe en un mes de ingreso neto; None sin neto."""
+    if neto_mxn is None or precio_mxn is None:
+        return None
+    try:
+        return float(precio_mxn) <= float(neto_mxn)
+    except (TypeError, ValueError):
+        return None
+
+
+def poder_adquisitivo_neto_mxn(
+    net_result: dict[str, Any] | None, rate_mxn: Any
+) -> tuple[float, float] | None:
+    """(neto_min_mxn, neto_max_mxn) de un resultado de compute_net.
+
+    Wise da un rango (se usa el mínimo como cifra conservadora para
+    decidir qué alcanza); PayPal y Stripe dan cifra única (min == max).
+    None sin resultado o sin tasa MXN documentada en rates.json.
+    """
+    if net_result is None:
+        return None
+    try:
+        rate = float(rate_mxn)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+    if rate <= 0 or not math.isfinite(rate):
+        return None
+    if net_result.get("net") is not None:
+        net = float(net_result["net"])
+        return (net * rate, net * rate)
+    if net_result.get("net_min") is not None and net_result.get("net_max") is not None:
+        return (float(net_result["net_min"]) * rate, float(net_result["net_max"]) * rate)
+    return None
+
+
+def poder_adquisitivo_rol_default(
+    roles: list[dict[str, Any]], platform_by_id: dict[str, dict[str, Any]]
+) -> dict[str, Any] | None:
+    """Rol por defecto del panel: mayor tope de paga entre los roles con
+    paga por hora cuyo medio de cobro documentado permite estimar el neto
+    (pay_method_options no vacío). Sin neto no hay respuesta a «¿qué me
+    compra mi trabajo?», así que esos roles no pueden ser el valor
+    inicial. Desempate por el piso de la paga (mismo tope, mayor piso =
+    mejor valor inicial) y por id, para que el resultado sea
+    determinista.
+    """
+    candidates = []
+    for role in roles:
+        if parse_pay_range(role.get("pay")) is None:
+            continue
+        platform = platform_by_id.get(role.get("platform_id"))
+        if not platform:
+            continue
+        if not pay_method_options(platform.get("pay_method")):
+            continue
+        candidates.append(role)
+    if not candidates:
+        return None
+    return sorted(
+        candidates,
+        key=lambda r: (
+            parse_pay_top(r.get("pay")) or 0.0,
+            parse_pay_low(r.get("pay")) or 0.0,
+            r["id"],
+        ),
+        reverse=True,
+    )[0]
+
+
+def poder_adquisitivo_categoria_label(slug: str) -> str:
+    """Etiqueta legible de una categoría de Gangaka (slug -> «Pc hardware»).
+
+    Los slugs son los de Gangaka; aquí solo se humaniza la presentación,
+    no se traduce ni se inventa una taxonomía propia.
+    """
+    return slug.replace("-", " ").capitalize()
+
+
+def poder_adquisitivo_resumen(
+    products: list[dict[str, Any]], neto_mxn_min: float | None
+) -> dict[str, Any]:
+    """Resumen del panel: cuántos productos alcanzan en un mes de ingreso
+    neto, el más barato y el más caro con sus meses. Sin neto no hay
+    conteo de «alcanzan» (None), pero el total y los extremos siguen
+    siendo datos del snapshot.
+    """
+    total = len(products)
+    alcanzan = None
+    if neto_mxn_min is not None:
+        alcanzan = sum(
+            1 for p in products if poder_adquisitivo_alcanza(p["price_mxn"], neto_mxn_min)
+        )
+    mas_barato = min(products, key=lambda p: p["price_mxn"]) if products else None
+    mas_caro = max(products, key=lambda p: p["price_mxn"]) if products else None
+    return {
+        "total": total,
+        "alcanzan": alcanzan,
+        "mas_barato": mas_barato,
+        "mas_caro": mas_caro,
+        "meses_mas_caro": (
+            poder_adquisitivo_meses(mas_caro["price_mxn"], neto_mxn_min)
+            if mas_caro and neto_mxn_min is not None
+            else None
+        ),
+    }
+
+
+def poder_adquisitivo_roles_json(
+    roles: list[dict[str, Any]],
+    platform_by_id: dict[str, dict[str, Any]],
+    lang: str = "es",
+) -> str:
+    """Datos por rol para el <script type=\"application/json\"> del panel.
+
+    Solo lo que main.js necesita para recalcular en vivo: tope de paga,
+    medios con comisión conocida (primero = el que se usa), pagos al mes
+    según la frecuencia documentada y la etiqueta del medio. Sin JSON de
+    productos: la tabla ya lleva data-price-mxn por fila y el JS lee de
+    ahí.
+    """
+    entries = []
+    for role in sorted(roles, key=lambda r: r["id"]):
+        top = parse_pay_top(role.get("pay"))
+        if top is None:
+            continue
+        platform = platform_by_id.get(role.get("platform_id"))
+        methods = pay_method_options(platform.get("pay_method")) if platform else []
+        payments = (
+            PAYMENTS_PER_MONTH.get(platform.get("pay_frequency"))
+            if platform
+            else None
+        )
+        if platform:
+            if lang == "en":
+                method_label = (
+                    platform.get("pay_method_en") or platform.get("pay_method") or ""
+                )
+            else:
+                method_label = platform.get("pay_method") or ""
+        else:
+            method_label = ""
+        entries.append(
+            {
+                "id": role["id"],
+                "pay_top": top,
+                "methods": methods,
+                "payments_per_month": payments,
+                "method_label": method_label,
+            }
+        )
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":"))
+
+
+def poder_adquisitivo_filas_html(
+    products: list[dict[str, Any]], neto_mxn_min: float | None, lang: str = "es"
+) -> str:
+    """Filas de la tabla de productos (ES+EN), ordenadas por precio.
+
+    Cada fila lleva el precio del snapshot y enlaza a la ficha en
+    gangaka.com para el precio vivo. La columna de meses se calcula con
+    el neto del rol por defecto; main.js la recalcula en vivo al cambiar
+    de rol u horas. Sin neto, la columna muestra «—»: nunca se inventa
+    un poder adquisitivo.
+    """
+    if lang == "en":
+        mes_singular = "month"
+        mes_plural = "months"
+        alcanza_badge = "Fits in 1 month"
+        sin_neto = "—"
+    else:
+        mes_singular = "mes"
+        mes_plural = "meses"
+        alcanza_badge = "Te alcanza en 1 mes"
+        sin_neto = "—"
+    rows = []
+    for product in sorted(products, key=lambda p: (p["price_mxn"], p["name"].casefold())):
+        meses = poder_adquisitivo_meses(product["price_mxn"], neto_mxn_min)
+        alcanza = poder_adquisitivo_alcanza(product["price_mxn"], neto_mxn_min)
+        if meses is None:
+            meses_cell = sin_neto
+            meses_attr = ""
+        elif meses == 1:
+            meses_cell = (
+                f"1 {mes_singular} "
+                f'<span class="pap-badge">{html.escape(alcanza_badge)}</span>'
+            )
+            meses_attr = ' data-meses="1"'
+        else:
+            meses_cell = f"{meses} {mes_plural}"
+            meses_attr = f' data-meses="{meses}"'
+        ficha_url = f"{GANGAKA_FICHA_URL}{product['id']}/"
+        rows.append(
+            "<tr"
+            f' data-product-id="{html.escape(product["id"], quote=True)}"'
+            f' data-price-mxn="{product["price_mxn"]}"'
+            f' data-category="{html.escape(product["category"], quote=True)}"'
+            f' data-alcanza="{"1" if alcanza else "0"}"'
+            ">"
+            f'<td><a href="{html.escape(ficha_url, quote=True)}" target="_blank" rel="noopener">'
+            f"{html.escape(product['name'])}</a></td>"
+            f"<td>{html.escape(poder_adquisitivo_categoria_label(product['category']))}</td>"
+            f"<td>{format_currency(product['price_mxn'])} MXN</td>"
+            f'<td class="pap-meses"{meses_attr}>{meses_cell}</td>'
+            "</tr>"
+        )
+    return "\n".join(rows)
+
+
+def poder_adquisitivo_context(
+    roles: list[dict[str, Any]],
+    platform_by_id: dict[str, dict[str, Any]],
+    products: list[dict[str, Any]],
+    rates: dict[str, Any],
+    snapshot_date: str,
+    lang: str = "es",
+) -> dict[str, str]:
+    """Contexto de la plantilla de poder adquisitivo (ES+EN).
+
+    El estado inicial es el del rol por defecto a 20 h/semana (misma
+    convención de horas que la calculadora); main.js recalcula en vivo
+    al cambiar de rol u horas con las mismas constantes. El neto en
+    pesos usa la tasa MXN de rates.json, con su fecha y fuente a la
+    vista. Sin medio documentado no hay neto ni resumen: la plantilla
+    muestra el aviso y la tabla sin meses.
+    """
+    default_role = poder_adquisitivo_rol_default(roles, platform_by_id)
+    default_hours = 20
+    rate_mxn = rates.get("rates", {}).get("MXN")
+    if lang == "en":
+        fecha_snapshot = format_date_en(snapshot_date)
+        fecha_tasa = format_date_en(rates["date"])
+    else:
+        fecha_snapshot = format_date_es(snapshot_date)
+        fecha_tasa = format_date_es(rates["date"])
+
+    if default_role is None:
+        gross = None
+        net_result = None
+        method = None
+        payments = None
+    else:
+        gross = compute_monthly_potential(
+            parse_pay_top(default_role.get("pay")), default_hours
+        )
+        platform = platform_by_id.get(default_role.get("platform_id"))
+        methods = pay_method_options(platform.get("pay_method")) if platform else []
+        method = methods[0] if methods else None
+        payments = (
+            PAYMENTS_PER_MONTH.get(platform.get("pay_frequency"))
+            if platform
+            else None
+        )
+        net_result = (
+            compute_net(float(gross), method, payments)
+            if gross is not None and method
+            else None
+        )
+    net_mxn = poder_adquisitivo_neto_mxn(net_result, rate_mxn)
+    neto_min = net_mxn[0] if net_mxn else None
+    resumen = poder_adquisitivo_resumen(products, neto_min)
+
+    if lang == "en":
+        bruto_text = f"{format_currency(gross)} USD" if gross is not None else "—"
+        if net_result is None:
+            neto_text = "—"
+            neto_mxn_text = "—"
+        elif net_result.get("net") is not None:
+            neto_text = f"{format_currency(net_result['net'])} USD"
+            neto_mxn_text = (
+                f"MX{format_currency(net_mxn[0])}"
+                if net_mxn
+                else "—"
+            )
+        else:
+            neto_text = (
+                f"{format_currency(net_result['net_min'])}–"
+                f"{format_currency(net_result['net_max'])} USD"
+            )
+            neto_mxn_text = (
+                f"MX{format_currency(net_mxn[0])}–MX{format_currency(net_mxn[1])}"
+                if net_mxn
+                else "—"
+            )
+        method_text = (
+            (platform_by_id.get(default_role.get("platform_id")) or {}).get("pay_method_en")
+            or (platform_by_id.get(default_role.get("platform_id")) or {}).get("pay_method")
+            or "—"
+        ) if default_role else "—"
+        mas_caro = resumen["mas_caro"]
+        meses_max = resumen["meses_mas_caro"]
+        meses_max_text = (
+            f"{meses_max} month" + ("s" if meses_max != 1 else "")
+            if meses_max is not None
+            else "—"
+        )
+        resumen_html = (
+            "With that net income, "
+            f"<strong id=\"pap-alcanzan\">{resumen['alcanzan']}</strong> of "
+            f"<span id=\"pap-total\">{resumen['total']}</span> products fit in one month. "
+            f"The most expensive on the list, {html.escape(mas_caro['name']) if mas_caro else '—'} "
+            f"({format_currency(mas_caro['price_mxn'])} MXN), would take "
+            f"<strong id=\"pap-meses-max\">{meses_max_text}</strong> of net income."
+            if resumen["alcanzan"] is not None and mas_caro
+            else ""
+        )
+    else:
+        bruto_text = f"{format_currency(gross)} USD" if gross is not None else "—"
+        if net_result is None:
+            neto_text = "—"
+            neto_mxn_text = "—"
+        elif net_result.get("net") is not None:
+            neto_text = f"{format_currency(net_result['net'])} USD"
+            neto_mxn_text = (
+                f"MX{format_currency(net_mxn[0])}"
+                if net_mxn
+                else "—"
+            )
+        else:
+            neto_text = (
+                f"{format_currency(net_result['net_min'])}–"
+                f"{format_currency(net_result['net_max'])} USD"
+            )
+            neto_mxn_text = (
+                f"MX{format_currency(net_mxn[0])}–MX{format_currency(net_mxn[1])}"
+                if net_mxn
+                else "—"
+            )
+        method_text = (
+            (platform_by_id.get(default_role.get("platform_id")) or {}).get("pay_method")
+            or "—"
+        ) if default_role else "—"
+        mas_caro = resumen["mas_caro"]
+        meses_max = resumen["meses_mas_caro"]
+        meses_max_text = (
+            f"{meses_max} mes" + ("es" if meses_max != 1 else "")
+            if meses_max is not None
+            else "—"
+        )
+        resumen_html = (
+            "Con ese ingreso neto te alcanzan "
+            f"<strong id=\"pap-alcanzan\">{resumen['alcanzan']}</strong> de "
+            f"<span id=\"pap-total\">{resumen['total']}</span> productos en un mes. "
+            f"El más caro de la lista, {html.escape(mas_caro['name']) if mas_caro else '—'} "
+            f"({format_currency(mas_caro['price_mxn'])} MXN), te llevaría "
+            f"<strong id=\"pap-meses-max\">{meses_max_text}</strong> de ingreso neto."
+            if resumen["alcanzan"] is not None and mas_caro
+            else ""
+        )
+
+    paid_roles = [
+        r for r in roles if parse_pay_range(r.get("pay")) is not None
+    ]
+    paid_roles.sort(key=lambda r: parse_pay_top(r.get("pay")) or 0.0, reverse=True)
+    options = []
+    for role in paid_roles:
+        pay = pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+        label = f"{role['title']} — {role['platform']} ({pay})"
+        selected = (
+            ' selected' if default_role and role["id"] == default_role["id"] else ""
+        )
+        options.append(
+            f'<option value="{html.escape(role["id"], quote=True)}"{selected}>'
+            f"{html.escape(label)}</option>"
+        )
+    categories = sorted({p["category"] for p in products})
+    cat_options = [
+        f'<option value="{html.escape(c, quote=True)}">'
+        f"{html.escape(poder_adquisitivo_categoria_label(c))}</option>"
+        for c in categories
+    ]
+    return {
+        "rol_options_html": "\n".join(options),
+        "roles_json": poder_adquisitivo_roles_json(roles, platform_by_id, lang),
+        "default_role_id": default_role["id"] if default_role else "",
+        "default_hours": str(default_hours),
+        "bruto_text": bruto_text,
+        "metodo_text": method_text,
+        "neto_text": neto_text,
+        "neto_mxn_text": neto_mxn_text,
+        "resumen_html": resumen_html,
+        "filas_html": poder_adquisitivo_filas_html(products, neto_min, lang),
+        "categorias_options_html": "\n".join(cat_options),
+        "snapshot_date": fecha_snapshot,
+        "rate_date": fecha_tasa,
+        "rate_source": html.escape(rates.get("source", "")),
+        "rate_mxn": str(rate_mxn) if rate_mxn is not None else "",
+        "total_productos": str(resumen["total"]),
+        "sin_neto_hidden": "" if net_result is None else " hidden",
+        "resumen_hidden": " hidden" if net_result is None else "",
+    }
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -4290,6 +4714,31 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     platforms = load_json(DATA_DIR / "platforms.json")
     roles = load_json(DATA_DIR / "roles.json")
     rates = load_json(DATA_DIR / "rates.json")
+    # Foto fechada de precios de Gangaka (poder adquisitivo): se valida
+    # como el resto de datos; si falta o está vacía, el build falla en
+    # vez de publicar una página sin productos.
+    snapshot = load_json(DATA_DIR / GANGAKA_SNAPSHOT_FILE)
+    snapshot_products = snapshot.get("products") if isinstance(snapshot, dict) else None
+    if (
+        not isinstance(snapshot, dict)
+        or not is_valid_date(snapshot.get("snapshot_date"))
+        or not isinstance(snapshot_products, list)
+        or not snapshot_products
+    ):
+        raise ValueError(
+            "Snapshot de Gangaka inválido o vacío: data/gangaka_snapshot.json "
+            "(regenerar con scripts/snapshot_gangaka.py)"
+        )
+    for product in snapshot_products:
+        if (
+            not isinstance(product, dict)
+            or not product.get("id")
+            or not product.get("name")
+            or not product.get("category")
+            or not isinstance(product.get("price_mxn"), (int, float))
+            or product["price_mxn"] <= 0
+        ):
+            raise ValueError(f"Producto inválido en el snapshot de Gangaka: {product!r}")
     glossary = load_json(DATA_DIR / "glossary.json")
 
     errors: list[str] = []
@@ -4401,6 +4850,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_simulador_tpl = load_template(TEMPLATES_DIR / "en" / "simulator.html")
     saturacion_tpl = load_template(TEMPLATES_DIR / "saturacion.html")
     en_saturacion_tpl = load_template(TEMPLATES_DIR / "en" / "saturation.html")
+    poder_adquisitivo_tpl = load_template(TEMPLATES_DIR / "poder_adquisitivo.html")
+    en_poder_adquisitivo_tpl = load_template(TEMPLATES_DIR / "en" / "purchasing_power.html")
 
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
     glosario_tpl = load_template(TEMPLATES_DIR / "glosario.html")
@@ -4441,6 +4892,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
             ("/academia/", "Academia"), ("/compatibilidad/", "Compatibilidad"),
             ("/simulador/", "Simulador"), ("/saturacion/", "Saturación"),
+            ("/poder-adquisitivo/", "Poder adquisitivo"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
         ]
     )
@@ -4450,7 +4902,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
             ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
-            ("/en/saturation/", "Saturation"),
+            ("/en/saturation/", "Saturation"), ("/en/purchasing-power/", "Purchasing power"),
             ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
         ]
     )
@@ -4572,6 +5024,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_saturacion_label": "Saturation" if lang == "en" else "Saturación",
                 "nav_saturacion_class": "nav-link is-active" if active_nav == "saturacion" else "nav-link",
                 "saturacion_current": ' aria-current="page"' if canonical_path in ("/saturacion/", "/en/saturation/") else "",
+                # Calculadora de Poder Adquisitivo Local (conjunta
+                # TrabajaIA × Gangaka, «la siguiente ola»): mismo sitio
+                # en el menú que la Saturación.
+                "nav_poder_adquisitivo_href": "/en/purchasing-power/" if lang == "en" else "/poder-adquisitivo/",
+                "nav_poder_adquisitivo_label": "Purchasing power" if lang == "en" else "Poder adquisitivo",
+                "nav_poder_adquisitivo_class": "nav-link is-active" if active_nav == "poder_adquisitivo" else "nav-link",
+                "poder_adquisitivo_current": ' aria-current="page"' if canonical_path in ("/poder-adquisitivo/", "/en/purchasing-power/") else "",
             },
         )
         return render_template(
@@ -5824,6 +6283,36 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/saturacion/")
 
+    # 7e. Calculadora de Poder Adquisitivo Local (/poder-adquisitivo/).
+    # Conjunta TrabajaIA × Gangaka, auditoría Gemini «la siguiente ola»:
+    # eliges un rol y unas horas por semana, ves tu ingreso neto mensual
+    # (misma lógica y tarifas que la calculadora de ingreso neto) y qué
+    # productos verificados de Gangaka te alcanzan con ese ingreso. Los
+    # precios son la foto fechada del snapshot; la tabla enlaza a la
+    # ficha en gangaka.com para el precio vivo. Sin JS, la página muestra
+    # el estado inicial (rol por defecto, 20 h/semana) con la tabla
+    # completa; el JS recalcula y filtra en vivo (main.js:
+    # initPoderAdquisitivo).
+    pap_context = poder_adquisitivo_context(
+        open_roles, platform_by_id, snapshot_products, rates,
+        snapshot["snapshot_date"], "es",
+    )
+    pap_content = render_template(poder_adquisitivo_tpl, pap_context)
+    pages["poder-adquisitivo/index.html"] = render_page(
+        page_title=f"Calculadora de poder adquisitivo: ¿qué te compra tu trabajo? — {site['site_name']}",
+        meta_description=(
+            "Elige un rol de entrenamiento de IA y tus horas por semana, "
+            "ve tu ingreso neto mensual y qué productos verificados de "
+            "Gangaka te alcanzan con ese ingreso."
+        ),
+        canonical_path="/poder-adquisitivo/",
+        content_html=pap_content,
+        active_nav="poder_adquisitivo",
+        hreflang=hreflang_html("/poder-adquisitivo/", "/en/purchasing-power/", site["domain"]),
+        lang_switch_url="/en/purchasing-power/",
+    )
+    sitemap_paths.append("/poder-adquisitivo/")
+
     # 8. Glosario de términos (/glosario/index.html): una sola página larga,
     # ordenada alfabéticamente, con buscador en vivo (main.js: initGlossary).
     glossary_sorted = sorted(glossary, key=lambda t: t["term"].casefold())
@@ -6454,6 +6943,30 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/saturacion/",
     )
     sitemap_paths.append("/en/saturation/")
+
+    # 9f5. Calculadora de Poder Adquisitivo Local en inglés
+    # (/en/purchasing-power/). Misma foto fechada de precios de Gangaka
+    # (en MXN) y misma lógica de neto; solo roles con campos _en.
+    en_pap_context = poder_adquisitivo_context(
+        en_roles, platform_by_id, snapshot_products, rates,
+        snapshot["snapshot_date"], "en",
+    )
+    en_pap_content = render_template(en_poder_adquisitivo_tpl, en_pap_context)
+    pages["en/purchasing-power/index.html"] = render_page(
+        page_title=f"Purchasing power calculator: what does your work buy you? — {site['site_name']}",
+        meta_description=(
+            "Pick an AI training role and your hours per week, see your "
+            "monthly net income, and which verified Gangaka products that "
+            "income covers."
+        ),
+        canonical_path="/en/purchasing-power/",
+        content_html=en_pap_content,
+        active_nav="poder_adquisitivo",
+        lang="en",
+        hreflang=hreflang_html("/poder-adquisitivo/", "/en/purchasing-power/", site["domain"]),
+        lang_switch_url="/poder-adquisitivo/",
+    )
+    sitemap_paths.append("/en/purchasing-power/")
 
     # 9g. Glosario en inglés (/en/glossary/): solo términos con _en;
     # con guías relacionadas en /en/guides/ (Fase 2).

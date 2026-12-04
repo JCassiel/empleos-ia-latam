@@ -1,0 +1,72 @@
+<!-- src/templates/en/purchasing_power.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Purchasing power calculator: what does your work buy you?</h1>
+    <p class="page-subtitle">Pick a role and your hours per week, see your monthly net income, and which verified Gangaka products that income covers.</p>
+    <p class="pap-foto"><strong>Price snapshot from {{ snapshot_date }}.</strong> Prices are the ones Gangaka verified that day, not the current price: each product links to its page on gangaka.com for the live price.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-poder-adquisitivo">
+  <div class="container">
+    <h2 id="titulo-poder-adquisitivo" class="section-title">Your purchasing power</h2>
+    <div id="poder-adquisitivo" class="calc-panel" data-default-role="{{ default_role_id }}" data-default-hours="{{ default_hours }}">
+      <div class="calc-field">
+        <label for="pap-rol">Role</label>
+        <select id="pap-rol">
+{{{ rol_options_html }}}
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="pap-horas">Hours per week: <output id="pap-horas-value" for="pap-horas">{{ default_hours }} h/week</output></label>
+        <input type="range" id="pap-horas" min="5" max="40" step="1" value="{{ default_hours }}">
+      </div>
+      <dl class="net-lines" id="pap-lineas">
+        <div><dt>Gross per month (up to)</dt><dd id="pap-bruto">{{ bruto_text }}</dd></div>
+        <div><dt>Payment method</dt><dd id="pap-metodo">{{ metodo_text }}</dd></div>
+        <div><dt>Net per month</dt><dd id="pap-neto"><strong>{{ neto_text }}</strong></dd></div>
+        <div class="net-total"><dt>Net per month in pesos</dt><dd id="pap-neto-mxn"><strong>{{ neto_mxn_text }}</strong></dd></div>
+      </dl>
+      <p id="pap-sin-neto" class="calc-note"{{{ sin_neto_hidden }}}>Payment method not published: this role's platform does not say how it pays, so the net — and what it covers — cannot be estimated. Check the role page or the payments guide.</p>
+      <p class="calc-rate-note">Exchange rate as of {{ rate_date }}: 1 USD = {{ rate_mxn }} MXN, source: {{ rate_source }}.</p>
+      <p class="calc-note">The net subtracts only the fees documented in the payments guide. Taxes: this is before taxes. In Mexico this income is declared; RESICO runs from 1% to 2.5% of what you collect. General information, not tax advice.</p>
+      <p class="pap-resumen" id="pap-resumen"{{{ resumen_hidden }}}>{{{ resumen_html }}}</p>
+      <div class="pap-filtros">
+        <label class="pap-check"><input type="checkbox" id="pap-solo-alcanzan"> Only what fits in 1 month</label>
+        <div class="calc-field">
+          <label for="pap-categoria">Category</label>
+          <select id="pap-categoria">
+            <option value="">All categories</option>
+{{{ categorias_options_html }}}
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="calc-table pap-tabla">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              <th scope="col">Category</th>
+              <th scope="col">Price (snapshot of {{ snapshot_date }})</th>
+              <th scope="col">Months of net income</th>
+            </tr>
+          </thead>
+          <tbody id="pap-cuerpo">
+{{{ filas_html }}}
+          </tbody>
+        </table>
+      </div>
+      <p id="pap-vacio" class="calc-note" hidden>No product matches that filter.</p>
+      <script type="application/json" id="pap-roles-data">{{{ roles_json }}}</script>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-aclaracion">
+  <div class="container">
+    <h2 id="titulo-aclaracion" class="section-title">An honest note</h2>
+    <p>These numbers come from the posted vacancies we verify daily and from Gangaka's verified prices as of {{ snapshot_date }}. They are not a guaranteed salary: most platforms pay per hour worked or per task, there is no fixed salary, and task availability varies. Gangaka prices change: the figure on this page is a snapshot from that day; the live price is on each product's page at <a href="https://gangaka.com" target="_blank" rel="noopener">gangaka.com</a>.</p>
+    <p><a href="/en/calculator/">See the gross vs net breakdown in the pay calculator →</a></p>
+    <p><a href="/en/jobs/">See all roles →</a></p>
+  </div>
+</section>

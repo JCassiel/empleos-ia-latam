@@ -1,0 +1,72 @@
+<!-- src/templates/poder_adquisitivo.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Calculadora de poder adquisitivo: ¿qué te compra tu trabajo?</h1>
+    <p class="page-subtitle">Elige un rol y tus horas por semana, ve tu ingreso neto mensual y qué productos verificados de Gangaka te alcanzan con ese ingreso.</p>
+    <p class="pap-foto"><strong>Foto de precios del {{ snapshot_date }}.</strong> Los precios son los verificados por Gangaka ese día, no el precio actual: cada producto enlaza a su ficha en gangaka.com para ver el precio vivo.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-poder-adquisitivo">
+  <div class="container">
+    <h2 id="titulo-poder-adquisitivo" class="section-title">Tu poder adquisitivo</h2>
+    <div id="poder-adquisitivo" class="calc-panel" data-default-role="{{ default_role_id }}" data-default-hours="{{ default_hours }}">
+      <div class="calc-field">
+        <label for="pap-rol">Rol</label>
+        <select id="pap-rol">
+{{{ rol_options_html }}}
+        </select>
+      </div>
+      <div class="calc-field">
+        <label for="pap-horas">Horas por semana: <output id="pap-horas-value" for="pap-horas">{{ default_hours }} h/semana</output></label>
+        <input type="range" id="pap-horas" min="5" max="40" step="1" value="{{ default_hours }}">
+      </div>
+      <dl class="net-lines" id="pap-lineas">
+        <div><dt>Bruto mensual (hasta)</dt><dd id="pap-bruto">{{ bruto_text }}</dd></div>
+        <div><dt>Medio de cobro</dt><dd id="pap-metodo">{{ metodo_text }}</dd></div>
+        <div><dt>Neto mensual</dt><dd id="pap-neto"><strong>{{ neto_text }}</strong></dd></div>
+        <div class="net-total"><dt>Neto mensual en pesos</dt><dd id="pap-neto-mxn"><strong>{{ neto_mxn_text }}</strong></dd></div>
+      </dl>
+      <p id="pap-sin-neto" class="calc-note"{{{ sin_neto_hidden }}}>Medio de cobro no publicado: la plataforma de este rol no dice por dónde paga, así que no se puede estimar el neto ni qué te alcanza. Revisa la ficha del rol o la guía de pagos.</p>
+      <p class="calc-rate-note">Tipo de cambio del {{ rate_date }}: 1 USD = {{ rate_mxn }} MXN, fuente: {{ rate_source }}.</p>
+      <p class="calc-note">El neto resta solo las comisiones documentadas en la guía de pagos. Impuestos: esto es antes de impuestos. En México el ingreso se declara; el RESICO aplica de 1% a 2,5% sobre lo cobrado. Información general, no asesoría fiscal. <a href="/mexico/">Más en la página de México</a>.</p>
+      <p class="pap-resumen" id="pap-resumen"{{{ resumen_hidden }}}>{{{ resumen_html }}}</p>
+      <div class="pap-filtros">
+        <label class="pap-check"><input type="checkbox" id="pap-solo-alcanzan"> Solo los que me alcanzan en 1 mes</label>
+        <div class="calc-field">
+          <label for="pap-categoria">Categoría</label>
+          <select id="pap-categoria">
+            <option value="">Todas las categorías</option>
+{{{ categorias_options_html }}}
+          </select>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="calc-table pap-tabla">
+          <thead>
+            <tr>
+              <th scope="col">Producto</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Precio (foto del {{ snapshot_date }})</th>
+              <th scope="col">Meses de ingreso neto</th>
+            </tr>
+          </thead>
+          <tbody id="pap-cuerpo">
+{{{ filas_html }}}
+          </tbody>
+        </table>
+      </div>
+      <p id="pap-vacio" class="calc-note" hidden>Ningún producto coincide con ese filtro.</p>
+      <script type="application/json" id="pap-roles-data">{{{ roles_json }}}</script>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-aclaracion">
+  <div class="container">
+    <h2 id="titulo-aclaracion" class="section-title">Una aclaración honesta</h2>
+    <p>Estos números salen de las vacantes publicadas que verificamos a diario y de los precios verificados de Gangaka del {{ snapshot_date }}. No son un salario garantizado: la mayoría de plataformas pagan por hora trabajada o por tarea, no hay sueldo fijo, y la disponibilidad de tareas varía. Los precios de Gangaka cambian: la cifra de esta página es una foto de ese día; el precio vivo está en la ficha de cada producto en <a href="https://gangaka.com" target="_blank" rel="noopener">gangaka.com</a>.</p>
+    <p><a href="/calculadora/">Ver el detalle de bruto vs neto en la calculadora de sueldo →</a></p>
+    <p><a href="/empleos/">Ver todos los roles →</a></p>
+  </div>
+</section>
