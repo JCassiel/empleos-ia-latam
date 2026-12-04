@@ -1,5 +1,5 @@
 {
-  "snapshot_date": "2026-12-04",
+  "snapshot_date": "2026-12-03",
   "source": "gangaka.com — data/products.json (solo lectura)",
   "source_note": "Foto de precios verificados por Gangaka: cada precio es el verificado en su source_date; snapshot_date es el día en que se copió la foto a este repo. El precio vivo está en la ficha de cada producto en gangaka.com.",
   "currency": "MXN",
