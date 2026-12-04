@@ -47,25 +47,26 @@ El visitante elige un rol (13 con paga por hora) y unas horas por semana
 
 ## Rol por defecto
 
-El rol mediano entre los roles con medio de cobro documentado que
-permite estimar el neto; la mediana se calcula sobre los topes de paga
-y, si ningún rol coincide con ella (n par), se elige el tope más
-cercano, con desempate por mayor piso de paga y luego menor id
-(determinista). Hoy (8 candidatos, topes 10, 35, 40, 40, 80, 110, 120,
-120): mediana 60; empatan a distancia 20 el de $40/hora y el de
-$80/hora; gana Data Analysis Expert – Evaluator (Mercor, $80/hora
-plano, Stripe) por mayor piso → $6,928 USD/mes ≈ MX$135,592.
+El rol de MENOR paga entre los roles con medio de cobro documentado
+que permite estimar el neto. Antes era el rol mediano (Data Analysis
+Expert – Evaluator, Mercor, $80/hora plano, Stripe → $6,928 USD/mes
+≈ MX$135,592): con ese neto los 173 productos cabían en un mes y la
+tabla era plana en la primera impresión. El cambio (4 dic 2026) lo
+decidió Manolo por dos razones: el rol más bajo es el punto de entrada
+realista del público de la página — quien empieza en entrenamiento de
+IA entra por los roles de menor paga — y es el único default que
+produce algún gradiente con los datos reales. No se bajó la carga a
+5 h/semana (sería fabricar el gradiente con una carga irreal) y las
+20 h/semana se mantienen. Desempate determinista: menor tope, luego
+menor piso y luego menor id.
 
-OJO: ese neto sigue por encima del producto más caro del snapshot
-(MX$26,999), así que con el rol mediano los 173 productos siguen
-cabiendo en un mes; el gradiente (qué cuesta 2, 3 o más meses) aparece
-al bajar de rol o de horas. Ni siquiera el rol más bajo con neto
-documentado (Outlier, $10/hora, ≈ MX$16,949/mes) lo parte más que en
-3 productos: el snapshot entero vive por debajo de MX$27,000. Si se
-quiere que la primera impresión ya enseñe el gradiente, habría que
-cambiar el valor inicial de horas o el criterio del rol por defecto,
-no solo la mediana. El visitante cambia de rol y el JS recalcula en
-vivo con las mismas constantes (`main.js`: `initPoderAdquisitivo`,
+Hoy: Android AI Evaluator - Spanish (Mexico) (Outlier, $8–$10/hora,
+PayPal, semanal) → bruto $866 USD/mes, neto ≈ MX$15,393/mes. Con ese
+neto, 169 productos caben en 1 mes y 4 necesitan 2 meses (ROG Xbox
+Ally X20 2026 MX$26,999, Galaxy S26 Ultra MX$25,690.24, MSI Claw 8
+AI+ nueva MX$18,904 y Galaxy S25 Ultra MX$15,499). El visitante
+cambia de rol y el JS recalcula en vivo con las mismas constantes
+(`main.js`: `initPoderAdquisitivo`,
 `window.__trabajaiaPoderAdquisitivo`).
 
 ## Precios de Gangaka: foto fechada, nunca precio actual
