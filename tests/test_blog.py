@@ -256,11 +256,25 @@ def test_build_pagina_guia_actualizada_muestra_actualizado_el(tmp_path):
 def test_build_pagina_guia_sin_actualizar_no_muestra_actualizado_el(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
-    page = (out / "guias" / "como-postular-a-mercor-desde-mexico.html").read_text(
+    page = (out / "guias" / "como-elegir-tu-primera-plataforma.html").read_text(
         encoding="utf-8"
     )
     assert "Actualizado el" not in page
     assert '"dateModified"' not in page
+
+
+def test_build_guias_corregidas_muestran_actualizado_el_3_dic(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    for slug in (
+        "como-postular-a-mercor-desde-mexico",
+        "errores-comunes-al-postular-a-trabajos-de-ia",
+        "como-subir-de-rol-sencillo-a-rol-de-100-dolares",
+    ):
+        page = (out / "guias" / f"{slug}.html").read_text(encoding="utf-8")
+        assert "Actualizado el" in page
+        assert '<time datetime="2026-12-03">3 de diciembre de 2026</time>' in page
+        assert '"dateModified": "2026-12-03"' in page
 
 
 def test_render_post_card_con_imagen():
