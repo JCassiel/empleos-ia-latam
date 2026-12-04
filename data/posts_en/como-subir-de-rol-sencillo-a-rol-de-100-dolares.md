@@ -3,6 +3,7 @@ title: "How to move from an easy role to a $100 USD/hr role (or more)"
 slug: "como-subir-de-rol-sencillo-a-rol-de-100-dolares"
 description: "The real path in AI training: from easy Spanish roles ($6–40 USD/hr) to $100+/hr ones. What each level asks for and why it is neither quick nor easy."
 date: 2026-12-01
+updated: 2026-12-03
 author: Cassiel
 platform: null
 tags: ["leveling up", "pay", "guide"]
@@ -73,6 +74,6 @@ If you still do not know what AI training is, start with [what it is and what it
 
 ## Sources
 
-- All pay and difficulty figures in this guide: `data/roles.json` (15 open roles, reviewed Dec 1, 2026).
+- All pay and difficulty figures in this guide: `data/roles.json` (13 open roles, reviewed Dec 3, 2026).
 - TELUS Global AI Expert & Evaluator, exam per specialty and university degree: role listing verified in the Dec 1, 2026 vacancy review (see `sync-log-2026-12-02.md`).
 - Figures are per hour; none equals a guaranteed monthly income.
