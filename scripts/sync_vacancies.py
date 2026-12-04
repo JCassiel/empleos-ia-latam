@@ -49,7 +49,8 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
+from fechas import hoy_mexico
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.error import URLError
@@ -465,7 +466,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="No escribe nada.")
     args = parser.parse_args(argv)
 
-    today = date.today().isoformat()
+    today = hoy_mexico().isoformat()
     rates_updated, rates_msg = update_rates(today=today, dry_run=args.dry_run)
     print(f"Tasas de cambio: {rates_msg}")
     seen = json.loads(SEEN_PATH.read_text(encoding="utf-8"))

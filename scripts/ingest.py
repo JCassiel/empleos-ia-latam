@@ -19,7 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from datetime import date
+from fechas import hoy_mexico
 from pathlib import Path
 import sys
 from typing import Any
@@ -124,7 +124,7 @@ def merge_roles(
     un rol se limpian sus campos de cierre. 'last_verified' se conserva
     si la entrada no lo trae; un rol nuevo lo toma de 'first_seen'.
     """
-    today = today or date.today().isoformat()
+    today = today or hoy_mexico().isoformat()
     existing_by_id = {role["id"]: dict(role) for role in existing}
     incoming_by_id = {role["id"]: dict(role) for role in incoming}
 

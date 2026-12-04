@@ -16,6 +16,7 @@ import errno
 import hashlib
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+from fechas import hoy_mexico
 import html
 import json
 import math
@@ -1020,7 +1021,7 @@ def freshness_label(role: dict[str, Any], today: date | None = None, lang: str =
         if role.get("published"):
             return role["published"], f"Published on {format_date_en(role['published'])}"
         verified = role.get("last_verified") or role["first_seen"]
-        ref = today or date.today()
+        ref = today or hoy_mexico()
         days = (ref - date.fromisoformat(verified)).days
         absolute = format_date_en(verified)
         if days <= 0:
@@ -1033,7 +1034,7 @@ def freshness_label(role: dict[str, Any], today: date | None = None, lang: str =
     if role.get("published"):
         return role["published"], f"Publicado el {format_date_es(role['published'])}"
     verified = role.get("last_verified") or role["first_seen"]
-    ref = today or date.today()
+    ref = today or hoy_mexico()
     days = (ref - date.fromisoformat(verified)).days
     absolute = format_date_es(verified)
     if days <= 0:
@@ -1084,7 +1085,7 @@ def is_stale(role: dict[str, Any], today: date | None = None) -> bool:
     verified = role.get("last_verified") or role.get("first_seen")
     if not verified:
         return False
-    ref = today or date.today()
+    ref = today or hoy_mexico()
     return (ref - date.fromisoformat(verified)).days > STALE_DAYS
 
 
@@ -3015,7 +3016,7 @@ def saturacion_por_plataforma(
     status «open» (open_roles ya los filtra: abiertos + elegibles desde
     México + plataforma activa).
     """
-    ref = today or date.today()
+    ref = today or hoy_mexico()
     corte = ref - timedelta(days=SATURACION_VENTANA_DIAS)
     por_plataforma: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for role in open_roles:
@@ -6265,9 +6266,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     ventana_inicio_iso = (
         min(r["first_seen"] for r in open_roles)
         if open_roles
-        else date.today().isoformat()
+        else hoy_mexico().isoformat()
     )
-    saturacion_hoy = date.today()
+    saturacion_hoy = hoy_mexico()
     ventana_dias = (saturacion_hoy - date.fromisoformat(ventana_inicio_iso)).days + 1
     saturacion_content = render_template(
         saturacion_tpl,
@@ -7067,7 +7068,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
 
-    lastmod = open_roles[0]["first_seen"] if open_roles else date.today().isoformat()
+    lastmod = open_roles[0]["first_seen"] if open_roles else hoy_mexico().isoformat()
     sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod)
     robots_txt = build_robots(site["domain"])
 

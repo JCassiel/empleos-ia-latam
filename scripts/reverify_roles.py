@@ -40,7 +40,7 @@ import sys
 import time
 import unicodedata
 from dataclasses import dataclass
-from datetime import date
+from fechas import hoy_mexico
 from pathlib import Path
 from typing import Any, Callable
 from urllib.error import HTTPError, URLError
@@ -323,12 +323,12 @@ def main(argv: list[str] | None = None) -> int:
     p_check = sub.add_parser("check", help="Pide las URLs de los roles abiertos y escribe el informe.")
     p_check.add_argument("--roles", type=Path, default=DEFAULT_ROLES_PATH)
     p_check.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
-    p_check.add_argument("--date", default=date.today().isoformat())
+    p_check.add_argument("--date", default=hoy_mexico().isoformat())
 
     p_apply = sub.add_parser("apply", help="Aplica confirmaciones humanas a data/roles.json.")
     p_apply.add_argument("--confirmations", type=Path, required=True)
     p_apply.add_argument("--roles", type=Path, default=DEFAULT_ROLES_PATH)
-    p_apply.add_argument("--date", default=date.today().isoformat())
+    p_apply.add_argument("--date", default=hoy_mexico().isoformat())
     p_apply.add_argument("--dry-run", action="store_true")
 
     args = parser.parse_args(argv)

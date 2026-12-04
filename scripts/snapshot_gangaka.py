@@ -19,7 +19,7 @@ Para refrescar la foto, volver a correrlo y commitear el JSON resultante.
 import argparse
 import json
 import sys
-from datetime import date
+from fechas import hoy_mexico
 from pathlib import Path
 
 REPO_DIR = Path(__file__).resolve().parent.parent
@@ -71,7 +71,7 @@ def build_snapshot(snapshot_date: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--date", default=date.today().isoformat())
+    parser.add_argument("--date", default=hoy_mexico().isoformat())
     args = parser.parse_args()
     snapshot, skipped, missing_date = build_snapshot(args.date)
     SNAPSHOT_PATH.write_text(
