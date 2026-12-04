@@ -3765,7 +3765,7 @@ def poder_adquisitivo_context(
         elif net_result.get("net") is not None:
             neto_text = f"{format_currency(net_result['net'])} USD"
             neto_mxn_text = (
-                f"MX{format_currency(net_mxn[0])}"
+                f"MX{format_currency(round(net_mxn[0]))}"
                 if net_mxn
                 else "—"
             )
@@ -3775,7 +3775,8 @@ def poder_adquisitivo_context(
                 f"{format_currency(net_result['net_max'])} USD"
             )
             neto_mxn_text = (
-                f"MX{format_currency(net_mxn[0])}–MX{format_currency(net_mxn[1])}"
+                f"MX{format_currency(round(net_mxn[0]))}–"
+                f"MX{format_currency(round(net_mxn[1]))}"
                 if net_mxn
                 else "—"
             )
@@ -3809,7 +3810,7 @@ def poder_adquisitivo_context(
         elif net_result.get("net") is not None:
             neto_text = f"{format_currency(net_result['net'])} USD"
             neto_mxn_text = (
-                f"MX{format_currency(net_mxn[0])}"
+                f"MX{format_currency(round(net_mxn[0]))}"
                 if net_mxn
                 else "—"
             )
@@ -3819,7 +3820,8 @@ def poder_adquisitivo_context(
                 f"{format_currency(net_result['net_max'])} USD"
             )
             neto_mxn_text = (
-                f"MX{format_currency(net_mxn[0])}–MX{format_currency(net_mxn[1])}"
+                f"MX{format_currency(round(net_mxn[0]))}–"
+                f"MX{format_currency(round(net_mxn[1]))}"
                 if net_mxn
                 else "—"
             )
