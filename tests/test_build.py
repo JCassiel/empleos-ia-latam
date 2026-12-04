@@ -1010,7 +1010,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 202  # 200 anteriores + mapa de compatibilidad ES + EN (Top 8)
+    assert len(html_files) == 204  # 202 anteriores + simulador ES + EN (Top 9)
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1051,7 +1051,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 197  # 202 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…» y las 2 de compatibilidad sí entran
+    assert sitemap.count("<url>") == 199  # 204 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad y las 2 del simulador sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1704,7 +1704,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 202
+    assert len(list(out.rglob("*.html"))) == 204
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -2139,6 +2139,59 @@ def test_compat_score_puro():
     ]
 
 
+def test_simulador_contar_palabras():
+    # Top 9, 3 dic 2026: el conteo que muestra la página (brevedad <100).
+    assert B.simulador_contar_palabras(B.SIMULADOR_TEXTO["es"]) == 61
+    assert B.simulador_contar_palabras(B.SIMULADOR_TEXTO["en"]) == 57
+    for lang in ("es", "en"):
+        buena, mala = B.SIMULADOR_RESPUESTAS[lang]
+        assert B.simulador_contar_palabras(buena["texto"]) < 100
+        assert B.simulador_contar_palabras(mala["texto"]) < 100
+    assert B.simulador_contar_palabras(B.SIMULADOR_RESPUESTAS["es"][0]["texto"]) == 53
+    assert B.simulador_contar_palabras(B.SIMULADOR_RESPUESTAS["es"][1]["texto"]) == 41
+    assert B.simulador_contar_palabras("") == 0
+    assert B.simulador_contar_palabras("  dos   palabras\n") == 2
+
+
+def test_simulador_evaluar_rubrica():
+    # Top 9: mismos casos que el harness Node (tests/fixtures/simulador.js).
+    # La buena cumple los 3 criterios; la mala falla fidelidad y cobertura
+    # pero cumple brevedad: los criterios no se compensan.
+    assert B.simulador_evaluar_rubrica(
+        "respuesta-buena", {"fidelidad": True, "cobertura": True, "brevedad": True}
+    ) == {"fidelidad": True, "cobertura": True, "brevedad": True}
+    assert B.simulador_evaluar_rubrica(
+        "respuesta-mala", {"fidelidad": False, "cobertura": False, "brevedad": True}
+    ) == {"fidelidad": True, "cobertura": True, "brevedad": True}
+    assert B.simulador_evaluar_rubrica(
+        "respuesta-mala", {"fidelidad": True, "cobertura": True, "brevedad": True}
+    ) == {"fidelidad": False, "cobertura": False, "brevedad": True}
+    # Sin elegir un criterio, no coincide con lo esperado.
+    assert B.simulador_evaluar_rubrica("respuesta-buena", {}) == {
+        "fidelidad": False, "cobertura": False, "brevedad": False,
+    }
+
+
+def test_simulador_tarjetas_solo_datos_documentados():
+    # Top 9: cada tarjeta clasifica ítems reales de platforms.json; los
+    # índices existen, la fuente existe y la guía enlazada existe en ES y EN.
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    posts_es = {p.stem for p in (REPO / "data" / "posts").glob("*.md")}
+    posts_en = {p.stem for p in (REPO / "data" / "posts_en").glob("*.md")}
+    assert len(B.SIMULADOR_TARJETAS) == 8
+    for platform_id, fuente, proceso_idx, evalua_idx, consejos_idx, guia in B.SIMULADOR_TARJETAS:
+        platform = platforms[platform_id]
+        items = platform.get(fuente) or []
+        items_en = platform.get(f"{fuente}_en") or []
+        assert items, f"{platform_id} sin {fuente}"
+        assert len(items_en) == len(items), f"{platform_id}: {fuente}_en incompleto"
+        for idx in list(proceso_idx or []) + list(evalua_idx) + list(consejos_idx):
+            assert 0 <= idx < len(items), f"{platform_id}: índice {idx} fuera de {fuente}"
+        slug = guia or platform.get("test_prep_guide")
+        assert slug in posts_es, f"guía ES inexistente: {slug}"
+        assert slug in posts_en, f"guía EN inexistente: {slug}"
+
+
 def test_mapa_compatibilidad_paginas(tmp_path):
     # Top 8, 3 dic 2026: /compatibilidad/ y /en/compatibility/ con las 3
     # preguntas, los 13 roles abiertos y el semáforo de cada uno.
@@ -2201,6 +2254,91 @@ def test_mapa_compatibilidad_nodo(tmp_path):
     )
     assert run.returncode == 0, run.stdout + run.stderr
     assert "Compatibilidad OK" in run.stdout
+
+
+def test_simulador_paginas(tmp_path):
+    # Top 9, 3 dic 2026: /simulador/ y /en/simulator/ con las 3 secciones,
+    # el disclaimer, las 8 tarjetas y los cruces (menú, pie, Academia,
+    # calculadora).
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "simulador" / "index.html").read_text(encoding="utf-8")
+    en_page = (out / "en" / "simulator" / "index.html").read_text(encoding="utf-8")
+    for body in (page, en_page):
+        # Las 3 secciones + disclaimer + marca de ejemplo de práctica.
+        assert 'id="titulo-rubrica"' in body
+        assert 'id="titulo-golden"' in body
+        assert 'id="titulo-entrevista"' in body
+        assert "Practicar no garantiza que te seleccionen" in body or "does not guarantee you will be selected" in body
+        assert body.count('<span class="sim-badge">Ejemplo de práctica</span>') == 3 or body.count('<span class="sim-badge">Practice example</span>') == 3
+        assert "NO es el examen real" in body or "NOT the real test" in body
+        # Ejercicio A: texto, rúbrica, 2 respuestas con conteo y botones.
+        assert 'id="simulador-rubrica"' in body
+        assert body.count('class="sim-respuesta"') == 2
+        assert body.count('data-criterio="fidelidad"') == 2
+        assert body.count('data-criterio="cobertura"') == 2
+        assert body.count('data-criterio="brevedad"') == 2
+        assert "53 palabras" in body or "49 words" in body
+        assert "41 palabras" in body or "41 words" in body
+        # Ejercicio B: textarea + 5 puntos + ejemplo mala vs. buena.
+        assert 'id="simulador-golden-texto"' in body
+        assert body.count('class="sim-check"') == 5
+        assert "Primero anota todo lo que ganas" in body or "First write down everything you earn" in body
+        assert "Hacer un presupuesto es muy importante" in body or "Making a budget is very important" in body
+        # Sección C: 8 tarjetas, una por plataforma documentada.
+        assert body.count('class="sim-card"') == 8
+        for platform_id in ("mercor", "alignerr", "micro1", "terac", "anyoneai", "outlier", "dataannotation", "remoexperts"):
+            assert f'data-platform="{platform_id}"' in body
+        # Aviso honesto de proceso no documentado, sin inventar escenario.
+        assert "Proceso no documentado" in body or "Undocumented process" in body
+        assert "TELUS" in body and "Handshake" in body
+        # Sin promesas de contratación ni probabilidades inventadas.
+        assert "probabilidad" not in body.lower()
+        assert "garantizado" not in body.lower() or "no garantizado" in body.lower()
+        assert "seguro que te contratan" not in body.lower()
+        assert "te seleccionen" in body.lower() or "you will be selected" in body.lower()
+    # Guías enlazadas: las 8, en su idioma.
+    for slug in ("como-postular-a-mercor-desde-mexico", "como-es-la-entrevista-de-alignerr",
+                 "como-es-la-entrevista-de-micro1-con-zara", "guia-terac-anotacion-finanzas",
+                 "guia-anyoneai-finanzas-contabilidad",
+                 "comparativa-roles-sencillos-outlier-dataannotation-telus",
+                 "guia-dataannotation-starter-assessment", "guia-remoexperts-examen-entrada"):
+        assert f"/guias/{slug}/" in page
+        assert f"/en/guides/{slug}/" in en_page
+    # Sitemap, hreflang, menú, pie y cruces desde Academia y calculadora.
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://trabajaia.com/simulador/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/simulator/</loc>" in sitemap
+    assert 'hreflang="en" href="https://trabajaia.com/en/simulator/"' in page
+    assert 'hreflang="es" href="https://trabajaia.com/simulador/"' in en_page
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="/simulador/"' in home
+    assert 'href="/en/simulator/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    academia = (out / "academia" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/simulador/"' in academia
+    assert 'href="/simulador/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/en/simulator/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+
+
+def test_simulador_nodo(tmp_path):
+    # La lógica pura real del build (window.__trabajaiaSimulador) con
+    # los mismos casos que test_simulador_evaluar_rubrica.
+    import shutil
+    import subprocess
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("node no disponible en esta VM")
+    out = tmp_path / "site"
+    B.build_site(out)
+    harness = Path(__file__).resolve().parent / "fixtures" / "simulador.js"
+    assert harness.is_file()
+    run = subprocess.run(
+        [node, str(harness), str(out / "main.js")],
+        capture_output=True, text=True, timeout=60,
+    )
+    assert run.returncode == 0, run.stdout + run.stderr
+    assert "Simulador OK" in run.stdout
 
 
 def test_badge_filtros_contraste():
