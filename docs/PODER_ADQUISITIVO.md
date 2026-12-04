@@ -47,13 +47,26 @@ El visitante elige un rol (13 con paga por hora) y unas horas por semana
 
 ## Rol por defecto
 
-El de mayor tope de paga entre los roles cuyo medio permite estimar el
-neto; desempate por el piso de la paga y luego por id (determinista).
-Hoy: Market Research Expert – Insights AI Trainer (Mercor, $120/hora
-plano, Stripe) → $10,392 USD/mes ≈ MX$203,388, con lo que los 173
-productos alcanzan en un mes. El visitante cambia de rol y el JS
-recalcula en vivo con las mismas constantes (`main.js`:
-`initPoderAdquisitivo`, `window.__trabajaiaPoderAdquisitivo`).
+El rol mediano entre los roles con medio de cobro documentado que
+permite estimar el neto; la mediana se calcula sobre los topes de paga
+y, si ningún rol coincide con ella (n par), se elige el tope más
+cercano, con desempate por mayor piso de paga y luego menor id
+(determinista). Hoy (8 candidatos, topes 10, 35, 40, 40, 80, 110, 120,
+120): mediana 60; empatan a distancia 20 el de $40/hora y el de
+$80/hora; gana Data Analysis Expert – Evaluator (Mercor, $80/hora
+plano, Stripe) por mayor piso → $6,928 USD/mes ≈ MX$135,592.
+
+OJO: ese neto sigue por encima del producto más caro del snapshot
+(MX$26,999), así que con el rol mediano los 173 productos siguen
+cabiendo en un mes; el gradiente (qué cuesta 2, 3 o más meses) aparece
+al bajar de rol o de horas. Ni siquiera el rol más bajo con neto
+documentado (Outlier, $10/hora, ≈ MX$16,949/mes) lo parte más que en
+3 productos: el snapshot entero vive por debajo de MX$27,000. Si se
+quiere que la primera impresión ya enseñe el gradiente, habría que
+cambiar el valor inicial de horas o el criterio del rol por defecto,
+no solo la mediana. El visitante cambia de rol y el JS recalcula en
+vivo con las mismas constantes (`main.js`: `initPoderAdquisitivo`,
+`window.__trabajaiaPoderAdquisitivo`).
 
 ## Precios de Gangaka: foto fechada, nunca precio actual
 
