@@ -1,0 +1,47 @@
+<!-- src/templates/en/saturation.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Platform saturation and project pace index</h1>
+    <p class="page-subtitle">How many open roles each platform has published on TrabajaIA, how many are new in the last 30 days, and when the most recent one was published. Only what is published here: nothing more.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-que-mide">
+  <div class="container">
+    <h2 id="titulo-que-mide" class="section-title">What this index measures (and what it does not)</h2>
+    <p><strong>This index measures only the roles published on TrabajaIA.</strong> It does not measure each platform's total project volume, how many people apply, or whether you will be hired: we do not have that data and we do not invent it.</p>
+    <p>The observation window is short: TrabajaIA has tracked vacancies since {{ ventana_inicio }} ({{ ventana_dias }} days through {{ ventana_fin }}). The pace of the last 30 days is what has been seen in that window, not a stable rate and not a prediction of what each platform will publish.</p>
+    <p>A platform with few roles published here may have many projects outside TrabajaIA, and one with many roles may be slow to reply. Use the index to see where there is recent movement, not as a promise of hiring or pay: each role's pay is the one published on its page.</p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-tabla">
+  <div class="container">
+    <h2 id="titulo-tabla" class="section-title">Roles published per platform</h2>
+    <p class="section-meta">{{ total_roles }} open roles across {{ plataformas_con_roles }} of {{ plataformas_total }} platforms · window from {{ ventana_inicio }} to {{ ventana_fin }} ({{ ventana_dias }} days).</p>
+    <div class="table-scroll">
+      <table class="calc-table">
+        <thead><tr>
+          <th>Platform</th>
+          <th>Open roles</th>
+          <th>New (last 30 days)</th>
+          <th>Most recent role</th>
+          <th>Days since the newest role</th>
+        </tr></thead>
+        <tbody>
+{{{ filas_html }}}
+        </tbody>
+      </table>
+    </div>
+    <p class="calc-note">Each platform name links to its profile; the open-role count links to that platform's roles. Platforms with no roles published say “No roles published”: we do not estimate their pace.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-como-se-calcula">
+  <div class="container">
+    <h2 id="titulo-como-se-calcula" class="section-title">How it is calculated</h2>
+    <p><strong>Open roles:</strong> roles with open status in <code>roles.json</code>, eligible from Mexico and from active platforms. <strong>New (last 30 days):</strong> roles whose <code>first_seen</code> — the first date TrabajaIA saw the role — falls within the last 30 days. <strong>Most recent role:</strong> that platform's newest <code>first_seen</code>; <strong>days since the newest role</strong> are counted from today to that date.</p>
+    <p><strong>Order:</strong> by open roles, highest first; on a tie, the most recent role decides; platforms with no roles go last, by name.</p>
+    <p>Data updates with each daily vacancy check. If a role closes, it stops counting as open. <a href="/en/jobs/">See all open roles →</a> · <a href="/en/platforms/">See all platforms →</a></p>
+  </div>
+</section>

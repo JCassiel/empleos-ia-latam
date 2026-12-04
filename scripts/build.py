@@ -2990,6 +2990,127 @@ def simulador_tarjetas_html(
     return "\n".join(tarjetas)
 
 
+# --- Índice de Saturación y Ritmo de Proyectos por plataforma ---
+# Auditoría Gemini, idea 8 de «la siguiente ola» (TrabajaIA): por
+# plataforma, cuántos roles abiertos hay publicados en TrabajaIA, cuántos
+# son nuevos en los últimos 30 días (first_seen) y cuándo se vio el rol
+# más reciente. El índice mide SOLO lo publicado en TrabajaIA: no es el
+# volumen total de proyectos de la plataforma, ni una probabilidad de
+# contratación, ni una tasa estable (la ventana de observación es corta:
+# el rastreo empezó el 25 nov 2026). Plataformas sin roles publicados se
+# muestran como «Sin roles publicados», sin estimar nada.
+SATURACION_VENTANA_DIAS = 30
+
+
+def saturacion_por_plataforma(
+    platforms: list[dict[str, Any]], open_roles: list[dict[str, Any]], today: date | None = None
+) -> list[dict[str, Any]]:
+    """Filas del índice de saturación, una por plataforma.
+
+    Cada fila: platform, roles_abiertos, nuevos_30d (first_seen dentro de
+    los últimos SATURACION_VENTANA_DIAS días), ultimo_rol (first_seen más
+    reciente o None) y dias_desde_ultimo (o None). Orden: roles abiertos
+    desc, desempate por rol más reciente, luego nombre. Solo roles con
+    status «open» (open_roles ya los filtra: abiertos + elegibles desde
+    México + plataforma activa).
+    """
+    ref = today or date.today()
+    corte = ref - timedelta(days=SATURACION_VENTANA_DIAS)
+    por_plataforma: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for role in open_roles:
+        por_plataforma[role["platform_id"]].append(role)
+    filas: list[dict[str, Any]] = []
+    for platform in platforms:
+        roles = por_plataforma.get(platform["id"], [])
+        if roles:
+            ultimo = max(r["first_seen"] for r in roles)
+            filas.append(
+                {
+                    "platform": platform,
+                    "roles_abiertos": len(roles),
+                    "nuevos_30d": sum(
+                        1 for r in roles if r["first_seen"] >= corte.isoformat()
+                    ),
+                    "ultimo_rol": ultimo,
+                    "dias_desde_ultimo": (ref - date.fromisoformat(ultimo)).days,
+                }
+            )
+        else:
+            filas.append(
+                {
+                    "platform": platform,
+                    "roles_abiertos": 0,
+                    "nuevos_30d": 0,
+                    "ultimo_rol": None,
+                    "dias_desde_ultimo": None,
+                }
+            )
+    # Orden estable en tres pasadas: nombre, rol más reciente desc
+    # (sin roles al final), roles abiertos desc.
+    filas.sort(key=lambda f: f["platform"]["name"].casefold())
+    filas.sort(key=lambda f: f["ultimo_rol"] or "", reverse=True)
+    filas.sort(key=lambda f: f["roles_abiertos"], reverse=True)
+    return filas
+
+
+def saturacion_dias_label(dias: int | None, lang: str = "es") -> str:
+    """«Hace N días» / «Hoy» para los días desde el último rol nuevo."""
+    if dias is None:
+        return "—"
+    if dias <= 0:
+        return "Hoy" if lang == "es" else "Today"
+    if dias == 1:
+        return "Hace 1 día" if lang == "es" else "1 day ago"
+    return f"Hace {dias} días" if lang == "es" else f"{dias} days ago"
+
+
+def saturacion_filas_html(filas: list[dict[str, Any]], lang: str = "es") -> str:
+    """Filas <tr> de la tabla del índice, una por plataforma.
+
+    La plataforma enlaza a su ficha; el número de roles abiertos enlaza
+    a /empleos/ (o /en/jobs/) filtrado por esa plataforma. Sin roles, la
+    fecha del rol más reciente dice «Sin roles publicados» en vez de
+    estimar: no se inventa ritmo donde no hay datos.
+    """
+    rows = []
+    for fila in filas:
+        platform = fila["platform"]
+        pid = platform["id"]
+        if lang == "en":
+            ficha_url = f"/en/platforms/{pid}"
+            roles_url = f"/en/jobs/?platform={pid}"
+            ultimo = (
+                format_date_en(fila["ultimo_rol"])
+                if fila["ultimo_rol"]
+                else "No roles published"
+            )
+        else:
+            ficha_url = f"/plataformas/{pid}"
+            roles_url = f"/empleos/?platform={pid}"
+            ultimo = (
+                format_date_es(fila["ultimo_rol"])
+                if fila["ultimo_rol"]
+                else "Sin roles publicados"
+            )
+        n_roles = fila["roles_abiertos"]
+        if n_roles > 0:
+            roles_cell = (
+                f'<a href="{html.escape(roles_url, quote=True)}">{n_roles}</a>'
+            )
+        else:
+            roles_cell = "0"
+        rows.append(
+            f'<tr data-platform="{html.escape(pid, quote=True)}">'
+            f'<td><a href="{html.escape(ficha_url, quote=True)}">{html.escape(platform["name"])}</a></td>'
+            f"<td>{roles_cell}</td>"
+            f"<td>{fila['nuevos_30d']}</td>"
+            f"<td>{html.escape(ultimo)}</td>"
+            f"<td>{html.escape(saturacion_dias_label(fila['dias_desde_ultimo'], lang))}</td>"
+            "</tr>"
+        )
+    return "\n".join(rows)
+
+
 # --- Calculadora de ingreso neto real (auditoría Gemini Top 2) ---
 # Comisiones documentadas en la guía de pagos
 # (data/posts/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.md):
@@ -4278,6 +4399,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_compat_tpl = load_template(TEMPLATES_DIR / "en" / "compatibilidad.html")
     simulador_tpl = load_template(TEMPLATES_DIR / "simulador.html")
     en_simulador_tpl = load_template(TEMPLATES_DIR / "en" / "simulator.html")
+    saturacion_tpl = load_template(TEMPLATES_DIR / "saturacion.html")
+    en_saturacion_tpl = load_template(TEMPLATES_DIR / "en" / "saturation.html")
 
     not_found_tpl = load_template(TEMPLATES_DIR / "404.html")
     glosario_tpl = load_template(TEMPLATES_DIR / "glosario.html")
@@ -4317,7 +4440,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
             ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
             ("/academia/", "Academia"), ("/compatibilidad/", "Compatibilidad"),
-            ("/simulador/", "Simulador"),
+            ("/simulador/", "Simulador"), ("/saturacion/", "Saturación"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
         ]
     )
@@ -4327,6 +4450,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
             ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
+            ("/en/saturation/", "Saturation"),
             ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
         ]
     )
@@ -4442,6 +4566,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_simulador_label": "Simulator" if lang == "en" else "Simulador",
                 "nav_simulador_class": "nav-link is-active" if active_nav == "simulador" else "nav-link",
                 "simulador_current": ' aria-current="page"' if canonical_path in ("/simulador/", "/en/simulator/") else "",
+                # Índice de Saturación (auditoría Gemini, idea 8 de «la
+                # siguiente ola»): mismo sitio en el menú que el Simulador.
+                "nav_saturacion_href": "/en/saturation/" if lang == "en" else "/saturacion/",
+                "nav_saturacion_label": "Saturation" if lang == "en" else "Saturación",
+                "nav_saturacion_class": "nav-link is-active" if active_nav == "saturacion" else "nav-link",
+                "saturacion_current": ' aria-current="page"' if canonical_path in ("/saturacion/", "/en/saturation/") else "",
             },
         )
         return render_template(
@@ -5649,6 +5779,51 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/simulador/")
 
+    # 7d. Índice de Saturación y Ritmo de Proyectos por plataforma
+    # (/saturacion/index.html). Auditoría Gemini, idea 8 de «la siguiente
+    # ola»: por plataforma, roles abiertos publicados en TrabajaIA, nuevos
+    # en los últimos 30 días (first_seen) y fecha del rol más reciente.
+    # Mide SOLO lo publicado aquí, no el volumen total de proyectos de la
+    # plataforma; la ventana de observación es corta (desde el first_seen
+    # más antiguo real) y el ritmo de 30 días no es una tasa estable.
+    # Sin JS: tabla estática renderizada en el build.
+    saturacion_filas = saturacion_por_plataforma(sorted_platforms, open_roles)
+    ventana_inicio_iso = (
+        min(r["first_seen"] for r in open_roles)
+        if open_roles
+        else date.today().isoformat()
+    )
+    saturacion_hoy = date.today()
+    ventana_dias = (saturacion_hoy - date.fromisoformat(ventana_inicio_iso)).days + 1
+    saturacion_content = render_template(
+        saturacion_tpl,
+        {
+            "total_roles": str(len(open_roles)),
+            "plataformas_con_roles": str(
+                sum(1 for f in saturacion_filas if f["roles_abiertos"] > 0)
+            ),
+            "plataformas_total": str(len(saturacion_filas)),
+            "ventana_inicio": format_date_es(ventana_inicio_iso),
+            "ventana_fin": format_date_es(saturacion_hoy.isoformat()),
+            "ventana_dias": str(ventana_dias),
+            "filas_html": saturacion_filas_html(saturacion_filas, "es"),
+        },
+    )
+    pages["saturacion/index.html"] = render_page(
+        page_title=f"Índice de saturación y ritmo de proyectos por plataforma — {site['site_name']}",
+        meta_description=(
+            "Por plataforma: roles abiertos publicados en TrabajaIA, "
+            "cuántos son nuevos en los últimos 30 días y cuándo se publicó "
+            "el más reciente."
+        ),
+        canonical_path="/saturacion/",
+        content_html=saturacion_content,
+        active_nav="saturacion",
+        hreflang=hreflang_html("/saturacion/", "/en/saturation/", site["domain"]),
+        lang_switch_url="/en/saturation/",
+    )
+    sitemap_paths.append("/saturacion/")
+
     # 8. Glosario de términos (/glosario/index.html): una sola página larga,
     # ordenada alfabéticamente, con buscador en vivo (main.js: initGlossary).
     glossary_sorted = sorted(glossary, key=lambda t: t["term"].casefold())
@@ -6247,6 +6422,38 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/simulador/",
     )
     sitemap_paths.append("/en/simulator/")
+
+    # 9f4. Índice de Saturación y Ritmo en inglés (/en/saturation/).
+    # Mismo índice que /saturacion/ (mismo dataset: open_roles), traducido.
+    en_saturacion_content = render_template(
+        en_saturacion_tpl,
+        {
+            "total_roles": str(len(open_roles)),
+            "plataformas_con_roles": str(
+                sum(1 for f in saturacion_filas if f["roles_abiertos"] > 0)
+            ),
+            "plataformas_total": str(len(saturacion_filas)),
+            "ventana_inicio": format_date_en(ventana_inicio_iso),
+            "ventana_fin": format_date_en(saturacion_hoy.isoformat()),
+            "ventana_dias": str(ventana_dias),
+            "filas_html": saturacion_filas_html(saturacion_filas, "en"),
+        },
+    )
+    pages["en/saturation/index.html"] = render_page(
+        page_title=f"Platform saturation and project pace index — {site['site_name']}",
+        meta_description=(
+            "Per platform: open roles published on TrabajaIA, how many are "
+            "new in the last 30 days, and when the most recent one was "
+            "published."
+        ),
+        canonical_path="/en/saturation/",
+        content_html=en_saturacion_content,
+        active_nav="saturacion",
+        lang="en",
+        hreflang=hreflang_html("/saturacion/", "/en/saturation/", site["domain"]),
+        lang_switch_url="/saturacion/",
+    )
+    sitemap_paths.append("/en/saturation/")
 
     # 9g. Glosario en inglés (/en/glossary/): solo términos con _en;
     # con guías relacionadas en /en/guides/ (Fase 2).

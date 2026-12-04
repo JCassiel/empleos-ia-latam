@@ -1,0 +1,47 @@
+<!-- src/templates/saturacion.html -->
+<section class="page-header">
+  <div class="container">
+    <h1 class="page-title">Índice de saturación y ritmo de proyectos por plataforma</h1>
+    <p class="page-subtitle">Cuántos roles abiertos tiene publicada cada plataforma en TrabajaIA, cuántos son nuevos en los últimos 30 días y cuándo se publicó el más reciente. Solo lo que está publicado aquí: nada más.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-que-mide">
+  <div class="container">
+    <h2 id="titulo-que-mide" class="section-title">Qué mide este índice (y qué no mide)</h2>
+    <p><strong>Este índice mide solo los roles publicados en TrabajaIA.</strong> No mide el volumen total de proyectos de cada plataforma, ni cuánta gente se postula, ni si te van a contratar: esos datos no los tenemos y no los inventamos.</p>
+    <p>La ventana de observación es corta: TrabajaIA rastrea vacantes desde el {{ ventana_inicio }} ({{ ventana_dias }} días hasta el {{ ventana_fin }}). El ritmo de los últimos 30 días es lo que se ha visto en esa ventana, no una tasa estable ni una predicción de lo que publicará cada plataforma.</p>
+    <p>Una plataforma con pocos roles publicados aquí puede tener muchos proyectos fuera de TrabajaIA, y una con muchos roles puede tardar en responder. Usa el índice para ver dónde hay movimiento reciente, no como promesa de contratación ni de paga: la paga de cada rol es la publicada en su ficha.</p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-tabla">
+  <div class="container">
+    <h2 id="titulo-tabla" class="section-title">Roles publicados por plataforma</h2>
+    <p class="section-meta">{{ total_roles }} roles abiertos en {{ plataformas_con_roles }} de {{ plataformas_total }} plataformas · ventana del {{ ventana_inicio }} al {{ ventana_fin }} ({{ ventana_dias }} días).</p>
+    <div class="table-scroll">
+      <table class="calc-table">
+        <thead><tr>
+          <th>Plataforma</th>
+          <th>Roles abiertos</th>
+          <th>Nuevos (últimos 30 días)</th>
+          <th>Rol más reciente</th>
+          <th>Días desde el último rol nuevo</th>
+        </tr></thead>
+        <tbody>
+{{{ filas_html }}}
+        </tbody>
+      </table>
+    </div>
+    <p class="calc-note">El nombre de cada plataforma lleva a su ficha; el número de roles abiertos lleva a los roles de esa plataforma. Las plataformas sin roles publicados dicen «Sin roles publicados»: no estimamos su ritmo.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-como-se-calcula">
+  <div class="container">
+    <h2 id="titulo-como-se-calcula" class="section-title">Cómo se calcula</h2>
+    <p><strong>Roles abiertos:</strong> roles con estado abierto en <code>roles.json</code>, elegibles desde México y de plataformas activas. <strong>Nuevos (últimos 30 días):</strong> roles cuyo <code>first_seen</code> —la primera fecha en que TrabajaIA vio el rol— cae dentro de los últimos 30 días. <strong>Rol más reciente:</strong> el <code>first_seen</code> más nuevo de esa plataforma; <strong>días desde el último rol nuevo</strong> se cuentan desde hoy hasta esa fecha.</p>
+    <p><strong>Orden:</strong> por roles abiertos de mayor a menor; en empate, manda el rol más reciente; las plataformas sin roles van al final, por nombre.</p>
+    <p>Los datos se actualizan con cada revisión diaria de vacantes. Si un rol se cierra, deja de contar como abierto. <a href="/empleos/">Ver todos los roles abiertos →</a> · <a href="/plataformas/">Ver todas las plataformas →</a></p>
+  </div>
+</section>
