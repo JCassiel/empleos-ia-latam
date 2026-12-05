@@ -1066,7 +1066,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 225  # 210 anteriores + 6 fichas ES/EN de los 3 roles nuevos (5 dic 2026) + /como-verificamos/ + /es-legitima/ + 3 comparativas + 2 alternativas + 2 índices de sección
+    assert len(html_files) == 229  # 210 anteriores + 6 fichas ES/EN de los 3 roles nuevos (5 dic 2026) + /como-verificamos/ + /es-legitima/ + /indice-ia/ + 3 landing pages + 3 comparativas + 2 alternativas + 2 índices de sección
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1104,7 +1104,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 220  # 225 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
+    assert sitemap.count("<url>") == 224  # 229 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1758,7 +1758,7 @@ def test_rss_por_area(tmp_path):
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 225
+    assert len(list(out.rglob("*.html"))) == 229
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -1961,10 +1961,16 @@ def test_mexico_profunda_que_esperar(tmp_path):
     meta = mexico.split('name="description" content="', 1)[1].split('"', 1)[0]
     assert "SAT/RESICO" in meta
     assert len(meta) <= 160
-    # Los demás países no llevan contenido extra.
+    # Colombia SÍ lleva contenido extra desde el 5 dic 2026 (ítem 6):
+    # "Qué esperar trabajando desde Colombia", sin cifras de paga
+    # (la ausencia de "$" se verifica a nivel de archivo en
+    # test_mexico_profunda_sin_cifras_de_paga).
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
-    assert "Qué esperar" not in colombia
-    assert "asesoría fiscal" not in colombia
+    assert "Qué esperar trabajando desde Colombia" in colombia
+    # Meta descripción genérica para Colombia (SAT/RESICO es solo México).
+    colombia_meta = colombia.split('name="description" content="', 1)[1].split('"', 1)[0]
+    assert "SAT/RESICO" not in colombia_meta
+    assert len(colombia_meta) <= 160
 
 
 def test_mexico_profunda_sin_cifras_de_paga(tmp_path):
@@ -1972,7 +1978,9 @@ def test_mexico_profunda_sin_cifras_de_paga(tmp_path):
     salen solo de roles.json/platforms.json."""
     extra = (B.DATA_DIR / "countries" / "mexico.md").read_text(encoding="utf-8")
     assert "$" not in extra
-    assert B.load_country_extra("colombia") == ""
+    colombia_extra = (B.DATA_DIR / "countries" / "colombia.md").read_text(encoding="utf-8")
+    assert "$" not in colombia_extra
+    assert "Qué esperar trabajando desde Colombia" in B.load_country_extra("colombia")
     assert "Qué esperar" in B.load_country_extra("mexico")
 
 
