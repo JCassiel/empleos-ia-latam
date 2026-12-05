@@ -1,0 +1,21 @@
+<!-- src/templates/indice-ia.html — Índice de Pagas IA LATAM (ítem 5,
+     5 dic 2026). El cuerpo es dinámico (se genera desde roles.json en
+     build.py: medianas por plataforma, desglose de roles, medianas por
+     idioma/área, descargas CC BY 4.0 y metodología). Sin versión /en/
+     por ahora (mismo precedente que /como-verificamos/ y /es-legitima/). -->
+{{{ jsonld_html }}}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Índice de Pagas</span>
+    </nav>
+
+    <h1 class="post-title">Índice de Pagas IA LATAM</h1>
+    <p class="post-meta">Actualizado: <time datetime="{{ fecha_actualizacion }}">{{ fecha_actualizacion }}</time> · Datos abiertos bajo licencia CC BY 4.0</p>
+  </header>
+  <div class="post-content">
+    {{{ contenido_html }}}
+  </div>
+</article>
