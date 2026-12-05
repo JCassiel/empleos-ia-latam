@@ -48,23 +48,23 @@ Ojo: la elegibilidad desde México de DataAnnotation y Begun aún no está confi
 Mira dos roles reales de Mercor, abiertos ahora mismo:
 
 - **Market Research Expert – Insights: $120/hora.** Dificultad alta. Es el mejor pagado de la lista, pero de los más exigentes, y no publica cuántas horas da por semana.
-- **Generalist for Queries Testing Vision: $35/hora.** Dificultad sencilla, 40 horas por semana: $6,062 USD al mes (35 × 40 × 4.33). Menos por hora, pero estable.
+- **Generalist for Queries Testing Vision: $35/hora.** Dificultad sencilla, 40 horas por semana publicadas: si trabajara las 40 horas, serían $6,062 USD al mes (35 × 40 × 4.33), pero las horas no están garantizadas. Menos por hora, pero más horas publicadas.
 
-Y el punto medio: el **Rubrics Expert – Generalist** paga $85–110/hora, 25 horas por semana, hasta $11,908 USD al mes (110 × 25 × 4.33). Pero es dificultad alta y el listón para entrar es alto.
+Y el punto medio: el **Rubrics Expert – Generalist** paga $85–110/hora, 25 horas por semana publicadas: a 25 horas, el tope daría hasta $11,908 USD al mes (110 × 25 × 4.33), sin garantía de horas. Pero es dificultad alta y el listón para entrar es alto.
 
-La lección: la paga por hora no lo es todo. Un rol de $120/hora con pocas horas puede dejarte menos al mes que uno de $35/hora con 40 horas estables. Y los proyectos se acaban: un día el proyecto cierra y vuelves a postularte. Eso me ha pasado. No apuestes todo a un solo rol.
+La lección: la paga por hora no lo es todo. Un rol de $120/hora con pocas horas puede dejarte menos al mes que uno de $35/hora con 40 horas, si esas horas se cumplen. Y los proyectos se acaban: un día el proyecto cierra y vuelves a postularte. Eso me ha pasado. No apuestes todo a un solo rol.
 
 ## La cuenta que tienes que hacer
 
-El potencial mensual es **tope de paga × horas por semana × 4.33**, y solo cuando las horas son conocidas. La mayoría de los roles no publica cuántas horas da: no multipliques el tope por 40 horas a ciegas.
+El potencial mensual es **tope de paga × horas por semana × 4.33**, y solo como escenario: las horas no están garantizadas y el resultado siempre es un estimado, nunca un sueldo. Haz tus cuentas en la [calculadora](/calculadora/) y lee [cómo verificamos cada vacante](/como-verificamos/).
 
-Tres ejemplos reales, con horas conocidas:
+Tres ejemplos con las horas publicadas por cada plataforma (escenarios, no ingresos garantizados):
 
-- Rubrics Expert – Generalist (Mercor): $110 × 25 h = **hasta $11,908 USD/mes**.
-- Generalist for Queries Testing Vision (Mercor): $35 × 40 h = **$6,062 USD/mes**.
-- Financial Analysis & Accounting Expert (AnyoneAI): $60 × 20 h = **hasta $5,196 USD/mes** (proyecto de 2 meses).
+- Rubrics Expert – Generalist (Mercor): $110 × 25 h = **hasta $11,908 USD/mes si se cumplen las 25 h**.
+- Generalist for Queries Testing Vision (Mercor): $35 × 40 h = **$6,062 USD/mes si se cumplen las 40 h**.
+- Financial Analysis & Accounting Expert (AnyoneAI): $60 × 20 h = **hasta $5,196 USD/mes si se cumplen las 20 h** (proyecto de 2 meses).
 
-El rol de AnyoneAI paga $60/hora, más que el de $35, pero con 20 horas por semana deja menos al mes. La hora importa, pero las horas importan más.
+El rol de AnyoneAI paga $60/hora, más que el de $35, pero a 20 horas por semana dejaría menos al mes que el de 40 horas, si esas horas se cumplen. La hora importa, pero las horas importan más.
 
 ## ¿Es confiable? Cómo no caer en estafas
 

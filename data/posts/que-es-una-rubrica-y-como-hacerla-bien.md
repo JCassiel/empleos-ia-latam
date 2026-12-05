@@ -58,4 +58,4 @@ Los roles que piden esta habilidad son el Rubrics Expert Generalist ($85–110 U
 ## Fuentes
 
 - Rubrics Expert Generalist ($85–110 USD/hora, 25 h/semana) y Rubrics Expert Technology & Software ($80–120 USD/hora): datos del sitio, `data/roles.json`.
-- Paga mensual máxima del rol Generalist (hasta $11,908 USD/mes): $110 × 25 horas × 4,33 semanas, mismo cálculo de la comparativa de pagas del sitio.
+- Escenario mensual del rol Generalist (hasta $11,908 USD/mes si se cumplen las 25 h/semana): $110 × 25 horas × 4,33 semanas, mismo cálculo de la comparativa de pagas del sitio.

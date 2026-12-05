@@ -48,23 +48,23 @@ Heads up: eligibility from Mexico for DataAnnotation and Begun is not confirmed 
 Look at two real Mercor roles, open right now:
 
 - **Market Research Expert – Insights: $120/hr.** High difficulty. It is the best paid on the list, but one of the most demanding, and it does not publish how many hours it gives per week.
-- **Generalist for Queries Testing Vision: $35/hr.** Easy difficulty, 40 hours a week: $6,062 USD a month (35 × 40 × 4.33). Less per hour, but steady.
+- **Generalist for Queries Testing Vision: $35/hr.** Easy difficulty, 40 hours a week published: if it worked the 40 hours, that would be $6,062 USD a month (35 × 40 × 4.33), but hours are not guaranteed. Less per hour, but more published hours.
 
-And the middle ground: the **Rubrics Expert – Generalist** pays $85–110/hr, 25 hours a week, up to $11,908 USD a month (110 × 25 × 4.33). But it is high difficulty and the bar to get in is high.
+And the middle ground: the **Rubrics Expert – Generalist** pays $85–110/hr, 25 hours a week published: at 25 hours, the cap would give up to $11,908 USD a month (110 × 25 × 4.33), with no guarantee of hours. But it is high difficulty and the bar to get in is high.
 
-The lesson: hourly pay is not everything. A $120/hr role with few hours can leave you with less a month than a $35/hr one with 40 steady hours. And projects end: one day the project closes and you apply again. That has happened to me. Do not bet everything on a single role.
+The lesson: hourly pay is not everything. A $120/hr role with few hours can leave you with less a month than a $35/hr one with 40 hours, if those hours happen. And projects end: one day the project closes and you apply again. That has happened to me. Do not bet everything on a single role.
 
 ## The math you have to do
 
-Monthly potential is **pay cap × hours per week × 4.33**, and only when the hours are known. Most roles do not publish how many hours they give: do not multiply the cap by 40 hours blindly.
+Monthly potential is **pay cap × hours per week × 4.33**, and only as a scenario: hours are not guaranteed and the result is always an estimate, never a salary. Do the math in the [calculator](/en/calculator/).
 
-Three real examples, with known hours:
+Three examples with the hours published by each platform (scenarios, not guaranteed income):
 
-- Rubrics Expert – Generalist (Mercor): $110 × 25 h = **up to $11,908 USD/mo**.
-- Generalist for Queries Testing Vision (Mercor): $35 × 40 h = **$6,062 USD/mo**.
-- Financial Analysis & Accounting Expert (AnyoneAI): $60 × 20 h = **up to $5,196 USD/mo** (2-month project).
+- Rubrics Expert – Generalist (Mercor): $110 × 25 h = **up to $11,908 USD/mo if the 25 h happen**.
+- Generalist for Queries Testing Vision (Mercor): $35 × 40 h = **$6,062 USD/mo if the 40 h happen**.
+- Financial Analysis & Accounting Expert (AnyoneAI): $60 × 20 h = **up to $5,196 USD/mo if the 20 h happen** (2-month project).
 
-The AnyoneAI role pays $60/hr, more than the $35 one, but with 20 hours a week it leaves less a month. The rate matters, but the hours matter more.
+The AnyoneAI role pays $60/hr, more than the $35 one, but at 20 hours a week it would leave less a month than the 40-hour one, if those hours happen. The rate matters, but the hours matter more.
 
 ## Is it trustworthy? How not to fall for scams
 
