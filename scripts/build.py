@@ -36,6 +36,8 @@ DATA_DIR = ROOT_DIR / "data"
 SCHEMAS_DIR = DATA_DIR / "schemas"
 POSTS_DIR = DATA_DIR / "posts"
 POSTS_EN_DIR = DATA_DIR / "posts_en"
+COMPARATIVAS_DIR = DATA_DIR / "comparativas"
+ALTERNATIVAS_DIR = DATA_DIR / "alternativas"
 ACADEMIA_DIR = DATA_DIR / "academia"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
@@ -240,46 +242,6 @@ def parse_pay_range(pay: str | None) -> tuple[float | None, float | None] | None
         top = hourly_numbers[0]
         return (None, top) if has_hasta else (top, top)
     return (min(hourly_numbers), max(hourly_numbers))
-
-
-# Tope de la escala de la barra de paga (v4 "La Nómina"): el máximo del
-# catálogo actual es $120/hora, así que la escala $0–$120 no se satura.
-PAY_SCALE_MAX = 120.0
-
-
-def pay_bar_html(pay_low: float | None, pay_top: float | None, lang: str = "es") -> str:
-    """Barra de paga en escala fija $0–$120/hora (v5 "El Radar").
-
-    La barra siempre llena desde $0 hasta el valor: un rol de $120/hora
-    llena toda la pista (en v4 quedaba solo un marcador en el extremo
-    derecho y se veía rota). El marcador señala la posición del valor.
-    Un rango se dibuja igual, hasta su tope. Sin paga no hay barra:
-    nunca se inventa un historial.
-    """
-    if pay_low is None or pay_top is None:
-        return ""
-    pct = max(0.0, min(100.0, pay_top / PAY_SCALE_MAX * 100.0))
-    if lang == "en":
-        if pay_low == pay_top:
-            label = f"Rate of ${pay_top:g} USD per hour"
-        else:
-            label = f"Pay range of ${pay_low:g} to ${pay_top:g} USD per hour"
-    elif pay_low == pay_top:
-        label = f"Tarifa de ${pay_top:g} USD por hora"
-    else:
-        label = f"Rango de paga de ${pay_low:g} a ${pay_top:g} USD por hora"
-    return (
-        '<div class="pay-bar" role="img" '
-        f'aria-label="{html.escape(label, quote=True)}">'
-        '<div class="pay-bar-track">'
-        f'<span class="pay-bar-fill" style="width: {pct:.2f}%"></span>'
-        f'<span class="pay-bar-marker" style="left: {pct:.2f}%"></span>'
-        "</div>"
-        '<div class="pay-bar-scale" aria-hidden="true">'
-        "<span>$0</span><span>$60</span><span>$120</span></div>"
-        "</div>"
-    )
-
 
 
 def format_currency(amount: float) -> str:
@@ -1547,6 +1509,134 @@ def load_posts(
     return posts, errors, drafts
 
 
+def load_comparison_files(
+    comp_dir: Path, platforms_by_id: dict[str, str], kind: str
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Carga y valida las páginas de comparativas o alternativas (ítem 2).
+
+    Archivos Markdown en data/comparativas/ (type: comparativa, con
+    `platforms: [a, b]`) o data/alternativas/ (type: alternativas, con
+    `target_platform`). Mismo frontmatter mínimo que los posts (slug ==
+    nombre de archivo, title, description ≤160, author, fecha válida)
+    más `faq`: 4 pares [pregunta, respuesta] para el esquema FAQ y la
+    sección visible. Devuelve (páginas ordenadas por slug, errores).
+    Un archivo inválido rompe el build, como un post inválido.
+    """
+    errors: list[str] = []
+    items: list[dict[str, Any]] = []
+    if not comp_dir.is_dir():
+        return items, errors
+    seen_slugs: set[str] = set()
+    for path in sorted(comp_dir.glob("*.md")):
+        label = f"{comp_dir.name}/{path.name}"
+        try:
+            frontmatter, body = parse_post_file(path)
+        except (OSError, ValueError) as exc:
+            errors.append(f"{label}: {exc}")
+            continue
+        file_errors: list[str] = []
+        slug = frontmatter.get("slug")
+        if not isinstance(slug, str) or not SLUG_ID_RE.fullmatch(slug):
+            file_errors.append("slug inválido o ausente")
+        elif slug != path.stem:
+            file_errors.append(f"el slug '{slug}' no coincide con el nombre del archivo")
+        elif slug in seen_slugs:
+            file_errors.append(f"slug duplicado '{slug}'")
+        else:
+            seen_slugs.add(slug)
+        for field in ("title", "description", "author"):
+            value = frontmatter.get(field)
+            if not isinstance(value, str) or not value.strip():
+                file_errors.append(f"campo '{field}' vacío o ausente")
+        description = frontmatter.get("description")
+        if isinstance(description, str) and len(description) > 160:
+            file_errors.append(
+                f"'description' tiene {len(description)} caracteres (tope 160 para la meta description)"
+            )
+        date_value = frontmatter.get("date")
+        if not isinstance(date_value, str) or not DATE_RE.fullmatch(date_value):
+            file_errors.append("fecha inválida (usa AAAA-MM-DD)")
+        else:
+            try:
+                date.fromisoformat(date_value)
+            except ValueError:
+                file_errors.append(f"fecha no existe: {date_value}")
+        if frontmatter.get("type") != kind:
+            file_errors.append(f"'type' debe ser '{kind}'")
+        if kind == "comparativa":
+            platforms = frontmatter.get("platforms")
+            if (
+                not isinstance(platforms, list)
+                or len(platforms) != 2
+                or not all(isinstance(p, str) for p in platforms)
+            ):
+                file_errors.append("'platforms' debe ser una lista de 2 plataformas")
+            elif any(p not in platforms_by_id for p in platforms):
+                file_errors.append(f"plataforma desconocida en 'platforms': {platforms!r}")
+        else:
+            target = frontmatter.get("target_platform")
+            if not isinstance(target, str) or target not in platforms_by_id:
+                file_errors.append(f"'target_platform' desconocido: {target!r}")
+        faq = frontmatter.get("faq")
+        if (
+            not isinstance(faq, list)
+            or len(faq) != 4
+            or not all(
+                isinstance(pair, list) and len(pair) == 2
+                and all(isinstance(x, str) and x.strip() for x in pair)
+                for pair in faq
+            )
+        ):
+            file_errors.append("'faq' debe ser una lista de 4 pares [pregunta, respuesta]")
+        if not body.strip():
+            file_errors.append("cuerpo vacío")
+        if "<!-- REVISAR:" in body:
+            file_errors.append("tiene punto(s) por revisar (<!-- REVISAR: -->) — resuélvelos antes de publicar")
+        if file_errors:
+            errors.extend(f"{label}: {msg}" for msg in file_errors)
+            continue
+        items.append(
+            {
+                **frontmatter,
+                "body_html": render_post_markdown(body),
+                "date_label": format_date_es(frontmatter.get("date")),
+            }
+        )
+    items.sort(key=lambda item: item["slug"])
+    return items, errors
+
+
+def build_comparison_jsonld(item: dict[str, Any], domain: str, canonical_path: str) -> str:
+    """JSON-LD Article + FAQPage de una comparativa o página de alternativas."""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": item["title"],
+        "description": item["description"],
+        "datePublished": item["date"],
+        "author": {"@type": "Person", "name": item["author"]},
+        "mainEntityOfPage": f"https://{domain}{canonical_path}",
+    }
+    faq_payload = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": question,
+                "acceptedAnswer": {"@type": "Answer", "text": answer},
+            }
+            for question, answer in item["faq"]
+        ],
+    }
+    article = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
+    faq = json.dumps(faq_payload, ensure_ascii=False).replace("</", r"<\/")
+    return (
+        f'<script type="application/ld+json">{article}</script>\n'
+        f'<script type="application/ld+json">{faq}</script>'
+    )
+
+
 def build_post_jsonld(post: dict[str, Any], domain: str, lang: str = "es") -> str:
     """JSON-LD BlogPosting de un post (mismo patrón que los roles)."""
     payload = {
@@ -1802,44 +1892,170 @@ def platform_target_url(platform: dict[str, Any]) -> str:
     return apply_url
 
 
-def role_monthly_html(pay_top: float | None, hours_per_week: Any, lang: str = "es") -> str:
-    """Línea de proyección mensual de un rol.
+def mxn_rate() -> float | None:
+    """Tasa USD→MXN del día (data/rates.json), cacheada.
 
-    La proyección siempre se calcula a unas horas concretas: las del rol
-    si las publica, 25 h/semana si no. Sin horas publicadas se marca
-    como estimado (P0-5): sin la marca, "· 25 h/semana" se lee como dato
-    del rol. El slider de horas del recibo (main.js) recalcula el valor
-    y oculta la marca al elegir horas.
+    Es la ÚNICA fuente de la tasa para los equivalentes en MXN: nunca se
+    escribe una tasa a mano en el JSON ni en el código (ítem 1, 5 dic 2026).
     """
-    hours_known = hours_per_week is not None
-    hours = hours_per_week if hours_known else 25
-    monthly = compute_monthly_potential(pay_top, hours)
-    if monthly is None:
-        return ""
-    hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+    global _MXN_RATE_CACHE, _MXN_RATE_LOADED
+    if _MXN_RATE_LOADED:
+        return _MXN_RATE_CACHE
+    _MXN_RATE_LOADED = True
+    try:
+        data = load_json(DATA_DIR / "rates.json")
+        _MXN_RATE_CACHE = float(data["rates"]["MXN"])
+    except Exception:
+        _MXN_RATE_CACHE = None
+    return _MXN_RATE_CACHE
+
+
+_MXN_RATE_CACHE: float | None = None
+_MXN_RATE_LOADED = False
+
+
+def role_pay_display(pay: str | None, lang: str = "es") -> tuple[str, str, bool, float | None, float | None]:
+    """Texto de paga por hora de una tarjeta o ficha (ítem 1, 5 dic 2026).
+
+    Rango completo si la plataforma publica mínimo y máximo, tarifa única
+    si es un solo valor, "Paga no publicada" si no hay dato. Nunca "Hasta"
+    delante de un rango o de una tarifa única, y nunca un mensual: la
+    tarifa por hora es el único dato de paga que se muestra como hecho.
+    El equivalente en MXN se calcula con la tasa del día y solo para el
+    tope; sin tasa no se muestra. Devuelve
+    (pay_display, pay_class, has_pay, pay_low, pay_top).
+    """
+    low = parse_pay_low(pay)
+    top = parse_pay_top(pay)
+    has_pay = bool(pay)
+    if has_pay and top is None:
+        # Paga publicada pero no por hora (p. ej. por tarea): se muestra
+        # el texto tal cual, sin inventar un rango por hora.
+        if lang == "en":
+            return str(pay_to_en(pay)), "role-pay role-pay--known", True, None, None
+        return str(pay), "role-pay role-pay--known", True, None, None
+    mxn_suffix = ""
+    if top is not None:
+        rate = mxn_rate()
+        if rate:
+            mxn = format_currency(int(round(top * rate)))
+            mxn_suffix = (
+                f" (up to ≈ {mxn} MXN/hr)" if lang == "en"
+                else f" (hasta ≈ {mxn} MXN/hora)"
+            )
     if lang == "en":
-        estimate_html = (
-            "" if hours_known else '<span class="monthly-estimate">estimated at </span>'
-        )
+        if not has_pay:
+            return "Pay not published", "role-pay role-pay--unknown", False, None, None
+        unit = "USD/hr"
+        if low is not None and low != top:
+            display = f"{format_currency(low)}–{format_currency(top)} {unit}"
+        else:
+            display = f"{format_currency(top)} {unit}"
+        return display + mxn_suffix, "role-pay role-pay--known", True, low, top
+    if not has_pay:
+        return "Paga no publicada", "role-pay role-pay--unknown", False, None, None
+    unit = "USD/hora"
+    if low is not None and low != top:
+        display = f"{format_currency(low)}–{format_currency(top)} {unit}"
+    else:
+        display = f"{format_currency(top)} {unit}"
+    return display + mxn_suffix, "role-pay role-pay--known", True, low, top
+
+
+def role_hours_note_html(role: dict[str, Any], lang: str = "es") -> str:
+    """Nota honesta de horas de un rol (ítem 1, 5 dic 2026).
+
+    Estándar para roles sin horas publicadas; para los roles con horas
+    publicadas se cita el dato sin convertirlo en mensual ni en garantía.
+    Sin paga publicada, la nota lo dice y pide preguntar la tarifa.
+    """
+    hours = role.get("hours_per_week")
+    if lang == "en":
+        if not role.get("pay"):
+            return (
+                '<p class="role-hours-note">The platform does not publish '
+                "the pay for this role. Ask about the pay before accepting; "
+                "hours are not guaranteed.</p>"
+            )
+        if hours is not None:
+            hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+            return (
+                f'<p class="role-hours-note">The platform lists {html.escape(hours_str)} '
+                "h/week for this role; this is not a guarantee of hours or "
+                "a fixed salary.</p>"
+            )
         return (
-            f'<p class="role-monthly">'
-            f"Up to <strong class=\"monthly-value\">{format_currency(monthly)} USD/mo</strong>"
-            f" <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/week</span>"
-            f"</p>"
+            '<p class="role-hours-note">No fixed salary: pay is per hour '
+            "worked and hours are not guaranteed.</p>"
         )
-    estimate_html = (
-        "" if hours_known else '<span class="monthly-estimate">estimado a </span>'
-    )
-    # La unidad "· N h/semana" va en un span nowrap: sin él, en las filas
-    # del libro mayor quedaba "· 25" al final de una línea y "h/semana"
-    # al inicio de la siguiente. El "·" va dentro del span para que no
-    # quede colgando al final de la línea del mensual.
+    if not role.get("pay"):
+        return (
+            '<p class="role-hours-note">La plataforma no publica la tarifa '
+            "para este rol. Pregunta la tarifa antes de aceptar; las horas "
+            "no están garantizadas.</p>"
+        )
+    if hours is not None:
+        hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+        return (
+            f'<p class="role-hours-note">La plataforma indica {html.escape(hours_str)} '
+            "h/semana para este rol; no es una garantía de horas ni de "
+            "sueldo fijo.</p>"
+        )
     return (
-        f'<p class="role-monthly">'
-        f"Hasta <strong class=\"monthly-value\">{format_currency(monthly)} USD/mes</strong>"
-        f" aprox. <span class=\"monthly-unit\">· {estimate_html}<span class=\"monthly-hours\">{html.escape(hours_str)}</span> h/semana</span>"
-        f"</p>"
+        '<p class="role-hours-note">Sin sueldo fijo: se paga solo por hora '
+        "trabajada y las horas no están garantizadas.</p>"
     )
+
+
+def role_verified_html(role: dict[str, Any], lang: str = "es") -> str:
+    """Fecha de verificación propia del rol (ítem 1, 5 dic 2026).
+
+    Cada tarjeta muestra su propia fecha (last_verified, o first_seen si
+    no hay): nunca se usa "Verificado hoy" como fecha de un rol.
+    """
+    verified = role.get("last_verified") or role.get("first_seen")
+    if not verified:
+        return ""
+    if lang == "en":
+        return (
+            f'<p class="role-verified"><time datetime="{html.escape(verified, quote=True)}">'
+            f"Verified on {html.escape(format_date_en(verified))}</time></p>"
+        )
+    return (
+        f'<p class="role-verified"><time datetime="{html.escape(verified, quote=True)}">'
+        f"Verificado el {html.escape(format_date_es(verified))}</time></p>"
+    )
+
+
+def como_verificamos_link_html(lang: str = "es") -> str:
+    """Enlace a /como-verificamos/ desde tarjetas y fichas (ítem 1)."""
+    if lang == "en":
+        return (
+            '<p class="como-verificamos-link"><a href="/como-verificamos/">'
+            "How do we verify this pay? →</a></p>"
+        )
+    return (
+        '<p class="como-verificamos-link"><a href="/como-verificamos/">'
+        "¿Cómo verificamos esta tarifa? →</a></p>"
+    )
+
+
+def platform_range_label(platform: dict[str, Any], roles: list[dict[str, Any]] | None, lang: str = "es") -> str:
+    """Rango de paga de una plataforma derivado de sus roles (ítem 1, 5 dic 2026).
+
+    Con roles verificados, el rango es el de los roles listados (mínimo de
+    los mínimos a máximo de los máximos); sin roles, se muestra el rango
+    que publica la propia plataforma, nunca como dato de un rol.
+    """
+    stats = pay_stats_from_roles(roles) if roles else None
+    if stats is not None:
+        unit = "USD/hr" if lang == "en" else "USD/hora"
+        if stats["low"] == stats["top"]:
+            return f"{format_currency(stats['low'])} {unit}"
+        return f"{format_currency(stats['low'])}–{format_currency(stats['top'])} {unit}"
+    if lang == "en":
+        return platform.get("pay_range_en") or platform.get("pay_range") or ""
+    return platform.get("pay_range") or ""
 
 
 COUNTRIES = (
@@ -2010,43 +2226,18 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
     )
 
 def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
-    pay = role.get("pay")
+    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang)
     pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
     if lang == "en" and not pay_note:
         pay_note = role.get("pay_note")
-    pay_top = parse_pay_top(pay)
-    pay_low = parse_pay_low(pay)
-    has_pay = bool(pay)
-
-    if lang == "en":
-        if has_pay and pay_top is not None:
-            pay_display = f"Up to {format_currency(pay_top)} USD/hr"
-            pay_class = "role-pay role-pay--known"
-        elif has_pay:
-            pay_display = str(pay_to_en(pay))
-            pay_class = "role-pay role-pay--known"
-        else:
-            pay_display = "Pay not published"
-            pay_class = "role-pay role-pay--unknown"
-    elif has_pay and pay_top is not None:
-        pay_display = f"Hasta {format_currency(pay_top)} USD/hora"
-        pay_class = "role-pay role-pay--known"
-    elif has_pay:
-        pay_display = str(pay)
-        pay_class = "role-pay role-pay--known"
-    else:
-        pay_display = "Paga no publicada"
-        pay_class = "role-pay role-pay--unknown"
 
     pay_note_html = ""
     if not has_pay and pay_note:
         pay_note_html = f'<p class="role-pay-note">{html.escape(pay_note)}</p>'
 
-    monthly_html = role_monthly_html(pay_top, role.get("hours_per_week"), lang)
-    monthly = compute_monthly_potential(
-        pay_top,
-        role.get("hours_per_week") if role.get("hours_per_week") is not None else 25,
-    )
+    hours_note_html = role_hours_note_html(role, lang)
+    verified_html = role_verified_html(role, lang)
+    como_verificamos_html = como_verificamos_link_html(lang)
 
     difficulty = role["difficulty"]
     difficulty_label = DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty]
@@ -2125,14 +2316,14 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "sin_experiencia": filter_data["sinExperiencia"],
             "pay_top": filter_data["payTop"],
             "first_seen": filter_data["firstSeen"],
-            "monthly_usd": str(monthly) if monthly is not None else "",
             "description": filter_data["description"],
             "pay_display": pay_display,
             "pay_class": pay_class,
-            "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
+            "hours_note_html": hours_note_html,
+            "verified_html": verified_html,
+            "como_verificamos_html": como_verificamos_html,
             "semaforo_badge_html": semaforo_badge_html(role, platform, lang),
-            "monthly_html": monthly_html,
             "difficulty": difficulty,
             "difficulty_label": difficulty_label,
             "difficulty_class": difficulty_class,
@@ -3195,24 +3386,21 @@ def compute_net(gross_usd: float, method: str, payments_per_month: float | None 
 def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: str = "es") -> str:
     """Bloque "Bruto vs neto" para la ficha de un rol (ES+EN).
 
-    Bruto mensual = tope de paga × horas (las del rol o 25 h estimadas,
-    misma convención que role_monthly_html). El neto resta solo las
-    comisiones documentadas en la guía de pagos según el medio de cobro
-    documentado de la plataforma. Sin medio documentado, no hay cifra de
-    neto: se dice "no publicado". El onboarding sin paga (Outlier) se
-    avisa aparte: no es mensual. Impuestos: solo una nota general con
-    enlace a /mexico/ (RESICO), nunca una deducción calculada.
+    Base explícita: por cada $100 USD brutos (ítem 1, 5 dic 2026). Nunca
+    un mensual inventado: el neto depende de las horas que la plataforma
+    realmente pague, así que la tabla muestra lo que descuenta cada medio
+    de cobro sobre $100 brutos, con las comisiones documentadas en la
+    guía de pagos. Sin medio documentado, no hay cifra de neto: se dice
+    "no publicado". El onboarding sin paga (Outlier) se avisa aparte.
+    Impuestos: solo una nota general con enlace a /mexico/ (RESICO),
+    nunca una deducción calculada.
     """
     pay_top = parse_pay_top(role.get("pay"))
     if pay_top is None:
         return ""
-    hours = role.get("hours_per_week")
-    hours_known = hours is not None
-    hours = hours if hours_known else 25
-    gross = compute_monthly_potential(pay_top, hours)
-    if gross is None:
-        return ""
-    hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+    # Ejemplo con base explícita ($100 brutos): la misma base que valida
+    # la guía de pagos (US$100 por PayPal en un pago dan ~US$90,65 netos).
+    gross = 100
     pay_method = platform.get("pay_method") if platform else None
     pay_method_en = platform.get("pay_method_en") if platform else None
     payments_per_month = (
@@ -3226,16 +3414,11 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
         gross_col = "Gross"
         fees_col = "Fees"
         net_col = "Net"
-        if hours_known:
-            intro = (
-                f"Gross of up to <strong>{format_currency(gross)} USD/mo</strong> "
-                f"(top pay {format_currency(pay_top)}/hr · {hours_str} h/week)."
-            )
-        else:
-            intro = (
-                f"Gross of up to <strong>{format_currency(gross)} USD/mo</strong> "
-                f"(top pay {format_currency(pay_top)}/hr · {hours_str} h/week, estimated)."
-            )
+        intro = (
+            f"For every <strong>{format_currency(gross)} USD gross</strong> "
+            f"(top pay {format_currency(pay_top)}/hr). The net depends on "
+            "the hours the platform actually pays you and on the payment method."
+        )
         method_label = {
             "stripe": "Stripe",
             "paypal": "PayPal",
@@ -3274,16 +3457,11 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
         gross_col = "Bruto"
         fees_col = "Comisiones"
         net_col = "Neto"
-        if hours_known:
-            intro = (
-                f"Bruto de hasta <strong>{format_currency(gross)} USD/mes</strong> "
-                f"(tope {format_currency(pay_top)}/hora · {hours_str} h/semana)."
-            )
-        else:
-            intro = (
-                f"Bruto de hasta <strong>{format_currency(gross)} USD/mes</strong> "
-                f"(tope {format_currency(pay_top)}/hora · {hours_str} h/semana, estimado)."
-            )
+        intro = (
+            f"Por cada <strong>{format_currency(gross)} USD brutos</strong> "
+            f"(tope {format_currency(pay_top)}/hora). El neto depende de las "
+            "horas que la plataforma realmente te pague y del medio de cobro."
+        )
         method_label = {
             "stripe": "Stripe",
             "paypal": "PayPal",
@@ -3921,29 +4099,7 @@ def render_role_detail(
     preparación para la prueba vive en su propio bloque (P1-10); aquí
     no se inventa contenido de preparación.
     """
-    pay = role.get("pay")
-    pay_top = parse_pay_top(pay)
-    pay_low = parse_pay_low(pay)
-    has_pay = bool(pay)
-    if lang == "en":
-        if has_pay and pay_top is not None:
-            pay_display = f"Up to {format_currency(pay_top)} USD/hr"
-            pay_class = "role-pay role-pay--known"
-        elif has_pay:
-            pay_display = str(pay_to_en(pay))
-            pay_class = "role-pay role-pay--known"
-        else:
-            pay_display = "Pay not published"
-            pay_class = "role-pay role-pay--unknown"
-    elif has_pay and pay_top is not None:
-        pay_display = f"Hasta {format_currency(pay_top)} USD/hora"
-        pay_class = "role-pay role-pay--known"
-    elif has_pay:
-        pay_display = str(pay)
-        pay_class = "role-pay role-pay--known"
-    else:
-        pay_display = "Paga no publicada"
-        pay_class = "role-pay role-pay--unknown"
+    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang)
 
     pay_note_html = ""
     pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
@@ -4096,11 +4252,11 @@ def render_role_detail(
             "hours_label": hours_label,
             "pay_display": pay_display,
             "pay_class": pay_class,
-            "pay_bar_html": pay_bar_html(pay_low, pay_top, lang),
             "pay_note_html": pay_note_html,
+            "hours_note_html": role_hours_note_html(role, lang),
+            "como_verificamos_html": como_verificamos_link_html(lang),
             "semaforo_html": semaforo_html(role, platform, lang),
             "neto_html": role_net_html(role, platform, lang),
-            "monthly_html": role_monthly_html(pay_top, hours, lang),
             "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
             "difficulty_class": DIFFICULTY_CLASSES[difficulty],
             "summary": role.get("summary_en") or role["summary"] if lang == "en" else role["summary"],
@@ -4397,6 +4553,7 @@ def render_platform_card(
     platform: dict[str, Any],
     role_count: int,
     lang: str = "es",
+    roles: list[dict[str, Any]] | None = None,
 ) -> str:
     mx = platform["mexico_eligible"]
     if lang == "en":
@@ -4438,7 +4595,7 @@ def render_platform_card(
             "id": platform["id"],
             "name": platform["name"],
             "logo_html": render_platform_logo(platform["id"], platform["name"], size=40, lang=lang),
-            "pay_range": platform.get("pay_range_en") or platform["pay_range"] if lang == "en" else platform["pay_range"],
+            "pay_range": platform_range_label(platform, roles, lang),
             "focus": platform.get("focus_en") or platform["focus"] if lang == "en" else platform["focus"],
             "eligibility_label": eligibility_label,
             "eligibility_class": eligibility_class,
@@ -4909,7 +5066,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/academia/", "Academia"), ("/compatibilidad/", "Compatibilidad"),
             ("/simulador/", "Simulador"), ("/saturacion/", "Saturación"),
             ("/poder-adquisitivo/", "Poder adquisitivo"),
-            ("/glosario/", "Glosario"), ("/novedades/", "Novedades"), ("/feed.xml", "RSS"),
+            ("/glosario/", "Glosario"), ("/novedades/", "Novedades"),
+            ("/como-verificamos/", "Cómo verificamos"), ("/feed.xml", "RSS"),
         ]
     )
     footer_nav_en = "\n".join(
@@ -4919,7 +5077,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
             ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
             ("/en/saturation/", "Saturation"), ("/en/purchasing-power/", "Purchasing power"),
-            ("/en/glossary/", "Glossary"), ("/feed.xml", "RSS"),
+            ("/en/glossary/", "Glossary"), ("/como-verificamos/", "How we verify"),
+            ("/feed.xml", "RSS"),
         ]
     )
     footer_disclaimer_es = (
@@ -5089,7 +5248,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     home_platforms = sorted_platforms[:6]
     home_platforms_html = "\n".join(
-        render_platform_card(platform_card_tpl, p, len(roles_by_platform.get(p["id"], [])))
+        render_platform_card(platform_card_tpl, p, len(roles_by_platform.get(p["id"], [])), roles=roles_by_platform.get(p["id"], []))
         for p in home_platforms
     )
 
@@ -5144,7 +5303,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f'      {p_logo}\n'
             f'      <div>\n'
             f'        <h3><a href="/plataformas/{html.escape(platform["id"], quote=True)}">{html.escape(platform["name"])}</a></h3>\n'
-            f'        <p class="platform-group-meta">{html.escape(platform["pay_range"])} · {p_count_label}</p>\n'
+            f'        <p class="platform-group-meta">{html.escape(platform_range_label(platform, p_roles))} · {p_count_label}</p>\n'
             f"      </div>\n"
             f"    </div>\n"
             f'    <a class="link-subtle" href="/plataformas/{html.escape(platform["id"], quote=True)}">Ver plataforma</a>\n'
@@ -5158,24 +5317,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     role_platforms = sorted({r["platform"] for r in open_roles}, key=str.casefold)
     role_types = sorted({r["type"] for r in open_roles}, key=str.casefold)
 
-    # TOTAL ESTIMADO inicial (v4 "La Nómina"): suma del mensual de todos los
-    # roles abiertos a sus horas publicadas (25 h/semana si no las publican).
-    # main.js lo recalcula cuando cambian las horas o los filtros.
-    ledger_total_usd = sum(
-        compute_monthly_potential(
-            parse_pay_top(r.get("pay")),
-            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
-        )
-        or 0
-        for r in open_roles
+    # Encabezado honesto (ítem 1, 5 dic 2026): la tarifa máxima publicada
+    # entre los roles, sin mensual inventado: no hay sueldo fijo y las
+    # horas no están garantizadas.
+    top_pay = max(
+        (parse_pay_top(r.get("pay")) or 0.0 for r in open_roles),
+        default=0.0,
     )
-    ledger_total_html = (
+    pay_header_html = (
         '<p class="ledger-total" id="ledger-total" aria-live="polite">'
-        "TOTAL ESTIMADO · "
-        f'<strong class="ledger-total-value">{format_currency(ledger_total_usd)} USD/mes</strong>'
-        '<span class="ledger-total-local"></span>'
-        ' <span class="ledger-total-note">· a <span class="ledger-total-unit"><span class="ledger-total-hours">25</span>'
-        " h/semana</span> · roles visibles</span>"
+        f"Hasta {format_currency(top_pay)} USD/hora · "
+        "La tarifa máxima publicada entre los roles. Sin sueldo fijo: "
+        "las horas no están garantizadas. "
+        '<a href="/como-verificamos/">¿Cómo verificamos esta tarifa? →</a>'
         "</p>"
     )
 
@@ -5200,7 +5354,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ]),
             "type_buttons_html": build_filter_buttons([("", "Todos")] + [(t, t) for t in role_types]),
             "grouped_roles_html": "\n".join(grouped_sections),
-            "ledger_total_html": ledger_total_html,
+            "pay_header_html": pay_header_html,
         },
     )
     pages["empleos/index.html"] = render_page(
@@ -5286,7 +5440,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     # 3. Directorio de plataformas (/plataformas/index.html).
     all_platform_cards_html = "\n".join(
-        render_platform_card(platform_card_tpl, p, len(roles_by_platform.get(p["id"], [])))
+        render_platform_card(platform_card_tpl, p, len(roles_by_platform.get(p["id"], [])), roles=roles_by_platform.get(p["id"], []))
         for p in sorted_platforms
     )
     plataformas_content = render_template(
@@ -5355,7 +5509,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "id": pid,
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56),
-                "pay_range": platform["pay_range"],
+                "pay_range": platform_range_label(platform, p_roles),
                 "focus": platform["focus"],
                 "eligibility_label": eligibility_label,
                 "eligibility_class": eligibility_class,
@@ -5449,7 +5603,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "id": pid,
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56),
-                "pay_range": platform["pay_range"],
+                "pay_range": platform_range_label(platform, p_roles),
                 "focus": platform["focus"],
                 "eligibility_label": eligibility_label,
                 "eligibility_class": eligibility_class,
@@ -6043,6 +6197,167 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             lang_switch_url=f"/guias/{post['slug']}",
         )
 
+    # 6d. Comparativas 1 vs 1 y páginas de alternativas (ítem 2, 5 dic 2026).
+    # Solo español por ahora. Las cifras de paga, medianas y roles de cada
+    # página se verificaron contra roles.json/platforms.json el 5 dic 2026
+    # (la mediana es la mediana de los puntos medios de cada rol, igual
+    # que pay_stats_from_roles). Los archivos viven en data/comparativas/
+    # y data/alternativas/ y se validan como los posts.
+    comparativas, comparativas_errors = load_comparison_files(
+        COMPARATIVAS_DIR, platforms_by_id, "comparativa"
+    )
+    alternativas, alternativas_errors = load_comparison_files(
+        ALTERNATIVAS_DIR, platforms_by_id, "alternativas"
+    )
+    # La validación general ya pasó (línea ~4985): un archivo inválido
+    # aquí rompe el build igual que un post inválido.
+    if comparativas_errors or alternativas_errors:
+        raise ValueError(
+            "Se encontraron errores en comparativas/alternativas:\n- "
+            + "\n- ".join(comparativas_errors + alternativas_errors)
+        )
+    comparativa_tpl = load_template(TEMPLATES_DIR / "comparativa.html")
+    for item in comparativas:
+        canonical_path = f"/comparativas/{item['slug']}/"
+        faq_html = "\n".join(
+            f"<dt>{html.escape(q)}</dt><dd>{html.escape(a)}</dd>"
+            for q, a in item["faq"]
+        )
+        related_html = (
+            "Ver fichas: "
+            + " y ".join(
+                f'<a href="/plataformas/{html.escape(pid, quote=True)}">'
+                f"{html.escape(platforms_by_id[pid])}</a>"
+                for pid in item["platforms"]
+            )
+            + ' · <a href="/empleos/">Ver todos los roles</a>'
+        )
+        comp_content = render_template(
+            comparativa_tpl,
+            {
+                "jsonld_html": (
+                    build_comparison_jsonld(item, site["domain"], canonical_path)
+                    + "\n"
+                    + build_breadcrumb_jsonld(
+                        [
+                            ("Inicio", "/"),
+                            ("Comparativas", "/comparativas/"),
+                            (item["title"], canonical_path),
+                        ],
+                        site["domain"],
+                    )
+                ),
+                "section_url": "/comparativas/",
+                "section_label": "Comparativas",
+                "title": item["title"],
+                "author": item["author"],
+                "date_iso": item["date"],
+                "date_label": item["date_label"],
+                "body_html": item["body_html"],
+                "faq_html": faq_html,
+                "related_html": related_html,
+            },
+        )
+        pages[f"comparativas/{item['slug']}/index.html"] = render_page(
+            page_title=f"{item['title']} — {site['site_name']}",
+            meta_description=item["description"],
+            canonical_path=canonical_path,
+            content_html=comp_content,
+            active_nav="guias",
+        )
+        sitemap_paths.append(canonical_path)
+    for item in alternativas:
+        canonical_path = f"/alternativas/{item['slug']}/"
+        faq_html = "\n".join(
+            f"<dt>{html.escape(q)}</dt><dd>{html.escape(a)}</dd>"
+            for q, a in item["faq"]
+        )
+        target_id = item["target_platform"]
+        related_html = (
+            f'Ver la plataforma original: <a href="/plataformas/{html.escape(target_id, quote=True)}">'
+            f"{html.escape(platforms_by_id[target_id])}</a>"
+            ' · <a href="/empleos/">Ver todos los roles</a>'
+        )
+        alt_content = render_template(
+            comparativa_tpl,
+            {
+                "jsonld_html": (
+                    build_comparison_jsonld(item, site["domain"], canonical_path)
+                    + "\n"
+                    + build_breadcrumb_jsonld(
+                        [
+                            ("Inicio", "/"),
+                            ("Alternativas", "/alternativas/"),
+                            (item["title"], canonical_path),
+                        ],
+                        site["domain"],
+                    )
+                ),
+                "section_url": "/alternativas/",
+                "section_label": "Alternativas",
+                "title": item["title"],
+                "author": item["author"],
+                "date_iso": item["date"],
+                "date_label": item["date_label"],
+                "body_html": item["body_html"],
+                "faq_html": faq_html,
+                "related_html": related_html,
+            },
+        )
+        pages[f"alternativas/{item['slug']}/index.html"] = render_page(
+            page_title=f"{item['title']} — {site['site_name']}",
+            meta_description=item["description"],
+            canonical_path=canonical_path,
+            content_html=alt_content,
+            active_nav="guias",
+        )
+        sitemap_paths.append(canonical_path)
+
+    # Índices de comparativas y alternativas (para que los breadcrumbs
+    # y los enlaces internos no apunten a un 404).
+    for section_slug, section_title, section_items, section_intro in [
+        (
+            "comparativas",
+            "Comparativas de plataformas",
+            comparativas,
+            "Comparamos dos plataformas de entrenamiento de IA: paga por "
+            "hora, mediana, roles abiertos, elegibilidad desde México y "
+            "proceso de aplicación.",
+        ),
+        (
+            "alternativas",
+            "Alternativas a cada plataforma",
+            alternativas,
+            "Si una plataforma te rechazó, no tiene roles hoy o paga poco, "
+            "estas páginas listan alternativas con las cifras verificadas "
+            "del directorio.",
+        ),
+    ]:
+        section_list_html = "\n".join(
+            "<li>"
+            f'<a href="/{section_slug}/{html.escape(item["slug"], quote=True)}/">'
+            f"{html.escape(item['title'])}</a> — {html.escape(item['description'])}"
+            "</li>"
+            for item in section_items
+        )
+        section_content = (
+            '<section class="page-header"><div class="container">'
+            f'<h1 class="page-title">{html.escape(section_title)}</h1>'
+            f'<p class="page-subtitle">{html.escape(section_intro)}</p>'
+            "</div></section>"
+            '<section class="section"><div class="container">'
+            f"<ul>{section_list_html}</ul>"
+            "</div></section>"
+        )
+        pages[f"{section_slug}/index.html"] = render_page(
+            page_title=f"{section_title} — {site['site_name']}",
+            meta_description=section_intro,
+            canonical_path=f"/{section_slug}/",
+            content_html=section_content,
+            active_nav="guias",
+        )
+        sitemap_paths.append(f"/{section_slug}/")
+
     # 6b. Academia (/academia/ + /academia/<slug>/). Solo español por
     # ahora (fase aparte, no la Fase 2 de guías): sin versión /en/.
     modules_html = "\n".join(render_module_card(m) for m in modules)
@@ -6167,6 +6482,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/en/calculator/",
     )
     sitemap_paths.append("/calculadora/")
+
+    # 7a. Cómo verificamos cada vacante (/como-verificamos/index.html).
+    # Página estática (ítem 1, 5 dic 2026): explica el método de
+    # verificación, qué significa cada campo de paga y por qué no se
+    # publica un sueldo mensual. Sin versión /en/ por ahora (mismo
+    # precedente que /novedades/ y /academia/).
+    como_verificamos_tpl = load_template(TEMPLATES_DIR / "como-verificamos.html")
+    como_verificamos_content = render_template(
+        como_verificamos_tpl,
+        {
+            "jsonld_html": build_breadcrumb_jsonld(
+                [
+                    ("Inicio", "/"),
+                    ("Cómo verificamos", "/como-verificamos/"),
+                ],
+                site["domain"],
+            ),
+        },
+    )
+    pages["como-verificamos/index.html"] = render_page(
+        page_title=f"Cómo verificamos cada vacante — {site['site_name']}",
+        meta_description=(
+            "Cómo verificamos la paga, la elegibilidad desde México y el "
+            "proceso de cada vacante, y por qué no publicamos un sueldo "
+            "mensual."
+        ),
+        canonical_path="/como-verificamos/",
+        content_html=como_verificamos_content,
+        active_nav="inicio",
+    )
+    sitemap_paths.append("/como-verificamos/")
 
     # 7b. Mapa de Compatibilidad de Perfil (/compatibilidad/index.html).
     # Auditoría Gemini Top 8: cuestionario de 3 preguntas que ordena los
@@ -6433,7 +6779,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     en_home_platforms = en_platforms[:6]
     en_home_platforms_html = "\n".join(
-        render_platform_card(en_platform_card_tpl, p, len(en_roles_by_platform.get(p["id"], [])), "en")
+        render_platform_card(en_platform_card_tpl, p, len(en_roles_by_platform.get(p["id"], [])), "en", roles=en_roles_by_platform.get(p["id"], []))
         for p in en_home_platforms
     )
     en_index_content = render_template(
@@ -6485,7 +6831,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f'      {p_logo}\n'
             f'      <div>\n'
             f'        <h3><a href="/en/platforms/{html.escape(platform["id"], quote=True)}">{html.escape(platform["name"])}</a></h3>\n'
-            f'        <p class="platform-group-meta">{html.escape(platform.get("pay_range_en") or platform["pay_range"])} · {p_count_label}</p>\n'
+            f'        <p class="platform-group-meta">{html.escape(platform_range_label(platform, p_roles, "en"))} · {p_count_label}</p>\n'
             f"      </div>\n"
             f"    </div>\n"
             f'    <a class="link-subtle" href="/en/platforms/{html.escape(platform["id"], quote=True)}">View platform</a>\n'
@@ -6500,21 +6846,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         {(r.get("type_en") or r["type"], r["type"]) for r in en_roles},
         key=lambda item: item[0].casefold(),
     )
-    en_ledger_total_usd = sum(
-        compute_monthly_potential(
-            parse_pay_top(r.get("pay")),
-            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
-        )
-        or 0
-        for r in en_roles
+    en_top_pay = max(
+        (parse_pay_top(r.get("pay")) or 0.0 for r in en_roles),
+        default=0.0,
     )
-    en_ledger_total_html = (
+    en_pay_header_html = (
         '<p class="ledger-total" id="ledger-total" aria-live="polite">'
-        "ESTIMATED TOTAL · "
-        f'<strong class="ledger-total-value">{format_currency(en_ledger_total_usd)} USD/mo</strong>'
-        '<span class="ledger-total-local"></span>'
-        ' <span class="ledger-total-note">· at <span class="ledger-total-unit"><span class="ledger-total-hours">25</span>'
-        " h/week</span> · visible roles</span>"
+        f"Up to {format_currency(en_top_pay)} USD/hr · "
+        "The highest published rate among the roles. No fixed salary: "
+        "hours are not guaranteed. "
+        '<a href="/como-verificamos/">How do we verify this pay? →</a>'
         "</p>"
     )
     en_empleos_content = render_template(
@@ -6538,7 +6879,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ]),
             "type_buttons_html": build_filter_buttons([("", "All")] + [(es, en) for en, es in en_role_types]),
             "grouped_roles_html": "\n".join(en_grouped_sections),
-            "ledger_total_html": en_ledger_total_html,
+            "pay_header_html": en_pay_header_html,
         },
     )
     pages["en/jobs/index.html"] = render_page(
@@ -6613,7 +6954,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     # 9d. Directorio de plataformas en inglés (/en/platforms/).
     en_all_platform_cards_html = "\n".join(
-        render_platform_card(en_platform_card_tpl, p, len(en_roles_by_platform.get(p["id"], [])), "en")
+        render_platform_card(en_platform_card_tpl, p, len(en_roles_by_platform.get(p["id"], [])), "en", roles=en_roles_by_platform.get(p["id"], []))
         for p in en_platforms
     )
     en_plataformas_content = render_template(
@@ -6684,7 +7025,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "id": pid,
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
-                "pay_range": platform.get("pay_range_en") or platform["pay_range"],
+                "pay_range": platform_range_label(platform, p_roles, "en"),
                 "focus": platform.get("focus_en") or platform["focus"],
                 "eligibility_label": eligibility_label,
                 "eligibility_class": eligibility_class,
@@ -6774,7 +7115,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "id": pid,
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
-                "pay_range": platform.get("pay_range_en") or platform["pay_range"],
+                "pay_range": platform_range_label(platform, p_roles, "en"),
                 "focus": platform.get("focus_en") or platform["focus"],
                 "eligibility_label": eligibility_label,
                 "eligibility_class": eligibility_class,
