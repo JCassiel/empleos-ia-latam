@@ -1,10 +1,11 @@
-<!-- src/templates/partials/role_card.html — v5.1 mobile-first (3 dic 2026):
+<!-- src/templates/partials/role_card.html — v5.2 (5 dic 2026, ítem 1):
      tarjeta simplificada en lista: título | plataforma + dificultad |
-     paga + mensual | elegibilidad | aplicar. Sin resumen, sin barra de
-     paga, sin nota de paga, sin fecha/verificado y sin WhatsApp (eso
-     vive en la página de detalle /empleos/<slug>/). Se conservan la
-     clase .role-card, los data-* de filtros/FX, el JSON-LD y el botón
-     .btn que fijan los tests y main.js. -->
+     paga por hora (rango completo, tarifa única o "Paga no publicada") +
+     nota honesta de horas + fecha de verificación + enlace a
+     /como-verificamos/. Sin mensual (ítem 1: la tarifa por hora es el
+     único dato de paga; no hay sueldo fijo ni horas garantizadas).
+     Se conservan la clase .role-card, los data-* de filtros, el JSON-LD
+     y el botón .btn que fijan los tests y main.js. -->
 <article
   class="card role-card"
   id="rol-{{ id }}"
@@ -15,7 +16,6 @@
   data-pay-top="{{ pay_top }}"
   data-sin-experiencia="{{ sin_experiencia }}"
   data-first-seen="{{ first_seen }}"
-  data-monthly-usd="{{ monthly_usd }}"
   data-description="{{ description }}"
   data-search="{{ search_blob }}"
 >
@@ -40,7 +40,9 @@
     <div class="ledger-pay">
       <div class="role-pay-block">
         <p class="{{ pay_class }}">{{ pay_display }}</p>
-        {{{ monthly_html }}}
+        {{{ hours_note_html }}}
+        {{{ verified_html }}}
+        {{{ como_verificamos_html }}}
       </div>
     </div>
 

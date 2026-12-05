@@ -60,16 +60,6 @@
         <div class="chips-list" id="profile-chips"></div>
       </fieldset>
     </form>
-    <div class="hours-control" id="hours-control">
-      <p class="hours-control-label">HOURS PER WEEK · FOR THE MONTHLY ESTIMATE</p>
-      <div class="chips-list" role="group" aria-label="Hours per week">
-        <button type="button" class="chip" data-hours="10" aria-pressed="false">10 h</button>
-        <button type="button" class="chip" data-hours="20" aria-pressed="false">20 h</button>
-        <button type="button" class="chip chip--active" data-hours="25" aria-pressed="true">25 h</button>
-        <button type="button" class="chip" data-hours="40" aria-pressed="false">40 h</button>
-      </div>
-      <p class="hours-control-note">Each role's monthly total is recalculated with the hours you choose.</p>
-    </div>
     <div class="detail-notes" id="mis-postulaciones" hidden>
       <h2>My applications</h2>
       <p class="section-meta" id="mis-postulaciones-count"></p>
@@ -80,7 +70,7 @@
       {{{ grouped_roles_html }}}
     </div>
     <div id="roles-sorted" class="ledger" hidden></div>
-    {{{ ledger_total_html }}}
+    {{{ pay_header_html }}}
     <p class="empty-state" id="roles-empty" hidden>No role matches your filters. Change an option or use “Clear filters” to see all vacancies.</p>
   </div>
 </section>

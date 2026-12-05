@@ -1,0 +1,32 @@
+<!-- src/templates/comparativa.html — comparativas 1 vs 1 y páginas de
+     alternativas (ítem 2, 5 dic 2026). El cuerpo Markdown trae el
+     veredicto, la tabla y las secciones; el FAQ viene del frontmatter
+     (sección visible + esquema FAQPage en el JSON-LD). -->
+{{{ jsonld_html }}}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ section_url }}">{{ section_label }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ title }}</span>
+    </nav>
+
+    <h1 class="post-title">{{ title }}</h1>
+    <p class="post-meta">Por {{ author }} · <time datetime="{{ date_iso }}">{{ date_label }}</time> · Cifras verificadas el 5 de diciembre de 2026</p>
+  </header>
+  <div class="post-content">
+{{{ body_html }}}
+  </div>
+  <section class="detail-related" aria-labelledby="titulo-faq">
+    <h2 id="titulo-faq">Preguntas frecuentes</h2>
+    <dl>
+{{{ faq_html }}}
+    </dl>
+  </section>
+  <footer class="post-footer">
+    <p>{{{ related_html }}}</p>
+    <p>¿Ves un dato desactualizado? Escríbenos a <a href="mailto:contacto@trabajaia.com">contacto@trabajaia.com</a> y lo revisamos.</p>
+  </footer>
+</article>
