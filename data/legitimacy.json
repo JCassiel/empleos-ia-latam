@@ -1,0 +1,3842 @@
+{
+  "metadata": {
+    "version_esquema": "1.0.0",
+    "proyecto": "trabajaia.com (empleos-ia-latam)",
+    "fecha_generacion": "2026-12-05",
+    "ultima_revision": "2026-12-05",
+    "total_plataformas": 22,
+    "total_roles_abiertos_referencia": 17,
+    "tipo_cambio_referencia": {
+      "par": "USD/MXN",
+      "tasa": 19.7626,
+      "fecha": "2026-12-05",
+      "fuente": "ExchangeRate-API",
+      "restriccion": "Tipo de cambio referencial para convertir una tarifa por hora puntual. Prohibido multiplicar tarifas por horas para proyectar ingresos mensuales."
+    },
+    "referencias_metodologicas": {
+      "como_verificamos": "/como-verificamos/",
+      "guia_confiabilidad": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+      "referencias_diseno": [
+        "humanswanted.io/leaderboard",
+        "humanswanted.io/tools",
+        "FlexJobs"
+      ]
+    },
+    "metodologia_puntuacion": {
+      "pesos": {
+        "transparencia_pagos": 30,
+        "elegibilidad_latam": 25,
+        "entidad_corporativa": 20,
+        "reputacion_externa_auditada": 15,
+        "historial_cumplimiento_pagos_latam": 10
+      },
+      "umbral_cobertura_minima": 0.5,
+      "umbrales_veredicto": {
+        "verificada": 90,
+        "senales_solidas": 75,
+        "senales_mixtas": 45
+      },
+      "formula": "Sverif = sum(si/100 * wi) sobre componentes no nulos; Wverif = sum(wi); Cw = Wverif/100; Pnorm = redondeo half-up(Sverif/Wverif*100, 1); Pcons = Sverif con 2 decimales exactos. Provisional si Wverif < 100. Cw < 0.50 fuerza datos_insuficientes. Provisional nunca puede ser verificada."
+    },
+    "aviso_provisionalidad": "Todas las puntuaciones de este archivo son provisionales: los componentes de entidad corporativa (20), reputacion externa auditada (15) e historial de cumplimiento de pagos en LATAM (10) estan en pendiente_de_verificacion para las 22 plataformas. No se incluyen tarifas horarias (estan en data/platforms.json) ni puntuaciones de resenas externas no verificadas."
+  },
+  "plataformas": [
+    {
+      "slug": "alignerr",
+      "nombre": "Alignerr",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_solidas",
+        "etiqueta": "Señales sólidas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Pago publicado y completo para México (Stripe o PayPal, semanal, viernes) y elegibilidad confirmada en el catálogo; la puntuación es provisional por los tres componentes aún no auditados."
+      },
+      "puntuacion": {
+        "valor_normalizado": 100.0,
+        "valor_conservador_sin_normalizar": 55.0,
+        "puntos_verificados": 55.0,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 30.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "Procesador 25 + frecuencia 25 + día de pago 25 + consistencia 25.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 25.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "En el catálogo LATAM y procesador publicado sin discrepancia.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": [
+          "Stripe",
+          "PayPal"
+        ],
+        "frecuencia": "Semanal",
+        "dia_pago": "Viernes",
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/alignerr (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "pago_publicado_completo",
+          "descripcion": "Procesador, frecuencia y día de pago publicados en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "verificacion_identidad_persona",
+          "descripcion": "Entrevista corta con IA en español y verificación de identidad (Persona).",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "cobertura_provisional",
+          "severidad": "baja",
+          "descripcion": "Puntuación provisional: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación (cobertura 0.55).",
+          "fuente": "data/legitimacy.json (metadata)",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://alignerr.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/alignerr",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "verificado",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "handshake",
+      "nombre": "Handshake",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_solidas",
+        "etiqueta": "Señales sólidas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Pago publicado y completo para México (Stripe, semanal, miércoles) y elegibilidad confirmada en el catálogo; puntuación provisional por los tres componentes aún no auditados."
+      },
+      "puntuacion": {
+        "valor_normalizado": 100.0,
+        "valor_conservador_sin_normalizar": 55.0,
+        "puntos_verificados": 55.0,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 30.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "Procesador 25 + frecuencia 25 + día de pago 25 + consistencia 25.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 25.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "En el catálogo LATAM y procesador publicado sin discrepancia.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": [
+          "Stripe"
+        ],
+        "frecuencia": "Semanal",
+        "dia_pago": "Miércoles",
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/handshake (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "pago_publicado_completo",
+          "descripcion": "Procesador, frecuencia y día de pago publicados en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "cuenta_oficial_requerida",
+          "descripcion": "Requiere cuenta de Handshake para postularse (proceso en su plataforma oficial).",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "cobertura_provisional",
+          "severidad": "baja",
+          "descripcion": "Puntuación provisional: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación (cobertura 0.55).",
+          "fuente": "data/legitimacy.json (metadata)",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://joinhandshake.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/handshake",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "verificado",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "outlier",
+      "nombre": "Outlier",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_solidas",
+        "etiqueta": "Señales sólidas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Pago publicado y completo para México (PayPal, Airtm o transferencia ACH, semanal, cada martes) y elegibilidad confirmada; puntuación provisional por los tres componentes aún no auditados."
+      },
+      "puntuacion": {
+        "valor_normalizado": 100.0,
+        "valor_conservador_sin_normalizar": 55.0,
+        "puntos_verificados": 55.0,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 30.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "Procesador 25 + frecuencia 25 + día de pago 25 + consistencia 25.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 25.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "En el catálogo LATAM y procesador publicado sin discrepancia.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": [
+          "PayPal",
+          "Airtm",
+          "transferencia ACH"
+        ],
+        "frecuencia": "Semanal",
+        "dia_pago": "Cada martes",
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/outlier (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "pago_publicado_completo",
+          "descripcion": "Procesador, frecuencia y día de pago publicados en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "roles_sencillos_accesibles",
+          "descripcion": "Roles sencillos y accesibles (evaluar respuestas en español); entrada fácil.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "cobertura_provisional",
+          "severidad": "baja",
+          "descripcion": "Puntuación provisional: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación (cobertura 0.55).",
+          "fuente": "data/legitimacy.json (metadata)",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://outlier.ai",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/outlier",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "verificado",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "mercor",
+      "nombre": "Mercor",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_solidas",
+        "etiqueta": "Señales sólidas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Pago por Stripe semanal publicado (día de pago no publicado) y elegibilidad confirmada; bolsa grande y activa con 10 roles abiertos. Puntuación provisional."
+      },
+      "puntuacion": {
+        "valor_normalizado": 86.4,
+        "valor_conservador_sin_normalizar": 47.5,
+        "puntos_verificados": 47.5,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 22.5,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 25 + frecuencia 25 + día de pago 0 + consistencia 25.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 25.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "En el catálogo LATAM y procesador publicado sin discrepancia.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": [
+          "Stripe"
+        ],
+        "frecuencia": "Semanal",
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/mercor (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "bolsa_grande_activa",
+          "descripcion": "Bolsa grande y activa; cada rol tiene su propio proceso (entrevista, prueba o rúbrica). 10 roles abiertos.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "pago_stripe_semanal",
+          "descripcion": "Pago por Stripe, con frecuencia semanal publicada.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "dia_pago_no_publicado",
+          "severidad": "baja",
+          "descripcion": "El día de pago no está publicado en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "cobertura_provisional",
+          "severidad": "baja",
+          "descripcion": "Puntuación provisional: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación (cobertura 0.55).",
+          "fuente": "data/legitimacy.json (metadata)",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://mercor.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/mercor",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "parcial",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "dataannotation",
+      "nombre": "DataAnnotation",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_mixtas",
+        "etiqueta": "Señales mixtas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Pago por PayPal publicado, pero frecuencia y día de pago no publicados; elegibilidad en el catálogo sin confirmar en la ficha. Puntuación provisional."
+      },
+      "puntuacion": {
+        "valor_normalizado": 72.7,
+        "valor_conservador_sin_normalizar": 40.0,
+        "puntos_verificados": 40.0,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 50.0,
+          "puntos_aportados": 15.0,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 25 + frecuencia 0 + día de pago 0 + consistencia 25.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 100.0,
+          "puntos_aportados": 25.0,
+          "estado_verificacion": "verificado",
+          "evidencia": "En el catálogo LATAM y procesador publicado sin discrepancia.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": [
+          "PayPal"
+        ],
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/dataannotation (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "En el catálogo de TrabajaIA; la ficha marca 'Elegibilidad sin confirmar', por lo que debe verificarse en cada rol antes de postularse.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "pago_paypal_publicado",
+          "descripcion": "Procesador de pago (PayPal) publicado en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "frecuencia_y_dia_no_publicados",
+          "severidad": "media",
+          "descripcion": "Frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "elegibilidad_sin_confirmar_en_ficha",
+          "severidad": "baja",
+          "descripcion": "La ficha marca 'Elegibilidad sin confirmar' para México; verificar en cada rol.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "evaluacion_un_solo_intento",
+          "severidad": "baja",
+          "descripcion": "La Starter Assessment es de un solo intento: prepararse antes de empezarla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.dataannotation.tech",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/dataannotation",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "parcial",
+        "elegibilidad_mexico": "parcial",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "turing",
+      "nombre": "Turing",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_mixtas",
+        "etiqueta": "Señales mixtas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Solo la frecuencia mensual está publicada; procesador y día de pago no publicados. La ficha advierte verificar la elegibilidad desde México en cada rol. Puntuación provisional."
+      },
+      "puntuacion": {
+        "valor_normalizado": 61.4,
+        "valor_conservador_sin_normalizar": 33.75,
+        "puntos_verificados": 33.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 50.0,
+          "puntos_aportados": 15.0,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 0 + frecuencia 25 + día de pago 0 + consistencia 25.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": "Mensual",
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/turing (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "En el catálogo; la ficha advierte verificar la elegibilidad desde México en cada rol.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "frecuencia_mensual_publicada",
+          "descripcion": "Frecuencia de pago mensual publicada en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "bolsa_amplia",
+          "descripcion": "Bolsa amplia de evaluación de IA y datos, voz.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "procesador_y_dia_no_publicados",
+          "severidad": "media",
+          "descripcion": "Procesador y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "elegibilidad_por_rol",
+          "severidad": "baja",
+          "descripcion": "Verificar la elegibilidad desde México en cada rol.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.turing.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/turing",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "parcial",
+        "elegibilidad_mexico": "parcial",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "claru",
+      "nombre": "Claru",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_mixtas",
+        "etiqueta": "Señales mixtas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Frecuencia quincenal publicada, pero hay discrepancia documental: la tabla no publica procesador y la ficha dice que paga por Trolley. Puntuación provisional."
+      },
+      "puntuacion": {
+        "valor_normalizado": 53.2,
+        "valor_conservador_sin_normalizar": 29.25,
+        "puntos_verificados": 29.25,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 47.5,
+          "puntos_aportados": 14.25,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 12.5 (discrepancia) + frecuencia 25 + día de pago 0 + consistencia 10.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 60.0,
+          "puntos_aportados": 15.0,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con discrepancia documental en el procesador.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": "Quincenal",
+        "dia_pago": null,
+        "tiene_discrepancia_documental": true,
+        "detalle_discrepancia": "La tabla de pagos no publica procesador; la ficha de la plataforma indica que paga por Trolley. Pendiente de confirmar en la documentación oficial de Claru si Trolley opera para contratistas en México.",
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/claru (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_con_discrepancia_pago",
+        "notas": "Acepta México según el catálogo; el medio de pago está en discrepancia documental.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "frecuencia_quincenal_publicada",
+          "descripcion": "Frecuencia de pago quincenal publicada en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "registro_con_google",
+          "descripcion": "Registro con Google.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "discrepancia_procesador_trolley",
+          "severidad": "media",
+          "descripcion": "Discrepancia documental: la tabla no publica procesador y la ficha indica pago por Trolley.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://claru.ai",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/claru",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "parcial",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "prolific",
+      "nombre": "Prolific",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "senales_mixtas",
+        "etiqueta": "Señales mixtas (Provisional)",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Frecuencia semanal publicada, pero hay discrepancia documental: la tabla indica Dots (PayPal, Venmo o banco) y la ficha dice 'Pago solo por PayPal'. Puntuación provisional."
+      },
+      "puntuacion": {
+        "valor_normalizado": 53.2,
+        "valor_conservador_sin_normalizar": 29.25,
+        "puntos_verificados": 29.25,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 47.5,
+          "puntos_aportados": 14.25,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 12.5 (discrepancia) + frecuencia 25 + día de pago 0 + consistencia 10.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 60.0,
+          "puntos_aportados": 15.0,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con discrepancia documental en el procesador.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": "Semanal",
+        "dia_pago": null,
+        "tiene_discrepancia_documental": true,
+        "detalle_discrepancia": "La tabla de pagos indica Dots (PayPal, Venmo o banco); la ficha de la plataforma dice 'Pago solo por PayPal'. Pendiente de confirmar en el Participant Help Centre de Prolific qué medio aplica en México.",
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/prolific (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_con_discrepancia_pago",
+        "notas": "Acepta México según el catálogo; el medio de pago está en discrepancia documental.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "frecuencia_semanal_publicada",
+          "descripcion": "Frecuencia de pago semanal publicada en la tabla oficial del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "verificacion_identidad_selfie_video",
+          "descripcion": "Lista de espera para participar; verificación de identidad con selfie-video.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "discrepancia_dots_vs_paypal",
+          "severidad": "media",
+          "descripcion": "Discrepancia documental: Dots (PayPal, Venmo o banco) en la tabla frente a 'Pago solo por PayPal' en la ficha.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.prolific.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/prolific",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "parcial",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "afterquery",
+      "nombre": "AfterQuery",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55 y Pnorm 39.5 (< 45): entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Discrepancia documental en el procesador (la ficha afirma pago por Stripe; la tabla no lo publica) y sin frecuencia ni día de pago publicados. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 39.5,
+        "valor_conservador_sin_normalizar": 21.75,
+        "puntos_verificados": 21.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 22.5,
+          "puntos_aportados": 6.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 12.5 (discrepancia) + frecuencia 0 + día de pago 0 + consistencia 10.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 60.0,
+          "puntos_aportados": 15.0,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con discrepancia documental en el procesador.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": true,
+        "detalle_discrepancia": "La tabla de pagos no publica procesador; la ficha afirma 'Pago por Stripe; la lista de países excluidos de Stripe no incluye a México'. Pendiente de reconciliar el procesador oficial y verificar el alta real desde México.",
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/afterquery (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_con_discrepancia_pago",
+        "notas": "Acepta México según el catálogo; validar en el formulario de registro que México aparece habilitado.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "stripe_no_excluye_mexico_segun_ficha",
+          "descripcion": "La ficha indica pago por Stripe y que la lista de países excluidos de Stripe no incluye a México (afirmación de la ficha, pendiente de reconciliar con la tabla).",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "discrepancia_procesador_stripe",
+          "severidad": "media",
+          "descripcion": "Discrepancia documental: la tabla no publica procesador y la ficha afirma pago por Stripe.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "frecuencia_y_dia_no_publicados",
+          "severidad": "media",
+          "descripcion": "Frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://afterquery.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/afterquery",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "parcial",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "babel-audio",
+      "nombre": "Babel Audio",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55 y Pnorm 39.5 (< 45): entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Discrepancia documental en el procesador (tabla: PayPal; ficha: pago semanal por Dots) y sin frecuencia ni día de pago publicados en la tabla. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 39.5,
+        "valor_conservador_sin_normalizar": 21.75,
+        "puntos_verificados": 21.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 22.5,
+          "puntos_aportados": 6.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "Procesador 12.5 (discrepancia) + frecuencia 0 + día de pago 0 + consistencia 10.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 60.0,
+          "puntos_aportados": 15.0,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con discrepancia documental en el procesador.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": true,
+        "detalle_discrepancia": "La tabla de pagos indica PayPal; la ficha indica pago semanal por Dots (PayPal). Pendiente de verificar en el portal de pagos si la liquidación semanal se ejecuta vía Dots hacia PayPal/banco o por PayPal directo.",
+        "referencia_tarifas": "Ver rangos por hora de audio en /plataformas/babel-audio (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_con_discrepancia_pago",
+        "notas": "Acepta México según el catálogo; el medio de pago está en discrepancia documental.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "parcial"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "datos_de_voz_especializados",
+          "descripcion": "Datos de voz para IA: conversación, doblaje y transcripción.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "discrepancia_dots_vs_paypal",
+          "severidad": "media",
+          "descripcion": "Discrepancia documental: PayPal en la tabla frente a pago semanal por Dots en la ficha.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "pago_por_hora_de_audio_no_trabajada",
+          "severidad": "media",
+          "descripcion": "Se paga por hora de audio grabado o transcrito, NO por hora trabajada.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://babel.audio",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/babel-audio",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "parcial",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "anyoneai",
+      "nombre": "AnyoneAI",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/anyoneai (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "sin_cuenta_formulario_por_rol",
+          "descripcion": "Sin cuenta: un formulario por rol. Entrevista técnica en inglés para finalistas.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "entrevista_tecnica_en_ingles",
+          "severidad": "baja",
+          "descripcion": "Entrevista técnica en inglés para finalistas.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://jobs.anyoneai.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/anyoneai",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "appen",
+      "nombre": "Appen",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/appen (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "proyectos_datos_audio_espanol",
+          "descripcion": "Proyectos de datos y audio en español.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "pago_por_proyecto_variable",
+          "severidad": "media",
+          "descripcion": "La paga es por proyecto y varía por proyecto; verificar la tarifa de cada uno.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://appen.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/appen",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "dataforce",
+      "nombre": "DataForce (TransPerfect)",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/dataforce (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "creacion_tareas_sme_cv",
+          "descripcion": "Creación de tareas por expertos (SME); se postula por rol con CV.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "pago_por_tarea",
+          "severidad": "baja",
+          "descripcion": "Se paga por tarea completada, no por hora.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.transperfect.com/dataforce",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/dataforce",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "lionbridge",
+      "nombre": "Lionbridge",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/lionbridge (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "tareas_audio_espanol_lever",
+          "descripcion": "Tareas de audio en español (México/LATAM); postulación en Lever.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "pre_evaluacion_voz",
+          "severidad": "baja",
+          "descripcion": "Después de aplicar, una grabación de voz corta de pre-evaluación.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.lionbridge.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/lionbridge",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "meridial",
+      "nombre": "Meridial (Invisible Technologies)",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/meridial (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "especialista_espanol_negocios_greenhouse",
+          "descripcion": "Especialista en español y negocios; postulación en su bolsa (Greenhouse).",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "proceso_largo",
+          "severidad": "baja",
+          "descripcion": "Proceso con pruebas y videoentrevista (3–6 semanas).",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.invisible.co",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/meridial",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "micro1",
+      "nombre": "micro1",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/micro1 (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "experto_espanol_zara",
+          "descripcion": "Experto en español (México); entrevista en video con Zara, su reclutadora de IA.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.micro1.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/micro1",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "mindrift",
+      "nombre": "Mindrift",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/mindrift (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "voz_bilingue_especializado",
+          "descripcion": "Grabación de voz bilingüe y proyectos especializados.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "roles_presenciales_no_aplican",
+          "severidad": "media",
+          "descripcion": "Los roles de especialista presenciales (p. ej. California) no aplican desde México.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://mindrift.ai",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/mindrift",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "oneforma",
+      "nombre": "OneForma",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/oneforma (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "proyectos_datos_localizacion",
+          "descripcion": "Proyectos de datos y localización; perfil de colaborador con verificación de correo.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "paga_varia_por_proyecto",
+          "severidad": "baja",
+          "descripcion": "La paga varía por proyecto.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.oneforma.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/oneforma",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "remoexperts",
+      "nombre": "RemoExperts",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/remoexperts (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "entrenador_generalista_persona",
+          "descripcion": "Entrenador generalista de IA; verificación de identidad con Persona.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "examen_un_solo_intento",
+          "severidad": "baja",
+          "descripcion": "Examen de entrada de un solo intento (15–20 min): prepararse antes.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.rex.zone",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/remoexperts",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "telus",
+      "nombre": "TELUS Digital AI Community",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/telus (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "qa_rater_espanol",
+          "descripcion": "Calificación de calidad (QA rater) en español.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "sitio_devuelve_403_a_bots",
+          "severidad": "baja",
+          "descripcion": "Su sitio devuelve 403 a bots; se aplica en su bolsa de empleo.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.telusdigital.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/telus",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "terac",
+      "nombre": "Terac",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.55: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación.",
+        "resumen": "Método de pago no publicado en la tabla del sitio; elegibilidad en el catálogo. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 34.1,
+        "valor_conservador_sin_normalizar": 18.75,
+        "puntos_verificados": 18.75,
+        "puntos_maximos_verificables": 55.0,
+        "cobertura_peso": 0.55,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": 75.0,
+          "puntos_aportados": 18.75,
+          "estado_verificacion": "parcial",
+          "evidencia": "En el catálogo LATAM, pero con procesador en México 'No publicado' en la tabla.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/terac (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": true,
+        "estado_confirmacion": "confirmado_en_catalogo",
+        "notas": "Acepta México según el catálogo de TrabajaIA.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "verificado"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "anotacion_finanzas_sms_contrato",
+          "descripcion": "Anotación de datos y expertos en finanzas; verificación por SMS y firma de contrato antes de empezar.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://terac.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/terac",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "verificado",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    },
+    {
+      "slug": "begun",
+      "nombre": "Begun (Ethos)",
+      "fecha_ultima_revision": "2026-12-05",
+      "veredicto": {
+        "nivel": "datos_insuficientes",
+        "etiqueta": "Datos insuficientes",
+        "provisional": true,
+        "motivo_provisional": "Cobertura verificada 0.30, por debajo del mínimo 0.50: entidad legal, reseñas externas e historial de pagos en LATAM pendientes de verificación; elegibilidad para México sin confirmar.",
+        "resumen": "Elegibilidad para México sin confirmar y método de pago no publicado; cobertura 0.30, por debajo del mínimo 0.50. Datos insuficientes."
+      },
+      "puntuacion": {
+        "valor_normalizado": 0.0,
+        "valor_conservador_sin_normalizar": 0.0,
+        "puntos_verificados": 0.0,
+        "puntos_maximos_verificables": 30.0,
+        "cobertura_peso": 0.3,
+        "provisional": true,
+        "formula_aplicada": "Pnorm = round(Sverif/Wverif*100, 1); Pcons = Sverif (2 decimales exactos)"
+      },
+      "desglose_componentes": {
+        "transparencia_pagos": {
+          "peso": 30,
+          "puntuacion_componente": 0.0,
+          "puntos_aportados": 0.0,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": "Procesador 0 + frecuencia 0 + día de pago 0 + consistencia 0.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha_verificacion": "2026-12-05"
+        },
+        "elegibilidad_latam": {
+          "peso": 25,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "entidad_corporativa": {
+          "peso": 20,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "reputacion_externa_auditada": {
+          "peso": 15,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        },
+        "historial_cumplimiento_pagos_latam": {
+          "peso": 10,
+          "puntuacion_componente": null,
+          "puntos_aportados": null,
+          "estado_verificacion": "pendiente_de_verificacion",
+          "evidencia": null,
+          "fuente": null,
+          "fecha_verificacion": null
+        }
+      },
+      "metodo_pago_latam": {
+        "procesadores": null,
+        "frecuencia": null,
+        "dia_pago": null,
+        "tiene_discrepancia_documental": false,
+        "detalle_discrepancia": null,
+        "referencia_tarifas": "Ver rangos por hora en /plataformas/begun (data/platforms.json); sin proyección mensual.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "elegibilidad_mexico": {
+        "elegible": null,
+        "estado_confirmacion": "sin_confirmar",
+        "notas": "La elegibilidad para México aún no está confirmada.",
+        "fuente": "trabajaia.com/plataformas/",
+        "fecha_verificacion": "2026-12-05",
+        "estado_verificacion": "pendiente_de_verificacion"
+      },
+      "entidad_legal": {
+        "razon_social": null,
+        "jurisdiccion": null,
+        "empresa_matriz": null,
+        "estado_verificacion": "pendiente_de_verificacion",
+        "fuente": null,
+        "fecha_verificacion": null
+      },
+      "senales_confianza": [
+        {
+          "codigo": "perfil_llamada_verificacion",
+          "descripcion": "Perfil con llamada de verificación; expertos en finanzas y negocios.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "senales_alerta": [
+        {
+          "codigo": "elegibilidad_sin_confirmar",
+          "severidad": "media",
+          "descripcion": "La elegibilidad para México aún no está confirmada.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        },
+        {
+          "codigo": "pago_no_publicado",
+          "severidad": "media",
+          "descripcion": "Procesador, frecuencia y día de pago no publicados en la tabla de pagos del sitio.",
+          "fuente": "trabajaia.com/plataformas/",
+          "fecha": "2026-12-05"
+        }
+      ],
+      "resenas_resumidas": {
+        "trustpilot": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "glassdoor": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "indeed": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        },
+        "reddit": {
+          "puntuacion": null,
+          "escala_maxima": null,
+          "total_resenas": null,
+          "resumen": null,
+          "url_fuente": null,
+          "fecha_verificacion": null,
+          "estado_verificacion": "pendiente_de_verificacion"
+        }
+      },
+      "enlaces": {
+        "sitio_oficial": "https://www.begun.com",
+        "estado_sitio_oficial": "verificado",
+        "ficha_trabajaia": "/plataformas/begun",
+        "guia_verificacion": "/guias/como-saber-si-una-plataforma-de-ia-es-confiable",
+        "metodologia_trabajaia": "/como-verificamos/"
+      },
+      "estado_verificacion_campos": {
+        "metodo_pago_latam": "pendiente_de_verificacion",
+        "elegibilidad_mexico": "pendiente_de_verificacion",
+        "entidad_legal": "pendiente_de_verificacion",
+        "resenas_resumidas": "pendiente_de_verificacion",
+        "sitio_oficial": "verificado",
+        "puntuacion_global": "provisional"
+      }
+    }
+  ]
+}
