@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+from decimal import Decimal, ROUND_HALF_UP
 import errno
 import hashlib
 from collections import defaultdict
@@ -136,6 +137,7 @@ MONETIZATION_NOTE = (
 NAV_ES = (
     ("empleos", "/empleos/", "Empleos"),
     ("plataformas", "/plataformas/", "Plataformas"),
+    ("es_legitima", "/es-legitima/", "¿Es legítima?"),
     ("guias", "/guias/", "Guías"),
     ("calculadora", "/calculadora/", "Calculadora"),
     ("glosario", "/glosario/", "Glosario"),
@@ -143,6 +145,7 @@ NAV_ES = (
 NAV_EN = (
     ("empleos", "/en/jobs/", "Jobs"),
     ("plataformas", "/en/platforms/", "Platforms"),
+    ("es_legitima", "/es-legitima/", "Is it legit?"),
     ("guias", "/en/guides/", "Guides"),
     ("calculadora", "/en/calculator/", "Calculator"),
     ("glosario", "/en/glossary/", "Glossary"),
@@ -2038,6 +2041,291 @@ def como_verificamos_link_html(lang: str = "es") -> str:
         '<p class="como-verificamos-link"><a href="/como-verificamos/">'
         "¿Cómo verificamos esta tarifa? →</a></p>"
     )
+
+
+# --- Implementación #4: legitimidad (/es-legitima/) ---
+# Auditoría verificable de las 22 plataformas (5 dic 2026). La puntuación
+# se recalcula desde cero en cada build: nunca se confía en los valores
+# precalculados del JSON. Todas las puntuaciones son provisionales
+# (cobertura 0.55, 0.30 en Begun) hasta auditar entidad legal, reseñas
+# externas e historial de pagos en LATAM.
+PESOS_LEGITIMIDAD = {
+    "transparencia_pagos": 30,
+    "elegibilidad_latam": 25,
+    "entidad_corporativa": 20,
+    "reputacion_externa_auditada": 15,
+    "historial_cumplimiento_pagos_latam": 10,
+}
+UMBRAL_COBERTURA_MINIMA = 0.50
+UMBRALES_VEREDICTO = {"verificada": 90.0, "senales_solidas": 75.0, "senales_mixtas": 45.0}
+LEGITIMACY_JSON = DATA_DIR / "legitimacy.json"
+
+
+def _half_up_1_decimal(valor: float) -> float:
+    return float(Decimal(str(valor)).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
+def compute_legitimacy_score(entrada: dict[str, Any]) -> dict[str, Any]:
+    """Recalcula la puntuación desde cero; nunca confía en el JSON."""
+    desglose = entrada["desglose_componentes"]
+    s_verif, w_verif = 0.0, 0
+    for componente, peso in PESOS_LEGITIMIDAD.items():
+        p = desglose[componente]["puntuacion_componente"]
+        if p is not None:
+            s_verif += (p / 100.0) * peso
+            w_verif += peso
+    altas = sum(1 for a in entrada.get("senales_alerta", []) if a.get("severidad") == "alta")
+    cobertura = w_verif / 100.0
+    normalizada = _half_up_1_decimal(s_verif / w_verif * 100) if w_verif else 0.0
+    provisional = w_verif < 100
+    if cobertura < UMBRAL_COBERTURA_MINIMA:
+        nivel = "datos_insuficientes"
+    elif altas >= 1:
+        nivel = "precaucion"
+    elif provisional:
+        nivel = (
+            "senales_solidas"
+            if normalizada >= UMBRALES_VEREDICTO["senales_solidas"]
+            else "senales_mixtas"
+            if normalizada >= UMBRALES_VEREDICTO["senales_mixtas"]
+            else "datos_insuficientes"
+        )
+    else:
+        nivel = (
+            "verificada"
+            if normalizada >= UMBRALES_VEREDICTO["verificada"]
+            else "senales_solidas"
+            if normalizada >= UMBRALES_VEREDICTO["senales_solidas"]
+            else "senales_mixtas"
+            if normalizada >= UMBRALES_VEREDICTO["senales_mixtas"]
+            else "precaucion"
+        )
+    return {
+        "valor_normalizado": normalizada,
+        "valor_conservador_sin_normalizar": round(s_verif, 2),
+        "puntos_verificados": round(s_verif, 2),
+        "puntos_maximos_verificables": float(w_verif),
+        "cobertura_peso": round(cobertura, 2),
+        "provisional": provisional,
+        "nivel": nivel,
+    }
+
+
+def validate_dated_sources(node: Any, path: str = "root") -> None:
+    """Falla el build si una fuente/url_fuente no nula no tiene fecha explícita."""
+    if isinstance(node, dict):
+        fuente = node.get("fuente") or node.get("url_fuente")
+        fecha = node.get("fecha") or node.get("fecha_verificacion") or node.get("fecha_consulta")
+        if fuente is not None and not fecha:
+            raise ValueError(f"Fuente sin fecha en {path}: {fuente}")
+        for k, v in node.items():
+            validate_dated_sources(v, f"{path}.{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            validate_dated_sources(v, f"{path}[{i}]")
+
+
+def load_and_validate_legitimacy(
+    legitimacy_path: Path, platforms: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Carga data/legitimacy.json y valida que sea coherente con platforms.json.
+
+    `platforms` es la lista de data/platforms.json (clave `id`, con
+    `website` canónico). El sitio oficial de cada entrada debe coincidir
+    con el `website` del catálogo; una puntuación o un veredicto que no
+    recalcule hace fallar el build.
+    """
+    data = json.loads(Path(legitimacy_path).read_text(encoding="utf-8"))
+    validate_dated_sources(data)
+    websites = {p["id"]: p.get("website") for p in platforms}
+    slugs_esperados = set(websites)
+    slugs_json = [p["slug"] for p in data["plataformas"]]
+    if len(slugs_json) != len(set(slugs_json)):
+        raise ValueError("Slugs duplicados en data/legitimacy.json")
+    if set(slugs_json) != slugs_esperados:
+        raise ValueError(
+            "legitimacy.json no coincide 1:1 con platforms.json. "
+            f"Faltan: {slugs_esperados - set(slugs_json)}; "
+            f"sobran: {set(slugs_json) - slugs_esperados}"
+        )
+    if data["metadata"]["total_plataformas"] != len(data["plataformas"]):
+        raise ValueError("metadata.total_plataformas no coincide con las entradas")
+    for entrada in data["plataformas"]:
+        sitio = entrada["enlaces"].get("sitio_oficial")
+        if sitio is not None and sitio != websites.get(entrada["slug"]):
+            raise ValueError(
+                f"Sitio oficial incoherente en {entrada['slug']}: {sitio} "
+                f"vs {websites.get(entrada['slug'])}"
+            )
+        rec = compute_legitimacy_score(entrada)
+        guardado = entrada["puntuacion"]
+        for clave in ("valor_normalizado", "puntos_verificados", "cobertura_peso"):
+            if abs(rec[clave] - guardado[clave]) > 0.01:
+                raise ValueError(
+                    f"Puntuación manipulada o desactualizada en {entrada['slug']}: "
+                    f"{clave} guardado={guardado[clave]} recalculado={rec[clave]}"
+                )
+        if rec["nivel"] != entrada["veredicto"]["nivel"]:
+            raise ValueError(
+                f"Veredicto incoherente en {entrada['slug']}: "
+                f"{entrada['veredicto']['nivel']} vs recalculado {rec['nivel']}"
+            )
+        if rec["provisional"] != entrada["veredicto"]["provisional"]:
+            raise ValueError(f"Provisionalidad incoherente en {entrada['slug']}")
+    return data
+
+
+def rank_legitimacy_platforms(plataformas: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ranking #1–#22. La compuerta de cobertura va primero; empates por nombre ascendente."""
+    def clave(p: dict[str, Any]) -> tuple[Any, ...]:
+        punt = p["puntuacion"]
+        return (
+            0 if punt["cobertura_peso"] >= UMBRAL_COBERTURA_MINIMA else 1,
+            -punt["valor_normalizado"],
+            -punt["cobertura_peso"],
+            p["nombre"].lower(),
+        )
+    return sorted(plataformas, key=clave)
+
+
+def render_legitimacy_badge(plat_legit: dict[str, Any], variant: str = "ficha") -> str:
+    ver, punt = plat_legit["veredicto"], plat_legit["puntuacion"]
+    prov = ' <span class="badge-provisional">Provisional</span>' if ver["provisional"] else ""
+    return (
+        f'<aside class="legitimacy-badge legitimacy-{ver["nivel"]}" data-variant="{variant}">'
+        f"<strong>{ver['etiqueta']}</strong>{prov} — {punt['valor_normalizado']:.1f} / 100 "
+        f"(suelo conservador: {punt['valor_conservador_sin_normalizar']:.2f} / 100; "
+        f"cobertura verificada: {int(punt['cobertura_peso'] * 100)}%) — "
+        f"Revisado: {plat_legit['fecha_ultima_revision']}. "
+        f"<a href=\"/es-legitima/#{plat_legit['slug']}\">Ver auditoría completa</a></aside>"
+    )
+
+
+_LEGITIMACY_COMPONENTES = (
+    ("Transparencia de pagos", 30, "transparencia_pagos"),
+    ("Elegibilidad LATAM", 25, "elegibilidad_latam"),
+    ("Entidad corporativa", 20, "entidad_corporativa"),
+    ("Reputación externa", 15, "reputacion_externa_auditada"),
+    ("Historial de pagos LATAM", 10, "historial_cumplimiento_pagos_latam"),
+)
+
+
+def build_es_legitima_content(
+    legitimacy_data: dict[str, Any], open_roles_count: int
+) -> tuple[str, str]:
+    """Cuerpo de /es-legitima/ (sin <h1>: lo pone la plantilla) + JSON-LD."""
+    ranking = rank_legitimacy_platforms(legitimacy_data["plataformas"])
+    meta = legitimacy_data["metadata"]
+    tasa = meta["tipo_cambio_referencia"]["tasa"]
+    tarjetas, filas = [], []
+    for i, p in enumerate(ranking, 1):
+        mp, el = p["metodo_pago_latam"], p["elegibilidad_mexico"]
+        proc = ", ".join(mp["procesadores"]) if mp["procesadores"] else "No publicado (pendiente de verificación)"
+        disc = (
+            f"<p class=\"aviso-discrepancia\">⚠️ Discrepancia documental: "
+            f"{html.escape(mp['detalle_discrepancia'])}</p>"
+            if mp["tiene_discrepancia_documental"]
+            else ""
+        )
+        conf = "".join(
+            f"<li>{html.escape(s['descripcion'])} "
+            f"<small>Fuente: {html.escape(s['fuente'])}, {s['fecha']}.</small></li>"
+            for s in p["senales_confianza"]
+        )
+        alert = "".join(
+            f"<li><strong>[{html.escape(a['severidad'])}]</strong> "
+            f"{html.escape(a['descripcion'])} "
+            f"<small>Fuente: {html.escape(a['fuente'])}, {a['fecha']}.</small></li>"
+            for a in p["senales_alerta"]
+        )
+        comp = "".join(
+            f"<li>{nombre} ({peso}%): "
+            + (
+                f"{c['puntuacion_componente']:.1f} / 100"
+                if c["puntuacion_componente"] is not None
+                else "Pendiente de verificación"
+            )
+            + "</li>"
+            for nombre, peso, clave in _LEGITIMACY_COMPONENTES
+            for c in [p["desglose_componentes"][clave]]
+        )
+        sitio = p["enlaces"]["sitio_oficial"]
+        sitio_html = (
+            f'<a href="{html.escape(sitio, quote=True)}" target="_blank" rel="noopener">Sitio oficial</a>'
+            if sitio
+            else "Pendiente de verificación"
+        )
+        tarjetas.append(f"""<article id="{p['slug']}" class="plataforma-auditada">
+    <h3>#{i} — {html.escape(p['nombre'])}</h3>
+    <p><strong>{html.escape(p['veredicto']['etiqueta'])}</strong> — {p['puntuacion']['valor_normalizado']:.1f} / 100 (suelo conservador: {p['puntuacion']['valor_conservador_sin_normalizar']:.2f} / 100; cobertura verificada: {int(p['puntuacion']['cobertura_peso'] * 100)}%). Sitio oficial: {sitio_html}. <a href="{p['enlaces']['ficha_trabajaia']}">Ficha en TrabajaIA</a></p>
+    <ul>{comp}</ul>
+    <p><strong>Cobro en México:</strong> {html.escape(proc)} · Frecuencia: {html.escape(mp['frecuencia']) if mp['frecuencia'] else 'No publicado (pendiente de verificación)'} · Día de pago: {html.escape(mp['dia_pago']) if mp['dia_pago'] else 'No publicado (pendiente de verificación)'} · Elegibilidad México: {'Sí' if el['elegible'] else 'Sin confirmar'}. Fuente: {html.escape(mp['fuente'])}, {mp['fecha_verificacion']}.</p>{disc}
+    <p><strong>Reseñas externas auditadas:</strong> Trustpilot, Glassdoor, Indeed y Reddit: Pendiente de verificación (sin puntuaciones ni conteos estimados).</p>
+    <p><strong>Señales de confianza:</strong></p><ul>{conf}</ul><p><strong>Señales de alerta:</strong></p><ul>{alert}</ul></article>""")
+        filas.append(
+            f"<tr><td><a href=\"/es-legitima/#{p['slug']}\">{html.escape(p['nombre'])}</a></td>"
+            f"<td>{html.escape(proc)}</td>"
+            f"<td>{html.escape(mp['frecuencia']) if mp['frecuencia'] else 'No publicado'}</td>"
+            f"<td>{html.escape(mp['dia_pago']) if mp['dia_pago'] else 'No publicado'}</td>"
+            f"<td>{'Sí — ver detalle' if mp['tiene_discrepancia_documental'] else 'No'}</td>"
+            f"<td>{'Sí' if el['elegible'] else 'Sin confirmar'}</td>"
+            f"<td>{html.escape(p['veredicto']['etiqueta'])}</td></tr>"
+        )
+    conteo: dict[str, int] = {}
+    etiqueta_nivel: dict[str, str] = {}
+    for p in ranking:
+        nivel = p["veredicto"]["nivel"]
+        conteo[nivel] = conteo.get(nivel, 0) + 1
+        etiqueta_nivel[nivel] = p["veredicto"]["etiqueta"]
+    orden_resumen = ["senales_solidas", "senales_mixtas", "datos_insuficientes", "precaucion", "verificada"]
+    resumen = " · ".join(
+        f"{etiqueta_nivel[n]}: {conteo[n]}" for n in orden_resumen if n in conteo
+    )
+    guia = """<section id="guia-anti-estafas"><h2>Guía anti-estafas: entrenamiento de IA en LATAM</h2>
+    <p>Lee también la guía extensa <a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">Cómo saber si una plataforma de IA es confiable</a>.</p>
+    <h3>Señales de alerta verificables</h3><ul>
+    <li><strong>Cobro por postularse o capacitarse:</strong> ninguna plataforma legítima de este ranking cobra por inscribirse, por el examen de ingreso o por «activar» tu cuenta.</li>
+    <li><strong>Depósitos, criptomonedas o tarjetas de regalo:</strong> esquemas de «tareas prepagadas» donde debes pagar para que te paguen son estafa.</li>
+    <li><strong>Ofertas no solicitadas por WhatsApp, Telegram o SMS:</strong> reclutadores que contactan desde números personales y piden seguir la conversación fuera del dominio oficial.</li>
+    <li><strong>Ingreso garantizado o fijo sin evaluación:</strong> ofertas que aseguran un monto diario o mensual sin pruebas, entrevista ni contrato.</li>
+    <li><strong>Dominios clonados (typosquatting):</strong> sitios que imitan la marca de plataformas reales (por ejemplo, Outlier o Alignerr) con una letra cambiada. Comprueba el dominio en /es-legitima/ y en la ficha /plataformas/&lt;slug&gt;.</li>
+    <li><strong>Petición de credenciales o acceso remoto:</strong> nadie legítimo pide contraseñas de PayPal, Stripe o tu banco, códigos SMS ni instalar software de acceso remoto.</li></ul>
+    <h3>Qué hacer ANTES de pagar o compartir documentos</h3><ul>
+    <li>Contrasta el dominio raíz: la URL donde inicias sesión debe coincidir exactamente con el sitio oficial enlazado en /es-legitima/ y en la ficha /plataformas/&lt;slug&gt;.</li>
+    <li>Cero pagos por adelantado: nunca transfieras dinero ni pagues comisiones externas. Si una plataforma te pide pagar, detente y repórtala.</li>
+    <li>Valida el flujo de verificación de identidad (KYC) antes de subir tu INE o pasaporte: las plataformas legítimas lo piden dentro de su plataforma oficial, nunca por chat.</li>
+    <li>Revisa los términos de contratista independiente: qué entidad legal firma el acuerdo y qué procesador paga.</li>
+    <li>Consulta la lista completa de verificación en <a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">Cómo saber si una plataforma de IA es confiable</a>.</li></ul>
+    <h3>Qué hacer SI YA pagaste o compartiste datos</h3><ul>
+    <li><strong>Si pagaste con tarjeta o transferencia:</strong> llama de inmediato a la línea de atención a fraudes de tu banco para bloquear la tarjeta y levantar el reporte. Si hiciste una transferencia SPEI en México, descarga el Comprobante Electrónico de Pago (CEP) en el portal de Banxico.</li>
+    <li><strong>Si compartiste fotos de tu INE, pasaporte o comprobante de domicilio:</strong> activa de inmediato el servicio de Bloqueo o Alertas Buró en Buró de Crédito y Círculo de Crédito, y guarda capturas de la conversación, las URLs y los comprobantes.</li>
+    <li><strong>Si entregaste contraseñas o instalaste software:</strong> cambia de inmediato las contraseñas de tu correo principal y de tus procesadores de pago (PayPal, Stripe, Airtm), cierra sesiones y desinstala el software.</li>
+    <li>Documenta todo y presenta una denuncia por fraude ante la policía cibernética de tu estado y, en México, ante la Guardia Nacional (088).</li></ul></section>"""
+    items = ", ".join(
+        f'{{"@type": "ListItem", "position": {i}, "name": "{p["nombre"]}", '
+        f'"url": "https://trabajaia.com/es-legitima/#{p["slug"]}"}}'
+        for i, p in enumerate(ranking, 1)
+    )
+    json_ld = (
+        '<script type="application/ld+json">{"@context": "https://schema.org", "@graph": ['
+        '{"@type": "WebPage", "@id": "https://trabajaia.com/es-legitima/", '
+        '"name": "¿Es legítima? Auditoría de plataformas de entrenamiento de IA en México y LATAM (2026)", "inLanguage": "es"}, '
+        '{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://trabajaia.com/"}, {"@type": "ListItem", "position": 2, "name": "¿Es legítima?", "item": "https://trabajaia.com/es-legitima/"}]}, '
+        f'{{"@type": "ItemList", "name": "Ranking de legitimidad de plataformas de IA", "itemListElement": [{items}]}}, '
+        '{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Una puntuación provisional significa que la plataforma es una estafa?", "acceptedAnswer": {"@type": "Answer", "text": "No. Provisional significa que faltan datos por auditar (entidad legal, reseñas externas e historial de pagos en LATAM) y que la puntuación puede cambiar cuando se verifiquen."}}, {"@type": "Question", "name": "¿Por qué no hay proyecciones de ingreso mensual?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el ingreso depende de las horas y tareas disponibles, que varían. TrabajaIA publica tarifas por hora verificadas, no ingresos mensuales proyectados."}}]}'
+        ']}</script>'
+    )
+    contenido = f"""<p><strong>Última auditoría: 5 de diciembre de 2026.</strong> {len(ranking)} plataformas indexadas · {open_roles_count} roles abiertos hoy (data/roles.json y data/platforms.json) · Tipo de cambio referencial: 1 USD = {tasa} MXN (ExchangeRate-API, 2026-12-05).</p>
+    <p class="aviso-provisionalidad"><strong>Todas las puntuaciones son provisionales</strong> (cobertura verificada del 55% en 21 plataformas y del 30% en Begun): los componentes de entidad corporativa, reputación externa e historial de pagos en LATAM están pendientes de verificación. Ninguna plataforma recibe el sello «Verificada» en este corte. Consulta los criterios completos en <a href="/como-verificamos/">Cómo verificamos</a> y la guía <a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">Cómo saber si una plataforma de IA es confiable</a>.</p>
+    <p>Resumen por nivel: {resumen}.</p>
+    <section id="ranking"><h2>Ranking de legitimidad</h2>{''.join(tarjetas)}</section>
+    <section id="tabla-pagos"><h2>Tabla comparativa de pagos en México y LATAM</h2>
+    <table><thead><tr><th>Plataforma</th><th>Procesador(es)</th><th>Frecuencia</th><th>Día de pago</th><th>Discrepancia / Estado</th><th>Elegibilidad México</th><th>Veredicto</th></tr></thead><tbody>{''.join(filas)}</tbody></table>
+    <p>Nota: los rangos por hora verificados están en cada ficha /plataformas/&lt;slug&gt; (data/platforms.json); su conversión puntual usa 1 USD = {tasa} MXN (2026-12-05). No se publican proyecciones de ingreso mensual.</p></section>
+    <section id="metodologia"><h2>Cómo interpretar las puntuaciones provisionales y los «Pendiente de verificación»</h2>
+    <p>La puntuación normalizada excluye del denominador los componentes en null, pero esos componentes bloquean el sello «Verificada». Begun cae en «Datos insuficientes» por tener solo 30% de cobertura (&lt; 50%). TrabajaIA no multiplica tarifas horarias por horas para proyectar ingresos mensuales. Metodología completa: <a href="/como-verificamos/">Cómo verificamos (/como-verificamos/)</a>.</p></section>
+    {guia}"""
+    return contenido, json_ld
 
 
 def platform_range_label(platform: dict[str, Any], roles: list[dict[str, Any]] | None, lang: str = "es") -> str:
@@ -4774,6 +5062,11 @@ def build_sitemap(domain: str, paths: list[str], lastmod: str) -> str:
             priority = "1.0"
         elif path in ("/empleos/", "/plataformas/", "/en/", "/en/jobs/", "/en/platforms/"):
             priority = "0.9"
+        elif path == "/es-legitima/":
+            # Índice de auditoría de las 22 plataformas: por debajo de
+            # home y de los directorios principales, por encima de las
+            # fichas y guías individuales.
+            priority = "0.8"
         else:
             priority = "0.7"
         loc = f"https://{domain}{path}"
@@ -4887,6 +5180,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     platforms = load_json(DATA_DIR / "platforms.json")
     roles = load_json(DATA_DIR / "roles.json")
     rates = load_json(DATA_DIR / "rates.json")
+    # Auditoría de legitimidad (ítem 4, 5 dic 2026): se valida en cada
+    # build; si el JSON no coincide 1:1 con platforms.json o una
+    # puntuación no recalcula, el build falla en vez de publicar.
+    legitimacy_data = load_and_validate_legitimacy(LEGITIMACY_JSON, platforms)
+    legit_by_slug = {p["slug"]: p for p in legitimacy_data["plataformas"]}
     # Foto fechada de precios de Gangaka (poder adquisitivo): se valida
     # como el resto de datos; si falta o está vacía, el build falla en
     # vez de publicar una página sin productos.
@@ -5067,6 +5365,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/simulador/", "Simulador"), ("/saturacion/", "Saturación"),
             ("/poder-adquisitivo/", "Poder adquisitivo"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"),
+            ("/es-legitima/", "¿Es legítima?"),
             ("/como-verificamos/", "Cómo verificamos"), ("/feed.xml", "RSS"),
         ]
     )
@@ -5077,7 +5376,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
             ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
             ("/en/saturation/", "Saturation"), ("/en/purchasing-power/", "Purchasing power"),
-            ("/en/glossary/", "Glossary"), ("/como-verificamos/", "How we verify"),
+            ("/en/glossary/", "Glossary"), ("/es-legitima/", "Is it legit?"),
+            ("/como-verificamos/", "How we verify"),
             ("/feed.xml", "RSS"),
         ]
     )
@@ -5177,6 +5477,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
+                "nav_es_legitima_class": "nav-link is-active" if active_nav == "es_legitima" else "nav-link",
                 "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
 
                 "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
@@ -5523,6 +5824,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 ),
                 "pay_terms_html": pay_terms_html(platform, "es"),
                 "trust_html": platform_trust_html(platform, len(p_roles)),
+                "legitimacy_badge_html": render_legitimacy_badge(legit_by_slug[pid], "ficha"),
             },
         )
         # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
@@ -5622,6 +5924,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "roles_html": p_roles_html,
                 "semaforo_note_html": blocks["semaforo_note_html"],
                 "trust_html": platform_trust_html(platform, len(p_roles), "es"),
+                "legitimacy_badge_html": render_legitimacy_badge(legit_by_slug[pid], "seo_mx"),
             },
         )
         # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
@@ -6513,6 +6816,38 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="inicio",
     )
     sitemap_paths.append("/como-verificamos/")
+
+    # 7a2. Auditoría de legitimidad (/es-legitima/index.html).
+    # Página de ranking (ítem 4, 5 dic 2026): 22 plataformas con su
+    # puntuación provisional, tabla comparativa de pagos y guía
+    # anti-estafas. Sin versión /en/ por ahora (mismo precedente que
+    # /como-verificamos/, /novedades/ y /academia/).
+    es_legitima_tpl = load_template(TEMPLATES_DIR / "es-legitima.html")
+    es_legitima_content, es_legitima_jsonld = build_es_legitima_content(
+        legitimacy_data, len(open_roles)
+    )
+    es_legitima_html = render_template(
+        es_legitima_tpl,
+        {
+            "jsonld_html": es_legitima_jsonld,
+            "contenido_html": es_legitima_content,
+        },
+    )
+    pages["es-legitima/index.html"] = render_page(
+        page_title=(
+            "¿Es legítima? Auditoría de plataformas de entrenamiento de IA "
+            f"en México y LATAM (2026) — {site['site_name']}"
+        ),
+        meta_description=(
+            "Auditoría verificable de las 22 plataformas de IA: pagos en "
+            "México y LATAM, elegibilidad y señales de alerta. "
+            "Puntuaciones provisionales."
+        ),
+        canonical_path="/es-legitima/",
+        content_html=es_legitima_html,
+        active_nav="es_legitima",
+    )
+    sitemap_paths.append("/es-legitima/")
 
     # 7b. Mapa de Compatibilidad de Perfil (/compatibilidad/index.html).
     # Auditoría Gemini Top 8: cuestionario de 3 preguntas que ordena los
