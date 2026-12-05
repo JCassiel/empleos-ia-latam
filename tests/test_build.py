@@ -168,10 +168,10 @@ def _platforms_by_id():
     return {p["id"]: p for p in load("platforms.json")}
 
 
-def test_calculator_role_rows_trece_con_paga_y_uno_sin_paga():
+def test_calculator_role_rows_dieciseis_con_paga_y_uno_sin_paga():
     roles = load("roles.json")
     paid_html, unpaid_html = B.build_calculator_role_rows(roles, _platforms_by_id())
-    assert paid_html.count("<tr>") == 13
+    assert paid_html.count("<tr>") == 16
     assert unpaid_html.count("<li>") == 1
     # Los dos roles sin paga (Rise, Lilt) se eliminaron con la limpieza
     # de plataformas sin referido. Desde el 4 dic 2026 hay uno sin paga
@@ -188,10 +188,10 @@ def test_calculator_role_rows_mensual_coincide_con_compute_monthly_potential():
     assert "$20,784 USD/mes" in paid_html
     # Tope $10/hora a 40 h/semana (valor por defecto): 10 * 40 * 4.33 = 1,732.
     assert "$1,732 USD/mes" in paid_html
-    # Ordenados por tope descendente: el primer rol es de tope $160
-    # (TELUS Global AI Expert, $45–$160/hora).
+    # Ordenados por tope descendente: el primer rol es de tope $200
+    # (Business Strategy & Decision-Making Expert, Mercor, 5 dic 2026).
     first_row = paid_html.split("<tr>")[1]
-    assert "$45–$160/hora" in first_row
+    assert "$200/hora" in first_row
 
 
 def test_calculator_role_rows_aplicar_usa_referido_del_rol():
@@ -408,11 +408,11 @@ def test_build_site_meta_description_rol_y_plataforma(tmp_path):
     assert "Difficulty: easy" in rol_en
     plataforma = (out / "plataformas" / "mercor.html").read_text(
         encoding="utf-8")
-    assert "7 roles abiertos en TrabajaIA" in plataforma
+    assert "10 roles abiertos en TrabajaIA" in plataforma
     assert "Acepta México" in plataforma
     plataforma_en = (out / "en" / "platforms" / "mercor.html").read_text(
         encoding="utf-8")
-    assert "7 open roles listed here" in plataforma_en
+    assert "10 open roles listed here" in plataforma_en
     assert "Accepts Mexico" in plataforma_en
 
 
@@ -875,33 +875,83 @@ def test_parse_pay_low_sin_paga_por_hora():
     assert B.parse_pay_low("$54/task") is None
 
 
-def test_pay_bar_html_rango_llena_desde_cero_hasta_tope():
-    # v5 "El Radar": la barra llena desde $0 hasta el tope del rango
-    # ($110 de $120 = 91.67 %), con el marcador en esa posición.
-    out = B.pay_bar_html(85.0, 110.0)
-    assert 'class="pay-bar"' in out
-    assert 'class="pay-bar-fill" style="width: 91.67%"' in out
-    assert 'class="pay-bar-marker" style="left: 91.67%"' in out
-    assert "Rango de paga de $85 a $110 USD por hora" in out
+def test_role_pay_display_rango_muestra_minimo_y_maximo_con_mxn():
+    # Ítem 1 (5 dic 2026): rango completo, nunca "Hasta" delante, y el
+    # equivalente en MXN solo para el tope, con la tasa de rates.json.
+    rate = B.mxn_rate()
+    assert rate is not None
+    mxn = B.format_currency(int(round(110.0 * rate)))
+    display, cls, has_pay, low, top = B.role_pay_display("$85–$110/hora")
+    assert display == f"$85–$110 USD/hora (hasta ≈ {mxn} MXN/hora)"
+    assert cls == "role-pay role-pay--known"
+    assert has_pay is True
+    assert (low, top) == (85.0, 110.0)
 
 
-def test_pay_bar_html_valor_unico_llena_toda_la_pista():
-    # $120/hora llena la pista entera: en v4 quedaba solo un marcador
-    # en el extremo derecho y la barra se veía rota.
-    out = B.pay_bar_html(120.0, 120.0)
-    assert 'class="pay-bar-fill" style="width: 100.00%"' in out
-    assert 'class="pay-bar-marker" style="left: 100.00%"' in out
-    assert "Tarifa de $120 USD por hora" in out
+def test_role_pay_display_tarifa_unica_sin_hasta():
+    display, _, _, low, top = B.role_pay_display("$200/hora")
+    assert display.startswith("$200 USD/hora")
+    assert "Hasta $200" not in display
+    assert (low, top) == (200.0, 200.0)
 
 
-def test_pay_bar_html_valor_medio_llena_la_mitad():
-    out = B.pay_bar_html(60.0, 60.0)
-    assert 'class="pay-bar-fill" style="width: 50.00%"' in out
-    assert 'class="pay-bar-marker" style="left: 50.00%"' in out
+def test_role_pay_display_sin_paga():
+    display, cls, has_pay, low, top = B.role_pay_display(None)
+    assert display == "Paga no publicada"
+    assert cls == "role-pay role-pay--unknown"
+    assert has_pay is False
+    assert (low, top) == (None, None)
 
 
-def test_pay_bar_html_sin_paga_es_vacia():
-    assert B.pay_bar_html(None, None) == ""
+def test_role_pay_display_en_usa_hr_y_up_to():
+    display, _, _, _, _ = B.role_pay_display("$85–$110/hora", "en")
+    assert display.startswith("$85–$110 USD/hr")
+    assert "USD/hora" not in display
+    assert "Paga no publicada" not in display
+    display, _, _, _, _ = B.role_pay_display(None, "en")
+    assert display == "Pay not published"
+
+
+def test_role_hours_note_html_sin_horas_no_proyecta():
+    # Ítem 1: sin horas publicadas no hay mensual ni proyección: la nota
+    # dice que no hay sueldo fijo y que las horas no están garantizadas.
+    note = B.role_hours_note_html(_card_role(hours_per_week=None))
+    assert 'class="role-hours-note"' in note
+    assert "Sin sueldo fijo" in note
+    assert "no están garantizadas" in note
+    assert "USD/mes" not in note
+
+
+def test_role_hours_note_html_con_horas_cita_el_dato():
+    note = B.role_hours_note_html(_card_role(hours_per_week=25))
+    assert "25 h/semana" in note
+    assert "no es una garantía de horas" in note
+    assert "USD/mes" not in note
+
+
+def test_role_hours_note_html_sin_paga_pide_preguntar():
+    note = B.role_hours_note_html(_card_role(pay=None))
+    assert "no publica la tarifa" in note
+    assert "Pregunta la tarifa antes de aceptar" in note
+
+
+def test_role_verified_html_usa_last_verified_del_rol():
+    out = B.role_verified_html(_card_role())
+    assert 'class="role-verified"' in out
+    assert "Verificado el" in out
+    assert "USD/mes" not in out
+
+
+def test_platform_range_label_deriva_de_los_roles():
+    # Ítem 1: con roles verificados el rango es el de los roles (mínimo
+    # de los mínimos a máximo de los máximos), no el de la plataforma.
+    roles = load("roles.json")
+    mercor_roles = [r for r in roles if r["platform_id"] == "mercor"]
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    assert B.platform_range_label(platforms["mercor"], mercor_roles) == "$35–$200 USD/hora"
+    assert B.platform_range_label(platforms["mercor"], mercor_roles, "en") == "$35–$200 USD/hr"
+    # Sin roles, se muestra el rango que publica la propia plataforma.
+    assert B.platform_range_label(platforms["dataannotation"], []) == platforms["dataannotation"].get("pay_range", "")
 
 
 def test_render_platform_logo_mercor_usa_archivo():
@@ -932,15 +982,13 @@ def test_ledger_action_tiene_espacio_entre_botones():
     assert "flex-wrap: wrap" in block
 
 
-def test_pay_bar_html_en_usa_etiquetas_en_ingles():
-    # 3 dic 2026: la barra de paga y el alt del logo se generaban en
-    # español también en /en/ ("Rango de paga…", "Logo de Mercor").
-    out = B.pay_bar_html(85.0, 110.0, "en")
-    assert "Pay range of $85 to $110 USD per hour" in out
-    assert "Rango de paga" not in out
-    out = B.pay_bar_html(120.0, 120.0, "en")
-    assert "Rate of $120 USD per hour" in out
-    assert "Tarifa de" not in out
+def test_role_pay_display_en_sin_hasta_delante():
+    # 5 dic 2026 (ítem 1): en /en/ tampoco hay "Up to" delante de un
+    # rango ni de una tarifa única; el "up to" vive solo en el sufijo MXN.
+    display, _, _, _, _ = B.role_pay_display("$85–$110/hora", "en")
+    assert not display.startswith("Up to")
+    display, _, _, _, _ = B.role_pay_display("$200/hora", "en")
+    assert not display.startswith("Up to")
 
 
 def test_render_platform_logo_en_usa_alt_en_ingles():
@@ -949,25 +997,26 @@ def test_render_platform_logo_en_usa_alt_en_ingles():
     assert "Logo de" not in out
 
 
-def test_render_role_card_simplificada_sin_barra_con_mensual():
-    # Mobile-first 3 dic 2026: la tarjeta de lista ya no lleva barra de
-    # paga, resumen, fecha de verificación ni WhatsApp (eso vive en la
-    # página de detalle). Conserva paga + mensual con spans, aplicar y
-    # los data-* de filtros/orden. La barra sigue existiendo como helper
-    # (pay_bar_html) y en la página de detalle.
+def test_render_role_card_sin_mensual_con_nota_y_verificado():
+    # Ítem 1 (5 dic 2026): la tarjeta de lista ya no lleva barra de paga
+    # ni mensual (eso era proyectar un sueldo). Lleva la tarifa por hora
+    # completa, la nota honesta de horas, su fecha de verificación y el
+    # enlace a /como-verificamos/. Tampoco lleva resumen ni WhatsApp.
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
     assert 'class="pay-bar"' not in html_out
-    assert 'class="role-verified"' not in html_out
+    assert 'class="role-monthly"' not in html_out
+    assert "USD/mes" not in html_out
     assert 'class="card-summary"' not in html_out
     assert "wa.me" not in html_out
     assert "Compartir por WhatsApp" not in html_out
-    # 45 USD/hora x 20 h/semana = $3,897 USD/mes, con spans para el slider.
-    assert '<strong class="monthly-value">$3,897 USD/mes</strong>' in html_out
-    assert '<span class="monthly-hours">20</span> h/semana' in html_out
-    # La unidad "· 20 h/semana" va envuelta en .monthly-unit (nowrap): sin
-    # ella se partía entre líneas ("· 20" / "h/semana") o el "·" quedaba
-    # colgando al final de la línea del mensual.
-    assert '<span class="monthly-unit">· <span class="monthly-hours">20</span> h/semana</span>' in html_out
+    # Tarifa por hora completa del fixture ($16–$45/hora), con su
+    # equivalente en MXN.
+    assert "$16–$45 USD/hora" in html_out
+    # Nota de horas (20 h/semana publicadas) + fecha + enlace.
+    assert 'class="role-hours-note"' in html_out
+    assert "20 h/semana" in html_out
+    assert 'class="role-verified"' in html_out
+    assert 'href="/como-verificamos/"' in html_out
     # El botón de aplicar es lima: en v5 el lima es solo para la paga
     # y para aplicar.
     assert 'class="btn btn--accent"' in html_out
@@ -978,22 +1027,23 @@ def test_render_role_card_simplificada_sin_barra_con_mensual():
     assert "Remoto" in html_out
 
 
-def test_render_role_card_sin_horas_proyecta_a_25():
+def test_render_role_card_sin_horas_no_proyecta_mensual():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(hours_per_week=None), _card_platform())
-    # 45 USD/hora x 25 h/semana = $4,871 USD/mes.
-    assert '<strong class="monthly-value">$4,871 USD/mes</strong>' in html_out
-    assert '<span class="monthly-hours">25</span> h/semana' in html_out
+    assert "USD/mes" not in html_out
+    assert "role-monthly" not in html_out
+    assert "Sin sueldo fijo" in html_out
 
 
-def test_render_role_card_sin_horas_marca_estimado():
+def test_render_role_card_sin_horas_lleva_nota_estandar():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(hours_per_week=None), _card_platform())
-    assert '<span class="monthly-estimate">estimado a </span>' in html_out
+    assert '<p class="role-hours-note">Sin sueldo fijo: se paga solo por hora trabajada y las horas no están garantizadas.</p>' in html_out
 
 
-def test_render_role_card_con_horas_no_marca_estimado():
+def test_render_role_card_con_horas_cita_el_dato():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(hours_per_week=40), _card_platform())
-    assert "monthly-estimate" not in html_out
-    assert '<span class="monthly-hours">40</span> h/semana' in html_out
+    assert "40 h/semana" in html_out
+    assert "no es una garantía de horas" in html_out
+    assert "USD/mes" not in html_out
 
 
 def test_render_role_card_sin_paga_no_lleva_barra_ni_mensual():
@@ -1001,6 +1051,7 @@ def test_render_role_card_sin_paga_no_lleva_barra_ni_mensual():
     assert "Paga no publicada" in html_out
     assert 'class="pay-bar"' not in html_out
     assert 'class="role-monthly"' not in html_out
+    assert "no publica la tarifa" in html_out
 
 
 def test_filter_buttons_activo_lleva_clase_y_atributo():
@@ -1015,7 +1066,7 @@ def test_build_v5_radar_completo(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     html_files = list(out.rglob("*.html"))
-    assert len(html_files) == 210  # 208 anteriores + fichas ES y EN del rol nuevo (4 dic 2026)
+    assert len(html_files) == 224  # 210 anteriores + 6 fichas ES/EN de los 3 roles nuevos (5 dic 2026) + /como-verificamos/ + 3 comparativas + 2 alternativas + 2 índices de sección
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1025,27 +1076,22 @@ def test_build_v5_radar_completo(tmp_path):
 
     empleos = (out / "empleos" / "index.html").read_text(encoding="utf-8")
     roles = load("roles.json")
-    # Mobile-first 3 dic 2026: las tarjetas de lista ya no llevan barra
-    # de paga (sigue en la página de detalle de cada rol).
+    # Ítem 1 (5 dic 2026): las tarjetas de lista ya no llevan barra de
+    # paga ni mensual; llevan la tarifa por hora, la nota de horas, su
+    # fecha de verificación y el enlace a /como-verificamos/.
     assert empleos.count('class="pay-bar"') == 0
-    # ...pero sí llevan paga + mensual, y el JSON-LD sigue ahí.
-    # Solo los roles con paga publicada llevan mensual (el de Alignerr
-    # del 4 dic no publica paga).
-    assert empleos.count('class="role-monthly"') == len([r for r in roles if r.get("pay")])
+    assert empleos.count('class="role-monthly"') == 0
+    assert "USD/mes" not in empleos
+    assert "role-hours-note" in empleos
+    assert "role-verified" in empleos
+    assert 'href="/como-verificamos/"' in empleos
+    # El JSON-LD sigue ahí.
     assert "application/ld+json" in empleos
-    assert 'id="hours-control"' in empleos
-    assert 'data-hours="40"' in empleos
-    # TOTAL ESTIMADO: suma del mensual de todos los roles abiertos.
-    esperado = sum(
-        B.compute_monthly_potential(
-            B.parse_pay_top(r.get("pay")),
-            r.get("hours_per_week") if r.get("hours_per_week") is not None else 25,
-        )
-        or 0
-        for r in roles
-    )
-    assert "TOTAL ESTIMADO" in empleos
-    assert f"{B.format_currency(esperado)} USD/mes" in empleos
+    # Encabezado honesto de paga: la tarifa máxima publicada, sin total
+    # mensual inventado.
+    assert "Hasta $200 USD/hora" in empleos
+    assert "Sin sueldo fijo" in empleos
+    assert "TOTAL ESTIMADO" not in empleos
 
 
 def test_build_genera_404_fuera_del_sitemap(tmp_path):
@@ -1058,7 +1104,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert 'href="/plataformas/"' in not_found
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "404.html" not in sitemap
-    assert sitemap.count("<url>") == 205  # 210 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
+    assert sitemap.count("<url>") == 219  # 224 páginas - 404.html - 4 países sin roles verificados (Argentina, Colombia, Chile, Perú); las 44 «Trabajar en…», las 2 de compatibilidad, las 2 del simulador, las 2 de saturación y las 2 de poder adquisitivo sí entran
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1082,12 +1128,14 @@ def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
     assert "Alta" in page
 
 
-def test_build_pagina_de_rol_sin_horas_marca_estimado(tmp_path):
+def test_build_pagina_de_rol_sin_horas_lleva_nota_estandar(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     page = (out / "empleos" / "mexican-spanish-linguistic-expert-mercor" / "index.html").read_text(encoding="utf-8")
-    assert '<span class="monthly-estimate">estimado a </span>' in page
+    assert "Sin sueldo fijo" in page
     assert "Horas no publicadas" in page
+    assert "USD/mes" not in page
+    assert "monthly-estimate" not in page
 
 
 def test_build_todas_las_paginas_de_rol_en_sitemap(tmp_path):
@@ -1167,17 +1215,17 @@ def test_build_pagina_de_area_con_paga_y_guias(tmp_path):
 
 
 def test_build_estadisticas_de_paga_en_pagina_de_area(tmp_path):
-    # Finanzas (n=1): típica del único rol, con aviso de muestra pequeña.
+    # Finanzas (n=2): típica de los dos roles, con aviso de muestra pequeña.
     # Evaluación en español (n=5): típica de 5 tarifas, sin aviso.
     out = tmp_path / "site"
     B.build_site(out)
     finanzas = (out / "categorias" / "finanzas-contabilidad.html").read_text(encoding="utf-8")
     assert "Estadísticas de paga" in finanzas
     assert "Paga típica (mediana)" in finanzas
-    assert "$45 USD/hora" in finanzas
-    assert "$30–$60 USD/hora" in finanzas
+    assert "$82.50 USD/hora" in finanzas
+    assert "$30–$180 USD/hora" in finanzas
     assert "Paga declarada en los roles listados" in finanzas
-    assert "Muestra pequeña: solo 1 tarifa publicada" in finanzas
+    assert "Muestra pequeña: solo 2 tarifas publicadas" in finanzas
     espanol = (out / "categorias" / "evaluacion-en-espanol.html").read_text(encoding="utf-8")
     assert "$30 USD/hora" in espanol
     assert "$8–$40 USD/hora" in espanol
@@ -1186,20 +1234,20 @@ def test_build_estadisticas_de_paga_en_pagina_de_area(tmp_path):
 
 
 def test_build_estadisticas_de_paga_en_ficha_de_plataforma(tmp_path):
-    # Mercor (n=7): típica, rango y nº de tarifas desde sus roles listados.
+    # Mercor (n=10): típica, rango y nº de tarifas desde sus roles listados.
     out = tmp_path / "site"
     B.build_site(out)
     mercor = (out / "plataformas" / "mercor.html").read_text(encoding="utf-8")
     assert "Estadísticas de paga" in mercor
-    assert "$80 USD/hora" in mercor
-    assert "$35–$120 USD/hora" in mercor
+    assert "$92.50 USD/hora" in mercor
+    assert "$35–$200 USD/hora" in mercor
     assert "Tarifas publicadas" in mercor
     assert "Muestra pequeña" not in mercor
     mercor_en = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
     assert "Pay statistics" in mercor_en
     assert "Typical pay (median)" in mercor_en
-    assert "$80 USD/hr" in mercor_en
-    assert "$35–$120 USD/hr" in mercor_en
+    assert "$92.50 USD/hr" in mercor_en
+    assert "$35–$200 USD/hr" in mercor_en
     assert "Small sample" not in mercor_en
 
 
@@ -1355,7 +1403,7 @@ def test_build_pagina_plataforma_lleva_es_confiable(tmp_path):
     assert "¿Es confiable Mercor?" in page
     assert "¿Cuánto paga Mercor?" in page
     assert "¿Acepta personas en México?" in page
-    assert "Sí. Tiene 7 roles abiertos elegibles desde México." in page
+    assert "Sí. Tiene 10 roles abiertos elegibles desde México." in page
     # Nunca se promete seguridad absoluta.
     assert "100 % segura" not in page
     assert "100% segura" not in page
@@ -1385,13 +1433,12 @@ def test_build_ficha_en_sin_espanol_en_alt_ni_etiquetas(tmp_path):
     en_page = (out / "en" / "platforms" / "mercor.html").read_text(encoding="utf-8")
     assert 'alt="Mercor logo"' in en_page
     assert 'aria-label="Footer links"' in en_page
-    # Mobile-first 3 dic 2026: las tarjetas de la ficha ya no llevan
-    # barra de paga, así que su aria-label en inglés se verifica en la
-    # página de detalle del rol, donde la barra sigue.
+    # Ítem 1 (5 dic 2026): la barra de paga ya no existe en ningún lado,
+    # así que su aria-label en inglés se verifica por la tarifa por hora
+    # en inglés en la página de detalle del rol.
     en_role = (out / "en" / "jobs" / "spanish-linguistic-expert-mercor" / "index.html").read_text(encoding="utf-8")
-    assert "Pay range of" in en_role or "Rate of" in en_role
-    assert "Rango de paga de" not in en_role
-    assert "Tarifa de" not in en_role
+    assert "$40 USD/hr" in en_role
+    assert "USD/hora" not in en_role
     assert 'alt="Logo de' not in en_page
     assert "Rango de paga de" not in en_page
     assert "Tarifa de" not in en_page
@@ -1458,7 +1505,7 @@ def test_build_todos_los_roles_llevan_pasos_para_postularte(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     roles = [r for r in load("roles.json") if r.get("status") == "open"]
-    assert len(roles) == 14
+    assert len(roles) == 17
     for role in roles:
         es = (out / "empleos" / role["id"] / "index.html").read_text(encoding="utf-8")
         assert "Pasos para postularte" in es, role["id"]
@@ -1632,7 +1679,7 @@ def test_build_novedades_y_feed(tmp_path):
     assert "<title>Novedades — TrabajaIA</title>" in page
     assert "Roles nuevos" in page
     assert "Últimas guías" in page
-    assert "Última actualización del tablero: 4 de diciembre de 2026" in page
+    assert "Última actualización del tablero: 5 de diciembre de 2026" in page
     assert 'href="/feed.xml"' in page
     # El feed es XML válido, con los roles nuevos y las últimas guías.
     feed = (out / "feed.xml").read_text(encoding="utf-8")
@@ -1641,7 +1688,7 @@ def test_build_novedades_y_feed(tmp_path):
     channel = root.find("channel")
     assert channel.find("title").text == "TrabajaIA — Novedades"
     items = channel.findall("item")
-    assert len(items) == 16  # 11 roles nuevos en la ventana de 7 días (first_seen >= 2026-11-26) + 5 guías
+    assert len(items) == 19  # 14 roles nuevos en la ventana de 7 días (first_seen >= 2026-11-26) + 5 guías
     links = [i.find("link").text for i in items]
     assert "https://trabajaia.com/empleos/market-research-expert-insights-ai-trainer-mercor/" in links
     assert all("https://trabajaia.com/" in link for link in links)
@@ -1705,13 +1752,13 @@ def test_rss_por_area(tmp_path):
         pub_dates = [parsedate_to_datetime(i.find("pubDate").text) for i in items]
         assert all(pub.tzinfo is not None for pub in pub_dates)
         assert pub_dates == sorted(pub_dates, reverse=True)
-    # El feed general no cambia: 16 ítems.
+    # El feed general no cambia: 19 ítems.
     feed = (out / "feed.xml").read_text(encoding="utf-8")
-    assert len(ET.fromstring(feed).find("channel").findall("item")) == 16
+    assert len(ET.fromstring(feed).find("channel").findall("item")) == 19
     # Los feeds por área no entran al sitemap (como /feed.xml) ni suman páginas HTML.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "feed.xml" not in sitemap
-    assert len(list(out.rglob("*.html"))) == 210
+    assert len(list(out.rglob("*.html"))) == 224
 
 
 def test_academia_indice_y_seis_modulos(tmp_path):
@@ -1857,14 +1904,14 @@ def test_build_paginas_por_pais(tmp_path):
     B.build_site(out)
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "<title>Trabajos de entrenamiento de IA en México — TrabajaIA</title>" in mexico
-    assert "14 roles abiertos verificados" in mexico
+    assert "17 roles abiertos verificados" in mexico
     assert "Plataformas verificadas en México" in mexico
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Aún no tenemos roles con elegibilidad verificada para Colombia." in colombia
     assert "Aún sin roles verificados" in colombia
     paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
     assert 'href="/mexico/"' in paises
-    assert "14 roles verificados" in paises
+    assert "17 roles verificados" in paises
     assert "Próximamente — aún sin roles verificados" in paises
     assert 'href="/mexico/#que-esperar"' in paises
     # Solo México (con roles) y el índice entran al sitemap.
@@ -1968,7 +2015,7 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     assert '<div id="roles-sorted" class="ledger" hidden></div>' in page
     # Contador de resultados (ya existía: se actualiza con los filtros).
     assert 'id="roles-counter"' in page
-    assert "Mostrando 14 de 14 roles" in page
+    assert "Mostrando 17 de 17 roles" in page
 
 
 def test_build_empleos_tiene_filtros_colapsables(tmp_path):
@@ -2032,15 +2079,15 @@ def test_filtro_paga_minima_en_empleos(tmp_path):
     css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
     assert ".filter-note {" in css
     # Conteos reales del catálogo con la semántica del filtro (tope del
-    # rango >= mínimo): 14 roles, 13 con paga publicada (el de Alignerr
+    # rango >= mínimo): 17 roles, 16 con paga publicada (el de Alignerr
     # del 4 dic no publica paga y no aparece con el filtro activo).
     roles = load("roles.json")
     tops = [B.parse_pay_top(r.get("pay")) for r in roles if r.get("status") == "open"]
-    assert len(tops) == 14
+    assert len(tops) == 17
     paid_tops = [t for t in tops if t is not None]
-    assert len(paid_tops) == 13
+    assert len(paid_tops) == 16
     counts = {m: sum(1 for t in paid_tops if t >= m) for m in (10, 15, 20, 30, 40)}
-    assert counts == {10: 13, 15: 11, 20: 11, 30: 10, 40: 8}
+    assert counts == {10: 16, 15: 14, 20: 14, 30: 13, 40: 11}
 
 
 def test_filtro_paga_minima_nodo(tmp_path):
@@ -2064,7 +2111,7 @@ def test_filtro_paga_minima_nodo(tmp_path):
     )
     assert run.returncode == 0, run.stdout + run.stderr
     assert "Paga mínima OK" in run.stdout
-    assert "Counts: 10=13 15=11 20=11 30=10 40=8" in run.stdout
+    assert "Counts: 10=16 15=14 20=14 30=13 40=11" in run.stdout
 
 
 def test_filtro_sin_experiencia_en_empleos(tmp_path):
@@ -2095,10 +2142,10 @@ def test_filtro_sin_experiencia_en_empleos(tmp_path):
     # En el archivo la comilla va escapada (\"), así se lee el literal.
     assert '/guias/como-postularse-sin-experiencia\\">' in js
     # Las tarjetas llevan el dato: 5 verdaderos (los del Nivel 1 de la guía
-    # de niveles) y 9 falsos; el de grabación de voz de micro1 es sencillo
+    # de niveles) y 12 falsos; el de grabación de voz de micro1 es sencillo
     # pero sus requisitos no están documentados, así que queda fuera.
     assert page.count('data-sin-experiencia="true"') == 5
-    assert page.count('data-sin-experiencia="false"') == 9
+    assert page.count('data-sin-experiencia="false"') == 12
     roles = load("roles.json")
     assert [r["id"] for r in roles if r.get("sin_experiencia")] == [
         "quality-assurance-rater-spanish-speakers-in-mexico-telus",
@@ -2203,7 +2250,7 @@ def test_simulador_tarjetas_solo_datos_documentados():
 
 def test_mapa_compatibilidad_paginas(tmp_path):
     # Top 8, 3 dic 2026: /compatibilidad/ y /en/compatibility/ con las 3
-    # preguntas, los 14 roles abiertos y el semáforo de cada uno.
+    # preguntas, los 17 roles abiertos y el semáforo de cada uno.
     out = tmp_path / "site"
     B.build_site(out)
     roles = [r for r in load("roles.json") if r.get("status") == "open"]
@@ -2218,14 +2265,14 @@ def test_mapa_compatibilidad_paginas(tmp_path):
         assert "No predice que te contraten" in body or "does not predict" in body
         for role in roles:
             assert f"/empleos/{role['id']}/" in body
-    # 5 roles con el flag sin experiencia, 9 sin él (como en /empleos/).
+    # 5 roles con el flag sin experiencia, 12 sin él (como en /empleos/).
     assert page.count("Marcado como apto sin experiencia") == 5
-    assert page.count("No documentado si exige experiencia") == 9
+    assert page.count("No documentado si exige experiencia") == 12
     assert en_page.count("Marked as suitable with no experience") == 5
-    assert en_page.count("Not documented whether it requires experience") == 9
-    # Sin JS el orden es por tope de paga: primero el TELUS de $160/hora.
+    assert en_page.count("Not documented whether it requires experience") == 12
+    # Sin JS el orden es por tope de paga: primero el Mercor de $200/hora.
     first = page.index('class="compat-item"')
-    assert 'data-title="Global AI Expert &amp; Evaluator"' in page[first:first + 400]
+    assert 'data-title="Business Strategy &amp; Decision-Making Expert"' in page[first:first + 400]
     # Sitemap, hreflang, menú, pie y cruce desde la calculadora.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/compatibilidad/</loc>" in sitemap
@@ -2665,7 +2712,7 @@ def test_poder_adquisitivo_snapshot():
 
 def test_poder_adquisitivo_paginas(tmp_path):
     # Calculadora de Poder Adquisitivo Local, 3 dic 2026: /poder-adquisitivo/
-    # y /en/purchasing-power/ con panel, 13 roles, tabla de 173 productos
+    # y /en/purchasing-power/ con panel, 16 roles, tabla de 173 productos
     # del snapshot, foto fechada y cruces (menú, pie, calculadora).
     out = tmp_path / "site"
     B.build_site(out)
@@ -2678,32 +2725,32 @@ def test_poder_adquisitivo_paginas(tmp_path):
         assert 'id="pap-horas"' in body
         assert 'id="pap-roles-data"' in body
         assert 'id="pap-cuerpo"' in body
-        # 13 roles con paga por hora en el selector; el valor inicial es
+        # 16 roles con paga por hora en el selector; el valor inicial es
         # el rol de menor paga con neto documentado: Android AI Evaluator
         # $8–$10/hora (Outlier, PayPal).
-        assert body.count("<option value=") >= 13
+        assert body.count("<option value=") >= 16
         assert 'value="android-ai-evaluator-spanish-mexico-outlier" selected' in body
         # Tabla: una fila por producto del snapshot, con ficha en Gangaka.
         assert body.count("<tr data-product-id=") == 173
         assert body.count('href="https://gangaka.com/producto/') == 173
         assert "$26,999 MXN" in body
         # Foto fechada, nunca precio actual; tasa con fecha y fuente.
-        assert "4 de diciembre de 2026" in body or "December 4, 2026" in body
+        assert "5 de diciembre de 2026" in body or "December 5, 2026" in body
         assert "no el precio actual" in body or "not the current price" in body
         assert "3 de diciembre de 2026" in body or "December 3, 2026" in body
-        assert "19.6817 MXN" in body
+        assert "19.7626 MXN" in body
         assert "ExchangeRate-API" in body
         # El neto del rol por defecto: $10 × 20 h × 4,33 = $866 USD
         # (PayPal semanal: 4,45% + US$0,30 por pago + IVA + conversión
-        # 3,5% + IVA) ≈ MX$15,480 con la tasa del 4 dic (19.6817).
+        # 3,5% + IVA) ≈ MX$15,543 con la tasa del 5 dic (19.7626).
         assert "$866 USD" in body
-        assert "MX$15,480" in body
-        # Resumen: el neto queda por debajo de los 4 productos más caros
-        # del snapshot (MX$26,999, MX$25,690.24, MX$18,904 y MX$15,499),
-        # así que 169 caben en un mes y 4 necesitan 2 meses: el gradiente
-        # ya se ve en la primera impresión.
-        assert 'id="pap-alcanzan">169<' in body
-        assert body.count('data-meses="2"') == 4
+        assert "MX$15,543" in body
+        # Resumen: el neto queda por debajo de los 3 productos más caros
+        # del snapshot (MX$26,999, MX$25,690.24 y MX$18,904), así que 170
+        # caben en un mes y 3 necesitan 2 meses: el gradiente ya se ve en
+        # la primera impresión.
+        assert 'id="pap-alcanzan">170<' in body
+        assert body.count('data-meses="2"') == 3
         # Sin promesas de contratación ni de precios futuros: «garantizado»
         # solo aparece dentro del disclaimer «No son un salario garantizado».
         assert "probabilidad" not in body.lower()
@@ -3135,8 +3182,11 @@ def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
     assert role["summary_en"] in page
     assert role["summary"] not in page
     assert "Apply at Mercor" in page
-    assert '<p class="platform-detail-pay">Up to $110 USD/hr</p>' in page
-    assert "USD/mo" in page
+    assert '<p class="platform-detail-pay">$85–$110 USD/hr (up to ≈ $2,174 MXN/hr)</p>' in page
+    # Ítem 1 (5 dic 2026): la ficha ya no publica ningún mensual; el neto
+    # se calcula por cada $100 USD brutos.
+    assert "USD/mo" not in page
+    assert "For every <strong>$100 USD gross</strong>" in page
     # Desde la Fase 2 las guías relacionadas también son en inglés: ni
     # "USD/hora" ni "USD/mes" aparecen en toda la página.
     assert "USD/hora" not in page
@@ -3521,7 +3571,11 @@ def test_role_net_html_stripe_sin_comision_y_con_nota_fiscal():
     platform = _card_platform(pay_method="Stripe", pay_frequency="Semanal")
     html_out = B.role_net_html(role, platform)
     assert "Bruto vs neto en este rol" in html_out
-    assert "$8,660 USD/mes" in html_out  # 80 × 25 × 4,33
+    # Ítem 1 (5 dic 2026): base explícita por cada $100 USD brutos, nunca
+    # un mensual inventado (antes: $8,660 USD/mes a 80 × 25 × 4,33).
+    assert "Por cada <strong>$100 USD brutos</strong>" in html_out
+    assert "(tope $80/hora)" in html_out
+    assert "USD/mes" not in html_out
     assert "Sin comisión de cobro documentada" in html_out
     assert "RESICO" in html_out
     assert "/mexico/" in html_out
@@ -3625,7 +3679,7 @@ def test_trabajar_page_blocks_elegibilidad_y_semaforo():
     mercor_roles = [r for r in roles if r["platform_id"] == "mercor"]
     blocks = B.trabajar_page_blocks(platforms["mercor"], mercor_roles)
     assert "acepta personas en México" in blocks["eligibility_html"]
-    assert "7 roles abiertos" in blocks["eligibility_html"]
+    assert "10 roles abiertos" in blocks["eligibility_html"]
     assert "Paga declarada por la plataforma" in blocks["declared_pay_html"]
     assert "$40–150 USD/hora" in blocks["declared_pay_html"]
     assert "Cada rol listado lleva su semáforo" in blocks["semaforo_note_html"]
@@ -3676,13 +3730,13 @@ def test_build_trabajar_paginas_es_y_en(tmp_path):
         # Cómo te pagan (con datos o «No publicado», nunca inventado).
         assert "Cómo te pagan" in es
         assert "How you get paid" in en
-    # Con roles (Mercor, 7): estadísticas desde los roles, pasos y
+    # Con roles (Mercor, 10): estadísticas desde los roles, pasos y
     # semáforo por rol (un badge por tarjeta de rol).
     mercor = (out / "trabajar-en-mercor-desde-mexico" / "index.html").read_text(encoding="utf-8")
     assert "Paga típica (mediana)" in mercor
     assert "Pasos para postularte" in mercor
-    assert mercor.count('class="semaforo-badge') == 7  # un badge por rol
-    assert "7 roles listados" in mercor
+    assert mercor.count('class="semaforo-badge') == 10  # un badge por rol
+    assert "10 roles listados" in mercor
     # Sin roles (Claru): estado vacío honesto, sin semáforo inventado,
     # proceso no documentado.
     claru = (out / "trabajar-en-claru-desde-mexico" / "index.html").read_text(encoding="utf-8")
