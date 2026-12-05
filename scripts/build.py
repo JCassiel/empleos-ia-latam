@@ -11,6 +11,7 @@ Usa únicamente la biblioteca estándar de Python 3.11+.
 from __future__ import annotations
 
 import argparse
+import csv
 import ctypes
 from decimal import Decimal, ROUND_HALF_UP
 import errno
@@ -39,6 +40,7 @@ POSTS_DIR = DATA_DIR / "posts"
 POSTS_EN_DIR = DATA_DIR / "posts_en"
 COMPARATIVAS_DIR = DATA_DIR / "comparativas"
 ALTERNATIVAS_DIR = DATA_DIR / "alternativas"
+LANDING_PAGES_DIR = DATA_DIR / "landing_pages"
 ACADEMIA_DIR = DATA_DIR / "academia"
 SRC_DIR = ROOT_DIR / "src"
 TEMPLATES_DIR = SRC_DIR / "templates"
@@ -55,6 +57,7 @@ BLOG_IMAGE_EXTENSIONS = {".jpg", ".jpeg"}
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+LANDING_PATH_RE = re.compile(r"^/(?:[a-z0-9-]+/){1,2}$")
 CURRENCY_CODE_RE = re.compile(r"^[A-Z]{3}$")
 # Detecta únicamente una tarifa fija por hora (p. ej. "$35/hora", "$40.50/hora").
 SINGLE_HOURLY_PAY_RE = re.compile(r"^\$\s*(\d+(?:\.\d{1,2})?)\s*/\s*hora$", re.IGNORECASE)
@@ -138,6 +141,7 @@ NAV_ES = (
     ("empleos", "/empleos/", "Empleos"),
     ("plataformas", "/plataformas/", "Plataformas"),
     ("es_legitima", "/es-legitima/", "¿Es legítima?"),
+    ("indice_ia", "/indice-ia/", "Índice de Pagas"),
     ("guias", "/guias/", "Guías"),
     ("calculadora", "/calculadora/", "Calculadora"),
     ("glosario", "/glosario/", "Glosario"),
@@ -146,6 +150,7 @@ NAV_EN = (
     ("empleos", "/en/jobs/", "Jobs"),
     ("plataformas", "/en/platforms/", "Platforms"),
     ("es_legitima", "/es-legitima/", "Is it legit?"),
+    ("indice_ia", "/indice-ia/", "Pay Index"),
     ("guias", "/en/guides/", "Guides"),
     ("calculadora", "/en/calculator/", "Calculator"),
     ("glosario", "/en/glossary/", "Glossary"),
@@ -1515,21 +1520,23 @@ def load_posts(
 def load_comparison_files(
     comp_dir: Path, platforms_by_id: dict[str, str], kind: str
 ) -> tuple[list[dict[str, Any]], list[str]]:
-    """Carga y valida las páginas de comparativas o alternativas (ítem 2).
+    """Carga y valida las páginas de comparativas, alternativas o landing pages (ítem 2 y 6).
 
     Archivos Markdown en data/comparativas/ (type: comparativa, con
-    `platforms: [a, b]`) o data/alternativas/ (type: alternativas, con
-    `target_platform`). Mismo frontmatter mínimo que los posts (slug ==
-    nombre de archivo, title, description ≤160, author, fecha válida)
-    más `faq`: 4 pares [pregunta, respuesta] para el esquema FAQ y la
-    sección visible. Devuelve (páginas ordenadas por slug, errores).
-    Un archivo inválido rompe el build, como un post inválido.
+    `platforms: [a, b]`), data/alternativas/ (type: alternativas, con
+    `target_platform`) o data/landing_pages/ (type: landing, con `path`:
+    la URL canónica, p. ej. /areas/medicos/). Mismo frontmatter mínimo
+    que los posts (slug == nombre de archivo, title, description ≤160,
+    author, fecha válida) más `faq`: 4 pares [pregunta, respuesta] para
+    el esquema FAQ y la sección visible. Devuelve (páginas ordenadas por
+    slug, errores). Un archivo inválido rompe el build, como un post inválido.
     """
     errors: list[str] = []
     items: list[dict[str, Any]] = []
     if not comp_dir.is_dir():
         return items, errors
     seen_slugs: set[str] = set()
+    seen_paths: set[str] = set()
     for path in sorted(comp_dir.glob("*.md")):
         label = f"{comp_dir.name}/{path.name}"
         try:
@@ -1576,6 +1583,14 @@ def load_comparison_files(
                 file_errors.append("'platforms' debe ser una lista de 2 plataformas")
             elif any(p not in platforms_by_id for p in platforms):
                 file_errors.append(f"plataforma desconocida en 'platforms': {platforms!r}")
+        elif kind == "landing":
+            path_value = frontmatter.get("path")
+            if not isinstance(path_value, str) or not LANDING_PATH_RE.fullmatch(path_value):
+                file_errors.append("'path' inválido (usa /slug/ o /areas/slug/)")
+            elif path_value in seen_paths:
+                file_errors.append(f"'path' duplicado '{path_value}'")
+            else:
+                seen_paths.add(path_value)
         else:
             target = frontmatter.get("target_platform")
             if not isinstance(target, str) or target not in platforms_by_id:
@@ -2326,6 +2341,798 @@ def build_es_legitima_content(
     <p>La puntuación normalizada excluye del denominador los componentes en null, pero esos componentes bloquean el sello «Verificada». Begun cae en «Datos insuficientes» por tener solo 30% de cobertura (&lt; 50%). TrabajaIA no multiplica tarifas horarias por horas para proyectar ingresos mensuales. Metodología completa: <a href="/como-verificamos/">Cómo verificamos (/como-verificamos/)</a>.</p></section>
     {guia}"""
     return contenido, json_ld
+
+
+# Bloque ítem 5 (/indice-ia/): funciones adaptadas del entregable de Gemini
+# (chat "Índice Pagas IA LATAM", 5 dic 2026). Adaptaciones al repo real:
+# - roles.json usa "platform"/"platform_id" (slug) y "pay"; platforms.json
+#   es una LISTA de dicts con "id" y "name" -> el grupo se etiqueta con
+#   el nombre visible de la plataforma, no con el slug.
+# - roles.json NO tiene campos "language"/"area": esas agrupaciones salen
+#   vacías y la página lo dice ("Sin desglose verificable") en vez de
+#   inventarlas. La mediana de español ($40, n=2) no se puede derivar
+#   del modelo de datos actual.
+# - La página usa el chrome del sitio (render_page + plantilla
+#   indice-ia.html): build_indice_ia_content devuelve (contenido, jsonld)
+#   en vez de una página standalone con su propio CSS/header/footer.
+# - write_indice_ia_artifacts escribe solo JSON + 2 CSV + llms.txt (4
+#   archivos); el HTML lo genera build_site con render_page.
+# Se usa la versión CORREGIDA de parse_pay_usd (coma de miles vs decimal).
+
+PAY_UNPUBLISHED_MARKERS = (
+    "no publicada",
+    "no publicado",
+    "a convenir",
+    "por definir",
+    "confidencial",
+    "sin especificar",
+    "n/a",
+    "tbd",
+)
+
+_NUM_TOKEN_RE = r"\d+(?:[.,]\d+)*"
+
+_PAY_RANGE_RE = re.compile(
+    rf"^\s*(?:usd\s*)?\$?\s*({_NUM_TOKEN_RE})\s*"
+    r"(?:[-–—−]|a|to)\s*"
+    rf"(?:usd\s*)?\$?\s*({_NUM_TOKEN_RE})\s*"
+    r"(?:usd)?\s*(?:(?:/\s*|por\s+)?(?:hora|hr|h))?\s*$",
+    re.IGNORECASE,
+)
+
+_PAY_SINGLE_RE = re.compile(
+    rf"^\s*(?:usd\s*)?\$?\s*({_NUM_TOKEN_RE})\s*"
+    r"(?:usd)?\s*(?:(?:/\s*|por\s+)?(?:hora|hr|h))?\s*$",
+    re.IGNORECASE,
+)
+
+_THOUSANDS_COMMA_RE = re.compile(r"(?<!\d)(\d{1,3})((?:,\d{3})+)(?!\d)")
+
+
+def _normalize_text(value: str) -> str:
+    """Normaliza espacios y minúsculas sin alterar caracteres numéricos."""
+    return " ".join(value.strip().lower().split())
+
+
+def _normalize_usd_number(raw_num: str) -> float | None:
+    """Normaliza un número USD distinguiendo separador de miles vs. coma decimal.
+
+    Regla: una coma precedida de 1 a 3 dígitos y seguida de bloques exactos
+    de 3 dígitos es separador de miles y se elimina ('1,200' -> '1200').
+    Cualquier otra coma es separador decimal y se reemplaza por punto
+    ('85,50' -> '85.50').
+    """
+    cleaned = raw_num.strip()
+    cleaned = _THOUSANDS_COMMA_RE.sub(
+        lambda m: m.group(1) + m.group(2).replace(",", ""),
+        cleaned,
+    )
+    cleaned = cleaned.replace(",", ".")
+    try:
+        return float(cleaned)
+    except ValueError:
+        return None
+
+
+def parse_pay_usd(pay_text: Any) -> dict[str, float | None] | None:
+    """Parsea una cadena de paga en USD/hora y devuelve min, max y punto medio.
+
+    Reglas estrictas: ignora '/hora', '/hr', 'por hora', 'USD' y '$';
+    reconoce guion corto (-), en dash (–), em dash (—) y signo menos (−)
+    como separadores de rango; distingue coma de miles ('1,200') de coma
+    decimal ('85,50'); devuelve None si el texto es None, vacío, dice
+    'No publicada'/'No publicado'/'A convenir', no contiene números o
+    presenta un formato ambiguo (nunca adivina).
+    """
+    if pay_text is None or not isinstance(pay_text, str):
+        return None
+
+    normalized = _normalize_text(pay_text)
+    if not normalized:
+        return None
+
+    for marker in PAY_UNPUBLISHED_MARKERS:
+        if marker in normalized:
+            return None
+
+    range_match = _PAY_RANGE_RE.match(pay_text)
+    if range_match:
+        low_val = _normalize_usd_number(range_match.group(1))
+        high_val = _normalize_usd_number(range_match.group(2))
+        if low_val is None or high_val is None:
+            return None
+        if low_val <= 0 or high_val <= 0 or low_val > high_val:
+            return None
+        midpoint = round((low_val + high_val) / 2.0, 4)
+        return {
+            "min_usd": round(low_val, 2),
+            "max_usd": round(high_val, 2),
+            "midpoint_usd": midpoint,
+        }
+
+    single_match = _PAY_SINGLE_RE.match(pay_text)
+    if single_match:
+        val = _normalize_usd_number(single_match.group(1))
+        if val is None or val <= 0:
+            return None
+        return {
+            "min_usd": round(val, 2),
+            "max_usd": round(val, 2),
+            "midpoint_usd": round(val, 4),
+        }
+
+    return None
+
+
+def compute_median(values: list[float]) -> float | None:
+    """Calcula la mediana estadística estándar de una lista de valores numéricos."""
+    clean = sorted(float(v) for v in values if v is not None)
+    n = len(clean)
+    if n == 0:
+        return None
+    mid = n // 2
+    if n % 2 == 1:
+        median_val = clean[mid]
+    else:
+        median_val = (clean[mid - 1] + clean[mid]) / 2.0
+    return round(median_val, 2)
+
+
+def usd_to_mxn(amount_usd: float | None, mxn_rate: float) -> float | None:
+    """Convierte USD a MXN redondeando a 2 decimales; None si amount_usd es None."""
+    if amount_usd is None:
+        return None
+    return round(float(amount_usd) * float(mxn_rate), 2)
+
+
+def load_mxn_rate(rates_path: Path) -> tuple[float, str]:
+    """Carga el tipo de cambio MXN por USD y su fecha desde data/rates.json.
+
+    El archivo real es {"base": "USD", "date": "2026-12-05", "rates": {"MXN": ...}}.
+    """
+    raw = json.loads(rates_path.read_text(encoding="utf-8"))
+    if isinstance(raw, dict):
+        rate = (
+            raw.get("USD_MXN")
+            or raw.get("mxn_per_usd")
+            or raw.get("MXN")
+            or (raw.get("rates", {}) or {}).get("MXN")
+        )
+        updated_at = str(raw.get("updated_at") or raw.get("fecha") or raw.get("date") or "2026-12-05")
+    else:
+        raise ValueError("Formato inválido en data/rates.json")
+    if rate is None or float(rate) <= 0:
+        raise ValueError("Tipo de cambio MXN inválido en data/rates.json")
+    return float(rate), updated_at
+
+
+def _get_field(record: dict[str, Any], *keys: str, default: Any = None) -> Any:
+    """Obtiene el primer campo no vacío entre claves equivalentes en español/inglés."""
+    for key in keys:
+        if key in record and record[key] not in (None, ""):
+            return record[key]
+    return default
+
+
+def _aggregate_group_medians(
+    parsed_roles: list[dict[str, Any]],
+    group_key: str,
+    mxn_rate: float,
+    all_known_groups: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Agrupa roles por plataforma, idioma o área y calcula n, rango y mediana."""
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    if all_known_groups:
+        for name in all_known_groups:
+            grouped.setdefault(name, [])
+
+    for item in parsed_roles:
+        label = item.get(group_key)
+        if not label:
+            continue
+        grouped.setdefault(str(label), []).append(item)
+
+    results: list[dict[str, Any]] = []
+    for group_name, items in grouped.items():
+        paid_midpoints = [
+            float(r["punto_medio_usd"])
+            for r in items
+            if r["punto_medio_usd"] is not None
+        ]
+        n_listed = len(items)
+        n_paid = len(paid_midpoints)
+        med_usd = compute_median(paid_midpoints)
+        med_mxn = usd_to_mxn(med_usd, mxn_rate)
+        range_min = round(min(paid_midpoints), 2) if n_paid > 0 else None
+        range_max = round(max(paid_midpoints), 2) if n_paid > 0 else None
+
+        if n_listed > 0 and n_paid == 0:
+            estado = "No publicada"
+        elif n_paid > 0:
+            estado = "Verificada"
+        else:
+            estado = "Sin vacantes activas"
+
+        results.append(
+            {
+                "grupo": group_name,
+                "roles_listados": n_listed,
+                "roles_con_paga_n": n_paid,
+                "rango_min_usd": range_min,
+                "rango_max_usd": range_max,
+                "mediana_usd": med_usd,
+                "mediana_mxn": med_mxn,
+                "estado": estado,
+            }
+        )
+
+    results.sort(
+        key=lambda row: (
+            row["mediana_usd"] is None,
+            -(row["mediana_usd"] or 0.0),
+            -row["roles_listados"],
+            row["grupo"].lower(),
+        )
+    )
+    return results
+
+
+def build_pay_index_data(
+    roles: list[dict[str, Any]],
+    platforms: list[dict[str, Any]],
+    mxn_rate: float,
+    updated_at: str = "2026-12-05",
+) -> dict[str, Any]:
+    """Construye la estructura completa del Índice de Pagas IA LATAM desde roles y plataformas."""
+    platform_name_by_id: dict[str, str] = {}
+    platform_names: list[str] = []
+    for p in platforms:
+        if isinstance(p, str):
+            platform_names.append(p)
+        elif isinstance(p, dict):
+            pname = _get_field(p, "name", "nombre", "plataforma")
+            if pname:
+                platform_names.append(str(pname))
+            if p.get("id") and pname:
+                platform_name_by_id[str(p["id"])] = str(pname)
+
+    parsed_roles: list[dict[str, Any]] = []
+    for idx, role in enumerate(roles, start=1):
+        platform_slug = str(_get_field(role, "platform_id", "platform", "plataforma", default="Desconocida"))
+        platform = platform_name_by_id.get(platform_slug, platform_slug)
+        title = str(_get_field(role, "title", "titulo", "role", "rol", default=f"Rol #{idx}"))
+        pay_raw = _get_field(role, "pay", "paga", "tarifa", default=None)
+        area = _get_field(role, "area", "especialidad", default=None)
+        idioma = _get_field(role, "language", "idioma", default=None)
+
+        parsed = parse_pay_usd(pay_raw)
+        midpoint_usd = parsed["midpoint_usd"] if parsed else None
+        midpoint_mxn = usd_to_mxn(midpoint_usd, mxn_rate)
+
+        parsed_roles.append(
+            {
+                "indice": idx,
+                "plataforma": platform,
+                "titulo": title,
+                "paga_texto": pay_raw if pay_raw is not None else "No publicada",
+                "min_usd": parsed["min_usd"] if parsed else None,
+                "max_usd": parsed["max_usd"] if parsed else None,
+                "punto_medio_usd": midpoint_usd,
+                "punto_medio_mxn": midpoint_mxn,
+                "idioma": idioma,
+                "area": area,
+                "incluido_en_mediana": midpoint_usd is not None,
+            }
+        )
+
+    by_platform = _aggregate_group_medians(
+        parsed_roles,
+        group_key="plataforma",
+        mxn_rate=mxn_rate,
+        all_known_groups=platform_names,
+    )
+    by_language = _aggregate_group_medians(
+        parsed_roles,
+        group_key="idioma",
+        mxn_rate=mxn_rate,
+    )
+    by_area = _aggregate_group_medians(
+        parsed_roles,
+        group_key="area",
+        mxn_rate=mxn_rate,
+    )
+
+    paid_count = sum(1 for r in parsed_roles if r["incluido_en_mediana"])
+    unpaid_count = len(parsed_roles) - paid_count
+
+    return {
+        "meta": {
+            "proyecto": "TrabajaIA",
+            "url": "https://trabajaia.com/indice-ia/",
+            "titulo": "Índice de Pagas IA LATAM",
+            "fecha_actualizacion": updated_at,
+            "licencia": "CC BY 4.0",
+            "url_licencia": "https://creativecommons.org/licenses/by/4.0/deed.es",
+            "atribucion": "TrabajaIA (https://trabajaia.com/indice-ia/)",
+            "moneda_base": "USD",
+            "moneda_secundaria": "MXN",
+            "tipo_cambio_mxn_por_usd": mxn_rate,
+            "fuente_tipo_cambio": "data/rates.json",
+            "fecha_tipo_cambio": updated_at,
+            "total_plataformas_monitoreadas": len(platform_names) if platform_names else len(by_platform),
+            "total_roles_activos": len(parsed_roles),
+            "roles_con_paga_publicada": paid_count,
+            "roles_sin_paga_publicada": unpaid_count,
+            "metodologia": (
+                "Mediana estadística de los puntos medios (USD/hora) de los roles con paga publicada. "
+                "Para rangos [mín, máx], punto_medio = (mín + máx) / 2. Se excluyen roles con paga "
+                "'No publicada' o sin cifra válida. Sin proyecciones mensuales ni promedios como medianas."
+            ),
+            "mediana_global_usd": None,
+            "mediana_global_mxn": None,
+            "nota_mediana_global": (
+                "No publicada en esta instantánea: no se dispone de cada punto medio "
+                "individual verificado fuera de Mercor."
+            ),
+        },
+        "medianas_por_plataforma": by_platform,
+        "medianas_por_idioma": by_language,
+        "medianas_por_area": by_area,
+        "roles": parsed_roles,
+    }
+
+
+def _fmt_usd(val: float | None, fallback: str = "—") -> str:
+    return f"${val:,.2f}" if val is not None else fallback
+
+
+def _fmt_mxn(val: float | None, fallback: str = "—") -> str:
+    return f"${val:,.2f}" if val is not None else fallback
+
+
+def build_indice_ia_content(index_data: dict[str, Any]) -> tuple[str, str]:
+    """Contenido de /indice-ia/ (sin chrome: lo pone render_page + plantilla).
+
+    Devuelve (contenido_html, jsonld_html). Las tablas usan el CSS del sitio
+    (igual que las tablas del cuerpo de las comparativas). Si una sección
+    depende de datos no verificados, muestra 'Sin desglose verificable'.
+    """
+    meta = index_data["meta"]
+    mxn_rate = float(meta["tipo_cambio_mxn_por_usd"])
+    updated_at = str(meta["fecha_actualizacion"])
+    licencia = str(meta.get("licencia", "CC BY 4.0"))
+    total_plataformas = int(meta["total_plataformas_monitoreadas"])
+    total_roles = int(meta["total_roles_activos"])
+    roles_con_paga = int(meta["roles_con_paga_publicada"])
+    roles_sin_paga = int(meta["roles_sin_paga_publicada"])
+
+    plat_rows = index_data.get("medianas_por_plataforma", [])
+    active_platforms = [r for r in plat_rows if int(r.get("roles_listados", 0)) > 0]
+    empty_platforms = sum(1 for r in plat_rows if int(r.get("roles_listados", 0)) == 0)
+    kpi = next(
+        (r for r in plat_rows if r.get("grupo") == "Mercor" and r.get("mediana_usd") is not None),
+        next((r for r in plat_rows if r.get("mediana_usd") is not None), None),
+    )
+
+    parts: list[str] = []
+    parts.append(
+        "<p>Referencia abierta de tarifas por hora publicadas en plataformas de "
+        "entrenamiento y evaluación de inteligencia artificial accesibles desde "
+        "Latinoamérica. Calculado exclusivamente mediante la mediana estadística "
+        "de los puntos medios publicados en <code>data/roles.json</code>.</p>"
+    )
+    parts.append(
+        f"<p><strong>{total_plataformas} plataformas monitoreadas</strong> · "
+        f"<strong>{total_roles} roles activos</strong> ({roles_con_paga} con paga, "
+        f"{roles_sin_paga} no publicada) · Tipo de cambio: 1 USD = {mxn_rate:.4f} MXN "
+        f"({html.escape(updated_at)}).</p>"
+    )
+    if kpi is not None:
+        rango = ""
+        if kpi.get("rango_min_usd") is not None and kpi.get("rango_max_usd") is not None:
+            rango = f" · Rango {_fmt_usd(kpi['rango_min_usd'])}–{_fmt_usd(kpi['rango_max_usd'])}"
+        parts.append(
+            f"<p>Mediana {html.escape(str(kpi['grupo']))} (n={int(kpi['roles_con_paga_n'])}): "
+            f"<strong>{_fmt_usd(kpi['mediana_usd'])} USD/h</strong> "
+            f"({_fmt_mxn(kpi['mediana_mxn'])} MXN/h{rango}).</p>"
+        )
+    parts.append(
+        "<p><strong>Nota de rigor estadístico:</strong> este índice no presenta "
+        "promedios aritméticos como medianas ni realiza proyecciones de ingreso "
+        "mensual (las plataformas operan por proyecto o disponibilidad de tareas "
+        "sin jornada fija garantizada). Tampoco se publica una mediana global única "
+        "mientras existan roles sin puntos medios individuales verificados.</p>"
+    )
+
+    # 1. Mediana por plataforma.
+    plat_html: list[str] = []
+    for row in active_platforms:
+        r_min, r_max = row.get("rango_min_usd"), row.get("rango_max_usd")
+        if r_min is not None and r_max is not None:
+            rango_str = f"{_fmt_usd(r_min)} – {_fmt_usd(r_max)}"
+        elif int(row.get("roles_con_paga_n", 0)) > 0:
+            rango_str = "Sin desglose verificable"
+        else:
+            rango_str = "—"
+        if row.get("estado") == "No publicada":
+            med_usd_str = med_mxn_str = "No publicada"
+        elif row.get("mediana_usd") is not None:
+            med_usd_str = _fmt_usd(row["mediana_usd"])
+            med_mxn_str = _fmt_mxn(row["mediana_mxn"])
+        else:
+            med_usd_str = med_mxn_str = "—"
+        plat_html.append(
+            "<tr>"
+            f"<td><strong>{html.escape(str(row['grupo']))}</strong></td>"
+            f"<td>{int(row['roles_listados'])}</td>"
+            f"<td>{int(row['roles_con_paga_n'])}</td>"
+            f"<td>{html.escape(rango_str)}</td>"
+            f"<td><strong>{html.escape(med_usd_str)}</strong></td>"
+            f"<td>{html.escape(med_mxn_str)}</td>"
+            f"<td>{html.escape(str(row.get('estado', '')))}</td>"
+            "</tr>"
+        )
+    if empty_platforms > 0:
+        plat_html.append(
+            "<tr>"
+            f"<td>Otras {empty_platforms} plataformas del directorio</td>"
+            "<td>0</td><td>0</td><td>—</td><td>—</td><td>—</td>"
+            "<td>Sin vacantes activas</td>"
+            "</tr>"
+        )
+    parts.append(
+        "<section><h2>1. Mediana por plataforma</h2>"
+        "<p>Las vacantes con paga <code>No publicada</code> se contabilizan en roles "
+        "listados pero se excluyen de <code>n</code> y del cálculo de la mediana.</p>"
+        "<table><thead><tr><th>Plataforma</th><th>Roles listados</th><th>Con paga (n)</th>"
+        "<th>Rango puntos medios (USD/h)</th><th>Mediana USD/h</th><th>Mediana MXN/h</th>"
+        "<th>Estado</th></tr></thead><tbody>"
+        + "\n".join(plat_html)
+        + "</tbody></table></section>"
+    )
+
+    # 2. Desglose de roles con paga publicada.
+    paid_sorted = sorted(
+        [r for r in index_data.get("roles", []) if r.get("incluido_en_mediana") and r.get("punto_medio_usd") is not None],
+        key=lambda r: (float(r["punto_medio_usd"]), str(r.get("titulo", "")).lower()),
+    )
+    role_html: list[str] = []
+    for idx, role in enumerate(paid_sorted, start=1):
+        role_html.append(
+            "<tr>"
+            f"<td>{idx}</td>"
+            f"<td>{html.escape(str(role['plataforma']))}</td>"
+            f"<td>{html.escape(str(role['titulo']))}</td>"
+            f"<td><code>{html.escape(str(role['paga_texto']))}</code></td>"
+            f"<td>{_fmt_usd(role['min_usd'])}</td>"
+            f"<td>{_fmt_usd(role['max_usd'])}</td>"
+            f"<td><strong>{_fmt_usd(role['punto_medio_usd'])}</strong></td>"
+            f"<td>{_fmt_mxn(role['punto_medio_mxn'])}</td>"
+            "</tr>"
+        )
+    parts.append(
+        f"<section><h2>2. Desglose de roles verificados con paga publicada (n={len(paid_sorted)})</h2>"
+        "<p>Ordenados ascendentemente por punto medio en USD/hora. Para conjuntos con "
+        "tamaño par, la mediana corresponde al promedio de los dos valores centrales; "
+        "para tamaño impar, al valor central.</p>"
+        "<table><thead><tr><th>#</th><th>Plataforma</th><th>Rol</th><th>Texto publicado</th>"
+        "<th>Mín. USD/h</th><th>Máx. USD/h</th><th>Punto medio USD/h</th>"
+        "<th>Punto medio MXN/h</th></tr></thead><tbody>"
+        + "\n".join(role_html)
+        + "</tbody></table></section>"
+    )
+
+    # 3-4. Medianas por idioma y por área.
+    def _dimension_section(numero: int, titulo: str, campo: str, rows: list[dict[str, Any]]) -> str:
+        out: list[str] = []
+        classified_paid = 0
+        for row in rows:
+            n_paid = int(row.get("roles_con_paga_n") or 0)
+            classified_paid += n_paid
+            r_min, r_max = row.get("rango_min_usd"), row.get("rango_max_usd")
+            if r_min is not None and r_max is not None:
+                rango_str = f"{_fmt_usd(r_min)} – {_fmt_usd(r_max)}"
+            elif n_paid > 0:
+                rango_str = "Sin desglose verificable"
+            else:
+                rango_str = "—"
+            out.append(
+                "<tr>"
+                f"<td><strong>{html.escape(str(row['grupo']))}</strong></td>"
+                f"<td>{n_paid if n_paid > 0 else '—'}</td>"
+                f"<td>{html.escape(rango_str)}</td>"
+                f"<td><strong>{_fmt_usd(row.get('mediana_usd'))}</strong></td>"
+                f"<td>{_fmt_mxn(row.get('mediana_mxn'))}</td>"
+                f"<td>{html.escape(str(row.get('estado', 'Verificada')))}</td>"
+                "</tr>"
+            )
+        remaining = max(0, total_roles - classified_paid)
+        if remaining > 0:
+            label = (
+                f"Todas las vacantes activas ({remaining} roles)"
+                if classified_paid == 0
+                else f"Resto de vacantes activas ({remaining} roles)"
+            )
+            out.append(
+                "<tr>"
+                f"<td>{html.escape(label)}</td>"
+                "<td>—</td><td>—</td><td>—</td><td>—</td>"
+                "<td>Sin desglose verificable</td>"
+                "</tr>"
+            )
+        return (
+            f"<section><h2>{numero}. Mediana por {titulo}</h2>"
+            f"<p>Agrupación generada dinámicamente desde el campo <code>{campo}</code> de "
+            "<code>data/roles.json</code> mostrando el tamaño de muestra <code>n</code> por grupo verificado.</p>"
+            "<table><thead><tr><th>"
+            f"{titulo.capitalize()}</th><th>Con paga (n)</th><th>Rango puntos medios (USD/h)</th>"
+            "<th>Mediana USD/h</th><th>Mediana MXN/h</th><th>Estado / Nota</th>"
+            "</tr></thead><tbody>" + "\n".join(out) + "</tbody></table></section>"
+        )
+
+    parts.append(_dimension_section(3, "idioma", "language", index_data.get("medianas_por_idioma", [])))
+    parts.append(_dimension_section(4, "área", "area", index_data.get("medianas_por_area", [])))
+
+    # 5. Descargas abiertas.
+    parts.append(
+        f"<section><h2>5. Descarga de datos abiertos ({html.escape(licencia)})</h2>"
+        "<p>Los archivos del índice se distribuyen bajo licencia "
+        '<a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="license noopener" target="_blank">'
+        f"Creative Commons Atribución 4.0 Internacional ({html.escape(licencia)})</a>. "
+        "Puedes reutilizarlos y analizarlos citando a "
+        f"<strong>TrabajaIA (trabajaia.com/indice-ia/)</strong> y la fecha de corte "
+        f"<code>{html.escape(updated_at)}</code>.</p>"
+        "<ul>"
+        '<li><a href="/indice-ia/indice-ia.json" download>indice-ia.json</a> — JSON completo: metadatos, roles con puntos medios y medianas agrupadas.</li>'
+        '<li><a href="/indice-ia/indice-ia-roles.csv" download>indice-ia-roles.csv</a> — CSV tabular: una fila por rol con paga verificada, rango y punto medio USD/MXN.</li>'
+        '<li><a href="/indice-ia/indice-ia-medianas.csv" download>indice-ia-medianas.csv</a> — CSV tabular: medianas agregadas por plataforma, idioma y área con tamaño n.</li>'
+        '<li><a href="/llms.txt">llms.txt</a> — Índice estructurado en texto plano optimizado para modelos de lenguaje.</li>'
+        "</ul></section>"
+    )
+
+    # 6. Metodología.
+    parts.append(
+        "<section><h2>6. Metodología y reglas de cálculo</h2>"
+        f"<p>{html.escape(str(meta['metodologia']))}</p><ol>"
+        "<li><strong>Normalización y parseo exacto del texto de paga:</strong> cada cadena de tarifa en "
+        "<code>data/roles.json</code> (por ejemplo, <code>$85–110/hora</code> o <code>$200</code>) se analiza "
+        "mediante expresiones regulares deterministas que extraen valores numéricos en USD e ignoran sufijos "
+        "de unidad (<code>/hora</code>, <code>/hr</code>, <code>USD</code>). Se reconocen guion corto "
+        "(<code>-</code>), en dash (<code>–</code>) y em dash (<code>—</code>) como separadores de rango, "
+        "eliminando comas de miles y convirtiendo comas decimales.</li>"
+        "<li><strong>Cálculo del punto medio:</strong> si la vacante publica un rango <code>[mín, máx]</code>, "
+        "su punto medio es <code>(mín + máx) / 2</code> (ejemplo: <code>$85–110/hora</code> → "
+        "<code>$97.50</code>). Si publica una tarifa fija única, el punto medio es ese valor exacto.</li>"
+        "<li><strong>Exclusión estricta de tarifas no publicadas:</strong> si la vacante indica "
+        "<code>No publicada</code>, <code>No publicado</code>, <code>A convenir</code> o carece de cifras "
+        "válidas, el parseo devuelve <code>None</code> y el registro se excluye de <code>n</code> y de "
+        "cualquier mediana sin realizar imputaciones.</li>"
+        "<li><strong>Mediana estándar de puntos medios:</strong> para cada agrupación con tamaño de muestra "
+        "<code>n ≥ 1</code>, se ordenan ascendentemente los puntos medios. Si <code>n</code> es impar, se toma "
+        "el valor central; si <code>n</code> es par, se promedian los dos valores centrales. Nunca se reporta "
+        "una media aritmética como mediana.</li>"
+        f"<li><strong>Conversión secundaria a MXN:</strong> los importes en pesos mexicanos se calculan "
+        f"multiplicando el valor en USD por <code>{mxn_rate:.4f}</code> (fuente: <code>data/rates.json</code>, "
+        f"fecha <code>{html.escape(updated_at)}</code>) y redondeando a 2 decimales.</li>"
+        "<li><strong>Sin proyecciones mensuales:</strong> las vacantes de entrenamiento de IA no garantizan 40 "
+        "horas semanales ni continuidad contractual; por ello este índice reporta únicamente tarifas horarias "
+        "verificadas.</li>"
+        "</ol></section>"
+    )
+
+    dataset_json_ld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Dataset",
+            "name": "Índice de Pagas IA LATAM — TrabajaIA",
+            "description": (
+                "Conjunto de datos abiertos con medianas de tarifas por hora (USD/h y conversión "
+                "secundaria MXN/h) en vacantes remotas de entrenamiento de inteligencia artificial "
+                "disponibles en Latinoamérica."
+            ),
+            "url": "https://trabajaia.com/indice-ia/",
+            "version": updated_at,
+            "dateModified": updated_at,
+            "inLanguage": "es",
+            "license": "https://creativecommons.org/licenses/by/4.0/deed.es",
+            "spatialCoverage": {"@type": "Place", "name": "Latinoamérica"},
+            "creator": {
+                "@type": "Organization",
+                "name": "TrabajaIA",
+                "url": "https://trabajaia.com/",
+            },
+            "distribution": [
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "application/json",
+                    "contentUrl": "https://trabajaia.com/indice-ia/indice-ia.json",
+                },
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://trabajaia.com/indice-ia/indice-ia-roles.csv",
+                },
+                {
+                    "@type": "DataDownload",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://trabajaia.com/indice-ia/indice-ia-medianas.csv",
+                },
+            ],
+        },
+        ensure_ascii=False,
+        indent=2,
+    ).replace("</", r"<\/")
+    jsonld_html = f'<script type="application/ld+json">{dataset_json_ld}</script>'
+    return "\n".join(parts), jsonld_html
+
+
+def render_llms_txt(index_data: dict[str, Any]) -> str:
+    """Genera el contenido estático de /llms.txt con las medianas verificadas."""
+    meta = index_data["meta"]
+    mxn_rate = meta["tipo_cambio_mxn_por_usd"]
+    updated_at = meta["fecha_actualizacion"]
+
+    platform_lines: list[str] = []
+    for row in index_data["medianas_por_plataforma"]:
+        if row["roles_listados"] == 0:
+            continue
+        if row["estado"] == "No publicada":
+            platform_lines.append(
+                f"- {row['grupo']} ({row['roles_listados']} rol listado, n=0 con paga): No publicada (excluido de medianas)."
+            )
+        elif row["mediana_usd"] is None:
+            platform_lines.append(
+                f"- {row['grupo']} ({row['roles_listados']} roles listados): Sin mediana verificada."
+            )
+        else:
+            rango_txt = (
+                f" | Rango puntos medios: ${row['rango_min_usd']:.2f} - ${row['rango_max_usd']:.2f} USD/h"
+                if row["rango_min_usd"] is not None and row["rango_max_usd"] is not None
+                else ""
+            )
+            platform_lines.append(
+                f"- {row['grupo']} (n={row['roles_con_paga_n']}): Mediana ${row['mediana_usd']:.2f} USD/h "
+                f"(${row['mediana_mxn']:,.2f} MXN/h){rango_txt}."
+            )
+
+    return "\n".join(
+        [
+            "# TrabajaIA",
+            "",
+            "> Agregador en español de vacantes remotas de entrenamiento de IA para Latinoamérica (trabajaia.com). Datos abiertos bajo licencia CC BY 4.0.",
+            "",
+            f"## Índice de Pagas IA LATAM (Actualizado: {updated_at})",
+            "",
+            "- [Índice de Pagas IA LATAM](https://trabajaia.com/indice-ia/): Medianas por plataforma, idioma y área.",
+            "- [JSON CC BY 4.0](https://trabajaia.com/indice-ia/indice-ia.json): Datos completos de roles y medianas.",
+            "- [CSV Roles CC BY 4.0](https://trabajaia.com/indice-ia/indice-ia-roles.csv): Roles con paga publicada.",
+            "- [CSV Medianas CC BY 4.0](https://trabajaia.com/indice-ia/indice-ia-medianas.csv): Medianas agrupadas.",
+            "",
+            f"## Medianas por Plataforma (Tipo de cambio: 1 USD = {mxn_rate:.4f} MXN, {updated_at})",
+            "",
+            *platform_lines,
+            "",
+            "## Metodología",
+            "",
+            f"- {meta['metodologia']}",
+            "- Licencia: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.es).",
+            "",
+        ]
+    )
+
+
+def write_indice_ia_artifacts(
+    out_dir: Path,
+    index_data: dict[str, Any],
+) -> list[Path]:
+    """Escribe indice-ia.json, los dos CSV CC BY 4.0 y /llms.txt en el
+    directorio que recibe (el temporal del build, no site/: la
+    publicación atómica reemplazaría site/ y borraría lo escrito antes).
+
+    El HTML de /indice-ia/ NO se escribe aquí: lo genera build_site con
+    render_page (plantilla indice-ia.html), como /es-legitima/.
+    """
+    indice_dir = out_dir / "indice-ia"
+    indice_dir.mkdir(parents=True, exist_ok=True)
+
+    meta = index_data["meta"]
+    mxn_rate = meta["tipo_cambio_mxn_por_usd"]
+    updated_at = meta["fecha_actualizacion"]
+    licencia = meta["licencia"]
+
+    json_path = indice_dir / "indice-ia.json"
+    json_path.write_text(
+        json.dumps(index_data, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    roles_csv_path = indice_dir / "indice-ia-roles.csv"
+    with roles_csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(
+            [
+                "licencia",
+                "fecha_actualizacion",
+                "plataforma",
+                "rol",
+                "paga_texto",
+                "min_usd",
+                "max_usd",
+                "punto_medio_usd",
+                "punto_medio_mxn",
+                "tipo_cambio_mxn",
+                "idioma",
+                "area",
+            ]
+        )
+        for role in index_data["roles"]:
+            if not role["incluido_en_mediana"]:
+                continue
+            writer.writerow(
+                [
+                    licencia,
+                    updated_at,
+                    role["plataforma"],
+                    role["titulo"],
+                    role["paga_texto"],
+                    f"{role['min_usd']:.2f}",
+                    f"{role['max_usd']:.2f}",
+                    f"{role['punto_medio_usd']:.2f}",
+                    f"{role['punto_medio_mxn']:.2f}",
+                    f"{mxn_rate:.4f}",
+                    role["idioma"] or "",
+                    role["area"] or "",
+                ]
+            )
+
+    medians_csv_path = indice_dir / "indice-ia-medianas.csv"
+    with medians_csv_path.open("w", encoding="utf-8", newline="") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(
+            [
+                "licencia",
+                "fecha_actualizacion",
+                "dimension",
+                "grupo",
+                "roles_listados",
+                "roles_con_paga_n",
+                "rango_min_usd",
+                "rango_max_usd",
+                "mediana_usd",
+                "mediana_mxn",
+                "tipo_cambio_mxn",
+                "estado",
+            ]
+        )
+        for dim_name, key_name in (
+            ("plataforma", "medianas_por_plataforma"),
+            ("idioma", "medianas_por_idioma"),
+            ("area", "medianas_por_area"),
+        ):
+            for row in index_data[key_name]:
+                if dim_name == "plataforma" and row["roles_listados"] == 0:
+                    continue
+                writer.writerow(
+                    [
+                        licencia,
+                        updated_at,
+                        dim_name,
+                        row["grupo"],
+                        row["roles_listados"],
+                        row["roles_con_paga_n"],
+                        f"{row['rango_min_usd']:.2f}" if row["rango_min_usd"] is not None else "",
+                        f"{row['rango_max_usd']:.2f}" if row["rango_max_usd"] is not None else "",
+                        f"{row['mediana_usd']:.2f}" if row["mediana_usd"] is not None else "",
+                        f"{row['mediana_mxn']:.2f}" if row["mediana_mxn"] is not None else "",
+                        f"{mxn_rate:.4f}",
+                        row["estado"],
+                    ]
+                )
+
+    llms_path = out_dir / "llms.txt"
+    llms_path.write_text(render_llms_txt(index_data), encoding="utf-8")
+
+    return [json_path, roles_csv_path, medians_csv_path, llms_path]
 
 
 def platform_range_label(platform: dict[str, Any], roles: list[dict[str, Any]] | None, lang: str = "es") -> str:
@@ -5060,7 +5867,7 @@ def build_sitemap(domain: str, paths: list[str], lastmod: str) -> str:
     for path in paths:
         if path == "/":
             priority = "1.0"
-        elif path in ("/empleos/", "/plataformas/", "/en/", "/en/jobs/", "/en/platforms/"):
+        elif path in ("/empleos/", "/plataformas/", "/en/", "/en/jobs/", "/en/platforms/", "/indice-ia/"):
             priority = "0.9"
         elif path == "/es-legitima/":
             # Índice de auditoría de las 22 plataformas: por debajo de
@@ -5185,6 +5992,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # puntuación no recalcula, el build falla en vez de publicar.
     legitimacy_data = load_and_validate_legitimacy(LEGITIMACY_JSON, platforms)
     legit_by_slug = {p["slug"]: p for p in legitimacy_data["plataformas"]}
+    # Índice de pagas (ítem 5, 5 dic 2026): medianas desde roles.json con
+    # el tipo de cambio de data/rates.json. Los artefactos (JSON + 2 CSV +
+    # llms.txt) se escriben al final del build, junto con las páginas.
+    mxn_rate, rate_updated_at = load_mxn_rate(DATA_DIR / "rates.json")
+    index_data = build_pay_index_data(
+        roles=roles,
+        platforms=platforms,
+        mxn_rate=mxn_rate,
+        updated_at=rate_updated_at,
+    )
     # Foto fechada de precios de Gangaka (poder adquisitivo): se valida
     # como el resto de datos; si falta o está vacía, el build falla en
     # vez de publicar una página sin productos.
@@ -5366,6 +6183,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/poder-adquisitivo/", "Poder adquisitivo"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"),
             ("/es-legitima/", "¿Es legítima?"),
+            ("/indice-ia/", "Índice de Pagas"), ("/llms.txt", "llms.txt"),
             ("/como-verificamos/", "Cómo verificamos"), ("/feed.xml", "RSS"),
         ]
     )
@@ -5377,6 +6195,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
             ("/en/saturation/", "Saturation"), ("/en/purchasing-power/", "Purchasing power"),
             ("/en/glossary/", "Glossary"), ("/es-legitima/", "Is it legit?"),
+            ("/indice-ia/", "Pay Index"), ("/llms.txt", "llms.txt"),
             ("/como-verificamos/", "How we verify"),
             ("/feed.xml", "RSS"),
         ]
@@ -5478,6 +6297,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_empleos_class": "nav-link is-active" if active_nav == "empleos" else "nav-link",
                 "nav_plataformas_class": "nav-link is-active" if active_nav == "plataformas" else "nav-link",
                 "nav_es_legitima_class": "nav-link is-active" if active_nav == "es_legitima" else "nav-link",
+                "nav_indice_ia_class": "nav-link is-active" if active_nav == "indice_ia" else "nav-link",
                 "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
 
                 "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
@@ -6232,10 +7052,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             },
         )
         if extra_html:
-            meta_description = (
-                f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}: "
-                "cómo te pagan, impuestos (SAT/RESICO) y qué español piden."
-            )
+            if code == "MX":
+                meta_description = (
+                    f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}: "
+                    "cómo te pagan, impuestos (SAT/RESICO) y qué español piden."
+                )
+            else:
+                # SAT/RESICO es México: para otros países, descripción genérica.
+                meta_description = (
+                    f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}: "
+                    "qué esperar, medios de pago y requisitos."
+                )
         elif c_roles:
             meta_description = (
                 f"Roles de entrenamiento de IA con elegibilidad verificada en {country_name}."
@@ -6661,6 +7488,75 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         sitemap_paths.append(f"/{section_slug}/")
 
+    # 6e. Landing pages puente (ítem 6, 5 dic 2026). Solo español por
+    # ahora. Reutilizan la plantilla de comparativas (mismo frontmatter
+    # mínimo + faq de 4 pares) y añaden `path` (la URL canónica, p. ej.
+    # /areas/medicos/). Los archivos viven en data/landing_pages/.
+    # Breadcrumb: Inicio → padre → título; el padre es /areas/ ("Áreas")
+    # para /areas/medicos/ y /empleos/ ("Empleos") para el resto.
+    landing_pages, landing_errors = load_comparison_files(
+        LANDING_PAGES_DIR, platforms_by_id, "landing"
+    )
+    if landing_errors:
+        raise ValueError(
+            "Se encontraron errores en landing_pages:\n- "
+            + "\n- ".join(landing_errors)
+        )
+    for item in landing_pages:
+        canonical_path = item["path"]
+        faq_html = "\n".join(
+            f"<dt>{html.escape(q)}</dt><dd>{html.escape(a)}</dd>"
+            for q, a in item["faq"]
+        )
+        if canonical_path.startswith("/areas/"):
+            section_url, section_label = "/areas/", "Áreas"
+            breadcrumb_items = [
+                ("Inicio", "/"),
+                ("Áreas", "/areas/"),
+                (item["title"], canonical_path),
+            ]
+        else:
+            section_url, section_label = "/empleos/", "Empleos"
+            breadcrumb_items = [
+                ("Inicio", "/"),
+                ("Empleos", "/empleos/"),
+                (item["title"], canonical_path),
+            ]
+        if item["slug"] == "nuevos":
+            related_html = (
+                '<a href="/empleos/">Ver todos los roles</a>'
+                ' · <a href="/academia/">Prepararte en la Academia</a>'
+            )
+        else:
+            related_html = '<a href="/empleos/">Ver todos los roles</a>'
+        landing_content = render_template(
+            comparativa_tpl,
+            {
+                "jsonld_html": (
+                    build_comparison_jsonld(item, site["domain"], canonical_path)
+                    + "\n"
+                    + build_breadcrumb_jsonld(breadcrumb_items, site["domain"])
+                ),
+                "section_url": section_url,
+                "section_label": section_label,
+                "title": item["title"],
+                "author": item["author"],
+                "date_iso": item["date"],
+                "date_label": item["date_label"],
+                "body_html": item["body_html"],
+                "faq_html": faq_html,
+                "related_html": related_html,
+            },
+        )
+        pages[f"{canonical_path.strip('/')}/index.html"] = render_page(
+            page_title=f"{item['title']} — {site['site_name']}",
+            meta_description=item["description"],
+            canonical_path=canonical_path,
+            content_html=landing_content,
+            active_nav="guias",
+        )
+        sitemap_paths.append(canonical_path)
+
     # 6b. Academia (/academia/ + /academia/<slug>/). Solo español por
     # ahora (fase aparte, no la Fase 2 de guías): sin versión /en/.
     modules_html = "\n".join(render_module_card(m) for m in modules)
@@ -6848,6 +7744,34 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="es_legitima",
     )
     sitemap_paths.append("/es-legitima/")
+
+    # 7a3. Índice de pagas (/indice-ia/index.html). Misma pauta que
+    # /es-legitima/: plantilla + render_page, sin versión /en/ por ahora.
+    indice_ia_tpl = load_template(TEMPLATES_DIR / "indice-ia.html")
+    indice_ia_content, indice_ia_jsonld = build_indice_ia_content(index_data)
+    indice_ia_html = render_template(
+        indice_ia_tpl,
+        {
+            "jsonld_html": indice_ia_jsonld,
+            "contenido_html": indice_ia_content,
+            "fecha_actualizacion": rate_updated_at,
+        },
+    )
+    pages["indice-ia/index.html"] = render_page(
+        page_title=(
+            "Índice de Pagas IA LATAM: medianas verificadas por plataforma "
+            f"({rate_updated_at}) — {site['site_name']}"
+        ),
+        meta_description=(
+            "Medianas verificadas de tarifas por hora (USD y MXN) en "
+            "entrenamiento de IA para LATAM. Mercor $92.50 USD/h. Datos "
+            "abiertos CC BY 4.0."
+        ),
+        canonical_path="/indice-ia/",
+        content_html=indice_ia_html,
+        active_nav="indice_ia",
+    )
+    sitemap_paths.append("/indice-ia/")
 
     # 7b. Mapa de Compatibilidad de Perfil (/compatibilidad/index.html).
     # Auditoría Gemini Top 8: cuestionario de 3 preguntas que ordena los
@@ -7769,6 +8693,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+        # Artefactos del índice de pagas (JSON + 2 CSV + llms.txt). Se
+        # escriben en el directorio temporal, no en out_dir: la publicación
+        # atómica reemplazaría site/ y borraría lo escrito antes. El HTML
+        # de /indice-ia/ ya quedó en pages["indice-ia/index.html"].
+        write_indice_ia_artifacts(tmp_dir, index_data)
         for feed_slug, feed_content in area_feeds.items():
             feed_path = tmp_dir / "categorias" / feed_slug / "feed.xml"
             feed_path.parent.mkdir(parents=True, exist_ok=True)
