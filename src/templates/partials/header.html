@@ -1,10 +1,11 @@
 <!-- src/templates/partials/header.html -->
-<!-- Header móvil compacto con menú hamburguesa (3 dic 2026, como Gangaka):
-     en móvil una sola fila — marca (a inicio, sin enlace «Inicio»),
-     Empleos, cápsula de idioma en el panel, toggle de tema solo icono y
-     hamburguesa; Plataformas, Guías, Academia, Calculadora, Glosario y
-     Novedades viven en el panel. En escritorio el nav completo sigue visible,
-     sin hamburguesa, y la cápsula de idioma queda junto al toggle. -->
+<!-- Header limpio (5 dic 2026, captura de Cassiel): en escritorio solo
+     lo importante queda visible — marca, Empleos, Plataformas,
+     ¿Es legítima? e Índice de Pagas — y el resto vive en el panel de
+     la hamburguesa, que ahora se muestra en todos los anchos (antes
+     el nav completo en línea saturaba el header). En móvil solo
+     Empleos queda visible en la fila; Plataformas, ¿Es legítima? e
+     Índice se esconden (nav-desktop-only) y viven en el panel. -->
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="{{ brand_href }}" aria-label="{{ brand_aria_label }}">
@@ -13,14 +14,14 @@
     </a>
     <nav class="site-nav site-nav--primary" aria-label="{{ nav_aria_label }}">
       <a class="{{ nav_empleos_class }}"{{{ empleos_current }}} href="{{ nav_empleos_href }}">{{ nav_empleos_label }}</a>
+      <a class="nav-desktop-only {{ nav_plataformas_class }}"{{{ plataformas_current }}} href="{{ nav_plataformas_href }}">{{ nav_plataformas_label }}</a>
+      <a class="nav-desktop-only {{ nav_es_legitima_class }}"{{{ es_legitima_current }}} href="{{ nav_es_legitima_href }}">{{ nav_es_legitima_label }}</a>
+      <a class="nav-desktop-only {{ nav_indice_ia_class }}"{{{ indice_ia_current }}} href="{{ nav_indice_ia_href }}">{{ nav_indice_ia_label }}</a>
     </nav>
     <nav class="site-nav site-nav--menu" id="menu-panel" aria-label="{{ menu_aria_label }}">
       <span class="menu-panel-inner">
         <span class="menu-panel-kicker" aria-hidden="true">{{ menu_kicker }}</span>
         <a class="lang-capsule lang-capsule--menu" href="{{ lang_switch_url }}" aria-label="{{ lang_capsule_aria }}">{{ lang_capsule_label }}</a>
-        <a class="{{ nav_plataformas_class }}"{{{ plataformas_current }}} href="{{ nav_plataformas_href }}">{{ nav_plataformas_label }}</a>
-        <a class="{{ nav_es_legitima_class }}"{{{ es_legitima_current }}} href="{{ nav_es_legitima_href }}">{{ nav_es_legitima_label }}</a>
-        <a class="{{ nav_indice_ia_class }}"{{{ indice_ia_current }}} href="{{ nav_indice_ia_href }}">{{ nav_indice_ia_label }}</a>
         <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="{{ nav_guias_href }}">{{ nav_guias_label }}</a>
         <a class="nav-link" href="{{ nav_academia_href }}">{{ nav_academia_label }}</a>
         <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="{{ nav_calculadora_href }}">{{ nav_calculadora_label }}</a>

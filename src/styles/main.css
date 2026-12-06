@@ -207,6 +207,13 @@ summary:focus-visible {
   white-space: nowrap;
 }
 
+/* Enlaces solo de escritorio en el nav principal (5 dic 2026):
+   en móvil solo Empleos queda visible en la fila; Plataformas,
+   ¿Es legítima? e Índice se esconden y viven en el panel. */
+.site-nav--primary a.nav-desktop-only {
+  display: none;
+}
+
 /* Acciones del header: cápsula de idioma + toggle de tema +
    hamburguesa, a la derecha. */
 .header-actions {
@@ -475,48 +482,51 @@ summary:focus-visible {
     display: none;
   }
 
-  .btn.menu-toggle {
+  /* Header limpio en escritorio (5 dic 2026): la hamburguesa sigue
+     visible y el resto vive en su panel desplegable (antes el nav
+     completo en línea saturaba el header). Los enlaces de escritorio
+     del nav principal quedan visibles en fila junto a Empleos. */
+  .site-nav--primary a.nav-desktop-only {
+    display: inline-block;
+  }
+
+  /* Sin JS el menú no debe dejar la navegación rota: la hamburguesa
+     se esconde y el panel queda como segunda fila de enlaces. */
+  html:not(.js) .menu-toggle {
     display: none;
   }
 
-  .site-nav--menu {
+  html:not(.js) .site-nav--menu {
     position: static;
     display: flex;
+    flex-wrap: wrap;
     grid-template-rows: none;
     opacity: 1;
     visibility: visible;
     background: none;
     border-bottom: 0;
     box-shadow: none;
+    flex-basis: 100%;
+    order: 4;
     transition: none;
   }
 
-  .menu-panel-inner {
-    display: contents;
+  html:not(.js) .menu-panel-inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+    padding: 0;
   }
 
-  .menu-panel-kicker {
+  html:not(.js) .menu-panel-kicker {
     display: none;
   }
 
-  .site-nav--menu a {
+  html:not(.js) .site-nav--menu a {
     opacity: 1;
     transform: none;
     border-bottom: 0;
-    transition-delay: 0s;
-  }
-
-  .site-nav--menu a.nav-link {
-    padding: 0.25rem 0;
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* En tablet el menú baja a segunda fila: la primera fila queda
-     marca + Empleos + cápsula + toggle, sin desborde. */
-  .site-nav--menu {
-    flex-basis: 100%;
-    order: 4;
   }
 }
 

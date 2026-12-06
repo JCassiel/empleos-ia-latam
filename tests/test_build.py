@@ -2899,13 +2899,18 @@ def test_nav_movil_menu_hamburguesa():
     # ensanchaban la página a 873 px a 390 px de viewport).
     assert ".footer-nav {" in mobile
     assert "flex-wrap: wrap" in mobile
-    # Panel del menú: existe y es flotante en móvil, en línea en
-    # escritorio, con segunda fila en tablet (768–1023 px).
+    # Panel del menú: existe y es flotante (desplegable) en móvil y
+    # en escritorio (5 dic 2026: el nav completo en línea saturaba
+    # el header); sin JS queda como fila de enlaces visibles.
     assert ".site-nav--menu" in css
     assert "grid-template-rows: 0fr" in css
     assert "grid-template-rows: 1fr" in css
-    assert "@media (min-width: 768px) and (max-width: 1023px)" in css
+    assert "@media (min-width: 768px) and (max-width: 1023px)" not in css
     assert "flex-basis: 100%" in css
+    assert "nav-desktop-only" in css
+    # La hamburguesa ya no se esconde en escritorio.
+    desktop = css.split("@media (min-width: 768px)", 1)[1].split("@media", 1)[0]
+    assert ".btn.menu-toggle {\n    display: none;" not in desktop
 
 
 def test_header_movil_compacto(tmp_path):
@@ -2913,10 +2918,12 @@ def test_header_movil_compacto(tmp_path):
     Gangaka): antes 103 px de alto a 390 px (marca + toggle en una
     fila, nav con scroll en otra). Ahora una sola fila: marca (enlace
     a inicio, sin botón «Inicio»), Empleos, toggle Tema solo icono y
-    hamburguesa; Plataformas, Guías, Calculadora, Glosario y Novedades
+    hamburguesa; Guías, Academia, Calculadora, Compatibilidad,
+    Simulador, Saturación, Poder adquisitivo, Glosario y Novedades
     viven en el panel, con la cápsula de idioma en su fila superior.
-    En escritorio el nav completo sigue visible, sin hamburguesa, y la
-    cápsula queda junto al toggle."""
+    En escritorio (5 dic 2026) quedan visibles Empleos, Plataformas,
+    ¿Es legítima? e Índice de Pagas junto a la hamburguesa; el resto
+    vive en el panel desplegable y la cápsula queda junto al toggle."""
     header = (REPO / "src" / "templates" / "partials" / "header.html").read_text(
         encoding="utf-8")
     # Sin botón «Inicio»: la marca lleva al inicio.
@@ -2926,18 +2933,30 @@ def test_header_movil_compacto(tmp_path):
     assert 'aria-label="{{ brand_aria_label }}"' in header
     assert "nav_inicio_class" not in header
     assert "nav_inicio_href" not in header
-    # Empleos fuera del menú; el resto dentro del panel.
+    # Empleos, Plataformas, ¿Es legítima? e Índice fuera del menú
+    # (en el nav principal); el resto dentro del panel. Plataformas,
+    # ¿Es legítima? e Índice solo se ven en escritorio.
     assert 'href="{{ nav_empleos_href }}"' in header
     assert 'href="{{ nav_plataformas_href }}"' in header
     assert 'href="{{ nav_guias_href }}"' in header
     assert 'href="{{ nav_calculadora_href }}"' in header
     assert 'href="{{ nav_glosario_href }}"' in header
     assert 'href="{{ nav_novedades_href }}"' in header
-    # El panel contiene a Plataformas/Guías/Academia/Calculadora/
-    # Glosario/Novedades y la cápsula; Empleos está fuera de él.
+    primary = header.split('id="menu-panel"', 1)[0]
+    for key in ("plataformas", "es_legitima", "indice_ia"):
+        assert f"nav_{key}_href" in primary
+    assert primary.count('class="nav-desktop-only') == 3
+    # El panel contiene a Guías/Academia/Calculadora/Compatibilidad/
+    # Simulador/Saturación/Poder adquisitivo/Glosario/Novedades y la
+    # cápsula; Empleos, Plataformas, ¿Es legítima? e Índice fuera.
     panel = header.split('id="menu-panel"', 1)[1]
     assert 'nav_empleos_href' not in panel
-    for key in ("plataformas", "guias", "academia", "calculadora", "glosario", "novedades"):
+    assert 'nav_plataformas_href' not in panel
+    assert 'nav_es_legitima_href' not in panel
+    assert 'nav_indice_ia_href' not in panel
+    for key in ("guias", "academia", "calculadora", "compatibilidad",
+                "simulador", "saturacion", "poder_adquisitivo",
+                "glosario", "novedades"):
         assert f"nav_{key}_href" in panel
     # Cápsula de idioma: una en el header (escritorio) y una en el
     # panel (móvil); ambas enlazan a la misma página en el otro
@@ -2948,8 +2967,8 @@ def test_header_movil_compacto(tmp_path):
     assert header.count('href="{{ lang_switch_url }}"') == 2
     assert 'aria-label="{{ lang_capsule_aria }}"' in header
     assert "{{ lang_capsule_label }}" in header
-    # La cápsula es el primer enlace del panel (antes de Plataformas).
-    assert panel.index("lang-capsule--menu") < panel.index("nav_plataformas_href")
+    # La cápsula es el primer enlace del panel (antes de Guías).
+    assert panel.index("lang-capsule--menu") < panel.index("nav_guias_href")
     # Hamburguesa con su panel (aria).
     assert 'id="menu-toggle"' in header
     assert 'aria-expanded="false"' in header
