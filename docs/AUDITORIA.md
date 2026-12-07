@@ -814,3 +814,466 @@ referido donde exista. Nunca regalar tráfico.
   y sin experiencia.
 - Commits 4fe8bde (sitio) + 3a1f7e0 (tests: 1 nuevo test_rss_por_area);
   266 tests en verde.
+
+## Monitoreo de la tarde — 3 dic 2026 ~19:00 CST
+
+- Sitio en vivo y sin errores (DoH + `curl --resolve`,
+  104.21.56.5 / 172.67.175.31): home, /empleos/, /plataformas/,
+  /en/, /novedades/, /feed.xml y sitemap (124 URLs) en 200;
+  /plataformas/mercor y /categorias/evaluacion-en-espanol en 200.
+  /plataformas/mercor/ da 308 a /plataformas/mercor (canónico, esperado).
+- Enlaces internos del home (36) + 21 más verificados uno por uno
+  (secciones, 8 categorías, 6 fichas de rol, plataformas): todos 200.
+  Assets en 200: main.css, main.js, favicon.svg, 5 logos del home,
+  og-image.jpg (60 KB).
+- Contenido actual: tasa 19.5716 MXN/USD con fecha 2026-12-03 en el
+  home; feed con pubDate más reciente jue 3 dic 2026.
+- Sync de hoy (sync-log-2026-12-03.md): 97 roles revisados, 0 nuevos;
+  deploy OK; commit de tasas de cambio.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI (2 roles), Lilt y Rise Data Labs — las tres están en la lista
+  de 13 eliminadas por no tener programa de referidos; exclusión
+  correcta, sin acción.
+- Sovrano (Spanish Speech Data Specialist, Native Speaker) — verificado
+  y DESCARTADO por ahora: sí tiene programa de referidos según fuentes
+  de terceros, pero el rol está "Application closed" en
+  app.sovrano.ai (captura 26 nov 2026) a €8/hora, y sus roles de experto
+  son solo US/CA/UK/AU/IE o EU/TR; elegibilidad desde México no
+  establecida. Revisar de nuevo solo si el rol reabre con México
+  elegible.
+- Sin errores, sin roles nuevos y sin mejora concreta que valga la pena:
+  no se avisó a Cassiel (regla del monitoreo).
+
+## Monitoreo de la mañana — 4 dic 2026 ~09:30 CST
+
+- Sitio en vivo y sin errores generales (DoH + `curl --resolve`,
+  104.21.56.5 / 172.67.175.31): home, /empleos/, /plataformas/,
+  /plataformas/mercor, /categorias/evaluacion-en-espanol, /en/,
+  /novedades/, /feed.xml y /sitemap.xml en 200.
+- Enlaces internos del home (39 únicos): todos 200 o 308.
+  Assets en 200: main.css, main.js, favicon.svg, og-image.jpg
+  (60 KB), 6 logos del home.
+- Contenido actual: tasa 19.6817 MXN/USD con fecha 2026-12-04 en el
+  home; feed con pubDate más reciente vie 4 dic 2026; sitemap 204
+  URLs únicas (112 ES + 92 EN), igual al build local, sin duplicados
+  e incluye el rol nuevo.
+- Sync de hoy (sync-log-2026-12-04.md): 111 roles revisados,
+  1 nuevo publicado — Alignerr | AI Trainer Specialist
+  (ai-trainer-specialist-alignerr, first_seen y last_verified
+  2026-12-04, dificultad sencilla, paga no publicada, elegible desde
+  México). Ficha ES en vivo en 200, en el feed y en el sitemap; el
+  botón Aplicar lleva al referral de Alignerr. Deploy OK; commit
+  c2333c7 (datos + tasas).
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt y Rise Data Labs — las tres están en la lista de 13
+  eliminadas por no tener programa de referidos; exclusión correcta,
+  sin acción. Sovrano sigue igual que ayer (rol cerrado, €8/hora,
+  elegibilidad desde México no establecida); sin cambio, sin acción.
+- Roles sin desactualizar: último last_verified más viejo 2026-11-25
+  (9 días, STALE_DAYS = 30). SpaceX (xAI/Grok) visto hoy sin rol que
+  califique (solo EE. UU./Reino Unido/Canadá/Australia + ITAR).
+
+### ERROR: la ficha nueva enlaza a su versión en inglés, que no existe (404)
+
+- La ficha ES de AI Trainer Specialist (Alignerr) emite
+  `<link rel="alternate" hreflang="en">` y dos cápsulas "EN" (menú y
+  cabecera) a /en/jobs/ai-trainer-specialist-alignerr/, que devuelve
+  404 en vivo. El índice /en/jobs/ tampoco lista el rol.
+- Causa: el rol no tiene `summary_en` ni `type_en`, así que
+  `is_en_ready_role()` (scripts/build.py:1049, regla P2-4) omite
+  correctamente su ficha EN — pero la ficha ES emite el hreflang y el
+  `lang_switch_url` incondicionalmente (scripts/build.py:5275). Es el
+  único rol afectado: los otros 13 tienen ficha EN y todas las
+  plataformas activas están completas en _en. El sitemap no incluye la
+  URL EN inexistente (correcto).
+- Arreglo: añadir `summary_en` + `type_en` al rol (entonces se genera
+  su ficha EN) y/o hacer condicional el hreflang y la cápsula EN en el
+  build cuando el rol no es EN-ready, para que el próximo rol sin _en
+  no repita el enlace roto. Conviene además un test que verifique que
+  todo hreflang y lang_switch_url apunta a una página generada.
+- Se avisa a Cassiel: es un error en la página del rol recién
+  publicado (enlace interno roto + hreflang a 404, afecta SEO).
+
+## 4 dic 2026 ~09:40 — Corrección hreflang a 404 (rol Alignerr, publicado hoy)
+
+- Hallazgo del monitoreo de la mañana: la ficha ES del rol nuevo
+  (AI Trainer Specialist, Alignerr) enlazaba a su versión en inglés
+  (/en/jobs/ai-trainer-specialist-alignerr/) que devolvía 404: el rol
+  llegó del sync sin summary_en/type_en y el build no genera la ficha EN,
+  pero emitía hreflang y cápsula EN incondicionalmente (build.py).
+- Corrección aplicada y verificada en vivo: (1) datos: summary_en +
+  type_en al rol; (2) fix: la ficha ES solo emite hreflang y cápsula EN
+  si is_en_ready_role(role), si no la cápsula cae a /en/; (3) tests:
+  regresión nueva + actualización de 15 tests que el sync había dejado
+  en rojo (conteos 13->14 roles, feed 15->16, sitemap 203->205, páginas
+  208->210, tasa 19.5716->19.6817, fecha 3->4 dic, neto poder
+  adquisitivo MX$15,393->MX$15,480). Suite: 315 passed, 0 failed.
+- Commits 29dff21 (datos) + 72bd30e (fix) + efd060f (tests), deploy
+  6adae06d verificado en vivo: ES y EN del rol en 200, títulos correctos.
+- Hueco de proceso: el sync (sync_vacancies.py) despliega sin correr
+  pytest; el rol nuevo entró con 2 tests en rojo (EN) y 13 conteos
+  desactualizados. Pendiente: que el sync corra la suite o al menos los
+  tests de conteos antes de desplegar.
+
+## 4 dic 2026 ~19:00 — Monitoreo de la tarde (todo en verde)
+
+- Sitio en vivo sin errores: home, /empleos/, /plataformas/, plataforma
+  (Alignerr, 308 trailing-slash -> 200), categoría
+  /categorias/entrenamiento-de-ia, /academia/, /novedades/, /en/,
+  /en/jobs/, feed.xml y sitemap.xml, todos en 200. Sin assets rotos:
+  main.css, main.js, favicon.svg, los 6 logos y el script de
+  Cloudflare, todos en 200.
+- Corrección hreflang de la mañana verificada en vivo: la ficha EN del
+  rol nuevo (AI Trainer Specialist, Alignerr) devuelve 200 con título
+  correcto; la ficha ES también en 200. El error de la mañana está
+  cerrado.
+- Sync de hoy (sync-log-2026-12-04.md): 111 roles revisados, 1 nuevo
+  publicado (Alignerr | AI Trainer Specialist, dificultad sencilla,
+  paga no publicada, first_seen y last_verified 2026-12-04). El rol
+  está en el feed (pubDate vie 4 dic 2026, 16 ítems) y en el sitemap.
+  Deploy OK, commit c2333c7.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano — las mismas de la mañana,
+  sin cambios: las tres primeras siguen excluidas por no tener programa
+  de referidos; Sovrano sigue con rol cerrado y elegibilidad no
+  establecida. Sin plataforma nueva que valga agregar.
+- Frescura: 14 roles, ninguno con last_verified mayor a 30 días; el
+  más viejo es 2026-11-25 (9 días). Sin roles desactualizados.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores, ni
+  mejoras concretas nuevas, ni roles/plataformas nuevos pendientes.
+  (El hueco de proceso del sync —despliega sin correr pytest— sigue
+  pendiente, ya registrado en la mañana.)
+
+## 5 dic 2026 ~09:30 — Monitoreo de la mañana (vivo en verde; tests en rojo en repo)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, /plataformas/mercor, /categorias/entrenamiento-de-ia,
+  las 3 fichas nuevas y /en/jobs/ (14 fichas EN, 308 -> 200), todos en 200.
+  Sin assets rotos: main.css, hero.webp, favicon.svg, og-image.jpg,
+  sitemap.xml (208 URLs), feed.xml (19 ítems), robots.txt. Los 38 enlaces
+  internos de la home devuelven 200.
+- Sync de hoy (sync-log-2026-12-05.md): 120 roles revisados, 3 nuevos
+  publicados, todos Mercor y dificultad alta — Business Strategy &
+  Decision-Making Expert ($200/hora), Finance Expert ($60–180/hora),
+  Senior Product Evaluation Panelist – Enterprise/B2B Software (Pilot)
+  ($75–100/hora). Los 3 están en home, /empleos/, sitemap y feed, con
+  enlace de aplicar a Mercor con código de referido. Deploy OK,
+  commit 06bc87a; tasas actualizadas (1 USD = 19.7626 MXN). Ya fueron
+  alertados a Cassiel en la revisión de vacantes de las 09:07, así que
+  no se repite el aviso.
+- Plataformas que el sync marcó "no está en platforms.json": RWS TrainAI,
+  Lilt, Rise Data Labs y Sovrano — las mismas de ayer, sin cambios: las
+  tres primeras siguen excluidas por no tener programa de referidos;
+  Sovrano sigue con rol cerrado y elegibilidad no establecida. Sin
+  plataforma nueva que valga agregar.
+- Frescura: 17 roles, ninguno con last_verified mayor a 30 días; el más
+  viejo es 2026-11-25 (10 días). 1 rol sin paga publicada (Alignerr AI
+  Trainer Specialist, como ayer).
+- Tests del repo en rojo: 23 failed, 292 passed (suite corrida en limpio
+  tras instalar pytest — la VM no lo tenía). Todos los fallos son conteos
+  desactualizados por el cambio de datos (roles 14->17, Mercor 7->10,
+  sitemap 205->208, feed 16->19, páginas 210->213, fecha 4->5 dic, rangos
+  de paga) más 3 tests EN que asumen ficha EN para cada rol abierto
+  (test_en_sitemap_incluye_en, test_en_paginas_existen_con_hreflang,
+  test_en_todos_los_roles_y_plataformas_listos). El sitio en vivo coincide
+  con el build fresco (208 URLs en sitemap), así que no hay defecto en
+  vivo: es el mismo hueco de proceso ya registrado — el sync despliega
+  sin correr pytest ni actualizar los tests. Sigue pendiente.
+- Mejora concreta pendiente (sin avisar, queda en cola): los 3 roles
+  nuevos no tienen contenido _en y por tanto no tienen ficha EN; ayer el
+  rol de Alignerr sí recibió summary_en/type_en el mismo día. Añadir _en
+  a los 3 nuevos (o acotar los tests EN a roles con _en) cerraría los 3
+  fallos EN y completaría la sección /en/.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores en vivo, ni
+  mejoras urgentes, ni roles/plataformas nuevos pendientes.
+
+## 5 dic 2026 ~19:00 — Monitoreo de la tarde (vivo en verde; tests en verde en repo)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, /plataformas/mercor, /categorias/entrenamiento-de-ia,
+  /en/jobs/, sitemap.xml (224 URLs), feed.xml (19 ítems), robots.txt y
+  llms.txt, todos en 200. Las 3 fichas nuevas dan 308 -> 200 (redirección
+  a la URL con barra final, comportamiento normal). Sin assets rotos:
+  /main.css, /main.js, favicon.svg, og-image.jpg y los 6 logos en 200;
+  los 13 enlaces del menú principal en 200. Ojo: /assets/css/main.css y
+  /assets/img/hero.webp dan 404, pero esas rutas ya no se usan (el CSS/JS
+  vive en /main.css y /main.js en raíz); no es un defecto en vivo. Las
+  fichas nuevas llevan el enlace de aplicar a Mercor con código de
+  referido.
+- Sync de hoy (sync-log-2026-12-05.md): 120 roles revisados, 3 nuevos
+  publicados, todos Mercor y dificultad alta — Business Strategy &
+  Decision-Making Expert ($200/hora), Finance Expert ($60–180/hora),
+  Senior Product Evaluation Panelist – Enterprise/B2B Software (Pilot)
+  ($75–100/hora). Ya alertados a Cassiel en la revisión de las 09:07,
+  así que no se repite el aviso.
+- Plataformas que el sync marcó "no está en platforms.json": RWS TrainAI,
+  Lilt, Rise Data Labs y Sovrano — las mismas de la mañana, sin cambios:
+  las tres primeras siguen excluidas por no tener programa de referidos;
+  Sovrano sigue con rol cerrado y elegibilidad no establecida. Sin
+  plataforma nueva que valga agregar.
+- Frescura: 17 roles, ninguno con last_verified mayor a 30 días; el más
+  viejo es 2026-11-25 (10 días). 1 rol sin paga publicada (Alignerr AI
+  Trainer Specialist, como ayer).
+- Resuelto desde la mañana: los 3 roles nuevos ya tienen contenido _en y
+  sus fichas EN están en vivo (200); el sitemap creció de 208 a 224 URLs
+  con los despliegues del día (/indice-ia/, /es-legitima/). Tests del repo
+  en verde: 372 passed, 0 failed (a la mañana: 23 failed por conteos
+  desactualizados y falta de _en; corregidos por los commits del día).
+  Nota: la primera corrida de la tarde dio 84 fallos por falta del
+  paquete `markdown` en esta VM (instalados pytest/jsonschema/markdown/
+  blake3 según AGENTS.md); no era defecto del repo.
+- El hueco de proceso del sync —despliega sin correr pytest— sigue sin
+  corregirse como proceso, aunque la suite está en verde ahora.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores en vivo, ni
+  mejoras urgentes, ni roles/plataformas nuevos pendientes.
+
+## 6 dic 2026 ~09:30 — Monitoreo de la mañana (todo en verde)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, plataforma Mercor (308 -> 200), categoría
+  entrenamiento-de-ia (308 -> 200), /academia/, /novedades/, /en/,
+  /en/jobs/, sitemap.xml (224 URLs), feed.xml (19 ítems), robots.txt y
+  llms.txt, todos en 200 con títulos correctos. Sin assets rotos:
+  main.css, main.js, favicon.svg, og-image.jpg y los 6 logos en 200;
+  los 43 enlaces internos de la home en 200.
+- Sync de hoy (sync-log-2026-12-06.md): 123 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas (1 USD = 19.7685 MXN).
+  Deploy OK.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano — las mismas de días
+  anteriores, sin cambios: las tres primeras siguen excluidas por no
+  tener programa de referidos; Sovrano sigue con rol cerrado y
+  elegibilidad no establecida. Sin plataforma nueva que valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (11 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores). Los 17
+  roles abiertos tienen contenido _en; fichas ES y EN verificadas en
+  200 en 4 roles, incluida la de Alignerr.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos detectados esta mañana; sin idea concreta nueva que
+  amerite aviso. El hueco de proceso del sync (despliega sin correr
+  pytest) sigue pendiente, ya registrado en días anteriores.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores en vivo,
+  ni mejoras urgentes, ni roles/plataformas nuevos pendientes.
+
+## 6 dic 2026 ~19:00 — Monitoreo de la tarde (todo en verde)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 172.67.175.31): home,
+  /empleos/, /plataformas/, plataforma Mercor (/plataformas/mercor/ da
+  308 -> 200 sin barra), categoría /categorias/entrenamiento-de-ia,
+  /areas/, /academia/, /novedades/, /en/, /en/jobs/, /en/platforms/,
+  sitemap.xml (224 URLs), feed.xml (19 ítems), robots.txt y llms.txt,
+  todos en 200 con títulos correctos. Sin assets rotos: /main.css,
+  /main.js, /favicon.svg y logos en 200. Los 43 enlaces internos de la
+  home responden 200, salvo /cdn-cgi/l/email-protection (404 esperado:
+  es la ruta de ofuscación de correo de Cloudflare sin el hash, no un
+  enlace roto). Fichas verificadas: el botón de aplicar de Mercor y
+  Alignerr va directo a la plataforma con código de referido.
+- Sync de hoy (sync-log-2026-12-06.md): 123 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas (1 USD = 19.7685 MXN).
+  Deploy OK, commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano — las mismas de la mañana,
+  sin cambios: las tres primeras siguen excluidas por no tener
+  programa de referidos (regla durable); Sovrano sigue con rol cerrado
+  y elegibilidad no establecida. Sin plataforma nueva que valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (11 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores). Los 17 roles
+  tienen contenido _en.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos detectados esta tarde; sin idea concreta nueva que
+  amerite aviso. El hueco de proceso del sync (despliega sin correr
+  pytest) sigue pendiente, ya registrado en días anteriores.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores en vivo,
+  ni mejoras urgentes, ni roles/plataformas nuevos pendientes.
+
+## 7 dic 2026 ~09:30 — Monitoreo de la mañana (todo en verde)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 172.67.175.31): home,
+  /empleos/, /plataformas/, plataforma Mercor (308 -> 200 sin barra),
+  categoría /categorias/entrenamiento-de-ia (308 -> 200), /academia/,
+  /novedades/, /en/, /en/jobs/, sitemap.xml (224 URLs), feed.xml
+  (19 ítems), robots.txt y llms.txt, todos en 200 con títulos
+  correctos. Sin assets rotos: /main.css, /main.js y /favicon.svg en
+  200. Los 44 enlaces internos de la home responden 200, salvo
+  /cdn-cgi/l/email-protection (404 esperado: ruta de ofuscación de
+  correo de Cloudflare sin el hash, no un enlace roto).
+- Sync de hoy (sync-log-2026-12-07.md): 126 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas (1 USD = 19.7658 MXN).
+  Deploy OK, commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano — las mismas de días
+  anteriores, sin cambios: las tres primeras siguen excluidas por no
+  tener programa de referidos (regla durable); Sovrano sigue con rol
+  cerrado y elegibilidad no establecida. Sin plataforma nueva que
+  valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (12 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores). Los 17
+  roles tienen summary_en.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos detectados esta mañana; sin idea concreta nueva que
+  amerite aviso. El hueco de proceso del sync (despliega sin correr
+  pytest) sigue pendiente, ya registrado en días anteriores.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores en vivo,
+  ni mejoras urgentes, ni roles/plataformas nuevos pendientes.
+
+## Auditoría semanal — 7 dic 2026 (lunes)
+
+Método: barrido técnico por curl sobre el dominio canónico
+(`trabajaia.com`; `empleos.cassielrom.com` responde 301 a `trabajaia.com`
+desde el cambio de dirección del 1 dic, comportamiento correcto) +
+auditoría visual en navegador cloud (escritorio 1920×1000, 6 páginas:
+home, /empleos/, /plataformas/, /plataformas/mercor,
+/categorias/entrenamiento-de-ia, /en/; capturas PDF en
+`workspace/.hatch-browser/outputs/browser-task:44690dfe-b1a2-5131-97c7-60d61aad91c5/`).
+**Móvil no verificado**: la herramienta visual no permitió cambiar el
+viewport a ~390px; todo lo móvil de esta semana es inferencia, no
+evidencia. La consola JS tampoco se expuso: en las vistas no se
+observaron errores ni imágenes rotas (0 imágenes no disponibles), pero
+eso no sustituye leer la consola.
+
+### 1. Visual (escritorio)
+
+| Sección | Severidad | Hallazgo |
+|---|---|---|
+| Ficha Mercor, "Cómo te pagan" | **Media** (rompe el layout de esa sección) | La sección queda pegada al borde izquierdo (x=0), fuera del contenedor centrado que usa el resto de la página; confirmado en dos cargas. El banner "Señales sólidas (Provisional)…" también va de borde a borde. "Estadísticas de paga" sí está centrada. En el HTML la sección es `<section class="detail-related">` hermana de la sección de estadísticas: revisar el contenedor en la plantilla de plataforma. |
+| Header (todas) | Baja (molesto) | Enlaces se ven pegados ("EmpleosPlataformas¿Es legítima?Índice de Pagas"), glifo/cuadro roto en el botón de tema, y hamburguesa redundante junto a la navegación completa en escritorio. Ojo: el commit c943b6a (5 dic) cambió el header ("header limpio en escritorio"); revisar si es regresión de ese cambio. |
+| Pie (todas) | Baja (cosmético) | Varios enlaces se parten en 2-3 líneas ("Poder adquisitivo", "¿Es legítima?", "Índice de Pagas", "Cómo verificamos"); la fila llega muy cerca del borde derecho. |
+| /empleos/ | Baja (molesto) | "Me postulé" aparece como texto plano pegado al botón "Aplicar", sin jerarquía de botón; la paga se repite (grande + "(≈ $… MXN/hora)" debajo); el badge de dificultad queda flotando en la columna central. |
+| /plataformas/ | Baja (cosmético) | Plataformas sin logo real muestran iniciales en caja (p. ej. "PR" en Prolific); inconsistente frente a las que sí tienen logo. Sin imágenes rotas. |
+| Categoría | Baja (cosmético) | La tercera tarjeta de guía queda huérfana en su fila (normal con número impar). |
+| Home y /en/ | — | Bien: hero claro, estadísticas legibles, tarjetas con logos correctos, sin desborde horizontal en escritorio en ninguna de las 6 páginas. |
+
+### 2. Técnico (curl)
+
+- **Sin hallazgos bloqueantes.** Las **224 URLs del sitemap devuelven
+  200** (barrido completo), sin URLs `.html`, 224 locs únicos, todos en
+  el dominio canónico `trabajaia.com` (96 en `/en/`).
+- Enlaces internos de la home: 44 únicos; todos 200 salvo
+  `/cdn-cgi/l/email-protection` (404 esperado: ruta de ofuscación de
+  correo de Cloudflare sin hash, no es un enlace roto).
+- `robots.txt` correcto (Allow: / + Sitemap). Assets en 200: `main.css`,
+  `main.js`, `favicon.svg`, `og-image.jpg`, `hero.webp` y los logos
+  referenciados (home: 6/6; /plataformas/: 19 con `src`).
+- **Mejora vs. semana pasada: el 404 ya es real.** `/no-existe-xyz-auditoria/`
+  devuelve 404 con título "Página no encontrada — TrabajaIA"
+  (`site/404.html` existe y Pages lo sirve con estado 404). El soft-404
+  reportado el 1 dic quedó corregido.
+- Baja: `hero.webp` (144 KB en la raíz del build) no es referenciado por
+  ningún HTML/CSS del sitio: asset huérfano que se sirve pero no se usa.
+- Baja: `lastmod` uniforme `2026-12-05` en las 224 URLs del sitemap
+  (correcto para los roles, que no cambiaron el 6-7 dic, pero impreciso
+  como fecha por página).
+
+### 3. Seguridad
+
+- HTTPS correcto en ambos dominios (el subdominio viejo redirige 301).
+- Cabeceras presentes: `x-content-type-options: nosniff` y
+  `referrer-policy: strict-origin-when-cross-origin`.
+- **Media-baja: faltan cabeceras duras.** Sin `Strict-Transport-Security`,
+  sin `Content-Security-Policy`, sin `X-Frame-Options`/`frame-ancestors`,
+  sin `Permissions-Policy`; no hay archivo `_headers` en el build. Para
+  un sitio estático el riesgo es bajo, pero HSTS y
+  `frame-ancestors 'none'` son un arreglo de minutos vía `_headers` de
+  Pages o reglas de Cloudflare. `Access-Control-Allow-Origin: *` en el
+  HTML es innecesario (riesgo bajo, contenido público).
+- Sin secretos expuestos: búsqueda de patrones de claves/tokens/passwords
+  en el HTML/JS/XML muestreado, 0 coincidencias.
+- Enlaces externos con `rel="noopener"`: 0 faltantes en las páginas
+  muestreadas (home, /empleos/, /plataformas/, Mercor y equivalentes EN).
+
+### 4. SEO y descubrimiento
+
+- Título, meta description (77-130 caracteres), Open Graph
+  (`og:title`/`og:image` 1200×630) y canonical presentes y correctos en
+  la muestra (home, /empleos/, /plataformas/, Mercor, categoría, /en/,
+  /en/jobs/, /en/platforms/).
+- JSON-LD válido: los 7 bloques de la home parsean (6 JobPosting +
+  FAQPage); /empleos/ trae 16 JobPosting.
+- `lastmod` uniforme ya anotado en §2.
+
+### 5. UX móvil vs escritorio
+
+- **No verificado en móvil esta semana** (limitación de la herramienta:
+  no permitió viewport ~390px). Queda pendiente repetir la pasada visual
+  en móvil real. En escritorio no hubo desborde horizontal en las 6
+  páginas; riesgo inferido (no verificado): filtros y rejilla de 3
+  columnas de /empleos/ y los enlaces pegados del header.
+
+### 6. Tracción y retención (vs. competencia)
+
+- Humans Wanted (dic 2026): lee ~5.074 proyectos abiertos cada pocas
+  horas (3.030 con tarifa publicada), canal de Telegram con alertas
+  cada ~3 h (26 posts en 7 días, 854 listings cubiertos), bot con
+  `/alert` por profesión/idioma/país/plataforma, conector MCP para
+  Claude/ChatGPT, entrevista de 3 minutos para matching y chequeo de
+  legitimidad de mensajes de reclutador.
+- Fortalezas propias que el competidor no tiene: foco México/LATAM en
+  español, solo plataformas con referido (cada clic monetiza, regla
+  durable), Academia, estadísticas de paga por área/plataforma,
+  calculadora, RSS por área y filtros de paga mínima/sin experiencia.
+- Propuestas concretas (orden Pareto):
+  1. **Alertas de roles nuevos (Telegram o similar).** Es el principal
+     motor de retención del competidor y hoy TrabajaIA no tiene ningún
+     canal de aviso visible (0 menciones a Telegram en home/empleos; el
+     ítem Telegram de la auditoría del 5 dic sigue como spec sin
+     integrar). Encaja con el pipeline ETL ya mandatado: el sync diario
+     publica, la alerta avisa.
+  2. **"Lo nuevo esta semana" descubrible desde la home.** El
+     feed/RSS existe pero es poco visible para quien no lo busca.
+  3. No perseguir volumen: 17 roles filtrados (México + referido) contra
+     ~5.074 sin filtrar es decisión de diseño, no defecto. El hueco real
+     es descubrimiento/retención, no catálogo.
+  4. MCP para agentes: bajo costo pero también bajo retorno por ahora
+     (ya hay `llms.txt` + `feed.xml`); no prioritario.
+
+### 7. Versión en inglés (/en/)
+
+- `/en/`, `/en/jobs/`, `/en/platforms/`, `/en/platforms/mercor/` y la
+  ficha `/en/jobs/finance-expert-mercor/` cargan en 200 con contenido en
+  inglés correcto; el texto visible está limpio de español salvo el
+  hallazgo siguiente.
+- **Paridad de referidos verificada**: los conjuntos de enlaces externos
+  son idénticos ES↔EN en /empleos/↔/en/jobs/ (17), /plataformas/↔/en/platforms/
+  (22) y ficha de Mercor (12); la ficha de rol ES y EN usan la misma URL
+  de aplicar con el mismo código de referido.
+- `hreflang` es/en/x-default presente y correcto en home, empleos,
+  plataformas, Mercor y ficha de rol (x-default → ES) en ambas versiones.
+- **Baja-media: encabezado FAQ en español en /en/.** "Preguntas
+  frecuentes" aparece visible sobre las preguntas en inglés de la home
+  EN (verificado en el HTML servido). Es el único español visible
+  detectado; el título del feed RSS en el `<head>` de las páginas EN
+  también dice "Novedades" (no visible). El resto de palabras en español
+  en el HTML EN vive en comentarios, no visible.
+- Sin categorías en inglés (`/en/categories/` → 404, consistente con el
+  sitemap: no hay `hreflang` en las 8 categorías ES). Correcto hoy;
+  oportunidad si /en/ crece.
+
+### Tests y proceso
+
+- Suite del repo: **368 passed, 4 failed**. Los 4 fallos son expectativas
+  desactualizadas por la tasa del 7 dic (19.7658 vs. 19.7626 que esperan
+  3 tests de `test_indice_ia.py`) y la fecha del snapshot
+  (`test_poder_adquisitivo_paginas`). El sitio en vivo sí trae la tasa
+  nueva (19.7658 MXN/USD): no es defecto en vivo, es el mismo hueco de
+  proceso ya registrado el 4-6 dic — el sync diario despliega sin correr
+  pytest ni actualizar los tests de tasa/fecha. Severidad media (proceso).
+
+### Frescura
+
+17 roles abiertos; el `last_verified` más viejo es 2026-11-25 (12 días);
+los 17 tienen `summary_en` (fichas EN completas en el sitemap: 17/17).
+1 rol sin paga publicada (Alignerr AI Trainer Specialist).
+
+### Veredicto
+
+El sitio está sano en vivo (224/224 URLs en 200, 404 real, JSON-LD
+válido, referidos ES/EN idénticos). Hallazgos accionables, ninguno
+crítico: (1) sección "Cómo te pagan" fuera del contenedor en fichas de
+plataforma [media], (2) "Preguntas frecuentes" en español en /en/
+[baja-media], (3) suite en rojo por el proceso del sync [media,
+proceso], (4) cabeceras de seguridad incompletas [media-baja],
+(5) pasada móvil pendiente de verificar. Se avisa a Cassiel por (1) y
+(2): son defectos visibles hoy en páginas en vivo.
