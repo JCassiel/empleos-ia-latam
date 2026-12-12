@@ -1,0 +1,139 @@
+name: Pipeline Diario TrabajaIA
+
+# Pipeline 100% autonomo (sin agente): corre en la nube de GitHub,
+# no depende de que la computadora de Cassiel este encendida.
+# Requiere secrets en el repo (Settings > Secrets and variables > Actions):
+#   GEMINI_API_KEY        (obligatorio para discovery + extraccion)
+#   TELEGRAM_BOT_TOKEN    (opcional, para alertas)
+#   TELEGRAM_CHAT_ID      (opcional, para alertas)
+# Sin GEMINI_API_KEY el pipeline corre en modo degradado (solo fuentes
+# estructuradas, sin descubrimiento por IA) y aun asi publica.
+
+on:
+  schedule:
+    # 14:00 UTC = 08:00 America/Mexico_City (UTC-6, sin horario de verano)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: no commitear ni publicar (solo generar reporte)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pipeline-diario
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TZ: America/Mexico_City
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Verificar secrets (sin exponer valores)
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning::GEMINI_API_KEY no configurado: discovery y extraccion IA se omiten (modo degradado)."
+          else
+            echo "GEMINI_API_KEY presente."
+          fi
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::warning::Telegram no configurado: sin alertas push."
+          else
+            echo "Telegram configurado."
+          fi
+
+      - name: Correr pipeline diario
+        id: pipeline
+        run: python scripts/daily_pipeline.py --report-file REPORT.md
+
+      - name: Mostrar reporte en el resumen del run
+        if: always()
+        run: |
+          if [ -f REPORT.md ]; then
+            cat REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Sin REPORT.md (el pipeline fallo antes de generarlo)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Subir reporte como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-diario-${{ github.run_number }}
+          path: REPORT.md
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commitear cambios (data + bitacora) a master
+        if: success() && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "TrabajaIA Bot"
+          git config user.email "actions@github.com"
+          git add data/ reports/ docs/BITACORA.md || true
+          if git diff --cached --quiet; then
+            echo "Sin cambios que commitear."
+          else
+            FECHA=$(date +%F)
+            git commit -m "data: pipeline diario $FECHA (run #${{ github.run_number }})"
+            git push origin HEAD:master
+          fi
+
+      - name: Abrir PR de revision (si el pipeline lo pide)
+        if: success() && github.event.inputs.dry_run != 'true' && steps.pipeline.outputs.needs_review == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          FECHA=$(date +%F)
+          RAMA="revision/$FECHA-run-${{ github.run_number }}"
+          git checkout -b "$RAMA"
+          git push origin "$RAMA"
+          cat > pr_body.md <<'EOF'
+          ## Reporte del pipeline diario
+
+          Este PR lo abrio el pipeline autonomo porque detecto algo que
+          requiere revision humana (ver `needs_review` en el reporte).
+          Revisa el resumen del run y `REPORT.md` antes de mergear.
+          EOF
+          gh pr create --base master --head "$RAMA" \
+            --title "revision: pipeline diario $FECHA" \
+            --body-file pr_body.md || echo "No se pudo abrir el PR (puede que ya exista)."
+
+      - name: Alerta Telegram (exito)
+        if: success() && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
+        run: |
+          RESUMEN=$(head -c 1500 REPORT.md 2>/dev/null || echo "Pipeline OK sin reporte.")
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=✅ TrabajaIA pipeline diario OK (run #${{ github.run_number }})%0A%0A${RESUMEN}" \
+            > /dev/null && echo "Alerta enviada."
+
+      - name: Alerta Telegram (fallo)
+        if: failure() && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != ''
+        run: |
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=❌ TrabajaIA pipeline diario FALLO (run #${{ github.run_number }}). Revisa: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            > /dev/null && echo "Alerta de fallo enviada."
