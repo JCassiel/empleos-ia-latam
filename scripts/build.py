@@ -2368,7 +2368,8 @@ def render_legitimacy_badge(plat_legit: dict[str, Any], variant: str = "ficha") 
         f"(suelo conservador: {punt['valor_conservador_sin_normalizar']:.2f} / 100; "
         f"cobertura verificada: {int(punt['cobertura_peso'] * 100)}%) — "
         f"Revisado: {plat_legit['fecha_ultima_revision']}. "
-        f"<a href=\"/es-legitima/#{plat_legit['slug']}\">Ver auditoría completa</a></aside>"
+        f"<a href=\"/es-legitima/#{plat_legit['slug']}\">Ver auditoría completa</a> · "
+        f"<a href=\"/plataformas/{plat_legit['slug']}/es-legitima/\">Análisis individual</a></aside>"
     )
 
 
@@ -2379,6 +2380,313 @@ _LEGITIMACY_COMPONENTES = (
     ("Reputación externa", 15, "reputacion_externa_auditada"),
     ("Historial de pagos LATAM", 10, "historial_cumplimiento_pagos_latam"),
 )
+
+
+def _safe_jsonld_block(payload: dict[str, Any]) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    return f'<script type="application/ld+json">{raw}</script>'
+
+
+def build_platform_es_legitima_page(
+    platform: dict[str, Any],
+    plat_legit: dict[str, Any],
+    p_roles: list[dict[str, Any]],
+    domain: str,
+) -> tuple[str, str, str]:
+    """Genera /plataformas/<slug>/es-legitima/ desde platforms.json, legitimacy.json y roles.json."""
+    pid = platform["id"]
+    name = platform["name"]
+    ver, punt = plat_legit["veredicto"], plat_legit["puntuacion"]
+    mp, el = plat_legit["metodo_pago_latam"], plat_legit["elegibilidad_mexico"]
+    proc = ", ".join(mp["procesadores"]) if mp["procesadores"] else "No publicado (pendiente de verificación)"
+    freq = mp["frecuencia"] or "No publicado (pendiente de verificación)"
+    pay_day = mp["dia_pago"] or "No publicado (pendiente de verificación)"
+    website = platform.get("website") or plat_legit["enlaces"].get("sitio_oficial") or ""
+    official_html = (
+        f'<a href="{html.escape(website, quote=True)}" target="_blank" rel="noopener">{html.escape(website)}</a>'
+        if website
+        else "Pendiente de verificación"
+    )
+    comp_rows = "\n".join(
+        f"<tr><td>{html.escape(label)}</td><td>{peso}%</td><td>"
+        + (
+            f"{c['puntuacion_componente']:.1f} / 100"
+            if c["puntuacion_componente"] is not None
+            else "Pendiente de verificación"
+        )
+        + "</td></tr>"
+        for label, peso, key in _LEGITIMACY_COMPONENTES
+        for c in [plat_legit["desglose_componentes"][key]]
+    )
+    conf_items = "\n".join(
+        f"<li>{html.escape(s['descripcion'])} <small>(Fuente: {html.escape(s['fuente'])}, {s['fecha']})</small></li>"
+        for s in plat_legit.get("senales_confianza", [])
+    ) or "<li>Sin señales adicionales documentadas.</li>"
+    alert_items = "\n".join(
+        f"<li><strong>[{html.escape(a['severidad'])}]</strong> {html.escape(a['descripcion'])} "
+        f"<small>(Fuente: {html.escape(a['fuente'])}, {a['fecha']})</small></li>"
+        for a in plat_legit.get("senales_alerta", [])
+    ) or "<li>Sin alertas registradas en este corte.</li>"
+
+    if p_roles:
+        role_lis = "\n".join(
+            f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/"><strong>{html.escape(r["title"])}</strong></a>'
+            f" — {html.escape(r.get('pay') or r.get('pay_note') or 'Paga no publicada')}</li>"
+            for r in p_roles[:12]
+        )
+        roles_block = f"<h2>Vacantes abiertas verificadas hoy ({len(p_roles)})</h2><ul>{role_lis}</ul>"
+    else:
+        roles_block = (
+            "<h2>Vacantes abiertas hoy</h2>"
+            "<p>No hay vacantes individuales abiertas en este corte para México; "
+            f'revisa su <a href="/plataformas/{html.escape(pid, quote=True)}">ficha de plataforma</a> o bolsa oficial.</p>'
+        )
+
+    canonical_url = f"https://{domain}/plataformas/{pid}/es-legitima/"
+    faq_q1 = f"¿{name} es legítima y paga en México?"
+    faq_a1 = (
+        f"Veredicto actual: {ver['etiqueta']} ({punt['valor_normalizado']:.1f}/100 sobre cobertura verificada "
+        f"del {int(punt['cobertura_peso'] * 100)}%). {ver['resumen']}"
+    )
+    faq_q2 = f"¿Cómo verificar el dominio oficial de {name}?"
+    faq_a2 = (
+        f"El dominio oficial registrado en TrabajaIA es {website or 'el indicado en la ficha oficial'}. "
+        "Nunca pagues depósitos ni envíes criptomonedas o tarjetas de regalo para liberar tareas."
+    )
+    jsonld = "\n".join(
+        [
+            _safe_jsonld_block(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"https://{domain}/"},
+                        {"@type": "ListItem", "position": 2, "name": "¿Es legítima?", "item": f"https://{domain}/es-legitima/"},
+                        {"@type": "ListItem", "position": 3, "name": name, "item": canonical_url},
+                    ],
+                }
+            ),
+            _safe_jsonld_block(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {"@type": "Question", "name": faq_q1, "acceptedAnswer": {"@type": "Answer", "text": faq_a1}},
+                        {"@type": "Question", "name": faq_q2, "acceptedAnswer": {"@type": "Answer", "text": faq_a2}},
+                    ],
+                }
+            ),
+        ]
+    )
+
+    body_html = f"""{jsonld}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/es-legitima/">¿Es legítima?</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{html.escape(name)}</span>
+    </nav>
+    <h1 class="post-title">¿{html.escape(name)} es legítima y paga desde México? Auditoría verificable</h1>
+    <p class="post-meta">Última revisión: <time datetime="{html.escape(plat_legit['fecha_ultima_revision'])}">{html.escape(plat_legit['fecha_ultima_revision'])}</time> · Veredicto: <strong>{html.escape(ver['etiqueta'])}</strong></p>
+  </header>
+  <div class="post-content">
+    <p><strong>Resumen:</strong> {html.escape(ver['resumen'])} ({punt['valor_normalizado']:.1f} / 100; suelo conservador {punt['valor_conservador_sin_normalizar']:.2f} / 100 con {int(punt['cobertura_peso'] * 100)}% de cobertura verificada).</p>
+    <p><strong>Dominio oficial verificado:</strong> {official_html} · <a href="/plataformas/{html.escape(pid, quote=True)}">Ver ficha completa de {html.escape(name)}</a> · <a href="/estafas/">Guía anti-estafas</a></p>
+    <h2>Pagos y elegibilidad en México</h2>
+    <ul>
+      <li><strong>Elegibilidad México:</strong> {'Confirmada' if el['elegible'] else 'Sin confirmar'}</li>
+      <li><strong>Procesadores:</strong> {html.escape(proc)}</li>
+      <li><strong>Frecuencia y día de pago:</strong> {html.escape(freq)} · {html.escape(pay_day)}</li>
+      <li><strong>Rango declarado:</strong> {html.escape(platform_range_label(platform, p_roles))}</li>
+    </ul>
+    <h2>Desglose de puntuación</h2>
+    <table class="data-table">
+      <thead><tr><th>Dimensión</th><th>Peso</th><th>Puntuación</th></tr></thead>
+      <tbody>{comp_rows}</tbody>
+    </table>
+    <h2>Señales de confianza documentadas</h2>
+    <ul>{conf_items}</ul>
+    <h2>Señales de alerta y cautela</h2>
+    <ul>{alert_items}</ul>
+    {roles_block}
+    <p><a href="/es-legitima/#{html.escape(pid, quote=True)}">Ver comparación completa frente a otras plataformas</a></p>
+  </div>
+</article>"""
+    page_title = f"¿{name} es legítima y paga en México? Auditoría — TrabajaIA"
+    ver_label = ver["etiqueta"].replace(" (Provisional)", "")
+    meta_desc = (
+        f"¿{name} es legítima en México? {ver_label} ({punt['valor_normalizado']:.1f}/100), "
+        f"pagos ({proc}) y dominio oficial."
+    )
+    if len(meta_desc) > 158:
+        meta_desc = (
+            f"Auditoría de {name} para México: {ver_label} ({punt['valor_normalizado']:.1f}/100) "
+            "y dominio oficial verificado."
+        )[:158].rstrip()
+    return body_html, page_title, meta_desc
+
+
+def build_estafas_page(
+    platforms: list[dict[str, Any]],
+    legit_by_slug: dict[str, dict[str, Any]],
+    domain: str,
+) -> tuple[str, str, str]:
+    """Genera /estafas/index.html dinámicamente con la tabla de dominios oficiales verificados."""
+    rows = []
+    for p in platforms:
+        pid = p["id"]
+        website = p.get("website") or p.get("apply_url") or ""
+        leg = legit_by_slug.get(pid)
+        verdict = leg["veredicto"]["etiqueta"] if leg else "Sin auditar"
+        mx = "Sí" if p.get("mexico_eligible") is True else "Sin confirmar"
+        rows.append(
+            f"<tr><td><a href=\"/plataformas/{html.escape(pid, quote=True)}/es-legitima/\">{html.escape(p['name'])}</a></td>"
+            f"<td><code>{html.escape(website)}</code></td>"
+            f"<td>{mx}</td>"
+            f"<td>{html.escape(verdict)}</td></tr>"
+        )
+    jsonld = "\n".join(
+        [
+            _safe_jsonld_block(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    "itemListElement": [
+                        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"https://{domain}/"},
+                        {"@type": "ListItem", "position": 2, "name": "Guía anti-estafas", "item": f"https://{domain}/estafas/"},
+                    ],
+                }
+            ),
+            _safe_jsonld_block(
+                {
+                    "@context": "https://schema.org",
+                    "@type": "FAQPage",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "¿Una plataforma legítima de entrenamiento de IA cobra por registrarse o liberar pagos?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "No. Ninguna plataforma legítima pide depósitos, transferencias SPEI, criptomonedas ni tarjetas de regalo para postular, capacitarte o liberar ganancias.",
+                            },
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "¿Cómo evitar dominios falsos o clones al postular?",
+                            "acceptedAnswer": {
+                                "@type": "Answer",
+                                "text": "Compara el dominio exacto contra el directorio verificado de las plataformas activas en TrabajaIA antes de subir tu identificación o datos fiscales.",
+                            },
+                        },
+                    ],
+                }
+            ),
+        ]
+    )
+    body_html = f"""{jsonld}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Guía anti-estafas</span>
+    </nav>
+    <h1 class="post-title">Guía anti-estafas: cómo detectar ofertas falsas de entrenamiento de IA en México y LATAM</h1>
+  </header>
+  <div class="post-content">
+    <p><strong>Regla de oro:</strong> nunca pagues un peso ni envíes criptomonedas, recargas o tarjetas de regalo para desbloquear tareas o cobrar.</p>
+    <h2>5 señales inmediatas de fraude</h2>
+    <ul>
+      <li><strong>Tareas prepagadas:</strong> te piden depositar un monto pequeño que «luego devuelven con comisión». Es estafa directa.</li>
+      <li><strong>Reclutamiento no solicitado por WhatsApp o Telegram:</strong> supuestos reclutadores prometiendo ingresos diarios garantizados sin evaluación ni contrato formal.</li>
+      <li><strong>Dominios clonados (typosquatting):</strong> URLs que añaden guiones o palabras extra imitando marcas como Mercor, Outlier o Alignerr.</li>
+      <li><strong>Promesas de salario fijo garantizado sin evaluación:</strong> el trabajo real paga por hora trabajada o tarea aprobada tras pasar un assessment técnico.</li>
+      <li><strong>Solicitud anticipada de selfie + INE fuera de verificación formal:</strong> solo completa KYC en portales legítimos oficiales (Stripe, Persona, Onfido) dentro del dominio oficial.</li>
+    </ul>
+    <h2>Directorio de dominios oficiales verificados ({len(platforms)} plataformas)</h2>
+    <table class="data-table">
+      <thead><tr><th>Plataforma (auditoría)</th><th>Dominio oficial</th><th>México</th><th>Veredicto</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table>
+    <h2>Qué hacer si ya compartiste datos o dinero</h2>
+    <ul>
+      <li>Bloquea de inmediato tu historial crediticio en Buró de Crédito y Círculo de Crédito si compartiste identificaciones oficiales.</li>
+      <li>Cambia contraseñas en cuentas donde hayas reutilizado el mismo correo o clave y activa 2FA.</li>
+      <li>Reporta el dominio falso y conserva capturas, comprobantes SPEI y conversaciones. Consulta también el <a href="/es-legitima/">ranking completo en ¿Es legítima?</a>.</li>
+    </ul>
+  </div>
+</article>"""
+    return (
+        body_html,
+        "Cómo detectar estafas de entrenamiento de IA en México y LATAM — TrabajaIA",
+        f"Señales reales de estafa y directorio verificado de dominios oficiales de las {len(platforms)} plataformas de entrenamiento de IA.",
+    )
+
+
+def build_publicar_vacante_page(
+    site: dict[str, Any],
+    sources_path: Path,
+    domain: str,
+) -> tuple[str, str, str]:
+    """Genera /publicar-vacante/index.html desde site.json y data/sources.json."""
+    contact_email = str(site.get("contact_email") or "hola@trabajaia.com")
+    sources: list[dict[str, Any]] = []
+    if sources_path.is_file():
+        try:
+            loaded = json.loads(sources_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                sources = loaded
+        except json.JSONDecodeError:
+            sources = []
+    active_sources = sum(1 for s in sources if isinstance(s, dict) and s.get("enabled"))
+    jsonld = _safe_jsonld_block(
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"https://{domain}/"},
+                {"@type": "ListItem", "position": 2, "name": "Publicar vacante", "item": f"https://{domain}/publicar-vacante/"},
+            ],
+        }
+    )
+    body_html = f"""{jsonld}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Publicar vacante</span>
+    </nav>
+    <h1 class="post-title">Publicar una vacante o conectar un tablero ATS público</h1>
+  </header>
+  <div class="post-content">
+    <p>TrabajaIA indexa únicamente vacantes reales de entrenamiento y evaluación de IA con elegibilidad remota confirmada para México y Latinoamérica.</p>
+    <h2>Requisitos obligatorios de publicación</h2>
+    <ul>
+      <li><strong>Elegibilidad explícita México / LATAM en remoto:</strong> no aceptamos vacantes restringidas a EE. UU., UE o ciudades presenciales.</li>
+      <li><strong>Enlace público directo y sin muro de pago:</strong> debe apuntar a la vacante oficial en tu plataforma o ATS público (Greenhouse, Lever o Ashby), sin redirecciones opacas.</li>
+      <li><strong>Transparencia de compensación:</strong> si hay tarifa por hora o por tarea, se publica tal como aparece en la oferta; si no se publica, se indica honestamente como no publicada.</li>
+      <li><strong>Cero cobros al candidato:</strong> quedan rechazadas de inmediato ofertas con depósitos previos, cuotas de capacitación o esquemas de tareas prepagadas.</li>
+    </ul>
+    <h2>Integración automática vía ATS público</h2>
+    <p>Actualmente monitoreamos <strong>{len(sources)}</strong> fuentes ATS configuradas ({active_sources} activas en recolección diaria). Si publicas en <strong>Greenhouse</strong>, <strong>Lever</strong> o <strong>Ashby</strong> y deseas incluir o verificar tu tablero:</p>
+    <p>Escríbenos a <a href="mailto:{html.escape(contact_email, quote=True)}?subject=Solicitar%20inclusi%C3%B3n%20ATS%20TrabajaIA">{html.escape(contact_email)}</a> indicando:</p>
+    <ul>
+      <li>Nombre de la empresa / plataforma y dominio oficial.</li>
+      <li>URL pública del tablero ATS (<code>boards-api.greenhouse.io</code>, <code>api.lever.co</code>, <code>api.ashbyhq.com</code> o página pública de empleos).</li>
+      <li>Países elegibles en Latinoamérica, método de pago y autorización explícita de enlaces/referidos.</li>
+    </ul>
+    <p>Consulta también nuestra <a href="/como-verificamos/">metodología editorial</a> y el <a href="/es-legitima/">índice de legitimidad</a>.</p>
+  </div>
+</article>"""
+    return (
+        body_html,
+        f"Publicar una vacante de entrenamiento de IA — {site['site_name']}",
+        "Requisitos y soporte ATS (Greenhouse, Lever, Ashby) para publicar vacantes reales elegibles desde México y LATAM.",
+    )
 
 
 def build_es_legitima_content(
@@ -2428,7 +2736,7 @@ def build_es_legitima_content(
         )
         tarjetas.append(f"""<article id="{p['slug']}" class="plataforma-auditada">
     <h3>#{i} — {html.escape(p['nombre'])}</h3>
-    <p><strong>{html.escape(p['veredicto']['etiqueta'])}</strong> — {p['puntuacion']['valor_normalizado']:.1f} / 100 (suelo conservador: {p['puntuacion']['valor_conservador_sin_normalizar']:.2f} / 100; cobertura verificada: {int(p['puntuacion']['cobertura_peso'] * 100)}%). Sitio oficial: {sitio_html}. <a href="{p['enlaces']['ficha_trabajaia']}">Ficha en TrabajaIA</a></p>
+    <p><strong>{html.escape(p['veredicto']['etiqueta'])}</strong> — {p['puntuacion']['valor_normalizado']:.1f} / 100 (suelo conservador: {p['puntuacion']['valor_conservador_sin_normalizar']:.2f} / 100; cobertura verificada: {int(p['puntuacion']['cobertura_peso'] * 100)}%). Sitio oficial: {sitio_html}. <a href="{p['enlaces']['ficha_trabajaia']}">Ficha en TrabajaIA</a> · <a href="/plataformas/{p['slug']}/es-legitima/">Auditoría individual</a></p>
     <ul>{comp}</ul>
     <p><strong>Cobro en México:</strong> {html.escape(proc)} · Frecuencia: {html.escape(mp['frecuencia']) if mp['frecuencia'] else 'No publicado (pendiente de verificación)'} · Día de pago: {html.escape(mp['dia_pago']) if mp['dia_pago'] else 'No publicado (pendiente de verificación)'} · Elegibilidad México: {'Sí' if el['elegible'] else 'Sin confirmar'}. Fuente: {html.escape(mp['fuente'])}, {mp['fecha_verificacion']}.</p>{disc}
     <p><strong>Reseñas externas auditadas:</strong> Trustpilot, Glassdoor, Indeed y Reddit: Pendiente de verificación (sin puntuaciones ni conteos estimados).</p>
@@ -6345,8 +6653,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/simulador/", "Simulador"), ("/saturacion/", "Saturación"),
             ("/poder-adquisitivo/", "Poder adquisitivo"),
             ("/glosario/", "Glosario"), ("/novedades/", "Novedades"),
-            ("/es-legitima/", "¿Es legítima?"),
-            ("/indice-ia/", "Índice de Pagas"), ("/llms.txt", "llms.txt"),
+            ("/es-legitima/", "¿Es legítima?"), ("/estafas/", "Anti-estafas"),
+            ("/indice-ia/", "Índice de Pagas"), ("/publicar-vacante/", "Publicar vacante"),
+            ("/llms.txt", "llms.txt"),
             ("/como-verificamos/", "Cómo verificamos"), ("/feed.xml", "RSS"),
         ]
     )
@@ -7936,6 +8245,66 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/es-legitima/")
 
+    # 7a2b. Páginas Pareto SEO individuales (/plataformas/<slug>/es-legitima/),
+    # guía anti-estafas (/estafas/) y publicar vacante (/publicar-vacante/).
+    legit_lastmod: dict[str, str] = {}
+    for platform in sorted_platforms:
+        pid = platform["id"]
+        plat_legit = legit_by_slug.get(pid)
+        if not plat_legit:
+            continue
+        p_roles = sorted(
+            roles_by_platform.get(pid, []),
+            key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+            reverse=True,
+        )
+        p_legit_html, p_legit_title, p_legit_desc = build_platform_es_legitima_page(
+            platform=platform,
+            plat_legit=plat_legit,
+            p_roles=p_roles,
+            domain=site["domain"],
+        )
+        p_legit_canon = f"/plataformas/{pid}/es-legitima/"
+        pages[f"plataformas/{pid}/es-legitima/index.html"] = render_page(
+            page_title=p_legit_title,
+            meta_description=p_legit_desc,
+            canonical_path=p_legit_canon,
+            content_html=p_legit_html,
+            active_nav="es_legitima",
+        )
+        sitemap_paths.append(p_legit_canon)
+        rev_date = str(plat_legit.get("fecha_ultima_revision") or "")
+        if is_valid_date(rev_date):
+            legit_lastmod[p_legit_canon] = rev_date
+
+    estafas_html, estafas_title, estafas_desc = build_estafas_page(
+        platforms=sorted_platforms,
+        legit_by_slug=legit_by_slug,
+        domain=site["domain"],
+    )
+    pages["estafas/index.html"] = render_page(
+        page_title=estafas_title,
+        meta_description=estafas_desc,
+        canonical_path="/estafas/",
+        content_html=estafas_html,
+        active_nav="es_legitima",
+    )
+    sitemap_paths.append("/estafas/")
+
+    pub_html, pub_title, pub_desc = build_publicar_vacante_page(
+        site=site,
+        sources_path=DATA_DIR / "sources.json",
+        domain=site["domain"],
+    )
+    pages["publicar-vacante/index.html"] = render_page(
+        page_title=pub_title,
+        meta_description=pub_desc,
+        canonical_path="/publicar-vacante/",
+        content_html=pub_html,
+        active_nav="",
+    )
+    sitemap_paths.append("/publicar-vacante/")
+
     # 7a3. Índice de pagas (/indice-ia/index.html). Misma pauta que
     # /es-legitima/: plantilla + render_page, sin versión /en/ por ahora.
     indice_ia_tpl = load_template(TEMPLATES_DIR / "indice-ia.html")
@@ -8867,7 +9236,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
 
     lastmod = open_roles[0]["first_seen"] if open_roles else hoy_mexico().isoformat()
-    per_path_lastmod: dict[str, str] = {}
+    per_path_lastmod: dict[str, str] = dict(legit_lastmod)
     for role in open_roles:
         role_date = role.get("last_verified") or role["first_seen"]
         if is_valid_date(role_date):
