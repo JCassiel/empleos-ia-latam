@@ -1,0 +1,31 @@
+[
+  {
+    "id": "lever-111",
+    "text": "Bilingual RLHF Evaluator (Remote LATAM)",
+    "hostedUrl": "https://jobs.lever.co/exampleboard/lever-111",
+    "workplaceType": "remote",
+    "categories": {
+      "location": "Remote, Mexico",
+      "department": "AI Training"
+    },
+    "createdAt": 1796947200000,
+    "descriptionPlain": "Evaluate Spanish AI responses. Pays $18/hr.",
+    "salaryRange": {
+      "min": 18,
+      "max": 24,
+      "interval": "per-hour-wage"
+    }
+  },
+  {
+    "id": "lever-222",
+    "text": "Generalist Linguist Specialist",
+    "hostedUrl": "https://jobs.lever.co/exampleboard/lever-222",
+    "workplaceType": "onsite",
+    "categories": {
+      "location": "London, UK",
+      "department": "Linguistics"
+    },
+    "createdAt": 1796860800000,
+    "descriptionPlain": "Onsite London role."
+  }
+]

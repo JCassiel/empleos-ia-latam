@@ -1,0 +1,52 @@
+{
+  "jobs": [
+    {
+      "id": 900101,
+      "title": "Spanish AI Trainer & Evaluator",
+      "absolute_url": "https://boards.greenhouse.io/exampleboard/jobs/900101?utm_source=test",
+      "location": {
+        "name": "Remote LATAM"
+      },
+      "departments": [
+        {
+          "id": 10,
+          "name": "AI Annotation"
+        }
+      ],
+      "updated_at": "2026-12-10T15:30:00-05:00",
+      "content": "&lt;p&gt;Remote Spanish AI Trainer paying $25-$35/hr from Mexico and LATAM.&lt;/p&gt;"
+    },
+    {
+      "id": 900102,
+      "title": "Account Executive",
+      "absolute_url": "https://boards.greenhouse.io/exampleboard/jobs/900102",
+      "location": {
+        "name": "San Francisco, CA"
+      },
+      "departments": [
+        {
+          "id": 20,
+          "name": "Sales"
+        }
+      ],
+      "updated_at": "2026-12-09T10:00:00Z",
+      "content": "&lt;p&gt;Full-time sales role in San Francisco.&lt;/p&gt;"
+    },
+    {
+      "id": 900103,
+      "title": "Low Pay Data Annotator",
+      "absolute_url": "https://boards.greenhouse.io/exampleboard/jobs/900103",
+      "location": {
+        "name": "Remote Mexico"
+      },
+      "departments": [
+        {
+          "id": 10,
+          "name": "AI Annotation"
+        }
+      ],
+      "updated_at": "2026-12-10T12:00:00Z",
+      "content": "&lt;p&gt;Complex coding rubric evaluator at $4/hr.&lt;/p&gt;"
+    }
+  ]
+}

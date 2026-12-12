@@ -1,0 +1,36 @@
+{
+  "jobs": [
+    {
+      "id": "ashby-001",
+      "title": "Spanish Rubric AI Trainer",
+      "location": "Remote Worldwide",
+      "secondaryLocations": [
+        {
+          "location": "Mexico"
+        }
+      ],
+      "isRemote": true,
+      "isListed": true,
+      "workplaceType": "Remote",
+      "department": "Evaluations",
+      "publishedAt": "2026-12-11T12:00:00Z",
+      "jobUrl": "https://jobs.ashbyhq.com/exampleboard/ashby-001?utm_source=portal",
+      "descriptionPlain": "Work remotely on rubric grading for AI models at $40/hr.",
+      "compensation": {
+        "compensationTierSummary": "$40 – $55 per hour"
+      }
+    },
+    {
+      "id": "ashby-002",
+      "title": "Strategic Project Lead",
+      "location": "San Francisco",
+      "isRemote": false,
+      "isListed": true,
+      "workplaceType": "OnSite",
+      "department": "Operations",
+      "publishedAt": "2026-12-10T09:00:00Z",
+      "jobUrl": "https://jobs.ashbyhq.com/exampleboard/ashby-002",
+      "descriptionPlain": "Lead internal strategy projects on-site in San Francisco."
+    }
+  ]
+}
