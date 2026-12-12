@@ -6015,11 +6015,17 @@ def hreflang_html(es_path: str, en_path: str, domain: str) -> str:
     )
 
 
-def build_sitemap(domain: str, paths: list[str], lastmod: str) -> str:
+def build_sitemap(
+    domain: str,
+    paths: list[str],
+    lastmod: str,
+    per_path_lastmod: dict[str, str] | None = None,
+) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ]
+    path_dates = per_path_lastmod or {}
     for path in paths:
         if path == "/":
             priority = "1.0"
@@ -6033,11 +6039,12 @@ def build_sitemap(domain: str, paths: list[str], lastmod: str) -> str:
         else:
             priority = "0.7"
         loc = f"https://{domain}{path}"
+        item_lastmod = path_dates.get(path) or lastmod
         lines.extend(
             [
                 "  <url>",
                 f"    <loc>{html.escape(loc)}</loc>",
-                f"    <lastmod>{lastmod}</lastmod>",
+                f"    <lastmod>{item_lastmod}</lastmod>",
                 "    <changefreq>daily</changefreq>",
                 f"    <priority>{priority}</priority>",
                 "  </url>",
@@ -6529,7 +6536,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     v5_roles_json = json.dumps(v5_roles_payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     v5_platforms_json = json.dumps(v5_platforms_payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     v5_rates_json = json.dumps(
-        {"date": rates.get("date", ""), "mxn": v5_rates_map.get("MXN", 19.8831), "rates": v5_rates_map},
+        {"date": rates.get("date", ""), "mxn": v5_rates_map["MXN"], "rates": v5_rates_map},
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", r"\u003c")
@@ -8860,7 +8867,21 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
 
     lastmod = open_roles[0]["first_seen"] if open_roles else hoy_mexico().isoformat()
-    sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod)
+    per_path_lastmod: dict[str, str] = {}
+    for role in open_roles:
+        role_date = role.get("last_verified") or role["first_seen"]
+        if is_valid_date(role_date):
+            per_path_lastmod[f"/empleos/{role['id']}/"] = role_date
+            per_path_lastmod[f"/en/jobs/{role['id']}/"] = role_date
+    for post in posts:
+        pdate = str(post.get("updated") or post.get("date") or "")
+        if is_valid_date(pdate):
+            per_path_lastmod[f"/guias/{post['slug']}"] = pdate
+    for post_en in posts_en:
+        pdate = str(post_en.get("updated") or post_en.get("date") or "")
+        if is_valid_date(pdate):
+            per_path_lastmod[f"/en/guides/{post_en['slug']}"] = pdate
+    sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod, per_path_lastmod=per_path_lastmod)
     robots_txt = build_robots(site["domain"])
 
     # Escritura atómica en directorio temporal antes de reemplazar site/.

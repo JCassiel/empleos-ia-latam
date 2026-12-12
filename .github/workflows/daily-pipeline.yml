@@ -1,0 +1,190 @@
+name: Pipeline Diario TrabajaIA
+
+on:
+  schedule:
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular sin modificar data/roles.json ni desplegar"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-pipeline
+  cancel-in-progress: true
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Restaurar caché de estado IndexNow
+        uses: actions/cache@v4
+        with:
+          path: data/pipeline/indexnow_state.json
+          key: indexnow-state-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            indexnow-state-${{ github.ref_name }}-
+
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Instalar dependencias Python
+        run: python -m pip install --upgrade pip markdown jsonschema pytest
+
+      - name: Ejecutar pipeline ATS, frescura y FX
+        id: pipeline
+        run: |
+          ARGS="--out-dir data/pipeline"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          python scripts/pipeline/run.py $ARGS
+
+      - name: Construir sitio estático
+        run: python scripts/build.py
+
+      - name: Verificar compuertas SEO
+        run: python scripts/pipeline/seo_gates.py --site-dir site --domain trabajaia.com --report data/pipeline/seo_report.json
+
+      - name: Ejecutar tests del pipeline, home V5 y SEO
+        run: pytest -q tests/test_home_v5.py tests/test_pipeline.py tests/test_seo_gates.py tests/test_ingest.py tests/test_sync.py tests/test_reverify.py
+
+      - name: Verificar estado de heartbeat
+        id: check_heartbeat
+        run: |
+          python -c '
+          import json, pathlib, sys
+          hb = json.loads(pathlib.Path("data/pipeline/heartbeat.json").read_text(encoding="utf-8"))
+          print(f"heartbeat status={hb[\"status\"]} fetched={hb[\"totals\"][\"fetched\"]} errors={hb[\"totals\"][\"collector_errors\"]}")
+          if hb["status"] == "error":
+              sys.exit(1)
+          '
+
+      - name: Publicar resumen en GitHub Step Summary
+        if: always()
+        run: |
+          if [ -f data/pipeline/run_report.md ]; then
+            cat data/pipeline/run_report.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -f data/pipeline/seo_report.json ]; then
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "## SEO Gates" >> "$GITHUB_STEP_SUMMARY"
+            python -c '
+            import json, pathlib
+            r = json.loads(pathlib.Path("data/pipeline/seo_report.json").read_text(encoding="utf-8"))
+            print(f"- ok=`{r[\"ok\"]}`, páginas={r[\"pages_checked\"]}, sitemap_urls={r[\"sitemap_urls\"]}, errores={r.get(\"error_count\", 0)}")
+            ' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Subir artefactos de observabilidad (heartbeat / quarantine / exceptions / seo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-observability-${{ github.run_id }}
+          path: data/pipeline/
+          retention-days: 30
+
+      - name: Confirmar y subir cambios reales de datos
+        id: commit_data
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if git diff --quiet -- data/roles.json data/rates.json; then
+            echo "Sin cambios reales en roles.json ni rates.json; se omite commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/roles.json data/rates.json data/pipeline/heartbeat.json data/pipeline/quarantine.json data/pipeline/exceptions.json data/pipeline/run_report.md
+          git commit -m "chore(data): actualización diaria autónoma de vacantes y FX"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Desplegar a Cloudflare Pages (solo si hay secretos)
+        id: deploy_cf
+        if: ${{ inputs.dry_run != true }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_PROJECT_NAME: ${{ secrets.CLOUDFLARE_PROJECT_NAME }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Despliegue omitido: CLOUDFLARE_API_TOKEN o CLOUDFLARE_ACCOUNT_ID no configurados."
+            echo "deployed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ -n "$INDEXNOW_KEY" ]; then
+            python scripts/pipeline/indexnow.py --site-dir site --domain trabajaia.com --state-file data/pipeline/indexnow_state.json --write-key-file --dry-run
+          fi
+          PROJECT="${CLOUDFLARE_PROJECT_NAME:-empleos-ia-latam}"
+          npx --yes wrangler@3 pages deploy site --project-name "$PROJECT" --commit-dirty=true
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Enviar URLs modificadas a IndexNow (solo si hay secreto y se desplegó)
+        if: ${{ inputs.dry_run != true && steps.deploy_cf.outputs.deployed == 'true' }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [ -z "$INDEXNOW_KEY" ]; then
+            echo "IndexNow omitido: INDEXNOW_KEY no configurada."
+            exit 0
+          fi
+          python scripts/pipeline/indexnow.py --site-dir site --domain trabajaia.com --state-file data/pipeline/indexnow_state.json
+
+      - name: Notificar fallo en GitHub Issue (GITHUB_TOKEN integrado)
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let details = '';
+            try {
+              const exc = JSON.parse(fs.readFileSync('data/pipeline/exceptions.json', 'utf8'));
+              const lines = (exc.exceptions || []).slice(0, 15).map(
+                (e) => `- **[${String(e.severity || '').toUpperCase()}]** \`${e.category}\` (\`${e.target}\`): ${e.message}`
+              );
+              details = lines.length ? `\n\n### Excepciones registradas\n${lines.join('\n')}` : '';
+            } catch (_) {
+              details = '\n\n(No se encontró data/pipeline/exceptions.json; revisa los logs del job.)';
+            }
+            const body = [
+              `El pipeline diario falló en el run ${runUrl} (rama \`${context.ref}\`).`,
+              details,
+            ].join('');
+            const title = '[Pipeline] Fallo en ejecución diaria';
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 20,
+            });
+            const found = existing.data.find((i) => i.title === title);
+            if (found) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: found.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+              });
+            }
