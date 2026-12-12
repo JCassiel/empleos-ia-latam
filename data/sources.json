@@ -1,0 +1,525 @@
+[
+  {
+    "id": "mercor-ashby",
+    "platform_id": "mercor",
+    "company": "Mercor",
+    "ats": "ashby",
+    "board_token": "mercor",
+    "enabled": true,
+    "mode": "quarantine_only",
+    "referral_allowed": true,
+    "referral_evidence": "Mercor referral program verified in data/platforms.json (work.mercor.com?referralCode=...); Ashby board primarily lists corporate HQ roles so kept in quarantine_only",
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "méxico",
+        "latam",
+        "latin america",
+        "latinamerica",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "u.s. only",
+        "united states only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist",
+        "data annotation",
+        "search quality"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "business development",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero público Ashby de Mercor (api.ashbyhq.com). Se mantiene en quarantine_only porque publica principalmente puestos corporativos en sede, mientras las vacantes de entrenamiento remoto viven en work.mercor.com."
+  },
+  {
+    "id": "appen-greenhouse",
+    "platform_id": "appen",
+    "company": "Appen",
+    "ats": "greenhouse",
+    "board_token": "appen",
+    "enabled": true,
+    "mode": "quarantine_only",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "méxico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote",
+        "mx"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "u.s. only",
+        "remote usa",
+        "remote united states",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "remote india",
+        "remote canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist",
+        "data collection",
+        "annotation"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "business development",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer",
+        "operations specialist"
+      ]
+    },
+    "notes": "Tablero público Greenhouse de Appen. Sin programa de referidos público ni permiso verificado: forzado a quarantine_only."
+  },
+  {
+    "id": "invisible-greenhouse",
+    "platform_id": "meridial",
+    "company": "Invisible Technologies",
+    "ats": "greenhouse",
+    "board_token": "invisible",
+    "enabled": true,
+    "mode": "quarantine_only",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "méxico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "u.s. only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "business development",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero público Greenhouse de Invisible Technologies (plataforma meridial). Sin permiso de referidos verificado: forzado a quarantine_only."
+  },
+  {
+    "id": "afterquery-ashby",
+    "platform_id": "afterquery",
+    "company": "AfterQuery",
+    "ats": "ashby",
+    "board_token": "afterquery",
+    "enabled": false,
+    "mode": "disabled",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero Ashby detectado; deshabilitado hasta verificar elegibilidad LATAM y permiso de enlace/referidos."
+  },
+  {
+    "id": "handshake-ashby",
+    "platform_id": "handshake",
+    "company": "Handshake",
+    "ats": "ashby",
+    "board_token": "handshake",
+    "enabled": false,
+    "mode": "disabled",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero Ashby detectado; deshabilitado hasta verificar elegibilidad LATAM y permiso de enlace/referidos."
+  },
+  {
+    "id": "appen-lever",
+    "platform_id": "appen",
+    "company": "Appen (Lever)",
+    "ats": "lever",
+    "board_token": "appen",
+    "enabled": false,
+    "mode": "disabled",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero Lever de Appen (actualmente 0 vacantes); deshabilitado."
+  },
+  {
+    "id": "scaleai-greenhouse",
+    "platform_id": "outlier",
+    "company": "Scale AI / Outlier",
+    "ats": "greenhouse",
+    "board_token": "scaleai",
+    "enabled": false,
+    "mode": "disabled",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero Greenhouse corporativo de Scale AI; deshabilitado por no tener permiso de referidos y listar roles corporativos."
+  },
+  {
+    "id": "turing-greenhouse",
+    "platform_id": "turing",
+    "company": "Turing",
+    "ats": "greenhouse",
+    "board_token": "turing",
+    "enabled": false,
+    "mode": "disabled",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero Greenhouse de Turing; deshabilitado hasta verificar permiso de referidos."
+  },
+  {
+    "id": "prolific-greenhouse",
+    "platform_id": "prolific",
+    "company": "Prolific",
+    "ats": "greenhouse",
+    "board_token": "prolific",
+    "enabled": false,
+    "mode": "disabled",
+    "referral_allowed": false,
+    "referral_evidence": null,
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "anywhere",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney",
+        "india",
+        "canada",
+        "eu only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern",
+        "staff software engineer"
+      ]
+    },
+    "notes": "Tablero Greenhouse de Prolific; deshabilitado hasta verificar permiso de referidos."
+  }
+]

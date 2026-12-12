@@ -1,0 +1,182 @@
+{
+  "schema_version": "1.0",
+  "run_at_utc": "2026-12-12T20:51:08Z",
+  "run_date": "2026-12-12",
+  "status": "ok",
+  "dry_run": false,
+  "totals": {
+    "sources_configured": 9,
+    "sources_active": 3,
+    "fetched": 123,
+    "publishable": 0,
+    "added": 0,
+    "updated": 0,
+    "quarantined": 111,
+    "duplicates": 12,
+    "collector_errors": 0,
+    "roles_changed": false,
+    "fx_changed": false,
+    "catalog_roles_after": 21
+  },
+  "sources": [
+    {
+      "id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "configured_mode": "quarantine_only",
+      "effective_mode": "quarantine_only",
+      "fetched": 100,
+      "publishable": 0,
+      "quarantined": 88,
+      "duplicates": 12,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "appen-greenhouse",
+      "platform_id": "appen",
+      "ats": "greenhouse",
+      "configured_mode": "quarantine_only",
+      "effective_mode": "quarantine_only",
+      "fetched": 18,
+      "publishable": 0,
+      "quarantined": 18,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "invisible-greenhouse",
+      "platform_id": "meridial",
+      "ats": "greenhouse",
+      "configured_mode": "quarantine_only",
+      "effective_mode": "quarantine_only",
+      "fetched": 5,
+      "publishable": 0,
+      "quarantined": 5,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "afterquery-ashby",
+      "platform_id": "afterquery",
+      "ats": "ashby",
+      "configured_mode": "disabled",
+      "effective_mode": "disabled",
+      "fetched": 0,
+      "publishable": 0,
+      "quarantined": 0,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "handshake-ashby",
+      "platform_id": "handshake",
+      "ats": "ashby",
+      "configured_mode": "disabled",
+      "effective_mode": "disabled",
+      "fetched": 0,
+      "publishable": 0,
+      "quarantined": 0,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "appen-lever",
+      "platform_id": "appen",
+      "ats": "lever",
+      "configured_mode": "disabled",
+      "effective_mode": "disabled",
+      "fetched": 0,
+      "publishable": 0,
+      "quarantined": 0,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "scaleai-greenhouse",
+      "platform_id": "outlier",
+      "ats": "greenhouse",
+      "configured_mode": "disabled",
+      "effective_mode": "disabled",
+      "fetched": 0,
+      "publishable": 0,
+      "quarantined": 0,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "turing-greenhouse",
+      "platform_id": "turing",
+      "ats": "greenhouse",
+      "configured_mode": "disabled",
+      "effective_mode": "disabled",
+      "fetched": 0,
+      "publishable": 0,
+      "quarantined": 0,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    },
+    {
+      "id": "prolific-greenhouse",
+      "platform_id": "prolific",
+      "ats": "greenhouse",
+      "configured_mode": "disabled",
+      "effective_mode": "disabled",
+      "fetched": 0,
+      "publishable": 0,
+      "quarantined": 0,
+      "duplicates": 0,
+      "verified_existing": 0,
+      "error": null
+    }
+  ],
+  "freshness": {
+    "today": "2026-12-12",
+    "aging_threshold_days": 14,
+    "stale_threshold_days": 30,
+    "total_open_before": 21,
+    "fresh_count": 18,
+    "aging_count": 3,
+    "stale_count": 0,
+    "expired_count": 0,
+    "expired_ids": [],
+    "aging_roles": [
+      {
+        "id": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+        "platform_id": "telus",
+        "last_verified": "2026-11-25",
+        "age_days": 17
+      },
+      {
+        "id": "spanish-bilingual-expert-mexico-micro1",
+        "platform_id": "micro1",
+        "last_verified": "2026-11-25",
+        "age_days": 17
+      },
+      {
+        "id": "mexican-spanish-linguistic-expert-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-11-25",
+        "age_days": 17
+      }
+    ],
+    "stale_roles": []
+  },
+  "fx": {
+    "status": "ok",
+    "provider": "ExchangeRate-API (open.er-api.com)",
+    "date": "2026-12-12",
+    "usd_mxn": 19.8831,
+    "age_days": 0,
+    "is_stale": false,
+    "changed": false,
+    "errors": []
+  }
+}

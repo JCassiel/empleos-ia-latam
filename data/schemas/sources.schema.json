@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fuentes públicas de ATS para TrabajaIA (data/sources.json)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "platform_id",
+      "company",
+      "ats",
+      "board_token",
+      "enabled",
+      "mode",
+      "referral_allowed",
+      "referral_evidence",
+      "region_filter",
+      "role_filter",
+      "notes"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "platform_id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "company": {
+        "type": "string",
+        "minLength": 1
+      },
+      "ats": {
+        "type": "string",
+        "enum": [
+          "greenhouse",
+          "lever",
+          "ashby"
+        ]
+      },
+      "board_token": {
+        "type": "string",
+        "minLength": 1
+      },
+      "enabled": {
+        "type": "boolean"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "publish",
+          "quarantine_only",
+          "disabled"
+        ]
+      },
+      "referral_allowed": {
+        "type": [
+          "boolean",
+          "string"
+        ],
+        "enum": [
+          true,
+          false,
+          "unverified"
+        ]
+      },
+      "referral_evidence": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "minLength": 1
+      },
+      "region_filter": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "require_remote",
+          "include_patterns",
+          "exclude_patterns"
+        ],
+        "properties": {
+          "require_remote": {
+            "type": "boolean"
+          },
+          "include_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exclude_patterns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "role_filter": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "include_keywords",
+          "exclude_keywords"
+        ],
+        "properties": {
+          "include_keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "exclude_keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "notes": {
+        "type": "string"
+      }
+    }
+  }
+}
