@@ -1,256 +1,2411 @@
-<!-- src/templates/index.html -->
-<section class="hero">
-  <div class="container hero-inner">
-    <div class="hero-content">
-      <p class="hero-kicker">EMPLEO DE IA · LATINOAMÉRICA</p>
-      <h1 class="hero-title">{{ hero_title }}</h1>
-      <p class="hero-subtitle">{{ hero_subtitle }}</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="/empleos/?dificultad=sencilla">Empezar hoy</a>
-        <a class="btn btn--ghost" href="/empleos/">Ver cuánto paga tu área</a>
-      </div>
-    </div>
-    <dl class="hero-stats" aria-label="Resumen del catálogo">
-      <div class="stat-item"><dt class="stat-label">roles abiertos</dt><dd class="stat-value">{{ roles_count }}</dd></div>
-      <div class="stat-item"><dt class="stat-label">plataformas activas</dt><dd class="stat-value">{{ platforms_count }}</dd></div>
-      {{{ top_stat_html }}}
-    </dl>
-  </div>
-</section>
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#0e1513">
+  <script>
+    (function () {
+      try {
+        document.documentElement.classList.add("js");
+        var param = new URLSearchParams(location.search).get("tema");
+        var saved = localStorage.getItem("trabajaia:tema");
+        var theme = (param === "claro" || param === "oscuro") ? param
+          : (saved === "claro" || saved === "oscuro") ? saved
+          : "claro";
+        if (theme === "oscuro") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {{{ hreflang_html }}}
+  {{{ favicon_html }}}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ og_locale }}">
+  <meta property="og:site_name" content="{{ site_name }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:image" content="https://{{ domain }}{{ og_image }}">
+  <meta property="og:image:width" content="{{ og_image_width }}">
+  <meta property="og:image:height" content="{{ og_image_height }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ meta_description }}">
+  <meta name="twitter:image" content="https://{{ domain }}{{ og_image }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site_name }} — Novedades" href="https://{{ domain }}/feed.xml">
+  {{{ job_posting_jsonld_html }}}
+  {{{ faq_jsonld_html }}}
+  <style>
+/* ===== 1. TOKENS: EDITORIAL MINERAL ("LA MESA DE CRITERIO") ===== */
+:root{
+  --canvas:#F6F3EC;
+  --surface:#FFFFFF;
+  --subtle:#ECE6DA;
+  --border:#DBD3C4;
+  --text:#161B22;
+  --muted:#59626E;
+  --copper:#B53D20;
+  --copper-fg:#FFFFFF;
+  --ink:#16425B;
+  --ink-fg:#FFFFFF;
+  --ochre:#C88A2B;
+  --pay-conf-fg:#1E5631;
+  --pay-conf-bg:#E3F1E8;
+  --pay-est-fg:#7C4A03;
+  --pay-est-bg:#FBF1DC;
+  --danger:#A61B29;
+  --danger-bg:#FCEBEC;
+  --grad-copper:linear-gradient(135deg,#B53D20 0%,#D35E38 55%,#C88A2B 100%);
+  --shadow:0 2px 10px rgba(22,27,34,.05);
+  --shadow-lift:0 12px 28px rgba(22,27,34,.10);
+  --shadow-lg:0 20px 48px rgba(22,27,34,.18);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Monaco,Consolas,monospace;
+  --r-sm:6px;--r-md:10px;--r-lg:14px;--r-pill:999px;
+  --trama:rgba(22,66,91,.065);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --canvas:#0E1216;--surface:#151B21;--subtle:#1D252E;--border:#2A3440;
+    --text:#F2EFE9;--muted:#939CA6;--copper:#F07B5B;--copper-fg:#0E1216;
+    --ink:#7AC0DE;--ink-fg:#0E1216;--ochre:#E8B85C;
+    --pay-conf-fg:#7ED69B;--pay-conf-bg:#12291C;--pay-est-fg:#E8B85C;--pay-est-bg:#2B2110;
+    --danger:#F2848E;--danger-bg:#2D1418;
+    --grad-copper:linear-gradient(135deg,#F07B5B 0%,#E8B85C 100%);
+    --shadow:0 2px 12px rgba(0,0,0,.32);--shadow-lift:0 14px 30px rgba(0,0,0,.46);
+    --shadow-lg:0 22px 52px rgba(0,0,0,.58);--trama:rgba(122,192,222,.07);
+  }
+}
+:root[data-theme="dark"]{
+  --canvas:#0E1216;--surface:#151B21;--subtle:#1D252E;--border:#2A3440;
+  --text:#F2EFE9;--muted:#939CA6;--copper:#F07B5B;--copper-fg:#0E1216;
+  --ink:#7AC0DE;--ink-fg:#0E1216;--ochre:#E8B85C;
+  --pay-conf-fg:#7ED69B;--pay-conf-bg:#12291C;--pay-est-fg:#E8B85C;--pay-est-bg:#2B2110;
+  --danger:#F2848E;--danger-bg:#2D1418;
+  --grad-copper:linear-gradient(135deg,#F07B5B 0%,#E8B85C 100%);
+  --shadow:0 2px 12px rgba(0,0,0,.32);--shadow-lift:0 14px 30px rgba(0,0,0,.46);
+  --shadow-lg:0 22px 52px rgba(0,0,0,.58);--trama:rgba(122,192,222,.07);
+}
 
-<section class="section section--entry" aria-labelledby="titulo-sin-experiencia">
-  <div class="container">
-    <div class="entry-banner">
-      <div class="entry-banner-text">
-        <h2 id="titulo-sin-experiencia" class="section-title">Empieza sin experiencia</h2>
-        <p class="entry-copy">
-          Si lees con atención y te expresas bien por escrito, empieza por evaluar respuestas en español. Cada vacante indica qué pide la plataforma y si publica su tarifa.
-        </p>
-      </div>
-      <div class="entry-banner-action">
-        <a class="btn btn--primary" href="/empleos/?dificultad=sencilla">Ver roles sencillos</a>
-      </div>
-    </div>
-  </div>
-</section>
+/* ===== 2. BASE, TYPE SCALE & ACCESSIBILITY ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--canvas);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.55;padding-bottom:78px;overflow-x:clip;
+}
+h1,h2{font-family:var(--serif);margin:0;color:var(--text)}
+h3,h4{margin:0;line-height:1.3}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--ink);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--ink-fg);padding:8px 14px;z-index:200;border-radius:0 0 var(--r-md) 0;font-weight:700}
+.skip-link:focus{left:8px;top:8px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.container{max-width:1240px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.meta-txt{font-size:14px;color:var(--muted)}
+.eyebrow{
+  font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--copper);display:block;
+}
+section[id],#faq{scroll-margin-top:78px}
 
-<section class="section section--alt" aria-labelledby="titulo-pasos">
-  <div class="container">
-    <div class="section-header">
-      <h2 id="titulo-pasos" class="section-title">¿Te cuesta encontrar trabajo? Así se empieza</h2>
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+html.reduced-motion *,html.reduced-motion *::before,html.reduced-motion *::after{
+  animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;
+}
+
+/* Progressive reveal: visible if JS is disabled */
+.reveal{opacity:1;transform:none;transition:opacity .38s ease,transform .38s ease}
+html.js .reveal.will-reveal{opacity:0;transform:translateY(12px)}
+html.js .reveal.is-visible{opacity:1;transform:none}
+
+/* ===== 3. TRUST STRIP & HEADER (60px mobile / 72px desktop) ===== */
+.trust-banner{
+  background:var(--ink);color:#F6F3EC;font-size:12.5px;padding:7px 14px;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;
+}
+:root[data-theme="dark"] .trust-banner{background:#122431;color:#E6EEF3}
+.trust-banner button,.trust-banner a{
+  color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);
+  padding:2px 11px;font-size:12px;min-height:28px;display:inline-flex;align-items:center;
+}
+.site-header{background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:45}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:6px 0;position:relative}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-size:21px;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap}
+.logo:hover{text-decoration:none}
+.logo .ia{color:var(--copper)}
+.tino-icon{width:28px;height:28px;flex:none;display:inline-block}
+.tino-lg{width:54px;height:54px;flex:none}
+.desktop-nav{display:none;align-items:center;gap:18px;font-size:14px;font-weight:500}
+.desktop-nav a,.desktop-nav button{color:var(--muted);padding:6px 2px;white-space:nowrap}
+.desktop-nav a:hover,.desktop-nav button:hover{color:var(--text);text-decoration:none}
+.header-actions{display:flex;align-items:center;gap:6px;flex:none}
+.icon-btn,.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:42px;min-width:42px;padding:0 12px;border-radius:var(--r-md);
+  border:1px solid var(--border);background:var(--surface);color:var(--text);
+  font-size:14px;font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s,transform .15s;
+}
+.icon-btn:hover,.btn:hover{background:var(--subtle);text-decoration:none}
+.btn.primary{background:var(--copper);color:var(--copper-fg);border-color:transparent;min-height:44px}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ink{background:var(--ink);color:var(--ink-fg);border-color:transparent}
+.btn.sm{min-height:38px;padding:0 11px;font-size:13px}
+.lang-capsule{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;min-width:38px;padding:0 10px;border-radius:var(--r-md);
+  border:1px solid var(--border);background:var(--subtle);color:var(--text);
+  font-family:var(--mono);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;
+}
+.lang-capsule:hover{border-color:var(--copper);text-decoration:none}
+.lang-capsule--menu{margin-bottom:4px;align-self:flex-start}
+.badge-count{
+  background:var(--copper);color:var(--copper-fg);font-family:var(--mono);font-size:11px;font-weight:700;
+  min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.hide-xs{display:none}
+.menu-panel{
+  display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(92vw,310px);
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:14px;box-shadow:var(--shadow-lg);z-index:60;
+}
+.menu-panel.open{display:block}
+.menu-panel-inner{display:flex;flex-direction:column;gap:4px}
+.menu-panel-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--copper);margin-bottom:4px}
+.menu-panel a,.menu-panel button.menu-action{
+  display:flex;align-items:center;justify-content:space-between;padding:8px 10px;
+  border-radius:var(--r-sm);font-size:14px;font-weight:500;color:var(--text);text-align:left;width:100%;
+}
+.menu-panel a:hover,.menu-panel button.menu-action:hover{background:var(--subtle);text-decoration:none}
+
+/* ===== 4. HERO: EDITORIAL TYPE SCALE + TRAMA LATTICE ===== */
+.hero{
+  position:relative;overflow:hidden;border-bottom:1px solid var(--border);
+  background-color:var(--canvas);
+  background-image:
+    repeating-linear-gradient(45deg,var(--trama) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(-45deg,var(--trama) 0 1px,transparent 1px 24px);
+  padding:42px 0 36px;
+}
+.hero-inner{display:flex;flex-direction:column;gap:14px}
+.radar-line{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--pay-conf-fg);flex:none;
+  box-shadow:0 0 0 0 rgba(30,86,49,.45);animation:pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(30,86,49,.45)}
+  70%{box-shadow:0 0 0 7px rgba(30,86,49,0)}
+  100%{box-shadow:0 0 0 0 rgba(30,86,49,0)}
+}
+.hero h1{font-size:36px;line-height:1.08;letter-spacing:-.028em;font-weight:700;max-width:20ch}
+.hero-grad{background:var(--grad-copper);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{color:var(--muted);font-size:17px;line-height:1.48;max-width:58ch}
+.trust-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding-top:2px}
+.trust-line button,.trust-line a{color:var(--ink);font-weight:600;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+
+/* ===== 5. STICKY SEARCH (56px mobile / 64px desktop, compacts on scroll) ===== */
+.search-sticky{
+  position:sticky;top:0;z-index:35;background:rgba(246,243,236,.94);
+  border-bottom:1px solid var(--border);padding:12px 0;
+  backdrop-filter:blur(10px);transition:padding .18s ease,box-shadow .18s ease;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .search-sticky{background:rgba(14,18,22,.94)}}
+:root[data-theme="dark"] .search-sticky{background:rgba(14,18,22,.94)}
+.search-sticky.is-compact{padding:8px 0;box-shadow:var(--shadow)}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-box{
+  flex:1;min-width:0;position:relative;display:flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  min-height:56px;padding:0 10px 0 14px;box-shadow:var(--shadow);
+  transition:min-height .18s ease,border-color .15s;
+}
+.search-sticky.is-compact .search-box{min-height:46px}
+.search-box:focus-within{border-color:var(--copper);box-shadow:0 0 0 3px rgba(181,61,32,.14)}
+.search-box input{border:0;background:transparent;width:100%;min-height:44px;outline:none;font-size:17px;line-height:1.3}
+.search-box input::placeholder{color:var(--muted)}
+.search-clear{
+  min-width:36px;min-height:36px;border-radius:50%;color:var(--muted);
+  display:none;align-items:center;justify-content:center;font-size:15px;
+}
+.search-clear.show{display:inline-flex}
+.country-select{
+  min-height:56px;padding:0 10px;border-radius:var(--r-lg);
+  border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:14px;
+  transition:min-height .18s ease;
+}
+.search-sticky.is-compact .country-select,.search-sticky.is-compact #open-filters-btn{min-height:46px}
+#open-filters-btn{min-height:56px;border-radius:var(--r-lg)}
+.suggest-row{display:flex;align-items:center;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.suggest-row::-webkit-scrollbar{display:none}
+.search-sticky.is-compact .suggest-row{display:none}
+.sug-chip{flex:none;scroll-snap-align:start;font-size:13px;font-weight:600;color:var(--muted);padding:4px 11px;min-height:32px;border-radius:var(--r-pill);background:var(--subtle)}
+.sug-chip:hover{color:var(--text);background:var(--border)}
+.did-you-mean{margin-top:8px;font-size:14px;color:var(--muted);display:none;align-items:center;gap:6px;flex-wrap:wrap}
+.did-you-mean.show{display:flex}
+.did-you-mean button{color:var(--copper);font-weight:700;text-decoration:underline;min-height:34px;padding:0 4px}
+
+/* ===== 6. CONTROLS STRIP & COLLAPSED DIAGNÓSTICO ROW ===== */
+.controls-strip{padding:18px 0 12px;display:flex;flex-direction:column;gap:12px}
+.rail{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.rail::-webkit-scrollbar{display:none}
+.tab-btn{
+  flex:none;scroll-snap-align:start;min-height:42px;padding:0 15px;border-radius:var(--r-pill);
+  border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;color:var(--muted);white-space:nowrap;
+}
+.tab-btn .cnt{font-family:var(--mono);font-size:12px;opacity:.8}
+.tab-btn.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.chips-sort{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chip{
+  flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border-radius:var(--r-pill);
+  border:1px solid var(--border);background:var(--subtle);font-size:14px;font-weight:500;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.chip.active{background:var(--copper);color:var(--copper-fg);border-color:var(--copper)}
+.sort-wrap{display:flex;align-items:center;gap:8px;margin-left:auto}
+.sort-select{min-height:42px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:500}
+.active-filters{display:none;flex-wrap:wrap;gap:8px;align-items:center}
+.active-filters.show{display:flex}
+.af-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 12px;border-radius:var(--r-pill);background:var(--subtle);border:1px solid var(--border)}
+.af-pill button{font-weight:700;color:var(--copper);padding:0 3px}
+
+/* Diagnóstico: single collapsed banner row on homepage */
+.diag-banner{margin:4px 0 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 16px}
+.diag-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.diag-summary-line{display:flex;align-items:center;gap:10px;min-width:0;flex:1;font-size:14px}
+.diag-summary-line>span:last-child{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diag-body{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
+.diag-body.open{display:block}
+.diag-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.diag-step label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.seg-group{display:flex;flex-wrap:wrap;gap:8px}
+.seg-btn{min-height:40px;padding:0 13px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--canvas);font-size:14px;font-weight:600}
+.seg-btn.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+
+/* ===== 7. V5 SCANNABLE, COMPRESSED JOB CARDS ===== */
+.feed-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.jobs-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.jobs-grid>*,.grid-2>*,.grid-3>*,.calc-grid>*,.shield-strip>*,.diag-grid>*{min-width:0}
+.job-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  border-top:3px solid var(--plat-accent,var(--ink));
+  padding:18px;box-shadow:var(--shadow);position:relative;cursor:pointer;
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.job-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+.job-card.stagger{animation:cardIn .24s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.plat-quiet{display:flex;align-items:center;gap:9px;min-width:0;padding-top:2px}
+.monogram{
+  width:32px;height:32px;border-radius:8px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:700;font-size:12px;
+  color:var(--plat-accent,var(--ink));
+  background:color-mix(in srgb,var(--plat-accent,var(--ink)) 14%,transparent);
+}
+.plat-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:13px;color:var(--muted);line-height:1.25}
+.plat-btn{font-weight:600;color:var(--text);font-size:14px;text-align:left}
+.plat-btn:hover{color:var(--copper);text-decoration:underline}
+.sem-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.sem-dot-ok{background:var(--pay-conf-fg)}
+.sem-dot-warn{background:var(--ochre)}
+.micro-socio{font-size:11px;font-weight:600;color:var(--muted);opacity:.85}
+
+.pay-block{position:relative;text-align:right;flex:none}
+.pay-trigger{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.pay-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.pay-num.tier-Fija{color:var(--pay-conf-fg)}
+.pay-num.tier-Rango{color:var(--pay-est-fg)}
+.pay-num.tier-Consultar{color:var(--muted);font-size:17px;line-height:1.2}
+.pay-tier-word{font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.pay-local-approx{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
+.pay-pop{
+  display:none;position:absolute;right:0;top:calc(100% + 8px);width:250px;z-index:25;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:12px;box-shadow:var(--shadow-lg);text-align:left;font-size:13px;color:var(--text);
+}
+.pay-pop.open{display:block}
+
+.job-title{
+  font-size:18px;line-height:1.3;font-weight:700;color:var(--text);text-align:left;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.job-card:hover .job-title{color:var(--copper)}
+mark.hl{background:rgba(200,138,43,.30);color:inherit;padding:0 2px;border-radius:3px}
+.card-meta-line{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card-signal-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:24px}
+.single-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:var(--r-pill);background:var(--subtle);color:var(--text)}
+.single-badge.b-new{background:var(--pay-conf-bg);color:var(--pay-conf-fg)}
+.single-badge.b-hot{background:var(--pay-est-bg);color:var(--pay-est-fg)}
+.match-hint{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--pay-conf-fg)}
+.match-dot{width:7px;height:7px;border-radius:50%;background:var(--pay-conf-fg);display:inline-block}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--border);margin-top:auto}
+.payout-hint{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card-actions{display:flex;align-items:center;gap:4px;flex:none}
+.card-icon-act{width:44px;height:44px;border-radius:var(--r-md);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.card-icon-act:hover{background:var(--subtle);color:var(--text)}
+.card-icon-act.active{color:var(--copper);background:var(--subtle)}
+.ficha-link{font-size:14px;font-weight:700;color:var(--ink);padding:0 6px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.ficha-link:hover{color:var(--copper)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:var(--r-sm);border:1px solid transparent;white-space:nowrap}
+.sem-verificado{background:var(--pay-conf-bg);color:var(--pay-conf-fg)}
+.sem-revision{background:var(--pay-est-bg);color:var(--pay-est-fg)}
+.sem-avisos{background:var(--danger-bg);color:var(--danger)}
+.badge-neutral{background:var(--subtle);color:var(--text);border-color:var(--border)}
+.badge-partner{background:transparent;color:var(--muted);border:1px dashed var(--border);font-weight:600}
+
+.skel-card{height:192px;border-radius:var(--r-lg);border:1px solid var(--border);background:linear-gradient(90deg,var(--subtle) 25%,var(--surface) 50%,var(--subtle) 75%);background-size:200% 100%;animation:shimmer 1.1s infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin:24px 0 8px;flex-wrap:wrap}
+.page-btn{min-width:44px;min-height:44px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);font-family:var(--mono);font-weight:700;font-size:14px}
+.page-btn.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+.empty-state{background:var(--surface);border:1px dashed var(--border);border-radius:var(--r-lg);padding:36px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+
+/* ===== 8. CONTENT SECTIONS ===== */
+.section{padding:48px 0;border-top:1px solid var(--border)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.section-head h2{font-size:26px;line-height:1.15;letter-spacing:-.02em;margin-top:4px}
+.section-intro{font-size:16px;color:var(--muted);margin-top:6px;max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow)}
+.grid-2{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.grid-3{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+
+.bar-list{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.bar-row{display:flex;flex-direction:column;gap:6px}
+.bar-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;flex-wrap:wrap}
+.bar-track{position:relative;height:14px;background:var(--subtle);border-radius:var(--r-pill);overflow:hidden}
+.bar-range{position:absolute;top:0;bottom:0;background:rgba(22,66,91,.28);border-radius:var(--r-pill)}
+:root[data-theme="dark"] .bar-range{background:rgba(122,192,222,.32)}
+.bar-median{position:absolute;top:0;bottom:0;width:6px;background:var(--copper);border-radius:2px;transform:translateX(-3px)}
+
+.calc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-height:46px;padding:10px 12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--canvas);font-size:15px}
+.calc-out{background:var(--subtle);border-radius:var(--r-md);padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-box .lbl{font-size:13px;color:var(--muted)}
+.stat-box .val{font-family:var(--mono);font-size:21px;font-weight:700;margin-top:4px}
+
+.trial-opts{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.trial-opt{text-align:left;padding:13px 16px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--canvas);font-size:15px;min-height:48px}
+.trial-opt:hover{border-color:var(--ink)}
+.trial-opt.correct{background:var(--pay-conf-bg);border-color:var(--pay-conf-fg);color:var(--pay-conf-fg);font-weight:600}
+.trial-opt.wrong{background:var(--danger-bg);border-color:var(--danger);color:var(--danger)}
+.tino-feedback{display:none;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:var(--r-md);background:var(--subtle);margin-top:10px;font-size:14px}
+.tino-feedback.show{display:flex}
+
+.shield-strip{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--danger);border-radius:var(--r-lg);padding:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.flag-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.flag-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;padding:10px 12px;border-radius:var(--r-md);background:var(--canvas);border:1px solid var(--border);cursor:pointer}
+.flag-item input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--danger)}
+.risk-meter{padding:12px 14px;border-radius:var(--r-md);font-size:14px;font-weight:700;margin-top:12px}
+
+.plat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);border-top:3px solid var(--plat-accent,var(--ink));padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+.tools-card{padding:2px;border-radius:calc(var(--r-lg) + 2px);background:var(--grad-copper);box-shadow:var(--shadow)}
+.tools-card-inner{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:flex;flex-direction:column;gap:14px;height:100%}
+.tool-links-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.tool-link-tile{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+  border-radius:var(--r-md);border:1px solid var(--border);background:var(--canvas);color:var(--text);font-weight:600;font-size:14px;
+}
+.tool-link-tile:hover{border-color:var(--copper);text-decoration:none}
+
+details.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-bottom:10px}
+details.faq-item summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px;gap:12px}
+details.faq-item summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--copper)}
+details.faq-item[open] summary::after{content:"−"}
+details.faq-item p{margin-top:10px;color:var(--muted);font-size:15px}
+
+footer.site-footer{background:var(--surface);border-top:1px solid var(--border);padding:32px 0 42px;margin-top:16px}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:13.5px;padding-top:12px;border-top:1px dashed var(--border)}
+
+/* ===== 9. STICKY COMPARE TRAY & MOBILE BOTTOM NAV ===== */
+.compare-tray{
+  position:fixed;left:12px;right:12px;bottom:76px;z-index:45;max-width:780px;margin:0 auto;
+  background:var(--ink);color:var(--ink-fg);border-radius:var(--r-lg);padding:12px 16px;box-shadow:var(--shadow-lg);
+  display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+:root[data-theme="dark"] .compare-tray{background:#1D2E3A;color:#F2EFE9;border:1px solid var(--border)}
+.compare-tray.show{display:flex}
+.compare-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.c-chip{background:rgba(255,255,255,.16);padding:5px 10px;border-radius:var(--r-pill);font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.c-chip button{color:inherit;font-weight:700}
+
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;height:66px;
+  background:var(--surface);border-top:1px solid var(--border);
+  display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font-size:11.5px;font-weight:600;color:var(--muted);position:relative}
+.bnav-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bnav-btn.active,.bnav-btn:hover{color:var(--copper);text-decoration:none}
+.bnav-badge{position:absolute;top:5px;right:calc(50% - 21px);background:var(--copper);color:var(--copper-fg);font-family:var(--mono);font-size:10px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center}
+
+/* ===== 10. OVERLAYS, FICHA SLIDE-OVER & MODALS ===== */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(14,18,22,.60);display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:var(--surface);width:100%;max-height:90dvh;height:90dvh;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+.slideover{background:var(--surface);width:100%;height:100dvh;max-height:100dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg)}
+.modal-box{background:var(--surface);width:min(94vw,800px);max-height:90dvh;border-radius:var(--r-lg);display:flex;flex-direction:column;overflow:hidden;box-shadow:var(--shadow-lg);margin:auto}
+.ov-head{padding:16px 24px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex:none}
+.ov-body{padding:24px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:20px}
+.ov-foot{padding:16px 24px;border-top:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:none}
+.close-btn{min-width:44px;min-height:44px;border-radius:var(--r-md);border:1px solid var(--border);font-size:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ficha-h2{font-family:var(--serif);font-size:24px;line-height:1.18;letter-spacing:-.015em;margin-top:4px}
+.ficha-pay-big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
+.fit-box{background:var(--canvas);border:1px solid var(--border);border-radius:var(--r-md);padding:16px}
+.fit-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px;font-size:14px}
+.fit-item{display:flex;align-items:flex-start;gap:8px}
+.fit-ok{color:var(--pay-conf-fg)}.fit-warn{color:var(--pay-est-fg)}.fit-no{color:var(--danger)}
+
+.cmp-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-md)}
+.cmp-table{min-width:580px;border-collapse:separate;border-spacing:0;width:100%}
+.cmp-table th,.cmp-table td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.cmp-table th{background:var(--subtle);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cmp-table th:first-child,.cmp-table td:first-child{position:sticky;left:0;z-index:2;background:var(--subtle);border-right:1px solid var(--border);font-weight:700;width:136px;min-width:130px}
+.cmp-table td.best-cell{background:var(--pay-conf-bg);color:var(--pay-conf-fg);font-weight:700}
+
+.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.step-node{font-size:11.5px;text-align:center;padding:5px 4px;border-radius:var(--r-sm);background:var(--subtle);color:var(--muted);border:1px solid var(--border)}
+.step-node.done{background:var(--pay-conf-bg);color:var(--pay-conf-fg);border-color:rgba(30,86,49,.28);font-weight:700}
+.step-node.discard{background:var(--danger-bg);color:var(--danger);border-color:var(--danger)}
+
+.toast-wrap{position:fixed;bottom:80px;right:16px;left:16px;z-index:110;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;background:var(--text);color:var(--canvas);padding:12px 16px;border-radius:var(--r-md);font-size:14px;font-weight:600;box-shadow:var(--shadow-lg);max-width:460px}
+
+/* Platform dark-mode contrast overrides */
+:root[data-theme="dark"] [data-plat="mercor"]{--plat-accent:#7AC0DE}
+:root[data-theme="dark"] [data-plat="alignerr"]{--plat-accent:#F07B5B}
+:root[data-theme="dark"] [data-plat="micro1"]{--plat-accent:#7ED69B}
+:root[data-theme="dark"] [data-plat="anyoneai"]{--plat-accent:#E8B85C}
+:root[data-theme="dark"] [data-plat="telus"]{--plat-accent:#B3A3D9}
+:root[data-theme="dark"] [data-plat="outlier"]{--plat-accent:#F2848E}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) [data-plat="mercor"]{--plat-accent:#7AC0DE}
+  :root:not([data-theme="light"]) [data-plat="alignerr"]{--plat-accent:#F07B5B}
+  :root:not([data-theme="light"]) [data-plat="micro1"]{--plat-accent:#7ED69B}
+  :root:not([data-theme="light"]) [data-plat="anyoneai"]{--plat-accent:#E8B85C}
+  :root:not([data-theme="light"]) [data-plat="telus"]{--plat-accent:#B3A3D9}
+  :root:not([data-theme="light"]) [data-plat="outlier"]{--plat-accent:#F2848E}
+}
+
+@media (max-width:480px){
+  .container{padding:0 14px}
+  .logo{font-size:18px;gap:6px}
+  .tino-icon{width:24px;height:24px}
+  .header-actions{gap:4px}
+  .header-actions .icon-btn,.header-actions .btn.sm{min-width:36px;min-height:38px;padding:0 7px;font-size:12px}
+  .lang-capsule{min-width:34px;min-height:38px;padding:0 7px;font-size:11.5px}
+  .radar-line{align-items:flex-start}
+  .radar-line .pulse-dot{margin-top:6px}
+  .radar-line>span:last-child{min-width:0;flex:1;white-space:normal}
+  .diag-row{flex-wrap:wrap}
+}
+
+@media (min-width:768px){
+  body{padding-bottom:28px}
+  .container{padding:0 24px}
+  .header-inner{min-height:72px}
+  .desktop-nav{display:flex}
+  .hide-xs{display:inline}
+  .bottom-nav{display:none}
+  .compare-tray{bottom:20px}
+  .toast-wrap{bottom:24px;left:auto;align-items:flex-end}
+  .btn.primary{min-height:48px;font-size:15px}
+
+  .hero{padding:72px 0 60px}
+  .hero h1{font-size:clamp(40px,5.6vw,62px);line-height:1.05;letter-spacing:-.025em}
+  .hero-sub{font-size:19px;line-height:1.5}
+
+  .search-box,.country-select,#open-filters-btn{min-height:64px}
+  .search-box input{font-size:18px}
+  .search-sticky.is-compact .search-box,.search-sticky.is-compact .country-select,.search-sticky.is-compact #open-filters-btn{min-height:48px}
+
+  .jobs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .job-card{padding:22px 24px;gap:14px}
+  .job-title{font-size:20px}
+  .pay-num{font-size:24px}
+  .card-meta-line{font-size:14px}
+
+  .section{padding:76px 0}
+  .section-head h2{font-size:36px}
+  .panel{padding:24px}
+  .grid-2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .grid-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .diag-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .calc-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:start}
+  .shield-strip{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:24px}
+  .tool-links-grid{grid-template-columns:1fr 1fr}
+  .fit-grid{grid-template-columns:1fr 1fr}
+
+  .ficha-h2{font-size:28px}
+  .ficha-pay-big{font-size:30px}
+
+  .overlay.side-drawer{align-items:stretch;justify-content:flex-end}
+  .overlay.side-drawer .sheet,.overlay.side-drawer .slideover{width:min(100vw,640px);height:100dvh;max-height:100dvh;border-radius:0}
+  .overlay.filter-ov .sheet{width:min(100vw,440px)}
+}
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+<!-- Mascot Tino (Geometric Hummingbird) -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="tino-svg" viewBox="0 0 48 48">
+    <polygon points="8,36 16,28 15,39 12,35 7,41" fill="var(--ink)"/>
+    <polygon points="15,28 24,14 33,19 26,33 17,33" fill="var(--ink)"/>
+    <polygon points="24,22 31,21 26,33 20,30" fill="var(--ochre)"/>
+    <polygon points="21,21 6,9 18,12 27,19" fill="var(--copper)"/>
+    <polygon points="18,12 11,16 21,21" fill="var(--copper)" opacity=".75"/>
+    <polygon points="24,14 33,12 35,19 29,19" fill="var(--ink)"/>
+    <polygon points="33,14 46,16 34,18" fill="var(--text)"/>
+    <line x1="35" y1="16" x2="43" y2="16" stroke="var(--canvas)" stroke-width="1"/>
+    <circle cx="31" cy="15" r="1.4" fill="var(--canvas)"/>
+  </symbol>
+</svg>
+
+<!-- TRUST BAR -->
+<div class="trust-banner" role="region" aria-label="Verificación editorial de vacantes">
+  <span><strong>{{ roles_count }} vacantes abiertas verificadas para México</strong> · {{ platforms_count }} plataformas en catálogo</span>
+  <a href="/como-verificamos/">Cómo verificamos</a>
+  <button type="button" data-open="trust">Centro de Confianza</button>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="{{ site_name }} — Inicio">
+      <svg class="tino-icon" aria-hidden="true"><use href="#tino-svg"/></svg>
+      <span>Trabaja<span class="ia">IA</span></span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegación principal">
+      <a href="/empleos/">Empleos</a>
+      <a href="/plataformas/">Plataformas</a>
+      <a href="/es-legitima/">¿Es legítima?</a>
+      <a href="/indice-ia/">Índice de Pagas</a>
+      <a href="/academia/">Academia</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="lang-capsule lang-capsule--header" href="/en/" aria-label="Cambiar a English">EN</a>
+      <button type="button" id="currency-btn" class="btn sm mono" aria-label="Alternar visualización de moneda local MXN" title="Mostrar aproximado en MXN">USD</button>
+      <button type="button" id="theme-btn" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Tema claro/oscuro">◐</button>
+      <button type="button" id="mesa-header-btn" class="btn sm" data-open="mesa" aria-label="Abrir Mi Mesa">
+        <span class="hide-xs">Mi Mesa</span><span class="badge-count" id="mesa-count-top">0</span>
+      </button>
+      <button type="button" class="icon-btn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">☰</button>
     </div>
-    <ol class="steps-grid">
-      <li class="step-card">
-        <span class="step-number" aria-hidden="true">1</span>
-        <div class="step-content">
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
-          <p class="step-when">Hoy</p>
-          <h3 class="step-title">Crea tu cuenta</h3>
-          <p class="step-text">Regístrate gratis en las plataformas que te interesen.</p>
+
+    <nav class="menu-panel" id="menu-panel" aria-label="Más secciones">
+      <div class="menu-panel-inner">
+        <span class="menu-panel-kicker" aria-hidden="true">EXPLORAR TRABAJAIA</span>
+        <a class="lang-capsule lang-capsule--menu" href="/en/" aria-label="Cambiar a English">EN</a>
+        <a href="/empleos/">Todos los empleos</a>
+        <a href="/plataformas/">Directorio de plataformas</a>
+        <a href="/academia/">Academia</a>
+        <a href="/guias/">Guías</a>
+        <a href="/calculadora/">Calculadora de sueldo</a>
+        <a href="/compatibilidad/">Compatibilidad</a>
+        <a href="/simulador/">Simulador</a>
+        <a href="/saturacion/">Saturación</a>
+        <a href="/poder-adquisitivo/">Poder adquisitivo</a>
+        <a href="/glosario/">Glosario</a>
+        <a href="/novedades/">Novedades</a>
+        <a href="/como-verificamos/">Cómo verificamos</a>
+        <button type="button" class="menu-action" id="motion-btn" aria-pressed="false">Reducir movimiento <span class="mono" aria-hidden="true">✦</span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido-principal">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="radar-line" id="radar-line">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span><strong>El Radar</strong> · <span class="mono">{{ roles_count }}</span> roles abiertos · <span class="mono">{{ paid_roles_count }}</span> con tarifa publicada · <span class="mono">{{ platforms_count }}</span> plataformas activas</span>
+      </div>
+      <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
+      <p class="hero-sub">Roles remotos de entrenamiento y evaluación de IA verificados como elegibles desde México y Latinoamérica, con criterios y enlaces directos antes de postular.</p>
+      <div class="trust-line">
+        <span>TrabajaIA nunca cobra ni pide dinero por WhatsApp.</span>
+        <a href="#indice-tarifas">Ver Índice de Tarifas →</a>
+        <button type="button" data-open="trust">Metodología Semáforo →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY SEARCH BAR -->
+  <div class="search-sticky" id="vacantes">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-box">
+          <label for="search-input" class="sr-only">Buscar vacantes en español o inglés</label>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Busca ES/EN: español, software, voz, finanzas, Mercor…">
+          <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda">✕</button>
         </div>
-      </li>
-      <li class="step-card">
-        <span class="step-number" aria-hidden="true">2</span>
-        <div class="step-content">
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 1.5 1.5L7 4m-4 9 1.5 1.5L7 11m-4 9 1.5 1.5L7 18M11 6h10M11 13h10M11 20h10"/></svg>
-          <p class="step-when">Después</p>
-          <h3 class="step-title">Elige varios roles</h3>
-          <p class="step-text">Busca proyectos que encajen con lo que sabes hacer. Puedes postularte a más de uno.</p>
-        </div>
-      </li>
-      <li class="step-card">
-        <span class="step-number" aria-hidden="true">3</span>
-        <div class="step-content">
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6"/></svg>
-          <p class="step-when">Antes de aplicar</p>
-          <h3 class="step-title">Prepara tu perfil</h3>
-          <p class="step-text">Lee los requisitos y adapta tu perfil a cada vacante antes de enviar la postulación.</p>
-        </div>
-      </li>
-      <li class="step-card">
-        <span class="step-number" aria-hidden="true">4</span>
-        <div class="step-content">
-          <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h1m12 0h1"/></svg>
-          <p class="step-when">Después del proyecto</p>
-          <h3 class="step-title">Recibe tu pago</h3>
-          <p class="step-text">La plataforma te paga directamente por el trabajo que completes.</p>
-        </div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="titulo-destacados">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <h2 id="titulo-destacados" class="section-title">Roles destacados</h2>
-        <p class="section-meta">Los 6 proyectos con mayor paga publicada, todos elegibles desde México</p>
+        <label for="country-select" class="sr-only">País de elegibilidad</label>
+        <select id="country-select" class="country-select" aria-label="Filtrar por país">
+          <option value="MX">MX ({{ roles_count }})</option>
+        </select>
+        <button type="button" id="open-filters-btn" class="btn" aria-label="Abrir filtros avanzados">
+          <span class="hide-xs">Filtros</span><span aria-hidden="true">🎛</span>
+          <span class="badge-count" id="filter-count-badge" style="display:none">0</span>
+        </button>
       </div>
-      <a class="btn btn--secondary" href="/empleos/">Ver los {{ roles_count }} roles</a>
-    </div>
-    <div class="ledger ledger--standalone">
-      {{{ featured_roles_html }}}
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="titulo-verificamos">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <h2 id="titulo-verificamos" class="section-title">Cómo verificamos cada vacante</h2>
-        <p class="section-meta">Verificamos la paga, la elegibilidad desde México, el proceso y la duración de cada rol contra la publicación original, y te decimos cuándo lo hicimos. No publicamos sueldo mensual: las plataformas pagan por hora trabajada y las horas no están garantizadas.</p>
+      <div class="suggest-row" id="suggest-row" aria-label="Búsquedas sugeridas">
+        <span class="meta-txt" style="font-size:13px;flex:none">Sugeridas:</span>
+        <button type="button" class="sug-chip" data-suggest="software">software / rúbricas</button>
+        <button type="button" class="sug-chip" data-suggest="sin experiencia">sin experiencia</button>
+        <button type="button" class="sug-chip" data-suggest="voz">voz y audio</button>
+        <button type="button" class="sug-chip" data-suggest="finanzas">finanzas</button>
       </div>
-      <a class="btn btn--secondary" href="/como-verificamos/">Leer cómo verificamos cada vacante →</a>
+      <div class="did-you-mean" id="did-you-mean" role="status" aria-live="polite"></div>
     </div>
   </div>
-</section>
 
-<section class="section recommend-section" aria-labelledby="titulo-recomendador">
-  <div class="container recommend-layout">
-    <div class="recommend-intro">
-      <h2 id="titulo-recomendador" class="section-title">¿Qué rol te conviene?</h2>
-      <p>Elige tu experiencia, tu área y la paga que buscas para encontrar vacantes que encajen contigo.</p>
-      <noscript><a href="/empleos/">Explorar los roles abiertos</a></noscript>
+  <div class="container">
+    <!-- TABS + QUICK CHIPS + SORT -->
+    <div class="controls-strip">
+      <div class="rail" id="tabs-row" role="tablist" aria-label="Categorías"></div>
+      <div class="chips-sort">
+        <div class="rail" id="quick-chips" style="flex:1;min-width:0">
+          <button type="button" class="chip" data-qchip="sinExp">Sin experiencia</button>
+          <button type="button" class="chip" data-qchip="solidas">Señales sólidas</button>
+          <button type="button" class="chip" data-qchip="sencilla">Dif. Sencilla</button>
+          <button type="button" class="chip" data-qchip="matchOnly">Encaja contigo</button>
+          <button type="button" class="chip" data-qchip="withPay">Con tarifa</button>
+        </div>
+        <div class="sort-wrap">
+          <label for="sort-select" class="sr-only">Ordenar vacantes</label>
+          <select id="sort-select" class="sort-select">
+            <option value="fit">Mejor encaje</option>
+            <option value="payDesc">Tarifa mayor</option>
+            <option value="recent">Más recientes</option>
+            <option value="semaforo">Semáforo primero</option>
+          </select>
+        </div>
+      </div>
+      <div class="active-filters" id="active-filters" aria-label="Filtros activos"></div>
     </div>
-    <div id="recommender" class="recommend-panel" hidden>
-      <div class="recommend-questions">
-        <fieldset data-question="experiencia" class="choice-group">
-          <legend>¿Qué experiencia tienes?</legend>
-          <div class="chips-list">
-            <button type="button" class="chip" value="inicio" aria-pressed="false">Sin experiencia</button>
-            <button type="button" class="chip" value="intermedia" aria-pressed="false">Algo de experiencia</button>
-            <button type="button" class="chip" value="experta" aria-pressed="false">Soy experto</button>
+
+    <!-- COLLAPSED DIAGNÓSTICO ROW -->
+    <section class="diag-banner" aria-label="Diagnóstico de perfil">
+      <div class="diag-row">
+        <div class="diag-summary-line">
+          <span class="match-dot" aria-hidden="true"></span>
+          <span><strong>Tu perfil:</strong> <span id="diag-summary" class="muted">MX · Sencilla · Sin experiencia</span></span>
+        </div>
+        <button type="button" class="btn sm" id="diag-toggle" aria-expanded="false" aria-controls="diag-body">Diagnóstico (3 toques)</button>
+      </div>
+      <div class="diag-body" id="diag-body">
+        <div class="diag-grid">
+          <div class="diag-step">
+            <label>1. Dificultad cómoda</label>
+            <div class="seg-group" data-diag="difficulty">
+              <button type="button" class="seg-btn active" data-val="sencilla">Sencilla</button>
+              <button type="button" class="seg-btn" data-val="media">Media</button>
+              <button type="button" class="seg-btn" data-val="alta">Alta</button>
+            </div>
           </div>
-        </fieldset>
-        <fieldset data-question="area" class="choice-group">
-          <legend>¿En qué eres bueno?</legend>
-          <div class="chips-list">
-            <button type="button" class="chip" value="espanol" aria-pressed="false">Español</button>
-            <button type="button" class="chip" value="finanzas" aria-pressed="false">Finanzas y contabilidad</button>
-            <button type="button" class="chip" value="datos" aria-pressed="false">Datos y evaluación</button>
-            <button type="button" class="chip" value="todo" aria-pressed="false">De todo un poco</button>
+          <div class="diag-step">
+            <label>2. Área fuerte</label>
+            <div class="seg-group" id="diag-area-group" data-diag="area"></div>
           </div>
-        </fieldset>
-        <fieldset data-question="minimo" class="choice-group">
-          <legend>¿Qué paga buscas?</legend>
-          <div class="chips-list">
-            <button type="button" class="chip" value="0" aria-pressed="false">Cualquiera</button>
-            <button type="button" class="chip" value="15" aria-pressed="false">Desde $15 USD/hora</button>
-            <button type="button" class="chip" value="40" aria-pressed="false">Desde $40 USD/hora</button>
+          <div class="diag-step">
+            <label>3. Experiencia</label>
+            <div class="seg-group" data-diag="exp">
+              <button type="button" class="seg-btn active" data-val="entry">Sin experiencia</button>
+              <button type="button" class="seg-btn" data-val="spec">Con experiencia / área</button>
+            </div>
           </div>
-        </fieldset>
-      </div>
-      <div class="recommend-result">
-        <div aria-live="polite" aria-atomic="true">
-          <strong id="recommend-count">Elige una respuesta por pregunta</strong>
-          <p id="recommend-note"></p>
+          <div class="diag-step" style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px">
+            <button type="button" class="btn primary" id="diag-apply-filter">Aplicar al listado</button>
+          </div>
         </div>
-        <a id="recommend-link" class="btn btn--primary" href="/empleos/" hidden>Ver mis roles recomendados</a>
+      </div>
+    </section>
+
+    <div class="feed-meta">
+      <span id="results-summary">{{ roles_count }} roles abiertos elegibles desde México</span>
+      <span id="fx-note">Tarifas publicadas en USD · Activa moneda local arriba</span>
+    </div>
+
+    <!-- JOB FEED -->
+    <section aria-label="Listado de vacantes verificadas">
+      <div class="jobs-grid" id="job-list">
+        <noscript>
+          <div class="panel" style="grid-column:1/-1">
+            <p><strong>Catálogo verificado ({{ roles_count }} vacantes abiertas):</strong> activa JavaScript para usar búsqueda, filtros, Mi Mesa y comparador, o explora cada vacante directamente:</p>
+            <ul style="margin:10px 0 0 18px">
+{{{ noscript_roles_html }}}
+            </ul>
+          </div>
+        </noscript>
+      </div>
+      <nav class="pagination" id="pagination" aria-label="Paginación"></nav>
+    </section>
+
+    <!-- ÍNDICE DE TARIFAS -->
+    <section class="section reveal" id="indice-tarifas">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Datos en vivo · n visible</span>
+          <h2>Índice de Tarifas</h2>
+          <p class="section-intro">Mediana y rango calculados directamente desde las vacantes abiertas con tarifa por hora publicada.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <select id="idx-plat" class="sort-select" aria-label="Plataforma para Índice de Tarifas"></select>
+          <select id="idx-diff" class="sort-select" aria-label="Dificultad para Índice de Tarifas">
+            <option value="ALL">Cualquier dificultad</option>
+            <option value="sencilla">Sencilla</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Por área <span class="mono meta-txt" id="idx-curr-label">USD/h</span></h3>
+          <div class="bar-list" id="idx-spec-bars"></div>
+        </div>
+        <div class="panel">
+          <h3>Por dificultad</h3>
+          <div class="bar-list" id="idx-tier-bars"></div>
+          <p class="meta-txt" id="idx-method-note" style="margin-top:16px"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULADORA DE COBRO -->
+    <section class="section reveal" id="calculadora">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Tipo de cambio diario · Cálculo orientativo</span>
+          <h2>Calculadora Real de Cobro</h2>
+          <p class="section-intro">Estima un neto mensual orientativo en MXN o USD. Las plataformas no garantizan horas fijas.</p>
+        </div>
+        <a class="btn sm" href="/calculadora/">Abrir calculadora completa →</a>
+      </div>
+      <div class="panel calc-grid">
+        <div class="grid-2" style="gap:14px">
+          <div class="field"><label for="calc-rate">Tarifa por hora (USD)</label><input id="calc-rate" type="number" min="5" max="250" value="35"></div>
+          <div class="field"><label for="calc-hours">Horas por semana (referencial)</label><input id="calc-hours" type="number" min="1" max="50" value="15"></div>
+          <div class="field">
+            <label for="calc-rail">Comisión estimada de retiro</label>
+            <select id="calc-rail">
+              <option value="0.015">Stripe / Transferencia (~1.5% ref.)</option>
+              <option value="0.025">Airtm (~2.5% ref.)</option>
+              <option value="0.054">PayPal (~5.4% ref.)</option>
+              <option value="0">ACH directo (~0% ref.)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="calc-curr">Moneda local (tasa diaria)</label>
+            <select id="calc-curr"></select>
+          </div>
+        </div>
+        <div>
+          <div class="calc-out">
+            <div class="stat-box"><div class="lbl">Bruto mensual</div><div class="val" id="c-gross">$2,100 USD</div></div>
+            <div class="stat-box"><div class="lbl">Comisión aprox.</div><div class="val" id="c-fee">-$32 USD</div></div>
+            <div class="stat-box"><div class="lbl">Neto USD</div><div class="val" style="color:var(--pay-conf-fg)" id="c-net-usd">$2,069 USD</div></div>
+            <div class="stat-box"><div class="lbl">Neto local aprox.</div><div class="val" style="color:var(--copper)" id="c-net-loc">—</div></div>
+          </div>
+          <p class="meta-txt" style="margin-top:10px">Nota: se paga solo por hora trabajada y las horas no están garantizadas. No incluye impuestos locales.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EL SEMILLERO RLHF -->
+    <section class="section reveal" id="semillero">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Práctica gratuita · 3 ejercicios</span>
+          <h2>El Semillero RLHF</h2>
+          <p class="section-intro">Afina tu criterio editorial con Tino antes de presentar evaluaciones de calificación.</p>
+        </div>
+        <span class="badge badge-neutral mono" id="trial-score">0 / 3</span>
+      </div>
+      <div class="panel" id="trial-container"></div>
+    </section>
+
+    <!-- ESCUDO ANTI-ESTAFAS -->
+    <section class="section reveal" id="escudo">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Seguridad comunitaria</span>
+          <h2>Escudo Anti-Estafas</h2>
+          <p class="section-intro">TrabajaIA nunca cobra ni pide dinero por WhatsApp ni ofrece rentar cuentas.</p>
+        </div>
+        <button type="button" class="btn sm" data-open="trust">Canales oficiales</button>
+      </div>
+      <div class="shield-strip">
+        <div style="display:flex;align-items:flex-start;gap:14px">
+          <svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <h3>Detector rápido de señales de alerta</h3>
+            <p class="meta-txt">Marca lo que aparezca en una oferta sospechosa para evaluar el riesgo orientativo.</p>
+            <div class="risk-meter badge-neutral" id="risk-output">Selecciona una o más señales para evaluar el riesgo.</div>
+          </div>
+        </div>
+        <div class="flag-list" id="flag-list" style="margin-top:0">
+          <label class="flag-item"><input type="checkbox" value="3"> Piden depósito, membresía o «activación» para liberar pagos.</label>
+          <label class="flag-item"><input type="checkbox" value="3"> Escribieron por WhatsApp o Telegram ofreciendo altas ganancias sin evaluación.</label>
+          <label class="flag-item"><input type="checkbox" value="2"> Sugieren usar VPN o compartir tu INE/cédula con un tercero.</label>
+          <label class="flag-item"><input type="checkbox" value="2"> Sin dominio oficial verificable ni reglas claras de cobro.</label>
+          <label class="flag-item"><input type="checkbox" value="1"> Prometen horas fijas garantizadas sin examen de calidad.</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEMÁFORO DE PLATAFORMAS -->
+    <section class="section reveal" id="semaforo">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span id="plat-active-num">{{ platforms_with_roles_count }}</span> con vacantes abiertas · {{ platforms_count }} en directorio</span>
+          <h2>Semáforo de Plataformas</h2>
+          <p class="section-intro">Toca cualquier plataforma para abrir su expediente editorial y auditoría de legitimidad.</p>
+        </div>
+        <a class="btn sm" href="/plataformas/">Ver las {{ platforms_count }} plataformas →</a>
+      </div>
+      <div class="grid-3" id="platforms-grid"></div>
+    </section>
+
+    <!-- ACADEMIA Y HERRAMIENTAS DEL SITIO -->
+    <section class="section reveal" id="academia">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Preparación y análisis</span>
+          <h2>Academia y Herramientas de TrabajaIA</h2>
+          <p class="section-intro">Módulos gratuitos y herramientas calculadas desde el catálogo verificado para preparar cada postulación.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="tools-card">
+          <div class="tools-card-inner">
+            <span class="eyebrow">6 módulos gratuitos</span>
+            <h3 style="font-size:22px">Prepárate antes de postular</h3>
+            <p class="meta-txt">La Academia te enseña a leer rúbricas, pasar los assessments de un solo intento, escribir golden responses y evaluar código sin improvisar.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:auto">
+              <a class="btn primary" href="/academia/">Ir a la Academia</a>
+              <a class="btn sm" href="/guias/">Ver guías completas</a>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 style="margin-bottom:12px">Herramientas interactivas del catálogo</h3>
+          <div class="tool-links-grid">
+            <a class="tool-link-tile" href="/compatibilidad/"><span>Mapa de compatibilidad</span><span aria-hidden="true">→</span></a>
+            <a class="tool-link-tile" href="/simulador/"><span>Simulador de entrevistas</span><span aria-hidden="true">→</span></a>
+            <a class="tool-link-tile" href="/saturacion/"><span>Índice de saturación</span><span aria-hidden="true">→</span></a>
+            <a class="tool-link-tile" href="/poder-adquisitivo/"><span>Poder adquisitivo local</span><span aria-hidden="true">→</span></a>
+            <a class="tool-link-tile" href="/indice-ia/"><span>Índice de Pagas IA</span><span aria-hidden="true">→</span></a>
+            <a class="tool-link-tile" href="/glosario/"><span>Glosario RLHF</span><span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTAS & FAQ -->
+    <section class="section reveal" id="alertas">
+      <div class="grid-2">
+        <div class="panel">
+          <span class="eyebrow">Alertas de vacantes</span>
+          <h2 style="font-size:26px;margin:6px 0 8px">Avísame cuando haya un rol para mí</h2>
+          <p class="meta-txt" style="margin-bottom:16px">Gratis. Solo te escribimos cuando se abre una vacante que encaje con tu perfil. Sin spam.</p>
+          <form action="#" id="newsletter-form" style="display:flex;flex-direction:column;gap:12px">
+            <div class="field"><label for="newsletter-email">Tu correo electrónico</label><input id="newsletter-email" type="email" autocomplete="email" required placeholder="tu@correo.com"></div>
+            <button type="submit" class="btn primary" disabled>Avísame</button>
+            <p class="meta-txt" id="newsletter-status" role="status">Próximamente podrás recibir alertas.</p>
+          </form>
+        </div>
+        <div id="faq">
+          <span class="eyebrow">Dudas frecuentes</span>
+          <h2 style="font-size:26px;margin:6px 0 14px">Preguntas frecuentes</h2>
+          <details class="faq-item" open>
+            <summary>¿Qué son los trabajos de entrenamiento de IA?</summary>
+            <p>Son proyectos para enseñar y probar modelos de IA. Puedes calificar o reescribir respuestas, anotar texto, imágenes o audio, redactar instrucciones o aportar una revisión especializada.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto pagan?</summary>
+            <p>{{ faq_answer_pay }} <a href="/como-verificamos/">Cómo verificamos cada vacante →</a></p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo conseguir uno sin experiencia?</summary>
+            <p>Sí. Varios roles piden leer con atención y escribir con claridad. Casi todas las plataformas ponen una evaluación antes del trabajo pagado.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Son remotos?</summary>
+            <p>Casi todos son remotos y en tu propio horario. Todos los roles de este sitio son elegibles desde México.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo aplico?</summary>
+            <p>Cada rol enlaza a la página de su plataforma, donde te postulas y donde te pagan. Postularse es gratis.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container" style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div class="logo" style="font-size:20px">
+        <svg class="tino-icon" aria-hidden="true"><use href="#tino-svg"/></svg>
+        <span>Trabaja<span class="ia">IA</span></span>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600">
+        <button type="button" data-open="trust" style="color:var(--ink)">Centro de Confianza</button>
+        <button type="button" data-open="mesa" style="color:var(--ink)">Mi Mesa</button>
+        <a href="/como-verificamos/">Metodología</a>
       </div>
     </div>
-    <script type="application/json" id="roles-data">{{{ catalog_json }}}</script>
+    <nav class="footer-links" aria-label="Enlaces del pie">
+      <a href="/">Inicio</a>
+      <a href="/empleos/">Empleos</a>
+      <a href="/plataformas/">Plataformas</a>
+      <a href="/areas/">Áreas</a>
+      <a href="/paises/">Países</a>
+      <a href="/guias/">Guías</a>
+      <a href="/academia/">Academia</a>
+      <a href="/compatibilidad/">Compatibilidad</a>
+      <a href="/simulador/">Simulador</a>
+      <a href="/saturacion/">Saturación</a>
+      <a href="/poder-adquisitivo/">Poder adquisitivo</a>
+      <a href="/glosario/">Glosario</a>
+      <a href="/novedades/">Novedades</a>
+      <a href="/es-legitima/">¿Es legítima?</a>
+      <a href="/indice-ia/">Índice de Pagas</a>
+      <a href="/calculadora/">Calculadora</a>
+      <a href="/llms.txt">llms.txt</a>
+      <a href="/como-verificamos/">Cómo verificamos</a>
+      <a href="/feed.xml">RSS</a>
+    </nav>
+    <p class="meta-txt">{{ updated_note }}</p>
+    <p class="meta-txt">{{ monetization_note }}</p>
+    <p class="meta-txt">{{ footer_disclaimer }}</p>
+    {{{ contact_html }}}
   </div>
-</section>
+</footer>
 
-<section class="section section--alt" aria-labelledby="titulo-categorias">
-  <div class="container">
-    <div class="section-header">
-      <h2 id="titulo-categorias" class="section-title">Explorar por tipo de trabajo</h2>
+<!-- STICKY COMPARE TRAY -->
+<div class="compare-tray" id="compare-tray" role="region" aria-label="Bandeja de comparación">
+  <div class="compare-chips" id="compare-chips"></div>
+  <div style="display:flex;gap:8px">
+    <button type="button" class="btn sm primary" id="open-compare-btn" style="min-height:42px">Comparar</button>
+    <button type="button" class="btn sm" id="clear-compare-btn" style="background:rgba(255,255,255,.14);color:inherit;border-color:rgba(255,255,255,.28)">Limpiar</button>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="Navegación móvil">
+  <a href="#vacantes" class="bnav-btn active">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+    <span>Vacantes</span>
+  </a>
+  <button type="button" class="bnav-btn" id="bnav-filters">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2"/></svg>
+    <span>Filtros</span>
+  </button>
+  <button type="button" class="bnav-btn" data-open="mesa">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/></svg>
+    <span>Mi Mesa</span>
+    <span class="bnav-badge" id="mesa-count-bot">0</span>
+  </button>
+  <a href="#indice-tarifas" class="bnav-btn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
+    <span>Tarifas</span>
+  </a>
+  <button type="button" class="bnav-btn" data-open="trust">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6z"/></svg>
+    <span>Confianza</span>
+  </button>
+</nav>
+
+<!-- ===== OVERLAYS / DRAWERS / MODALS ===== -->
+
+<div class="overlay side-drawer filter-ov" id="filter-overlay" role="dialog" aria-modal="true" aria-labelledby="filter-title">
+  <div class="sheet">
+    <div class="ov-head">
+      <div><span class="eyebrow">Refinar listado</span><h2 id="filter-title" style="font-size:22px">Filtros</h2></div>
+      <button type="button" class="close-btn" data-close="filter-overlay" aria-label="Cerrar filtros">✕</button>
     </div>
-    <div class="chips-list">
-      {{{ category_chips_html }}}
+    <div class="ov-body" id="filter-drawer-body"></div>
+    <div class="ov-foot">
+      <button type="button" class="btn sm" id="filter-clear-all">Limpiar todo</button>
+      <button type="button" class="btn primary" id="filter-apply-btn">Ver vacantes</button>
     </div>
   </div>
-</section>
+</div>
 
-<section class="section" aria-labelledby="titulo-academia">
-  <div class="container">
-    <div class="entry-banner">
-      <div class="entry-banner-text">
-        <h2 id="titulo-academia" class="section-title">Prepárate antes de postular</h2>
-        <p class="entry-copy">
-          La Academia te enseña a leer rúbricas, pasar los assessments de un solo intento, escribir golden responses y evaluar código. Seis módulos cortos y gratis, con lo que de verdad piden las plataformas.
-        </p>
-      </div>
-      <div class="entry-banner-action">
-        <a class="btn btn--primary" href="/academia/">Ir a la Academia</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="titulo-plataformas-home">
-  <div class="container">
-    <div class="section-header">
+<div class="overlay side-drawer" id="ficha-overlay" role="dialog" aria-modal="true" aria-labelledby="ficha-title">
+  <div class="slideover">
+    <div class="ov-head">
       <div>
-        <h2 id="titulo-plataformas-home" class="section-title">Directorio de plataformas</h2>
-        <p class="section-meta">Paga, enfoque y requisitos de las plataformas verificadas</p>
+        <span class="eyebrow" id="ficha-plat-top">Ficha verificada</span>
+        <h2 id="ficha-title" class="ficha-h2">Vacante</h2>
       </div>
-      <a class="btn btn--secondary" href="/plataformas/">Ver las {{ platforms_count }} plataformas</a>
+      <button type="button" class="close-btn" data-close="ficha-overlay" aria-label="Cerrar ficha">✕</button>
     </div>
-    <div class="ledger ledger--standalone">
-      {{{ home_platforms_html }}}
-    </div>
+    <div class="ov-body" id="ficha-body"></div>
+    <div class="ov-foot" id="ficha-foot"></div>
   </div>
-</section>
+</div>
 
-<section class="section section--alt" aria-labelledby="titulo-faq">
-  <div class="container">
-    <h2 id="titulo-faq" class="section-title">Preguntas frecuentes</h2>
-    <div class="faq-list">
-      <article class="faq-item">
-        <h3>¿Qué son los trabajos de entrenamiento de IA?</h3>
-        <p>Son proyectos para enseñar y probar modelos de IA. Puedes calificar o reescribir respuestas, anotar texto, imágenes o audio, redactar instrucciones o aportar una revisión especializada.</p>
-      </article>
-      <article class="faq-item">
-        <h3>¿Cuánto pagan?</h3>
-        <p>{{ faq_pay }} La tarifa depende del proyecto y de la plataforma. El máximo publicado no garantiza ingresos. <a href="/como-verificamos/">Cómo verificamos cada vacante →</a></p>
-      </article>
-      <article class="faq-item">
-        <h3>¿Puedo conseguir uno sin experiencia?</h3>
-        <p>Sí. Varios roles piden leer con atención y escribir con claridad. Casi todas las plataformas ponen una evaluación antes del trabajo pagado.</p>
-      </article>
-      <article class="faq-item">
-        <h3>¿Son remotos?</h3>
-        <p>Casi todos son remotos y en tu propio horario. Todos los roles de este sitio son elegibles desde México.</p>
-      </article>
-      <article class="faq-item">
-        <h3>¿Cómo aplico?</h3>
-        <p>Cada rol enlaza a la página de su plataforma, donde te postulas y donde te pagan. Postularse es gratis.</p>
-      </article>
+<div class="overlay" id="handoff-overlay" role="dialog" aria-modal="true" aria-labelledby="handoff-title">
+  <div class="modal-box" style="width:min(94vw,560px)">
+    <div class="ov-head">
+      <div><span class="eyebrow">Antes de postular</span><h2 id="handoff-title" style="font-size:22px">Preparación</h2></div>
+      <button type="button" class="close-btn" data-close="handoff-overlay" aria-label="Cerrar preparación">✕</button>
     </div>
-    <p class="monetization-box">{{ monetization_note }}</p>
+    <div class="ov-body" id="handoff-body"></div>
+    <div class="ov-foot" id="handoff-foot"></div>
   </div>
-</section>
+</div>
 
-<section class="cta-banner">
-  <div class="container cta-banner-inner">
-    <p class="cta-banner-text">
-      Encuentra tu primer rol o da el siguiente paso en tu especialidad.
-    </p>
-    <div class="cta-banner-actions">
-      <a class="btn btn--accent" href="/empleos/">Ver todos los roles</a>
-      <a class="btn btn--ghost" href="/plataformas/">Explorar plataformas</a>
+<div class="overlay side-drawer" id="mesa-overlay" role="dialog" aria-modal="true" aria-labelledby="mesa-title">
+  <div class="slideover">
+    <div class="ov-head">
+      <div><span class="eyebrow">Guardado local · localStorage</span><h2 id="mesa-title" style="font-size:24px">Mi Mesa</h2></div>
+      <button type="button" class="close-btn" data-close="mesa-overlay" aria-label="Cerrar Mi Mesa">✕</button>
     </div>
+    <div class="ov-body" id="mesa-body"></div>
   </div>
-</section>
+</div>
 
-<section class="section newsletter" aria-labelledby="titulo-newsletter">
-  <div class="container newsletter-inner">
-    <div>
-      <h2 class="section-title" id="titulo-newsletter">Avísame cuando haya un rol para mí</h2>
-      <p>Gratis. Solo te escribimos cuando se abre una vacante que encaje con tu perfil. Sin spam.</p>
+<div class="overlay" id="compare-overlay" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+  <div class="modal-box" style="width:min(96vw,900px)">
+    <div class="ov-head">
+      <div><span class="eyebrow">Lado a lado · Máx. 3</span><h2 id="compare-title" style="font-size:24px">Comparador de vacantes</h2></div>
+      <button type="button" class="close-btn" data-close="compare-overlay" aria-label="Cerrar comparador">✕</button>
     </div>
-    <!-- TODO: conectar el backend del newsletter (Formspree o Worker) -->
-    <form action="#" id="newsletter-form" aria-labelledby="titulo-newsletter">
-      <label for="newsletter-email">Tu correo electrónico</label>
-      <div class="email-row">
-        <input type="email" id="newsletter-email" autocomplete="email" placeholder="tu@correo.com" required>
-        <button class="btn btn--primary" type="submit" disabled>Avísame</button>
-      </div>
-      <p class="form-note" id="newsletter-status" role="status">Próximamente podrás recibir alertas.</p>
-    </form>
+    <div class="ov-body" id="compare-body"></div>
   </div>
-</section>
+</div>
+
+<div class="overlay side-drawer" id="platform-overlay" role="dialog" aria-modal="true" aria-labelledby="platform-title">
+  <div class="slideover">
+    <div class="ov-head">
+      <div><span class="eyebrow">Expediente de plataforma</span><h2 id="platform-title" style="font-size:24px">Plataforma</h2></div>
+      <button type="button" class="close-btn" data-close="platform-overlay" aria-label="Cerrar expediente">✕</button>
+    </div>
+    <div class="ov-body" id="platform-body"></div>
+  </div>
+</div>
+
+<div class="overlay" id="trust-overlay" role="dialog" aria-modal="true" aria-labelledby="trust-title">
+  <div class="modal-box">
+    <div class="ov-head">
+      <div><span class="eyebrow">Transparencia editorial</span><h2 id="trust-title" style="font-size:24px">Centro de Confianza</h2></div>
+      <button type="button" class="close-btn" data-close="trust-overlay" aria-label="Cerrar Centro de Confianza">✕</button>
+    </div>
+    <div class="ov-body" id="trust-body"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Build-time generated payloads from data/roles.json, data/platforms.json, data/legitimacy.json, data/rates.json -->
+<script type="application/json" id="v5-roles-data">{{{ v5_roles_json }}}</script>
+<script type="application/json" id="v5-platforms-data">{{{ v5_platforms_json }}}</script>
+<script type="application/json" id="v5-rates-data">{{{ v5_rates_json }}}</script>
+
+<script>
+(() => {
+'use strict';
+
+/* ===== 1. LOAD BUILD-TIME DATA ===== */
+const RAW_ROLES = JSON.parse(document.getElementById('v5-roles-data').textContent || '[]');
+const PLATFORMS = JSON.parse(document.getElementById('v5-platforms-data').textContent || '{}');
+const RATES_INFO = JSON.parse(document.getElementById('v5-rates-data').textContent || '{"mxn":19.8831,"rates":{"MXN":19.8831}}');
+
+const MXN_RATE = Number(RATES_INFO.mxn) || Number(RATES_INFO.rates?.MXN) || 19.8831;
+const FX_USD = { rate: 1, sym: '$', code: 'USD' };
+const FX_MXN = { rate: MXN_RATE, sym: '$', code: 'MXN' };
+const DIFF_RANK = { sencilla: 1, media: 2, alta: 3 };
+const DIFF_LABELS = { sencilla: 'Sencilla', media: 'Media', alta: 'Alta' };
+
+function shortDate(iso){
+  const parts = String(iso || '').split('-');
+  if (parts.length !== 3) return iso || '';
+  const m = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][Number(parts[1]) - 1] || parts[1];
+  return Number(parts[2]) + ' ' + m;
+}
+
+const JOBS = RAW_ROLES.map(r => {
+  const payTier = !r.hasPay ? 'Consultar' : (r.payMin === r.payMax ? 'Fija' : 'Rango');
+  return {
+    ...r,
+    payTier,
+    shortDateLabel: shortDate(r.lastVerified || r.firstSeen),
+    difficultyLabel: DIFF_LABELS[r.difficulty] || r.difficulty || 'Media',
+    expKey: r.sinExperiencia ? 'entry' : 'spec',
+    expLabel: r.sinExperiencia ? 'Sin experiencia' : 'Con experiencia / área'
+  };
+});
+
+// Derive area/type categories dynamically from data/roles.json
+const AREA_TYPES = (() => {
+  const counts = {};
+  JOBS.forEach(j => { counts[j.type] = (counts[j.type] || 0) + 1; });
+  return Object.entries(counts)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([label, count]) => ({ label, count }));
+})();
+
+const SEM_LEVEL_RANK = { verificada: 4, senales_solidas: 3, senales_mixtas: 2, datos_insuficientes: 1 };
+const SEM_VERDICTS = [...new Set(Object.values(PLATFORMS).map(p => p.semaforo))];
+
+const TRIAL_EXERCISES = [
+  {
+    q:'1. Un usuario en México pregunta cómo calcular interés compuesto. ¿Qué pesa más en RLHF?',
+    opts:[
+      'Responder en inglés para parecer técnico.',
+      'Entregar fórmula, ejemplo numérico en español neutro y supuestos claros.',
+      'Solo dar la cifra final sin procedimiento.'
+    ],
+    correct:1,
+    fb:'Exacto: claridad verificable, pasos explícitos e idioma natural del usuario.'
+  },
+  {
+    q:'2. Un modelo inventa un artículo legal que no existe. ¿Cómo se clasifica?',
+    opts:[
+      'Error menor si el tono es amable.',
+      'Alucinación factual grave: cita o fuente inventada.',
+      'Válido si el resto suena convincente.'
+    ],
+    correct:1,
+    fb:'Bien visto: inventar citas o fuentes es fallo crítico de veracidad.'
+  },
+  {
+    q:'3. El prompt pide 3 viñetas y menos de 60 palabras. La opción A tiene 5 viñetas; la B cumple 3 viñetas en 48 palabras.',
+    opts:[
+      'Elegir B: cumple formato y longitud sin perder precisión.',
+      'Elegir A por tener más texto.',
+      'Marcar empate.'
+    ],
+    correct:0,
+    fb:'Correcto: seguir restricciones explícitas es clave en instrucción y rúbricas.'
+  }
+];
+
+/* ===== 2. BILINGUAL SYNONYMS & FUZZY SEARCH ===== */
+const SYNONYM_GROUPS = [
+  ['codigo','coding','programacion','software','technology','tecnologia','rubrics','rubricas','android'],
+  ['voz','audio','voice','recording','grabacion','speech','habla'],
+  ['finanzas','finance','financial','accounting','contabilidad','market','mercado','business','strategy'],
+  ['datos','data','analysis','analisis','evaluator','evaluador','eval'],
+  ['espanol','spanish','mexican','mexico','linguistic','linguistica','bilingual','bilingue'],
+  ['sin experiencia','entry','principiante','sencilla','rater','generalist','generalists','generalista']
+];
+
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function levenshtein1(a, b){
+  if (a === b) return 0;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return 2;
+  let i = 0, j = 0, edits = 0;
+  while (i < la && j < lb){
+    if (a[i] === b[j]){ i++; j++; }
+    else {
+      if (++edits > 1) return 2;
+      if (la > lb) i++;
+      else if (lb > la) j++;
+      else { i++; j++; }
+    }
+  }
+  return edits + (i < la || j < lb ? 1 : 0);
+}
+
+const VOCAB = (() => {
+  const set = new Set();
+  SYNONYM_GROUPS.forEach(g => g.forEach(w => { if (!w.includes(' ')) set.add(w); }));
+  JOBS.forEach(j => {
+    norm(j.title + ' ' + j.type + ' ' + j.platform + ' ' + j.summary)
+      .split(/[^a-z0-9]+/).forEach(w => { if (w.length >= 4) set.add(w); });
+  });
+  return Array.from(set);
+})();
+
+function expandQuery(raw){
+  const cleaned = norm(raw);
+  if (!cleaned) return { tokens:[], suggestion:null, highlightTerms:[] };
+  const suggestionMap = [], rawTokens = cleaned.split(/\s+/).filter(Boolean), hl = new Set();
+
+  SYNONYM_GROUPS.forEach(g => {
+    if (g.some(t => t.includes(' ') && cleaned.includes(t))) g.forEach(t => hl.add(t));
+  });
+
+  rawTokens.forEach(tok => {
+    let matched = tok;
+    const exact = VOCAB.some(v => v === tok || v.includes(tok));
+    if (!exact && tok.length >= 4){
+      const near = VOCAB.find(v => levenshtein1(tok, v) === 1);
+      if (near){ matched = near; suggestionMap.push({ from:tok, to:near }); }
+    }
+    hl.add(matched);
+    SYNONYM_GROUPS.forEach(g => { if (g.includes(matched)) g.forEach(s => hl.add(s)); });
+  });
+
+  const suggestion = suggestionMap.length
+    ? rawTokens.map(t => (suggestionMap.find(x => x.from === t)?.to || t)).join(' ')
+    : null;
+  return { tokens:rawTokens, suggestion, highlightTerms:Array.from(hl).filter(t => t.length >= 3) };
+}
+
+function jobMatchesQuery(job, qInfo){
+  if (!qInfo.tokens.length) return true;
+  const hay = norm([job.title, job.type, job.platform, job.difficultyLabel, job.expLabel, job.summary].join(' '));
+  const words = hay.split(/[^a-z0-9]+/);
+  return qInfo.tokens.every(tok => {
+    let base = tok;
+    if (!hay.includes(tok) && tok.length >= 4){
+      const near = VOCAB.find(v => levenshtein1(tok, v) === 1);
+      if (near) base = near;
+    }
+    const group = SYNONYM_GROUPS.find(g => g.includes(base)) || [base];
+    return group.some(term => hay.includes(term)) || (tok.length >= 4 && words.some(w => levenshtein1(tok, w) === 1));
+  });
+}
+
+function highlightText(text, terms){
+  if (!terms || !terms.length) return esc(text);
+  const nText = norm(text);
+  const ranges = [];
+  terms.forEach(t => {
+    const nt = norm(t);
+    if (nt.length < 3) return;
+    let idx = nText.indexOf(nt);
+    while (idx !== -1){ ranges.push([idx, idx + nt.length]); idx = nText.indexOf(nt, idx + nt.length); }
+  });
+  if (!ranges.length) return esc(text);
+  ranges.sort((a,b) => a[0]-b[0]);
+  const merged = [ranges[0]];
+  for (let i=1;i<ranges.length;i++){
+    const prev = merged[merged.length-1];
+    if (ranges[i][0] <= prev[1]) prev[1] = Math.max(prev[1], ranges[i][1]);
+    else merged.push(ranges[i]);
+  }
+  let out = '', cur = 0;
+  merged.forEach(([s,e]) => { out += esc(text.slice(cur,s)) + '<mark class="hl">' + esc(text.slice(s,e)) + '</mark>'; cur = e; });
+  return out + esc(text.slice(cur));
+}
+
+/* ===== 3. STATE & STORAGE (SYNCED WITH SUBPAGES) ===== */
+const LS_MESA = 'trabajaia:mesa';
+const LS_POSTULACIONES = 'trabajaia:postulaciones';
+const LS_PREFS = 'trabajaia:v5_prefs';
+const LS_TEMA = 'trabajaia:tema';
+const loadJSON = (k, fb) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } };
+const saveJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+
+const initialMesa = loadJSON(LS_MESA, {});
+const legacyTracked = loadJSON(LS_POSTULACIONES, {});
+Object.entries(legacyTracked).forEach(([id, iso]) => {
+  if (!initialMesa[id]) initialMesa[id] = { status:'Postulado', updated: iso || '', notes:'' };
+});
+
+const savedPrefs = loadJSON(LS_PREFS, {});
+const initialThemeParam = new URLSearchParams(location.search).get('tema');
+const initialSavedTheme = (() => { try { return localStorage.getItem(LS_TEMA); } catch { return null; } })();
+const resolvedTheme = (initialThemeParam === 'oscuro' || initialSavedTheme === 'oscuro') ? 'dark' : 'light';
+
+const state = {
+  query:'',
+  country:'MX',
+  showLocal: !!savedPrefs.showLocal,
+  theme: resolvedTheme,
+  reducedMotion: !!savedPrefs.reducedMotion,
+  tab:'all',
+  quick:{ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false },
+  filters:{ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' },
+  sort:'fit',
+  page:1,
+  perPage:6,
+  diag:{
+    difficulty: savedPrefs.diagDiff || 'sencilla',
+    area: savedPrefs.diagArea || 'ALL',
+    exp: savedPrefs.diagExp || 'entry'
+  },
+  mesa: initialMesa,
+  compare:[],
+  trialDone:{},
+  activeFicha:null,
+  lastFocus:null
+};
+
+function persistPrefs(){
+  saveJSON(LS_PREFS, {
+    showLocal:state.showLocal, reducedMotion:state.reducedMotion,
+    diagDiff:state.diag.difficulty, diagArea:state.diag.area, diagExp:state.diag.exp
+  });
+}
+function persistMesa(){
+  saveJSON(LS_MESA, state.mesa);
+  const post = loadJSON(LS_POSTULACIONES, {});
+  Object.keys(post).forEach(k => { if (!state.mesa[k]) delete post[k]; });
+  Object.entries(state.mesa).forEach(([k, v]) => {
+    if (v.status === 'Postulado' && !post[k]) post[k] = new Date().toISOString().slice(0, 10);
+  });
+  saveJSON(LS_POSTULACIONES, post);
+  updateMesaBadges();
+}
+
+/* ===== 4. CURRENCY, FIT & BADGE HELPERS ===== */
+const activeCurr = () => state.showLocal ? FX_MXN : FX_USD;
+const fmtMoney = (usd, cObj) => {
+  const c = cObj || activeCurr();
+  return c.sym + Math.round(usd * c.rate).toLocaleString('es-MX') + ' ' + c.code;
+};
+const fmtPayShortUSD = job => {
+  if (!job.hasPay || job.payMin == null || job.payMax == null) return 'No publicada';
+  if (job.payHasHasta && job.payMin === job.payMax) return 'Hasta $' + job.payMax + '/h';
+  if (job.payMin === job.payMax) return '$' + job.payMin + '/h';
+  return '$' + job.payMin + '–$' + job.payMax + '/h';
+};
+const fmtPayFull = (job, cObj) => {
+  if (!job.hasPay || job.payMin == null || job.payMax == null) return job.pay || 'No publicada';
+  const c = cObj || FX_USD;
+  const lo = Math.round(job.payMin * c.rate).toLocaleString('es-MX');
+  const hi = Math.round(job.payMax * c.rate).toLocaleString('es-MX');
+  if (job.payHasHasta && job.payMin === job.payMax) return 'Hasta ' + c.sym + hi + ' ' + c.code + '/h';
+  if (job.payMin === job.payMax) return c.sym + lo + ' ' + c.code + '/h';
+  return c.sym + lo + '–$' + hi + ' ' + c.code + '/h';
+};
+
+function evalFit(job){
+  const countryOk = !!job.mexicoEligible;
+  const diffOk = (DIFF_RANK[state.diag.difficulty] || 2) >= (DIFF_RANK[job.difficulty] || 2);
+  const areaOk = state.diag.area === 'ALL' || state.diag.area === job.type;
+  const expOk = state.diag.exp === 'spec' || job.sinExperiencia;
+  const items = [
+    { key:'País', status: countryOk?'ok':'no', text: countryOk ? 'Elegible desde México' : (job.location || 'Ver ubicación') },
+    { key:'Dificultad', status: diffOk?'ok':'warn', text: diffOk ? 'Acorde (' + job.difficultyLabel + ')' : 'Exige ' + job.difficultyLabel },
+    { key:'Área', status: areaOk?'ok':'warn', text: areaOk ? 'Coincide: ' + job.type : job.type },
+    { key:'Experiencia', status: expOk?'ok':'warn', text: job.sinExperiencia ? 'Sin experiencia previa' : 'Requiere experiencia / área' }
+  ];
+  const strongMatch = countryOk && diffOk && expOk && (state.diag.area === 'ALL' || areaOk);
+  const score = (countryOk?2:0) + (diffOk?2:0) + (areaOk?2:0) + (expOk?2:0);
+  return { items, strongMatch, score };
+}
+
+function semBadgeClass(p){ return p.semaforoNivel === 'senales_solidas' || p.semaforoNivel === 'verificada' ? 'sem-verificado' : 'sem-revision'; }
+function semDotClass(p){ return p.semaforoNivel === 'senales_solidas' || p.semaforoNivel === 'verificada' ? 'sem-dot-ok' : 'sem-dot-warn'; }
+
+function cardSingleBadge(job){
+  if (job.sinExperiencia) return { label:'Sin experiencia', cls:'b-new' };
+  if (job.firstSeen >= '2026-12-11') return { label:'Reciente', cls:'b-new' };
+  if (job.difficulty === 'sencilla') return { label:'Entrada sencilla', cls:'' };
+  if (job.hasPay && job.payMax >= 100) return { label:'Alta especialidad', cls:'b-hot' };
+  return { label:'México (MX)', cls:'' };
+}
+
+/* ===== 5. FILTERING, SORTING & FEED RENDERING ===== */
+function getFilteredJobs(opts = {}){
+  const qInfo = expandQuery(state.query);
+  return JOBS.filter(job => {
+    if (!jobMatchesQuery(job, qInfo)) return false;
+
+    if (!opts.ignoreTab){
+      if (state.tab === 'entry' && !job.sinExperiencia) return false;
+      else if (state.tab !== 'all' && state.tab !== 'entry' && job.type !== state.tab) return false;
+    }
+
+    if (state.quick.sinExp && !job.sinExperiencia) return false;
+    const plat = PLATFORMS[job.platformId];
+    if (state.quick.solidas && (!plat || (plat.semaforoNivel !== 'senales_solidas' && plat.semaforoNivel !== 'verificada'))) return false;
+    if (state.quick.sencilla && job.difficulty !== 'sencilla') return false;
+    if (state.quick.matchOnly && !evalFit(job).strongMatch) return false;
+    if (state.quick.withPay && !job.hasPay) return false;
+
+    const f = state.filters;
+    if (f.types.length && !f.types.includes(job.type)) return false;
+    if (f.tiers.length && !f.tiers.includes(job.payTier)) return false;
+    if (f.semaforos.length && (!plat || !f.semaforos.includes(plat.semaforo))) return false;
+    if (f.difficulties.length && !f.difficulties.includes(job.difficulty)) return false;
+    if (f.exp.length && !f.exp.includes(job.expKey)) return false;
+    if (f.platform && job.platformId !== f.platform) return false;
+    return true;
+  });
+}
+
+function sortJobs(list){
+  return [...list].sort((a,b) => {
+    const aMax = a.hasPay ? a.payMax : -1;
+    const bMax = b.hasPay ? b.payMax : -1;
+    if (state.sort === 'payDesc') return bMax - aMax || (b.payMin||-1) - (a.payMin||-1);
+    if (state.sort === 'recent') return (b.firstSeen || '').localeCompare(a.firstSeen || '') || bMax - aMax;
+    if (state.sort === 'semaforo'){
+      const sa = SEM_LEVEL_RANK[PLATFORMS[a.platformId]?.semaforoNivel] || 0;
+      const sb = SEM_LEVEL_RANK[PLATFORMS[b.platformId]?.semaforoNivel] || 0;
+      return sb - sa || bMax - aMax;
+    }
+    return evalFit(b).score - evalFit(a).score || bMax - aMax;
+  });
+}
+
+function updateRadar(){
+  const withPay = JOBS.filter(j => j.hasPay).length;
+  const platCount = Object.keys(PLATFORMS).length;
+  document.getElementById('radar-line').innerHTML =
+    '<span class="pulse-dot" aria-hidden="true"></span><span><strong>El Radar</strong> · <span class="mono">' + JOBS.length + '</span> roles abiertos · <span class="mono">' + withPay + '</span> con tarifa publicada · <span class="mono">' + platCount + '</span> plataformas con vacantes</span>';
+  const platNumEl = document.getElementById('plat-active-num');
+  if (platNumEl) platNumEl.textContent = String(platCount);
+}
+
+function renderTabs(){
+  const base = getFilteredJobs({ ignoreTab:true });
+  const tabs = [
+    { id:'all', label:'Todas', count:base.length },
+    { id:'entry', label:'Sin experiencia', count:base.filter(j=>j.sinExperiencia).length },
+    ...AREA_TYPES.slice(0, 5).map(a => ({
+      id: a.label,
+      label: a.label,
+      count: base.filter(j => j.type === a.label).length
+    }))
+  ];
+  document.getElementById('tabs-row').innerHTML = tabs.map(t =>
+    '<button type="button" role="tab" aria-selected="' + (state.tab===t.id) + '" class="tab-btn ' + (state.tab===t.id?'active':'') + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + ' <span class="cnt">' + t.count + '</span></button>'
+  ).join('');
+}
+
+function renderActiveFilters(){
+  const pills = [];
+  if (state.query) pills.push({ label:'"' + state.query + '"', clear:()=>{ state.query=''; document.getElementById('search-input').value=''; } });
+  if (state.tab !== 'all') pills.push({ label:'Pestaña: ' + (state.tab==='entry'?'Sin experiencia':state.tab), clear:()=>{ state.tab='all'; } });
+  if (state.quick.sinExp) pills.push({ label:'Sin experiencia', clear:()=>{ state.quick.sinExp=false; } });
+  if (state.quick.solidas) pills.push({ label:'Señales sólidas', clear:()=>{ state.quick.solidas=false; } });
+  if (state.quick.sencilla) pills.push({ label:'Dif. Sencilla', clear:()=>{ state.quick.sencilla=false; } });
+  if (state.quick.matchOnly) pills.push({ label:'Encaja contigo', clear:()=>{ state.quick.matchOnly=false; } });
+  if (state.quick.withPay) pills.push({ label:'Con tarifa', clear:()=>{ state.quick.withPay=false; } });
+  ['types','tiers','semaforos','difficulties','exp'].forEach(k => {
+    state.filters[k].forEach(v => pills.push({ label:v, clear:()=>{ state.filters[k]=state.filters[k].filter(x=>x!==v); } }));
+  });
+  if (state.filters.platform && PLATFORMS[state.filters.platform]) {
+    pills.push({ label:PLATFORMS[state.filters.platform].name, clear:()=>{ state.filters.platform=''; } });
+  }
+
+  const fCount = state.filters.types.length + state.filters.tiers.length + state.filters.semaforos.length + state.filters.difficulties.length + state.filters.exp.length + (state.filters.platform?1:0);
+  const badge = document.getElementById('filter-count-badge');
+  badge.textContent = fCount;
+  badge.style.display = fCount ? 'inline-flex' : 'none';
+
+  document.querySelectorAll('[data-qchip]').forEach(b => b.classList.toggle('active', !!state.quick[b.dataset.qchip]));
+
+  const wrap = document.getElementById('active-filters');
+  if (!pills.length){ wrap.classList.remove('show'); wrap.innerHTML=''; return; }
+  wrap.classList.add('show');
+  wrap.innerHTML = pills.map((p,i) => '<span class="af-pill">' + esc(p.label) + ' <button type="button" data-rmpill="' + i + '" aria-label="Quitar ' + esc(p.label) + '">✕</button></span>').join('')
+    + '<button type="button" id="clear-all-inline" style="color:var(--copper);font-weight:700;font-size:13px;padding:4px 6px">Limpiar todo</button>';
+  wrap.querySelectorAll('[data-rmpill]').forEach(b => b.onclick = () => { pills[+b.dataset.rmpill].clear(); state.page=1; renderFeed(true); });
+  document.getElementById('clear-all-inline').onclick = clearAllFilters;
+}
+
+function clearAllFilters(){
+  state.query=''; document.getElementById('search-input').value='';
+  state.tab='all';
+  state.quick={ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false };
+  state.filters={ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' };
+  state.page=1;
+  renderFeed(true);
+}
+
+const TIER_INFO = {
+  Fija:'Tarifa fija por hora publicada en la convocatoria.',
+  Rango:'Rango por hora publicado según evaluación o especialidad.',
+  Consultar:'La plataforma no publica tarifa previa para este rol; confirma antes de aceptar.'
+};
+
+function renderJobCard(job, idx, qInfo){
+  const plat = PLATFORMS[job.platformId] || { id:job.platformId, name:job.platform, mono:'IA', accent:'#16425B', semaforo:'Datos insuficientes', semaforoNivel:'datos_insuficientes' };
+  const fit = evalFit(job);
+  const saved = !!state.mesa[job.id];
+  const compared = state.compare.includes(job.id);
+  const badge = cardSingleBadge(job);
+  const payoutHint = job.payouts.length ? job.payouts.slice(0,2).join(' · ') : 'Cobro no publicado';
+
+  return '<article class="job-card stagger" data-card-ficha="' + esc(job.id) + '" data-plat="' + esc(plat.id) + '" style="--plat-accent:' + esc(plat.accent) + ';animation-delay:' + Math.min(idx*35,180) + 'ms">' +
+    '<div class="card-head">' +
+      '<div class="plat-quiet">' +
+        '<div class="monogram" aria-hidden="true">' + esc(plat.mono) + '</div>' +
+        '<div class="plat-line">' +
+          '<button type="button" class="plat-btn" data-open-plat="' + esc(plat.id) + '">' + esc(plat.name) + '</button>' +
+          '<span class="sem-dot ' + semDotClass(plat) + '" role="img" aria-label="Semáforo: ' + esc(plat.semaforo) + '" title="Semáforo: ' + esc(plat.semaforo) + '"></span>' +
+          '<span>' + esc(job.shortDateLabel) + '</span>' +
+          (job.partner ? '<span class="micro-socio" title="Enlace de referido (detalle en ficha)">· Socio</span>' : '') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="pay-block">' +
+        '<button type="button" class="pay-trigger" data-paypop="' + esc(job.id) + '" aria-expanded="false" aria-label="Tarifa ' + esc(fmtPayFull(job, FX_USD)) + ', ' + esc(job.payTier) + '">' +
+          '<span class="pay-num tier-' + esc(job.payTier) + '">' + esc(fmtPayShortUSD(job)) + '</span>' +
+          '<span class="pay-tier-word">' + esc(job.payTier) + ' <span aria-hidden="true">ⓘ</span></span>' +
+          (state.showLocal && job.hasPay ? '<span class="pay-local-approx">≈ ' + esc(fmtPayFull(job, FX_MXN)) + '</span>' : '') +
+        '</button>' +
+        '<div class="pay-pop" id="pop-' + esc(job.id) + '" role="note">' +
+          '<strong>Tarifa ' + esc(job.payTier) + '</strong>' +
+          '<p style="margin-top:4px">' + esc(TIER_INFO[job.payTier]) + '</p>' +
+          (job.payNote ? '<p class="meta-txt" style="font-size:12px;margin-top:4px">' + esc(job.payNote) + '</p>' : '') +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<button type="button" class="job-title" data-open-ficha="' + esc(job.id) + '">' + highlightText(job.title, qInfo.highlightTerms) + '</button>' +
+
+    '<div class="card-meta-line">' + esc(job.type) + ' · Dif. ' + esc(job.difficultyLabel) + ' · ' + esc(job.expLabel) + '</div>' +
+
+    '<div class="card-signal-row">' +
+      '<span class="single-badge ' + badge.cls + '">' + esc(badge.label) + '</span>' +
+      (fit.strongMatch ? '<span class="match-hint" aria-label="Encaja con tu diagnóstico"><span class="match-dot" aria-hidden="true"></span>Encaja contigo</span>' : '') +
+    '</div>' +
+
+    '<div class="card-foot">' +
+      '<span class="payout-hint">' + esc(payoutHint) + '</span>' +
+      '<div class="card-actions">' +
+        '<button type="button" class="card-icon-act ' + (saved?'active':'') + '" data-save="' + esc(job.id) + '" aria-pressed="' + saved + '" aria-label="' + (saved?'Quitar de Mi Mesa':'Guardar en Mi Mesa') + '" title="' + (saved?'En Mi Mesa':'Guardar') + '">' + (saved?'★':'☆') + '</button>' +
+        '<button type="button" class="card-icon-act ' + (compared?'active':'') + '" data-cmp="' + esc(job.id) + '" aria-pressed="' + compared + '" aria-label="' + (compared?'Quitar de comparación':'Comparar vacante') + '" title="' + (compared?'Comparando':'Comparar') + '">' + (compared?'✓':'⇄') + '</button>' +
+        '<button type="button" class="ficha-link" data-open-ficha="' + esc(job.id) + '">Ver ficha →</button>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderFeed(withSkeleton = false){
+  const listEl = document.getElementById('job-list');
+  const qInfo = expandQuery(state.query);
+  const dym = document.getElementById('did-you-mean');
+  if (qInfo.suggestion && norm(qInfo.suggestion) !== norm(state.query)){
+    dym.classList.add('show');
+    dym.innerHTML = '<span>¿Quisiste decir</span> <button type="button" id="dym-btn">«' + esc(qInfo.suggestion) + '»</button><span>?</span>';
+    document.getElementById('dym-btn').onclick = () => {
+      state.query = qInfo.suggestion;
+      document.getElementById('search-input').value = qInfo.suggestion;
+      state.page = 1;
+      renderFeed(true);
+    };
+  } else {
+    dym.classList.remove('show'); dym.innerHTML = '';
+  }
+
+  document.getElementById('search-clear').classList.toggle('show', !!state.query);
+  renderTabs();
+  renderActiveFilters();
+
+  const filtered = sortJobs(getFilteredJobs());
+  const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+  if (state.page > totalPages) state.page = totalPages;
+  const slice = filtered.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+
+  document.getElementById('results-summary').innerHTML =
+    '<strong>' + filtered.length + '</strong> de ' + JOBS.length + ' vacantes abiertas · <strong>México (MX)</strong> · Pág. <span class="mono">' + state.page + '/' + totalPages + '</span>';
+
+  const paint = () => {
+    if (!slice.length){
+      listEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1">' +
+        '<svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg>' +
+        '<h3>Tino no encontró vacantes con esos filtros</h3>' +
+        '<p class="meta-txt">Prueba limpiar filtros o buscar términos como software, finanzas, voz o español.</p>' +
+        '<button type="button" class="btn primary" id="empty-reset-btn">Limpiar filtros</button>' +
+      '</div>';
+      document.getElementById('empty-reset-btn').onclick = clearAllFilters;
+    } else {
+      listEl.innerHTML = slice.map((j,i) => renderJobCard(j,i,qInfo)).join('');
+    }
+    renderPagination(totalPages);
+  };
+
+  if (withSkeleton && !state.reducedMotion && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    listEl.innerHTML = '<div class="skel-card"></div><div class="skel-card"></div>';
+    setTimeout(paint, 120);
+  } else {
+    paint();
+  }
+  updateFilterDrawerLiveCount();
+}
+
+function renderPagination(totalPages){
+  const nav = document.getElementById('pagination');
+  if (totalPages <= 1){ nav.innerHTML=''; return; }
+  let html = '<button type="button" class="page-btn" data-page="' + (state.page-1) + '" ' + (state.page===1?'disabled':'') + ' aria-label="Anterior">‹</button>';
+  for (let p=1; p<=totalPages; p++){
+    html += '<button type="button" class="page-btn ' + (p===state.page?'active':'') + '" data-page="' + p + '" aria-current="' + (p===state.page?'page':'false') + '">' + p + '</button>';
+  }
+  html += '<button type="button" class="page-btn" data-page="' + (state.page+1) + '" ' + (state.page===totalPages?'disabled':'') + ' aria-label="Siguiente">›</button>';
+  nav.innerHTML = html;
+}
+
+/* ===== 6. FILTER DRAWER ===== */
+function buildFilterDrawer(){
+  const cnt = fn => JOBS.filter(fn).length;
+  const f = state.filters;
+  const grp = (title, key, opts) =>
+    '<div><span class="eyebrow" style="color:var(--muted);margin-bottom:8px">' + title + '</span><div style="display:flex;flex-wrap:wrap;gap:8px">' +
+    opts.map(o => '<button type="button" class="chip ' + (f[key].includes(o.val)?'active':'') + '" data-fkey="' + key + '" data-fval="' + esc(o.val) + '">' + esc(o.label) + ' <span class="mono" style="font-size:12px">(' + o.n + ')</span></button>').join('') +
+    '</div></div>';
+
+  document.getElementById('filter-drawer-body').innerHTML =
+    grp('Área / tipo', 'types', AREA_TYPES.map(a => ({ val:a.label, label:a.label, n:a.count }))) +
+    grp('Tipo de tarifa', 'tiers', [
+      { val:'Fija', label:'Fija', n:cnt(j=>j.payTier==='Fija') },
+      { val:'Rango', label:'Rango', n:cnt(j=>j.payTier==='Rango') },
+      { val:'Consultar', label:'No publicada', n:cnt(j=>j.payTier==='Consultar') }
+    ]) +
+    grp('Semáforo', 'semaforos', SEM_VERDICTS.map(v => ({ val:v, label:v, n:cnt(j=>PLATFORMS[j.platformId]?.semaforo===v) }))) +
+    grp('Dificultad', 'difficulties', [
+      { val:'sencilla', label:'Sencilla', n:cnt(j=>j.difficulty==='sencilla') },
+      { val:'media', label:'Media', n:cnt(j=>j.difficulty==='media') },
+      { val:'alta', label:'Alta', n:cnt(j=>j.difficulty==='alta') }
+    ]) +
+    grp('Experiencia', 'exp', [
+      { val:'entry', label:'Sin experiencia', n:cnt(j=>j.sinExperiencia) },
+      { val:'spec', label:'Con experiencia / área', n:cnt(j=>!j.sinExperiencia) }
+    ]) +
+    '<div class="field"><label for="f-plat-select">Plataforma</label><select id="f-plat-select"><option value="">Todas (' + JOBS.length + ')</option>' +
+    Object.values(PLATFORMS).map(p => '<option value="' + esc(p.id) + '" ' + (f.platform===p.id?'selected':'') + '>' + esc(p.name) + ' (' + cnt(j=>j.platformId===p.id) + ')</option>').join('') +
+    '</select></div>';
+
+  document.querySelectorAll('#filter-drawer-body [data-fkey]').forEach(b => {
+    b.onclick = () => {
+      const k = b.dataset.fkey, v = b.dataset.fval;
+      state.filters[k] = state.filters[k].includes(v) ? state.filters[k].filter(x=>x!==v) : [...state.filters[k], v];
+      b.classList.toggle('active'); state.page = 1; renderFeed();
+    };
+  });
+  document.getElementById('f-plat-select').onchange = e => { state.filters.platform = e.target.value; state.page = 1; renderFeed(); };
+  updateFilterDrawerLiveCount();
+}
+
+function updateFilterDrawerLiveCount(){
+  const btn = document.getElementById('filter-apply-btn');
+  if (btn) btn.textContent = 'Ver ' + getFilteredJobs().length + ' vacantes';
+}
+
+/* ===== 7. FICHA SLIDE-OVER & HANDOFF ===== */
+function openFicha(jobId){
+  const job = JOBS.find(j => j.id === jobId);
+  if (!job) return;
+  state.activeFicha = jobId;
+  const plat = PLATFORMS[job.platformId] || { id:job.platformId, name:job.platform, mono:'IA', accent:'#16425B', semaforo:'Datos insuficientes', semaforoNivel:'datos_insuficientes', process:'', checklist:[], warnings:[], url:job.platformUrl };
+  const fit = evalFit(job);
+  const saved = !!state.mesa[job.id];
+  const compared = state.compare.includes(job.id);
+  const similar = JOBS.filter(x => x.id !== job.id && (x.type === job.type || x.platformId === job.platformId)).slice(0,3);
+
+  document.getElementById('ficha-plat-top').textContent = plat.name + ' · Verificada el ' + job.lastVerified;
+  document.getElementById('ficha-title').textContent = job.title;
+
+  document.getElementById('ficha-body').innerHTML =
+    '<div class="panel" data-plat="' + esc(plat.id) + '" style="--plat-accent:' + esc(plat.accent) + ';background:var(--canvas);box-shadow:none;border-top:3px solid var(--plat-accent,var(--ink))">' +
+      '<span class="eyebrow">Tarifa y cobro</span>' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:6px">' +
+        '<div>' +
+          '<div class="ficha-pay-big">' + esc(fmtPayFull(job, FX_USD)) + '</div>' +
+          '<div class="mono meta-txt" style="margin-top:4px">' + esc(job.hasPay ? ('≈ ' + fmtPayFull(job, FX_MXN) + ' · ' + job.pay) : 'La plataforma no publica tarifa previa para este rol.') + '</div>' +
+        '</div>' +
+        '<span class="badge ' + (job.hasPay?(job.payTier==='Fija'?'sem-verificado':'sem-revision'):'badge-neutral') + '">' + esc(job.payTier) + '</span>' +
+      '</div>' +
+      '<div class="grid-2" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--border);gap:10px;font-size:14px">' +
+        '<div><strong>Métodos de cobro:</strong> ' + esc(job.payoutMethod) + '</div>' +
+        '<div><strong>Frecuencia:</strong> ' + esc(job.payoutFreq) + '</div>' +
+        '<div><strong>Área:</strong> ' + esc(job.type) + '</div>' +
+        '<div><strong>Dificultad:</strong> ' + esc(job.difficultyLabel) + '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
+      '<button type="button" class="badge ' + semBadgeClass(plat) + '" data-open-plat="' + esc(plat.id) + '">● ' + esc(plat.semaforo) + ' · Ver expediente</button>' +
+      '<span class="badge badge-neutral">' + esc(job.location) + '</span>' +
+      '<span class="badge badge-neutral">' + esc(job.expLabel) + '</span>' +
+      (job.partner ? '<span class="badge badge-partner">Enlace de socio (sin costo para ti)</span>' : '') +
+    '</div>' +
+
+    '<div class="fit-box">' +
+      '<span class="eyebrow">¿Por qué encajas? (Tu diagnóstico: MX · ' + esc(DIFF_LABELS[state.diag.difficulty]) + ')</span>' +
+      '<div class="fit-grid">' +
+        fit.items.map(it => {
+          const ic = it.status==='ok' ? '✓' : it.status==='warn' ? '○' : '✕';
+          const cl = it.status==='ok' ? 'fit-ok' : it.status==='warn' ? 'fit-warn' : 'fit-no';
+          return '<div class="fit-item"><strong class="' + cl + '" aria-hidden="true">' + ic + '</strong><span><strong>' + it.key + ':</strong> ' + esc(it.text) + '</span></div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel" style="border-left:3px solid var(--ochre);box-shadow:none">' +
+      '<span class="eyebrow" style="color:var(--pay-est-fg)">Notas y condiciones verificadas</span>' +
+      '<ul style="margin:8px 0 0 18px;padding:0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px">' +
+        '<li><strong>Pago por hora trabajada:</strong> ' + esc(job.payNote || 'Las horas no están garantizadas.') + '</li>' +
+        (job.hoursPerWeek ? '<li><strong>Horas referenciales:</strong> ' + esc(job.hoursPerWeek) + '</li>' : '') +
+        (plat.warnings && plat.warnings.length ? plat.warnings.slice(0,2).map(w => '<li>' + esc(w) + '</li>').join('') : '') +
+      '</ul>' +
+    '</div>' +
+
+    '<div>' +
+      '<span class="eyebrow">Descripción del rol</span>' +
+      '<p style="margin-top:6px">' + esc(job.summary) + '</p>' +
+      '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">' +
+        '<a class="btn sm" href="' + esc(job.detailUrl) + '">Ver página completa del rol →</a>' +
+        '<a class="btn sm" href="' + esc(job.platformUrl) + '">Ver ficha de ' + esc(plat.name) + ' →</a>' +
+      '</div>' +
+    '</div>' +
+
+    '<div>' +
+      '<span class="eyebrow" style="margin-bottom:10px">Vacantes relacionadas</span>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">' +
+        similar.map(s => '<button type="button" class="btn sm" style="justify-content:space-between;width:100%" data-open-ficha="' + esc(s.id) + '"><span style="text-align:left">' + esc(s.title) + '</span><span class="mono">' + esc(fmtPayShortUSD(s)) + '</span></button>').join('') +
+      '</div>' +
+    '</div>';
+
+  document.getElementById('ficha-foot').innerHTML =
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+      '<button type="button" class="btn sm" data-save="' + esc(job.id) + '">' + (saved?'★ En Mi Mesa':'☆ Guardar') + '</button>' +
+      '<button type="button" class="btn sm" data-cmp="' + esc(job.id) + '">' + (compared?'✓ Comparando':'⇄ Comparar') + '</button>' +
+      '<button type="button" class="btn sm" data-share="' + esc(job.id) + '">↗ Compartir</button>' +
+    '</div>' +
+    '<button type="button" class="btn primary" id="ficha-apply-btn">Postularme en ' + esc(plat.name) + ' →</button>';
+
+  document.getElementById('ficha-apply-btn').onclick = () => openHandoff(job.id);
+  openOverlay('ficha-overlay');
+}
+
+function openHandoff(jobId){
+  const job = JOBS.find(j => j.id === jobId);
+  if (!job) return;
+  const plat = PLATFORMS[job.platformId] || { name:job.platform, process:'' };
+  document.getElementById('handoff-title').textContent = 'Postulación en ' + plat.name;
+  const body = document.getElementById('handoff-body');
+  const foot = document.getElementById('handoff-foot');
+
+  body.innerHTML =
+    '<p><strong>' + esc(job.title) + '</strong></p>' +
+    '<p class="meta-txt">Verifica estos puntos antes de abrir el sitio de ' + esc(plat.name) + ':</p>' +
+    '<div class="flag-list" style="margin-top:0">' +
+      '<label class="flag-item"><input type="checkbox" checked> No tengo VPN, proxy ni Private Relay activos.</label>' +
+      '<label class="flag-item"><input type="checkbox" checked> ' + esc(job.payNote || 'Pago por hora trabajada; horas no garantizadas.') + '</label>' +
+      '<label class="flag-item"><input type="checkbox"> Revisé cobro (' + esc(job.payoutMethod) + ') y enfoque (' + esc(plat.process || job.type) + ').</label>' +
+    '</div>' +
+    (job.partner ? '<p class="meta-txt"><strong>Enlace de socio:</strong> si te aceptan por este enlace, la plataforma puede pagarnos una comisión sin cambiar tu tarifa.</p>' : '');
+
+  foot.innerHTML =
+    '<button type="button" class="btn sm" data-close="handoff-overlay">Cancelar</button>' +
+    '<a class="btn primary" id="handoff-go-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener noreferrer">Abrir portal de ' + esc(plat.name) + ' ↗</a>';
+
+  document.getElementById('handoff-go-btn').addEventListener('click', () => {
+    body.innerHTML =
+      '<div style="display:flex;align-items:center;gap:14px">' +
+        '<svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg>' +
+        '<div><h3>¿Marcar como Postulado en Mi Mesa?</h3><p class="meta-txt" style="margin-top:4px">Se guarda localmente en este navegador (localStorage).</p></div>' +
+      '</div>';
+    foot.innerHTML =
+      '<button type="button" class="btn sm" data-close="handoff-overlay">Ahora no</button>' +
+      '<button type="button" class="btn primary" id="handoff-mark-btn">Sí, marcar Postulado</button>';
+    document.getElementById('handoff-mark-btn').onclick = () => {
+      const prev = state.mesa[job.id] || {};
+      state.mesa[job.id] = { status:'Postulado', updated:todayLabel(), notes:prev.notes||'' };
+      persistMesa(); closeOverlay('handoff-overlay'); renderFeed();
+      if (state.activeFicha === job.id) openFicha(job.id);
+      showToast('Marcada como «Postulado» en Mi Mesa.');
+    };
+  });
+  openOverlay('handoff-overlay');
+}
+
+const todayLabel = () => new Date().toLocaleDateString('es-MX', { day:'2-digit', month:'short', year:'numeric' });
+
+/* ===== 8. MI MESA TRACKER ===== */
+const MESA_STATES = ['Guardada','Postulado','En evaluación','Oferta','Descartada'];
+function updateMesaBadges(){
+  const n = Object.keys(state.mesa).length;
+  document.getElementById('mesa-count-top').textContent = n;
+  document.getElementById('mesa-count-bot').textContent = n;
+}
+function toggleSaveJob(jobId){
+  if (state.mesa[jobId]){ delete state.mesa[jobId]; showToast('Quitada de Mi Mesa.'); }
+  else { state.mesa[jobId] = { status:'Guardada', updated:todayLabel(), notes:'' }; showToast('Guardada en Mi Mesa.'); }
+  persistMesa(); renderFeed();
+  if (document.getElementById('ficha-overlay').classList.contains('open') && state.activeFicha === jobId) openFicha(jobId);
+  if (document.getElementById('mesa-overlay').classList.contains('open')) renderMesa();
+}
+
+function renderMesa(){
+  const entries = Object.entries(state.mesa).filter(([id]) => JOBS.some(j => j.id === id));
+  const body = document.getElementById('mesa-body');
+  const note = '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px"><strong>Modo local:</strong> guardado solo en este navegador (<code>localStorage</code>), sin cuentas obligatorias.</p></div>';
+  if (!entries.length){
+    body.innerHTML = note + '<div class="empty-state"><svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg><h3>Tu Mesa está vacía</h3><p class="meta-txt">Guarda cualquiera de las ' + JOBS.length + ' vacantes abiertas para dar seguimiento.</p><button type="button" class="btn primary" data-close="mesa-overlay">Explorar vacantes</button></div>';
+    return;
+  }
+  const pipe = ['Guardada','Postulado','En evaluación','Oferta'];
+  body.innerHTML = note + entries.map(([id, rec]) => {
+    const job = JOBS.find(j => j.id === id), plat = PLATFORMS[job.platformId] || { id:job.platformId, name:job.platform, accent:'#16425B' };
+    const stepIdx = pipe.indexOf(rec.status), disc = rec.status === 'Descartada';
+    return '<div class="panel" data-plat="' + esc(plat.id) + '" style="--plat-accent:' + esc(plat.accent) + ';box-shadow:none;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--plat-accent,var(--ink))">' +
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">' +
+        '<div><button type="button" style="font-weight:700;font-size:15px;text-align:left" data-open-ficha="' + esc(job.id) + '">' + esc(job.title) + '</button>' +
+        '<div class="meta-txt" style="font-size:13px">' + esc(plat.name) + ' · <span class="mono">' + esc(fmtPayShortUSD(job)) + '</span>' + (rec.updated ? ' · ' + esc(rec.updated) : '') + '</div></div>' +
+        '<button type="button" style="color:var(--danger);font-weight:700;font-size:13px;padding:4px" data-mesa-rm="' + esc(id) + '">Quitar</button>' +
+      '</div>' +
+      '<div class="stepper">' + pipe.map((st,i) => '<div class="step-node ' + (disc?'discard':(i<=stepIdx?'done':'')) + '">' + st + '</div>').join('') + '</div>' +
+      '<div class="grid-2" style="gap:10px">' +
+        '<div class="field"><label for="ms-' + esc(id) + '">Estado</label><select id="ms-' + esc(id) + '" data-mesa-status="' + esc(id) + '">' +
+          MESA_STATES.map(st => '<option value="' + st + '" ' + (rec.status===st?'selected':'') + '>' + st + '</option>').join('') +
+        '</select></div>' +
+        '<div class="field"><label for="mn-' + esc(id) + '">Notas</label><textarea id="mn-' + esc(id) + '" rows="2" data-mesa-note="' + esc(id) + '" placeholder="Notas privadas…">' + esc(rec.notes||'') + '</textarea></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  body.querySelectorAll('[data-mesa-status]').forEach(s => s.onchange = () => {
+    state.mesa[s.dataset.mesaStatus].status = s.value;
+    state.mesa[s.dataset.mesaStatus].updated = todayLabel();
+    persistMesa(); renderMesa(); showToast('Estado: «' + s.value + '».');
+  });
+  body.querySelectorAll('[data-mesa-note]').forEach(t => t.oninput = () => { state.mesa[t.dataset.mesaNote].notes = t.value; persistMesa(); });
+  body.querySelectorAll('[data-mesa-rm]').forEach(b => b.onclick = () => toggleSaveJob(b.dataset.mesaRm));
+}
+
+/* ===== 9. COMPARAR MAX 3 ===== */
+function toggleCompare(jobId){
+  if (state.compare.includes(jobId)) state.compare = state.compare.filter(id => id !== jobId);
+  else {
+    if (state.compare.length >= 3){ showToast('Máximo 3 vacantes para comparar.'); return; }
+    state.compare.push(jobId);
+  }
+  updateCompareTray(); renderFeed();
+  if (document.getElementById('ficha-overlay').classList.contains('open') && state.activeFicha === jobId) openFicha(jobId);
+}
+function updateCompareTray(){
+  const tray = document.getElementById('compare-tray'), chips = document.getElementById('compare-chips');
+  if (!state.compare.length){ tray.classList.remove('show'); chips.innerHTML = ''; return; }
+  tray.classList.add('show');
+  chips.innerHTML = state.compare.map(id => {
+    const j = JOBS.find(x => x.id === id);
+    return '<span class="c-chip">' + esc(j.title.slice(0,22)) + '… <button type="button" data-rm-cmp="' + esc(id) + '" aria-label="Quitar de comparación">✕</button></span>';
+  }).join('');
+  document.getElementById('open-compare-btn').textContent = 'Comparar (' + state.compare.length + '/3)';
+  chips.querySelectorAll('[data-rm-cmp]').forEach(b => b.onclick = () => toggleCompare(b.dataset.rmCmp));
+}
+function openCompareModal(){
+  if (state.compare.length < 2){ showToast('Selecciona al menos 2 vacantes para comparar.'); return; }
+  const jobs = state.compare.map(id => JOBS.find(j => j.id === id)).filter(Boolean);
+  const paidNums = jobs.filter(j => j.hasPay).map(j => j.payMax);
+  const bestPay = paidNums.length ? Math.max(...paidNums) : -1;
+  const bestSem = Math.max(...jobs.map(j => SEM_LEVEL_RANK[PLATFORMS[j.platformId]?.semaforoNivel] || 0));
+  const easiestDiff = Math.min(...jobs.map(j => DIFF_RANK[j.difficulty] || 2));
+  const cell = (c, best) => '<td class="' + (best?'best-cell':'') + '">' + c + (best?' ★':'') + '</td>';
+
+  document.getElementById('compare-body').innerHTML =
+    '<p class="meta-txt">★ Destaca la opción más favorable por fila. Desliza horizontalmente en móvil.</p>' +
+    '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Criterio</th>' +
+    jobs.map(j => {
+      const p = PLATFORMS[j.platformId] || { name:j.platform };
+      return '<th><button type="button" class="plat-btn" data-open-ficha="' + esc(j.id) + '">' + esc(j.title) + '</button><div class="meta-txt" style="font-size:12px">' + esc(p.name) + '</div></th>';
+    }).join('') +
+    '</tr></thead><tbody>' +
+    '<tr><td>Tarifa</td>' + jobs.map(j => cell('<span class="mono">' + esc(fmtPayFull(j, activeCurr())) + '</span><br><span style="font-size:12px">' + esc(j.payTier) + '</span>', j.hasPay && j.payMax === bestPay)).join('') + '</tr>' +
+    '<tr><td>Semáforo</td>' + jobs.map(j => { const p = PLATFORMS[j.platformId] || { semaforo:'Datos insuficientes', semaforoNivel:'datos_insuficientes' }; return cell('<span class="badge ' + semBadgeClass(p) + '">' + esc(p.semaforo) + '</span>', (SEM_LEVEL_RANK[p.semaforoNivel]||0) === bestSem); }).join('') + '</tr>' +
+    '<tr><td>Área</td>' + jobs.map(j => cell(esc(j.type), false)).join('') + '</tr>' +
+    '<tr><td>Dificultad</td>' + jobs.map(j => cell(esc(j.difficultyLabel), (DIFF_RANK[j.difficulty]||2) === easiestDiff)).join('') + '</tr>' +
+    '<tr><td>Experiencia</td>' + jobs.map(j => cell(esc(j.expLabel), j.sinExperiencia)).join('') + '</tr>' +
+    '<tr><td>Cobro</td>' + jobs.map(j => cell(esc(j.payoutMethod), j.payoutMethod !== 'No publicado')).join('') + '</tr>' +
+    '<tr><td>Enlaces</td>' + jobs.map(j => cell('<a href="' + esc(j.detailUrl) + '">Ficha →</a> · <a href="' + esc(j.applyUrl) + '" target="_blank" rel="noopener noreferrer">Postular ↗</a>', false)).join('') + '</tr>' +
+    '</tbody></table></div>';
+  openOverlay('compare-overlay');
+}
+
+/* ===== 10. EXPEDIENTE DE PLATAFORMA & SEMÁFORO ===== */
+function openPlatformDrawer(platId){
+  const p = PLATFORMS[platId];
+  if (!p) return;
+  const pJobs = JOBS.filter(j => j.platformId === platId);
+  document.getElementById('platform-title').textContent = p.name;
+
+  document.getElementById('platform-body').innerHTML =
+    '<div data-plat="' + esc(p.id) + '" style="display:flex;align-items:center;gap:14px">' +
+      '<div class="monogram" style="--plat-accent:' + esc(p.accent) + ';width:48px;height:48px;font-size:16px">' + esc(p.mono) + '</div>' +
+      '<div>' +
+        '<span class="badge ' + semBadgeClass(p) + '">● ' + esc(p.semaforo) + '</span>' +
+        '<div class="meta-txt" style="margin-top:4px">' + esc(p.scoreText) + '</div>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel" style="box-shadow:none">' +
+      '<span class="eyebrow" style="margin-bottom:10px">Auditoría en trabajaia.com</span>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;font-size:14px">' +
+        p.checklist.map(c => {
+          const ic = c.status==='ok' ? '<span class="fit-ok">✓</span>' : '<span class="fit-warn">▲</span>';
+          return '<div style="display:flex;gap:8px"><strong>' + ic + '</strong><span>' + esc(c.label) + '</span></div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="grid-2" style="gap:12px">' +
+      '<div class="panel" style="box-shadow:none;background:var(--canvas)">' +
+        '<span class="eyebrow" style="color:var(--muted)">Cobro publicado</span>' +
+        '<p style="margin-top:6px;font-size:14px">' + esc(p.payMethod) + ' (' + esc(p.payFrequency) + ')</p>' +
+      '</div>' +
+      '<div class="panel" style="box-shadow:none;background:var(--canvas)">' +
+        '<span class="eyebrow" style="color:var(--muted)">Enfoque</span>' +
+        '<p style="margin-top:6px;font-size:14px">' + esc(p.process) + '</p>' +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel" style="box-shadow:none">' +
+      '<p style="font-size:14px"><strong>Notas:</strong> ' + esc(p.notes || p.payRange) + '</p>' +
+      '<p style="margin-top:10px"><a class="btn sm" href="' + esc(p.url) + '">Ver ficha completa de ' + esc(p.name) + ' →</a></p>' +
+    '</div>' +
+
+    '<div>' +
+      '<span class="eyebrow" style="margin-bottom:10px">Vacantes abiertas (' + pJobs.length + ')</span>' +
+      '<div style="display:flex;flex-direction:column;gap:8px">' +
+        pJobs.map(j => '<button type="button" class="btn sm" style="justify-content:space-between;width:100%" data-open-ficha="' + esc(j.id) + '"><span style="text-align:left">' + esc(j.title) + '</span><span class="mono">' + esc(fmtPayShortUSD(j)) + '</span></button>').join('') +
+      '</div>' +
+    '</div>';
+  openOverlay('platform-overlay');
+}
+
+function renderPlatformCards(){
+  document.getElementById('platforms-grid').innerHTML = Object.values(PLATFORMS).map(p => {
+    const pJobs = JOBS.filter(j => j.platformId === p.id);
+    const paid = pJobs.filter(j => j.hasPay);
+    const rangeTxt = paid.length ? '$' + Math.min(...paid.map(j=>j.payMin)) + '–$' + Math.max(...paid.map(j=>j.payMax)) + ' USD/h' : p.payRange;
+    return '<article class="plat-card" data-plat="' + esc(p.id) + '" style="--plat-accent:' + esc(p.accent) + '">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+        '<div style="display:flex;align-items:center;gap:10px">' +
+          '<div class="monogram" style="--plat-accent:' + esc(p.accent) + '">' + esc(p.mono) + '</div>' +
+          '<strong style="font-size:16px">' + esc(p.name) + '</strong>' +
+        '</div>' +
+        '<span class="sem-dot ' + semDotClass(p) + '" role="img" aria-label="Semáforo: ' + esc(p.semaforo) + '" title="Semáforo: ' + esc(p.semaforo) + '"></span>' +
+      '</div>' +
+      '<p class="meta-txt">' + esc(p.rails.slice(0,2).join(' · ')) + ' · <span class="mono">' + pJobs.length + '</span> abierta' + (pJobs.length===1?'':'s') + '</p>' +
+      '<p style="font-size:13px;color:var(--muted)">Tarifa: <span class="mono">' + esc(rangeTxt) + '</span> · ' + esc(p.semaforo) + '</p>' +
+      '<button type="button" class="btn sm" style="margin-top:auto" data-open-plat="' + esc(p.id) + '">Ver expediente →</button>' +
+    '</article>';
+  }).join('');
+}
+
+/* ===== 11. ÍNDICE DE TARIFAS, CALCULADORA & SEMILLERO ===== */
+const median = arr => { const s = [...arr].sort((a,b)=>a-b), m = Math.floor(s.length/2); return s.length%2 ? s[m] : (s[m-1]+s[m])/2; };
+
+function populateDynamicSelects(){
+  const idxPlat = document.getElementById('idx-plat');
+  idxPlat.innerHTML = '<option value="ALL">Todas las plataformas</option>' +
+    Object.values(PLATFORMS).map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + p.roleCount + ')</option>').join('');
+
+  const diagAreaGroup = document.getElementById('diag-area-group');
+  diagAreaGroup.innerHTML = '<button type="button" class="seg-btn ' + (state.diag.area==='ALL'?'active':'') + '" data-val="ALL">Cualquier área</button>' +
+    AREA_TYPES.slice(0, 5).map(a => '<button type="button" class="seg-btn ' + (state.diag.area===a.label?'active':'') + '" data-val="' + esc(a.label) + '">' + esc(a.label) + '</button>').join('');
+
+  const calcCurr = document.getElementById('calc-curr');
+  const rMap = RATES_INFO.rates || { MXN: MXN_RATE };
+  const supported = ['MXN','COP','ARS','CLP','PEN','BRL'].filter(c => rMap[c]);
+  calcCurr.innerHTML = (supported.length ? supported : ['MXN']).map(code => {
+    const val = Number(rMap[code] || MXN_RATE);
+    return '<option value="' + code + '">' + code + ' (~' + val.toLocaleString('es-MX', { maximumFractionDigits: 2 }) + ')</option>';
+  }).join('');
+}
+
+function renderIndiceTarifas(){
+  const pVal = document.getElementById('idx-plat').value;
+  const dVal = document.getElementById('idx-diff').value;
+  const curr = activeCurr();
+  document.getElementById('idx-curr-label').textContent = '· ' + curr.code + '/h' + (state.showLocal ? ' (aprox.)' : '');
+
+  const poolAll = JOBS.filter(j => (pVal === 'ALL' || j.platformId === pVal) && (dVal === 'ALL' || j.difficulty === dVal));
+  const pool = poolAll.filter(j => j.hasPay);
+  const unpubCount = poolAll.length - pool.length;
+  const globalMax = Math.max(50, ...(pool.length ? pool.map(j => j.payMax) : [50]));
+
+  document.getElementById('idx-method-note').innerHTML =
+    'Metodología: calculado desde <code>data/roles.json</code> sobre <code>n=' + pool.length + '</code> vacantes con tarifa por hora publicada' +
+    (unpubCount ? ' (' + unpubCount + ' sin tarifa numérica excluida del cálculo)' : '') +
+    '. <a href="/indice-ia/">Explorar Índice de Pagas completo →</a>';
+
+  const paintBars = (id, groups) => {
+    const el = document.getElementById(id);
+    if (!pool.length){ el.innerHTML = '<p class="meta-txt">Sin vacantes con tarifa numérica para esta selección.</p>'; return; }
+    el.innerHTML = groups.map(g => {
+      const items = pool.filter(g.fn);
+      if (!items.length) return '<div class="bar-row"><div class="bar-top"><span>' + esc(g.label) + ' <span class="mono meta-txt">(n=0)</span></span><span class="meta-txt">Sin muestra</span></div></div>';
+      const min = Math.min(...items.map(j => j.payMin)), max = Math.max(...items.map(j => j.payMax));
+      const med = median(items.map(j => (j.payMin + j.payMax)/2));
+      return '<div class="bar-row">' +
+        '<div class="bar-top">' +
+          '<span><strong>' + esc(g.label) + '</strong> <span class="mono meta-txt">(n=' + items.length + ')</span></span>' +
+          '<span class="mono" style="font-size:13px">Mediana <strong>' + fmtMoney(med, curr) + '</strong> · ' + fmtMoney(min, curr) + '–' + fmtMoney(max, curr) + '</span>' +
+        '</div>' +
+        '<div class="bar-track" aria-hidden="true">' +
+          '<div class="bar-range" style="left:' + (min/globalMax)*100 + '%;width:' + Math.max(4,((max-min)/globalMax)*100) + '%"></div>' +
+          '<div class="bar-median" style="left:' + (med/globalMax)*100 + '%"></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  };
+
+  paintBars('idx-spec-bars', AREA_TYPES.map(a => ({ label: a.label, fn: j => j.type === a.label })));
+  paintBars('idx-tier-bars', [
+    { label:'Sencilla', fn:j=>j.difficulty==='sencilla' },
+    { label:'Media', fn:j=>j.difficulty==='media' },
+    { label:'Alta', fn:j=>j.difficulty==='alta' }
+  ]);
+}
+
+function updateCalc(){
+  const rate = Math.max(0, parseFloat(document.getElementById('calc-rate').value) || 0);
+  const hrs = Math.max(0, parseFloat(document.getElementById('calc-hours').value) || 0);
+  const feePct = parseFloat(document.getElementById('calc-rail').value) || 0;
+  const code = document.getElementById('calc-curr').value || 'MXN';
+  const fxRate = Number((RATES_INFO.rates || {})[code] || MXN_RATE);
+  const sym = code === 'PEN' ? 'S/' : '$';
+  const gross = rate * hrs * 4, fee = gross * feePct, netUsd = gross - fee;
+  document.getElementById('c-gross').textContent = '$' + Math.round(gross).toLocaleString('es-MX') + ' USD';
+  document.getElementById('c-fee').textContent = '-$' + Math.round(fee).toLocaleString('es-MX') + ' USD';
+  document.getElementById('c-net-usd').textContent = '$' + Math.round(netUsd).toLocaleString('es-MX') + ' USD';
+  document.getElementById('c-net-loc').textContent = sym + Math.round(netUsd * fxRate).toLocaleString('es-MX') + ' ' + code;
+}
+
+function renderTrial(){
+  const box = document.getElementById('trial-container');
+  box.innerHTML = TRIAL_EXERCISES.map((ex, idx) =>
+    '<div style="' + (idx?'margin-top:18px;padding-top:18px;border-top:1px dashed var(--border)':'') + '">' +
+      '<p><strong>' + esc(ex.q) + '</strong></p>' +
+      '<div class="trial-opts">' + ex.opts.map((opt, oi) => '<button type="button" class="trial-opt" data-ex="' + idx + '" data-oi="' + oi + '">' + esc(opt) + '</button>').join('') + '</div>' +
+      '<div class="tino-feedback" id="tfb-' + idx + '"><svg class="tino-icon" aria-hidden="true"><use href="#tino-svg"/></svg><div id="tfb-txt-' + idx + '"></div></div>' +
+    '</div>'
+  ).join('');
+
+  box.querySelectorAll('.trial-opt').forEach(btn => {
+    btn.onclick = () => {
+      const idx = +btn.dataset.ex, oi = +btn.dataset.oi, ex = TRIAL_EXERCISES[idx];
+      const sib = box.querySelectorAll('[data-ex="' + idx + '"]');
+      sib.forEach(s => s.classList.remove('correct','wrong'));
+      const ok = oi === ex.correct;
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      if (!ok) sib[ex.correct].classList.add('correct');
+      state.trialDone[idx] = ok;
+      document.getElementById('tfb-' + idx).classList.add('show');
+      document.getElementById('tfb-txt-' + idx).innerHTML = '<strong>' + (ok?'Criterio afinado: ':'Revisa la clave: ') + '</strong>' + esc(ex.fb);
+      document.getElementById('trial-score').textContent = Object.keys(state.trialDone).length + ' / 3 (' + Object.values(state.trialDone).filter(Boolean).length + ' aciertos)';
+    };
+  });
+}
+
+/* ===== 12. CENTRO DE CONFIANZA ===== */
+function openTrustModal(initialTab = 'semaforo'){
+  const tabs = [
+    { id:'semaforo', label:'Semáforo' },
+    { id:'estafas', label:'Estafas' },
+    { id:'verificacion', label:'Verificación' },
+    { id:'accesibilidad', label:'Accesibilidad' }
+  ];
+  const body = document.getElementById('trust-body');
+  const paint = active => {
+    let html = '';
+    if (active === 'semaforo'){
+      html = '<h3>Metodología de Semáforo (trabajaia.com)</h3><p class="meta-txt">Evaluamos transparencia de pagos, elegibilidad en Latinoamérica y reglas verificadas de identidad/VPN por plataforma.</p>' +
+        '<div style="display:flex;flex-direction:column;gap:10px">' +
+        Object.values(PLATFORMS).map(p => '<div class="panel" style="box-shadow:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>' + esc(p.name) + '</strong><span class="badge ' + semBadgeClass(p) + '">● ' + esc(p.semaforo) + '</span></div><p class="meta-txt" style="margin-top:6px">' + esc(p.scoreText) + ' · Cobro: ' + esc(p.payMethod) + '</p></div>').join('') +
+        '</div>';
+    } else if (active === 'estafas'){
+      html = '<div class="panel" style="background:var(--danger-bg);border-color:var(--danger);box-shadow:none"><strong style="color:var(--danger)">TrabajaIA nunca cobra ni pide dinero por WhatsApp.</strong><p style="font-size:14px;margin-top:6px">No vendemos cuentas ni pedimos depósitos para desbloquear pagos.</p></div>' +
+        '<ul style="margin:6px 0 0 18px;padding:0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px"><li><strong>Tareas prepagadas:</strong> te piden depósito después de pequeños pagos de anzuelo.</li><li><strong>Renta de identidad:</strong> riesgo fiscal y bloqueo permanente.</li></ul>';
+    } else if (active === 'verificacion'){
+      html = '<h3>Cómo verificamos cada vacante</h3><p class="meta-txt">Cada vacante y plataforma se revisa contra su publicación original antes de aparecer en el catálogo.</p>' +
+        '<p style="font-size:14px">Si notas un cambio de tarifa o una vacante cerrada, escríbenos a <a href="mailto:contacto@trabajaia.com">contacto@trabajaia.com</a> o consulta nuestra guía editorial:</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="/como-verificamos/">Cómo verificamos →</a><a class="btn sm" href="/es-legitima/">Auditoría ¿Es legítima? →</a></div>';
+    } else {
+      html = '<h3>Accesibilidad</h3><ul style="margin:6px 0 0 18px;padding:0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px"><li>Contraste verificado en tema claro y oscuro.</li><li>Teclado completo y cierre de diálogos con <code>Escape</code>.</li><li>Botones ≥44px y soporte de movimiento reducido.</li></ul>';
+    }
+    body.innerHTML = '<div class="rail">' + tabs.map(t => '<button type="button" class="tab-btn ' + (active===t.id?'active':'') + '" data-ttab="' + t.id + '">' + t.label + '</button>').join('') + '</div><div style="display:flex;flex-direction:column;gap:12px">' + html + '</div>';
+    body.querySelectorAll('[data-ttab]').forEach(b => b.onclick = () => paint(b.dataset.ttab));
+  };
+  paint(initialTab);
+  openOverlay('trust-overlay');
+}
+
+/* ===== 13. OVERLAYS, FOCUS, ESCAPE & TOASTS ===== */
+const openStack = [];
+function openOverlay(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!openStack.includes(id)){ state.lastFocus = document.activeElement; openStack.push(id); }
+  el.classList.add('open'); document.body.style.overflow = 'hidden';
+  const f = el.querySelector('button,[href],input,select,textarea');
+  if (f) f.focus();
+}
+function closeOverlay(id){
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('open');
+  const i = openStack.indexOf(id); if (i > -1) openStack.splice(i, 1);
+  if (!openStack.length){ document.body.style.overflow = ''; state.lastFocus?.focus?.(); }
+}
+function showToast(msg){
+  const wrap = document.getElementById('toast-wrap'), t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg; wrap.appendChild(t);
+  setTimeout(() => { t.style.opacity='0'; setTimeout(()=>t.remove(), 200); }, 2700);
+}
+
+/* ===== 14. UI SYNC ===== */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const dark = state.theme === 'dark';
+  document.getElementById('theme-btn').textContent = dark ? '☀' : '◐';
+}
+function applyMotion(){
+  document.documentElement.classList.toggle('reduced-motion', state.reducedMotion);
+  const b = document.getElementById('motion-btn');
+  if (b){ b.setAttribute('aria-pressed', String(state.reducedMotion)); }
+}
+function applyCurrencyUI(){
+  document.getElementById('currency-btn').textContent = state.showLocal ? '+MXN' : 'USD';
+  document.getElementById('fx-note').textContent = state.showLocal
+    ? 'Mostrando USD + aprox. MXN (1 USD ≈ ' + MXN_RATE + ' MXN)'
+    : 'Tarifas publicadas en USD · Activa moneda local arriba';
+}
+function updateDiagUI(){
+  const expNames = { entry:'Sin experiencia', spec:'Con experiencia' };
+  const areaTxt = state.diag.area === 'ALL' ? 'Cualquier área' : state.diag.area;
+  document.getElementById('diag-summary').textContent = 'MX · ' + (DIFF_LABELS[state.diag.difficulty] || state.diag.difficulty) + ' · ' + areaTxt + ' · ' + expNames[state.diag.exp];
+  document.querySelectorAll('[data-diag]').forEach(g => {
+    const k = g.dataset.diag;
+    g.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === state.diag[k]));
+  });
+}
+
+const stickyBar = document.querySelector('.search-sticky');
+const heroEl = document.querySelector('.hero');
+window.addEventListener('scroll', () => {
+  if (!heroEl || !stickyBar) return;
+  stickyBar.classList.toggle('is-compact', window.scrollY > heroEl.offsetHeight + 40);
+}, { passive:true });
+
+/* ===== 15. GLOBAL EVENTS & HEADER MENU ===== */
+const menuToggle = document.getElementById('menu-toggle');
+const menuPanel = document.getElementById('menu-panel');
+function setMenuOpen(next){
+  menuPanel.classList.toggle('open', next);
+  menuToggle.setAttribute('aria-expanded', String(next));
+}
+menuToggle.onclick = e => { e.stopPropagation(); setMenuOpen(!menuPanel.classList.contains('open')); };
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#menu-panel') && !e.target.closest('#menu-toggle') && menuPanel.classList.contains('open')){
+    setMenuOpen(false);
+  }
+  if (!e.target.closest('.pay-block')){
+    document.querySelectorAll('.pay-pop.open').forEach(p => p.classList.remove('open'));
+    document.querySelectorAll('[data-paypop]').forEach(b => b.setAttribute('aria-expanded','false'));
+  }
+
+  const payPop = e.target.closest('[data-paypop]');
+  if (payPop){
+    e.stopPropagation();
+    const pop = document.getElementById('pop-' + payPop.dataset.paypop);
+    const open = pop.classList.contains('open');
+    document.querySelectorAll('.pay-pop.open').forEach(p => p.classList.remove('open'));
+    if (!open){ pop.classList.add('open'); payPop.setAttribute('aria-expanded','true'); }
+    return;
+  }
+
+  const platBtn = e.target.closest('[data-open-plat]');
+  if (platBtn){ e.stopPropagation(); openPlatformDrawer(platBtn.dataset.openPlat); return; }
+
+  const saveBtn = e.target.closest('[data-save]');
+  if (saveBtn){ e.stopPropagation(); toggleSaveJob(saveBtn.dataset.save); return; }
+
+  const cmpBtn = e.target.closest('[data-cmp]');
+  if (cmpBtn){ e.stopPropagation(); toggleCompare(cmpBtn.dataset.cmp); return; }
+
+  const shareBtn = e.target.closest('[data-share]');
+  if (shareBtn){
+    e.stopPropagation();
+    const j = JOBS.find(x => x.id === shareBtn.dataset.share);
+    const shareUrl = location.origin + j.detailUrl;
+    if (navigator.clipboard) navigator.clipboard.writeText(j.title + ' — ' + j.platform + ' (' + fmtPayFull(j, FX_USD) + ') · ' + shareUrl).catch(()=>{});
+    showToast('Enlace de vacante copiado.');
+    return;
+  }
+
+  const fichaBtn = e.target.closest('[data-open-ficha]');
+  if (fichaBtn){ e.stopPropagation(); openFicha(fichaBtn.dataset.openFicha); return; }
+
+  const cardSurface = e.target.closest('[data-card-ficha]');
+  if (cardSurface && !e.target.closest('button,a,.pay-pop')){
+    openFicha(cardSurface.dataset.cardFicha);
+    return;
+  }
+
+  const sug = e.target.closest('[data-suggest]');
+  if (sug){
+    state.query = sug.dataset.suggest;
+    document.getElementById('search-input').value = state.query;
+    state.page = 1;
+    renderFeed(true);
+    return;
+  }
+
+  const tabBtn = e.target.closest('#tabs-row [data-tab]');
+  if (tabBtn){ state.tab = tabBtn.dataset.tab; state.page = 1; renderFeed(true); return; }
+
+  const qchip = e.target.closest('[data-qchip]');
+  if (qchip){ state.quick[qchip.dataset.qchip] = !state.quick[qchip.dataset.qchip]; state.page = 1; renderFeed(true); return; }
+
+  const pageBtn = e.target.closest('[data-page]');
+  if (pageBtn && !pageBtn.disabled){
+    state.page = +pageBtn.dataset.page;
+    renderFeed(true);
+    document.getElementById('vacantes').scrollIntoView({ behavior:'smooth' });
+    return;
+  }
+
+  const openTr = e.target.closest('[data-open]');
+  if (openTr){
+    if (openTr.dataset.open === 'mesa'){ renderMesa(); openOverlay('mesa-overlay'); }
+    if (openTr.dataset.open === 'trust'){ openTrustModal(openTr.dataset.tab || 'semaforo'); }
+    return;
+  }
+
+  const closeBtn = e.target.closest('[data-close]');
+  if (closeBtn){ closeOverlay(closeBtn.dataset.close); return; }
+
+  if (e.target.classList.contains('overlay') && e.target.classList.contains('open')) closeOverlay(e.target.id);
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (menuPanel.classList.contains('open')) setMenuOpen(false);
+    if (openStack.length) closeOverlay(openStack[openStack.length - 1]);
+    document.querySelectorAll('.pay-pop.open').forEach(p => p.classList.remove('open'));
+  }
+});
+
+const searchInput = document.getElementById('search-input');
+let searchTimer;
+searchInput.addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { state.query = searchInput.value; state.page = 1; renderFeed(); }, 110);
+});
+document.getElementById('search-clear').onclick = () => { searchInput.value=''; state.query=''; state.page=1; renderFeed(); searchInput.focus(); };
+document.getElementById('sort-select').onchange = e => { state.sort = e.target.value; state.page = 1; renderFeed(true); };
+
+document.getElementById('currency-btn').onclick = () => {
+  state.showLocal = !state.showLocal;
+  persistPrefs(); applyCurrencyUI(); renderFeed(); renderIndiceTarifas();
+  if (document.getElementById('ficha-overlay').classList.contains('open') && state.activeFicha) openFicha(state.activeFicha);
+};
+document.getElementById('theme-btn').onclick = () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(LS_TEMA, state.theme === 'dark' ? 'oscuro' : 'claro'); } catch {}
+  applyTheme();
+};
+document.getElementById('motion-btn').onclick = () => {
+  state.reducedMotion = !state.reducedMotion; persistPrefs(); applyMotion();
+  showToast(state.reducedMotion ? 'Movimiento reducido activado.' : 'Animaciones estándar activadas.');
+};
+
+const openFilters = () => { buildFilterDrawer(); openOverlay('filter-overlay'); };
+document.getElementById('open-filters-btn').onclick = openFilters;
+document.getElementById('bnav-filters').onclick = openFilters;
+document.getElementById('filter-apply-btn').onclick = () => closeOverlay('filter-overlay');
+document.getElementById('filter-clear-all').onclick = () => { clearAllFilters(); buildFilterDrawer(); };
+
+document.getElementById('diag-toggle').onclick = () => {
+  const b = document.getElementById('diag-body');
+  const next = !b.classList.contains('open');
+  b.classList.toggle('open', next);
+  const btn = document.getElementById('diag-toggle');
+  btn.setAttribute('aria-expanded', next);
+  btn.textContent = next ? 'Ocultar' : 'Diagnóstico (3 toques)';
+};
+
+document.getElementById('diag-apply-filter').onclick = () => {
+  state.filters.types = state.diag.area === 'ALL' ? [] : [state.diag.area];
+  state.filters.difficulties = state.diag.difficulty === 'sencilla' ? ['sencilla'] : state.diag.difficulty === 'media' ? ['sencilla','media'] : [];
+  state.filters.exp = state.diag.exp === 'entry' ? ['entry'] : [];
+  state.sort = 'fit'; document.getElementById('sort-select').value = 'fit';
+  state.page = 1;
+  document.getElementById('diag-body').classList.remove('open');
+  document.getElementById('diag-toggle').textContent = 'Diagnóstico (3 toques)';
+  document.getElementById('diag-toggle').setAttribute('aria-expanded','false');
+  renderFeed(true);
+  showToast('Listado ajustado con tu Diagnóstico.');
+};
+
+document.getElementById('open-compare-btn').onclick = openCompareModal;
+document.getElementById('clear-compare-btn').onclick = () => { state.compare = []; updateCompareTray(); renderFeed(); };
+document.getElementById('idx-plat').onchange = renderIndiceTarifas;
+document.getElementById('idx-diff').onchange = renderIndiceTarifas;
+['calc-rate','calc-hours','calc-rail','calc-curr'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+
+document.getElementById('flag-list').addEventListener('change', () => {
+  const pts = Array.from(document.querySelectorAll('#flag-list input:checked')).reduce((s,c) => s + (+c.value), 0);
+  const out = document.getElementById('risk-output');
+  if (pts === 0){ out.className = 'risk-meter badge-neutral'; out.textContent = 'Sin señales marcadas. Verifica siempre dominio oficial y reglas de pago.'; }
+  else if (pts <= 2){ out.className = 'risk-meter sem-revision'; out.textContent = 'Precaución: faltan señales de transparencia. Nunca uses VPN ni rentes cuentas.'; }
+  else { out.className = 'risk-meter sem-avisos'; out.textContent = 'Alto riesgo de estafa: detén el contacto. No transfieras dinero ni envíes documentos.'; }
+});
+
+document.getElementById('newsletter-form').onsubmit = e => {
+  e.preventDefault();
+  document.getElementById('newsletter-status').textContent = 'Próximamente podrás recibir alertas.';
+};
+
+if ('IntersectionObserver' in window && !state.reducedMotion){
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+  }, { threshold:0.08 });
+  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('will-reveal'); io.observe(el); });
+}
+
+/* ===== 16. BOOT ===== */
+populateDynamicSelects();
+document.querySelectorAll('[data-diag] .seg-btn').forEach(btn => {
+  btn.onclick = () => {
+    const k = btn.closest('[data-diag]').dataset.diag;
+    state.diag[k] = btn.dataset.val;
+    persistPrefs(); updateDiagUI(); renderFeed();
+  };
+});
+applyTheme(); applyMotion(); applyCurrencyUI(); updateRadar(); updateDiagUI();
+updateMesaBadges(); renderFeed(); renderIndiceTarifas(); updateCalc();
+renderTrial(); renderPlatformCards();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+"""Tests de la página de inicio V5 ("La Mesa de Criterio" + Tino) generada desde JSON."""
+
+import json
+import re
+from pathlib import Path
+
+import build as B
+
+REPO = Path(__file__).resolve().parent.parent
+DATA = REPO / "data"
+
+
+def _extract_json_script(html_text: str, script_id: str):
+    m = re.search(
+        rf'<script type="application/json" id="{re.escape(script_id)}">(.*?)</script>',
+        html_text,
+        re.DOTALL,
+    )
+    assert m is not None, f"Falta el bloque JSON #{script_id} en index.html"
+    return json.loads(m.group(1).replace(r"\u003c", "<"))
+
+
+def test_home_v5_genera_roles_y_plataformas_dinamicamente(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+
+    roles_data = json.loads((DATA / "roles.json").read_text(encoding="utf-8"))
+    platforms_data = json.loads((DATA / "platforms.json").read_text(encoding="utf-8"))
+    active_ids = {p["id"] for p in platforms_data if p["status"] == "active" and p.get("mexico_eligible") is not False}
+    open_roles = [r for r in roles_data if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids]
+    plat_with_roles = {r["platform_id"] for r in open_roles}
+
+    embedded_roles = _extract_json_script(home, "v5-roles-data")
+    embedded_plats = _extract_json_script(home, "v5-platforms-data")
+    assert len(embedded_roles) == len(open_roles)
+    assert {r["id"] for r in embedded_roles} == {r["id"] for r in open_roles}
+    assert set(embedded_plats.keys()) == plat_with_roles
+    assert f"{len(open_roles)} vacantes abiertas verificadas para México" in home
+    assert f'value="MX">MX ({len(open_roles)})</option>' in home
+
+
+def test_home_v5_cambia_cuando_cambia_roles_json(tmp_path, monkeypatch):
+    real_load = B.load_json
+
+    def load_with_extra_role(path):
+        data = real_load(path)
+        if Path(path).name == "roles.json":
+            extra = dict(data[0])
+            extra["id"] = "qa-synthetic-check-mercor"
+            extra["title"] = "QA Synthetic Check Role"
+            extra["pay"] = "$99/hora"
+            return data + [extra]
+        return data
+
+    monkeypatch.setattr(B, "load_json", load_with_extra_role)
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+
+    expected_count = len([r for r in real_load(DATA / "roles.json") if r["status"] == "open" and r["mexico_eligible"]]) + 1
+    embedded_roles = _extract_json_script(home, "v5-roles-data")
+    assert len(embedded_roles) == expected_count
+    extra_item = next(r for r in embedded_roles if r["id"] == "qa-synthetic-check-mercor")
+    assert extra_item["title"] == "QA Synthetic Check Role"
+    assert extra_item["payMin"] == 99.0
+    assert f"{expected_count} vacantes abiertas verificadas para México" in home
+    assert f'value="MX">MX ({expected_count})</option>' in home
+
+
+def test_home_v5_preserva_seo_jsonld_y_subpaginas(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+
+    assert '<link rel="canonical" href="https://trabajaia.com/">' in home
+    assert '<link rel="alternate" hreflang="es" href="https://trabajaia.com/">' in home
+    assert '<link rel="alternate" hreflang="en" href="https://trabajaia.com/en/">' in home
+    assert '<link rel="alternate" hreflang="x-default" href="https://trabajaia.com/">' in home
+    assert '<meta property="og:title"' in home
+    assert '<meta property="og:description"' in home
+    assert '<meta property="og:image" content="https://trabajaia.com/og-image.jpg">' in home
+    assert '<meta name="twitter:card" content="summary_large_image">' in home
+    assert '"@type": "FAQPage"' in home
+    assert '"@type": "JobPosting"' in home
+
+    for route in ("/empleos/", "/plataformas/", "/academia/", "/en/", "/como-verificamos/", "/calculadora/"):
+        assert f'href="{route}"' in home
+
+
+def test_home_v5_preserva_referidos_y_sin_textos_demo(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+
+    embedded_roles = _extract_json_script(home, "v5-roles-data")
+    apply_urls = [r["applyUrl"] for r in embedded_roles]
+    assert any("work.mercor.com?referralCode=" in u for u in apply_urls)
+    assert any("app.alignerr.com/signin?referral-code=" in u for u in apply_urls)
+    assert any("jobs.micro1.ai/post/" in u and "referralCode=" in u for u in apply_urls)
+    assert any("jobs.anyoneai.com/?via=" in u for u in apply_urls)
+    for r in embedded_roles:
+        assert not B._is_aggregator_url(r["applyUrl"])
+
+    lower_home = home.lower()
+    for forbidden in (
+        "prototipo",
+        "datos de ejemplo",
+        "(demo)",
+        "demo-banner",
+        "plataforma alfa",
+        "núcleo beta",
+        "datos gamma",
+        "red delta",
+        "estudio épsilon",
+        "taller zeta",
+        "sample_jobs",
+        "sample_referrals",
+        "ejemplo.",
+    ):
+        assert forbidden not in lower_home, f"Texto de prototipo inesperado en home: {forbidden}"

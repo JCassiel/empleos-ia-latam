@@ -1205,6 +1205,162 @@ def build_faq_jsonld(faq_pay: str, lang: str = "es") -> str:
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
+V5_PLATFORM_ACCENTS: dict[str, str] = {
+    "mercor": "#16425B",
+    "alignerr": "#B53D20",
+    "micro1": "#2D6A4F",
+    "anyoneai": "#7C4A03",
+    "telus": "#4F3F7A",
+    "outlier": "#A61B29",
+}
+_V5_FALLBACK_ACCENTS: tuple[str, ...] = (
+    "#16425B",
+    "#B53D20",
+    "#2D6A4F",
+    "#7C4A03",
+    "#4F3F7A",
+    "#A61B29",
+)
+
+
+def v5_platform_accent(platform_id: str) -> str:
+    """Devuelve un color de acento editorial estable para cualquier plataforma."""
+    if platform_id in V5_PLATFORM_ACCENTS:
+        return V5_PLATFORM_ACCENTS[platform_id]
+    idx = sum(ord(ch) for ch in platform_id) % len(_V5_FALLBACK_ACCENTS)
+    return _V5_FALLBACK_ACCENTS[idx]
+
+
+def v5_platform_mono(name: str) -> str:
+    """Construye un monograma legible de 2 caracteres para la tarjeta V5."""
+    words = [w for w in re.split(r"[^a-zA-Z0-9]+", name.strip()) if w]
+    if len(words) >= 2:
+        return (words[0][0] + words[1][0]).upper()
+    alnum = re.sub(r"[^a-zA-Z0-9]", "", name).upper()
+    return (alnum[:2] or "IA").ljust(2, "A")
+
+
+def build_home_v5_payload(
+    open_roles: list[dict[str, Any]],
+    platforms_with_roles: list[dict[str, Any]],
+    platform_by_id: dict[str, dict[str, Any]],
+    legit_by_slug: dict[str, dict[str, Any]],
+    rates: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]], dict[str, float]]:
+    """Prepara las estructuras JSON de vacantes, plataformas y tasas para la home V5."""
+    roles_payload: list[dict[str, Any]] = []
+    roles_count_by_plat: dict[str, int] = defaultdict(int)
+    for role in open_roles:
+        pid = role["platform_id"]
+        roles_count_by_plat[pid] += 1
+        platform = platform_by_id.get(pid)
+        pay_str = role.get("pay") or ""
+        pr = parse_pay_range(pay_str)
+        if pr is not None:
+            p_lo, p_hi = pr
+            pay_max = float(p_hi) if p_hi is not None else float(p_lo)
+            pay_min = float(p_lo) if p_lo is not None else pay_max
+            has_pay = True
+        else:
+            pay_min = None
+            pay_max = None
+            has_pay = False
+        pay_has_hasta = bool(pay_str and re.search(r"\bhasta\b", pay_str, re.IGNORECASE))
+        pay_method = (platform or {}).get("pay_method") or ""
+        payouts = [
+            part.strip()
+            for part in re.split(r"[,/]|\bo\b", pay_method)
+            if part.strip() and "no publicado" not in part.strip().casefold()
+        ]
+        roles_payload.append(
+            {
+                "id": role["id"],
+                "title": role["title"],
+                "platform": role["platform"],
+                "platformId": pid,
+                "platformUrl": f"/plataformas/{pid}",
+                "detailUrl": f"/empleos/{role['id']}/",
+                "applyUrl": role_apply_url(role, platform),
+                "partner": bool(role.get("referral_url") or (platform and platform.get("referral_url"))),
+                "pay": pay_str or "No publicada",
+                "payMin": pay_min,
+                "payMax": pay_max,
+                "payHasHasta": pay_has_hasta,
+                "hasPay": has_pay,
+                "payNote": role.get("pay_note") or "",
+                "hoursPerWeek": role.get("hours_per_week") or "",
+                "difficulty": role["difficulty"],
+                "difficultyLabel": DIFFICULTY_LABELS.get(role["difficulty"], role["difficulty"]),
+                "sinExperiencia": bool(role.get("sin_experiencia")),
+                "type": role["type"],
+                "summary": role["summary"],
+                "location": role.get("location") or "Remoto · México",
+                "lastVerified": role.get("last_verified") or role["first_seen"],
+                "firstSeen": role["first_seen"],
+                "payouts": payouts,
+                "payoutMethod": pay_method or "No publicado",
+                "payoutFreq": (platform or {}).get("pay_frequency") or "No publicado",
+            }
+        )
+
+    platforms_payload: dict[str, dict[str, Any]] = {}
+    for p in platforms_with_roles:
+        pid = p["id"]
+        legit = legit_by_slug.get(pid) or {}
+        ver = legit.get("veredicto") or {}
+        score = legit.get("puntuacion") or {}
+        semaforo_label = ver.get("etiqueta") or "Datos insuficientes"
+        if semaforo_label == "Señales sólidas (Provisional)":
+            semaforo_short = "Señales sólidas (Prov.)"
+        else:
+            semaforo_short = semaforo_label
+        val_norm = score.get("valor_normalizado")
+        val_cons = score.get("valor_conservador_sin_normalizar")
+        score_text = (
+            f"{val_norm} / 100 prov. (suelo conservador: {val_cons} / 100)"
+            if val_norm is not None and val_cons is not None
+            else (ver.get("resumen") or "Sin auditoría")
+        )
+        checklist: list[dict[str, str]] = []
+        for s in (legit.get("senales_confianza") or [])[:4]:
+            if s.get("descripcion"):
+                checklist.append({"label": s["descripcion"], "status": "ok"})
+        for s in (legit.get("senales_alerta") or [])[:2]:
+            if s.get("descripcion"):
+                checklist.append({"label": s["descripcion"], "status": "warn"})
+        if not checklist:
+            checklist.append({"label": ver.get("resumen") or "Ver ficha oficial", "status": "warn"})
+
+        pay_method = p.get("pay_method") or "No publicado"
+        rails = [
+            part.strip()
+            for part in re.split(r"[,/]|\bo\b", pay_method)
+            if part.strip()
+        ] or ["No publicado"]
+        platforms_payload[pid] = {
+            "id": pid,
+            "name": p["name"],
+            "mono": v5_platform_mono(p["name"]),
+            "accent": v5_platform_accent(pid),
+            "semaforo": semaforo_short,
+            "semaforoNivel": ver.get("nivel") or "datos_insuficientes",
+            "scoreText": score_text,
+            "rails": rails,
+            "payMethod": pay_method,
+            "payFrequency": p.get("pay_frequency") or "No publicada",
+            "payRange": p.get("pay_range") or "Varía según rol",
+            "process": p.get("focus") or "Proceso directo en plataforma",
+            "notes": p.get("notes") or "",
+            "warnings": p.get("apply_warnings") or [],
+            "url": f"/plataformas/{pid}",
+            "roleCount": roles_count_by_plat.get(pid, 0),
+            "checklist": checklist,
+        }
+
+    rates_map = rates.get("rates") if isinstance(rates.get("rates"), dict) else {}
+    return roles_payload, platforms_payload, {k: float(v) for k, v in rates_map.items()}
+
+
 def role_filter_data(role: dict[str, Any], lang: str = "es") -> dict[str, str]:
     """Campos compartidos por los filtros del catálogo y el recomendador.
 
@@ -6356,57 +6512,85 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             },
         )
 
-    # 1. Página de inicio (index.html).
+    # 1. Página de inicio (index.html) — TrabajaIA V5 ("La Mesa de Criterio").
     featured_roles = sorted(
         open_roles,
         key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
         reverse=True,
     )[:6]
-    featured_roles_html = "\n".join(
-        render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
-        for r in featured_roles
+    platforms_with_roles = [p for p in sorted_platforms if roles_by_platform.get(p["id"])]
+    v5_roles_payload, v5_platforms_payload, v5_rates_map = build_home_v5_payload(
+        open_roles=open_roles,
+        platforms_with_roles=platforms_with_roles,
+        platform_by_id=platform_by_id,
+        legit_by_slug=legit_by_slug,
+        rates=rates,
     )
-
-    home_platforms = sorted_platforms[:6]
-    home_platforms_html = "\n".join(
-        render_platform_card(platform_card_tpl, p, len(roles_by_platform.get(p["id"], [])), roles=roles_by_platform.get(p["id"], []))
-        for p in home_platforms
+    v5_roles_json = json.dumps(v5_roles_payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    v5_platforms_json = json.dumps(v5_platforms_payload, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    v5_rates_json = json.dumps(
+        {"date": rates.get("date", ""), "mxn": v5_rates_map.get("MXN", 19.8831), "rates": v5_rates_map},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("<", r"\u003c")
+    noscript_roles_html = "\n".join(
+        f'          <li><a href="/empleos/{html.escape(r["id"], quote=True)}/"><strong>{html.escape(r["title"])}</strong></a>'
+        f' — {html.escape(r["platform"])} · {html.escape(r.get("pay") or "Paga no publicada")}</li>'
+        for r in open_roles
     )
-
-    # v4 "La Nómina": sin imagen de stock en el héroe (lista de veto).
-    # El héroe es el dato: título + cifras del catálogo.
-    index_content = render_template(
+    job_posting_jsonld_html = "\n  ".join(
+        block
+        for block in (
+            build_job_posting_jsonld(r, platform_by_id.get(r["platform_id"]))
+            for r in featured_roles
+        )
+        if block
+    )
+    faq_jsonld_html = build_faq_jsonld(faq_pay)
+    paid_roles_count = sum(1 for r in v5_roles_payload if r["hasPay"])
+    home_page_title = f"{site['h1']} — {site['site_name']}"
+    pages: dict[str, str] = {}
+    pages["index.html"] = render_template(
         index_tpl,
         {
+            "language": site["language"],
+            "og_locale": "es_MX",
+            "site_name": site["site_name"],
+            "domain": site["domain"],
+            "page_title": home_page_title,
+            "meta_description": site["subtitle"],
+            "canonical_url": f"https://{site['domain']}/",
+            "hreflang_html": hreflang_html("/", "/en/", site["domain"]),
+            "favicon_html": (
+                '<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
+                if FAVICON_FILE.is_file()
+                else ""
+            ),
+            "og_image": "/og-image.jpg",
+            "og_image_width": "1200",
+            "og_image_height": "630",
             "roles_count": str(len(open_roles)),
+            "paid_roles_count": str(paid_roles_count),
+            "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
-            "top_stat_html": top_stat,
             "faq_pay": faq_pay,
-            "hero_title": site["h1"],
-            "hero_subtitle": site["subtitle"],
-            "catalog_json": catalog_json,
-            "featured_roles_html": featured_roles_html,
-            "category_chips_html": build_category_chips(categories),
-            "home_platforms_html": home_platforms_html,
+            "faq_answer_pay": FAQ_ITEMS[1][1].format(faq_pay=faq_pay),
             "monetization_note": MONETIZATION_NOTE,
+            "updated_note": site.get("updated_note") or "",
+            "footer_disclaimer": footer_disclaimer_es,
+            "contact_email": contact_email,
+            "contact_html": contact_html,
+            "noscript_roles_html": noscript_roles_html,
+            "v5_roles_json": v5_roles_json,
+            "v5_platforms_json": v5_platforms_json,
+            "v5_rates_json": v5_rates_json,
+            "job_posting_jsonld_html": job_posting_jsonld_html,
+            "faq_jsonld_html": faq_jsonld_html,
         },
-    )
-    # JSON-LD FAQPage con las mismas 5 preguntas visibles de la home.
-    index_content += "\n" + build_faq_jsonld(faq_pay)
-    pages: dict[str, str] = {}
-    pages["index.html"] = render_page(
-        page_title=f"{site['h1']} — {site['site_name']}",
-        meta_description=site["subtitle"],
-        canonical_path="/",
-        content_html=index_content,
-        active_nav="inicio",
-        hreflang=hreflang_html("/", "/en/", site["domain"]),
-        lang_switch_url="/en/",
     )
 
     # 2. Página de empleos (/empleos/index.html) agrupados por plataforma.
     grouped_sections: list[str] = []
-    platforms_with_roles = [p for p in sorted_platforms if roles_by_platform.get(p["id"])]
     for platform in platforms_with_roles:
         p_roles = sorted(
             roles_by_platform[platform["id"]],
