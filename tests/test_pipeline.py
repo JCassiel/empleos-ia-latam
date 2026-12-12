@@ -8,7 +8,16 @@ from urllib.error import URLError
 
 import pytest
 
-from pipeline.collectors import RawATSJob, collect_ashby, collect_greenhouse, collect_lever
+from pipeline.collectors import (
+    RawATSJob,
+    collect_alignerr_board,
+    collect_anyoneai_board,
+    collect_ashby,
+    collect_greenhouse,
+    collect_lever,
+    collect_micro1_sitemap,
+    collect_terac_board,
+)
 from pipeline.freshness import evaluate_freshness
 from pipeline.fx import FRANKFURTER_API_URL, update_fx
 from pipeline.normalize import canonical_url, dedup_keys, evaluate_and_normalize
@@ -19,6 +28,7 @@ from sync_vacancies import RATES_API_URL
 REPO = Path(__file__).resolve().parent.parent
 DATA = REPO / "data"
 ATS_FIXTURES = Path(__file__).resolve().parent / "fixtures" / "ats"
+BOARD_FIXTURES = Path(__file__).resolve().parent / "fixtures" / "boards"
 
 
 def _base_source(**overrides) -> dict:
@@ -297,3 +307,132 @@ def test_run_pipeline_writes_heartbeat_quarantine_exceptions_isolating_errors(tm
     assert (out_dir / "run_report.md").is_file()
     exc_data = json.loads((out_dir / "exceptions.json").read_text(encoding="utf-8"))
     assert any(e["category"] == "collector_failure" and e["target"] == "broken-source" for e in exc_data["exceptions"])
+
+
+def test_board_adapters_offline_anyoneai_terac_alignerr_micro1():
+    platforms = {p["id"]: p for p in json.loads((DATA / "platforms.json").read_text(encoding="utf-8"))}
+    role_schema = json.loads((DATA / "schemas" / "roles.schema.json").read_text(encoding="utf-8"))
+    sources_by_id = {s["id"]: s for s in load_sources()}
+
+    # 1. AnyoneAI: el rol rechazado en Uruguay no debe bloquear la copia Mexico - Fully Remote.
+    anyone_index = (BOARD_FIXTURES / "anyoneai_sample.html").read_text(encoding="utf-8")
+    anyone_pages = {
+        "https://jobs.anyoneai.com/": anyone_index,
+        "https://jobs.anyoneai.com/jobs/22222222-2222-4222-8222-222222222222": (
+            "<h1>Software Engineering AI Trainer (Mexico)</h1><p>Location: Mexico - Fully Remote. US$45–US$80 per hour.</p>"
+        ),
+    }
+    raw_anyone = collect_anyoneai_board(sources_by_id["anyoneai-board"], fetcher=lambda u: anyone_pages[u])
+    assert len(raw_anyone) == 4
+    pub_a, quar_a, dups_a, _ = evaluate_and_normalize(
+        raw_jobs=raw_anyone,
+        source=sources_by_id["anyoneai-board"],
+        platform=platforms["anyoneai"],
+        existing_roles=[],
+        today="2026-12-12",
+        role_schema=role_schema,
+    )
+    assert len(pub_a) == 1
+    assert pub_a[0]["id"] == "software-engineering-ai-trainer-anyoneai"
+    assert pub_a[0]["pay"] == "$45–$80/hora"
+    assert pub_a[0]["referral_url"] == platforms["anyoneai"]["referral_url"]
+    assert len(quar_a) == 3
+    assert dups_a == []
+
+    # 2. Terac: diferencia paga por hora vs por tarea, descarta cerradas y US-only.
+    terac_index = (BOARD_FIXTURES / "terac_sample.html").read_text(encoding="utf-8")
+    terac_pages = {
+        "https://terac.com/opportunities": terac_index,
+        "https://terac.com/opportunities/terac-ai-hr": "<p>Hourly Remote Earn $70 per hour</p>",
+        "https://terac.com/opportunities/terac-task": "<p>Per task Remote Earn $500 per task</p>",
+    }
+    raw_terac = collect_terac_board(sources_by_id["terac-board"], fetcher=lambda u: terac_pages[u])
+    assert len(raw_terac) == 3  # closed skipped
+    pub_t, quar_t, _, _ = evaluate_and_normalize(
+        raw_jobs=raw_terac,
+        source=sources_by_id["terac-board"],
+        platform=platforms["terac"],
+        existing_roles=[],
+        today="2026-12-12",
+        role_schema=role_schema,
+    )
+    assert len(pub_t) == 2
+    by_id_t = {r["id"]: r for r in pub_t}
+    assert by_id_t["accounting-professionals-evaluate-ai-generated-financial-work-terac"]["pay"] == "$70/hora"
+    task_role = by_id_t["computational-biologists-building-research-tasks-for-ai-training-terac"]
+    assert task_role["pay"] is None
+    assert task_role["pay_note"] == "Earn $500 per task"
+    assert len(quar_t) == 1
+
+    # 3. Alignerr: dedup de tarjetas repetidas + cuarentena US-based en detalle y Dallas en título.
+    alignerr_index = (BOARD_FIXTURES / "alignerr_sample.html").read_text(encoding="utf-8")
+    alignerr_pages = {
+        "https://www.alignerr.com/jobs": alignerr_index,
+        "https://www.alignerr.com/jobs/aaaa1111-1111-4111-8111-111111111111": "<p>Join our global community training AI.</p>",
+        "https://www.alignerr.com/jobs/bbbb1111-1111-4111-8111-111111111111": "<p>This is a remote opportunity for US-based professionals.</p>",
+        "https://www.alignerr.com/jobs/cccc1111-1111-4111-8111-111111111111": "<p>Dallas-based native Spanish speakers.</p>",
+    }
+    raw_align = collect_alignerr_board(sources_by_id["alignerr-board"], fetcher=lambda u: alignerr_pages[u])
+    assert len(raw_align) == 4
+    pub_al, quar_al, dups_al, _ = evaluate_and_normalize(
+        raw_jobs=raw_align,
+        source=sources_by_id["alignerr-board"],
+        platform=platforms["alignerr"],
+        existing_roles=[],
+        today="2026-12-12",
+        role_schema=role_schema,
+    )
+    assert len(pub_al) == 1
+    assert len(dups_al) == 1
+    assert len(quar_al) == 2
+    assert all("region_excluded" in q["reasons"] for q in quar_al)
+
+    # 4. micro1 sitemap: sin ubicación pública en SSR va a quarantine_only.
+    micro_pages = {
+        "https://jobs.micro1.ai/sitemap.xml": (BOARD_FIXTURES / "micro1_sitemap_sample.xml").read_text(encoding="utf-8"),
+        "https://jobs.micro1.ai/post/m1111111-1111-4111-8111-111111111111": (BOARD_FIXTURES / "micro1_post_sample.html").read_text(encoding="utf-8"),
+    }
+    raw_micro = collect_micro1_sitemap(sources_by_id["micro1-sitemap"], fetcher=lambda u: micro_pages[u])
+    assert len(raw_micro) == 1
+    pub_m, quar_m, _, _ = evaluate_and_normalize(
+        raw_jobs=raw_micro,
+        source=sources_by_id["micro1-sitemap"],
+        platform=platforms["micro1"],
+        existing_roles=[],
+        today="2026-12-12",
+        role_schema=role_schema,
+    )
+    assert pub_m == []
+    assert "referral_not_verified" in quar_m[0]["reasons"]
+    assert "not_remote" in quar_m[0]["reasons"]
+
+
+def test_quarantine_when_platform_mexico_eligibility_unverified():
+    platforms = {p["id"]: p for p in json.loads((DATA / "platforms.json").read_text(encoding="utf-8"))}
+    role_schema = json.loads((DATA / "schemas" / "roles.schema.json").read_text(encoding="utf-8"))
+    job = RawATSJob(
+        source_id="begun-test",
+        platform_id="begun",
+        company="Begun",
+        ats="ashby",
+        external_id="b-1",
+        title="AI Finance Trainer",
+        location="Remote Worldwide",
+        is_remote=True,
+        url="https://app.begun.com/roles/finance-ai-trainer",
+        department="AI Training",
+        updated_at="2026-12-12",
+        description_text="Finance AI evaluation",
+        compensation_text="$80/hr",
+    )
+    src = _base_source(id="begun-test", platform_id="begun", ats="ashby", mode="publish")
+    pub, quar, _, _ = evaluate_and_normalize(
+        raw_jobs=[job],
+        source=src,
+        platform=platforms["begun"],
+        existing_roles=[],
+        today="2026-12-12",
+        role_schema=role_schema,
+    )
+    assert pub == []
+    assert "platform_mexico_unverified" in quar[0]["reasons"]

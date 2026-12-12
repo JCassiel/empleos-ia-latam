@@ -132,3 +132,28 @@ def test_workflow_daily_pipeline_has_conditional_secrets_and_no_literals():
     # Nunca debe contener tokens ni claves reales embebidas.
     for forbidden in ("cfut_", "cfat_", "ghp_", "github_pat_"):
         assert forbidden not in text
+
+
+def test_pareto_seo_pages_generated_in_build_and_sitemap(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    entries = parse_sitemap_entries(out / "sitemap.xml")
+
+    for rel_path, canon_path in (
+        ("plataformas/mercor/es-legitima/index.html", "/plataformas/mercor/es-legitima/"),
+        ("plataformas/terac/es-legitima/index.html", "/plataformas/terac/es-legitima/"),
+        ("estafas/index.html", "/estafas/"),
+        ("publicar-vacante/index.html", "/publicar-vacante/"),
+    ):
+        page_file = out / rel_path
+        assert page_file.is_file(), f"Falta página Pareto {rel_path}"
+        html_text = page_file.read_text(encoding="utf-8")
+        assert f'<link rel="canonical" href="https://trabajaia.com{canon_path}">' in html_text
+        assert f"https://trabajaia.com{canon_path}" in entries
+
+    estafas_html = (out / "estafas" / "index.html").read_text(encoding="utf-8")
+    assert "mercor.com" in estafas_html
+    assert "terac.com" in estafas_html
+    pub_html = (out / "publicar-vacante" / "index.html").read_text(encoding="utf-8")
+    assert "Greenhouse" in pub_html
+    assert "fuentes ATS configuradas" in pub_html
