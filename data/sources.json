@@ -521,5 +521,253 @@
       ]
     },
     "notes": "Tablero Greenhouse de Prolific; deshabilitado hasta verificar permiso de referidos."
+  },
+  {
+    "id": "anyoneai-board",
+    "platform_id": "anyoneai",
+    "company": "AnyoneAI",
+    "ats": "anyoneai_board",
+    "board_token": "anyoneai",
+    "board_url": "https://jobs.anyoneai.com/",
+    "max_items": 50,
+    "enabled": true,
+    "mode": "publish",
+    "referral_allowed": true,
+    "referral_evidence": "AnyoneAI referral verified in data/platforms.json (https://jobs.anyoneai.com/?via=jesus-cassiel)",
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "méxico",
+        "latam",
+        "latin america",
+        "worldwide",
+        "global",
+        "fully remote"
+      ],
+      "exclude_patterns": [
+        "argentina",
+        "brazil",
+        "chile",
+        "colombia",
+        "ecuador",
+        "peru",
+        "perú",
+        "poland",
+        "estonia",
+        "united kingdom",
+        "uk",
+        "united states",
+        "usa",
+        "us only",
+        "canada",
+        "india",
+        "spain",
+        "germany",
+        "france",
+        "australia",
+        "japan",
+        "korea"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "ai training",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "data specialist",
+        "quant finance expert",
+        "biology expert",
+        "chemistry expert",
+        "computer science phd"
+      ],
+      "exclude_keywords": [
+        "anyone ai internal team",
+        "human data manager",
+        "academic program lead",
+        "collections",
+        "career mentor",
+        "platform engineer",
+        "instructor",
+        "designer",
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "legal",
+        "intern"
+      ]
+    },
+    "notes": "Tablero público jobs.anyoneai.com (sin login). Filtra explícitamente roles Mexico - Fully Remote o Fully Remote globales de entrenamiento de IA excluyendo otros países y equipo interno."
+  },
+  {
+    "id": "terac-board",
+    "platform_id": "terac",
+    "company": "Terac",
+    "ats": "terac_board",
+    "board_token": "terac",
+    "board_url": "https://terac.com/opportunities",
+    "max_items": 25,
+    "enabled": true,
+    "mode": "publish",
+    "referral_allowed": true,
+    "referral_evidence": "Terac referral verified in data/platforms.json (https://terac.com/refer/24a8f6c7)",
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "remote",
+        "worldwide",
+        "global",
+        "mexico",
+        "latam"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "u.s.",
+        "us small business",
+        "united states",
+        "uk only",
+        "canada only",
+        "europe only",
+        "san francisco",
+        "new york",
+        "london",
+        "sydney"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "evaluate ai",
+        "evaluating ai",
+        "ai training",
+        "ai trainer",
+        "ai evaluation",
+        "data labeling for ai",
+        "rlhf",
+        "rubric"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "intern",
+        "homeowners",
+        "survey",
+        "interview",
+        "phone",
+        "hiring managers"
+      ]
+    },
+    "notes": "Tablero público terac.com/opportunities (robots.txt permite / y /opportunities). Verifica fichas individuales para paga por hora vs por tarea y restricciones de región."
+  },
+  {
+    "id": "alignerr-board",
+    "platform_id": "alignerr",
+    "company": "Alignerr",
+    "ats": "alignerr_board",
+    "board_token": "alignerr",
+    "board_url": "https://www.alignerr.com/jobs",
+    "max_items": 15,
+    "enabled": true,
+    "mode": "publish",
+    "referral_allowed": true,
+    "referral_evidence": "Alignerr referral verified in data/platforms.json (https://app.alignerr.com/signin?referral-code=...)",
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "remote",
+        "worldwide",
+        "global",
+        "mexico",
+        "latam"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "us-based",
+        "united states",
+        "dallas",
+        "chicago",
+        "new york",
+        "miami",
+        "houston",
+        "san francisco",
+        "london",
+        "russian"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai",
+        "trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "spanish"
+      ],
+      "exclude_keywords": [
+        "director",
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "finance",
+        "legal",
+        "intern"
+      ]
+    },
+    "notes": "Tablero público www.alignerr.com/jobs (robots.txt permite /jobs). Inspecciona detalle por título único para descartar roles US-based o por ciudad de EE. UU."
+  },
+  {
+    "id": "micro1-sitemap",
+    "platform_id": "micro1",
+    "company": "micro1",
+    "ats": "micro1_sitemap",
+    "board_token": "micro1",
+    "board_url": "https://jobs.micro1.ai/sitemap.xml",
+    "max_items": 10,
+    "enabled": true,
+    "mode": "quarantine_only",
+    "referral_allowed": true,
+    "referral_evidence": "micro1 referral verified in data/platforms.json (https://refer.micro1.ai/referral/jobs?referralCode=...); SSR /post/<uuid> pages omit remote/region eligibility so kept in quarantine_only",
+    "region_filter": {
+      "require_remote": true,
+      "include_patterns": [
+        "mexico",
+        "latam",
+        "worldwide",
+        "global",
+        "remote"
+      ],
+      "exclude_patterns": [
+        "us only",
+        "united states only"
+      ]
+    },
+    "role_filter": {
+      "include_keywords": [
+        "ai trainer",
+        "evaluator",
+        "annotator",
+        "linguist",
+        "rlhf",
+        "rubric",
+        "spanish"
+      ],
+      "exclude_keywords": [
+        "sales",
+        "marketing",
+        "recruiter",
+        "account executive",
+        "consultant"
+      ]
+    },
+    "notes": "Sitemap público de micro1 (robots.txt permite crawling). Permanece en quarantine_only porque las páginas SSR /post/<uuid> no exponen elegibilidad México/LATAM ni tarifa sin JS."
   }
 ]

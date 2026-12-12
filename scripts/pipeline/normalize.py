@@ -97,19 +97,38 @@ def _is_valid_role_url(url: str) -> bool:
     return True
 
 
+DESC_EXCLUDE_PHRASES = (
+    "us only",
+    "u s only",
+    "us based",
+    "for us based",
+    "united states only",
+    "must reside in the united states",
+    "must be located in the us",
+    "open only to us",
+)
+
+
+def _has_phrase(haystack_norm: str, phrase_norm: str) -> bool:
+    return f" {phrase_norm} " in f" {haystack_norm} "
+
+
 def _check_region(job: RawATSJob, region_filter: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     loc_low = norm_name(job.location)
     title_low = norm_name(job.title)
+    desc_low = norm_name(job.description_text[:2500])
     combined = f"{loc_low} {title_low}"
     require_remote = bool(region_filter.get("require_remote", True))
     if require_remote and not job.is_remote:
         reasons.append("not_remote")
     excludes = [norm_name(p) for p in region_filter.get("exclude_patterns", []) if norm_name(p)]
     includes = [norm_name(p) for p in region_filter.get("include_patterns", []) if norm_name(p)]
-    if any(pat in loc_low for pat in excludes):
+    if any(_has_phrase(combined, pat) for pat in excludes) or any(
+        _has_phrase(desc_low, phrase) for phrase in DESC_EXCLUDE_PHRASES
+    ):
         reasons.append("region_excluded")
-    if includes and not any(pat in combined for pat in includes):
+    if includes and not any(_has_phrase(combined, pat) for pat in includes):
         reasons.append("region_not_mexico_latam")
     return reasons
 
@@ -117,10 +136,11 @@ def _check_region(job: RawATSJob, region_filter: dict[str, Any]) -> list[str]:
 def _check_role_fit(job: RawATSJob, role_filter: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     title_low = norm_name(job.title)
+    dept_low = norm_name(job.department)
     body_low = norm_name(f"{job.title} {job.department}")
     excludes = [norm_name(k) for k in role_filter.get("exclude_keywords", []) if norm_name(k)]
     includes = [norm_name(k) for k in role_filter.get("include_keywords", []) if norm_name(k)]
-    if any(k in title_low for k in excludes):
+    if any(_has_phrase(title_low, k) or _has_phrase(dept_low, k) for k in excludes):
         reasons.append("corporate_or_excluded_role")
     if includes and not any(k in body_low for k in includes):
         reasons.append("not_ai_training_role")
@@ -190,13 +210,20 @@ def evaluate_and_normalize(
 
     for job in raw_jobs:
         reasons: list[str] = []
+        if not (job.title or "").strip() or len(job.title.strip()) < 4:
+            reasons.append("insufficient_data")
+        if platform.get("mexico_eligible") is not True:
+            reasons.append("platform_mexico_unverified")
         if not _is_valid_role_url(job.url):
             reasons.append("invalid_url")
         reasons.extend(_check_region(job, region_filter))
         reasons.extend(_check_role_fit(job, role_filter))
 
         difficulty = derive_difficulty({"title": job.title, "note": job.description_text[:400]})
-        pay_str, pay_note, min_hr = parse_pay(job.compensation_text)
+        comp_raw = (job.compensation_text or "").strip()
+        pay_str, pay_note, min_hr = parse_pay(comp_raw)
+        if pay_str is None and comp_raw and pay_note in (None, "No publicada."):
+            pay_note = comp_raw
         floor = PAY_FLOOR_EASY_HOURLY if difficulty == "sencilla" else PAY_FLOOR_HOURLY
         if min_hr is not None and min_hr < floor:
             reasons.append("pay_below_floor")
@@ -230,6 +257,11 @@ def evaluate_and_normalize(
             )
             continue
 
+        summary_text = (
+            f"{job.title} en {platform['name']}: remoto para México y LATAM."
+            if len(job.title) > 55
+            else f"{job.title} en {platform['name']}: rol remoto de entrenamiento de IA, elegible desde México."
+        )
         candidate: dict[str, Any] = {
             "closed_on": None,
             "closed_reason": None,
@@ -248,7 +280,7 @@ def evaluate_and_normalize(
             "published": job.updated_at,
             "source": f"ATS {job.ats} ({source['id']}) {today}",
             "status": "open",
-            "summary": f"{job.title} en {platform['name']}: rol remoto de entrenamiento de IA, elegible desde México.",
+            "summary": summary_text,
             "title": job.title,
             "type": _derive_role_type(job.title, job.description_text[:400]),
             "url": clean_url_keep_https(job.url),
@@ -265,9 +297,6 @@ def evaluate_and_normalize(
 
         if reasons:
             quarantined.append(_quarantine_entry(job, reasons, candidate))
-            seen_ids.add(rid)
-            seen_urls.add(curl)
-            seen_triples.add(triple)
             continue
 
         seen_ids.add(rid)

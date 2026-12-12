@@ -37,12 +37,25 @@
         "enum": [
           "greenhouse",
           "lever",
-          "ashby"
+          "ashby",
+          "anyoneai_board",
+          "terac_board",
+          "alignerr_board",
+          "micro1_sitemap"
         ]
       },
       "board_token": {
         "type": "string",
         "minLength": 1
+      },
+      "board_url": {
+        "type": "string",
+        "pattern": "^https://[^\\s]+$"
+      },
+      "max_items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 250
       },
       "enabled": {
         "type": "boolean"

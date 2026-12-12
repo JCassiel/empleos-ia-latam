@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-12T20:51:08Z",
+  "generated_at_utc": "2026-12-12T22:40:39Z",
   "run_date": "2026-12-12",
-  "count": 111,
+  "count": 379,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -388,6 +388,24 @@
       "source_id": "mercor-ashby",
       "platform_id": "mercor",
       "ats": "ashby",
+      "external_id": "e106399e-d85e-4af2-9bc8-6a0e144f318f",
+      "title": "Software Engineer, Enterprise Applied AI",
+      "location": "San Francisco",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/e106399e-d85e-4af2-9bc8-6a0e144f318f",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineer-enterprise-applied-ai-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
       "external_id": "50a58426-2e97-43a5-99b1-d0d9cdc88100",
       "title": "Enterprise AI Associate",
       "location": "San Francisco",
@@ -455,6 +473,24 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "sr-machine-learning-engineer-anonymization-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "88e8c31f-8197-4948-8d8c-ff3ceee367ce",
+      "title": "Enterprise AI Lead",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/88e8c31f-8197-4948-8d8c-ff3ceee367ce",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "enterprise-ai-lead-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -610,6 +646,7 @@
       "is_remote": false,
       "url": "https://jobs.ashbyhq.com/mercor/a9235479-37c4-42c6-8eff-7d94bb00c755",
       "reasons": [
+        "corporate_or_excluded_role",
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
@@ -735,6 +772,7 @@
       "is_remote": false,
       "url": "https://jobs.ashbyhq.com/mercor/3980cf73-8af5-4bf7-a192-19d9aeb7e8bb",
       "reasons": [
+        "corporate_or_excluded_role",
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
@@ -759,6 +797,24 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "product-manager-environments-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "f6035e89-f820-482c-9500-efb70226b134",
+      "title": "Software Engineer, Agents",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/f6035e89-f820-482c-9500-efb70226b134",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineer-agents-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -818,6 +874,21 @@
       "source_id": "mercor-ashby",
       "platform_id": "mercor",
       "ats": "ashby",
+      "external_id": "77f0d653-2d0f-4115-9c5b-4faa27f702a9",
+      "title": "Strategic Project Lead",
+      "location": "Mexico | Mexico City",
+      "is_remote": true,
+      "url": "https://jobs.ashbyhq.com/mercor/77f0d653-2d0f-4115-9c5b-4faa27f702a9",
+      "reasons": [
+        "not_ai_training_role",
+        "referral_not_verified"
+      ],
+      "candidate_id": "strategic-project-lead-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
       "external_id": "415d2ee3-44b9-40e5-ab4b-04340faa3872",
       "title": "Software Engineer - Data Infrastructure",
       "location": "San Francisco",
@@ -831,6 +902,21 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "software-engineer-data-infrastructure-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "0187618d-90f6-43fc-95a8-2e63c8c4e79a",
+      "title": "Strategic Project Associate",
+      "location": "Mexico | Mexico City",
+      "is_remote": true,
+      "url": "https://jobs.ashbyhq.com/mercor/0187618d-90f6-43fc-95a8-2e63c8c4e79a",
+      "reasons": [
+        "not_ai_training_role",
+        "referral_not_verified"
+      ],
+      "candidate_id": "strategic-project-associate-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -1006,6 +1092,7 @@
       "is_remote": false,
       "url": "https://jobs.ashbyhq.com/mercor/323c2a6f-6242-4624-9fab-52f92407dda3",
       "reasons": [
+        "corporate_or_excluded_role",
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
@@ -1058,6 +1145,7 @@
       "is_remote": false,
       "url": "https://jobs.ashbyhq.com/mercor/3da4619d-0b3b-4849-8930-1a2efa410187",
       "reasons": [
+        "corporate_or_excluded_role",
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
@@ -1106,12 +1194,32 @@
       "source_id": "mercor-ashby",
       "platform_id": "mercor",
       "ats": "ashby",
+      "external_id": "9dd7eeb0-01d6-4888-a999-dc8527333a05",
+      "title": "Technical Recruiter",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/9dd7eeb0-01d6-4888-a999-dc8527333a05",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "technical-recruiter-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
       "external_id": "58d4f15f-1351-49b9-a771-c2d3b9bf70b5",
       "title": "ProcOps Specialist",
       "location": "Mercor HQ, 181 Fremont Street",
       "is_remote": false,
       "url": "https://jobs.ashbyhq.com/mercor/58d4f15f-1351-49b9-a771-c2d3b9bf70b5",
       "reasons": [
+        "corporate_or_excluded_role",
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
@@ -1129,6 +1237,7 @@
       "is_remote": false,
       "url": "https://jobs.ashbyhq.com/mercor/e1f7a5ed-248c-45ea-aa2d-838f3db8ce27",
       "reasons": [
+        "corporate_or_excluded_role",
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
@@ -1501,6 +1610,115 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "ai-data-systems-tech-lead-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "ea913b66-0995-49d9-a8a9-2d4b9538a776",
+      "title": "Sr. Machine Learning Engineer, Anonymization",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/ea913b66-0995-49d9-a8a9-2d4b9538a776",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "sr-machine-learning-engineer-anonymization-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "094e2827-9fb1-49dd-a8a6-e0d4554d4293",
+      "title": "Engineering Manager, Applied AI",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/094e2827-9fb1-49dd-a8a6-e0d4554d4293",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "engineering-manager-applied-ai-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "e4dcca45-05ac-4a3a-beee-9c89384ad085",
+      "title": "Engineering Manager, Fraud & Compliance",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/e4dcca45-05ac-4a3a-beee-9c89384ad085",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "engineering-manager-fraud-compliance-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "5b32468f-6f91-40ba-9398-eacb6416a882",
+      "title": "Enterprise AI Associate",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/5b32468f-6f91-40ba-9398-eacb6416a882",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "enterprise-ai-associate-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "09c778f8-604c-4bf6-8b17-82c4d2415502",
+      "title": "Strategic Project Lead",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/09c778f8-604c-4bf6-8b17-82c4d2415502",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "strategic-project-lead-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "a9e61c01-b8d3-454f-b0fc-1f5fa0f6ddce",
+      "title": "Early Career & University Recruiter",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/a9e61c01-b8d3-454f-b0fc-1f5fa0f6ddce",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "early-career-university-recruiter-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -1964,6 +2182,3917 @@
         "referral_not_verified"
       ],
       "candidate_id": "technology-opportunities-at-invisible-meridial"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2e0b9357-c2d1-46fd-9c33-6fb8948c3be7",
+      "title": "Marketing Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/2e0b9357-c2d1-46fd-9c33-6fb8948c3be7",
+      "reasons": [
+        "corporate_or_excluded_role"
+      ],
+      "candidate_id": "marketing-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "496dd00b-15fb-4150-9856-cdb60feb07c6",
+      "title": "Multilingual Audio Evaluator",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/496dd00b-15fb-4150-9856-cdb60feb07c6",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "multilingual-audio-evaluator-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "db5f39fe-8b84-4e54-b5a3-169b36a72679",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Brazil",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/db5f39fe-8b84-4e54-b5a3-169b36a72679",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "4ddd4bb6-936a-492d-a554-2f566cec0c69",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Ecuador - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/4ddd4bb6-936a-492d-a554-2f566cec0c69",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "fa2b74fd-0ac8-436d-adeb-ebb8a66097ae",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Poland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/fa2b74fd-0ac8-436d-adeb-ebb8a66097ae",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3453f3f2-e41f-4897-955b-49b5431aa685",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Estonia",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/3453f3f2-e41f-4897-955b-49b5431aa685",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b5e49eca-8abc-4e3d-9591-58d2b7c73002",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/b5e49eca-8abc-4e3d-9591-58d2b7c73002",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "8b071532-36fd-49b6-9ad0-7cbb7f55a0a9",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/8b071532-36fd-49b6-9ad0-7cbb7f55a0a9",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "388e4b23-0702-4aa9-945d-41c1133ba01c",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Mexico - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/388e4b23-0702-4aa9-945d-41c1133ba01c",
+      "reasons": [
+        "pay_below_floor"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0ca06c51-f8c6-44f0-bd99-7a601b88709c",
+      "title": "Quality Evaluator – Fluent English",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/0ca06c51-f8c6-44f0-bd99-7a601b88709c",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "quality-evaluator-fluent-english-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "f90e4b5c-1682-4ddf-bb00-c8a11738a393",
+      "title": "AI Agent Evaluator",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/f90e4b5c-1682-4ddf-bb00-c8a11738a393",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "ai-agent-evaluator-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "f3867e43-24b3-4207-9d64-a656ccfebcf9",
+      "title": "AI Coding Evaluator",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/f3867e43-24b3-4207-9d64-a656ccfebcf9",
+      "reasons": [
+        "pay_below_floor",
+        "region_excluded"
+      ],
+      "candidate_id": "ai-coding-evaluator-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b57e7bc3-0f4e-4051-a977-95f96da3af71",
+      "title": "Legal Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/b57e7bc3-0f4e-4051-a977-95f96da3af71",
+      "reasons": [
+        "corporate_or_excluded_role"
+      ],
+      "candidate_id": "legal-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "f2363cc5-ea3e-4047-b7ae-f0bf5615d325",
+      "title": "AI-First UX/UI Graphic Designer",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/f2363cc5-ea3e-4047-b7ae-f0bf5615d325",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "ai-first-ux-ui-graphic-designer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0cd51563-56e7-46df-a51b-426439ae15a6",
+      "title": "Lead AI / ML Instructor",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/0cd51563-56e7-46df-a51b-426439ae15a6",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "lead-ai-ml-instructor-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "aaca2f1a-544e-4c1d-9d5a-d4805cd60eef",
+      "title": "Senior Student Collections & Debt Recovery Specialist - 100% remote",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/aaca2f1a-544e-4c1d-9d5a-d4805cd60eef",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "senior-student-collections-debt-recovery-specialist-100-remote-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "1b54994f-a8e8-48dd-8420-b2622235d6f8",
+      "title": "Career Mentor & Job Placement Specialist",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/1b54994f-a8e8-48dd-8420-b2622235d6f8",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "career-mentor-job-placement-specialist-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "213c9492-a100-4e58-8f77-5879a5fb9daa",
+      "title": "Platform Engineer, RL & Eval Data | 100% remote",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/213c9492-a100-4e58-8f77-5879a5fb9daa",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "platform-engineer-rl-eval-data-100-remote-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b25a37ce-2d43-4a71-88ba-955f69bcebbc",
+      "title": "Admissions Advisor – AI Fellowship",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/b25a37ce-2d43-4a71-88ba-955f69bcebbc",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "admissions-advisor-ai-fellowship-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a3001e8a-615d-4248-a429-0432704f951b",
+      "title": "Senior Collections and Debt Recovery Specialist",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/a3001e8a-615d-4248-a429-0432704f951b",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "senior-collections-and-debt-recovery-specialist-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d5454ba4-f8e8-446c-aefd-c5123f3a3f2e",
+      "title": "Academic Program Lead, AI Fellowship",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/d5454ba4-f8e8-446c-aefd-c5123f3a3f2e",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role"
+      ],
+      "candidate_id": "academic-program-lead-ai-fellowship-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e95e8fdf-888e-4bac-b303-7fb0211c0fe2",
+      "title": "Senior Platform Engineer, Human Data",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/e95e8fdf-888e-4bac-b303-7fb0211c0fe2",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role"
+      ],
+      "candidate_id": "senior-platform-engineer-human-data-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "78ebb9c6-3c58-4a6e-877a-92108d3dffe8",
+      "title": "Graphic Designer - Remote",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/78ebb9c6-3c58-4a6e-877a-92108d3dffe8",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "graphic-designer-remote-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2e3c5a83-bcd3-4e38-a4dd-c4069f4f842d",
+      "title": "Lead AI / ML Instructor",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/2e3c5a83-bcd3-4e38-a4dd-c4069f4f842d",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role"
+      ],
+      "candidate_id": "lead-ai-ml-instructor-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "dfd75852-6e4f-43ac-bbac-9e1e5395951d",
+      "title": "Research Scientist",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/dfd75852-6e4f-43ac-bbac-9e1e5395951d",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role"
+      ],
+      "candidate_id": "research-scientist-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ea7b9c45-d0f4-4873-8877-963c297c3478",
+      "title": "Data & Operations Specialist",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/ea7b9c45-d0f4-4873-8877-963c297c3478",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "data-operations-specialist-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "046c2f17-8e60-4f4c-8dba-6c9bcad40641",
+      "title": "Human Data Manager",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/046c2f17-8e60-4f4c-8dba-6c9bcad40641",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "human-data-manager-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ed069a72-4aa2-447f-b810-327e9f82b364",
+      "title": "Strategic Project Lead",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/ed069a72-4aa2-447f-b810-327e9f82b364",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "strategic-project-lead-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "97c3be8d-e002-4d93-8964-5ba956269d3e",
+      "title": "Human Data Evals Lead",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/97c3be8d-e002-4d93-8964-5ba956269d3e",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "human-data-evals-lead-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9d4cd97f-22a6-407e-acde-9e298f94df70",
+      "title": "Quant Finance Expert",
+      "location": "Finland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9d4cd97f-22a6-407e-acde-9e298f94df70",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2f3f6739-6c06-4ffc-bde7-546b9b620598",
+      "title": "Quant Finance Expert",
+      "location": "Denmark",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/2f3f6739-6c06-4ffc-bde7-546b9b620598",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "916f2c4d-47da-4114-bb95-9e7d218e84fc",
+      "title": "Quant Finance Expert",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/916f2c4d-47da-4114-bb95-9e7d218e84fc",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9576c499-9824-4f4b-8648-2501c67614ed",
+      "title": "Quant Finance Expert",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9576c499-9824-4f4b-8648-2501c67614ed",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "8d0592d6-8085-4038-b459-b14c0ab9b384",
+      "title": "Quant Finance Expert",
+      "location": "Netherlands",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/8d0592d6-8085-4038-b459-b14c0ab9b384",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a098e8d8-ff22-43d5-8bc9-8975c5bbca97",
+      "title": "Quant Finance Expert",
+      "location": "India",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/a098e8d8-ff22-43d5-8bc9-8975c5bbca97",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3694214b-59ec-4ecc-b60b-5dc0f621983c",
+      "title": "Quant Finance Expert",
+      "location": "Italy",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/3694214b-59ec-4ecc-b60b-5dc0f621983c",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "edc934db-fe12-4d26-9b11-0b8dd6e3f20b",
+      "title": "Quant Finance Expert",
+      "location": "Germany",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/edc934db-fe12-4d26-9b11-0b8dd6e3f20b",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a917aaec-b64e-4733-9bb9-9edcfacce690",
+      "title": "Quant Finance Expert",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/a917aaec-b64e-4733-9bb9-9edcfacce690",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "475823f5-8267-4f34-bdea-438b8c82d8b2",
+      "title": "Quant Finance Expert",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/475823f5-8267-4f34-bdea-438b8c82d8b2",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "quant-finance-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "00bbf2a8-e031-41cc-97ac-4cdb38d08f48",
+      "title": "Backend Developer",
+      "location": "Chile",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/00bbf2a8-e031-41cc-97ac-4cdb38d08f48",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "4361884b-afd7-4cc1-b9be-33463d559bfa",
+      "title": "Backend Developer",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/4361884b-afd7-4cc1-b9be-33463d559bfa",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "6051a483-0e65-47db-9f74-2e0bc5d116ee",
+      "title": "Python Developer - Remote in Uruguay",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/6051a483-0e65-47db-9f74-2e0bc5d116ee",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "python-developer-remote-in-uruguay-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "c5bb73cb-8215-4213-8c25-99ad7b96b7de",
+      "title": "Python Developer",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/c5bb73cb-8215-4213-8c25-99ad7b96b7de",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "python-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "16ea7c31-7c60-4bc9-8c10-e18108270d01",
+      "title": "Python Developer - Paraguay",
+      "location": "Paraguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/16ea7c31-7c60-4bc9-8c10-e18108270d01",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "python-developer-paraguay-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b62f031e-4fc3-432c-be8e-6261ae280659",
+      "title": "Python Developer",
+      "location": "Mexico - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/b62f031e-4fc3-432c-be8e-6261ae280659",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "python-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "c2e5a9a3-24f0-4c2d-b61a-8f19b46d2523",
+      "title": "Python Developer",
+      "location": "Ecuador - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/c2e5a9a3-24f0-4c2d-b61a-8f19b46d2523",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "python-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3d9eac46-d433-4d98-bdc6-d060b247bfa5",
+      "title": "Python Developer",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/3d9eac46-d433-4d98-bdc6-d060b247bfa5",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "python-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "718889ce-1e57-4ebe-afe2-aebef6941c97",
+      "title": "Python Developer",
+      "location": "Chile",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/718889ce-1e57-4ebe-afe2-aebef6941c97",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "python-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "43720101-c07b-411a-9326-8af8e084a8dc",
+      "title": "Backend Developer",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/43720101-c07b-411a-9326-8af8e084a8dc",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2df91dae-36a3-46ba-8d7c-da4989c7ce35",
+      "title": "Backend Developer",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/2df91dae-36a3-46ba-8d7c-da4989c7ce35",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "94c9c3cd-2043-4089-971f-1b7aea928287",
+      "title": "Backend Developer",
+      "location": "Mexico - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/94c9c3cd-2043-4089-971f-1b7aea928287",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "784cc346-276d-472d-a870-2f49c0f11aad",
+      "title": "Backend Developer",
+      "location": "Ecuador - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/784cc346-276d-472d-a870-2f49c0f11aad",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "6da38ebc-69ea-41a8-b036-83b4252daea2",
+      "title": "Backend Developer",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/6da38ebc-69ea-41a8-b036-83b4252daea2",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e80c2c62-6895-41f5-bf9d-89ae5207d2bf",
+      "title": "Senior Software Engineer – Open Source & SWE-Bench Evaluation",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/e80c2c62-6895-41f5-bf9d-89ae5207d2bf",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "senior-software-engineer-open-source-swe-bench-evaluation-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "4a852ce7-faf8-4b9e-b69b-074a6f1c9e5f",
+      "title": "Application Security Engineer – CVE & Vulnerability Research",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/4a852ce7-faf8-4b9e-b69b-074a6f1c9e5f",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "application-security-engineer-cve-vulnerability-research-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "513aea4e-018c-46c7-8690-a4555979b8b0",
+      "title": "Machine Learning Engineer – ML Evaluation & Experiment Design",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/513aea4e-018c-46c7-8690-a4555979b8b0",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "machine-learning-engineer-ml-evaluation-experiment-design-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "c94d1d2a-796e-428f-a8dc-ca41cc144a5b",
+      "title": "GPU Kernel Engineer – CUDA, Triton & Accelerator Performance",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/c94d1d2a-796e-428f-a8dc-ca41cc144a5b",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "gpu-kernel-engineer-cuda-triton-accelerator-performance-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "55157704-873f-45d7-af63-33bd74489f2a",
+      "title": "AWS Trainium / NKI Kernel Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/55157704-873f-45d7-af63-33bd74489f2a",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "aws-trainium-nki-kernel-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9d033b49-2e74-4576-a44c-d9bbfaee6f0e",
+      "title": "Python Developer - Remote in Spain",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9d033b49-2e74-4576-a44c-d9bbfaee6f0e",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "python-developer-remote-in-spain-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d38348df-2bbf-46d4-a636-a5318ec2ff54",
+      "title": "Backend Developer",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/d38348df-2bbf-46d4-a636-a5318ec2ff54",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "backend-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ff7b3a1f-18f3-4395-9ab7-5296dbce7c52",
+      "title": "Backend Developer - AI Trainer",
+      "location": "Netherlands",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/ff7b3a1f-18f3-4395-9ab7-5296dbce7c52",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "backend-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "5c9ba0c2-ae44-46d0-a204-647f31d9550e",
+      "title": "Backend Developer - AI Trainer",
+      "location": "France",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/5c9ba0c2-ae44-46d0-a204-647f31d9550e",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "backend-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "74bfc5b6-f080-4051-911b-3319c299cf8d",
+      "title": "Software Developer",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/74bfc5b6-f080-4051-911b-3319c299cf8d",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "software-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "00d01f25-b22d-49e0-a21c-03839c58107b",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/00d01f25-b22d-49e0-a21c-03839c58107b",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9faa1eec-3892-4372-aa4b-96eb625f27ad",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Turkey",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9faa1eec-3892-4372-aa4b-96eb625f27ad",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "abb875fa-2930-4697-a7b6-93205f5d269c",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/abb875fa-2930-4697-a7b6-93205f5d269c",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "90bcb263-1573-4ac3-99ee-e3a734b34687",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/90bcb263-1573-4ac3-99ee-e3a734b34687",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "26d317dd-bff6-4c3d-9cab-69c484a947fd",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Poland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/26d317dd-bff6-4c3d-9cab-69c484a947fd",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ee0235d6-77e9-4051-8d73-d6555725a309",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Netherlands",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/ee0235d6-77e9-4051-8d73-d6555725a309",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "fa468b95-3816-4cf2-ad2d-2579d9d86c1c",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Germany",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/fa468b95-3816-4cf2-ad2d-2579d9d86c1c",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "642381bd-c374-494a-a189-a79898d373f9",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Egypt",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/642381bd-c374-494a-a189-a79898d373f9",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d15ac673-36b6-42ea-a985-7b6ae5ef36c9",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Czech Republic",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/d15ac673-36b6-42ea-a985-7b6ae5ef36c9",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0a8bbb2b-ef10-4fb4-aa81-b2a2b0616583",
+      "title": "Full-Stack Developer",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/0a8bbb2b-ef10-4fb4-aa81-b2a2b0616583",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ae75b14b-6c27-4191-848e-adb6d9a533da",
+      "title": "Full-Stack Developer",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/ae75b14b-6c27-4191-848e-adb6d9a533da",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0494a12d-8efd-4c1a-8030-6f2abcbe4ce5",
+      "title": "Full-Stack Developer",
+      "location": "Mexico - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/0494a12d-8efd-4c1a-8030-6f2abcbe4ce5",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3ecffd48-46af-4779-a5b0-f866f531b9b7",
+      "title": "Full-Stack Developer",
+      "location": "Ecuador - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/3ecffd48-46af-4779-a5b0-f866f531b9b7",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "8e85b792-b30d-4dc5-88b6-1d951362cdbd",
+      "title": "Full-Stack Developer",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/8e85b792-b30d-4dc5-88b6-1d951362cdbd",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "1ab77e03-2bb0-4a71-8e74-1ac4eeb1862a",
+      "title": "Full-Stack Developer",
+      "location": "Chile",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/1ab77e03-2bb0-4a71-8e74-1ac4eeb1862a",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9bfa2710-6c3e-400b-b748-17fe5f757b04",
+      "title": "Full-Stack Developer",
+      "location": "Brazil",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9bfa2710-6c3e-400b-b748-17fe5f757b04",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "52ce2735-6386-4c42-a555-c77ee82dd0f2",
+      "title": "Full-Stack Developer",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/52ce2735-6386-4c42-a555-c77ee82dd0f2",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "20dc8074-e69e-4a95-83a2-12436ab5c218",
+      "title": "Software Engineering AI Trainer",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/20dc8074-e69e-4a95-83a2-12436ab5c218",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineering-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ec2c543a-1629-4a6f-8662-06f2b1b1e474",
+      "title": "Software Engineering AI Trainer",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/ec2c543a-1629-4a6f-8662-06f2b1b1e474",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "software-engineering-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "fca00915-a638-4d54-98b4-691ab7a8ef0f",
+      "title": "Software Engineering AI Trainer",
+      "location": "Paraguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/fca00915-a638-4d54-98b4-691ab7a8ef0f",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineering-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "678e8ee2-9482-4936-8a51-62f49223cd41",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Indonesia",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/678e8ee2-9482-4936-8a51-62f49223cd41",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e825df23-e721-465b-87d7-04a569f7269e",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "India",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/e825df23-e721-465b-87d7-04a569f7269e",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "cd775702-36e4-401b-96ec-841d1900d510",
+      "title": "Computer Science PhD",
+      "location": "Denmark",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/cd775702-36e4-401b-96ec-841d1900d510",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "1765b679-86a9-4c6b-aab1-cf92a5aca3fc",
+      "title": "Computer Science PhD",
+      "location": "Denmark",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/1765b679-86a9-4c6b-aab1-cf92a5aca3fc",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "5770ba6f-7a59-4faa-a5ee-d3ca0f0c5199",
+      "title": "Computer Science PhD",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/5770ba6f-7a59-4faa-a5ee-d3ca0f0c5199",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0eb4ad3d-c698-4df7-8cf9-3016587878c4",
+      "title": "Computer Science PhD",
+      "location": "Finland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/0eb4ad3d-c698-4df7-8cf9-3016587878c4",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d515b3df-807e-4dcd-844b-bc25f542381b",
+      "title": "Computer Science PhD",
+      "location": "India",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/d515b3df-807e-4dcd-844b-bc25f542381b",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2e35a16b-a3ac-463f-8c3b-592935e1fe7a",
+      "title": "Computer Science PhD",
+      "location": "Italy",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/2e35a16b-a3ac-463f-8c3b-592935e1fe7a",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "08bc3fa1-556b-41a6-be48-532db0c5c3b1",
+      "title": "Computer Science PhD",
+      "location": "Germany",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/08bc3fa1-556b-41a6-be48-532db0c5c3b1",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "computer-science-phd-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d6bb835e-1a3e-4d9d-b84f-ef7c7585cf22",
+      "title": "Full-Stack Developer",
+      "location": "Germany",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/d6bb835e-1a3e-4d9d-b84f-ef7c7585cf22",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "42057e4b-87f7-44e7-a419-14e847e98f0d",
+      "title": "Full-Stack Developer",
+      "location": "Italy",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/42057e4b-87f7-44e7-a419-14e847e98f0d",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a986520b-8d1e-41a7-bc15-2c509c0b0d58",
+      "title": "Full-Stack Developer",
+      "location": "Turkey",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/a986520b-8d1e-41a7-bc15-2c509c0b0d58",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "44d22c6d-5661-43d2-a484-7424da4e4902",
+      "title": "Full-Stack Developer",
+      "location": "Poland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/44d22c6d-5661-43d2-a484-7424da4e4902",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "73a9c528-f2ff-408a-90cc-1ff303e04b1c",
+      "title": "Full-Stack Developer",
+      "location": "Vietnam",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/73a9c528-f2ff-408a-90cc-1ff303e04b1c",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e7168692-2d22-461d-aea9-75fc965f08d8",
+      "title": "Full-Stack Developer",
+      "location": "Japan",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/e7168692-2d22-461d-aea9-75fc965f08d8",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "c1e13f2e-07d2-46c7-8581-d38f71268d57",
+      "title": "Full-Stack Developer",
+      "location": "Thailand",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/c1e13f2e-07d2-46c7-8581-d38f71268d57",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ac328e9a-47a4-476f-aa7a-30d7aff29652",
+      "title": "Full-Stack Developer",
+      "location": "Indonesia",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/ac328e9a-47a4-476f-aa7a-30d7aff29652",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "fb79009b-f2c4-40dd-b514-1a757730e429",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Romania",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/fb79009b-f2c4-40dd-b514-1a757730e429",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "227d54fd-ef63-4aea-af01-c97e6ced64b6",
+      "title": "Full-Stack Developer - AI Trainer",
+      "location": "Portugal",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/227d54fd-ef63-4aea-af01-c97e6ced64b6",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "6a6178e4-b5a9-48e3-bd66-7005b3d8c0cb",
+      "title": "Senior Chip Design Engineer – Technical Reviewer",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/6a6178e4-b5a9-48e3-bd66-7005b3d8c0cb",
+      "reasons": [
+        "not_ai_training_role",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-chip-design-engineer-technical-reviewer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "235c1c1f-6694-4278-9a76-da207b08b673",
+      "title": "Astronomy & Cosmology Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/235c1c1f-6694-4278-9a76-da207b08b673",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "astronomy-cosmology-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "52591d8d-c6c6-42cb-8e3b-6eb61121cc1b",
+      "title": "Ecology & Evolution Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/52591d8d-c6c6-42cb-8e3b-6eb61121cc1b",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "ecology-evolution-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3174c08e-52c9-4384-98ed-72457ae04be4",
+      "title": "Neuroscience Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/3174c08e-52c9-4384-98ed-72457ae04be4",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "neuroscience-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "64190bec-7098-41e0-9cfe-f28ebfc31761",
+      "title": "Healthcare & Medical Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/64190bec-7098-41e0-9cfe-f28ebfc31761",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "healthcare-medical-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "496f0eb5-f5c2-4745-87e2-19d7bb0f914f",
+      "title": "Animation Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/496f0eb5-f5c2-4745-87e2-19d7bb0f914f",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "animation-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "44eb3522-e24b-4822-a144-839fbe938408",
+      "title": "Electrical Engineering Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/44eb3522-e24b-4822-a144-839fbe938408",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "electrical-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "62833f35-35a8-40d3-bf6f-a2a0bfe80b5c",
+      "title": "Accounting Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/62833f35-35a8-40d3-bf6f-a2a0bfe80b5c",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "accounting-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "6654fde9-b511-49e6-a0a3-a149e702778a",
+      "title": "Mechnical Engineering Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/6654fde9-b511-49e6-a0a3-a149e702778a",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "mechnical-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e7a9dade-2666-4368-8dfa-ab19041f5912",
+      "title": "Civil Engineering Expert",
+      "location": "Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/e7a9dade-2666-4368-8dfa-ab19041f5912",
+      "reasons": [
+        "not_ai_training_role"
+      ],
+      "candidate_id": "civil-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "69d1f6d6-590c-4a53-b312-57b621c7e5c0",
+      "title": "Mathematics Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/69d1f6d6-590c-4a53-b312-57b621c7e5c0",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "eba1ffe5-9e97-45ee-92e3-46babd584645",
+      "title": "Bioinformatics Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/eba1ffe5-9e97-45ee-92e3-46babd584645",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "bioinformatics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "225bdb3a-e0d5-443f-a8b5-f93bc648706c",
+      "title": "Bioinformatics Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/225bdb3a-e0d5-443f-a8b5-f93bc648706c",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "bioinformatics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a7b215b1-fbed-4c3d-af32-897c0d700a3e",
+      "title": "Bioinformatics Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/a7b215b1-fbed-4c3d-af32-897c0d700a3e",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "bioinformatics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "14f94e8d-af6e-4b49-af1c-5368945bafa7",
+      "title": "Energy Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/14f94e8d-af6e-4b49-af1c-5368945bafa7",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "energy-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "dbd4168f-6b9f-4317-a51f-52df53f979bc",
+      "title": "Electrical Engineering Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/dbd4168f-6b9f-4317-a51f-52df53f979bc",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "electrical-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "c59e5e9e-111f-4c0b-b2a8-6f167b5c0c96",
+      "title": "Architectural Engineering Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/c59e5e9e-111f-4c0b-b2a8-6f167b5c0c96",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "architectural-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "57e33d7f-f488-412e-96a2-ad903ea0aec0",
+      "title": "Civil Engineering Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/57e33d7f-f488-412e-96a2-ad903ea0aec0",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "civil-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "8971c5a1-d326-4d68-87c8-ada97aef29e9",
+      "title": "Mechanical Engineering Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/8971c5a1-d326-4d68-87c8-ada97aef29e9",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "mechanical-engineering-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2c2045fc-57de-471a-acc2-749d9f65a5f6",
+      "title": "Chemistry Expert - AI Trainer",
+      "location": "Ecuador - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/2c2045fc-57de-471a-acc2-749d9f65a5f6",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "chemistry-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ab3a08ad-8e0e-470f-b22e-54a7372ad7a7",
+      "title": "Chemistry AI Training Expert",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/ab3a08ad-8e0e-470f-b22e-54a7372ad7a7",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "chemistry-ai-training-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "71cd28f7-eaa9-499d-89ff-4c6b0e749783",
+      "title": "Chemistry Expert - AI Trainer",
+      "location": "Chile",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/71cd28f7-eaa9-499d-89ff-4c6b0e749783",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "chemistry-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "974c7bd0-fb1d-422c-bdff-f992d207afdb",
+      "title": "Chemistry AI Training Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/974c7bd0-fb1d-422c-bdff-f992d207afdb",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "chemistry-ai-training-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "cb680715-5e63-4d18-8ac2-c33edeb01e02",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/cb680715-5e63-4d18-8ac2-c33edeb01e02",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d1d896d3-4d23-4a71-bec1-d732417cd822",
+      "title": "Biology Expert - AI Trainer",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/d1d896d3-4d23-4a71-bec1-d732417cd822",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0a7e8440-e699-4343-b811-c9b6b9965e66",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Turkey",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/0a7e8440-e699-4343-b811-c9b6b9965e66",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "8d6c1e83-2f5a-4a0e-97a1-4620ebe24234",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/8d6c1e83-2f5a-4a0e-97a1-4620ebe24234",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b9f5db32-b87c-4f0a-96b9-71159d66f664",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/b9f5db32-b87c-4f0a-96b9-71159d66f664",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0f85dcb5-6c1d-4d4a-9d03-c5548ef9a884",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Romania",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/0f85dcb5-6c1d-4d4a-9d03-c5548ef9a884",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3ad8a3c3-9c11-450c-b2a6-426da6c33e46",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Portugal",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/3ad8a3c3-9c11-450c-b2a6-426da6c33e46",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2e1f33a7-385c-441f-b9b1-11bc446acbc7",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Poland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/2e1f33a7-385c-441f-b9b1-11bc446acbc7",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9c9173aa-cfce-4332-a8e1-09de1fe41e13",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/9c9173aa-cfce-4332-a8e1-09de1fe41e13",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "da2d91c7-6a78-4367-a0f9-cecd08d9406d",
+      "title": "Biology Expert - AI Trainer",
+      "location": "Netherlands",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/da2d91c7-6a78-4367-a0f9-cecd08d9406d",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "biology-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "42b1c3db-7d03-4b38-9b07-9820235e93ba",
+      "title": "Mathematics Expert",
+      "location": "Egypt",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/42b1c3db-7d03-4b38-9b07-9820235e93ba",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b25eb47a-5c67-4280-82fc-0536b9c5b4d5",
+      "title": "Mathematics Expert",
+      "location": "Turkey",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/b25eb47a-5c67-4280-82fc-0536b9c5b4d5",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "329f7941-e9fb-4847-9d0a-36293b6a391b",
+      "title": "Mathematics Expert",
+      "location": "Romania",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/329f7941-e9fb-4847-9d0a-36293b6a391b",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "7b7df7c8-0f1e-4b22-bb9d-f4630c503122",
+      "title": "Mathematics Expert",
+      "location": "Poland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/7b7df7c8-0f1e-4b22-bb9d-f4630c503122",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "92a594c0-0a66-45ea-99f2-36d33d9e0c04",
+      "title": "Mathematics Expert",
+      "location": "Italy",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/92a594c0-0a66-45ea-99f2-36d33d9e0c04",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "1bf6c7e7-8e8e-450e-87fd-e499773f17e2",
+      "title": "Mathematics Expert",
+      "location": "Portugal",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/1bf6c7e7-8e8e-450e-87fd-e499773f17e2",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "237aeef9-3025-49fa-9e86-91143f0d0c91",
+      "title": "Mathematics Expert",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/237aeef9-3025-49fa-9e86-91143f0d0c91",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "947cc953-37a1-4c13-be6a-01ac4c20ce77",
+      "title": "Mathematics Expert",
+      "location": "France",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/947cc953-37a1-4c13-be6a-01ac4c20ce77",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "0638770e-baaa-496b-a74c-ab56dfe4c75a",
+      "title": "Mathematics Expert",
+      "location": "Netherlands",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/0638770e-baaa-496b-a74c-ab56dfe4c75a",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ab35033b-fdbd-4ade-94f0-17562eed13cb",
+      "title": "Mathematics Expert",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/ab35033b-fdbd-4ade-94f0-17562eed13cb",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e98c889e-3de4-4ca7-9c5f-164b2d791b31",
+      "title": "Mathematics Expert",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/e98c889e-3de4-4ca7-9c5f-164b2d791b31",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "abfa7cdd-1969-41b1-bd59-71e09fa2d845",
+      "title": "Mathematics Expert",
+      "location": "Finland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/abfa7cdd-1969-41b1-bd59-71e09fa2d845",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e795562e-4cfb-4903-bcca-6edfc4aca554",
+      "title": "Mathematics Expert",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/e795562e-4cfb-4903-bcca-6edfc4aca554",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "481887ac-571f-4498-973a-ac5b3aded0a6",
+      "title": "Mathematics Expert -",
+      "location": "Chile",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/481887ac-571f-4498-973a-ac5b3aded0a6",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a0df609e-a1d4-4f16-ad8b-bab395696a24",
+      "title": "Mathematics Expert -",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/a0df609e-a1d4-4f16-ad8b-bab395696a24",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "881f9538-40f9-4ac8-b517-56e1067d95dd",
+      "title": "Mathematics Expert -",
+      "location": "Brazil",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/881f9538-40f9-4ac8-b517-56e1067d95dd",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "7260bc61-c5f4-4f66-8921-5217f927647a",
+      "title": "Mathematics Expert -",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/7260bc61-c5f4-4f66-8921-5217f927647a",
+      "reasons": [
+        "not_ai_training_role",
+        "region_excluded"
+      ],
+      "candidate_id": "mathematics-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "366dc165-8c43-4ee0-9459-b937e26d7fac",
+      "title": "Mathematics AI Training Expert",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/366dc165-8c43-4ee0-9459-b937e26d7fac",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "mathematics-ai-training-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "bc97a021-0b6b-4080-bcf1-be1bf6e7a25e",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Turkey",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/bc97a021-0b6b-4080-bcf1-be1bf6e7a25e",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9f1a92f2-ad00-41a5-95be-6ab5febe7a6f",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Romania",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9f1a92f2-ad00-41a5-95be-6ab5febe7a6f",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2e7e0103-77aa-4bd9-8b9d-84a111af11e6",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Czech Republic",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/2e7e0103-77aa-4bd9-8b9d-84a111af11e6",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "6dd1ff36-1c2f-4a8d-a227-e298201a592e",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Poland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/6dd1ff36-1c2f-4a8d-a227-e298201a592e",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "84dd0868-22ec-4072-87dd-2dbbc26e1f9b",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Italy",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/84dd0868-22ec-4072-87dd-2dbbc26e1f9b",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b80c0300-d5bf-4568-a2f9-0a13b538cadf",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Portugal",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/b80c0300-d5bf-4568-a2f9-0a13b538cadf",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "83bc809b-fa24-433c-9130-997f9ca075cf",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Spain",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/83bc809b-fa24-433c-9130-997f9ca075cf",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "9d66471e-a0c7-4e5d-b6aa-2b26a12018ea",
+      "title": "Physics Expert - AI Trainer",
+      "location": "France",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/9d66471e-a0c7-4e5d-b6aa-2b26a12018ea",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "2ee35b3d-c7c0-4f86-bb2a-73006172391f",
+      "title": "Physics Expert - AI Trainer",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/2ee35b3d-c7c0-4f86-bb2a-73006172391f",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "66954c86-e009-4cd1-9cb9-b2716721f567",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Denmark",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/66954c86-e009-4cd1-9cb9-b2716721f567",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "496906e5-e278-4273-ae5a-1d0969402c0d",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Sweden",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/496906e5-e278-4273-ae5a-1d0969402c0d",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "bf998cd7-f7a5-404b-bbff-9c4d7131e860",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Finland",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/bf998cd7-f7a5-404b-bbff-9c4d7131e860",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "eb9a8e7c-ffca-4a28-be3c-ca6a5130444e",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Uruguay",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/eb9a8e7c-ffca-4a28-be3c-ca6a5130444e",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "a9bcd880-5222-4e31-ad3a-c2823245148c",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Argentina - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/a9bcd880-5222-4e31-ad3a-c2823245148c",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "7d454bb5-7dc7-4199-bdbf-cef10a553ab1",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Brazil",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/7d454bb5-7dc7-4199-bdbf-cef10a553ab1",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "b20181c7-8788-4f5d-bc9d-91d4284f9cd7",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Chile",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/b20181c7-8788-4f5d-bc9d-91d4284f9cd7",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "59c457ae-f044-4b71-99d8-2103a7ad2bb2",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Peru - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/59c457ae-f044-4b71-99d8-2103a7ad2bb2",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "bd468793-51b1-44c4-b111-c34a6053054f",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Ecuador - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/bd468793-51b1-44c4-b111-c34a6053054f",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "4e767ea3-0026-41ae-b1ee-7359f8acd621",
+      "title": "Physics Expert - AI Trainer",
+      "location": "Colombia - Fully Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/4e767ea3-0026-41ae-b1ee-7359f8acd621",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "physics-expert-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "d31465b1-94e9-454e-b186-39be9a720301",
+      "title": "Physics AI Training Expert",
+      "location": "Germany",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/d31465b1-94e9-454e-b186-39be9a720301",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "physics-ai-training-expert-anyoneai"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "A5jzhG9N0gNARxQ6",
+      "title": "SMB Hiring Managers: Evaluating AI Agents for Junior Roles",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/A5jzhG9N0gNARxQ6",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "smb-hiring-managers-evaluating-ai-agents-for-junior-roles-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "3gq4mTBQHQvq718f",
+      "title": "US Small Business Owners: Video Interviews on ChatGPT Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/3gq4mTBQHQvq718f",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "us-small-business-owners-video-interviews-on-chatgpt-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "vH5I13s8ECzvFB1G",
+      "title": "Software Engineers: Interview on Product Development Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/vH5I13s8ECzvFB1G",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineers-interview-on-product-development-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "XXdpSQ72H4Bpmvlz",
+      "title": "Homeowners: Paid Survey on Home Technology and Security",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/XXdpSQ72H4Bpmvlz",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "homeowners-paid-survey-on-home-technology-and-security-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "ZgDVmvSpkyls0geI",
+      "title": "Voice Contributors: Short Audio Collection via Phone",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/ZgDVmvSpkyls0geI",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "voice-contributors-short-audio-collection-via-phone-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "ZfaKZyTHri_KOBvd",
+      "title": "Technology Decision Makers: Interview on Workplace Technology Adoption",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/ZfaKZyTHri_KOBvd",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "technology-decision-makers-interview-on-workplace-technology-adoption-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "ronMso7Jswozo7Eh",
+      "title": "Technology Decision Makers: Feedback on Workplace Software Designs",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/ronMso7Jswozo7Eh",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "technology-decision-makers-feedback-on-workplace-software-designs-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "qw2dqfFXAuOtO0Xh",
+      "title": "Brazilian Business Leaders: Survey on Financial Services",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/qw2dqfFXAuOtO0Xh",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "brazilian-business-leaders-survey-on-financial-services-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "YvFCdUzzNEav5SWq",
+      "title": "Retail Investors: 20-Minute Audio Interview on Trading Platforms",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/YvFCdUzzNEav5SWq",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "retail-investors-20-minute-audio-interview-on-trading-platforms-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "rkVasv7WkFE2Ps2-",
+      "title": "Game Developers: 30-Minute Interview on Platform Selection",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/rkVasv7WkFE2Ps2-",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "game-developers-30-minute-interview-on-platform-selection-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "IoWCkyr6WfGbRHhg",
+      "title": "Game Developers: Paid Interview on Cross-Platform Porting Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/IoWCkyr6WfGbRHhg",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "game-developers-paid-interview-on-cross-platform-porting-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "hq8LLiguTSnsVj3y",
+      "title": "Software Engineers: Paid Interview on AI Coding Tools",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/hq8LLiguTSnsVj3y",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineers-paid-interview-on-ai-coding-tools-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "IgIwGVu5iA-B2I9z",
+      "title": "Enterprise Data Architects: Interview on Analytics Platforms",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/IgIwGVu5iA-B2I9z",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "enterprise-data-architects-interview-on-analytics-platforms-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "YxwRLXuEAM8rsLJe",
+      "title": "Respiratory Health Patients: Paid Study on Daily Condition Management",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/YxwRLXuEAM8rsLJe",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "respiratory-health-patients-paid-study-on-daily-condition-management-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "j73ClFMsPlOW6-DX",
+      "title": "Marketing Professionals: Feedback on Creative and Production Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/j73ClFMsPlOW6-DX",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "marketing-professionals-feedback-on-creative-and-production-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "vTEoi_bNuk657Z77",
+      "title": "Software Developers: Interview on AI Assistant Integrations",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/vTEoi_bNuk657Z77",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-developers-interview-on-ai-assistant-integrations-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "_0ttA0w2-U_TIRVR",
+      "title": "Data Analytics Experts: Benchmark Evaluation Project",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/_0ttA0w2-U_TIRVR",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "data-analytics-experts-benchmark-evaluation-project-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "zR5k_kq52ymzMOLn",
+      "title": "Accounting Professionals: Interview on Reconciliation Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/zR5k_kq52ymzMOLn",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "accounting-professionals-interview-on-reconciliation-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "Pidfs0Lfl7dQKqFv",
+      "title": "Product Managers: 1-on-1 Interview on Software Strategy and Roadmaps",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/Pidfs0Lfl7dQKqFv",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "product-managers-1-on-1-interview-on-software-strategy-and-roadmaps-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "3ozXQ6JWPN8rcnHr",
+      "title": "Finance and Operations Leaders: Interview on Reconciliation Infrastructure",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/3ozXQ6JWPN8rcnHr",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "finance-and-operations-leaders-interview-on-reconciliation-infrastructure-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "qk5_uy8iDxGD_s7s",
+      "title": "Residential Mortgage Processors: Interview on Loan Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/qk5_uy8iDxGD_s7s",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "residential-mortgage-processors-interview-on-loan-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "S66mR-_-VrtNeurb",
+      "title": "Kinyarwanda Speakers: Audio Transcription for Speech Recognition",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/S66mR-_-VrtNeurb",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "kinyarwanda-speakers-audio-transcription-for-speech-recognition-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "vx3mLmGlPylGTzPJ",
+      "title": "Desktop Professionals: AI Assistant Usage Study [ Mac Only ]",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/vx3mLmGlPylGTzPJ",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "desktop-professionals-ai-assistant-usage-study-mac-only-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "U39GfmzPU65EF-AH",
+      "title": "Speakers: Voice Recording for an Audio Collection Project",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/U39GfmzPU65EF-AH",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "speakers-voice-recording-for-an-audio-collection-project-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "mseBTQUsB2SoCVBO",
+      "title": "Accountants: Ongoing Paid Project for QuickBooks Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/mseBTQUsB2SoCVBO",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "accountants-ongoing-paid-project-for-quickbooks-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "lQbGuQLm6UM9lr8_",
+      "title": "NYC Talent Buyers: Evaluate Emerging Musician Profiles",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/lQbGuQLm6UM9lr8_",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "nyc-talent-buyers-evaluate-emerging-musician-profiles-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "DD1yZ44NtSwmheGu",
+      "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/DD1yZ44NtSwmheGu",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineers-data-scientists-ai-slide-deck-evaluation-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "v-5MjHtUqBaQfqdX",
+      "title": "PC Hardware Enthusiasts: Custom Build Compatibility Review",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/v-5MjHtUqBaQfqdX",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "pc-hardware-enthusiasts-custom-build-compatibility-review-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "_Stz3dccOjL3NbIY",
+      "title": "Pre-Contacted Participants (Brazil): Video Recording Study",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/_Stz3dccOjL3NbIY",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "pre-contacted-participants-brazil-video-recording-study-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "lRmx_4VAyyRUiMER",
+      "title": "Legal Professionals: Paid Engagement on Specialized Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/lRmx_4VAyyRUiMER",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "legal-professionals-paid-engagement-on-specialized-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "oIPVzzKDieMJC8Z8",
+      "title": "Pharmacy Shoppers: Interview on Everyday Purchases",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/oIPVzzKDieMJC8Z8",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "pharmacy-shoppers-interview-on-everyday-purchases-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "2MFRHlKbmyEqddXr",
+      "title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/2MFRHlKbmyEqddXr",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "h4W-thvCRE65pcI6",
+      "title": "Brand Evaluators: Image Evaluation Task",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/h4W-thvCRE65pcI6",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "brand-evaluators-image-evaluation-task-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "diHwl3pAFsiGvJSz",
+      "title": "Revit Architects: Paid Drawing & Model Review Project",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/diHwl3pAFsiGvJSz",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "revit-architects-paid-drawing-model-review-project-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "nT6vGYPQv2gkZsL7",
+      "title": "Usuários Cotidianos de Smartphones: Estudo de Coleta de Vídeos em Primeira Pessoa",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/nT6vGYPQv2gkZsL7",
+      "reasons": [
+        "not_remote",
+        "pay_below_floor",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "usuarios-cotidianos-de-smartphones-estudo-de-coleta-de-videos-em-primeira-pessoa-terac"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "ee0e4b0a-eab3-4c80-a74a-6e68d11fb982",
+      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Dallas)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/ee0e4b0a-eab3-4c80-a74a-6e68d11fb982",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-dallas-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "2b70eaa9-6e45-43c6-a9fb-9909fade7421",
+      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Chicago)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/2b70eaa9-6e45-43c6-a9fb-9909fade7421",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-chicago-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "cd2e32c8-8636-4bac-b1a7-c47fe7138258",
+      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (New York)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/cd2e32c8-8636-4bac-b1a7-c47fe7138258",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-new-york-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "763d64fb-8466-4132-b894-ecdcc97f3a8b",
+      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Miami)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/763d64fb-8466-4132-b894-ecdcc97f3a8b",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-miami-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "b7877943-3d5d-4baa-9abb-600ede66c92f",
+      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Houston)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/b7877943-3d5d-4baa-9abb-600ede66c92f",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-houston-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "f57b7470-6032-4ed7-ad54-35f92937bc42",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/f57b7470-6032-4ed7-ad54-35f92937bc42",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "112540e6-2da4-423f-9cae-e8eabe058c11",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/112540e6-2da4-423f-9cae-e8eabe058c11",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "0538ab2a-cfba-4ac1-bc06-0070fa323424",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/0538ab2a-cfba-4ac1-bc06-0070fa323424",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "15decdfe-35f8-4519-a271-6c81555984ae",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/15decdfe-35f8-4519-a271-6c81555984ae",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "e40c12a6-606f-464d-990a-687fcee5dbed",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/e40c12a6-606f-464d-990a-687fcee5dbed",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "a7a93e5d-52dd-4c0b-a666-9b4d070f7473",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/a7a93e5d-52dd-4c0b-a666-9b4d070f7473",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "87bff8ee-6d7d-48a0-bcb9-54f2631c5a91",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/87bff8ee-6d7d-48a0-bcb9-54f2631c5a91",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "fec74f05-7a3e-488e-952d-ea68c66fad6a",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/fec74f05-7a3e-488e-952d-ea68c66fad6a",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "0df20005-ea2c-42f8-a3ae-ab9fd0f1e68e",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/0df20005-ea2c-42f8-a3ae-ab9fd0f1e68e",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "f2e5816c-28ab-41b2-8b9e-e02958de1443",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/f2e5816c-28ab-41b2-8b9e-e02958de1443",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "52c1cc1d-5dc3-414d-8ffe-d54fd53ae247",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/52c1cc1d-5dc3-414d-8ffe-d54fd53ae247",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "831af648-3592-482d-8305-1ba8e30010ac",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/831af648-3592-482d-8305-1ba8e30010ac",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "7e485e40-8ce0-4b8b-abe3-317003a146c3",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/7e485e40-8ce0-4b8b-abe3-317003a146c3",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "d83efbb1-87d1-4890-a954-6e844cc8faed",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/d83efbb1-87d1-4890-a954-6e844cc8faed",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "6e4267a1-90f3-4bc7-90cf-c6e917e35a60",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/6e4267a1-90f3-4bc7-90cf-c6e917e35a60",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "506084e4-4c14-4c68-9f0a-14d9411630ca",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/506084e4-4c14-4c68-9f0a-14d9411630ca",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "9b426159-dbed-4399-a1f8-e00a3a4de967",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/9b426159-dbed-4399-a1f8-e00a3a4de967",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "566f79e1-845e-410e-b630-0c0d9728f00a",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/566f79e1-845e-410e-b630-0c0d9728f00a",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "893da678-d1e9-4444-8636-ac115643002f",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/893da678-d1e9-4444-8636-ac115643002f",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "29f9acd8-ce77-480c-812d-1f66f93284c7",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/29f9acd8-ce77-480c-812d-1f66f93284c7",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "fd228f34-4947-4811-8a90-ee8c33759695",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/fd228f34-4947-4811-8a90-ee8c33759695",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "d8786ffb-c2d8-4528-bc9c-c5a343c048a2",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/d8786ffb-c2d8-4528-bc9c-c5a343c048a2",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "0077dda5-4df6-4fe3-98c0-2b72338dd11d",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/0077dda5-4df6-4fe3-98c0-2b72338dd11d",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "dda18eec-e04d-4f2b-9d49-3cc68414f7c8",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/dda18eec-e04d-4f2b-9d49-3cc68414f7c8",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "f3d3c870-22ca-402a-a4d3-9e16f8b4386c",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/f3d3c870-22ca-402a-a4d3-9e16f8b4386c",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "31674315-dbe6-41dd-a4b7-9f7892e9bee7",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/31674315-dbe6-41dd-a4b7-9f7892e9bee7",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "b11e0661-547f-4859-8809-9e8a1e62aaa8",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/b11e0661-547f-4859-8809-9e8a1e62aaa8",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "41d2e2f7-bd6c-4122-9289-c82d7c3c7a78",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/41d2e2f7-bd6c-4122-9289-c82d7c3c7a78",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "767579bf-45d3-475f-a40f-0a87d27768c1",
+      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/767579bf-45d3-475f-a40f-0a87d27768c1",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "d8f63140-c532-48a6-8b2a-f6894bc36a86",
+      "title": "Data Acquisition Director",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/d8f63140-c532-48a6-8b2a-f6894bc36a86",
+      "reasons": [
+        "corporate_or_excluded_role"
+      ],
+      "candidate_id": "data-acquisition-director-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "92f161da-0887-4c52-895f-b43d2bfa79ba",
+      "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/92f161da-0887-4c52-895f-b43d2bfa79ba",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "russian-speaking-gmail-google-workspace-ai-evaluator-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "8288fca1-a99a-4ff2-8fe3-2ab6f3656b40",
+      "title": "Russian Workspace AI Evaluator – Gmail & Google Workspace",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/8288fca1-a99a-4ff2-8fe3-2ab6f3656b40",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "russian-workspace-ai-evaluator-gmail-google-workspace-alignerr"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "10fde824-3183-472a-b5e7-e226b783bece",
+      "title": "Management Consultant",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/10fde824-3183-472a-b5e7-e226b783bece",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "management-consultant-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "5c6ebd78-c6bc-455f-9499-62d263b697d0",
+      "title": "Codeforces Problem Setter",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/5c6ebd78-c6bc-455f-9499-62d263b697d0",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "codeforces-problem-setter-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "47cdb696-2c83-4580-9e97-b9f21b6b7a8c",
+      "title": "Go-to-Market Specialist (GTM)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/47cdb696-2c83-4580-9e97-b9f21b6b7a8c",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "go-to-market-specialist-gtm-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "e367f4bf-33f8-40ef-8674-223e8584ba20",
+      "title": "Sales Specialist",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/e367f4bf-33f8-40ef-8674-223e8584ba20",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "sales-specialist-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
+      "title": "Backend Engineer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "backend-engineer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "52aa43d8-136f-49e9-878b-8d2c0294cfbd",
+      "title": "Software Developer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-developer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
+      "title": "Full Stack Developer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "full-stack-developer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "e907ce21-988d-4d34-87b1-a902bbd07316",
+      "title": "Frontend Engineer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/e907ce21-988d-4d34-87b1-a902bbd07316",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "frontend-engineer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "9a3c088d-285b-4414-8c98-1c30902f0588",
+      "title": "Language Reviewer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/9a3c088d-285b-4414-8c98-1c30902f0588",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "language-reviewer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "800e69d8-bb47-4210-99f3-37046b2583c4",
+      "title": "Paid Video Recording Opportunity (Germany)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/800e69d8-bb47-4210-99f3-37046b2583c4",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "paid-video-recording-opportunity-germany-micro1"
     }
   ]
 }
