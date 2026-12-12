@@ -2,7 +2,7 @@
 """Wrapper diario: pipeline ATS + build + SEO gates + REPORT.md"""
 import subprocess, sys, pathlib
 root=pathlib.Path(__file__).resolve().parent.parent
-steps=[["python","scripts/pipeline/run.py","--out-dir","data/pipeline"],["python","scripts/build.py"],["python","scripts/pipeline/seo_gates.py","--site-dir","site","--domain","trabajaia.com","--report","data/pipeline/seo_report.json"]]
+steps=[[sys.executable],"scripts/pipeline/run.py","--out-dir","data/pipeline"],[sys.executable],"scripts/build.py"],[sys.executable],"scripts/pipeline/seo_gates.py","--site-dir","site","--domain","trabajaia.com","--report","data/pipeline/seo_report.json"]]
 lines=["# Pipeline diario TrabajaIA\n"]
 ok=True
 for s in steps:
