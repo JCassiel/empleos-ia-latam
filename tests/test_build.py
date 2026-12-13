@@ -2833,26 +2833,26 @@ def _contrast(fg, bg):
 
 
 def test_tema_claro_y_oscuro_contraste_aa():
-    # Tema claro/oscuro 3 dic 2026: ningún texto principal por debajo
-    # de WCAG AA (4.5:1) en ningún tema, sobre fondo ni sobre superficie.
+    # Tema claro/oscuro Editorial Mineral ("La Mesa de Criterio"):
+    # ningún texto principal por debajo de WCAG AA (4.5:1) en ningún
+    # tema, sobre fondo ni sobre superficie.
     css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
     dark = _theme_tokens(css, ":root {")
-    # El claro hereda de :root lo que no redefine (lima y coral de marca).
     light = {**dark, **_theme_tokens(css, 'html[data-theme="light"] {')}
-    # Misma identidad: la lima y el coral de marca no cambian; solo se
-    # invierte el contraste (el fondo claro ES la crema del oscuro).
-    assert dark["lime"] == light["lime"] == "#c8f542"
-    assert dark["coral"] == light["coral"] == "#ff5c38"
-    assert light["bg"] == dark["ink"] == "#f2efe6"
-    assert light["ink"] == dark["bg"] == "#0e1513"
+    assert dark["canvas"] == "#0e1216"
+    assert dark["copper"] == "#f07b5b"
+    assert dark["ink-blue"] == "#7ac0de"
+    assert light["canvas"] == "#f6f3ec"
+    assert light["copper"] == "#b53d20"
+    assert light["ink-blue"] == "#16425b"
     for name, tokens in (("oscuro", dark), ("claro", light)):
-        for fg_key in ("ink", "ink-soft", "ink-mute", "lime-text", "coral-text"):
+        for fg_key in ("ink", "ink-soft", "ink-mute", "copper", "ink-blue", "pay-conf-fg", "coral-text"):
             for bg_key in ("bg", "surface"):
                 ratio = _contrast(tokens[fg_key], tokens[bg_key])
                 assert ratio >= 4.5, f"{name}: {fg_key} sobre {bg_key} = {ratio:.2f}"
-        # Texto sobre lima (marca, chips activos, Aplicar y su hover).
-        assert _contrast(tokens["on-lime"], tokens["lime"]) >= 4.5, name
-        assert _contrast(tokens["on-lime"], "#aed61f") >= 4.5, name
+        assert _contrast(tokens["copper-fg"], tokens["copper"]) >= 4.5, name
+        assert _contrast(tokens["ink-blue-fg"], tokens["ink-blue"]) >= 4.5, name
+        assert _contrast(tokens["pay-conf-fg"], tokens["pay-conf-bg"]) >= 4.5, name
 
 
 def test_tema_toggle_y_persistencia(tmp_path):
@@ -3050,32 +3050,39 @@ def test_menu_movil_nodo(tmp_path):
     assert "Menú OK" in run.stdout
 
 
-# --- v5 "El Radar": identidad oscura de Gangaka ---
+# --- v5 "La Mesa de Criterio": identidad Editorial Mineral ---
 
 
 def test_identidad_v5_tokens_el_radar():
     css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
-    assert "--bg: #0e1513" in css
-    assert "--surface: #141d19" in css
-    assert "--ink: #f2efe6" in css
-    assert "--lime: #c8f542" in css
-    assert "--coral: #ff5c38" in css
+    assert "--canvas: #0e1216" in css
+    assert "--copper: #f07b5b" in css
+    assert "--ink-blue: #7ac0de" in css
+    assert "--canvas: #f6f3ec" in css
+    assert "--copper: #b53d20" in css
+    assert "--ink-blue: #16425b" in css
     assert '"Space Grotesk"' in css
     assert '"IBM Plex Mono"' in css
-    # El verde #0F7A55 y el azul #2547FF de la v4 desaparecen.
+    assert "--font-serif" in css
+    assert "prefers-reduced-motion: reduce" in css
+    assert "html.reduced-motion" in css
+    # Los colores anteriores de v4 y El Radar (#c8f542 / #0e1513) desaparecen.
     assert "#0f7a55" not in css.lower()
     assert "#2547ff" not in css.lower()
+    assert "#c8f542" not in css.lower()
+    assert "#0e1513" not in css.lower()
     assert "Archivo" not in css
     assert "JetBrains Mono" not in css
     # Contenedor contenido: las filas no se estiran en pantallas anchas.
     assert "max-width: 1120px" in css
-    # Sin píldoras: El Radar usa radios pequeños.
+    # Sin píldoras 999px.
     assert "border-radius: 999px" not in css
 
 
 def test_base_html_tema_oscuro_y_fuentes_radar():
     base = (REPO / "src" / "templates" / "base.html").read_text(encoding="utf-8")
-    assert 'content="#0e1513"' in base
+    assert 'content="#0e1216"' in base
+    assert 'id="tino-svg"' in base
     assert "Space+Grotesk" in base
     assert "IBM+Plex+Mono" in base
 
@@ -3084,10 +3091,12 @@ def test_build_v5_css_generado_es_oscuro(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     css = (out / "main.css").read_text(encoding="utf-8")
-    assert "--bg: #0e1513" in css
-    assert "--lime: #c8f542" in css
-    home = (out / "index.html").read_text(encoding="utf-8")
-    assert 'content="#0e1513"' in home
+    assert "--canvas: #0e1216" in css
+    assert "--copper: #f07b5b" in css
+    assert "--copper: #b53d20" in css
+    empleos = (out / "empleos" / "index.html").read_text(encoding="utf-8")
+    assert 'content="#0e1216"' in empleos
+    assert 'href="#tino-svg"' in empleos
 
 
 # --- Versión en inglés (Fase 1, P2-4) ---

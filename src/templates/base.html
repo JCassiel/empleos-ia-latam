@@ -3,7 +3,7 @@
 <html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
-  <meta name="theme-color" content="#0e1513">
+  <meta name="theme-color" content="#0e1216">
   <!-- Tema claro/oscuro (3 dic 2026): se fija ANTES de la hoja de estilos
        para no pintar un flash del tema contrario. La elección guardada
        manda; sin ella, claro de 07:00 a 19:00 y oscuro el resto.
@@ -22,7 +22,7 @@
           : (function () { var h = new Date().getHours(); return (h >= 7 && h < 19) ? "claro" : "oscuro"; })();
         document.documentElement.setAttribute("data-theme", theme === "claro" ? "light" : "dark");
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "claro" ? "#f2efe6" : "#0e1513");
+        if (meta) meta.setAttribute("content", theme === "claro" ? "#f6f3ec" : "#0e1216");
       } catch (e) { /* Sin almacenamiento: queda el oscuro por defecto. */ }
     })();
   </script>
@@ -54,6 +54,20 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido-principal">{{ skip_link_text }}</a>
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="tino-svg" viewBox="0 0 48 48">
+      <polygon points="8,36 16,28 15,39 12,35 7,41" fill="var(--ink-blue)"/>
+      <polygon points="15,28 24,14 33,19 26,33 17,33" fill="var(--ink-blue)"/>
+      <polygon points="24,22 31,21 26,33 20,30" fill="var(--ochre)"/>
+      <polygon points="21,21 6,9 18,12 27,19" fill="var(--copper)"/>
+      <polygon points="18,12 11,16 21,21" fill="var(--copper)" opacity=".75"/>
+      <polygon points="24,14 33,12 35,19 29,19" fill="var(--ink-blue)"/>
+      <polygon points="33,14 46,16 34,18" fill="var(--text)"/>
+      <line x1="35" y1="16" x2="43" y2="16" stroke="var(--canvas)" stroke-width="1"/>
+      <circle cx="31" cy="15" r="1.4" fill="var(--canvas)"/>
+    </symbol>
+  </svg>
+  {{{ trust_banner_html }}}
   {{{ header_html }}}
   <main id="contenido-principal" class="site-main">
     {{{ content_html }}}

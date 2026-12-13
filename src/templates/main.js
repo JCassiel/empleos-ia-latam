@@ -372,7 +372,7 @@
   // toggle del header y se persiste la elección manual, que manda
   // siempre sobre la hora del día.
   const THEME_KEY = "trabajaia:tema";
-  const THEME_META = { claro: "#f2efe6", oscuro: "#0e1513" };
+  const THEME_META = { claro: "#f6f3ec", oscuro: "#0e1216" };
   function initTheme() {
     const toggle = document.querySelector("#theme-toggle");
     const meta = document.querySelector('meta[name="theme-color"]');

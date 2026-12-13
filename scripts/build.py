@@ -2503,10 +2503,12 @@ def build_platform_es_legitima_page(
       <li><strong>Rango declarado:</strong> {html.escape(platform_range_label(platform, p_roles))}</li>
     </ul>
     <h2>Desglose de puntuación</h2>
+    <div class="table-scroll">
     <table class="data-table">
       <thead><tr><th>Dimensión</th><th>Peso</th><th>Puntuación</th></tr></thead>
       <tbody>{comp_rows}</tbody>
     </table>
+    </div>
     <h2>Señales de confianza documentadas</h2>
     <ul>{conf_items}</ul>
     <h2>Señales de alerta y cautela</h2>
@@ -2607,10 +2609,12 @@ def build_estafas_page(
       <li><strong>Solicitud anticipada de selfie + INE fuera de verificación formal:</strong> solo completa KYC en portales legítimos oficiales (Stripe, Persona, Onfido) dentro del dominio oficial.</li>
     </ul>
     <h2>Directorio de dominios oficiales verificados ({len(platforms)} plataformas)</h2>
+    <div class="table-scroll">
     <table class="data-table">
       <thead><tr><th>Plataforma (auditoría)</th><th>Dominio oficial</th><th>México</th><th>Veredicto</th></tr></thead>
       <tbody>{''.join(rows)}</tbody>
     </table>
+    </div>
     <h2>Qué hacer si ya compartiste datos o dinero</h2>
     <ul>
       <li>Bloquea de inmediato tu historial crediticio en Buró de Crédito y Círculo de Crédito si compartiste identificaciones oficiales.</li>
@@ -2799,7 +2803,7 @@ def build_es_legitima_content(
     <p>Resumen por nivel: {resumen}.</p>
     <section id="ranking"><h2>Ranking de legitimidad</h2>{''.join(tarjetas)}</section>
     <section id="tabla-pagos"><h2>Tabla comparativa de pagos en México y LATAM</h2>
-    <table><thead><tr><th>Plataforma</th><th>Procesador(es)</th><th>Frecuencia</th><th>Día de pago</th><th>Discrepancia / Estado</th><th>Elegibilidad México</th><th>Veredicto</th></tr></thead><tbody>{''.join(filas)}</tbody></table>
+    <div class="table-scroll"><table><thead><tr><th>Plataforma</th><th>Procesador(es)</th><th>Frecuencia</th><th>Día de pago</th><th>Discrepancia / Estado</th><th>Elegibilidad México</th><th>Veredicto</th></tr></thead><tbody>{''.join(filas)}</tbody></table></div>
     <p>Nota: los rangos por hora verificados están en cada ficha /plataformas/&lt;slug&gt; (data/platforms.json); su conversión puntual usa 1 USD = {tasa} MXN (2026-12-05). No se publican proyecciones de ingreso mensual.</p></section>
     <section id="metodologia"><h2>Cómo interpretar las puntuaciones provisionales y los «Pendiente de verificación»</h2>
     <p>La puntuación normalizada excluye del denominador los componentes en null, pero esos componentes bloquean el sello «Verificada». Begun cae en «Datos insuficientes» por tener solo 30% de cobertura (&lt; 50%). TrabajaIA no multiplica tarifas horarias por horas para proyectar ingresos mensuales. Metodología completa: <a href="/como-verificamos/">Cómo verificamos (/como-verificamos/)</a>.</p></section>
@@ -3248,11 +3252,12 @@ def build_indice_ia_content(index_data: dict[str, Any]) -> tuple[str, str]:
         "<section><h2>1. Mediana por plataforma</h2>"
         "<p>Las vacantes con paga <code>No publicada</code> se contabilizan en roles "
         "listados pero se excluyen de <code>n</code> y del cálculo de la mediana.</p>"
+        '<div class="table-scroll">'
         "<table><thead><tr><th>Plataforma</th><th>Roles listados</th><th>Con paga (n)</th>"
         "<th>Rango puntos medios (USD/h)</th><th>Mediana USD/h</th><th>Mediana MXN/h</th>"
         "<th>Estado</th></tr></thead><tbody>"
         + "\n".join(plat_html)
-        + "</tbody></table></section>"
+        + "</tbody></table></div></section>"
     )
 
     # 2. Desglose de roles con paga publicada.
@@ -3279,11 +3284,12 @@ def build_indice_ia_content(index_data: dict[str, Any]) -> tuple[str, str]:
         "<p>Ordenados ascendentemente por punto medio en USD/hora. Para conjuntos con "
         "tamaño par, la mediana corresponde al promedio de los dos valores centrales; "
         "para tamaño impar, al valor central.</p>"
+        '<div class="table-scroll">'
         "<table><thead><tr><th>#</th><th>Plataforma</th><th>Rol</th><th>Texto publicado</th>"
         "<th>Mín. USD/h</th><th>Máx. USD/h</th><th>Punto medio USD/h</th>"
         "<th>Punto medio MXN/h</th></tr></thead><tbody>"
         + "\n".join(role_html)
-        + "</tbody></table></section>"
+        + "</tbody></table></div></section>"
     )
 
     # 3-4. Medianas por idioma y por área.
@@ -3328,10 +3334,11 @@ def build_indice_ia_content(index_data: dict[str, Any]) -> tuple[str, str]:
             f"<section><h2>{numero}. Mediana por {titulo}</h2>"
             f"<p>Agrupación generada dinámicamente desde el campo <code>{campo}</code> de "
             "<code>data/roles.json</code> mostrando el tamaño de muestra <code>n</code> por grupo verificado.</p>"
+            '<div class="table-scroll">'
             "<table><thead><tr><th>"
             f"{titulo.capitalize()}</th><th>Con paga (n)</th><th>Rango puntos medios (USD/h)</th>"
             "<th>Mediana USD/h</th><th>Mediana MXN/h</th><th>Estado / Nota</th>"
-            "</tr></thead><tbody>" + "\n".join(out) + "</tbody></table></section>"
+            "</tr></thead><tbody>" + "\n".join(out) + "</tbody></table></div></section>"
         )
 
     parts.append(_dimension_section(3, "idioma", "language", index_data.get("medianas_por_idioma", [])))
@@ -6821,6 +6828,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "js_version": js_version,
                 "rates_json": rates_json,
                 "site_name": site["site_name"],
+                "trust_banner_html": (
+                    '<div class="trust-banner" role="region" aria-label="Editorial vacancy verification">'
+                    f'<span><strong>{len(open_roles)} verified open roles for Mexico</strong> · {len(active_platforms)} active platforms</span>'
+                    '<a href="/como-verificamos/">How we verify</a>'
+                    '<a href="/es-legitima/">Is it legit?</a>'
+                    '</div>'
+                    if lang == "en"
+                    else '<div class="trust-banner" role="region" aria-label="Verificación editorial de vacantes">'
+                    f'<span><strong>{len(open_roles)} vacantes abiertas verificadas para México</strong> · {len(active_platforms)} plataformas activas</span>'
+                    '<a href="/como-verificamos/">Cómo verificamos</a>'
+                    '<a href="/es-legitima/">¿Es legítima?</a>'
+                    '</div>'
+                ),
                 "header_html": header_html,
                 "content_html": content_html,
                 "footer_html": footer_html_en if lang == "en" else footer_html,
