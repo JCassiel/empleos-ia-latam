@@ -1,21 +1,21 @@
 {
   "schema_version": "1.0",
-  "run_at_utc": "2026-12-12T22:40:39Z",
-  "run_date": "2026-12-12",
+  "run_at_utc": "2026-12-13T11:39:27Z",
+  "run_date": "2026-12-13",
   "status": "ok",
   "dry_run": false,
   "totals": {
     "sources_configured": 13,
     "sources_active": 7,
-    "fetched": 468,
-    "publishable": 27,
-    "added": 27,
-    "updated": 0,
-    "quarantined": 379,
-    "duplicates": 62,
+    "fetched": 469,
+    "publishable": 0,
+    "added": 0,
+    "updated": 27,
+    "quarantined": 331,
+    "duplicates": 138,
     "collector_errors": 0,
     "roles_changed": true,
-    "fx_changed": false,
+    "fx_changed": true,
     "catalog_roles_after": 48
   },
   "sources": [
@@ -143,10 +143,10 @@
       "configured_mode": "publish",
       "effective_mode": "publish",
       "fetched": 228,
-      "publishable": 14,
-      "quarantined": 173,
-      "duplicates": 41,
-      "verified_existing": 0,
+      "publishable": 0,
+      "quarantined": 124,
+      "duplicates": 104,
+      "verified_existing": 14,
       "error": null
     },
     {
@@ -155,11 +155,11 @@
       "ats": "terac_board",
       "configured_mode": "publish",
       "effective_mode": "publish",
-      "fetched": 47,
-      "publishable": 12,
-      "quarantined": 35,
-      "duplicates": 0,
-      "verified_existing": 0,
+      "fetched": 48,
+      "publishable": 0,
+      "quarantined": 36,
+      "duplicates": 12,
+      "verified_existing": 12,
       "error": null
     },
     {
@@ -169,10 +169,10 @@
       "configured_mode": "publish",
       "effective_mode": "publish",
       "fetched": 60,
-      "publishable": 1,
+      "publishable": 0,
       "quarantined": 38,
-      "duplicates": 21,
-      "verified_existing": 0,
+      "duplicates": 22,
+      "verified_existing": 1,
       "error": null
     },
     {
@@ -190,12 +190,12 @@
     }
   ],
   "freshness": {
-    "today": "2026-12-12",
+    "today": "2026-12-13",
     "aging_threshold_days": 14,
     "stale_threshold_days": 30,
     "total_open_before": 48,
-    "fresh_count": 45,
-    "aging_count": 3,
+    "fresh_count": 43,
+    "aging_count": 5,
     "stale_count": 0,
     "expired_count": 0,
     "expired_ids": [],
@@ -204,19 +204,31 @@
         "id": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
         "platform_id": "telus",
         "last_verified": "2026-11-25",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "spanish-bilingual-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-11-25",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "mexican-spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-25",
-        "age_days": 17
+        "age_days": 18
+      },
+      {
+        "id": "market-research-expert-insights-ai-trainer-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-11-28",
+        "age_days": 15
+      },
+      {
+        "id": "data-analysis-expert-evaluator-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-11-28",
+        "age_days": 15
       }
     ],
     "stale_roles": []
@@ -224,11 +236,11 @@
   "fx": {
     "status": "ok",
     "provider": "ExchangeRate-API (open.er-api.com)",
-    "date": "2026-12-12",
-    "usd_mxn": 19.8831,
+    "date": "2026-12-13",
+    "usd_mxn": 19.8545,
     "age_days": 0,
     "is_stale": false,
-    "changed": false,
+    "changed": true,
     "errors": []
   }
 }
