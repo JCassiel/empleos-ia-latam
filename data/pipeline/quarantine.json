@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-13T11:39:27Z",
-  "run_date": "2026-12-13",
-  "count": 331,
+  "generated_at_utc": "2026-12-14T11:39:21Z",
+  "run_date": "2026-12-14",
+  "count": 329,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -2106,6 +2106,21 @@
       "candidate_id": "strategic-sourcer-fulfillment-argentina-appen"
     },
     {
+      "source_id": "appen-greenhouse",
+      "platform_id": "appen",
+      "ats": "greenhouse",
+      "external_id": "4010507201",
+      "title": "Strategic Sourcing Lead – Fulfillment (Mexico, Brazil, Argentina)",
+      "location": "Mexico",
+      "is_remote": true,
+      "url": "https://job-boards.anz.greenhouse.io/appen/jobs/4010507201",
+      "reasons": [
+        "not_ai_training_role",
+        "referral_not_verified"
+      ],
+      "candidate_id": "strategic-sourcing-lead-fulfillment-mexico-brazil-argentina-appen"
+    },
+    {
       "source_id": "invisible-greenhouse",
       "platform_id": "meridial",
       "ats": "greenhouse",
@@ -4102,6 +4117,21 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "IKlT94RivS5EQwt-",
+      "title": "Strategic Projects Lead @ Terac",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/IKlT94RivS5EQwt-",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "strategic-projects-lead-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "DAk-N3Ta5toET7mh",
       "title": "US-Based CPAs: Paid AI Training for Accounting Tasks",
       "location": "Remote",
@@ -4338,22 +4368,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "j73ClFMsPlOW6-DX",
-      "title": "Marketing Professionals: Feedback on Creative and Production Workflows",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/j73ClFMsPlOW6-DX",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "marketing-professionals-feedback-on-creative-and-production-workflows-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "vTEoi_bNuk657Z77",
       "title": "Software Developers: Interview on AI Assistant Integrations",
       "location": "Sin ubicación",
@@ -4496,21 +4510,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "mseBTQUsB2SoCVBO",
-      "title": "Accountants: Ongoing Paid Project for QuickBooks Workflows",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/mseBTQUsB2SoCVBO",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "accountants-ongoing-paid-project-for-quickbooks-workflows-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "lQbGuQLm6UM9lr8_",
       "title": "NYC Talent Buyers: Evaluate Emerging Musician Profiles",
       "location": "Sin ubicación",
@@ -4521,21 +4520,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "nyc-talent-buyers-evaluate-emerging-musician-profiles-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "DD1yZ44NtSwmheGu",
-      "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/DD1yZ44NtSwmheGu",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "software-engineers-data-scientists-ai-slide-deck-evaluation-terac"
     },
     {
       "source_id": "terac-board",
@@ -4567,21 +4551,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "pre-contacted-participants-brazil-video-recording-study-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "lRmx_4VAyyRUiMER",
-      "title": "Legal Professionals: Paid Engagement on Specialized Workflows",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/lRmx_4VAyyRUiMER",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "legal-professionals-paid-engagement-on-specialized-workflows-terac"
     },
     {
       "source_id": "terac-board",
@@ -5196,6 +5165,108 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "d3772eed-33ab-404e-b149-772de1d21bf3",
+      "title": "US Taxpayer - Paid Data Sourcing Opportunity",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/d3772eed-33ab-404e-b149-772de1d21bf3",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "us-taxpayer-paid-data-sourcing-opportunity-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "9c08e66a-800a-45e1-9a82-20744fc33a6a",
+      "title": "Legal Expert (Patent Litigation)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/9c08e66a-800a-45e1-9a82-20744fc33a6a",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "legal-expert-patent-litigation-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "4baa1b2f-b55d-4e1b-a4ff-b710f8b2bb9a",
+      "title": "Legal Expert (Real Estate Law)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/4baa1b2f-b55d-4e1b-a4ff-b710f8b2bb9a",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "legal-expert-real-estate-law-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "899dfb10-ad77-4cf1-beac-fd696cd94bb0",
+      "title": "Legal Expert (Tax Law)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/899dfb10-ad77-4cf1-beac-fd696cd94bb0",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "legal-expert-tax-law-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "1af21ae6-d6e2-48b0-ba6a-733bf084d7c5",
+      "title": "Legal Expert (Food and Drug Law)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/1af21ae6-d6e2-48b0-ba6a-733bf084d7c5",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "legal-expert-food-and-drug-law-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "1f9bee1a-cdd2-48f6-998b-9cb431d5d009",
+      "title": "Legal Expert (Sports Law)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/1f9bee1a-cdd2-48f6-998b-9cb431d5d009",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "legal-expert-sports-law-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "10fde824-3183-472a-b5e7-e226b783bece",
       "title": "Management Consultant",
       "location": "Sin ubicación pública en SSR",
@@ -5261,108 +5332,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "sales-specialist-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
-      "title": "Backend Engineer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/ef9ab42f-cf16-4df0-9ce5-83027f2be57e",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "backend-engineer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "52aa43d8-136f-49e9-878b-8d2c0294cfbd",
-      "title": "Software Developer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/52aa43d8-136f-49e9-878b-8d2c0294cfbd",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "software-developer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
-      "title": "Full Stack Developer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/2be2c6aa-c90f-4308-85ce-9c1d04e03c30",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "full-stack-developer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "e907ce21-988d-4d34-87b1-a902bbd07316",
-      "title": "Frontend Engineer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/e907ce21-988d-4d34-87b1-a902bbd07316",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "frontend-engineer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "9a3c088d-285b-4414-8c98-1c30902f0588",
-      "title": "Language Reviewer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/9a3c088d-285b-4414-8c98-1c30902f0588",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "language-reviewer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "800e69d8-bb47-4210-99f3-37046b2583c4",
-      "title": "Paid Video Recording Opportunity (Germany)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/800e69d8-bb47-4210-99f3-37046b2583c4",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "paid-video-recording-opportunity-germany-micro1"
     }
   ]
 }
