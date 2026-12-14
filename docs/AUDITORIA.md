@@ -1277,3 +1277,702 @@ plataforma [media], (2) "Preguntas frecuentes" en español en /en/
 proceso], (4) cabeceras de seguridad incompletas [media-baja],
 (5) pasada móvil pendiente de verificar. Se avisa a Cassiel por (1) y
 (2): son defectos visibles hoy en páginas en vivo.
+
+## 7 dic 2026 ~19:00 — Monitoreo de la tarde (todo en verde)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, plataforma Mercor (/plataformas/mercor/ da
+  308 -> 200 sin barra) y categoría /categorias/entrenamiento-de-ia
+  (308 -> 200), además de /en/, /en/jobs/, sitemap.xml (224 URLs,
+  lastmod uniforme 2026-12-05, sin cambio), feed.xml, robots.txt y
+  llms.txt, todos en 200 con títulos, meta description, canonical y
+  Open Graph correctos. 404 real verificado
+  (/no-existe-xyz-monitoreo-tarde-2026-12-07/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos referenciados: /main.css,
+  /main.js, /favicon.svg, /og-image.jpg, logos e imágenes de blog en
+  200. Los 77 enlaces internos únicos de las 5 páginas revisadas
+  responden 200. La tasa en vivo es la de hoy (1 USD = 19.7658 MXN).
+- Sync de hoy (sync-log-2026-12-07.md): 126 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas. Deploy OK, commit de datos
+  registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano — las mismas de la mañana,
+  sin cambios: las tres primeras siguen excluidas por no tener
+  programa de referidos (regla durable); Sovrano sigue excluida por
+  paga bajo el piso (€8/hora, listado viejo). Sin plataforma nueva que
+  valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (12 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos detectados esta tarde; sin idea concreta nueva que
+  amerite aviso. Los huecos ya registrados en la auditoría semanal de
+  hoy (cabeceras de seguridad incompletas, lastmod uniforme, proceso
+  del sync sin pytest, pasada móvil pendiente) siguen igual, sin
+  cambios esta tarde.
+- Sin hallazgos nuevos que avisar a Cassiel: no hay errores en vivo,
+  ni mejoras urgentes, ni roles/plataformas nuevos pendientes.
+
+## 8 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 1 candidata nueva)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, plataforma Mercor (/plataformas/mercor/ da
+  308 -> 200 sin barra) y categoría /categorias/entrenamiento-de-ia,
+  además de /en/, /en/jobs/, sitemap.xml (224 URLs, lastmod uniforme
+  2026-12-05, sin cambio), feed.xml, robots.txt y llms.txt, todos en
+  200. 404 real verificado
+  (/no-existe-xyz-monitoreo-manana-2026-12-08/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css, /main.js,
+  /favicon.svg y /og-image.jpg en 200. Los 71 enlaces internos únicos
+  de home, /empleos/ y /plataformas/ responden 200/308, ninguno roto.
+  La tasa en vivo es la de hoy (1 USD = 19.8208 MXN).
+- Sync de hoy (sync-log-2026-12-08.md): 128 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas. Deploy OK (Cloudflare
+  Pages), commit 5817ca2 registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (las mismas de ayer, excluidas
+  por regla durable sin referidos / paga bajo el piso) y **Grayder
+  (nueva hoy)**: rol "Bilingual Medical Chat Translation Review
+  (Latin American Spanish)" a $15/hr, México elegible, alertado en la
+  revisión diaria de vacantes de hoy. No se puede publicar hasta
+  verificar si Grayder tiene programa de referidos y su homepage
+  oficial; es la única candidata nueva que vale investigar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (13 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos esta mañana. Persiste el hallazgo ya avisado ayer:
+  "Preguntas frecuentes" en español visible en la home EN (1
+  ocurrencia, sin cambio). Sin idea concreta nueva que amerite aviso
+  más allá de verificar a Grayder.
+- Se avisa a Cassiel solo por Grayder como candidata a investigar
+  (referido por confirmar); no hay errores en vivo.
+
+## 8 dic 2026 ~19:00 — Monitoreo de la tarde (sin cambios desde la mañana)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, plataforma Mercor (/plataformas/mercor/ da
+  308 -> 200 sin barra) y categoría /categorias/entrenamiento-de-ia
+  (308 -> 200), además de /en/, /en/jobs/, sitemap.xml (224 URLs,
+  lastmod uniforme 2026-12-05, sin cambio), feed.xml, robots.txt y
+  llms.txt, todos en 200 con título, meta description, canonical y
+  Open Graph correctos; JSON-LD presente (7 bloques en home, 16 en
+  /empleos/, 12 en Mercor). 404 real verificado
+  (/no-existe-xyz-monitoreo-tarde-2026-12-08/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css?v=b444a88b,
+  /main.js?v=a0e5a8c0, /favicon.svg y /og-image.jpg en 200. De 86
+  enlaces internos únicos en las 5 páginas revisadas, los únicos que
+  no responden 200/308 son 5 hrefs `/cdn-cgi/l/email-protection#...`
+  de Cloudflare (correo ofuscado que se decodifica en el navegador;
+  no son enlaces rotos). La tasa en vivo es la de hoy
+  (1 USD = 19.8208 MXN).
+- Sync de hoy (sync-log-2026-12-08.md): 128 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas. Deploy OK (Cloudflare
+  Pages), commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla durable
+  sin referidos / paga bajo el piso) y Grayder (nueva hoy, ya avisada
+  esta mañana: rol de revisión de traducción médica ES-LATAM a
+  $15/hr, México elegible; falta verificar programa de referidos y
+  homepage oficial antes de poder publicarla). Sin otra plataforma
+  nueva que valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (13 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos esta tarde. Persiste sin cambio el hallazgo ya avisado:
+  "Preguntas frecuentes" en español visible en la home EN
+  (1 ocurrencia). Sin idea concreta nueva que amerite aviso más allá
+  de lo ya avisado esta mañana (Grayder).
+- Sin errores en vivo ni hallazgos nuevos que avisar a Cassiel.
+
+## 9 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH + curl --resolve, 104.21.56.5): home,
+  /empleos/, /plataformas/, plataforma Mercor (/plataformas/mercor) y
+  categoría /categorias/evaluacion-generalista, además de /en/,
+  /en/jobs/, sitemap.xml, robots.txt, feed.xml y llms.txt, todos en
+  200 con título, meta description, canonical y Open Graph correctos
+  y lang es-MX. 404 real verificado
+  (/no-existe-xyz-monitoreo-manana-2026-12-09/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css?v=b444a88b,
+  /main.js?v=a0e5a8c0, /favicon.svg, /og-image.jpg y logos
+  (mercor, alignerr, telus) en 200. Muestra de enlaces internos de
+  /empleos/ (18 URLs de rol): todas en 200, ninguna rota. La tasa en
+  vivo es la de hoy (1 USD = 19.8809 MXN).
+- Sync de hoy (sync-log-2026-12-09.md): 132 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas de cambio. Deploy OK
+  (Cloudflare Pages), commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla
+  durable sin referidos / paga bajo el piso) y Grayder (ya avisada
+  ayer 8 dic: rol de revisión de traducción médica ES-LATAM a
+  $15/hr, México elegible; falta verificar programa de referidos y
+  homepage oficial antes de poder publicarla). Sin plataforma nueva
+  hoy que valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (14 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos esta mañana. Persiste sin cambio el hallazgo ya
+  avisado: "Preguntas frecuentes" en español visible en la home EN
+  (1 ocurrencia). Sin idea concreta nueva que amerite aviso más allá
+  de lo ya avisado (Grayder).
+- Sin errores en vivo ni hallazgos nuevos que avisar a Cassiel.
+
+## 9 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a 172.67.175.31,
+  DNS sintético del sandbox 198.18.9.46): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categorías
+  /categorias/evaluacion-en-espanol y /categorias/entrenamiento-de-ia,
+  además de /en/, /en/jobs/, sitemap.xml (224 URLs, lastmod uniforme
+  2026-12-05, sin cambio), feed.xml, robots.txt y llms.txt, todos en
+  200 con título, meta description, canonical y Open Graph correctos.
+  404 real verificado
+  (/no-existe-xyz-monitoreo-tarde-2026-12-09/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css?v=b444a88b,
+  /main.js?v=a0e5a8c0, /favicon.svg y /og-image.jpg en 200; JSON-LD
+  presente (7 bloques en home). Muestra de enlaces internos de
+  /empleos/ (fichas de rol, /glosario/, /plataformas/mercor,
+  categoría) en 200, ninguno roto. La tasa en vivo es la de hoy
+  (1 USD = 19.8809 MXN).
+- Sync de hoy (sync-log-2026-12-09.md): 132 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas de cambio. Deploy OK
+  (Cloudflare Pages), commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla durable
+  sin referidos / paga bajo el piso y elegibilidad) y Grayder (ya
+  avisada el 8 dic; sin novedad esta tarde: falta verificar programa
+  de referidos y homepage oficial antes de poder publicarla, y por la
+  regla durable no se publica ninguna plataforma sin referido
+  funcionando). Sin plataforma nueva hoy que valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (14 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos esta tarde. Persiste sin cambio el hallazgo ya
+  avisado: "Preguntas frecuentes" en español visible en la home EN
+  (1 ocurrencia). Sin idea concreta nueva que amerite aviso más allá
+  de lo ya avisado (Grayder).
+- Sin errores en vivo ni hallazgos nuevos que avisar a Cassiel.
+
+## 10 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a 172.67.175.31):
+  home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor) y categorías
+  /categorias/evaluacion-en-espanol y /categorias/entrenamiento-de-ia,
+  además de /en/, /en/jobs/, sitemap.xml (224 URLs, lastmod uniforme
+  2026-12-05, sin cambio e idéntico al local), feed.xml, robots.txt y
+  llms.txt, todos en 200 con título, meta description, canonical y
+  Open Graph correctos y lang es-MX. 404 real verificado
+  (/no-existe-xyz-monitoreo-manana-2026-12-10/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css?v=b444a88b,
+  /main.js?v=a0e5a8c0, /favicon.svg, /og-image.jpg y logos (mercor,
+  telus, micro1, alignerr) en 200. Muestra de enlaces internos de
+  /empleos/ (fichas de rol incl. spanish-audio-recording-expert-mexico-
+  micro1 y ai-trainer-specialist-alignerr, /plataformas/mercor,
+  /categorias/evaluacion-generalista, /glosario/) en 200, ninguno roto.
+  JSON-LD presente (7 bloques en home, 16 en /empleos/). La tasa en
+  vivo es la de hoy (1 USD = 19.78 MXN).
+- Sync de hoy (sync-log-2026-12-10.md): 136 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas de cambio. Deploy OK
+  (Cloudflare Pages), commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla durable
+  sin referidos / paga bajo el piso y elegibilidad) y Grayder (ya
+  avisada el 8 dic y descartada: sin programa de referidos verificado
+  no se publica ninguna plataforma). Sin plataforma nueva hoy que
+  valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (15 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores). El rol de
+  micro1 Spanish Audio Recording Expert avisado el 3 dic ya está en
+  el catálogo (last_verified 2026-12-03).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos esta mañana. Persiste sin cambio el hallazgo ya
+  avisado: "Preguntas frecuentes" en español visible en la home EN
+  (1 ocurrencia). Sin idea concreta nueva que amerite aviso.
+- Sin errores en vivo ni hallazgos nuevos que avisar a Cassiel.
+
+## 10 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a 172.67.175.31):
+  home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor) y categorías
+  /categorias/evaluacion-generalista, /categorias/evaluacion-en-espanol
+  y /categorias/entrenamiento-de-ia, además de /en/, /en/jobs/,
+  sitemap.xml (224 URLs, lastmod uniforme 2026-12-05, sin cambio),
+  feed.xml, robots.txt y llms.txt, todos en 200 con título, meta
+  description, canonical y Open Graph correctos y lang es-MX
+  (home EN con lang="en"). 404 real verificado
+  (/no-existe-xyz-monitoreo-tarde-2026-12-10/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos:
+  /main.css?v=b444a88b, /main.js?v=a0e5a8c0, /favicon.svg,
+  /og-image.jpg y logos (mercor, telus, micro1, alignerr, anyoneai,
+  outlier) en 200. Muestra de enlaces internos de /empleos/ (17
+  fichas de rol, incl. spanish-audio-recording-expert-mexico-micro1 y
+  ai-trainer-specialist-alignerr, y /glosario/) en 200, ninguno roto.
+  JSON-LD presente (7 bloques en home, 16 en /empleos/). La tasa en
+  vivo es la de hoy (1 USD = 19.78 MXN).
+- Sync de hoy (sync-log-2026-12-10.md): 136 roles revisados, 0 nuevos
+  publicados; solo actualización de tasas de cambio. Deploy OK
+  (Cloudflare Pages), commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla durable
+  sin referidos / paga bajo el piso y elegibilidad) y Grayder (ya
+  avisada el 8 dic y descartada: sin programa de referidos verificado
+  no se publica ninguna plataforma). Sin plataforma nueva hoy que
+  valga agregar.
+- Frescura: 17 roles abiertos, ninguno con last_verified mayor a 30
+  días; el más viejo es 2026-11-25 (15 días). 1 rol sin paga publicada
+  (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin huecos
+  de SEO nuevos esta tarde. Persiste sin cambio el hallazgo ya
+  avisado: "Preguntas frecuentes" en español visible en la home EN
+  (1 ocurrencia). Sin idea concreta nueva que amerite aviso.
+- Sin errores en vivo ni hallazgos nuevos que avisar a Cassiel.
+
+## 11 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 2 roles nuevos publicados)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a 172.67.175.31):
+  home, /empleos/, /plataformas/, plataformas Mercor
+  (/plataformas/mercor) y Alignerr (/plataformas/alignerr) y
+  categorías /categorias/evaluacion-en-espanol y
+  /categorias/entrenamiento-de-ia, además de /en/, /en/jobs/,
+  sitemap.xml (226 URLs, lastmod uniforme 2026-12-11, incluye los
+  2 roles nuevos), feed.xml, robots.txt y llms.txt, todos en 200
+  con título, meta description, canonical y Open Graph correctos.
+  404 real verificado
+  (/no-existe-xyz-monitoreo-manana-2026-12-11/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css?v=b444a88b,
+  /main.js?v=a0e5a8c0, /favicon.svg, /og-image.jpg y logos
+  (alignerr, anyoneai, appen, begun, claru, dataannotation,
+  dataforce, handshake, lionbridge, mercor, meridial, micro1,
+  mindrift, oneforma, outlier, remoexperts, telus, terac, turing)
+  en 200. Los 46 enlaces internos de /empleos/ en 200, ninguno roto.
+  JSON-LD presente (7 bloques en home, 18 en /empleos/). La tasa en
+  vivo es la de hoy (1 USD = 19.9224 MXN).
+- Sync de hoy (sync-log-2026-12-11.md): 141 roles revisados,
+  2 nuevos publicados y ya en vivo con su ficha y botón de aplicar
+  al referido propio de la plataforma (verificado en la ficha, sin
+  exponer el agregador de origen): Alignerr "Spanish Language
+  Expert: AI Search Quality Evaluation" ($25–$35/hora,
+  /empleos/spanish-language-expert-ai-search-quality-evaluation-alignerr/)
+  y Mercor "AI Chat Generalist (AI Interaction Specialist -
+  Evaluator)" ($30/hora,
+  /empleos/ai-chat-generalist-ai-interaction-specialist-evaluator-mercor/).
+  Deploy OK (Cloudflare Pages), commit e113651.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla
+  durable sin referidos / paga bajo el piso y elegibilidad) y
+  Grayder (ya avisada el 8 dic y descartada). Sin plataforma nueva
+  hoy que valga agregar.
+- Frescura: 19 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (16 días). 1 rol sin paga
+  publicada (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejora concreta (latente, sin impacto hoy): el rol nuevo de
+  Mercor trae como URL de origen himalayas.app, que NO está en
+  `COMPETITOR_AGGREGATORS` de scripts/build.py. Hoy no se expone
+  porque el referido de Mercor tiene precedencia en
+  `role_apply_url`, pero conviene agregar himalayas.app a la lista
+  (y al test) para que la guardia cubra futuros roles sin referido
+  de plataforma. No se modificó nada en este monitoreo.
+- Persiste sin cambio el hallazgo ya avisado: "Preguntas
+  frecuentes" en español visible en la home EN (1 ocurrencia).
+- Sin errores en vivo. Aviso a Cassiel por los 2 roles nuevos
+  publicados y la mejora latente de himalayas.app.
+
+## 11 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedades desde la mañana)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a 172.67.175.31):
+  home, /empleos/, /plataformas/, plataformas Mercor
+  (/plataformas/mercor) y Alignerr (/plataformas/alignerr),
+  categorías /categorias/evaluacion-en-espanol y
+  /categorias/entrenamiento-de-ia, /en/, /en/jobs/, sitemap.xml
+  (226 URLs, lastmod uniforme 2026-12-11), feed.xml, robots.txt y
+  llms.txt, todos en 200. Las fichas de los 2 roles nuevos de hoy
+  (Alignerr Spanish Language Expert y Mercor AI Chat Generalist)
+  siguen en 200. 404 real verificado
+  (/no-existe-xyz-monitoreo-tarde-2026-12-11/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css?v=b444a88b,
+  /main.js?v=a0e5a8c0, /favicon.svg, /og-image.jpg y /hero.webp en
+  200. Los 47 enlaces internos de /empleos/ en 200, ninguno roto.
+  JSON-LD presente (7 bloques en home, 18 en /empleos/). La tasa en
+  vivo sigue siendo la de hoy (1 USD = 19.9224 MXN), lang es-MX.
+- Sync de hoy (sync-log-2026-12-11.md), sin cambio desde la mañana:
+  141 roles revisados, 2 nuevos publicados (ya avisados en el
+  monitoreo de la mañana), deploy OK y commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs, Sovrano y Grayder, todas ya
+  evaluadas y excluidas/descartadas por regla durable sin referidos
+  o paga/eligibilidad. Sin plataforma nueva que valga agregar.
+- Frescura: 19 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (16 días). 1 rol sin paga
+  publicada (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Persisten sin cambio los
+  hallazgos ya avisados: "Preguntas frecuentes" en español en la
+  home EN (1 ocurrencia) y himalayas.app fuera de
+  `COMPETITOR_AGGREGATORS` en scripts/build.py (latente, sin
+  exposición hoy). Sin idea concreta nueva que amerite aviso.
+- Sin errores en vivo ni hallazgos nuevos que avisar a Cassiel.
+
+## 12 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 2 roles nuevos publicados)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a 172.67.175.31):
+  home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor) y categorías
+  /categorias/evaluacion-en-espanol y
+  /categorias/evaluacion-generalista, además de /en/, /en/jobs/,
+  sitemap.xml (228 URLs, lastmod uniforme 2026-12-12, incluye los
+  2 roles nuevos), feed.xml, robots.txt y llms.txt, todos en 200
+  con título, meta description, canonical y Open Graph correctos,
+  lang es-MX (home EN lang="en"). 404 real verificado
+  (/no-existe-xyz-monitoreo-manana-2026-12-12/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos:
+  /main.css?v=b444a88b, /main.js?v=a0e5a8c0, /favicon.svg,
+  /og-image.jpg, /hero.webp y logos (mercor, alignerr, anyoneai,
+  micro1, outlier, telus) en 200. Los 48 enlaces internos de
+  /empleos/ en 200, ninguno roto. JSON-LD presente (7 bloques en
+  home, 20 en /empleos/). La tasa en vivo es la de hoy
+  (1 USD = 19.8831 MXN).
+- Sync de hoy (sync-log-2026-12-12.md): 145 roles revisados,
+  2 nuevos publicados y ya en vivo con su ficha y botón de aplicar
+  al referido propio de Mercor (sin exponer aitrainer.work, que
+  ya está en `COMPETITOR_AGGREGATORS`): Mercor "Experienced
+  Generalist" ($45–$60/hora,
+  /empleos/experienced-generalist-mercor/) y Mercor "Generalists"
+  ($50/hora, /empleos/generalists-mercor/), ambos dificultad
+  alta. Deploy OK (Cloudflare Pages), commit de datos registrado.
+- Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI, Lilt, Rise Data Labs y Sovrano (excluidas por regla
+  durable sin referidos / paga bajo el piso y elegibilidad) y
+  Grayder (ya avisada el 8 dic y descartada). Sin plataforma nueva
+  hoy que valga agregar.
+- Frescura: 21 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (17 días). 1 rol sin paga
+  publicada (Alignerr AI Trainer Specialist, como días anteriores).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Persisten sin cambio los
+  hallazgos ya avisados: "Preguntas frecuentes" en español en la
+  home EN (1 ocurrencia) y himalayas.app fuera de
+  `COMPETITOR_AGGREGATORS` en scripts/build.py (latente, sin
+  exposición hoy). Sin idea concreta nueva que amerite aviso.
+- Sin errores en vivo. Aviso a Cassiel por los 2 roles nuevos
+  publicados.
+## 12 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; +27 roles de cosecha y rediseño V5 en vivo)
+
+- Sitio en vivo sin errores (DoH Cloudflare/Google + `curl --resolve`
+  a 172.67.175.31): home, /empleos/, /plataformas/, plataformas
+  Mercor (/plataformas/mercor) y Alignerr (/plataformas/alignerr),
+  categorías /categorias/evaluacion-en-espanol y
+  /categorias/evaluacion-generalista, /en/, /en/jobs/, sitemap.xml
+  (281 URLs, lastmod por fechas reales), feed.xml, robots.txt y
+  llms.txt, todos en 200 con título, meta description, canonical y
+  Open Graph correctos, lang es-MX (home EN lang="en"). 404 real
+  verificado (/no-existe-xyz-monitoreo-tarde-2026-12-12/ -> 404
+  "Página no encontrada — TrabajaIA"). Sin assets rotos: /main.css,
+  /main.js, /favicon.svg, /og-image.jpg y /hero.webp en 200. Los 78
+  enlaces internos de /empleos/ en 200, ninguno roto. JSON-LD
+  presente (7 bloques en home, 46 en /empleos/). La tasa en vivo
+  sigue siendo la de hoy (1 USD = 19.8831 MXN).
+- Cambio grande desde la mañana (commits de hoy 14:23–16:42):
+  rediseño V5 «La Mesa de Criterio» en home, pipeline/cosecha con
+  adaptadores públicos y páginas SEO Pareto. Roles abiertos: 48
+  (21 en la mañana). La cosecha agregó 27 roles (AnyoneAI 14,
+  Terac 12, Alignerr 1; todos mexico_eligible=true,
+  last_verified 2026-12-12) y ya están en vivo; fichas muestreadas
+  (AnyoneAI Accountant, Terac Senior Designers, Alignerr Technical
+  Project Builder) aplican con el referido propio de la plataforma
+  (via=jesus-cassiel, terac.com/refer/, referral-code de Alignerr),
+  sin exponer agregadores competidores. Páginas nuevas en 200:
+  /plataformas/mercor/es-legitima/, /estafas/ y /publicar-vacante/.
+- Sync de hoy (sync-log-2026-12-12.md), sin cambio desde la mañana:
+  145 roles revisados, 2 nuevos de Mercor ya avisados, deploy OK.
+  Plataformas que el sync marcó "no está en platforms.json": RWS
+  TrainAI (2), Lilt, Rise Data Labs, Sovrano y Grayder, todas ya
+  evaluadas y excluidas/descartadas. Sin plataforma nueva que valga
+  agregar.
+- Frescura: 48 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (17 días). Ahora son 2 roles
+  sin paga publicada: Alignerr AI Trainer Specialist (como días
+  anteriores) y el nuevo Terac Computational Biologists.
+- Mejora concreta: 26 de los 27 roles cosechados quedaron con
+  dificultad "media", incluidos Board-Certified Dermatologists
+  ($200/hora), Senior Designers & Art Directors ($350/hora), Quant
+  Finance Expert ($150/hora) y Legal Professionals ($115/hora);
+  solo Computer Science PhD quedó "alta". Conviene recalibrar la
+  dificultad de roles especialistas con credencial para no
+  subestimarla frente al visitante.
+- Observación de rendimiento: la home V5 pesa ~201 KB de HTML con
+  CSS/JS inline (1 bloque <style>, 13 <script>, sin referencias a
+  /main.css ni /main.js); funciona, pero pierde caché de assets.
+  Vigilar si crece.
+- Persisten sin cambio los hallazgos ya avisados: "Preguntas
+  frecuentes" en español en la home EN (1 ocurrencia) y
+  himalayas.app fuera de `COMPETITOR_AGGREGATORS` en
+  scripts/build.py (latente, sin exposición hoy). /blog/ y
+  /categorias/ dan 404 pero nada interno ni el sitemap los enlaza.
+- Sin errores en vivo. Aviso a Cassiel por los 27 roles nuevos de
+  la cosecha ya publicados y la recalibración de dificultad. No se
+  modificó el sitio ni los datos en este monitoreo.
+## 13 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 1 rol nuevo publicado)
+
+- Sitio en vivo sin errores (DoH Cloudflare + `curl --resolve`
+  a 172.67.175.31): home, /empleos/, /plataformas/, plataforma
+  Mercor (/plataformas/mercor), categorías
+  /categorias/evaluacion-en-espanol y
+  /categorias/evaluacion-generalista, además de /en/, /en/jobs/,
+  sitemap.xml (282 URLs, incluye el rol nuevo), feed.xml,
+  robots.txt y llms.txt, todos en 200 con título, meta
+  description, canonical y Open Graph correctos, lang es-MX
+  (home EN lang="en"). 404 real verificado
+  (/no-existe-xyz-monitoreo-manana-2026-12-13/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css,
+  /main.js, /favicon.svg, /og-image.jpg, /hero.webp y logos
+  (alignerr, anyoneai, mercor, micro1, outlier, telus, terac)
+  en 200. Los 79 enlaces internos de /empleos/ en 200, ninguno
+  roto. JSON-LD presente (7 bloques en home, 47 en /empleos/).
+  La tasa en vivo es la de hoy (1 USD = 19.8545 MXN; el 19.8831
+  en el HTML es solo el fallback del script). La home anuncia
+  49 vacantes abiertas, consistente con roles.json.
+- Sync de hoy (sync-log-2026-12-13.md): 149 roles revisados,
+  1 nuevo publicado y ya en vivo con su ficha y botón de aplicar
+  al referido propio de Mercor (sin exponer agregadores
+  competidores): Mercor "Generalist Annotator — Health AI
+  Conversation Quality Evaluation" ($20–$160/hora, dificultad
+  sencilla, /empleos/generalist-annotator-health-ai-conversation-quality-evaluation-mercor/).
+  Deploy OK (Cloudflare Pages), commit de datos registrado.
+  La cosecha diaria de hoy no agregó roles (0 nuevas,
+  27 reverificadas).
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano y Grayder,
+  todas ya evaluadas y excluidas/descartadas en días anteriores
+  (sin referidos / paga bajo el piso / elegibilidad). Sin
+  plataforma nueva hoy que valga agregar.
+- Frescura: 49 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (18 días). Siguen 2
+  roles sin paga publicada: Alignerr AI Trainer Specialist y
+  Terac Computational Biologists.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Persisten sin cambio los
+  hallazgos ya avisados: recalibración de dificultad de roles
+  especialistas (p. ej. Dermatologists $200/hora y Senior
+  Designers $350/hora siguen "media"; el rol nuevo de Health AI
+  entró como "sencilla" pese al rango $20–$160/hora),
+  "Preguntas frecuentes" en español en la home EN (1
+  ocurrencia) y himalayas.app fuera de `COMPETITOR_AGGREGATORS`
+  en scripts/build.py (latente: la URL fuente del rol nuevo es
+  de himalayas.app, pero el botón de aplicar va al referido de
+  Mercor y no se expone en la ficha). Sin idea concreta nueva
+  que amerite aviso aparte.
+- Sin errores en vivo. Aviso a Cassiel por el rol nuevo
+  publicado. No se modificó el sitio ni los datos en este
+  monitoreo.
+## 13 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin cambios desde la mañana)
+
+- Sitio en vivo sin errores (DoH Cloudflare/Google + `curl --resolve`
+  a 172.67.175.31): home, /empleos/, /plataformas/, plataforma
+  Mercor (/plataformas/mercor), categorías
+  /categorias/evaluacion-en-espanol y
+  /categorias/evaluacion-generalista, además de /en/, /en/jobs/,
+  sitemap.xml (282 URLs), feed.xml, robots.txt y llms.txt, todos
+  en 200 con título, meta description, canonical y Open Graph
+  correctos, lang es-MX (home EN lang="en"). 404 real verificado
+  (/no-existe-xyz-monitoreo-tarde-2026-12-13/ -> 404 "Página no
+  encontrada — TrabajaIA"). Sin assets rotos: /main.css, /main.js,
+  /favicon.svg, /og-image.jpg, /hero.webp y logos PNG (alignerr,
+  anyoneai, mercor, micro1, outlier, telus, terac) en 200. Los 80
+  enlaces internos de /empleos/ en 200, ninguno roto. JSON-LD
+  presente (7 bloques en home, 47 en /empleos/). La tasa en vivo
+  sigue siendo la de hoy (1 USD = 19.8545 MXN; el 19.8831 en el
+  HTML es solo el fallback del script). La home anuncia 49
+  vacantes abiertas, consistente con roles.json.
+- Sync de hoy (sync-log-2026-12-13.md), sin cambio desde la
+  mañana: 149 roles revisados, 1 nuevo ya publicado y avisado
+  (Mercor "Generalist Annotator — Health AI Conversation Quality
+  Evaluation", $20–$160/hora, ficha en 200 con botón al referido
+  propio de Mercor, sin exponer agregadores competidores).
+  Deploy OK (Cloudflare Pages). Sin commits nuevos desde el
+  monitoreo de la mañana.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano y Grayder, todas
+  ya evaluadas y excluidas/descartadas en días anteriores. Sin
+  plataforma nueva hoy que valga agregar.
+- Frescura: 49 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (18 días). Siguen 2
+  roles sin paga publicada: Alignerr AI Trainer Specialist y
+  Terac Computational Biologists.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Persisten sin cambio los
+  hallazgos ya avisados: recalibración de dificultad de roles
+  especialistas (p. ej. el rol nuevo de Health AI sigue
+  "sencilla" pese al rango $20–$160/hora), "Preguntas frecuentes"
+  en español en la home EN (1 ocurrencia) y himalayas.app fuera
+  de `COMPETITOR_AGGREGATORS` en scripts/build.py (latente, sin
+  exposición en home, /empleos/ ni la ficha nueva). Sin idea
+  concreta nueva que amerite aviso aparte.
+- Sin errores en vivo y sin novedad que avisar a Cassiel (el rol
+  nuevo ya se avisó en la mañana). No se modificó el sitio ni
+  los datos en este monitoreo.
+## 14 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 2 roles nuevos)
+
+- Sitio en vivo sin errores (DoH Cloudflare/Google + `curl --resolve`
+  a 172.67.175.31): home, /empleos/, /plataformas/, plataforma
+  Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol, /en/, sitemap.xml y
+  robots.txt, todos en 200 con título correcto, lang es-MX en home
+  y 7 bloques JSON-LD. 404 real verificado
+  (/no-existe-xyz-monitoreo-2026-12-14/ -> 404). Sin assets rotos:
+  /main.css, /main.js, /favicon.svg, /og-image.jpg y /hero.webp en
+  200. Los 82 enlaces internos de /empleos/ en 200, ninguno roto.
+  La home anuncia 51 vacantes abiertas, consistente con roles.json
+  (51 open).
+- Sync de hoy (sync-log-2026-12-14.md): 152 roles revisados, 2
+  nuevos publicados, deploy OK (Cloudflare Pages), commit 3db4f13:
+  Mercor "Internet-Native Bilingual Evaluator Expert (Spanish –
+  Latin America)" ($25/hora, media) y Mercor "Mexican ChatGPT User
+  (Spanish ChatGPT Specialist - AI Trainer)" ($50/hora, media).
+  Ambas fichas en 200, en sitemap y con botón de aplicar al
+  referido propio de Mercor, sin exponer las URL fuente
+  (jobgether.com / careers.sh).
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano y Grayder, todas
+  ya evaluadas y excluidas en días anteriores (sin referido).
+  Sin plataforma nueva hoy que valga agregar.
+- Frescura: 51 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (19 días).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Persisten sin cambio los
+  hallazgos ya avisados: "Preguntas frecuentes" en español en la
+  home EN (1 ocurrencia) y agregadores fuente fuera de
+  `COMPETITOR_AGGREGATORS` en scripts/build.py (himalayas.app ya
+  anotado; hoy se suman jobgether.com y careers.sh como fuentes
+  de los 2 roles nuevos, latente: no se exponen en las fichas).
+  Sin idea concreta nueva que amerite aviso aparte.
+- Sin errores en vivo. Aviso a Cassiel por los 2 roles nuevos
+  publicados. No se modificó el sitio ni los datos en este
+  monitoreo.
+
+## 14 dic 2026 — Auditoría semanal (trabajaia.com; empleos.cassielrom.com 301 → canónico)
+
+### 1. Visual (navegador cloud, escritorio 1920×959)
+- Bien: hero y jerarquía claros, tarjetas alineadas sin cortes ni
+  encimados, logos reales en /empleos/ y /plataformas/, sin imágenes
+  rotas en home, /empleos/, /plataformas/, /plataformas/mercor,
+  /categorias/evaluacion-en-espanol, /en/ y /en/jobs/.
+- **Media (persiste desde el 7 dic):** en /plataformas/mercor la
+  sección «Cómo te pagan» se sale del contenedor centrado y se pega al
+  borde izquierdo a ancho completo; se ve como error de layout.
+- **Media:** conversión MXN duplicada en tarjetas de home, /empleos/,
+  plataforma, categoría y /en/jobs/ («$200 USD/hora (hasta ≈ $3,969
+  MXN/hora)» y debajo «(≈ $3,969 MXN/hora)»).
+- **Media-baja:** en /empleos/ y /en/jobs/ el panel de filtros viene
+  expandido y ocupa más de una pantalla, empujando la primera vacante
+  muy abajo (contradice la regla de filtros colapsados tras «Filtros»).
+- Baja: glifo/icono roto antes de «Tema»/«Theme» y «Filtros» en casi
+  todas las páginas; header de la home distinto al resto (selector USD,
+  «Mi Mesa 0», hamburguesa junto a la nav completa); barra fija de
+  búsqueda/filtros que tapa la franja superior al hacer scroll en la
+  home; «Índice de pago» con media tarjeta blanca vacía; tarjetas de la
+  home con iniciales en vez de logos; «Me postulé» como texto plano sin
+  borde; plataformas con «0 roles abiertos» muestran botón naranja
+  «Aplicar»; contraste justo del texto secundario gris sobre beige.
+- **Media-baja:** en /categorias/evaluacion-en-espanol el subtítulo dice
+  «$10–$50 USD/hora» y la estadística de abajo «$8–$50 USD/hora»:
+  cifras inconsistentes en la misma pantalla.
+- Consola: sin acceso a la consola en la herramienta; no se vieron
+  errores en pantalla. No se afirma consola limpia.
+
+### 2. Técnico (curl)
+- Sin bloqueantes: home, /empleos/, /plataformas/, plataforma,
+  categoría, /en/, /en/jobs/, /en/platforms/ en 200. Los 155 enlaces
+  internos únicos de las 6 páginas clave en 200, ninguno roto, sin
+  URLs `.html`. Sitemap válido: 284 locs, todos en trabajaia.com, los
+  284 en 200, sin `.html`; `lastmod` uniforme 2026-12-14 en los 284
+  (impreciso por página, persiste). robots.txt correcto (Allow: / +
+  Sitemap). Assets en 200: main.css, main.js, hero.webp, favicon.svg,
+  og-image.jpg y los 23 assets referenciados. 404 real verificado.
+  http:// y www. redirigen 301 al canónico; /empleos sin barra 308.
+
+### 3. Seguridad
+- HTTPS correcto; cabeceras presentes: `x-content-type-options: nosniff`
+  y `referrer-policy: strict-origin-when-cross-origin`.
+- **Media-baja (persiste desde el 7 dic):** sin HSTS, sin CSP, sin
+  X-Frame-Options/frame-ancestors, sin Permissions-Policy;
+  `Access-Control-Allow-Origin: *` innecesario en el HTML. Arreglo de
+  minutos vía `_headers` de Pages.
+- Sin secretos expuestos (patrones de claves/tokens/passwords en HTML
+  y main.js: 0 coincidencias). Enlaces externos `target="_blank"` todos
+  con `rel="noopener"` (0 faltantes en las 6 páginas clave).
+
+### 4. SEO y descubrimiento
+- Título, meta description, canonical, Open Graph y hreflang
+  es/en/x-default correctos en home, /empleos/, /plataformas/ y
+  equivalentes EN; lang es-MX / en correctos.
+- JSON-LD presente (home 7 bloques, /empleos/ 49, categoría 8) y
+  JobPosting parsea, pero **media-baja:** a las fichas muestreadas les
+  faltan `validThrough` y `employmentType`, y `baseSalary` falta cuando
+  la paga no está publicada; eso debilita la elegibilidad/rich result
+  en Google for Jobs. /plataformas/ y /en/platforms/ sin JSON-LD (baja).
+  Categorías ES sin hreflang (no hay /en/categories/, consistente).
+- Indexación: búsqueda `site:trabajaia.com` sin resultados en el
+  buscador usado y la marca no aparece en la primera página de
+  resultados para «trabajos entrenamiento IA Latinoamérica» (salen
+  OpenTrain, aitrainers.jobs y Glassdoor). No prueba ausencia en
+  Google, pero sí descubrimiento orgánico débil: verificar en Search
+  Console. Severidad media (descubrimiento).
+
+### 5. UX móvil vs escritorio
+- **No verificado en móvil otra vez** (la ventana del navegador cloud
+  no permite viewport ~390px); tercera semana con la pasada móvil
+  pendiente. En escritorio no hubo desborde horizontal. Riesgo
+  inferido: filtros expandidos de /empleos/ pesarán más en móvil.
+
+### 6. Tracción y retención (vs. competencia)
+- Humans Wanted hoy: «Get paid to teach AI», $40–$120+/hora, matching
+  por teléfono («See my matches»), «2,500+ people applied», conteos por
+  campo (Generalist 445 proyectos, Healthcare 330…) y ratings por
+  plataforma. aitrainer.work: 6,205 empleos, calculadora de ganancias,
+  «Get matched», empleos por país, academia y pay tracker. Ambos
+  empujan matching/alertas como motor de retención; TrabajaIA sigue sin
+  canal de aviso visible (la propuesta de alertas Telegram del 7 dic
+  sigue sin integrar).
+- Propuestas concretas (Pareto): (1) alertas de roles nuevos
+  (Telegram/correo) enganchadas al sync diario — sigue siendo el hueco
+  nº 1; (2) corregir la contradicción de conteo EN (ver §7) y el MXN
+  duplicado, que restan confianza justo donde se decide aplicar;
+  (3) «lo nuevo esta semana» visible desde la home; (4) completar
+  JobPosting (validThrough/employmentType/baseSalary) para Google for
+  Jobs como canal de descubrimiento gratuito.
+
+### 7. Versión en inglés (/en/)
+- /en/, /en/jobs/, /en/platforms/ y la ficha
+  /en/jobs/finance-expert-mercor/ en 200, lang="en", contenido en
+  inglés correcto, hreflang es/en/x-default correcto (x-default → ES)
+  y el botón de aplicar EN lleva el mismo link de referido que su
+  equivalente ES (verificado en la ficha Mercor: misma URL con
+  referralCode). Sin frases truncadas ni errores evidentes.
+- **Media:** contradicción visible de conteo: la barra superior de
+  /en/ y /en/jobs/ dice «51 verified open roles» pero el hero y el
+  listado dicen 17. La versión EN publica 17 fichas frente a 51 en ES:
+  o se completa la paridad EN o el conteo superior debe reflejar las
+  fichas EN; hoy se contradice en la misma pantalla.
+- **Baja-media (persiste):** encabezado «Preguntas frecuentes» en
+  español sobre el FAQ en inglés de /en/ (único español visible; el
+  resto vive en comentarios HTML).
+
+### Veredicto
+Sitio sano en lo técnico (284/284 URLs en 200, sin enlaces rotos, sin
+secretos, referidos ES/EN idénticos en la muestra). Accionables, ninguno
+crítico: (1) conteo EN 51 vs 17 contradictorio [media], (2) «Cómo te
+pagan» fuera del contenedor [media, persiste], (3) MXN duplicado en
+tarjetas [media], (4) filtros expandidos en /empleos/ [media-baja],
+(5) JobPosting incompleto para Google for Jobs [media-baja],
+(6) cabeceras de seguridad incompletas [media-baja, persiste],
+(7) descubrimiento orgánico débil / verificar Search Console [media],
+(8) pasada móvil pendiente por tercera semana. Se avisa a Cassiel por
+(1), (3) y (7): defectos visibles hoy y un hueco de descubrimiento.
+No se modificó el sitio ni los datos; solo auditoría.
