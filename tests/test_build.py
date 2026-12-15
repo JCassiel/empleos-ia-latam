@@ -3280,7 +3280,12 @@ def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
     assert role["summary_en"] in page
     assert role["summary"] not in page
     assert "Apply at Mercor" in page
-    assert '<p class="platform-detail-pay">$85–$110 USD/hr (up to ≈ $2,174 MXN/hr)</p>' in page
+    # El equivalente MXN se calcula con la tasa vigente de rates.json:
+    # nunca un monto fijo, que la cosecha diaria deja obsoleto (14 dic).
+    rate = B.mxn_rate()
+    assert rate is not None
+    mxn = B.format_currency(int(round(110.0 * rate)))
+    assert f'<p class="platform-detail-pay">$85–$110 USD/hr (up to ≈ {mxn} MXN/hr)</p>' in page
     # Ítem 1 (5 dic 2026): la ficha ya no publica ningún mensual; el neto
     # se calcula por cada $100 USD brutos.
     assert "USD/mo" not in page
