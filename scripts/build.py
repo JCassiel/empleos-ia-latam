@@ -9361,7 +9361,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
 
-    lastmod = open_roles[0]["first_seen"] if open_roles else hoy_mexico().isoformat()
+    # lastmod global honesto: la verificación más reciente entre roles
+    # abiertos (antes: first_seen del primer rol, arbitrario y atrasado).
+    _role_dates = [
+        d for r in open_roles
+        for d in (r.get("last_verified"), r.get("first_seen"))
+        if is_valid_date(d)
+    ]
+    lastmod = max(_role_dates) if _role_dates else hoy_mexico().isoformat()
     per_path_lastmod: dict[str, str] = dict(legit_lastmod)
     for role in open_roles:
         role_date = role.get("last_verified") or role["first_seen"]

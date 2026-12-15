@@ -1240,6 +1240,20 @@ def test_build_todas_las_paginas_de_rol_en_sitemap(tmp_path):
         assert (out / "empleos" / role["id"] / "index.html").is_file()
 
 
+def test_sitemap_lastmod_global_es_verificacion_mas_reciente(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    roles = B.load_json(B.DATA_DIR / "roles.json")
+    open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"]]
+    esperado = max(
+        d for r in open_roles
+        for d in (r.get("last_verified"), r.get("first_seen")) if d
+    )
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    bloque_home = sitemap.split("<loc>https://trabajaia.com/</loc>")[1].split("</url>")[0]
+    assert f"<lastmod>{esperado}</lastmod>" in bloque_home
+
+
 def test_render_role_card_titulo_enlaza_a_pagina_de_rol():
     html_out = B.render_role_card(ROLE_CARD_TPL, _card_role(), _card_platform())
     assert '<h3 class="card-title"><a href="/empleos/spanish-bilingual-expert-mexico-micro1/">Spanish Bilingual Expert (Mexico)</a></h3>' in html_out
