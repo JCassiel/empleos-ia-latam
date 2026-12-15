@@ -119,3 +119,37 @@ def test_home_v5_preserva_referidos_y_sin_textos_demo(tmp_path):
         "ejemplo.",
     ):
         assert forbidden not in lower_home, f"Texto de prototipo inesperado en home: {forbidden}"
+
+
+def test_home_v5_frescura_anti_ghosting(tmp_path):
+    """Anti-ghosting: frescura honesta en tarjetas, sin fechas fijas que envejezcan."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+
+    # Chip de filtro por verificación reciente y su lógica completa
+    assert 'data-qchip="freshWeek">Verificadas esta semana</button>' in home
+    assert "state.quick.freshWeek" in home
+    # Etiqueta relativa honesta, con aviso si lleva >14 días sin reverificar
+    assert "Sin reverificar hace" in home
+    assert "Verificada hoy" in home
+    assert "freshnessLabel" in home
+    # «Reciente» dinámico (≤7 días), nunca una fecha fija en el código
+    assert "firstSeen >= '2026" not in home
+    assert "daysAgo(job.firstSeen) <= 7" in home
+    # Orden «Más recientes» = verificadas más recientemente primero
+    assert "(b.lastVerified || b.firstSeen" in home
+
+
+def test_reporte_vacante_cerrada_en_ficha_y_detalle(tmp_path):
+    """Anti-ghosting: reporte en un clic desde la ficha y el detalle."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    assert "Reportar vacante cerrada o sin tareas" in home
+    assert "mailto:contacto@trabajaia.com?subject=" in home
+    roles = json.loads((DATA / "roles.json").read_text(encoding="utf-8"))
+    role = next(r for r in roles if r["status"] == "open")
+    detail = (out / "empleos" / role["id"] / "index.html").read_text(encoding="utf-8")
+    assert "Reportar vacante cerrada o sin tareas" in detail
+    assert f"subject=Reporte%20de%20vacante%3A%20{role['id']}" in detail

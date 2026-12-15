@@ -377,6 +377,7 @@ mark.hl{background:rgba(200,138,43,.30);color:inherit;padding:0 2px;border-radiu
 
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:var(--r-sm);border:1px solid transparent;white-space:nowrap}
 .sem-verificado{background:var(--pay-conf-bg);color:var(--pay-conf-fg)}
+.fresh-stale{color:var(--copper);font-weight:700}
 .sem-revision{background:var(--pay-est-bg);color:var(--pay-est-fg)}
 .sem-avisos{background:var(--danger-bg);color:var(--danger)}
 .badge-neutral{background:var(--subtle);color:var(--text);border-color:var(--border)}
@@ -706,6 +707,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
           <button type="button" class="chip" data-qchip="sencilla">Dif. Sencilla</button>
           <button type="button" class="chip" data-qchip="matchOnly">Encaja contigo</button>
           <button type="button" class="chip" data-qchip="withPay">Con tarifa</button>
+          <button type="button" class="chip" data-qchip="freshWeek">Verificadas esta semana</button>
         </div>
         <div class="sort-wrap">
           <label for="sort-select" class="sr-only">Ordenar vacantes</label>
@@ -1166,11 +1168,28 @@ function shortDate(iso){
   return Number(parts[2]) + ' ' + m;
 }
 
+function daysAgo(iso){
+  const t = Date.parse(String(iso || '') + 'T12:00:00');
+  if (Number.isNaN(t)) return null;
+  const now = new Date(); now.setHours(12,0,0,0);
+  return Math.max(0, Math.round((now - t) / 86400000));
+}
+function freshnessText(days){
+  if (days === null) return 'Sin fecha de verificación';
+  if (days === 0) return 'Verificada hoy';
+  if (days === 1) return 'Verificada ayer';
+  if (days <= 14) return 'Verificada hace ' + days + ' días';
+  return 'Sin reverificar hace ' + days + ' días';
+}
+
 const JOBS = RAW_ROLES.map(r => {
   const payTier = !r.hasPay ? 'Consultar' : (r.payMin === r.payMax ? 'Fija' : 'Rango');
+  const verifiedDaysAgo = daysAgo(r.lastVerified || r.firstSeen);
   return {
     ...r,
     payTier,
+    verifiedDaysAgo,
+    freshnessLabel: freshnessText(verifiedDaysAgo),
     shortDateLabel: shortDate(r.lastVerified || r.firstSeen),
     difficultyLabel: DIFF_LABELS[r.difficulty] || r.difficulty || 'Media',
     expKey: r.sinExperiencia ? 'entry' : 'spec',
@@ -1353,7 +1372,7 @@ const state = {
   theme: resolvedTheme,
   reducedMotion: !!savedPrefs.reducedMotion,
   tab:'all',
-  quick:{ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false },
+  quick:{ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false },
   filters:{ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' },
   sort:'fit',
   page:1,
@@ -1430,7 +1449,7 @@ function semDotClass(p){ return p.semaforoNivel === 'senales_solidas' || p.semaf
 
 function cardSingleBadge(job){
   if (job.sinExperiencia) return { label:'Sin experiencia', cls:'b-new' };
-  if (job.firstSeen >= '2026-12-11') return { label:'Reciente', cls:'b-new' };
+  if (daysAgo(job.firstSeen) !== null && daysAgo(job.firstSeen) <= 7) return { label:'Reciente', cls:'b-new' };
   if (job.difficulty === 'sencilla') return { label:'Entrada sencilla', cls:'' };
   if (job.hasPay && job.payMax >= 100) return { label:'Alta especialidad', cls:'b-hot' };
   return { label:'México (MX)', cls:'' };
@@ -1453,6 +1472,7 @@ function getFilteredJobs(opts = {}){
     if (state.quick.sencilla && job.difficulty !== 'sencilla') return false;
     if (state.quick.matchOnly && !evalFit(job).strongMatch) return false;
     if (state.quick.withPay && !job.hasPay) return false;
+    if (state.quick.freshWeek && !(job.verifiedDaysAgo !== null && job.verifiedDaysAgo <= 7)) return false;
 
     const f = state.filters;
     if (f.types.length && !f.types.includes(job.type)) return false;
@@ -1470,7 +1490,7 @@ function sortJobs(list){
     const aMax = a.hasPay ? a.payMax : -1;
     const bMax = b.hasPay ? b.payMax : -1;
     if (state.sort === 'payDesc') return bMax - aMax || (b.payMin||-1) - (a.payMin||-1);
-    if (state.sort === 'recent') return (b.firstSeen || '').localeCompare(a.firstSeen || '') || bMax - aMax;
+    if (state.sort === 'recent') return (b.lastVerified || b.firstSeen || '').localeCompare(a.lastVerified || a.firstSeen || '') || (b.firstSeen || '').localeCompare(a.firstSeen || '') || bMax - aMax;
     if (state.sort === 'semaforo'){
       const sa = SEM_LEVEL_RANK[PLATFORMS[a.platformId]?.semaforoNivel] || 0;
       const sb = SEM_LEVEL_RANK[PLATFORMS[b.platformId]?.semaforoNivel] || 0;
@@ -1514,6 +1534,7 @@ function renderActiveFilters(){
   if (state.quick.sencilla) pills.push({ label:'Dif. Sencilla', clear:()=>{ state.quick.sencilla=false; } });
   if (state.quick.matchOnly) pills.push({ label:'Encaja contigo', clear:()=>{ state.quick.matchOnly=false; } });
   if (state.quick.withPay) pills.push({ label:'Con tarifa', clear:()=>{ state.quick.withPay=false; } });
+  if (state.quick.freshWeek) pills.push({ label:'Verificadas esta semana', clear:()=>{ state.quick.freshWeek=false; } });
   ['types','tiers','semaforos','difficulties','exp'].forEach(k => {
     state.filters[k].forEach(v => pills.push({ label:v, clear:()=>{ state.filters[k]=state.filters[k].filter(x=>x!==v); } }));
   });
@@ -1540,7 +1561,7 @@ function renderActiveFilters(){
 function clearAllFilters(){
   state.query=''; document.getElementById('search-input').value='';
   state.tab='all';
-  state.quick={ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false };
+  state.quick={ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false };
   state.filters={ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' };
   state.page=1;
   renderFeed(true);
@@ -1567,7 +1588,7 @@ function renderJobCard(job, idx, qInfo){
         '<div class="plat-line">' +
           '<button type="button" class="plat-btn" data-open-plat="' + esc(plat.id) + '">' + esc(plat.name) + '</button>' +
           '<span class="sem-dot ' + semDotClass(plat) + '" role="img" aria-label="Semáforo: ' + esc(plat.semaforo) + '" title="Semáforo: ' + esc(plat.semaforo) + '"></span>' +
-          '<span>' + esc(job.shortDateLabel) + '</span>' +
+          '<span' + (job.verifiedDaysAgo !== null && job.verifiedDaysAgo > 14 ? ' class="fresh-stale"' : '') + ' title="Última verificación: ' + esc(job.lastVerified || job.firstSeen) + '">' + esc(job.freshnessLabel) + '</span>' +
           (job.partner ? '<span class="micro-socio" title="Enlace de referido (detalle en ficha)">· Socio</span>' : '') +
         '</div>' +
       '</div>' +
@@ -1797,7 +1818,11 @@ function openFicha(jobId){
       '<button type="button" class="btn sm" data-cmp="' + esc(job.id) + '">' + (compared?'✓ Comparando':'⇄ Comparar') + '</button>' +
       '<button type="button" class="btn sm" data-share="' + esc(job.id) + '">↗ Compartir</button>' +
     '</div>' +
-    '<button type="button" class="btn primary" id="ficha-apply-btn">Postularme en ' + esc(plat.name) + ' →</button>';
+    '<button type="button" class="btn primary" id="ficha-apply-btn">Postularme en ' + esc(plat.name) + ' →</button>' +
+    '<p class="meta-txt" style="margin-top:10px">¿La vacante ya cerró, no hay tareas o te bloquearon por país? ' +
+    '<a href="mailto:contacto@trabajaia.com?subject=' + encodeURIComponent('Reporte de vacante: ' + job.title + ' (' + plat.name + ')') +
+    '&body=' + encodeURIComponent('Hola, quiero reportar esta vacante de TrabajaIA:\n\n' + job.title + ' — ' + plat.name + '\nhttps://trabajaia.com/empleos/' + job.id + '/\n\nQué pasó (cerrada / sin tareas / país bloqueado / tarifa distinta): ') +
+    '">Reportar vacante cerrada o sin tareas</a> — la reverificamos y la retiramos si ya no está activa.</p>';
 
   document.getElementById('ficha-apply-btn').onclick = () => openHandoff(job.id);
   openOverlay('ficha-overlay');
