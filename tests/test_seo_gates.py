@@ -157,3 +157,13 @@ def test_pareto_seo_pages_generated_in_build_and_sitemap(tmp_path):
     pub_html = (out / "publicar-vacante" / "index.html").read_text(encoding="utf-8")
     assert "Greenhouse" in pub_html
     assert "fuentes ATS configuradas" in pub_html
+
+
+def test_build_headers_seguridad_sin_csp():
+    headers = B.build_headers()
+    assert headers.startswith("/*\n")
+    assert "X-Frame-Options: DENY" in headers
+    assert "X-Content-Type-Options: nosniff" in headers
+    assert "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()" in headers
+    # Sin CSP a propósito: scripts/estilos inline la romperían.
+    assert "Content-Security-Policy" not in headers

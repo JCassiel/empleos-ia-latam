@@ -6388,6 +6388,24 @@ def build_robots(domain: str) -> str:
     )
 
 
+def build_headers() -> str:
+    """Cabeceras de seguridad para Cloudflare Pages (_headers).
+
+    Solo cabeceras seguras para un sitio estático sin embeds: sin CSP
+    (el sitio usa scripts/estilos inline y una CSP mal puesta rompería
+    la página en producción de noche). Anti-clickjacking y permisos
+    mínimos sí son gratis y protegen la confianza de la marca.
+    """
+    return (
+        "/*\n"
+        "  X-Frame-Options: DENY\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
+        "  Cross-Origin-Opener-Policy: same-origin\n"
+    )
+
+
 def rfc2822_date(iso_date: str) -> str:
     """Fecha ISO (AAAA-MM-DD) a RFC 2822 (GMT) para el RSS."""
     from email.utils import format_datetime
@@ -9297,6 +9315,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
+        (tmp_dir / "_headers").write_text(build_headers(), encoding="utf-8")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
         # Artefactos del índice de pagas (JSON + 2 CSV + llms.txt). Se
         # escriben en el directorio temporal, no en out_dir: la publicación
