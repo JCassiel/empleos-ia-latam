@@ -751,6 +751,10 @@ AGREGADOR_URLS = [
     "https://www.talent.com/view?id=1",
     "https://humanswanted.io/jobs/x",
     "https://robottraining.jobs/platforms/x",
+    "https://jobgether.com/offer/x",
+    "https://careers.sh/en/company/mercor/jobs/1",
+    "https://himalayas.app/companies/mercor/jobs/x",
+    "https://jobs.aitrainer.work/jobs/x",
 ]
 
 AGREGADOR_DOMAINS = (
@@ -762,6 +766,9 @@ AGREGADOR_DOMAINS = (
     "talent.com",
     "humanswanted.io",
     "robottraining.jobs",
+    "jobgether.com",
+    "careers.sh",
+    "himalayas.app",
 )
 
 

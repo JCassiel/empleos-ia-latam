@@ -2009,17 +2009,28 @@ COMPETITOR_AGGREGATORS = frozenset({
     "talent.com",
     "humanswanted.io",
     "robottraining.jobs",
+    # Agregadores donde la cosecha diaria ya encontró roles de nuestras
+    # plataformas (14 dic 2026: Mercor vía Jobgether, Careers.sh e
+    # Himalayas). Hoy el referido de plataforma los tapa, pero si un rol
+    # sin referido llegara con esa procedencia, el botón no debe regalar
+    # el clic al agregador.
+    "jobgether.com",
+    "careers.sh",
+    "himalayas.app",
 })
 
 
 def _is_aggregator_url(url: str | None) -> bool:
-    """True si la URL pertenece a un agregador competidor."""
+    """True si la URL pertenece a un agregador competidor (o subdominio)."""
     if not url:
         return False
-    host = urlsplit(url).netloc.lower()
+    host = urlsplit(url).netloc.lower().split("@")[-1].split(":")[0]
     if host.startswith("www."):
         host = host[4:]
-    return host in COMPETITOR_AGGREGATORS
+    return any(
+        host == domain or host.endswith("." + domain)
+        for domain in COMPETITOR_AGGREGATORS
+    )
 
 
 def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
