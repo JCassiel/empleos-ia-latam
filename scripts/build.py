@@ -133,6 +133,19 @@ MONETIZATION_NOTE = (
     "Cómo ganamos dinero: si te aceptan por un enlace de referido, "
     "la plataforma puede pagarnos una comisión. Eso nunca cambia lo que te pagan a ti."
 )
+# Aviso por ficha cuando la vacante NO tiene referido (regla 14 dic 2026:
+# IA con referido primero; sin referido va secundario y se dice tal cual,
+# nunca se disfraza de enlace de socio).
+NO_REFERRAL_NOTE = (
+    "Esta vacante no tiene enlace de referido: el botón te lleva directo "
+    "a la plataforma y TrabajaIA no gana comisión si te aceptan. "
+    "La mostramos porque es elegible desde México, marcada como secundaria."
+)
+NO_REFERRAL_NOTE_EN = (
+    "This role has no referral link: the button takes you straight to "
+    "the platform and TrabajaIA earns no commission if you're accepted. "
+    "We list it because it's eligible from Mexico, marked as secondary."
+)
 
 # Navegación principal por idioma: (clave, ruta, etiqueta). Las guías
 # tienen versión en inglés desde la Fase 2 (/en/guides/).
@@ -1282,7 +1295,7 @@ def build_home_v5_payload(
                 "platformUrl": f"/plataformas/{pid}",
                 "detailUrl": f"/empleos/{role['id']}/",
                 "applyUrl": role_apply_url(role, platform),
-                "partner": bool(role.get("referral_url") or (platform and platform.get("referral_url"))),
+                "partner": has_referral(role, platform),
                 "pay": pay_str or "No publicada",
                 "payMin": pay_min,
                 "payMax": pay_max,
@@ -2034,6 +2047,24 @@ def _is_aggregator_url(url: str | None) -> bool:
     )
 
 
+# Marcadores de un referido real en la URL. Un referral_url sin marcador
+# (p. ej. la home oficial pegada por error) NO cuenta como referido: así
+# el aviso de cada ficha y la marca «Socio» nunca afirman una comisión
+# que no existe.
+REFERRAL_MARKER_RE = re.compile(r"refer|via=|ref=", re.IGNORECASE)
+
+
+def _is_referral_url(url: str | None) -> bool:
+    return bool(url and REFERRAL_MARKER_RE.search(url))
+
+
+def has_referral(role: dict[str, Any], platform: dict[str, Any] | None = None) -> bool:
+    """True si el botón «Aplicar» del rol lleva un referido real."""
+    if _is_referral_url(role.get("referral_url")):
+        return True
+    return bool(platform and _is_referral_url(platform.get("referral_url")))
+
+
 def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
     """URL del botón "Aplicar" de una tarjeta de rol.
 
@@ -2049,14 +2080,16 @@ def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None)
     plataforma. `role["url"]` se conserva como procedencia en data/
     (el sync diario deduplica por esa URL), pero nunca se expone.
     """
-    if role.get("referral_url"):
+    if _is_referral_url(role.get("referral_url")):
         return role["referral_url"]
-    if platform and platform.get("referral_url"):
+    if platform and _is_referral_url(platform.get("referral_url")):
         return platform["referral_url"]
     if role.get("url") and not _is_aggregator_url(role["url"]):
         return role["url"]
     if platform and platform.get("apply_url"):
         return platform["apply_url"]
+    if platform and platform.get("referral_url") and not _is_aggregator_url(platform["referral_url"]):
+        return platform["referral_url"]
     return role["url"]
 
 
@@ -5852,7 +5885,11 @@ def render_role_detail(
                 share_path,
                 domain,
             ),
-            "monetization_note": MONETIZATION_NOTE_EN if lang == "en" else MONETIZATION_NOTE,
+            "monetization_note": (
+                (MONETIZATION_NOTE_EN if lang == "en" else MONETIZATION_NOTE)
+                if has_referral(role, platform)
+                else (NO_REFERRAL_NOTE_EN if lang == "en" else NO_REFERRAL_NOTE)
+            ),
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
             "jsonld_html": jsonld_html,
@@ -6576,7 +6613,18 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         r for r in roles
         if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids
     ]
-    open_roles.sort(key=lambda r: (r["first_seen"], r["id"]), reverse=True)
+    # Regla 14 dic 2026: IA con referido funcionando primero; las vacantes
+    # sin referido (hoy TELUS x2 y Outlier x1) van secundarias, al final,
+    # marcadas como tales en su ficha. Dentro de cada grupo, lo más nuevo.
+    _platform_by_id_sort = {p["id"]: p for p in active_platforms}
+    open_roles.sort(
+        key=lambda r: (
+            has_referral(r, _platform_by_id_sort.get(r["platform_id"])),
+            r["first_seen"],
+            r["id"],
+        ),
+        reverse=True,
+    )
 
     # Agrupaciones auxiliares.
     roles_by_platform: dict[str, list[dict[str, Any]]] = defaultdict(list)

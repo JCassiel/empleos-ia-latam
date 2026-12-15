@@ -803,6 +803,44 @@ def test_platform_target_url_apply_agregador_usa_sitio_oficial():
     assert B.platform_target_url(platform) == "https://www.micro1.com"
 
 
+# --- Regla 14 dic 2026: referido real primero, sin referido secundario ---
+
+def test_has_referral_exige_marcador_real():
+    # Una URL oficial sin código en referral_url NO es referido.
+    assert not B.has_referral(_card_role(), _card_platform(referral_url="https://www.micro1.com"))
+    assert not B.has_referral(_card_role(), _card_platform(referral_url=None))
+    assert B.has_referral(_card_role(), _card_platform())
+    assert B.has_referral(
+        _card_role(referral_url="https://jobs.anyoneai.com/?via=jesus-cassiel"),
+        _card_platform(referral_url=None),
+    )
+
+
+def test_roles_reales_sin_referido_son_solo_telus_y_outlier():
+    roles = load("roles.json")
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    sin_referido = {
+        r["id"] for r in roles
+        if r["status"] == "open" and not B.has_referral(r, platforms.get(r["platform_id"]))
+    }
+    assert sin_referido == {
+        "global-ai-expert-evaluator-telus",
+        "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+        "android-ai-evaluator-spanish-mexico-outlier",
+    }
+
+
+def test_ficha_sin_referido_avisa_sin_comision(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    telus = (out / "empleos" / "global-ai-expert-evaluator-telus" / "index.html").read_text(encoding="utf-8")
+    assert "no tiene enlace de referido" in telus
+    assert "no gana comisión" in telus
+    # Y una ficha con referido mantiene el aviso de comisión.
+    mercor = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
+    assert "enlace de referido, la plataforma puede pagarnos" in mercor
+
+
 def test_build_sin_agregadores_fuera_de_guias(tmp_path):
     # Las guías (ES y EN) citan agregadores como fuentes; fuera de ellas,
     # ningún href ni JSON-LD puede apuntar a un competidor.
