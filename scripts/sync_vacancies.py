@@ -306,8 +306,21 @@ def derive_difficulty(entry: dict) -> str:
         return "alta"
     if any(
         k in text
-        for k in ("3+ años", "5+ años", "3+ yrs", "5+ yrs", "cpa", "cfa", "licencia", "phd")
+        for k in (
+            "3+ años", "5+ años", "3+ yrs", "5+ yrs", "cpa", "cfa",
+            "licencia", "phd", "board-certified", "senior ",
+            "dermatologist", "legal professional", "compliance expert",
+            "economist", "quant finance", "wet lab",
+        )
     ):
+        return "alta"
+    # Paga piso alta = puerta de especialista (recalibración 14 dic 2026:
+    # Terac/AnyoneAI pagaban $70–$350/hora con etiqueta "media", lo que
+    # engaña al buscador y rompe el filtro de compatibilidad). Solo el
+    # PISO del rango manda: un rango ancho tipo $20–$160 no sube solo.
+    pay_text = str(entry.get("pay") or entry.get("compensation") or "")
+    numbers = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", pay_text)]
+    if numbers and min(numbers) >= 70:
         return "alta"
     if any(k in text for k in EASY_SIGNALS):
         return "sencilla"

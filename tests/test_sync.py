@@ -82,6 +82,12 @@ def test_derive_difficulty():
     assert S.derive_difficulty({"title": "Rubrics Expert", "status": "", "note": "difícil"}) == "alta"
     assert S.derive_difficulty({"title": "Finance Specialist", "status": "", "note": "CPA"}) == "alta"
     assert S.derive_difficulty({"title": "Data Analysis Expert", "status": "", "note": ""}) == "media"
+    # Recalibración 14 dic 2026: piso de paga alto = especialista.
+    assert S.derive_difficulty({"title": "Finance Experts", "pay": "$100/hora"}) == "alta"
+    assert S.derive_difficulty({"title": "Accountant", "pay": "$80–$150/hora"}) == "alta"
+    assert S.derive_difficulty({"title": "Generalist Annotator", "pay": "$20–$160/hora"}) == "media"
+    assert S.derive_difficulty({"title": "Board-Certified Dermatologists", "pay": "$200/hora"}) == "alta"
+    assert S.derive_difficulty({"title": "Spanish Bilingual Expert", "pay": "$30/hora"}) == "media"
 
 
 # --- decide: la decisión de publicar ---

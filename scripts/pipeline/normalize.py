@@ -219,7 +219,7 @@ def evaluate_and_normalize(
         reasons.extend(_check_region(job, region_filter))
         reasons.extend(_check_role_fit(job, role_filter))
 
-        difficulty = derive_difficulty({"title": job.title, "note": job.description_text[:400]})
+        difficulty = derive_difficulty({"title": job.title, "note": job.description_text[:400], "pay": job.compensation_text or ""})
         comp_raw = (job.compensation_text or "").strip()
         pay_str, pay_note, min_hr = parse_pay(comp_raw)
         if pay_str is None and comp_raw and pay_note in (None, "No publicada."):
