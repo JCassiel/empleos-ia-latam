@@ -334,11 +334,28 @@ def test_build_job_posting_jsonld_paga_simple_lleva_base_salary():
     assert data["baseSalary"]["currency"] == "USD"
 
 
-def test_build_job_posting_jsonld_rango_no_lleva_base_salary():
-    # Solo las pagas de un solo valor llevan baseSalary; un rango no.
+def test_build_job_posting_jsonld_rango_lleva_min_y_max():
+    # Loop nocturno 14 dic: el rango publicado va completo a Google for
+    # Jobs como minValue/maxValue, sin inventar un valor único.
     data = _ld_json(_ld_role(pay="$85–110/hora"))
     assert data["@type"] == "JobPosting"
-    assert "baseSalary" not in data
+    value = data["baseSalary"]["value"]
+    assert value["minValue"] == 85.0
+    assert value["maxValue"] == 110.0
+    assert "value" not in value
+    assert data["directApply"] is False
+    # Sin documentación de tipo de empleo, el campo se omite.
+    assert "employmentType" not in data
+    assert "validThrough" not in data
+
+
+def test_build_job_posting_jsonld_hasta_solo_max_y_terac_contractor():
+    data = _ld_json(_ld_role(pay="Hasta $40 USD/hora", platform_id="terac", platform="Terac"))
+    value = data["baseSalary"]["value"]
+    assert value["maxValue"] == 40.0
+    assert "minValue" not in value and "value" not in value
+    # Terac documenta contratista independiente en platforms.json.
+    assert data["employmentType"] == "CONTRACTOR"
 
 
 def test_build_job_posting_jsonld_sin_paga_no_genera_bloque():

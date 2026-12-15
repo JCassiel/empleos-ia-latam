@@ -1104,16 +1104,34 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
     if role.get("closes"):
         payload["validThrough"] = role["closes"]
 
-    hourly_match = SINGLE_HOURLY_PAY_RE.match(pay.strip())
-    if hourly_match:
+    # La postulación es en la plataforma, no en TrabajaIA.
+    payload["directApply"] = False
+
+    # employmentType solo donde está documentado, nunca inventado:
+    # Terac declara en data/platforms.json que se trabaja como
+    # contratista independiente. El resto de plataformas no lo documenta
+    # en nuestros datos, así que el campo se omite (auditoría 14 dic).
+    if role.get("platform_id") == "terac":
+        payload["employmentType"] = "CONTRACTOR"
+
+    # baseSalary con el rango publicado completo (min/max), no solo
+    # pagas de un valor: Google for Jobs lo usa para mostrar la tarifa
+    # y el rango es el declarado en la vacante, sin estimar nada.
+    parsed = parse_pay_range(pay)
+    if parsed is not None:
+        low, top = parsed
+        value: dict[str, Any] = {"@type": "QuantitativeValue", "unitText": "HOUR"}
+        if low is not None and top is not None and low != top:
+            value["minValue"] = low
+            value["maxValue"] = top
+        elif top is not None and low is None:
+            value["maxValue"] = top
+        else:
+            value["value"] = top if top is not None else low
         payload["baseSalary"] = {
             "@type": "MonetaryAmount",
             "currency": "USD",
-            "value": {
-                "@type": "QuantitativeValue",
-                "value": float(hourly_match.group(1)),
-                "unitText": "HOUR",
-            },
+            "value": value,
         }
 
     serialized = json.dumps(payload, ensure_ascii=False).replace("</", r"<\/")
