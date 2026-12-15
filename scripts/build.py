@@ -6830,7 +6830,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "site_name": site["site_name"],
                 "trust_banner_html": (
                     '<div class="trust-banner" role="region" aria-label="Editorial vacancy verification">'
-                    f'<span><strong>{len(open_roles)} verified open roles for Mexico</strong> · {len(active_platforms)} active platforms</span>'
+                    f'<span><strong>{sum(1 for r in open_roles if is_en_ready_role(r))} verified open roles in English</strong> · {len(active_platforms)} active platforms</span>'
                     '<a href="/como-verificamos/">How we verify</a>'
                     '<a href="/es-legitima/">Is it legit?</a>'
                     '</div>'

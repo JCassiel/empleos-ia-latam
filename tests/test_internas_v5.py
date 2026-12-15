@@ -71,7 +71,8 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         assert '<symbol id="tino-svg"' in html, path
         assert 'href="#tino-svg"' in html, path
         assert 'class="trust-banner"' in html, path
-        assert f"{len(open_roles)} verified open roles for Mexico" in html, path
+        en_roles = [r for r in open_roles if B.is_en_ready_role(r)]
+        assert f"{len(en_roles)} verified open roles in English" in html, path
         assert 'class="brand-mark"' not in html, path
 
 
