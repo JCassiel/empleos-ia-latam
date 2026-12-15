@@ -167,3 +167,11 @@ def test_build_headers_seguridad_sin_csp():
     assert "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()" in headers
     # Sin CSP a propósito: scripts/estilos inline la romperían.
     assert "Content-Security-Policy" not in headers
+
+
+def test_worker_aplica_cabeceras_en_direct_upload():
+    worker = (REPO / "src" / "worker" / "_worker.js").read_text(encoding="utf-8")
+    assert "env.ASSETS.fetch(request)" in worker
+    for header in ("X-Frame-Options", "Permissions-Policy",
+                   "Cross-Origin-Opener-Policy"):
+        assert header in worker

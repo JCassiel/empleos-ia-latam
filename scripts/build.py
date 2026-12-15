@@ -49,6 +49,7 @@ ASSETS_DIR = SRC_DIR / "assets"
 LOGOS_DIR = ASSETS_DIR / "logos"
 STYLES_FILE = SRC_DIR / "styles" / "main.css"
 JS_FILE = TEMPLATES_DIR / "main.js"
+WORKER_FILE = SRC_DIR / "worker" / "_worker.js"
 FAVICON_FILE = ASSETS_DIR / "favicon.svg"
 HERO_FILE = ASSETS_DIR / "hero.webp"
 OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
@@ -9316,6 +9317,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
         (tmp_dir / "_headers").write_text(build_headers(), encoding="utf-8")
+        # _worker.js: Direct Upload no procesa _headers; el Worker sí
+        # aplica las cabeceras en vivo (ver src/worker/_worker.js).
+        if WORKER_FILE.is_file():
+            shutil.copy2(WORKER_FILE, tmp_dir / "_worker.js")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
         # Artefactos del índice de pagas (JSON + 2 CSV + llms.txt). Se
         # escriben en el directorio temporal, no en out_dir: la publicación
