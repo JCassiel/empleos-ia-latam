@@ -798,10 +798,13 @@ def build_platform_meta_description(platform: dict[str, Any], roles_count: int,
             f"{roles_count} {'rol abierto' if roles_count == 1 else 'roles abiertos'} en TrabajaIA."
             if roles_count else ""
         )
-    sentences = [f"{platform['name']}: {pay_range}.", f"{focus}."]
+    # Elegibilidad y conteo van antes que el enfoque: con un pay_range
+    # largo (Terac) el tope de 160 no debe comerse «Acepta México».
+    sentences = [f"{platform['name']}: {pay_range}."]
     if roles_sentence:
         sentences.append(roles_sentence)
     sentences.append(eligibility)
+    sentences.append(f"{focus}.")
     desc = sentences[0]
     for sentence in sentences[1:]:
         if len(desc) + 1 + len(sentence) <= 160:

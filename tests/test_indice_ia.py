@@ -92,9 +92,11 @@ def test_usd_to_mxn_conversion() -> None:
 
 
 def test_load_mxn_rate_real_file() -> None:
+    # Derivado del archivo real: la tasa cambia a diario.
+    rates = json.loads((DATA / "rates.json").read_text(encoding="utf-8"))
     rate, updated_at = B.load_mxn_rate(DATA / "rates.json")
-    assert rate == 19.7626
-    assert updated_at == "2026-12-05"
+    assert rate == rates["rates"]["MXN"]
+    assert updated_at == rates["date"]
 
 
 def test_build_pay_index_excludes_unpublished_and_groups_dimensions() -> None:
@@ -145,35 +147,37 @@ def test_medianas_reales_desde_roles_json() -> None:
     """
     roles = json.loads((DATA / "roles.json").read_text(encoding="utf-8"))
     platforms = json.loads((DATA / "platforms.json").read_text(encoding="utf-8"))
-    data = B.build_pay_index_data(roles=roles, platforms=platforms, mxn_rate=19.7626, updated_at="2026-12-05")
+    rate, updated_at = B.load_mxn_rate(DATA / "rates.json")
+    data = B.build_pay_index_data(roles=roles, platforms=platforms, mxn_rate=rate, updated_at=updated_at)
 
-    assert data["meta"]["total_roles_activos"] == 17
-    assert data["meta"]["roles_con_paga_publicada"] == 16
-    assert data["meta"]["roles_sin_paga_publicada"] == 1
+    open_roles = [r for r in roles if r.get("status") == "open"]
+    paid_roles = [r for r in open_roles if B.parse_pay_range(r.get("pay"))]
+    assert data["meta"]["total_roles_activos"] == len(open_roles)
+    assert data["meta"]["roles_con_paga_publicada"] == len(paid_roles)
+    assert data["meta"]["roles_sin_paga_publicada"] == len(open_roles) - len(paid_roles)
 
     by_plat = {row["grupo"]: row for row in data["medianas_por_plataforma"]}
-    assert by_plat["Mercor"]["mediana_usd"] == 92.50
-    assert by_plat["Mercor"]["mediana_mxn"] == 1828.04
-    assert by_plat["TELUS Digital AI Community"]["mediana_usd"] == 56.00
-    assert by_plat["TELUS Digital AI Community"]["mediana_mxn"] == 1106.71
+    for name in ("Mercor", "TELUS Digital AI Community", "AnyoneAI", "micro1", "Outlier"):
+        stats = B.pay_stats_from_roles(
+            [r for r in open_roles if r["platform"] == name])
+        assert stats is not None, name
+        assert by_plat[name]["mediana_usd"] == round(stats["typical"], 2), name
+        assert by_plat[name]["mediana_mxn"] == B.usd_to_mxn(round(stats["typical"], 2), rate), name
     assert by_plat["TELUS Digital AI Community"]["estado"] == "Verificada"
-    assert by_plat["AnyoneAI"]["mediana_usd"] == 45.00
-    assert by_plat["micro1"]["mediana_usd"] == 22.50
-    assert by_plat["Outlier"]["mediana_usd"] == 9.00
-    assert by_plat["Alignerr"]["mediana_usd"] is None
-    assert by_plat["Alignerr"]["estado"] == "No publicada"
+    alignerr_paid = [r for r in paid_roles if r["platform"] == "Alignerr"]
+    if not alignerr_paid:
+        assert by_plat["Alignerr"]["mediana_usd"] is None
+        assert by_plat["Alignerr"]["estado"] == "No publicada"
     assert data["medianas_por_idioma"] == []
     assert data["medianas_por_area"] == []
-    # Los 16 roles con paga llevan título y tarifa reales (nada de placeholders).
     paid = [r for r in data["roles"] if r["incluido_en_mediana"]]
-    assert len(paid) == 16
+    assert len(paid) == len(paid_roles)
     assert all(r["titulo"] and r["paga_texto"] for r in paid)
 
 
 def test_artifacts_json_csv_llms(tmp_path: Path) -> None:
     rate, updated_at = B.load_mxn_rate(DATA / "rates.json")
-    assert rate == 19.7626
-    assert updated_at == "2026-12-05"
+    assert rate and updated_at
 
     roles = [
         *MERCOR_FIXTURE_ROLES,
@@ -203,13 +207,13 @@ def test_artifacts_json_csv_llms(tmp_path: Path) -> None:
         median_rows = list(csv.DictReader(fh))
     mercor_csv = next(r for r in median_rows if r["dimension"] == "plataforma" and r["grupo"] == "Mercor")
     assert mercor_csv["mediana_usd"] == "92.50"
-    assert mercor_csv["mediana_mxn"] == "1828.04"
+    assert mercor_csv["mediana_mxn"] == f"{B.usd_to_mxn(92.50, rate):.2f}"
 
     llms_text = B.render_llms_txt(index_data)
     assert "https://trabajaia.com/indice-ia/" in llms_text
     assert "CC BY 4.0" in llms_text
     assert "$92.50 USD/h" in llms_text
-    assert "19.7626" in llms_text
+    assert str(rate) in llms_text
 
 
 def test_indice_ia_pagina_en_build_completo(tmp_path):
@@ -219,10 +223,16 @@ def test_indice_ia_pagina_en_build_completo(tmp_path):
     html_text = (out / "indice-ia" / "index.html").read_text(encoding="utf-8")
     assert html_text.strip() and html_text.count("<h1") == 1
     assert "Índice de Pagas IA LATAM" in html_text
-    assert "$92.50" in html_text
-    assert "$1,828.04" in html_text
-    # Mediana real de TELUS (no el null del snapshot de Gemini).
-    assert "$56.00" in html_text
+    roles = json.loads((DATA / "roles.json").read_text(encoding="utf-8"))
+    rate, _ = B.load_mxn_rate(DATA / "rates.json")
+    mercor = B.pay_stats_from_roles(
+        [r for r in roles if r.get("status") == "open" and r["platform"] == "Mercor"])
+    assert f"${mercor['typical']:,.2f}" in html_text
+    assert f"${B.usd_to_mxn(round(mercor['typical'], 2), rate):,.2f}" in html_text
+    telus = B.pay_stats_from_roles(
+        [r for r in roles if r.get("status") == "open"
+         and r["platform"] == "TELUS Digital AI Community"])
+    assert f"${telus['typical']:,.2f}" in html_text
     assert "No publicada" in html_text
     assert "Sin desglose verificable" in html_text
     assert "Mediana estadística de los puntos medios" in html_text
@@ -231,9 +241,12 @@ def test_indice_ia_pagina_en_build_completo(tmp_path):
     assert (out / "indice-ia" / "indice-ia.json").exists()
     assert (out / "llms.txt").exists()
     with (out / "indice-ia" / "indice-ia-roles.csv").open(encoding="utf-8") as fh:
-        assert len(list(csv.DictReader(fh))) == 16
+        paid_n = sum(1 for r in roles if r.get("status") == "open"
+                     and B.parse_pay_range(r.get("pay")))
+        assert len(list(csv.DictReader(fh))) == paid_n
     # Sitemap con prioridad 0.9 y lastmod del tipo de cambio.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/indice-ia/</loc>" in sitemap
     assert "<priority>0.9</priority>" in sitemap
-    assert "<lastmod>2026-12-05</lastmod>" in sitemap
+    _, rates_date = B.load_mxn_rate(DATA / "rates.json")
+    assert f"<lastmod>{rates_date}</lastmod>" in sitemap

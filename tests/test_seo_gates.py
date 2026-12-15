@@ -125,10 +125,10 @@ def test_workflow_daily_pipeline_has_conditional_secrets_and_no_literals():
     text = wf_path.read_text(encoding="utf-8")
     assert "schedule:" in text
     assert "workflow_dispatch:" in text
-    assert "CLOUDFLARE_API_TOKEN" in text
-    assert "CLOUDFLARE_ACCOUNT_ID" in text
-    assert "INDEXNOW_KEY" in text
-    assert "actions/github-script@v7" in text
+    # Sin secretos de deploy: el workflow solo cosecha y commitea;
+    # el despliegue lo hace el cron de Manolo (respaldo documentado).
+    assert "CLOUDFLARE_API_TOKEN" not in text
+    assert "secrets." in text  # solo referencias, nunca literales
     # Nunca debe contener tokens ni claves reales embebidas.
     for forbidden in ("cfut_", "cfat_", "ghp_", "github_pat_"):
         assert forbidden not in text
