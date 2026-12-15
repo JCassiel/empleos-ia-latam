@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-14T11:39:21Z",
-  "run_date": "2026-12-14",
-  "count": 329,
+  "generated_at_utc": "2026-12-15T11:39:34Z",
+  "run_date": "2026-12-15",
+  "count": 332,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -2110,7 +2110,7 @@
       "platform_id": "appen",
       "ats": "greenhouse",
       "external_id": "4010507201",
-      "title": "Strategic Sourcing Lead – Fulfillment (Mexico, Brazil, Argentina)",
+      "title": "Strategic Sourcing Lead – AI Projects (Mexico, Brazil, Argentina)",
       "location": "Mexico",
       "is_remote": true,
       "url": "https://job-boards.anz.greenhouse.io/appen/jobs/4010507201",
@@ -2118,7 +2118,7 @@
         "not_ai_training_role",
         "referral_not_verified"
       ],
-      "candidate_id": "strategic-sourcing-lead-fulfillment-mexico-brazil-argentina-appen"
+      "candidate_id": "strategic-sourcing-lead-ai-projects-mexico-brazil-argentina-appen"
     },
     {
       "source_id": "invisible-greenhouse",
@@ -4117,6 +4117,53 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "BZ3xQqyA5tx7yHqb",
+      "title": "Paid 30-Minute Interview on Bringing On Skilled Remote Experts",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://terac.com/opportunities/BZ3xQqyA5tx7yHqb",
+      "reasons": [
+        "corporate_or_excluded_role"
+      ],
+      "candidate_id": "paid-30-minute-interview-on-bringing-on-skilled-remote-experts-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "95X-UP1N1FFDVnFS",
+      "title": "Data Professionals: Interview on Analytics Platforms and Workflows",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/95X-UP1N1FFDVnFS",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "data-professionals-interview-on-analytics-platforms-and-workflows-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "XpJaDaw48gsLgEnt",
+      "title": "US Small Business Owners: Interview on Business Growth",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/XpJaDaw48gsLgEnt",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "us-small-business-owners-interview-on-business-growth-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "IKlT94RivS5EQwt-",
       "title": "Strategic Projects Lead @ Terac",
       "location": "Sin ubicación",
@@ -4633,6 +4680,62 @@
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
+      "external_id": "16fac03f-f7fc-4ac6-9533-686a7f342db7",
+      "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review (Remote)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "quantitative-developer-ocaml-ai-code-financial-logic-review-remote-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "cb69a97d-0974-4571-bdc0-d4931bfe92cf",
+      "title": "Quantitative Developer (OCaml) – AI Code Review Specialist",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/cb69a97d-0974-4571-bdc0-d4931bfe92cf",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "quantitative-developer-ocaml-ai-code-review-specialist-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "8618ced8-a79c-420b-ad66-68726bbf45d4",
+      "title": "Quantitative Developer (OCaml) – AI Financial Code Reviewer",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/8618ced8-a79c-420b-ad66-68726bbf45d4",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "quantitative-developer-ocaml-ai-financial-code-reviewer-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "0906efb3-4828-4236-924d-41357c6efe8f",
+      "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/0906efb3-4828-4236-924d-41357c6efe8f",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "quantitative-developer-ocaml-ai-code-financial-logic-review-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
       "external_id": "ee0e4b0a-eab3-4c80-a74a-6e68d11fb982",
       "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Dallas)",
       "location": "Remote",
@@ -5106,60 +5209,156 @@
       "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "767579bf-45d3-475f-a40f-0a87d27768c1",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/767579bf-45d3-475f-a40f-0a87d27768c1",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "b5c8db0a-2baa-44f0-b00b-19d768c5496f",
+      "title": "Automotive Design Lead, Machined Parts and GD&T",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/b5c8db0a-2baa-44f0-b00b-19d768c5496f",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "automotive-design-lead-machined-parts-and-gdt-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "d8f63140-c532-48a6-8b2a-f6894bc36a86",
-      "title": "Data Acquisition Director",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/d8f63140-c532-48a6-8b2a-f6894bc36a86",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "c8d7cd3e-29fd-4f75-882f-92274b9012f2",
+      "title": "General Physician",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/c8d7cd3e-29fd-4f75-882f-92274b9012f2",
       "reasons": [
-        "corporate_or_excluded_role"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "data-acquisition-director-alignerr"
+      "candidate_id": "general-physician-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "92f161da-0887-4c52-895f-b43d2bfa79ba",
-      "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/92f161da-0887-4c52-895f-b43d2bfa79ba",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "1aba2345-cb93-4dc8-be45-c461a9c9c15b",
+      "title": "CDI Specialist",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/1aba2345-cb93-4dc8-be45-c461a9c9c15b",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "russian-speaking-gmail-google-workspace-ai-evaluator-alignerr"
+      "candidate_id": "cdi-specialist-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "8288fca1-a99a-4ff2-8fe3-2ab6f3656b40",
-      "title": "Russian Workspace AI Evaluator – Gmail & Google Workspace",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/8288fca1-a99a-4ff2-8fe3-2ab6f3656b40",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "10f29710-4367-44b0-8b0d-0386baec73a0",
+      "title": "Product Owner",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/10f29710-4367-44b0-8b0d-0386baec73a0",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "russian-workspace-ai-evaluator-gmail-google-workspace-alignerr"
+      "candidate_id": "product-owner-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "d1dac21b-632e-4403-9383-bee5830ecdac",
+      "title": "Foreign Language Education Specialist",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/d1dac21b-632e-4403-9383-bee5830ecdac",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "foreign-language-education-specialist-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "0e31c42e-5173-40d6-8953-5d53ca13bf82",
+      "title": "Cryptanalysis Expert",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/0e31c42e-5173-40d6-8953-5d53ca13bf82",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "cryptanalysis-expert-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "0694bce2-f061-46f5-926c-71cd98618224",
+      "title": "English & Literature Education Specialist",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/0694bce2-f061-46f5-926c-71cd98618224",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "english-literature-education-specialist-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "9f808efd-d40b-40ba-a93c-dc84316fdfe4",
+      "title": "Arts & Humanities Education Specialist",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": true,
+      "url": "https://jobs.micro1.ai/post/9f808efd-d40b-40ba-a93c-dc84316fdfe4",
+      "reasons": [
+        "not_ai_training_role",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "arts-humanities-education-specialist-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14",
+      "title": "Natural Sciences Education Specialist",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/c4f3a7d0-2f70-489a-b7d8-e4a4bb7afc14",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "natural-sciences-education-specialist-micro1"
     },
     {
       "source_id": "micro1-sitemap",
@@ -5177,161 +5376,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "us-taxpayer-paid-data-sourcing-opportunity-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "9c08e66a-800a-45e1-9a82-20744fc33a6a",
-      "title": "Legal Expert (Patent Litigation)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/9c08e66a-800a-45e1-9a82-20744fc33a6a",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "legal-expert-patent-litigation-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "4baa1b2f-b55d-4e1b-a4ff-b710f8b2bb9a",
-      "title": "Legal Expert (Real Estate Law)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/4baa1b2f-b55d-4e1b-a4ff-b710f8b2bb9a",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "legal-expert-real-estate-law-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "899dfb10-ad77-4cf1-beac-fd696cd94bb0",
-      "title": "Legal Expert (Tax Law)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/899dfb10-ad77-4cf1-beac-fd696cd94bb0",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "legal-expert-tax-law-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "1af21ae6-d6e2-48b0-ba6a-733bf084d7c5",
-      "title": "Legal Expert (Food and Drug Law)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/1af21ae6-d6e2-48b0-ba6a-733bf084d7c5",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "legal-expert-food-and-drug-law-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "1f9bee1a-cdd2-48f6-998b-9cb431d5d009",
-      "title": "Legal Expert (Sports Law)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/1f9bee1a-cdd2-48f6-998b-9cb431d5d009",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "legal-expert-sports-law-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "10fde824-3183-472a-b5e7-e226b783bece",
-      "title": "Management Consultant",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/10fde824-3183-472a-b5e7-e226b783bece",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "management-consultant-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "5c6ebd78-c6bc-455f-9499-62d263b697d0",
-      "title": "Codeforces Problem Setter",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/5c6ebd78-c6bc-455f-9499-62d263b697d0",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "codeforces-problem-setter-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "47cdb696-2c83-4580-9e97-b9f21b6b7a8c",
-      "title": "Go-to-Market Specialist (GTM)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/47cdb696-2c83-4580-9e97-b9f21b6b7a8c",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "go-to-market-specialist-gtm-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "e367f4bf-33f8-40ef-8674-223e8584ba20",
-      "title": "Sales Specialist",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/e367f4bf-33f8-40ef-8674-223e8584ba20",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "sales-specialist-micro1"
     }
   ]
 }

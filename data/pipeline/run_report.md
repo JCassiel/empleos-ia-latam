@@ -1,10 +1,10 @@
-# Reporte del Pipeline — 2026-12-14
+# Reporte del Pipeline — 2026-12-15
 
 - **Estado general:** `ok` (dry_run=False)
-- **Ejecutado (UTC):** `2026-12-14T11:39:21Z`
-- **Roles en catálogo:** 49 (+0 nuevos, 26 actualizados, 329 en cuarentena, 137 duplicados)
-- **FX USD→MXN:** `19.8474` MXN (fecha `2026-12-14`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
-- **Frescura abiertos:** 40 vigentes, 9 por revisar (> 14d), 0 obsoletos (> 30d)
+- **Ejecutado (UTC):** `2026-12-15T11:39:34Z`
+- **Roles en catálogo:** 51 (+0 nuevos, 26 actualizados, 332 en cuarentena, 137 duplicados)
+- **FX USD→MXN:** `19.8566` MXN (fecha `2026-12-15`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
+- **Frescura abiertos:** 40 vigentes, 11 por revisar (> 14d), 0 obsoletos (> 30d)
 
 ## Fuentes ATS
 
@@ -20,6 +20,6 @@
 | `turing-greenhouse` | `greenhouse` | `disabled` | 0 | 0 | 0 | 0 | — |
 | `prolific-greenhouse` | `greenhouse` | `disabled` | 0 | 0 | 0 | 0 | — |
 | `anyoneai-board` | `anyoneai_board` | `publish` | 228 | 0 | 124 | 104 | — |
-| `terac-board` | `terac_board` | `publish` | 44 | 0 | 33 | 11 | — |
+| `terac-board` | `terac_board` | `publish` | 47 | 0 | 36 | 11 | — |
 | `alignerr-board` | `alignerr_board` | `publish` | 60 | 0 | 38 | 22 | — |
 | `micro1-sitemap` | `micro1_sitemap` | `quarantine_only` | 10 | 0 | 10 | 0 | — |

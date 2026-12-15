@@ -7516,6 +7516,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # ventana de 7 días cubre casi todo: es honesto mientras la etiqueta
     # diga desde cuándo se cuenta.
     newest_seen = open_roles[0]["first_seen"] if open_roles else None
+    # La etiqueta «Última actualización del tablero» es la verificación
+    # más reciente, no el rol más nuevo: el pipeline re-verifica a diario
+    # aunque no entren roles (15 dic 2026: first_seen 14, verificado 15).
+    last_updated = (
+        max(r.get("last_verified") or r["first_seen"] for r in open_roles)
+        if open_roles else None
+    )
     if newest_seen:
         cutoff = (date.fromisoformat(newest_seen) - timedelta(days=7)).isoformat()
         new_roles = [r for r in open_roles if r["first_seen"] >= cutoff]
@@ -7546,7 +7553,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     novedades_content = render_template(
         novedades_tpl,
         {
-            "reference_label": format_date_es(newest_seen) if newest_seen else "sin datos",
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "new_count_label": new_count_label,
             "new_roles_html": new_roles_html,
             "latest_posts_html": "\n".join(
