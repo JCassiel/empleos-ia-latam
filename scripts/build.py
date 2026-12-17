@@ -6492,6 +6492,29 @@ def build_manifest(site: dict) -> str:
     return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
 
 
+def build_website_jsonld(site: dict) -> str:
+    """WebSite + SearchAction (loop 17 dic 2026): la home ya busca con
+    ?q= enlazable; declararlo ayuda a buscadores y a compartir búsquedas
+    concretas (p. ej. /?q=español) sin inventar rutas nuevas."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": site["site_name"],
+        "url": f"https://{site['domain']}/",
+        "inLanguage": site.get("language", "es-MX"),
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": f"https://{site['domain']}/?q={{search_term_string}}",
+            },
+            "query-input": "required name=search_term_string",
+        },
+    }
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False) + "</script>")
+
+
 def build_robots(domain: str) -> str:
     return (
         "User-agent: *\n"
@@ -7074,6 +7097,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "v5_rates_json": v5_rates_json,
             "job_posting_jsonld_html": job_posting_jsonld_html,
             "faq_jsonld_html": faq_jsonld_html,
+            "website_jsonld_html": build_website_jsonld(site),
         },
     )
 

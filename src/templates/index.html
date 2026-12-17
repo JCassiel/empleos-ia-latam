@@ -46,6 +46,7 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site_name }} — Novedades" href="https://{{ domain }}/feed.xml">
   {{{ job_posting_jsonld_html }}}
   {{{ faq_jsonld_html }}}
+  {{{ website_jsonld_html }}}
   <style>
 /* ===== 1. TOKENS: EDITORIAL MINERAL ("LA MESA DE CRITERIO") ===== */
 :root{
@@ -2302,6 +2303,7 @@ document.addEventListener('click', e => {
     state.query = sug.dataset.suggest;
     document.getElementById('search-input').value = state.query;
     state.page = 1;
+    syncQueryUrl();
     renderFeed(true);
     return;
   }
@@ -2343,11 +2345,25 @@ document.addEventListener('keydown', e => {
 
 const searchInput = document.getElementById('search-input');
 let searchTimer;
+/* Búsqueda enlazable (loop 17 dic 2026): /?q=español abre ya filtrado
+   y escribir actualiza la URL sin recargar, para compartir la búsqueda. */
+const syncQueryUrl = () => {
+  try {
+    const url = new URL(location.href);
+    if (state.query.trim()) url.searchParams.set('q', state.query.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+  } catch (e) {}
+};
+try {
+  const initialQ = new URLSearchParams(location.search).get('q');
+  if (initialQ) { state.query = initialQ; searchInput.value = initialQ; }
+} catch (e) {}
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => { state.query = searchInput.value; state.page = 1; renderFeed(); }, 110);
+  searchTimer = setTimeout(() => { state.query = searchInput.value; state.page = 1; syncQueryUrl(); renderFeed(); }, 110);
 });
-document.getElementById('search-clear').onclick = () => { searchInput.value=''; state.query=''; state.page=1; renderFeed(); searchInput.focus(); };
+document.getElementById('search-clear').onclick = () => { searchInput.value=''; state.query=''; state.page=1; syncQueryUrl(); renderFeed(); searchInput.focus(); };
 document.getElementById('sort-select').onchange = e => { state.sort = e.target.value; state.page = 1; renderFeed(true); };
 
 document.getElementById('currency-btn').onclick = () => {
