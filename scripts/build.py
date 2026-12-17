@@ -3155,6 +3155,10 @@ def build_pay_index_data(
                 "punto_medio_mxn": midpoint_mxn,
                 "idioma": idioma,
                 "area": area,
+                "id": _get_field(role, "id", default=None),
+                "con_referido": bool(_get_field(role, "referral_url", default=None)),
+                "ultima_verificacion": _get_field(
+                    role, "last_verified", "first_seen", default=None),
                 "incluido_en_mediana": midpoint_usd is not None,
             }
         )
@@ -3532,6 +3536,27 @@ def render_llms_txt(index_data: dict[str, Any]) -> str:
                 f"(${row['mediana_mxn']:,.2f} MXN/h){rango_txt}."
             )
 
+    # Vacantes abiertas (loop 17 dic 2026): referido primero, luego
+    # verificación más reciente; cada línea con paga y fecha para que
+    # ningún asistente cite una cifra sin contexto. Solo roles con
+    # ficha propia (id); la ficha enlazada es la fuente vigente.
+    role_lines = []
+    open_roles = [r for r in index_data.get("roles", []) if r.get("id")]
+    open_roles.sort(key=lambda r: (bool(r.get("con_referido")),
+                                   str(r.get("ultima_verificacion") or "")),
+                    reverse=True)
+    for r in open_roles:
+        role_lines.append(
+            f"- [{r['titulo']} — {r['plataforma']}]"
+            f"(https://trabajaia.com/empleos/{r['id']}/): "
+            f"{r['paga_texto']} (verificado "
+            f"{r.get('ultima_verificacion') or 'sin fecha'})")
+    vacantes = (["", "## Vacantes abiertas verificadas", "",
+                 "Roles remotos de entrenamiento de IA elegibles desde "
+                 "México y Latinoamérica. La paga y la elegibilidad "
+                 "cambian: confirma siempre en la ficha antes de citar "
+                 "una cifra. Algunos enlaces de postulación son de "
+                 "referido.", "", *role_lines] if role_lines else [])
     return "\n".join(
         [
             "# TrabajaIA",
@@ -3548,6 +3573,14 @@ def render_llms_txt(index_data: dict[str, Any]) -> str:
             f"## Medianas por Plataforma (Tipo de cambio: 1 USD = {mxn_rate:.4f} MXN, {updated_at})",
             "",
             *platform_lines,
+            *vacantes,
+            "",
+            "## Páginas clave",
+            "",
+            "- [Vacantes de hoy](https://trabajaia.com/): roles abiertos verificados con paga y elegibilidad.",
+            "- [Guías](https://trabajaia.com/guias/): cómo postular y cobrar en cada plataforma.",
+            "- [Cómo verificamos](https://trabajaia.com/como-verificamos/): metodología de verificación.",
+            "- [Sitemap](https://trabajaia.com/sitemap.xml)",
             "",
             "## Metodología",
             "",
