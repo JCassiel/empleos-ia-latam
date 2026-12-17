@@ -6439,6 +6439,26 @@ def build_sitemap(
     return "\n".join(lines) + "\n"
 
 
+def build_manifest(site: dict) -> str:
+    """Manifest PWA instalable (loop 17 dic 2026): sin backend, icono SVG
+    existente; permite guardar TrabajaIA en pantalla de inicio y volver
+    a las vacantes sin buscar el enlace cada día."""
+    manifest = {
+        "name": f"{site['site_name']} — {site['tagline']}",
+        "short_name": site["site_name"],
+        "description": site["subtitle"],
+        "lang": site.get("language", "es-MX"),
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#f6f3ec",
+        "theme_color": "#0e1216",
+        "icons": [{"src": "/favicon.svg", "sizes": "any",
+                   "type": "image/svg+xml", "purpose": "any"}],
+    }
+    return json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+
 def build_robots(domain: str) -> str:
     return (
         "User-agent: *\n"
@@ -9399,6 +9419,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
+        (tmp_dir / "manifest.webmanifest").write_text(
+            build_manifest(site), encoding="utf-8")
         (tmp_dir / "_headers").write_text(build_headers(), encoding="utf-8")
         # _worker.js: Direct Upload no procesa _headers; el Worker sí
         # aplica las cabeceras en vivo (ver src/worker/_worker.js).
