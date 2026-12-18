@@ -39,6 +39,7 @@ cada post aunque la licencia no lo exija.
 | Cuánto tarda el primer pago en trabajos de IA | `cuanto-tarda-primer-pago-trabajos-ia-mexico-2026.jpg` | Misma foto Pexels que «cuánto tarda cada plataforma» (reuso, 18 dic) | Fernando Capetillo |
 | Cuánto te queda neto de un trabajo de IA | `cuanto-te-queda-neto-trabajos-ia-mexico-2026.jpg` | Misma foto Pexels que «cómo te pagan desde México» (reuso, 18 dic) | Polina Tankilevitch |
 | Formulario W-8BEN desde México | `formulario-w8ben-trabajos-ia-mexico-2026.jpg` | Misma foto Pexels que «cómo te pagan desde México» (reuso, 18 dic) | Polina Tankilevitch |
+| Verificación de identidad en plataformas de IA | `verificacion-identidad-plataformas-ia-mexico-2026.jpg` | Misma foto Pexels que «errores comunes al postular» (reuso, 18 dic) | RDNE Stock project |
 
 
 ## Procesado
