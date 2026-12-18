@@ -115,7 +115,7 @@ def test_load_posts_reales():
             "cuanto-tarda-primer-pago-trabajos-ia-mexico-2026",
             "cuanto-te-queda-neto-trabajos-ia-mexico-2026",
             "formulario-w8ben-trabajos-ia-mexico-2026",
-            "verificacion-identidad-plataformas-ia-mexico-2026",
+            "trabajos-ia-jubilados-personas-mayores-mexico-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
