@@ -3297,9 +3297,9 @@ def test_en_paginas_existen_con_hreflang(tmp_path):
     assert (out / "en" / "guides" / "index.html").is_file()
     guides_index = (out / "en" / "guides" / "index.html").read_text(encoding="utf-8")
     assert "Guides for working training AI" in guides_index
-    assert "30 guides published" in guides_index
+    assert "31 guides published" in guides_index
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
-    assert len(es_slugs) == 30
+    assert len(es_slugs) == 31
     for slug in es_slugs:
         guide = (out / "en" / "guides" / f"{slug}.html").read_text(encoding="utf-8")
         assert f'hreflang="es" href="https://trabajaia.com/guias/{slug}"' in guide
@@ -3430,7 +3430,7 @@ def test_en_sitemap_incluye_en(tmp_path):
 
 
 def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
-    """Fase 2 /en/: las 30 guías ES tienen su versión EN con el mismo
+    """Fase 2 /en/: las 31 guías ES tienen su versión EN con el mismo
     slug, y el marcador "(in Spanish)" no aparece en ninguna página del
     sitio (ni en main.js)."""
     out = tmp_path / "site"
@@ -3438,7 +3438,7 @@ def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
     en_slugs = sorted(p.stem for p in (REPO / "data" / "posts_en").glob("*.md"))
     assert es_slugs == en_slugs
-    assert len(en_slugs) == 30
+    assert len(en_slugs) == 31
     for html_file in out.rglob("*.html"):
         text = html_file.read_text(encoding="utf-8")
         assert "(in Spanish)" not in text, f"(in Spanish) en {html_file.relative_to(out)}"
@@ -3468,7 +3468,7 @@ def test_en_guias_descripciones_max_160():
     platforms_by_id = {p["id"]: p["name"] for p in platforms}
     posts_en, errors, _ = B.load_posts(REPO / "data" / "posts_en", platforms_by_id, lang="en")
     assert errors == []
-    assert len(posts_en) == 30
+    assert len(posts_en) == 31
     for post in posts_en:
         assert len(post["description"]) <= 160, post["slug"]
 
