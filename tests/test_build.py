@@ -3073,14 +3073,16 @@ def test_header_movil_compacto(tmp_path):
     for key in ("plataformas", "es_legitima", "indice_ia"):
         assert f"nav_{key}_href" in primary
     assert primary.count('class="nav-desktop-only') == 3
-    # El panel contiene a Guías/Academia/Calculadora/Compatibilidad/
-    # Simulador/Saturación/Poder adquisitivo/Glosario/Novedades y la
-    # cápsula; Empleos, Plataformas, ¿Es legítima? e Índice fuera.
+    # El panel contiene Plataformas, ¿Es legítima? e Índice solo para
+    # móvil (nav-mobile-only, ocultos en ≥768 px), además de Guías,
+    # Academia, Calculadora, Compatibilidad, Simulador, Saturación,
+    # Poder adquisitivo, Glosario, Novedades y la cápsula; Empleos
+    # permanece fuera del panel.
     panel = header.split('id="menu-panel"', 1)[1]
     assert 'nav_empleos_href' not in panel
-    assert 'nav_plataformas_href' not in panel
-    assert 'nav_es_legitima_href' not in panel
-    assert 'nav_indice_ia_href' not in panel
+    for key in ("plataformas", "es_legitima", "indice_ia"):
+        assert f"nav_{key}_href" in panel
+        assert f'class="nav-mobile-only {{{{ nav_{key}_class }}}}"' in panel
     for key in ("guias", "academia", "calculadora", "compatibilidad",
                 "simulador", "saturacion", "poder_adquisitivo",
                 "glosario", "novedades"):

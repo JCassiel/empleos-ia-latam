@@ -385,8 +385,6 @@
       if (toggle) {
         const toLight = theme === "oscuro";
         toggle.setAttribute("aria-label", toLight ? T.themeToLight : T.themeToDark);
-        const icon = toggle.querySelector(".theme-toggle-icon");
-        if (icon) icon.textContent = toLight ? "☀" : "☾";
       }
       if (save) {
         try {
@@ -477,7 +475,7 @@
       const payTop = Number(card.dataset.payTop);
       if (card.dataset.payTop && Number.isFinite(payTop) && payTop > 0) {
         const payEl = card.querySelector(".role-pay--known");
-        if (payEl) {
+        if (payEl && !(currency === "MXN" && /\bMXN\b/.test(payEl.textContent))) {
           const localHourly = payTop * rate;
           const decimals = localHourly >= 100 ? 0 : 2;
           const span = document.createElement("span");
@@ -506,6 +504,10 @@
     // 2. Rangos de plataforma (tarjetas y página de detalle).
     for (const el of document.querySelectorAll(".platform-pay, .platform-detail-pay, .platform-group-meta")) {
       if (el.dataset.fxApplied === "true") continue;
+      if (currency === "MXN" && /\bMXN\b/.test(el.textContent)) {
+        el.dataset.fxApplied = "true";
+        continue;
+      }
       const topUsd = parsePlatformHourlyTop(el.textContent);
       if (topUsd !== null) {
         const localHourly = topUsd * rate;
