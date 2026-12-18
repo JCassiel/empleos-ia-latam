@@ -107,6 +107,7 @@ def test_load_posts_reales():
             "cuanto-pagan-trabajos-ia-en-espanol-mexico-diciembre-2026",
             "cuanto-pagan-trabajos-ia-segun-dificultad-mexico-2026",
             "trabajos-ia-voz-audio-espanol-mexico-2026",
+            "trabajos-ia-video-anotacion-mexico-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -377,7 +378,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "28 guías" in out
+    assert "29 guías" in out
     assert "borrador" not in out
 
 
