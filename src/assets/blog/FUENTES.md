@@ -37,6 +37,7 @@ cada post aunque la licencia no lo exija.
 | Trabajos de IA de medio tiempo desde México | `trabajos-ia-medio-tiempo-mexico-2026.jpg` | [Persona trabajando de noche en computadora](https://unsplash.com/photos/VW2oU66mwbc) (Unsplash, vía Wikimedia Commons CC0) | Mark Cruz |
 | Trabajos de IA para madres y padres desde México | `trabajos-ia-para-madres-padres-mexico-2026.jpg` | Misma foto Unsplash CC0 que medio tiempo (reuso, 18 dic) | Mark Cruz |
 | Cuánto tarda el primer pago en trabajos de IA | `cuanto-tarda-primer-pago-trabajos-ia-mexico-2026.jpg` | Misma foto Pexels que «cuánto tarda cada plataforma» (reuso, 18 dic) | Fernando Capetillo |
+| Cuánto te queda neto de un trabajo de IA | `cuanto-te-queda-neto-trabajos-ia-mexico-2026.jpg` | Misma foto Pexels que «cómo te pagan desde México» (reuso, 18 dic) | Polina Tankilevitch |
 
 
 ## Procesado
