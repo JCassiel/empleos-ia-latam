@@ -34,6 +34,7 @@ cada post aunque la licencia no lo exija.
 | Las plataformas nuevas de diciembre 2026: AfterQuery, Prolific y Babel Audio | `comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio.jpg` | [Laptop mostrando una gráfica de análisis de datos](https://www.pexels.com/photo/graph-on-laptop-screen-3861957/) (foto 3861957) | ThisIsEngineering |
 | Mercor vs micro1 vs Alignerr: dónde postular primero si hablas español | `comparativa-mercor-micro1-alignerr-espanol.jpg` | [Mujer sonriente con audífonos en una videollamada](https://www.pexels.com/photo/positive-woman-in-headphones-having-video-call-4126709/) (foto 4126709) | Ketut Subiyanto |
 | Trabajos de IA para estudiantes desde México | `trabajos-ia-para-estudiantes-mexico-2026.jpg` | [Estudiante con laptop y libros en biblioteca](https://www.pexels.com/photo/8199254/) (foto 8199254, vertical recortada a 16:9) | Yan Krukau |
+| Trabajos de IA de medio tiempo desde México | `trabajos-ia-medio-tiempo-mexico-2026.jpg` | [Persona trabajando de noche en computadora](https://unsplash.com/photos/VW2oU66mwbc) (Unsplash, vía Wikimedia Commons CC0) | Mark Cruz |
 
 
 ## Procesado
