@@ -2,7 +2,7 @@
 <html lang="{{ language }}">
 <head>
   <meta charset="utf-8">
-  <meta name="theme-color" content="#0e1513">
+  <meta name="theme-color" content="#f6f3ec">
   <script>
     (function () {
       try {
@@ -17,13 +17,16 @@
         } else {
           document.documentElement.setAttribute("data-theme", "light");
         }
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "oscuro" ? "#0e1216" : "#f6f3ec");
       } catch (e) {}
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;600;700&display=swap"></noscript>
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ meta_description }}">
   <link rel="canonical" href="{{ canonical_url }}">
@@ -39,11 +42,14 @@
   <meta property="og:image" content="https://{{ domain }}{{ og_image }}">
   <meta property="og:image:width" content="{{ og_image_width }}">
   <meta property="og:image:height" content="{{ og_image_height }}">
+  <meta property="og:image:alt" content="{{ og_image_alt }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ meta_description }}">
   <meta name="twitter:image" content="https://{{ domain }}{{ og_image }}">
+  <meta name="twitter:image:alt" content="{{ og_image_alt }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site_name }} — Novedades" href="https://{{ domain }}/feed.xml">
+  {{{ organization_jsonld_html }}}
   {{{ job_posting_jsonld_html }}}
   {{{ faq_jsonld_html }}}
   {{{ website_jsonld_html }}}
@@ -149,7 +155,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 :root[data-theme="dark"] .trust-banner{background:#122431;color:#E6EEF3}
 .trust-banner button,.trust-banner a{
   color:#FFF;border:1px solid rgba(255,255,255,.35);border-radius:var(--r-pill);
-  padding:2px 11px;font-size:12px;min-height:28px;display:inline-flex;align-items:center;
+  padding:4px 12px;font-size:12px;min-height:36px;display:inline-flex;align-items:center;
 }
 .site-header{background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:45}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:6px 0;position:relative}
@@ -279,7 +285,12 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:600;
   display:inline-flex;align-items:center;gap:7px;color:var(--muted);white-space:nowrap;
 }
-.tab-btn .cnt{font-family:var(--mono);font-size:12px;opacity:.8}
+.ui-icon{width:18px;height:18px;display:block;flex:none}
+#theme-btn .icon-sun{display:none}
+#theme-btn .icon-moon{display:block}
+:root[data-theme="dark"] #theme-btn .icon-sun{display:block}
+:root[data-theme="dark"] #theme-btn .icon-moon{display:none}
+.tab-btn .cnt{font-family:var(--mono);font-size:12px}
 .tab-btn.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
 .chips-sort{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .chip{
@@ -303,7 +314,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .diag-body{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .diag-body.open{display:block}
 .diag-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
-.diag-step label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+fieldset.diag-step{margin:0;padding:0;border:0;min-width:0}
+.diag-step label,.diag-step legend{display:block;padding:0;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
 .seg-group{display:flex;flex-wrap:wrap;gap:8px}
 .seg-btn{min-height:40px;padding:0 13px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--canvas);font-size:14px;font-weight:600}
 .seg-btn.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
@@ -338,7 +350,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .sem-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .sem-dot-ok{background:var(--pay-conf-fg)}
 .sem-dot-warn{background:var(--ochre)}
-.micro-socio{font-size:11px;font-weight:600;color:var(--muted);opacity:.85}
+.micro-socio{font-size:11px;font-weight:600;color:var(--muted)}
 
 .pay-block{position:relative;text-align:right;flex:none}
 .pay-trigger{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
@@ -355,8 +367,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 }
 .pay-pop.open{display:block}
 
+.job-title-heading{margin:0;font-family:var(--sans);font-size:inherit;line-height:1.3}
 .job-title{
-  font-size:18px;line-height:1.3;font-weight:700;color:var(--text);text-align:left;
+  width:100%;font-size:18px;line-height:1.3;font-weight:700;color:var(--text);text-align:left;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .job-card:hover .job-title{color:var(--copper)}
@@ -521,12 +534,13 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
 }
 
 @media (max-width:480px){
-  .container{padding:0 14px}
-  .logo{font-size:18px;gap:6px}
-  .tino-icon{width:24px;height:24px}
-  .header-actions{gap:4px}
-  .header-actions .icon-btn,.header-actions .btn.sm{min-width:36px;min-height:38px;padding:0 7px;font-size:12px}
-  .lang-capsule{min-width:34px;min-height:38px;padding:0 7px;font-size:11.5px}
+  .container{padding:0 10px}
+  .logo{font-size:17px;gap:5px}
+  .tino-icon{width:22px;height:22px}
+  .header-actions{gap:3px}
+  .header-actions .icon-btn,.header-actions .btn.sm{min-width:44px;min-height:44px;padding:0 6px;font-size:12px}
+  .lang-capsule{min-width:44px;min-height:44px;padding:0 6px;font-size:11.5px}
+  .search-box input{font-size:16px}
   .radar-line{align-items:flex-start}
   .radar-line .pulse-dot{margin-top:6px}
   .radar-line>span:last-child{min-width:0;flex:1;white-space:normal}
@@ -620,13 +634,20 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </nav>
 
     <div class="header-actions">
-      <a class="lang-capsule lang-capsule--header" href="/en/" aria-label="Cambiar a English">EN</a>
-      <button type="button" id="currency-btn" class="btn sm mono" aria-label="Alternar visualización de moneda local MXN" title="Mostrar aproximado en MXN">USD</button>
-      <button type="button" id="theme-btn" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Tema claro/oscuro">◐</button>
-      <button type="button" id="mesa-header-btn" class="btn sm" data-open="mesa" aria-label="Abrir Mi Mesa">
-        <span class="hide-xs">Mi Mesa</span><span class="badge-count" id="mesa-count-top">0</span>
+      <a class="lang-capsule lang-capsule--header" href="/en/" aria-label="EN — Cambiar a English">EN</a>
+      <button type="button" id="currency-btn" class="btn sm mono" aria-label="USD — Mostrar aproximado en MXN" title="Mostrar aproximado en MXN">USD</button>
+      <button type="button" id="theme-btn" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Tema claro/oscuro">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g>
+          <g class="icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g>
+        </svg>
       </button>
-      <button type="button" class="icon-btn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">☰</button>
+      <button type="button" id="mesa-header-btn" class="btn sm" data-open="mesa">
+        <span class="hide-xs">Mi Mesa</span><span class="badge-count" id="mesa-count-top">0</span><span class="sr-only"> guardadas en Mi Mesa</span>
+      </button>
+      <button type="button" class="icon-btn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
     </div>
 
     <nav class="menu-panel" id="menu-panel" aria-label="Más secciones">
@@ -675,7 +696,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       <div class="search-row">
         <div class="search-box">
           <label for="search-input" class="sr-only">Buscar vacantes en español o inglés</label>
-          <input id="search-input" type="search" autocomplete="off" placeholder="Busca ES/EN: español, software, voz, finanzas, Mercor…">
+          <input id="search-input" type="search" autocomplete="off" placeholder="Busca: español, código, voz, Mercor…">
           <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda">✕</button>
         </div>
         <label for="country-select" class="sr-only">País de elegibilidad</label>
@@ -683,7 +704,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
           <option value="MX">MX ({{ roles_count }})</option>
         </select>
         <button type="button" id="open-filters-btn" class="btn" aria-label="Abrir filtros avanzados">
-          <span class="hide-xs">Filtros</span><span aria-hidden="true">🎛</span>
+          <span class="hide-xs">Filtros</span>
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2" fill="var(--surface)"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2" fill="var(--surface)"/></svg>
           <span class="badge-count" id="filter-count-badge" style="display:none">0</span>
         </button>
       </div>
@@ -704,12 +726,12 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       <div class="rail" id="tabs-row" role="tablist" aria-label="Categorías"></div>
       <div class="chips-sort">
         <div class="rail" id="quick-chips" style="flex:1;min-width:0">
-          <button type="button" class="chip" data-qchip="sinExp">Sin experiencia</button>
-          <button type="button" class="chip" data-qchip="solidas">Señales sólidas</button>
-          <button type="button" class="chip" data-qchip="sencilla">Dif. Sencilla</button>
-          <button type="button" class="chip" data-qchip="matchOnly">Encaja contigo</button>
-          <button type="button" class="chip" data-qchip="withPay">Con tarifa</button>
-          <button type="button" class="chip" data-qchip="freshWeek">Verificadas esta semana</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="sinExp">Sin experiencia</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="solidas">Señales sólidas</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="sencilla">Dif. Sencilla</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="matchOnly">Encaja contigo</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="withPay">Con tarifa</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="freshWeek">Verificadas esta semana</button>
         </div>
         <div class="sort-wrap">
           <label for="sort-select" class="sr-only">Ordenar vacantes</label>
@@ -735,25 +757,25 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       </div>
       <div class="diag-body" id="diag-body">
         <div class="diag-grid">
-          <div class="diag-step">
-            <label>1. Dificultad cómoda</label>
+          <fieldset class="diag-step">
+            <legend>1. Dificultad cómoda</legend>
             <div class="seg-group" data-diag="difficulty">
-              <button type="button" class="seg-btn active" data-val="sencilla">Sencilla</button>
-              <button type="button" class="seg-btn" data-val="media">Media</button>
-              <button type="button" class="seg-btn" data-val="alta">Alta</button>
+              <button type="button" class="seg-btn active" aria-pressed="true" data-val="sencilla">Sencilla</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-val="media">Media</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-val="alta">Alta</button>
             </div>
-          </div>
-          <div class="diag-step">
-            <label>2. Área fuerte</label>
+          </fieldset>
+          <fieldset class="diag-step">
+            <legend>2. Área fuerte</legend>
             <div class="seg-group" id="diag-area-group" data-diag="area"></div>
-          </div>
-          <div class="diag-step">
-            <label>3. Experiencia</label>
+          </fieldset>
+          <fieldset class="diag-step">
+            <legend>3. Experiencia</legend>
             <div class="seg-group" data-diag="exp">
-              <button type="button" class="seg-btn active" data-val="entry">Sin experiencia</button>
-              <button type="button" class="seg-btn" data-val="spec">Con experiencia / área</button>
+              <button type="button" class="seg-btn active" aria-pressed="true" data-val="entry">Sin experiencia</button>
+              <button type="button" class="seg-btn" aria-pressed="false" data-val="spec">Con experiencia / área</button>
             </div>
-          </div>
+          </fieldset>
           <div class="diag-step" style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px">
             <button type="button" class="btn primary" id="diag-apply-filter">Aplicar al listado</button>
           </div>
@@ -767,7 +789,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </div>
 
     <!-- JOB FEED -->
-    <section aria-label="Listado de vacantes verificadas">
+    <section aria-labelledby="titulo-vacantes-feed">
+      <h2 id="titulo-vacantes-feed" class="sr-only">Vacantes abiertas verificadas</h2>
       <div class="jobs-grid" id="job-list">
         <noscript>
           <div class="panel" style="grid-column:1/-1">
@@ -1523,7 +1546,7 @@ function renderTabs(){
     }))
   ];
   document.getElementById('tabs-row').innerHTML = tabs.map(t =>
-    '<button type="button" role="tab" aria-selected="' + (state.tab===t.id) + '" class="tab-btn ' + (state.tab===t.id?'active':'') + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + ' <span class="cnt">' + t.count + '</span></button>'
+    '<button type="button" role="tab" aria-selected="' + (state.tab===t.id) + '" aria-controls="job-list" tabindex="' + (state.tab===t.id?'0':'-1') + '" class="tab-btn ' + (state.tab===t.id?'active':'') + '" data-tab="' + esc(t.id) + '">' + esc(t.label) + ' <span class="cnt">' + t.count + '</span></button>'
   ).join('');
 }
 
@@ -1549,7 +1572,11 @@ function renderActiveFilters(){
   badge.textContent = fCount;
   badge.style.display = fCount ? 'inline-flex' : 'none';
 
-  document.querySelectorAll('[data-qchip]').forEach(b => b.classList.toggle('active', !!state.quick[b.dataset.qchip]));
+  document.querySelectorAll('[data-qchip]').forEach(b => {
+    const on = !!state.quick[b.dataset.qchip];
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
 
   const wrap = document.getElementById('active-filters');
   if (!pills.length){ wrap.classList.remove('show'); wrap.innerHTML=''; return; }
@@ -1596,7 +1623,7 @@ function renderJobCard(job, idx, qInfo){
       '</div>' +
 
       '<div class="pay-block">' +
-        '<button type="button" class="pay-trigger" data-paypop="' + esc(job.id) + '" aria-expanded="false" aria-label="Tarifa ' + esc(fmtPayFull(job, FX_USD)) + ', ' + esc(job.payTier) + '">' +
+        '<button type="button" class="pay-trigger" data-paypop="' + esc(job.id) + '" aria-expanded="false" aria-label="Tarifa ' + esc(fmtPayShortUSD(job)) + ' ' + esc(job.payTier) + '">' +
           '<span class="pay-num tier-' + esc(job.payTier) + '">' + esc(fmtPayShortUSD(job)) + '</span>' +
           '<span class="pay-tier-word">' + esc(job.payTier) + ' <span aria-hidden="true">ⓘ</span></span>' +
           (state.showLocal && job.hasPay ? '<span class="pay-local-approx">≈ ' + esc(fmtPayFull(job, FX_MXN)) + '</span>' : '') +
@@ -1609,7 +1636,7 @@ function renderJobCard(job, idx, qInfo){
       '</div>' +
     '</div>' +
 
-    '<button type="button" class="job-title" data-open-ficha="' + esc(job.id) + '">' + highlightText(job.title, qInfo.highlightTerms) + '</button>' +
+    '<h3 class="job-title-heading"><button type="button" class="job-title" data-open-ficha="' + esc(job.id) + '">' + highlightText(job.title, qInfo.highlightTerms) + '</button></h3>' +
 
     '<div class="card-meta-line">' + esc(job.type) + ' · Dif. ' + esc(job.difficultyLabel) + ' · ' + esc(job.expLabel) + '</div>' +
 
@@ -1699,7 +1726,7 @@ function buildFilterDrawer(){
   const f = state.filters;
   const grp = (title, key, opts) =>
     '<div><span class="eyebrow" style="color:var(--muted);margin-bottom:8px">' + title + '</span><div style="display:flex;flex-wrap:wrap;gap:8px">' +
-    opts.map(o => '<button type="button" class="chip ' + (f[key].includes(o.val)?'active':'') + '" data-fkey="' + key + '" data-fval="' + esc(o.val) + '">' + esc(o.label) + ' <span class="mono" style="font-size:12px">(' + o.n + ')</span></button>').join('') +
+    opts.map(o => '<button type="button" class="chip ' + (f[key].includes(o.val)?'active':'') + '" aria-pressed="' + f[key].includes(o.val) + '" data-fkey="' + key + '" data-fval="' + esc(o.val) + '">' + esc(o.label) + ' <span class="mono" style="font-size:12px">(' + o.n + ')</span></button>').join('') +
     '</div></div>';
 
   document.getElementById('filter-drawer-body').innerHTML =
@@ -1727,7 +1754,7 @@ function buildFilterDrawer(){
     b.onclick = () => {
       const k = b.dataset.fkey, v = b.dataset.fval;
       state.filters[k] = state.filters[k].includes(v) ? state.filters[k].filter(x=>x!==v) : [...state.filters[k], v];
-      b.classList.toggle('active'); state.page = 1; renderFeed();
+      b.classList.toggle('active'); b.setAttribute('aria-pressed', String(b.classList.contains('active'))); state.page = 1; renderFeed();
     };
   });
   document.getElementById('f-plat-select').onchange = e => { state.filters.platform = e.target.value; state.page = 1; renderFeed(); };
@@ -2055,8 +2082,8 @@ function populateDynamicSelects(){
     Object.values(PLATFORMS).map(p => '<option value="' + esc(p.id) + '">' + esc(p.name) + ' (' + p.roleCount + ')</option>').join('');
 
   const diagAreaGroup = document.getElementById('diag-area-group');
-  diagAreaGroup.innerHTML = '<button type="button" class="seg-btn ' + (state.diag.area==='ALL'?'active':'') + '" data-val="ALL">Cualquier área</button>' +
-    AREA_TYPES.slice(0, 5).map(a => '<button type="button" class="seg-btn ' + (state.diag.area===a.label?'active':'') + '" data-val="' + esc(a.label) + '">' + esc(a.label) + '</button>').join('');
+  diagAreaGroup.innerHTML = '<button type="button" class="seg-btn ' + (state.diag.area==='ALL'?'active':'') + '" aria-pressed="' + (state.diag.area==='ALL') + '" data-val="ALL">Cualquier área</button>' +
+    AREA_TYPES.slice(0, 5).map(a => '<button type="button" class="seg-btn ' + (state.diag.area===a.label?'active':'') + '" aria-pressed="' + (state.diag.area===a.label) + '" data-val="' + esc(a.label) + '">' + esc(a.label) + '</button>').join('');
 
   const calcCurr = document.getElementById('calc-curr');
   const rMap = RATES_INFO.rates || { MXN: MXN_RATE };
@@ -2187,12 +2214,20 @@ function openTrustModal(initialTab = 'semaforo'){
 
 /* ===== 13. OVERLAYS, FOCUS, ESCAPE & TOASTS ===== */
 const openStack = [];
+const BG_SELECTORS = '.trust-banner, .site-header, #contenido-principal, .site-footer, .compare-tray, .bottom-nav';
+function setBackgroundInert(on){
+  document.querySelectorAll(BG_SELECTORS).forEach(node => {
+    if (on) node.setAttribute('inert', '');
+    else node.removeAttribute('inert');
+  });
+}
 function openOverlay(id){
   const el = document.getElementById(id);
   if (!el) return;
   if (!openStack.includes(id)){ state.lastFocus = document.activeElement; openStack.push(id); }
   el.classList.add('open'); document.body.style.overflow = 'hidden';
-  const f = el.querySelector('button,[href],input,select,textarea');
+  setBackgroundInert(true);
+  const f = el.querySelector('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])');
   if (f) f.focus();
 }
 function closeOverlay(id){
@@ -2200,7 +2235,7 @@ function closeOverlay(id){
   if (!el) return;
   el.classList.remove('open');
   const i = openStack.indexOf(id); if (i > -1) openStack.splice(i, 1);
-  if (!openStack.length){ document.body.style.overflow = ''; state.lastFocus?.focus?.(); }
+  if (!openStack.length){ setBackgroundInert(false); document.body.style.overflow = ''; state.lastFocus?.focus?.(); }
 }
 function showToast(msg){
   const wrap = document.getElementById('toast-wrap'), t = document.createElement('div');
@@ -2212,7 +2247,8 @@ function showToast(msg){
 function applyTheme(){
   document.documentElement.setAttribute('data-theme', state.theme);
   const dark = state.theme === 'dark';
-  document.getElementById('theme-btn').textContent = dark ? '☀' : '◐';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0e1216' : '#f6f3ec');
 }
 function applyMotion(){
   document.documentElement.classList.toggle('reduced-motion', state.reducedMotion);
@@ -2220,7 +2256,9 @@ function applyMotion(){
   if (b){ b.setAttribute('aria-pressed', String(state.reducedMotion)); }
 }
 function applyCurrencyUI(){
-  document.getElementById('currency-btn').textContent = state.showLocal ? '+MXN' : 'USD';
+  const btn = document.getElementById('currency-btn');
+  btn.textContent = state.showLocal ? '+MXN' : 'USD';
+  btn.setAttribute('aria-label', state.showLocal ? '+MXN — Volver a mostrar solo USD' : 'USD — Mostrar aproximado en MXN');
   document.getElementById('fx-note').textContent = state.showLocal
     ? 'Mostrando USD + aprox. MXN (1 USD ≈ ' + MXN_RATE + ' MXN)'
     : 'Tarifas publicadas en USD · Activa moneda local arriba';
@@ -2231,7 +2269,11 @@ function updateDiagUI(){
   document.getElementById('diag-summary').textContent = 'MX · ' + (DIFF_LABELS[state.diag.difficulty] || state.diag.difficulty) + ' · ' + areaTxt + ' · ' + expNames[state.diag.exp];
   document.querySelectorAll('[data-diag]').forEach(g => {
     const k = g.dataset.diag;
-    g.querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.val === state.diag[k]));
+    g.querySelectorAll('.seg-btn').forEach(b => {
+      const on = b.dataset.val === state.diag[k];
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
   });
 }
 
@@ -2335,11 +2377,37 @@ document.addEventListener('click', e => {
   if (e.target.classList.contains('overlay') && e.target.classList.contains('open')) closeOverlay(e.target.id);
 });
 
+document.getElementById('tabs-row').addEventListener('keydown', e => {
+  const tabs = Array.from(document.querySelectorAll('#tabs-row [role="tab"]'));
+  const idx = tabs.indexOf(document.activeElement);
+  if (idx < 0 || !tabs.length) return;
+  let next = -1;
+  if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+  else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+  else if (e.key === 'Home') next = 0;
+  else if (e.key === 'End') next = tabs.length - 1;
+  if (next >= 0){
+    e.preventDefault();
+    tabs[next].focus();
+    tabs[next].click();
+  }
+});
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){
     if (menuPanel.classList.contains('open')) setMenuOpen(false);
     if (openStack.length) closeOverlay(openStack[openStack.length - 1]);
     document.querySelectorAll('.pay-pop.open').forEach(p => p.classList.remove('open'));
+    document.querySelectorAll('[data-paypop]').forEach(b => b.setAttribute('aria-expanded','false'));
+  }
+  if (e.key === 'Tab' && openStack.length){
+    const topEl = document.getElementById(openStack[openStack.length - 1]);
+    if (!topEl) return;
+    const focusables = Array.from(topEl.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el => el.offsetParent !== null);
+    if (!focusables.length) return;
+    const first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   }
 });
 

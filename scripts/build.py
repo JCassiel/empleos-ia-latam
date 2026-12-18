@@ -298,15 +298,23 @@ def find_platform_logo(platform_id: str) -> str | None:
     return None
 
 
-def render_platform_logo(platform_id: str, platform_name: str, size: int = 40, lang: str = "es") -> str:
+def render_platform_logo(
+    platform_id: str,
+    platform_name: str,
+    size: int = 40,
+    lang: str = "es",
+    *,
+    eager: bool = False,
+) -> str:
     filename = find_platform_logo(platform_id)
     if filename:
         alt_text = f"{platform_name} logo" if lang == "en" else f"Logo de {platform_name}"
         alt = html.escape(alt_text, quote=True)
         src = html.escape(f"/logos/{filename}", quote=True)
+        loading_attr = 'decoding="async"' if eager else 'loading="lazy" decoding="async"'
         return (
             f'<img class="platform-logo" src="{src}" alt="{alt}" '
-            f'width="{size}" height="{size}" loading="lazy">'
+            f'width="{size}" height="{size}" {loading_attr}>'
         )
     initials = html.escape(get_initials(platform_name))
     return (
@@ -1853,8 +1861,18 @@ def build_post_jsonld(post: dict[str, Any], domain: str, lang: str = "es") -> st
         "@type": "BlogPosting",
         "headline": post["title"],
         "description": post["description"],
+        "inLanguage": "en" if lang == "en" else "es-MX",
         "datePublished": post["date"],
         "author": {"@type": "Person", "name": post["author"]},
+        "publisher": {
+            "@type": "Organization",
+            "name": "TrabajaIA",
+            "url": f"https://{domain}/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": f"https://{domain}/og-image.jpg",
+            },
+        },
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": f"https://{domain}/en/guides/{post['slug']}" if lang == "en" else f"https://{domain}/guias/{post['slug']}",
@@ -1868,7 +1886,13 @@ def build_post_jsonld(post: dict[str, Any], domain: str, lang: str = "es") -> st
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
-def render_post_card(template: str, post: dict[str, Any], lang: str = "es") -> str:
+def render_post_card(
+    template: str,
+    post: dict[str, Any],
+    lang: str = "es",
+    *,
+    eager: bool = False,
+) -> str:
     platform_html = ""
     if post.get("platform_name"):
         platform_url = (
@@ -1888,10 +1912,14 @@ def render_post_card(template: str, post: dict[str, Any], lang: str = "es") -> s
         tags_html = f'<ul class="tags-list">{items}</ul>'
     image_html = ""
     if post.get("image_url"):
+        dims_attr = ""
+        if post.get("image_width") and post.get("image_height"):
+            dims_attr = f'width="{post["image_width"]}" height="{post["image_height"]}" '
+        load_attr = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
         image_html = (
             f'<img class="post-card-image" src="{html.escape(post["image_url"], quote=True)}" '
             f'alt="{html.escape(post.get("image_alt", ""), quote=True)}" '
-            'loading="lazy" decoding="async">'
+            f'{dims_attr}{load_attr}>'
         )
     return render_template(
         template,
@@ -4110,13 +4138,16 @@ def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
         )
     )
     return (
-        '<section class="detail-related" aria-labelledby="titulo-cobro">'
-        f'<h2 id="titulo-cobro">{title}</h2>'
+        '<section class="section detail-related" aria-labelledby="titulo-cobro">'
+        '<div class="container">'
+        '<div class="section-header">'
+        f'<h2 class="section-title" id="titulo-cobro">{title}</h2>'
+        "</div>"
         f'<dl class="hero-stats" aria-label="{html.escape(title, quote=True)}">'
         f"{items}"
         "</dl>"
-        f'<p><a href="{table_url}">{table_link}</a></p>'
-        "</section>"
+        f'<p class="section-note"><a href="{table_url}">{table_link}</a></p>'
+        "</div></section>"
     )
 
 
@@ -5910,7 +5941,7 @@ def render_role_detail(
             "platform": platform_name,
             "platform_id": role["platform_id"],
             "platform_url": platform_url,
-            "logo_html": render_platform_logo(role["platform_id"], platform_name, size=56, lang=lang),
+            "logo_html": render_platform_logo(role["platform_id"], platform_name, size=56, lang=lang, eager=True),
             "type": role.get("type_en") or role["type"] if lang == "en" else role["type"],
             "type_url": type_url,
             "location": LOCATION_EN.get(role["location"], role["location"]) if lang == "en" else role["location"],
@@ -6515,6 +6546,48 @@ def build_website_jsonld(site: dict) -> str:
             + json.dumps(data, ensure_ascii=False) + "</script>")
 
 
+def build_organization_jsonld(site: dict) -> str:
+    """JSON-LD Organization para identidad editorial y confianza de marca."""
+    domain = site["domain"]
+    data: dict[str, Any] = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": site["site_name"],
+        "url": f"https://{domain}/",
+        "logo": f"https://{domain}/og-image.jpg",
+        "description": site["subtitle"],
+    }
+    contact_email = site.get("contact_email")
+    if contact_email:
+        data["email"] = contact_email
+    serialized = json.dumps(data, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
+def build_platforms_itemlist_jsonld(
+    platforms: list[dict[str, Any]], domain: str, lang: str = "es"
+) -> str:
+    """JSON-LD ItemList del directorio de plataformas (/plataformas/ y /en/platforms/)."""
+    base_path = "/en/platforms" if lang == "en" else "/plataformas"
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "AI training platform directory" if lang == "en" else "Directorio de plataformas de entrenamiento de IA",
+        "numberOfItems": len(platforms),
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": p["name"],
+                "url": f"https://{domain}{base_path}/{p['id']}",
+            }
+            for idx, p in enumerate(platforms, start=1)
+        ],
+    }
+    serialized = json.dumps(data, ensure_ascii=False).replace("</", r"<\/")
+    return f'<script type="application/ld+json">{serialized}</script>'
+
+
 def build_robots(domain: str) -> str:
     return (
         "User-agent: *\n"
@@ -6905,6 +6978,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         og_image: str = "/og-image.jpg",
         og_image_width: str = "1200",
         og_image_height: str = "630",
+        og_type: str = "website",
+        og_image_alt: str | None = None,
         lang: str = "es",
         hreflang: str = "",
         lang_switch_url: str | None = None,
@@ -6999,6 +7074,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "og_image": og_image,
                 "og_image_width": og_image_width,
                 "og_image_height": og_image_height,
+                "og_type": og_type,
+                "og_image_alt": og_image_alt or page_title,
                 "css_version": css_version,
                 "js_version": js_version,
                 "rates_json": rates_json,
@@ -7080,6 +7157,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "og_image": "/og-image.jpg",
             "og_image_width": "1200",
             "og_image_height": "630",
+            "og_image_alt": home_page_title,
             "roles_count": str(len(open_roles)),
             "paid_roles_count": str(paid_roles_count),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
@@ -7098,6 +7176,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "job_posting_jsonld_html": job_posting_jsonld_html,
             "faq_jsonld_html": faq_jsonld_html,
             "website_jsonld_html": build_website_jsonld(site),
+            "organization_jsonld_html": build_organization_jsonld(site),
         },
     )
 
@@ -7280,6 +7359,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="plataformas",
         hreflang=hreflang_html("/plataformas/", "/en/platforms/", site["domain"]),
         lang_switch_url="/en/platforms/",
+        extra_head_html=(
+            build_platforms_itemlist_jsonld(sorted_platforms, site["domain"], "es")
+            + "\n"
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Plataformas", "/plataformas/")],
+                site["domain"],
+            )
+        ),
     )
 
     # 4. Páginas individuales de plataforma (/plataformas/<id>.html).
@@ -7325,7 +7412,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "id": pid,
                 "name": platform["name"],
-                "logo_html": render_platform_logo(pid, platform["name"], size=56),
+                "logo_html": render_platform_logo(pid, platform["name"], size=56, eager=True),
                 "pay_range": platform_range_label(platform, p_roles),
                 "focus": platform["focus"],
                 "eligibility_label": eligibility_label,
@@ -7420,7 +7507,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "id": pid,
                 "name": platform["name"],
-                "logo_html": render_platform_logo(pid, platform["name"], size=56),
+                "logo_html": render_platform_logo(pid, platform["name"], size=56, eager=True),
                 "pay_range": platform_range_label(platform, p_roles),
                 "focus": platform["focus"],
                 "eligibility_label": eligibility_label,
@@ -7487,11 +7574,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             for r in c_roles
         )
         count_label = f"{count} rol abierto" if count == 1 else f"{count} roles abiertos"
-        tops = [t for t in (parse_pay_top(r.get("pay")) for r in c_roles) if t is not None]
-        if tops:
-            pay_range_label = (
-                f"Paga publicada de {format_currency(min(tops))} a {format_currency(max(tops))} USD/hora"
-            )
+        cat_stats = pay_stats_from_roles(c_roles)
+        if cat_stats is not None:
+            if cat_stats["low"] == cat_stats["top"]:
+                pay_range_label = f"Paga publicada de {format_currency(cat_stats['top'])} USD/hora"
+            else:
+                pay_range_label = (
+                    f"Paga publicada de {format_currency(cat_stats['low'])} a "
+                    f"{format_currency(cat_stats['top'])} USD/hora"
+                )
         else:
             pay_range_label = "Paga no publicada en estos roles"
         area_summaries.append((ctype, cslug, count_label, pay_range_label))
@@ -7515,9 +7606,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "category_slug": cslug,
                 "count_label": count_label,
                 "pay_range_label": pay_range_label,
-                "pay_stats_html": pay_stats_html(
-                    pay_stats_from_roles(c_roles), "es", heading=False
-                ),
+                "pay_stats_html": pay_stats_html(cat_stats, "es", heading=False),
                 "category_chips_html": build_category_chips(categories, active_slug=cslug),
                 "role_cards_html": c_roles_html,
                 "related_guides_html": related_guides_html,
@@ -7817,7 +7906,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sitemap_paths.append("/paises/")
 
     # 6. Blog: índice de guías (/guias/index.html) y posts individuales.
-    posts_html = "\n".join(render_post_card(post_card_tpl, p) for p in posts)
+    posts_html = "\n".join(
+        render_post_card(post_card_tpl, p, eager=(idx == 0))
+        for idx, p in enumerate(posts)
+    )
     guias_content = render_template(
         guias_tpl,
         {
@@ -7843,9 +7935,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         more_posts_html = ""
         if others:
             more_posts_html = (
-                '<section class="more-posts"><h2>Más guías</h2><div class="cards-grid">'
+                '<section class="more-posts"><div class="container"><h2>Más guías</h2><div class="cards-grid">'
                 + "\n".join(render_post_card(post_card_tpl, p) for p in others)
-                + "</div></section>"
+                + "</div></div></section>"
             )
         platform_html = ""
         if post.get("platform_name"):
@@ -7864,7 +7956,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 '<figure class="post-hero">'
                 f'<img src="{html.escape(post["image_url"], quote=True)}" '
                 f'alt="{html.escape(post.get("image_alt", ""), quote=True)}" '
-                f'width="{post["image_width"]}" height="{post["image_height"]}" decoding="async">'
+                f'width="{post["image_width"]}" height="{post["image_height"]}" fetchpriority="high" decoding="async">'
                 f"{credit_html}</figure>"
             )
         updated_html = ""
@@ -7907,6 +7999,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         rel_path = f"guias/{post['slug']}.html"
         canonical_path = f"/guias/{post['slug']}"
         sitemap_paths.append(canonical_path)
+        article_meta_tags = [
+            f'<meta property="article:published_time" content="{html.escape(post["date"], quote=True)}">',
+        ]
+        if post.get("updated") and post["updated"] != post["date"]:
+            article_meta_tags.append(
+                f'<meta property="article:modified_time" content="{html.escape(post["updated"], quote=True)}">'
+            )
         pages[rel_path] = render_page(
             page_title=f"{post['title']} — {site['site_name']}",
             meta_description=post["description"],
@@ -7916,15 +8015,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             og_image=post["image_url"] or "/og-image.jpg",
             og_image_width=str(post["image_width"] or 1200),
             og_image_height=str(post["image_height"] or 630),
+            og_type="article",
+            og_image_alt=post.get("image_alt") or post["title"],
             hreflang=hreflang_html(canonical_path, f"/en/guides/{post['slug']}", site["domain"]),
             lang_switch_url=f"/en/guides/{post['slug']}",
+            extra_head_html="\n  ".join(article_meta_tags),
         )
 
     # 6c. Guías en inglés (/en/guides/ + /en/guides/<slug>.html).
     # Espejo de la sección 6 con data/posts_en/ (Fase 2): mismas
     # plantillas EN, fechas en inglés y enlaces internos /en/.
     en_posts_html = "\n".join(
-        render_post_card(en_post_card_tpl, p, "en") for p in posts_en
+        render_post_card(en_post_card_tpl, p, "en", eager=(idx == 0))
+        for idx, p in enumerate(posts_en)
     )
     en_guias_content = render_template(
         en_guias_tpl,
@@ -7952,9 +8055,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         en_more_posts_html = ""
         if others:
             en_more_posts_html = (
-                '<section class="more-posts"><h2>More guides</h2><div class="cards-grid">'
+                '<section class="more-posts"><div class="container"><h2>More guides</h2><div class="cards-grid">'
                 + "\n".join(render_post_card(en_post_card_tpl, p, "en") for p in others)
-                + "</div></section>"
+                + "</div></div></section>"
             )
         en_platform_html = ""
         if post.get("platform_name"):
@@ -7973,7 +8076,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 '<figure class="post-hero">'
                 f'<img src="{html.escape(post["image_url"], quote=True)}" '
                 f'alt="{html.escape(post.get("image_alt", ""), quote=True)}" '
-                f'width="{post["image_width"]}" height="{post["image_height"]}" decoding="async">'
+                f'width="{post["image_width"]}" height="{post["image_height"]}" fetchpriority="high" decoding="async">'
                 f"{en_credit_html}</figure>"
             )
         en_updated_html = ""
@@ -8016,6 +8119,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         en_rel_path = f"en/guides/{post['slug']}.html"
         en_canonical_path = f"/en/guides/{post['slug']}"
         sitemap_paths.append(en_canonical_path)
+        en_article_meta_tags = [
+            f'<meta property="article:published_time" content="{html.escape(post["date"], quote=True)}">',
+        ]
+        if post.get("updated") and post["updated"] != post["date"]:
+            en_article_meta_tags.append(
+                f'<meta property="article:modified_time" content="{html.escape(post["updated"], quote=True)}">'
+            )
         pages[en_rel_path] = render_page(
             page_title=f"{post['title']} — {site['site_name']}",
             meta_description=post["description"],
@@ -8026,8 +8136,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             og_image=post["image_url"] or "/og-image.jpg",
             og_image_width=str(post["image_width"] or 1200),
             og_image_height=str(post["image_height"] or 630),
+            og_type="article",
+            og_image_alt=post.get("image_alt") or post["title"],
             hreflang=hreflang_html(f"/guias/{post['slug']}", en_canonical_path, site["domain"]),
             lang_switch_url=f"/guias/{post['slug']}",
+            extra_head_html="\n  ".join(en_article_meta_tags),
         )
 
     # 6d. Comparativas 1 vs 1 y páginas de alternativas (ítem 2, 5 dic 2026).
@@ -8830,6 +8943,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang="en",
         hreflang=hreflang_html("/", "/en/", site["domain"]),
         lang_switch_url="/",
+        extra_head_html=build_organization_jsonld(site),
     )
     sitemap_paths.append("/en/")
 
@@ -9000,6 +9114,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang="en",
         hreflang=hreflang_html("/plataformas/", "/en/platforms/", site["domain"]),
         lang_switch_url="/plataformas/",
+        extra_head_html=(
+            build_platforms_itemlist_jsonld(en_platforms, site["domain"], "en")
+            + "\n"
+            + build_breadcrumb_jsonld(
+                [("Home", "/en/"), ("Platforms", "/en/platforms/")],
+                site["domain"],
+            )
+        ),
     )
     sitemap_paths.append("/en/platforms/")
 
@@ -9046,7 +9168,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "id": pid,
                 "name": platform["name"],
-                "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
+                "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en", eager=True),
                 "pay_range": platform_range_label(platform, p_roles, "en"),
                 "focus": platform.get("focus_en") or platform["focus"],
                 "eligibility_label": eligibility_label,
@@ -9136,7 +9258,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "id": pid,
                 "name": platform["name"],
-                "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en"),
+                "logo_html": render_platform_logo(pid, platform["name"], size=56, lang="en", eager=True),
                 "pay_range": platform_range_label(platform, p_roles, "en"),
                 "focus": platform.get("focus_en") or platform["focus"],
                 "eligibility_label": eligibility_label,
@@ -9436,6 +9558,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/404.html",
         content_html=render_template(not_found_tpl, {}),
         active_nav="",
+        extra_head_html='<meta name="robots" content="noindex, follow">',
     )
 
     # lastmod global honesto: la verificación más reciente entre roles
