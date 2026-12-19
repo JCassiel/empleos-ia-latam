@@ -118,6 +118,7 @@ def test_load_posts_reales():
             "trabajos-ia-jubilados-personas-mayores-mexico-2026",
                 "horas-salario-minimo-trabajos-ia-mexico-2026",
         "trabajos-ia-mejor-pagados-por-profesion-mexico-2026",
+        "trabajos-ia-para-contadores-mexico-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -388,7 +389,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "39 guías" in out
+    assert "40 guías" in out
     assert "borrador" not in out
 
 
