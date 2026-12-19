@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0",
-  "run_at_utc": "2026-12-18T11:39:16Z",
-  "run_date": "2026-12-18",
+  "run_at_utc": "2026-12-19T11:39:16Z",
+  "run_date": "2026-12-19",
   "status": "ok",
   "dry_run": false,
   "totals": {
     "sources_configured": 13,
     "sources_active": 7,
-    "fetched": 420,
+    "fetched": 416,
     "publishable": 0,
     "added": 0,
     "updated": 25,
-    "quarantined": 293,
+    "quarantined": 289,
     "duplicates": 127,
     "collector_errors": 0,
     "roles_changed": true,
@@ -25,9 +25,9 @@
       "ats": "ashby",
       "configured_mode": "quarantine_only",
       "effective_mode": "quarantine_only",
-      "fetched": 95,
+      "fetched": 94,
       "publishable": 0,
-      "quarantined": 95,
+      "quarantined": 94,
       "duplicates": 0,
       "verified_existing": 0,
       "error": null
@@ -155,9 +155,9 @@
       "ats": "terac_board",
       "configured_mode": "publish",
       "effective_mode": "publish",
-      "fetched": 56,
+      "fetched": 53,
       "publishable": 0,
-      "quarantined": 45,
+      "quarantined": 42,
       "duplicates": 11,
       "verified_existing": 11,
       "error": null
@@ -190,93 +190,99 @@
     }
   ],
   "freshness": {
-    "today": "2026-12-18",
+    "today": "2026-12-19",
     "aging_threshold_days": 14,
     "stale_threshold_days": 30,
     "total_open_before": 52,
-    "fresh_count": 39,
-    "aging_count": 13,
+    "fresh_count": 38,
+    "aging_count": 14,
     "stale_count": 0,
     "expired_count": 0,
     "expired_ids": [],
     "aging_roles": [
       {
+        "id": "ai-trainer-specialist-alignerr",
+        "platform_id": "alignerr",
+        "last_verified": "2026-12-04",
+        "age_days": 15
+      },
+      {
         "id": "global-ai-expert-evaluator-telus",
         "platform_id": "telus",
         "last_verified": "2026-12-01",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
         "platform_id": "telus",
         "last_verified": "2026-11-25",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "android-ai-evaluator-spanish-mexico-outlier",
         "platform_id": "outlier",
         "last_verified": "2026-11-29",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "spanish-bilingual-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-11-25",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "mexican-spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-25",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "market-research-expert-insights-ai-trainer-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-28",
-        "age_days": 20
+        "age_days": 21
       },
       {
         "id": "data-analysis-expert-evaluator-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-28",
-        "age_days": 20
+        "age_days": 21
       },
       {
         "id": "generalist-for-queries-testing-vision-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-30",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "rubrics-expert-generalist-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "rubrics-expert-technology-software-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 19
+        "age_days": 20
       },
       {
         "id": "financial-analysis-accounting-expert-anyoneai",
         "platform_id": "anyoneai",
         "last_verified": "2026-11-30",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "spanish-audio-recording-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-12-03",
-        "age_days": 15
+        "age_days": 16
       }
     ],
     "stale_roles": []
@@ -284,8 +290,8 @@
   "fx": {
     "status": "ok",
     "provider": "ExchangeRate-API (open.er-api.com)",
-    "date": "2026-12-18",
-    "usd_mxn": 19.9093,
+    "date": "2026-12-19",
+    "usd_mxn": 20.0627,
     "age_days": 0,
     "is_stale": false,
     "changed": true,
