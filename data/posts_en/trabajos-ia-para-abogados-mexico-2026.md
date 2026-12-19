@@ -40,4 +40,4 @@ Before applying, model real hours in the [calculator](/en/calculator/) and check
 
 **Is the work in English?** In these specialist roles, usually yes: tasks and rubrics are written in English even if you apply from Mexico. Your Spanish helps, but it does not replace written legal English.
 
-**Is pay in dollars even if I live in Mexico?** Yes, rates are published in USD/hr; net pay depends on the payout channel and taxes, as the [getting paid from Mexico guide](/en/guides/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos/) explains. Subscribe at [updates](/novedades/) to receive new roles in your field without checking the page daily.
+**Is pay in dollars even if I live in Mexico?** Yes, rates are published in USD/hr; net pay depends on the payout channel and taxes, as the [getting paid from Mexico guide](/en/guides/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos/) explains. Subscribe to the updates list on the [home page](/en/) to receive new roles in your field without checking the page daily.
