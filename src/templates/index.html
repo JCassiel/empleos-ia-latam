@@ -971,11 +971,15 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
         <div class="panel">
           <span class="eyebrow">Alertas de vacantes</span>
           <h2 style="font-size:26px;margin:6px 0 8px">Avísame cuando haya un rol para mí</h2>
-          <p class="meta-txt" style="margin-bottom:16px">Gratis. Solo te escribimos cuando se abre una vacante que encaje con tu perfil. Sin spam.</p>
-          <form action="#" id="newsletter-form" style="display:flex;flex-direction:column;gap:12px">
-            <div class="field"><label for="newsletter-email">Tu correo electrónico</label><input id="newsletter-email" type="email" autocomplete="email" required placeholder="tu@correo.com"></div>
-            <button type="submit" class="btn primary" disabled>Avísame</button>
-            <p class="meta-txt" id="newsletter-status" role="status">Próximamente podrás recibir alertas.</p>
+          <p class="meta-txt" style="margin-bottom:16px">Gratis. Un resumen con las vacantes verificadas elegibles desde México y LATAM, sin spam. Date de baja cuando quieras.</p>
+          <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" id="newsletter-form" class="embeddable-buttondown-form" style="display:flex;flex-direction:column;gap:12px">
+            <div class="field"><label for="newsletter-email">Tu correo electrónico</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com"></div>
+            <input type="hidden" value="1" name="embed">
+            <input type="hidden" value="es" name="tag">
+            <input type="hidden" value="es" name="metadata__idioma">
+            <input type="hidden" value="trabajaia-home-es" name="metadata__origen">
+            <button type="submit" class="btn primary">Avísame</button>
+            <p class="meta-txt" id="newsletter-status" role="status">Al enviar se abre Buttondown para completar el alta; revisa tu correo para confirmar la suscripción.</p>
           </form>
         </div>
         <div id="faq">
@@ -2491,10 +2495,9 @@ document.getElementById('flag-list').addEventListener('change', () => {
   else { out.className = 'risk-meter sem-avisos'; out.textContent = 'Alto riesgo de estafa: detén el contacto. No transfieras dinero ni envíes documentos.'; }
 });
 
-document.getElementById('newsletter-form').onsubmit = e => {
-  e.preventDefault();
-  document.getElementById('newsletter-status').textContent = 'Próximamente podrás recibir alertas.';
-};
+document.getElementById('newsletter-form').addEventListener('submit', () => {
+  document.getElementById('newsletter-status').textContent = 'Casi listo: completa el alta en la ventana de Buttondown y confirma desde tu correo.';
+});
 
 if ('IntersectionObserver' in window && !state.reducedMotion){
   const io = new IntersectionObserver(entries => {

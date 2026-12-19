@@ -9,6 +9,18 @@
     <h1 class="page-title">Novedades</h1>
     <p class="page-subtitle">Roles nuevos de los últimos 7 días y las últimas guías. Última actualización del tablero: {{ reference_label }}.</p>
     <p class="section-meta"><a href="/feed.xml">Suscribirse por RSS</a></p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form" aria-label="Alertas de vacantes por correo" style="margin-top:16px;max-width:520px">
+      <label for="newsletter-email-novedades">Recibe las novedades por correo, gratis y sin spam</label>
+      <div class="email-row">
+        <input type="email" id="newsletter-email-novedades" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <input type="hidden" value="1" name="embed">
+        <input type="hidden" value="es" name="tag">
+        <input type="hidden" value="es" name="metadata__idioma">
+        <input type="hidden" value="trabajaia-novedades-es" name="metadata__origen">
+        <button class="btn btn--primary" type="submit">Avísame</button>
+      </div>
+      <p class="form-note" role="status">Al enviar se abre Buttondown para completar el alta; revisa tu correo para confirmar.</p>
+    </form>
   </div>
 </section>
 
