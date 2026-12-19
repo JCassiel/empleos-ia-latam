@@ -131,6 +131,7 @@ def test_load_posts_reales():
         "terac-desde-mexico-cuanto-paga-2026",
         "mercor-desde-mexico-cuanto-paga-2026",
         "alignerr-desde-mexico-cuanto-paga-2026",
+        "micro1-desde-mexico-cuanto-paga-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -401,7 +402,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "52 guías" in out
+    assert "53 guías" in out
     assert "borrador" not in out
 
 
