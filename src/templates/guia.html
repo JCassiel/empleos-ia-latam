@@ -20,6 +20,18 @@
   <footer class="post-footer">
     <p>¿Te sirvió esta guía? <a href="/empleos/">Ver los roles abiertos</a> y postularte.</p>
     <p>Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a></p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form" aria-label="Alertas de vacantes por correo" style="margin-top:16px;max-width:520px">
+      <label for="newsletter-email-guia">¿Quieres enterarte de vacantes nuevas sin revisar la página cada día?</label>
+      <div class="email-row">
+        <input type="email" id="newsletter-email-guia" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <input type="hidden" value="1" name="embed">
+        <input type="hidden" value="es" name="tag">
+        <input type="hidden" value="es" name="metadata__idioma">
+        <input type="hidden" value="trabajaia-guia-es" name="metadata__origen">
+        <button class="btn btn--primary" type="submit">Avísame gratis</button>
+      </div>
+      <p class="form-note" role="status">Resumen semanal con roles verificados y enlace de referido. Sin spam; te das de baja cuando quieras. También puedes ver <a href="/novedades/">las novedades de esta semana</a>.</p>
+    </form>
   </footer>
 </article>
 {{{ more_posts_html }}}
