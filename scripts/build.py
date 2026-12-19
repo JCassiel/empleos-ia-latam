@@ -6676,8 +6676,8 @@ def build_feed(
             [
                 "    <item>",
                 f"      <title>{html.escape(item['title'])}</title>",
-                f"      <link>https://{domain}{item['path']}</link>",
-                f"      <guid>https://{domain}{item['path']}</guid>",
+                f"      <link>{html.escape('https://' + domain + item['path'])}</link>",
+                f"      <guid>{html.escape('https://' + domain + item['path'])}</guid>",
                 f"      <description>{html.escape(item['description'])}</description>",
                 f"      <pubDate>{rfc2822_date(item['pub_date'])}</pubDate>",
                 "    </item>",
@@ -7397,6 +7397,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
 
     # 4. Páginas individuales de plataforma (/plataformas/<id>.html).
+    # RSS por plataforma (loop 19 dic, distribución): alerta sin cuenta
+    # ni correo para quien sigue una sola plataforma, adaptación de las
+    # alertas por categoría de la competencia. Se regenera en cada
+    # build desde roles abiertos; no va al sitemap, como /feed.xml.
+    platform_feeds: dict[str, str] = {}
     for platform in sorted_platforms:
         pid = platform["id"]
         p_roles = sorted(
@@ -7468,6 +7473,28 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ],
             site["domain"],
         )
+        platform_feeds[pid] = build_feed(
+            site["domain"],
+            sorted(
+                [
+                    {
+                        "title": f"{r['title']} — {platform['name']}",
+                        "path": f"/empleos/{r['id']}/?utm_source=rss&utm_medium=alerta-plataforma&utm_campaign={pid}",
+                        "description": r["summary"],
+                        "pub_date": r["first_seen"],
+                    }
+                    for r in p_roles
+                ],
+                key=lambda i: (i["pub_date"], i["path"]),
+                reverse=True,
+            ),
+            title=f"TrabajaIA — Roles en {platform['name']}",
+            link_path=f"/plataformas/{pid}",
+            description=(
+                f"Roles abiertos de {platform['name']} en TrabajaIA, "
+                "elegibles desde México y Latinoamérica."
+            ),
+        )
         rel_path = f"plataformas/{pid}.html"
         canonical_path = f"/plataformas/{pid}"
         sitemap_paths.append(canonical_path)
@@ -7479,6 +7506,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="plataformas",
             hreflang=hreflang_html(canonical_path, f"/en/platforms/{pid}", site["domain"]),
             lang_switch_url=f"/en/platforms/{pid}",
+            extra_head_html=(
+                '<link rel="alternate" type="application/rss+xml" '
+                f'title="TrabajaIA — Roles en {html.escape(platform["name"])}" '
+                f'href="https://{site["domain"]}/plataformas/{pid}/feed.xml">'
+            ),
         )
 
     # 4b. Páginas programáticas «Trabajar en <Plataforma> desde México»
@@ -9720,6 +9752,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         write_indice_ia_artifacts(tmp_dir, index_data)
         for feed_slug, feed_content in area_feeds.items():
             feed_path = tmp_dir / "categorias" / feed_slug / "feed.xml"
+            feed_path.parent.mkdir(parents=True, exist_ok=True)
+            feed_path.write_text(feed_content, encoding="utf-8")
+        for feed_slug, feed_content in platform_feeds.items():
+            feed_path = tmp_dir / "plataformas" / feed_slug / "feed.xml"
             feed_path.parent.mkdir(parents=True, exist_ok=True)
             feed_path.write_text(feed_content, encoding="utf-8")
 
