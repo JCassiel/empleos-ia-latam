@@ -1285,6 +1285,22 @@ def test_telegram_share_url_codifica_destino_y_texto():
     assert "utm_campaign%3Dcompartir" in url
 
 
+def test_build_mejor_pagadas_ranking_referido_compartible(tmp_path):
+    # Distribución/conversión 19 dic: ranking automático compartible,
+    # solo roles con referido, en sitemap y enlazado desde novedades.
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "mejor-pagadas" / "index.html").read_text(encoding="utf-8")
+    assert "mejor pagados desde México" in page
+    assert "utm_source%3Dwhatsapp" in page
+    assert "utm_source%3Dtelegram" in page
+    assert "trabajaia-mejor-pagadas-es" in page
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/mejor-pagadas/" in sitemap
+    novedades = (out / "novedades" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/mejor-pagadas/"' in novedades
+
+
 def test_render_role_card_sin_compartir_whatsapp_en_lista():
     # Mobile-first 3 dic 2026: el compartir por WhatsApp salió de la
     # tarjeta de lista; sigue en la página de detalle del rol (ver

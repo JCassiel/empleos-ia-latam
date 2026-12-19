@@ -6875,6 +6875,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
     novedades_tpl = load_template(TEMPLATES_DIR / "novedades.html")
+    mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
@@ -7786,6 +7787,70 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         reverse=True,
     )
     feed_xml = build_feed(site["domain"], feed_items)
+
+    # 5c-bis. Mejor pagadas (/mejor-pagadas/): ranking automático y
+    # compartible (adaptación del «top mejor pagado» que la competencia
+    # empuja por Telegram, loop 19 dic distribución/conversión). Solo
+    # roles abiertos CON referido real y paga publicada; orden por el
+    # techo del rango, desempate por verificación más reciente. Se
+    # regenera en cada build: nadie lo mantiene a mano y una cifra
+    # vieja se ve vieja en su tarjeta (fecha de verificación).
+    top_roles = sorted(
+        (
+            r for r in open_roles
+            if parse_pay_top(r.get("pay")) is not None
+            and has_referral(r, platform_by_id.get(r["platform_id"]))
+        ),
+        key=lambda r: (
+            -parse_pay_top(r["pay"]),
+            -(date.fromisoformat(r.get("last_verified") or r["first_seen"]).toordinal()),
+            r["title"],
+        ),
+    )[:10]
+    if top_roles:
+        top_roles_html = (
+            '<div class="ledger ledger--standalone">\n'
+            + "\n".join(
+                render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+                for r in top_roles
+            )
+            + "\n</div>"
+        )
+    else:
+        top_roles_html = (
+            '<div class="empty-state">'
+            "<p>Aún no hay roles con paga publicada y enlace de referido. "
+            'Revisa <a href="/empleos/">todos los roles abiertos</a>.</p>'
+            "</div>"
+        )
+    mejor_pagadas_content = render_template(
+        mejor_pagadas_tpl,
+        {
+            "top_count": str(len(top_roles)),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "top_roles_html": top_roles_html,
+            "share_url": whatsapp_share_url(
+                "Los roles de IA mejor pagados desde México",
+                "/mejor-pagadas/", site["domain"],
+            ),
+            "share_telegram_url": telegram_share_url(
+                "Los roles de IA mejor pagados desde México",
+                "/mejor-pagadas/", site["domain"],
+            ),
+        },
+    )
+    pages["mejor-pagadas/index.html"] = render_page(
+        page_title=f"Roles de IA mejor pagados desde México — {site['site_name']}",
+        meta_description=(
+            "Top de roles remotos de entrenamiento de IA mejor pagados, "
+            "elegibles desde México, con paga publicada, fecha de "
+            "verificación y enlace de referido."
+        ),
+        canonical_path="/mejor-pagadas/",
+        content_html=mejor_pagadas_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/mejor-pagadas/")
 
     # 5d. Páginas por país LATAM (P1-5). El modelo de datos se amplió con
     # `eligible_countries` en platforms.json, pero solo México tiene
