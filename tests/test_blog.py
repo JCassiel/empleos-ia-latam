@@ -123,6 +123,7 @@ def test_load_posts_reales():
         "trabajos-ia-para-abogados-mexico-2026",
         "trabajos-ia-para-product-managers-mexico-2026",
         "trabajos-ia-para-disenadores-mexico-2026",
+        "trabajos-ia-para-programadores-mexico-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -393,7 +394,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "44 guías" in out
+    assert "45 guías" in out
     assert "borrador" not in out
 
 
