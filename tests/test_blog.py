@@ -127,6 +127,7 @@ def test_load_posts_reales():
         "trabajos-ia-para-economistas-negocios-mexico-2026",
         "trabajos-ia-para-compliance-gobierno-seguros-mexico-2026",
         "trabajos-ia-para-medicos-mexico-2026",
+        "anyoneai-desde-mexico-cuanto-paga-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -397,7 +398,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "48 guías" in out
+    assert "49 guías" in out
     assert "borrador" not in out
 
 
