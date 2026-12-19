@@ -1149,15 +1149,33 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
     return f'<script type="application/ld+json">{serialized}</script>'
 
 
+def _share_target_url(path: str, domain: str, source: str) -> str:
+    """URL compartida con UTM medible; la canónica de la página no cambia."""
+    sep = "&" if "?" in path else "?"
+    return (f"https://{domain}{path}{sep}utm_source={source}"
+            "&utm_medium=share&utm_campaign=compartir")
+
+
 def whatsapp_share_url(text: str, path: str, domain: str = "trabajaia.com") -> str:
     """Enlace wa.me para compartir una página (P1-13).
 
-    El mensaje es el título + la URL canónica de la página. Se codifica
-    entero: compartir enlaza a nuestra página de detalle, nunca a la
-    página externa de aplicar.
+    El mensaje es el título + la URL de la página con UTM de origen
+    (distribución medible, loop 19 dic). Se codifica entero: compartir
+    enlaza a nuestra página, nunca a la página externa de aplicar.
     """
-    message = f"{text} https://{domain}{path}"
+    message = f"{text} {_share_target_url(path, domain, 'whatsapp')}"
     return f"https://wa.me/?text={quote(message, safe='')}"
+
+
+def telegram_share_url(text: str, path: str, domain: str = "trabajaia.com") -> str:
+    """Enlace t.me/share para compartir la misma página con UTM propio.
+
+    Es compartir por el lector, no un canal de TrabajaIA: no promete
+    alertas por Telegram.
+    """
+    target = _share_target_url(path, domain, "telegram")
+    return (f"https://t.me/share/url?url={quote(target, safe='')}"
+            f"&text={quote(text, safe='')}")
 
 
 def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
@@ -4028,6 +4046,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "closes_html": closes_html,
             "url": role_apply_url(role, platform),
             "share_url": whatsapp_share_url(share_text, share_path),
+            "share_telegram_url": telegram_share_url(share_text, share_path),
             "jsonld_html": build_job_posting_jsonld(role, platform, lang),
         },
     )
@@ -5964,6 +5983,13 @@ def render_role_detail(
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
+                f"{role['title']} — {platform_name}"
+                + (f" · {pay_display}" if has_pay else "")
+                + " — TrabajaIA",
+                share_path,
+                domain,
+            ),
+            "share_telegram_url": telegram_share_url(
                 f"{role['title']} — {platform_name}"
                 + (f" · {pay_display}" if has_pay else "")
                 + " — TrabajaIA",
@@ -7993,6 +8019,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"/guias/{post['slug']}",
                     site["domain"],
                 ),
+                "share_telegram_url": telegram_share_url(
+                    f"{post['title']} — TrabajaIA",
+                    f"/guias/{post['slug']}",
+                    site["domain"],
+                ),
                 "more_posts_html": more_posts_html,
             },
         )
@@ -8109,6 +8140,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "body_html": post["body_html"],
                 "image_html": en_image_html,
                 "share_url": whatsapp_share_url(
+                    f"{post['title']} — TrabajaIA",
+                    f"/en/guides/{post['slug']}",
+                    site["domain"],
+                ),
+                "share_telegram_url": telegram_share_url(
                     f"{post['title']} — TrabajaIA",
                     f"/en/guides/{post['slug']}",
                     site["domain"],
@@ -8436,6 +8472,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "time_min": str(int(module["tiempo_min"])),
                 "body_html": module["body_html"],
                 "share_url": whatsapp_share_url(
+                    f"{module['title']} — TrabajaIA",
+                    f"/academia/{module['slug']}",
+                    site["domain"],
+                ),
+                "share_telegram_url": telegram_share_url(
                     f"{module['title']} — TrabajaIA",
                     f"/academia/{module['slug']}",
                     site["domain"],

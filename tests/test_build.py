@@ -1272,6 +1272,17 @@ def test_whatsapp_share_url_codifica_mensaje_y_pagina():
     assert " " not in url
     assert "trabajaia.com%2Fempleos%2Frol-de-prueba%2F" in url
     assert "%E2%80%94" in url  # guion largo codificado
+    # Distribución medible (19 dic): UTM de origen en la URL compartida.
+    assert "utm_source%3Dwhatsapp" in url
+    assert "utm_medium%3Dshare" in url
+
+
+def test_telegram_share_url_codifica_destino_y_texto():
+    url = B.telegram_share_url("Guía — TrabajaIA", "/guias/prueba")
+    assert url.startswith("https://t.me/share/url?url=")
+    assert " " not in url
+    assert "trabajaia.com%2Fguias%2Fprueba%3Futm_source%3Dtelegram" in url
+    assert "utm_campaign%3Dcompartir" in url
 
 
 def test_render_role_card_sin_compartir_whatsapp_en_lista():
@@ -2114,11 +2125,14 @@ def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
     assert "Compartir por WhatsApp" in page
     assert "wa.me/?text=" in page
+    assert "Compartir por Telegram" in page
+    assert "t.me/share/url?url=" in page
     assert "trabajaia.com%2Fempleos%2Frubrics-expert-generalist-mercor%2F" in page
     first_post = sorted(B.POSTS_DIR.glob("*.md"))[0]
     slug = first_post.name.removesuffix(".md")
     guide = (out / "guias" / f"{slug}.html").read_text(encoding="utf-8")
     assert "wa.me/?text=" in guide
+    assert "t.me/share/url?url=" in guide
     assert f"trabajaia.com%2Fguias%2F{slug}" in guide
 
 
