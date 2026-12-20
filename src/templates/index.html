@@ -255,10 +255,11 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .hero-match{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
 .hero-match-btn{display:inline-flex;align-items:center;gap:10px;background:var(--grad-copper);color:var(--copper-fg);font-weight:800;font-size:19px;padding:18px 28px;border-radius:18px;text-decoration:none;box-shadow:var(--shadow-lift);transition:transform .15s ease}
 .hero-match-btn:hover{transform:translateY(-2px) scale(1.02);text-decoration:none}
-.mini-card{width:128px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-lift);animation:miniswipe 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.mini-card{display:block;width:168px;min-height:44px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-lift);animation:miniswipe 1.6s ease-in-out 2;transform-origin:50% 90%;text-decoration:none;color:inherit}
+.mini-card:hover{text-decoration:none;border-color:var(--copper)}
 .mini-card b{display:block;font-size:12px;line-height:1.25}.mini-card span{color:var(--pay-conf-fg);font-weight:800;font-size:15px}
 .mini-card i{display:block;font-style:normal;color:var(--pay-conf-fg);font-weight:900;font-size:11px;letter-spacing:.06em;margin-bottom:4px}
-@keyframes miniswipe{0%,100%{transform:rotate(-4deg) translateX(-6px)}50%{transform:rotate(5deg) translateX(14px)}}
+@keyframes miniswipe{0%,100%{transform:rotate(-2deg) translateX(-3px)}50%{transform:rotate(2.5deg) translateX(8px)}}
 @media (prefers-reduced-motion:reduce){.mini-card{animation:none}.hero-match-btn{transition:none}}
 
 /* ===== 5. STICKY SEARCH (56px mobile / 64px desktop, compacts on scroll) ===== */
@@ -721,9 +722,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       </nav>
       <div class="hero-match">
         <a class="hero-match-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Haz match con vacantes</a>
-        <div class="mini-card" aria-hidden="true"><i>ME INTERESA →</i><b>AI Trainer · Remoto</b><span>$40/hora</span></div>
+        {{{ hero_top_role_html }}}
       </div>
-      <p class="trust-line"><span>Nunca cobramos por postular.</span> <span>Tablero revisado el {{ reviewed_label }}.</span> <span>{{ referral_roles_count }} de {{ roles_count }} vacantes IA con enlace de referido.</span> <a href="/mejor-pagadas/?utm_source=home&utm_medium=hero">Top mejor pagadas</a> · <a href="/busca-con-tu-cv/?utm_source=home&utm_medium=hero">Busca con tu CV</a> · <a href="/diagnostico/?utm_source=home&utm_medium=hero">Diagnóstico exprés</a> · <a href="/como-verificamos/">Cómo verificamos</a></p>
     </div>
   </section>
 
