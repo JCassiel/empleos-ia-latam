@@ -323,6 +323,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .chip.active{background:var(--copper);color:var(--copper-fg);border-color:var(--copper)}
 .sort-wrap{display:flex;align-items:center;gap:8px;margin-left:auto}
 .sort-select{min-height:42px;padding:0 12px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:500}
+.nuevos-visita{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:2px 0 0;font-size:13px;font-weight:500;color:var(--muted)}
+.nuevos-visita[hidden]{display:none}
+.nuevos-visita button{min-height:44px;padding:0 4px;font-size:13px;font-weight:700;color:var(--copper);white-space:nowrap}
 .active-filters{display:none;flex-wrap:wrap;gap:8px;align-items:center}
 .active-filters.show{display:flex}
 .af-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:5px 12px;border-radius:var(--r-pill);background:var(--subtle);border:1px solid var(--border)}
@@ -774,6 +777,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
           </select>
         </div>
       </div>
+      <p class="nuevos-visita" id="nuevos-visita" hidden><span id="nuevos-visita-txt"></span><button type="button" id="nuevos-visita-btn" aria-pressed="false">Ver nuevas ›</button></p>
       <div class="active-filters" id="active-filters" aria-label="Filtros activos"></div>
     </div>
 
@@ -1421,7 +1425,7 @@ const state = {
   theme: resolvedTheme,
   reducedMotion: !!savedPrefs.reducedMotion,
   tab:'all',
-  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false },
+  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false },
   filters:{ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' },
   sort:'fit',
   page:1,
@@ -1453,6 +1457,61 @@ function persistMesa(){
   });
   saveJSON(LS_POSTULACIONES, post);
   updateMesaBadges();
+}
+
+
+/* Nuevos desde tu última visita (loop 20 dic 2026, patrón aitrainers.jobs):
+   local-first sin cuenta. Solo vacantes IA con referido verificado
+   (job.partner) que no estaban en la visita anterior y cuyo alta
+   (firstSeen) no es anterior a esa visita; una vacante antigua nunca
+   vista no se anuncia como nueva. La comparativa se conserva en
+   sessionStorage para que recargar no la borre; primera visita o
+   cero nuevos = línea oculta. */
+const LS_VISTO = 'trabajaia:visto-v1';
+const SS_NUEVOS = 'trabajaia:nuevos-sesion';
+const NUEVOS_VISITA = (() => {
+  const partnerJobs = JOBS.filter(j => j.partner);
+  const currentIds = partnerJobs.map(j => j.id);
+  let sessionIds = null;
+  try {
+    const raw = sessionStorage.getItem(SS_NUEVOS);
+    if (raw) sessionIds = JSON.parse(raw);
+  } catch { sessionIds = null; }
+  let nuevos;
+  if (Array.isArray(sessionIds)) {
+    const alive = new Set(currentIds);
+    nuevos = sessionIds.filter(id => alive.has(id));
+  } else {
+    const prev = loadJSON(LS_VISTO, null);
+    if (prev && Array.isArray(prev.ids) && typeof prev.at === 'string') {
+      const seen = new Set(prev.ids);
+      const hace30 = new Date(Date.now() - 30*864e5).toISOString().slice(0, 10);
+      const prevDay = prev.at.slice(0, 10) > hace30 ? prev.at.slice(0, 10) : hace30;
+      nuevos = partnerJobs
+        .filter(j => !seen.has(j.id) && (j.firstSeen || '') >= prevDay)
+        .map(j => j.id);
+    } else {
+      nuevos = [];
+    }
+    try { sessionStorage.setItem(SS_NUEVOS, JSON.stringify(nuevos)); } catch {}
+  }
+  saveJSON(LS_VISTO, { ids: currentIds, at: new Date().toISOString() });
+  return new Set(nuevos);
+})();
+function renderNuevosVisita(){
+  const wrap = document.getElementById('nuevos-visita');
+  if (!wrap) return;
+  const n = NUEVOS_VISITA.size;
+  wrap.hidden = n === 0;
+  if (!n) return;
+  const on = !!state.quick.nuevosVisita;
+  document.getElementById('nuevos-visita-txt').textContent = on
+    ? 'Solo vacantes nuevas'
+    : (n === 1 ? '1 vacante nueva desde tu visita' : n + ' nuevas desde tu última visita');
+  const btn = document.getElementById('nuevos-visita-btn');
+  btn.textContent = on ? 'Ver todas' : (n === 1 ? 'Ver nueva ›' : 'Ver nuevas ›');
+  btn.setAttribute('aria-pressed', String(on));
+  if (!btn.dataset.bound) { btn.dataset.bound = '1'; btn.onclick = () => { state.quick.nuevosVisita = !state.quick.nuevosVisita; state.page = 1; renderFeed(true); }; }
 }
 
 /* ===== 4. CURRENCY, FIT & BADGE HELPERS ===== */
@@ -1524,6 +1583,7 @@ function getFilteredJobs(opts = {}){
     if (state.quick.matchOnly && !evalFit(job).strongMatch) return false;
     if (state.quick.withPay && !job.hasPay) return false;
     if (state.quick.freshWeek && !(job.verifiedDaysAgo !== null && job.verifiedDaysAgo <= 7)) return false;
+    if (state.quick.nuevosVisita && !NUEVOS_VISITA.has(job.id)) return false;
 
     const f = state.filters;
     if (f.types.length && !f.types.includes(job.type)) return false;
@@ -1588,6 +1648,7 @@ function renderActiveFilters(){
   if (state.quick.matchOnly) pills.push({ label:'Encaja contigo', clear:()=>{ state.quick.matchOnly=false; } });
   if (state.quick.withPay) pills.push({ label:'Con tarifa', clear:()=>{ state.quick.withPay=false; } });
   if (state.quick.freshWeek) pills.push({ label:'Verificadas esta semana', clear:()=>{ state.quick.freshWeek=false; } });
+  if (state.quick.nuevosVisita) pills.push({ label:'Solo vacantes nuevas', clear:()=>{ state.quick.nuevosVisita=false; } });
   ['types','tiers','semaforos','difficulties','exp'].forEach(k => {
     state.filters[k].forEach(v => pills.push({ label:v, clear:()=>{ state.filters[k]=state.filters[k].filter(x=>x!==v); } }));
   });
@@ -1627,7 +1688,7 @@ function renderActiveFilters(){
 function clearAllFilters(){
   state.query=''; document.getElementById('search-input').value='';
   state.tab='all';
-  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false };
+  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false };
   state.filters={ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' };
   state.page=1;
   renderFeed(true);
@@ -1752,6 +1813,7 @@ function renderFeed(withSkeleton = false){
   document.getElementById('search-clear').classList.toggle('show', !!state.query);
   renderTabs();
   renderActiveFilters();
+  renderNuevosVisita();
 
   const filtered = sortJobs(getFilteredJobs());
   const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
