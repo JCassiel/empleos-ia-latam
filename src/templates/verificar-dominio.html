@@ -1,0 +1,92 @@
+<!-- src/templates/verificar-dominio.html — Verificador local de dominios
+     (loop 20 dic 2026): pega URL o correo y compara SOLO en el navegador
+     contra el catálogo registrado en TrabajaIA (website+apply_url de
+     platforms.json). Sin fetch, sin storage, sin declarar estafa: no estar
+     en el catálogo no prueba fraude. -->
+<style>
+.vd-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.vd-note{font-size:13px;opacity:.8;margin:4px 0 12px}
+.vd-input{width:100%;min-height:52px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--linea,#ccc);background:var(--superficie,#fff);color:inherit;font:inherit}
+.vd-actions{display:flex;gap:8px;margin:10px 0}
+.vd-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
+.vd-btn[disabled]{opacity:.45;cursor:default}
+.vd-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--linea,#ccc);color:inherit}
+.vd-result{padding:14px 2px;border-top:1px solid var(--linea,#ddd);min-height:44px}
+.vd-result b{display:block;overflow-wrap:anywhere}
+.vd-result small{opacity:.8}
+</style>
+<section class="page-header">
+  <div class="container vd-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Verificar dominio</span>
+    </nav>
+    <h1 class="page-title">¿Este dominio es el oficial?</h1>
+    <p class="vd-note">Pega el enlace o el correo que te llegó. Se compara solo en tu navegador contra los dominios registrados en TrabajaIA para {{ total_count }} plataformas: no se envía ni se guarda nada. Que un dominio no esté en el catálogo no prueba que sea estafa; puede ser nuevo o de otra empresa. Nunca pagues ni subas tu INE desde un enlace que no reconozcas.</p>
+    <label for="vd-input" class="section-meta">Enlace o correo a revisar</label>
+    <input id="vd-input" class="vd-input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="ej. work.mercor.com o reclutador@ejemplo.com">
+    <div class="vd-actions">
+      <button type="button" id="vd-check" class="btn btn--primary vd-btn" disabled>Comparar dominio</button>
+      <button type="button" id="vd-clear" class="vd-btn vd-btn--ghost" hidden>Borrar</button>
+    </div>
+    <div id="vd-result" aria-live="polite"></div>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/estafas/">Guía anti-estafas</a></p>
+    <noscript><p class="vd-result">Esta comparación necesita JavaScript porque corre en tu navegador. Sin él, revisa el <a href="/estafas/">directorio de dominios en la guía anti-estafas</a>.</p></noscript>
+  </div>
+</section>
+<script type="application/json" id="vd-catalog">{{{ catalog_json }}}</script>
+<script>
+(function(){
+  var input=document.getElementById('vd-input'),btn=document.getElementById('vd-check'),
+      clear=document.getElementById('vd-clear'),out=document.getElementById('vd-result');
+  var catalog=JSON.parse(document.getElementById('vd-catalog').textContent);
+  function hostOf(raw){
+    var s=(raw||'').trim().toLowerCase().replace(/^mailto:/,'');
+    var angle=s.match(/<([^>]+)>/);if(angle)s=angle[1].trim();
+    if(!s)return '';
+    var at=s.lastIndexOf('@');
+    if(at>-1 && s.indexOf('://')===-1)s=s.slice(at+1);
+    if(s.indexOf('://')===-1)s='https://'+s;
+    try{return new URL(s).hostname.replace(/\.$/,'');}catch(e){return '';}
+  }
+  function base(d){return d.replace(/^www\./,'');}
+  input.addEventListener('input',function(){btn.disabled=!input.value.trim();clear.hidden=!input.value;});
+  clear.addEventListener('click',function(){input.value='';out.innerHTML='';btn.disabled=true;clear.hidden=true;input.focus();});
+  btn.addEventListener('click',function(){
+    var raw=input.value,host=hostOf(raw);
+    function show(title,detail,href,hrefText){
+      out.innerHTML='';
+      var box=document.createElement('div');box.className='vd-result';
+      var b=document.createElement('b');b.textContent=title;box.appendChild(b);
+      var small=document.createElement('small');small.textContent=detail;box.appendChild(small);
+      if(href){box.appendChild(document.createElement('br'));
+        var a=document.createElement('a');a.href=href;a.textContent=hrefText;box.appendChild(a);}
+      out.appendChild(box);
+    }
+    if(!host||host.indexOf('.')===-1){
+      show('No pude leer un dominio','Pega el enlace completo o el correo, por ejemplo work.mercor.com.','/estafas/','Ver guía anti-estafas');return;
+    }
+    var shared=['bit.ly','tinyurl.com','t.co','goo.gl','rb.gy','boards.greenhouse.io','jobs.lever.co','jobs.ashbyhq.com','myworkdayjobs.com'];
+    if(shared.some(function(d){return host===d||host.slice(-(d.length+1))==='.'+d;})){
+      show('No verificable solo por el dominio','«'+host+'» es un acortador o un portal compartido por muchas empresas: el dominio no dice quién está detrás. Ábrelo solo si confías en quien te lo mandó y confirma la empresa antes de subir documentos.','/estafas/','Ver guía anti-estafas');return;
+    }
+    var idn=/[^\x00-\x7F]/.test(raw)||host.indexOf('xn--')>-1;
+    for(var i=0;i<catalog.length;i++){
+      var p=catalog[i];
+      for(var j=0;j<p.domains.length;j++){
+        var d=p.domains[j],b=base(d);
+        if(host===d||host===b||host==='www.'+b){
+          show('Coincide con '+p.name,'«'+host+'» está registrado en TrabajaIA para '+p.name+(p.roles?' · '+p.roles+' vacante(s) con referido hoy':'')+'. Esto no valida por sí solo el remitente real de un correo ni el contenido del mensaje: entra escribiendo la dirección tú mismo.',p.href,'Ver ficha de '+p.name);return;
+        }
+        if(host.slice(-(b.length+1))==='.'+b){
+          show('Subdominio de '+p.name,'«'+host+'» cuelga de «'+b+'», dominio registrado en TrabajaIA para '+p.name+'. Verifica que la conexión sea HTTPS y no compartas pagos ni contraseñas fuera del sitio oficial.',p.href,'Ver ficha de '+p.name);return;
+        }
+      }
+    }
+    var parecido=catalog.filter(function(p){return host.indexOf(p.id.replace(/-/g,''))>-1;})[0];
+    show('No está en nuestro catálogo',
+      '«'+host+'» no coincide con los dominios registrados en TrabajaIA'+(parecido?'; se parece al nombre de '+parecido.name+', así que compáralo letra por letra':'')+(idn?'; además trae caracteres especiales o punycode, señal para revisar con calma':'')+'. Esto no prueba que sea estafa; puede ser otra empresa, un alias de correo o un portal externo. No pagues ni subas tu INE desde ahí hasta confirmarlo en el sitio oficial.',
+      parecido?parecido.href:'/estafas/',parecido?('Ver ficha de '+parecido.name):'Ver guía anti-estafas');
+  });
+})();
+</script>

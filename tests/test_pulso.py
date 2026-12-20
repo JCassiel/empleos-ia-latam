@@ -63,3 +63,27 @@ def test_privacidad_visible_sin_absolutos():
     assert 'sitemap_paths.append("/privacidad/")' in build
     home = (ROOT / "src/templates/index.html").read_text()
     assert '<a href="/privacidad/">Privacidad</a>' in home
+
+def test_verificar_dominio_catalogo_registrado_sin_declarar_estafa():
+    plats = [
+        {"id": "mercor", "name": "Mercor", "website": "https://mercor.com",
+         "apply_url": "https://work.mercor.com/jobs",
+         "referral_url": "https://work.mercor.com/?referralCode=x"},
+        {"id": "sin-dominio", "name": "Sin dominio"},
+    ]
+    roles = [{"platform_id": "mercor"}]
+    catalog = B.verificar_dominio_catalog(plats, roles, {p["id"]: p for p in plats})
+    assert catalog == [{
+        "id": "mercor", "name": "Mercor",
+        "domains": ["mercor.com", "work.mercor.com"],
+        "href": "/plataformas/mercor/", "roles": 1,
+    }]
+    tpl = (ROOT / "src/templates/verificar-dominio.html").read_text()
+    for needle in ("no prueba que sea estafa", "no se envía ni se guarda",
+                   "xn--", "Subdominio de", "/estafas/"):
+        assert needle in tpl
+    for banned in ("fetch(", "localStorage"):
+        assert banned not in tpl
+    build = (ROOT / "scripts/build.py").read_text()
+    assert 'sitemap_paths.append("/verificar-dominio/")' in build
+    assert 'href="/verificar-dominio/"' in build

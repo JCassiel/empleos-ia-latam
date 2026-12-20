@@ -2310,6 +2310,32 @@ def datos_abiertos_rows_html(rows: list) -> str:
         )
     return f'<ul class="datos-rows">{items}</ul>'
 
+def verificar_dominio_catalog(platforms: list, open_roles: list,
+                              platform_by_id: dict) -> list:
+    """Catálogo para /verificar-dominio/ (loop 20 dic 2026): dominios
+    registrados en TrabajaIA desde website+apply_url de platforms.json
+    (nunca inventados) y conteo de vacantes abiertas CON referido por
+    plataforma. La comparación corre en el navegador; no estar en el
+    catálogo no se presenta como prueba de estafa."""
+    catalog = []
+    for plat in platforms:
+        domains = []
+        for key in ("website", "apply_url"):
+            host = urlsplit(plat.get(key) or "").hostname
+            if host and host not in domains:
+                domains.append(host)
+        if not domains:
+            continue
+        roles = sum(1 for r in open_roles
+                    if r["platform_id"] == plat["id"]
+                    and has_referral(r, platform_by_id.get(plat["id"])))
+        catalog.append({
+            "id": plat["id"], "name": plat["name"], "domains": domains,
+            "href": f"/plataformas/{plat['id']}/", "roles": roles,
+        })
+    return catalog
+
+
 def comparativa_live_html(platform_ids, open_roles, platform_by_id, platforms_by_id):
     """Franja viva en comparativas (loop 20 dic 2026): el cuerpo trae
     cifras del 5 dic; esto se recalcula en cada build solo con roles
@@ -3046,6 +3072,7 @@ def build_estafas_page(
       <li><strong>Promesas de salario fijo garantizado sin evaluación:</strong> el trabajo real paga por hora trabajada o tarea aprobada tras pasar un assessment técnico.</li>
       <li><strong>Solicitud anticipada de selfie + INE fuera de verificación formal:</strong> solo completa KYC en portales legítimos oficiales (Stripe, Persona, Onfido) dentro del dominio oficial.</li>
     </ul>
+    <p>¿Te llegó un enlace o correo dudoso? <a href="/verificar-dominio/">Compáralo en tu navegador contra el directorio de dominios</a>, sin enviarlo a ningún servidor.</p>
     <h2>Directorio de dominios oficiales verificados ({len(platforms)} plataformas)</h2>
     <div class="table-scroll">
     <table class="data-table">
@@ -7543,6 +7570,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     busca_cv_tpl = load_template(TEMPLATES_DIR / "busca-cv.html")
     datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
+    verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -9018,6 +9046,41 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/privacidad/")
+
+    # 5c-bis6. Verificador local de dominios (/verificar-dominio/):
+    # intención anti-estafa en español; comparación 100% en navegador
+    # contra el catálogo registrado, sin declarar estafa a ciegas.
+    vd_catalog = verificar_dominio_catalog(active_platforms, open_roles, platform_by_id)
+    vd_content = render_template(
+        verificar_dominio_tpl,
+        {
+            "total_count": str(len(vd_catalog)),
+            "catalog_json": json.dumps(
+                vd_catalog, ensure_ascii=False, separators=(",", ":")
+            ).replace("<", r"\u003c"),
+            "share_url": whatsapp_share_url(
+                "Verifica si un dominio de empleo en IA es el oficial",
+                "/verificar-dominio/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Verifica si un dominio de empleo en IA es el oficial",
+                "/verificar-dominio/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Verifica si un dominio de empleo en IA es el oficial",
+                "/verificar-dominio/", site["domain"]),
+        },
+    )
+    pages["verificar-dominio/index.html"] = render_page(
+        page_title=f"Verificar dominio oficial de empleo en IA — {site['site_name']}",
+        meta_description=(
+            "Pega un enlace o correo y compáralo en tu navegador contra "
+            "los dominios registrados de plataformas de entrenamiento "
+            "de IA. Sin enviar nada a un servidor."
+        ),
+        canonical_path="/verificar-dominio/",
+        content_html=vd_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/verificar-dominio/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
