@@ -121,7 +121,8 @@ def test_internas_v5_preserva_seo_referidos_y_sitemap(tmp_path):
     jobs_html = (out / "empleos" / "index.html").read_text(encoding="utf-8")
     assert '<link rel="canonical" href="https://trabajaia.com/empleos/">' in jobs_html
     assert 'hreflang="en" href="https://trabajaia.com/en/jobs/"' in jobs_html
-    assert '"@type": "JobPosting"' in jobs_html
+    # JobPosting solo en fichas, no en el listado (Google for Jobs).
+    assert '"@type": "JobPosting"' not in jobs_html
     assert "app.alignerr.com/signin?referral-code=" in jobs_html
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")

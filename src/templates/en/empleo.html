@@ -24,7 +24,7 @@
       </div>
 
       <div class="platform-detail-actions">
-        <a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Apply at {{ platform }}</a>
+        <a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener sponsored">Apply at {{ platform }}</a>
         <a class="btn btn--ghost" href="{{ platform_url }}">View platform</a>
         <button type="button" class="btn btn--ghost track-btn" data-track-role="{{ id }}" data-label-off="I applied to this role" data-label-on="✓ Applied" aria-pressed="false">I applied to this role</button>
       </div>
@@ -63,7 +63,7 @@
       <h2>How to apply</h2>
       <p>You apply on {{ platform }}'s page, and it's free. {{{ monetization_note }}}</p>
       {{{ antes_postular_html }}}
-      <p><a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Apply at {{ platform }}</a></p>
+      <p><a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener sponsored">Apply at {{ platform }}</a></p>
       {{{ direct_apply_html }}}
       {{{ country_roles_html }}}
       {{{ cross_platform_html }}}
@@ -92,6 +92,6 @@
 </section>
 <div class="sticky-apply" role="region" aria-label="Apply to this role">
   <span class="sticky-apply-pay">{{ pay_display }}</span>
-  <a class="btn btn--accent sticky-apply-btn" href="{{ apply_url }}" target="_blank" rel="noopener">Apply at {{ platform }}</a>
+  <a class="btn btn--accent sticky-apply-btn" href="{{ apply_url }}" target="_blank" rel="noopener sponsored">Apply at {{ platform }}</a>
 </div>
 {{{ jsonld_html }}}

@@ -83,7 +83,8 @@ def test_home_v5_preserva_seo_jsonld_y_subpaginas(tmp_path):
     assert '<meta property="og:image" content="https://trabajaia.com/og-image.jpg">' in home
     assert '<meta name="twitter:card" content="summary_large_image">' in home
     assert '"@type": "FAQPage"' in home
-    assert '"@type": "JobPosting"' in home
+    # JobPosting solo en fichas, no en home (Google for Jobs, 20 dic).
+    assert '"@type": "JobPosting"' not in home
 
     for route in ("/empleos/", "/plataformas/", "/academia/", "/en/", "/como-verificamos/", "/calculadora/"):
         assert f'href="{route}"' in home

@@ -327,6 +327,7 @@ def _ld_json(role):
 
 def _ld_role(**overrides):
     role = {
+        "id": "spanish-linguistic-expert-mercor",
         "title": "Spanish Linguistic Expert",
         "summary": "Rol de prueba",
         "url": "https://example.com/jobs/1",
@@ -823,10 +824,15 @@ def test_role_apply_url_url_agregador_con_referral_usa_referral():
 
 
 def test_build_job_posting_jsonld_url_sin_agregador():
+    # Loop 20 dic 2026: la url del JobPosting es la canónica interna de
+    # la ficha (Google for Jobs), nunca el agregador ni el referido.
     role = _card_role(url="https://aitrainer.work/jobs/x")
     block = B.build_job_posting_jsonld(role, _card_platform(referral_url=None))
-    assert '"url": "https://www.micro1.com"' in block
+    assert '"url": "https://trabajaia.com/empleos/spanish-bilingual-expert-mexico-micro1/"' in block
     assert "aitrainer.work" not in block
+    en = B.build_job_posting_jsonld(role, _card_platform(), lang="en")
+    assert '"url": "https://trabajaia.com/en/jobs/spanish-bilingual-expert-mexico-micro1/"' in en
+    assert B.build_job_posting_jsonld(_ld_role(id=None)) == ""
 
 
 def test_platform_target_url_apply_agregador_usa_sitio_oficial():
@@ -1174,8 +1180,11 @@ def test_build_v5_radar_completo(tmp_path):
     assert "role-hours-note" in empleos
     assert "role-verified" in empleos
     assert 'href="/como-verificamos/"' in empleos
-    # El JSON-LD sigue ahí.
+    # JSON-LD de listado: CollectionPage+ItemList, nunca JobPosting
+    # en tarjetas (Google for Jobs, loop 20 dic 2026).
     assert "application/ld+json" in empleos
+    assert '"@type":"CollectionPage"' in empleos
+    assert 'JobPosting' not in empleos
     # Encabezado honesto de paga: la tarifa máxima publicada, sin total
     # mensual inventado.
     top_pay = max(B.parse_pay_top(r.get("pay")) or 0 for r in roles if r["status"] == "open")
@@ -1205,9 +1214,10 @@ def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
     page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
     assert "<title>Rubrics Expert – Generalist — Mercor — TrabajaIA</title>" in page
     assert 'rel="canonical" href="https://trabajaia.com/empleos/rubrics-expert-generalist-mercor/"' in page
-    # JobPosting completo con la URL de aplicar (referido, nunca agregador).
+    # JobPosting solo en la ficha, con url canónica interna; el
+    # referido va en el botón Aplicar (abajo), no en el JSON-LD.
     assert '"@type": "JobPosting"' in page
-    assert '"url": "https://work.mercor.com?referralCode=6b1f8df6-9521-4b9c-a742-4ca42c8847c1&utm_campaign=platform&utm_medium=direct&utm_source=referral"' in page
+    assert '"url": "https://trabajaia.com/empleos/rubrics-expert-generalist-mercor/"' in page
     # BreadcrumbList Inicio > Empleos > rol.
     assert '"@type": "BreadcrumbList"' in page
     assert "trabajaia.com/empleos/" in page

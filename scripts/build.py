@@ -1094,15 +1094,20 @@ def is_stale(role: dict[str, Any], today: date | None = None) -> bool:
     return (ref - date.fromisoformat(verified)).days > STALE_DAYS
 
 
-def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
+def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es", domain: str = "trabajaia.com") -> str:
     """Genera el bloque JSON-LD JobPosting solo para roles con paga publicada.
 
-    La URL es la misma del botón "Aplicar" (role_apply_url): nunca un
-    agregador competidor.
+    Solo va en la ficha de detalle de la vacante: Google for Jobs pide
+    el marcado en la página que describe UNA vacante, no en home ni en
+    listados (loop 20 dic 2026: había 6 en home y 75 en /empleos/).
+    La URL es la canónica interna de la ficha, para que el clic de
+    Google llegue a TrabajaIA y de ahí al botón Aplicar con referido;
+    nunca un agregador competidor ni el referido directo.
     """
     pay = role.get("pay")
-    if not pay:
+    if not pay or not role.get("id"):
         return ""
+    ficha_path = f"/en/jobs/{role['id']}/" if lang == "en" else f"/empleos/{role['id']}/"
 
     payload: dict[str, Any] = {
         "@context": "https://schema.org",
@@ -1121,7 +1126,7 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
                      "Perú": "PE", "Chile": "CL", "Brasil": "BR"}.get(
                 str(role.get("location", "")).removeprefix("Remoto · "), "MX"),
         },
-        "url": role_apply_url(role, platform),
+        "url": f"https://{domain}{ficha_path}",
     }
 
     if role.get("closes"):
@@ -2692,6 +2697,26 @@ def descubre_jsonld(cards: list, domain: str) -> str:
         "mainEntity": {"@type": "ItemList",
                        "numberOfItems": len(items),
                        "itemListElement": items}})
+
+def empleos_listado_jsonld(roles: list, domain: str, lang: str = "es") -> str:
+    """CollectionPage + ItemList del listado de vacantes (loop 20 dic
+    2026): sustituye los 75 JobPosting que llevaban las tarjetas;
+    Google for Jobs solo quiere JobPosting en la ficha de cada
+    vacante. Solo fichas internas, sin paga en schema."""
+    base = "/en/jobs/" if lang == "en" else "/empleos/"
+    items = [{"@type": "ListItem", "position": i + 1,
+              "name": f"{r['title']} — {r['platform']}",
+              "url": f"https://{domain}{base}{r['id']}/"}
+             for i, r in enumerate(roles)]
+    return _safe_jsonld_block({
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": "Open AI training jobs" if lang == "en" else "Empleos abiertos de entrenamiento de IA",
+        "url": f"https://{domain}{base}",
+        "inLanguage": lang,
+        "mainEntity": {"@type": "ItemList",
+                       "numberOfItems": len(items),
+                       "itemListElement": items}})
+
 
 def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     """Roles del widget /embed/ (loop 20 dic 2026): solo abiertos con
@@ -5198,7 +5223,6 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "share_url": whatsapp_share_url(share_text, share_path),
             "share_telegram_url": telegram_share_url(share_text, share_path),
             "share_linkedin_url": linkedin_share_url(share_text, share_path),
-            "jsonld_html": build_job_posting_jsonld(role, platform, lang),
         },
     )
 
@@ -8790,11 +8814,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
 
     # 1. Página de inicio (index.html) — TrabajaIA V5 ("La Mesa de Criterio").
-    featured_roles = sorted(
-        open_roles,
-        key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
-        reverse=True,
-    )[:6]
     platforms_with_roles = [p for p in sorted_platforms if roles_by_platform.get(p["id"])]
     v5_roles_payload, v5_platforms_payload, v5_rates_map = build_home_v5_payload(
         open_roles=open_roles,
@@ -8815,14 +8834,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         f' — {html.escape(r["platform"])} · {html.escape(r.get("pay") or "Paga no publicada")}</li>'
         for r in open_roles
     )
-    job_posting_jsonld_html = "\n  ".join(
-        block
-        for block in (
-            build_job_posting_jsonld(r, platform_by_id.get(r["platform_id"]))
-            for r in featured_roles
-        )
-        if block
-    )
+    # Sin JobPosting en home: Google for Jobs solo lo quiere en la
+    # ficha de cada vacante (loop 20 dic 2026).
     faq_jsonld_html = build_faq_jsonld(faq_pay)
     paid_roles_count = sum(1 for r in v5_roles_payload if r["hasPay"])
     home_page_title = f"{site['h1']} — {site['site_name']}"
@@ -8871,7 +8884,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "v5_roles_json": v5_roles_json,
             "v5_platforms_json": v5_platforms_json,
             "v5_rates_json": v5_rates_json,
-            "job_posting_jsonld_html": job_posting_jsonld_html,
             "faq_jsonld_html": faq_jsonld_html,
             "website_jsonld_html": build_website_jsonld(site),
             "organization_jsonld_html": build_organization_jsonld(site),
@@ -8962,6 +8974,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
         hreflang=hreflang_html("/empleos/", "/en/jobs/", site["domain"]),
         lang_switch_url="/en/jobs/",
+        extra_head_html=empleos_listado_jsonld(open_roles, site["domain"]),
     )
 
     # 2b. Páginas individuales de rol (/empleos/<slug>/, P1-1). Solo roles
@@ -12014,6 +12027,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang="en",
         hreflang=hreflang_html("/empleos/", "/en/jobs/", site["domain"]),
         lang_switch_url="/empleos/",
+        extra_head_html=empleos_listado_jsonld(en_roles, site["domain"], "en"),
     )
     sitemap_paths.append("/en/jobs/")
 

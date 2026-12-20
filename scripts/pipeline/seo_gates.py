@@ -124,8 +124,11 @@ def run_seo_gates(site_dir: Path = DEFAULT_SITE_DIR, domain: str = DEFAULT_DOMAI
         if rel == "index.html":
             if "FAQPage" not in jsonld_types:
                 errors.append("index.html: falta JSON-LD FAQPage")
-            if "JobPosting" not in jsonld_types:
-                errors.append("index.html: falta JSON-LD JobPosting")
+            if "JobPosting" in jsonld_types:
+                errors.append("index.html: JobPosting solo va en la ficha, no en home")
+        elif rel in ("empleos/index.html", "en/jobs/index.html"):
+            if "JobPosting" in jsonld_types:
+                errors.append(f"{rel}: JobPosting solo va en la ficha, no en listados")
         elif rel.startswith("empleos/") and rel != "empleos/index.html":
             if "JobPosting" in jsonld_types:
                 job_posting_pages += 1
