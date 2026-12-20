@@ -766,7 +766,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     <!-- TABS + QUICK CHIPS + SORT -->
     <div class="controls-strip">
       <div class="rail" id="tabs-row" hidden style="display:none" role="tablist" aria-label="Categorías"></div>
-      <div class="chips-sort"><span style="font-size:14px;font-weight:600;color:var(--muted)">Vacantes para ti</span>
+      <div class="chips-sort" hidden style="display:none"><span>Vacantes para ti</span>
         <div class="rail" id="quick-chips" hidden style="display:none">
           <button type="button" class="chip" aria-pressed="false" data-qchip="sinExp">Sin experiencia</button>
           <button type="button" class="chip" aria-pressed="false" data-qchip="esEspanol">En español</button>
@@ -1970,6 +1970,9 @@ function buildFilterDrawer(){
     '</div></div>';
 
   document.getElementById('filter-drawer-body').innerHTML =
+    '<div class="field"><label for="f-sort-select">Ordenar por</label><select id="f-sort-select">' +
+    [['fit','Mejor encaje'],['payDesc','Tarifa mayor'],['recent','Más recientes'],['semaforo','Semáforo primero']].map(o=>'<option value="'+o[0]+'" '+(state.sort===o[0]?'selected':'')+'>'+o[1]+'</option>').join('') +
+    '</select></div>' +
     grp('Área / tipo', 'types', AREA_TYPES.map(a => ({ val:a.label, label:a.label, n:a.count }))) +
     grp('Tipo de tarifa', 'tiers', [
       { val:'Fija', label:'Fija', n:cnt(j=>j.payTier==='Fija') },
@@ -1997,6 +2000,7 @@ function buildFilterDrawer(){
       b.classList.toggle('active'); b.setAttribute('aria-pressed', String(b.classList.contains('active'))); state.page = 1; renderFeed();
     };
   });
+  document.getElementById('f-sort-select').onchange = e => { state.sort=e.target.value; const ss=document.getElementById('sort-select'); if(ss) ss.value=e.target.value; state.page=1; renderFeed(true); };
   document.getElementById('f-plat-select').onchange = e => { state.filters.platform = e.target.value; state.page = 1; renderFeed(); };
   updateFilterDrawerLiveCount();
 }
