@@ -117,3 +117,13 @@ def test_descubre_jsonld_itemlist_solo_fichas_internas():
 def test_descubre_hover_aplicar_conserva_contraste():
     tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
     assert ".apply-btn:hover{text-decoration:none;filter:brightness(1.06);color:var(--copper-fg)}" in tpl
+
+
+def test_mazo_del_dia_top10_compartible():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for needle in ('data-deck="hoy"', "★ Top 10 de hoy",
+                   "hoyIds[c.id]", "(hoyPorPlat[c.platform]||0)<3",
+                   "Tarifa publicada, no garantizada",
+                   "DECKS[name](c,i)", "mazo=hoy&", "utm_campaign=mazo_hoy",
+                   "tarifa publicada ≠ ganancia garantizada"):
+        assert needle in tpl, needle

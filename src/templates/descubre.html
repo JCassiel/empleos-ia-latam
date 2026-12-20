@@ -9,12 +9,12 @@
 .match-progress{height:6px;background:var(--subtle);border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .match-progress i{display:block;height:100%;width:0;background:var(--grad-copper);border-radius:99px;transition:width .35s ease}
 .match-count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
-.deck-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:6px -2px 0;scrollbar-width:none}
+.deck-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:6px -2px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .deck-chips::-webkit-scrollbar{display:none}
 .deck-chip{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer}
 .deck-chip b{color:var(--muted);font-weight:600}
 .deck-chip[aria-pressed="true"]{background:var(--grad-copper);color:var(--copper-fg);border-color:transparent}
-.deck-chip[aria-pressed="true"] b{color:inherit;opacity:.85}
+.deck-chip[aria-pressed="true"] b{color:inherit}
 .deck-chip:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 .deck{position:relative;height:min(560px,72vh);min-height:440px}
 .swipe-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;overflow:hidden}
@@ -89,6 +89,7 @@
     <p>Derecha si te interesa (se guarda en Mi Mesa), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
   </div>
   <div class="deck-chips" role="group" aria-label="Elige tu mazo">
+    <button type="button" class="deck-chip" data-deck="hoy" aria-pressed="false" aria-label="Top 10 de hoy por tarifa publicada">★ Top 10 de hoy <b data-count></b></button>
     <button type="button" class="deck-chip" data-deck="todas" aria-pressed="true">Todas <b data-count></b></button>
     <button type="button" class="deck-chip" data-deck="espanol" aria-pressed="false">En español <b data-count></b></button>
     <button type="button" class="deck-chip" data-deck="sin-experiencia" aria-pressed="false">Sin experiencia <b data-count></b></button>
@@ -119,17 +120,20 @@ var preSaved={};Object.keys(mesa).forEach(function(k){preSaved[k]=mesa[k]});
 var activeIds={};CARDS.forEach(function(c){activeIds[c.id]=1});
 function mesaCount(){return Object.keys(mesa).filter(function(k){return activeIds[k]}).length}
 function updateMesaPill(){var n=mesaCount(),el=document.getElementById('mesa-pill-count'),pill=document.getElementById('mesa-pill');if(el)el.textContent=n;if(pill)pill.setAttribute('aria-label','Abrir Mi Mesa: '+n+' vacantes guardadas')}
-var DECKS={'todas':function(c){return true},'espanol':function(c){return c.spanish},'sin-experiencia':function(c){return c.noExp},'mejor-pagadas':function(c){return (c.payMax||0)>=100}};
+// «hoy»: 10 de mayor tarifa publicada (CARDS ordenado por tope en build),
+// máx. 3 por plataforma para que rote; tarifa publicada ≠ ganancia garantizada.
+var hoyIds={},hoyPorPlat={};CARDS.forEach(function(c){if(Object.keys(hoyIds).length<10&&(hoyPorPlat[c.platform]||0)<3){hoyIds[c.id]=1;hoyPorPlat[c.platform]=(hoyPorPlat[c.platform]||0)+1}});
+var DECKS={'todas':function(c){return true},'hoy':function(c){return hoyIds[c.id]},'espanol':function(c){return c.spanish},'sin-experiencia':function(c){return c.noExp},'mejor-pagadas':function(c){return (c.payMax||0)>=100}};
 var deckName='todas';try{var q=new URLSearchParams(location.search).get('mazo');if(q&&DECKS[q])deckName=q}catch(e){}
 var queue=[],history=[],liked=[],seen=0,total=0;
 function loadDeck(name){
   deckName=name;var seenIds={};history.forEach(function(h){seenIds[h.card.id]=1});
-  queue=CARDS.filter(function(c){return DECKS[name](c)&&!seenIds[c.id]});
+  queue=CARDS.filter(function(c,i){return DECKS[name](c,i)&&!seenIds[c.id]});
   seen=0;total=queue.length;endBox.innerHTML='';
   document.querySelector('.match-actions').style.display='';
   document.querySelectorAll('.deck-chip').forEach(function(b){
     var on=b.getAttribute('data-deck')===name;b.setAttribute('aria-pressed',on?'true':'false');
-    var n=CARDS.filter(DECKS[b.getAttribute('data-deck')]).length;
+    var n=CARDS.filter(DECKS[b.getAttribute('data-deck')]).length; // filter pasa (c,i): «hoy» cuenta 10
     b.querySelector('[data-count]').textContent='· '+n;});
   try{var u=new URL(location.href);if(name==='todas')u.searchParams.delete('mazo');else u.searchParams.set('mazo',name);window.history.replaceState(null,'',u)}catch(e){}
   hideShare();render();
@@ -157,7 +161,7 @@ function cardHTML(c,behind){
 }
 function render(){
   bar.style.width=(total?Math.round(seen/total*100):100)+'%';
-  count.textContent=queue.length?('Quedan '+queue.length+' de '+total+' · '+liked.length+' en tus matches'):'';
+  count.textContent=queue.length?((deckName==='hoy'?'Tarifa publicada, no garantizada · ':'')+'Quedan '+queue.length+' de '+total+' · '+liked.length+' en tus matches'):'';
   if(!queue.length){deck.innerHTML='';showEnd();return}
   deck.innerHTML=(queue[1]?cardHTML(queue[1],true):'')+cardHTML(queue[0],false);
   attach(deck.querySelector('.swipe-card:not(.behind)'));
@@ -180,7 +184,8 @@ function showEnd(){
   var ba=document.getElementById('btn-all-deck');if(ba)ba.addEventListener('click',function(){loadDeck('todas')});
   var b=document.getElementById('btn-share');
   if(b)b.addEventListener('click',function(){
-    var data={title:'Haz match con vacantes de IA — TrabajaIA',text:'Desliza vacantes remotas de entrenamiento de IA con paga clara y referido verificado.',url:'https://trabajaia.com/descubre/?utm_source=share&utm_medium=swipe'};
+    var hoy=deckName==='hoy';
+    var data={title:'Haz match con vacantes de IA — TrabajaIA',text:hoy?'El top 10 de hoy por tarifa publicada: desliza vacantes remotas de IA con referido verificado.':'Desliza vacantes remotas de entrenamiento de IA con paga clara y referido verificado.',url:'https://trabajaia.com/descubre/?'+(hoy?'mazo=hoy&':'')+'utm_source=share&utm_medium=swipe'+(hoy?'&utm_campaign=mazo_hoy':'')};
     if(navigator.share)navigator.share(data);else if(navigator.clipboard){navigator.clipboard.writeText(data.url);b.textContent='Enlace copiado ✓'}
   });
 }
