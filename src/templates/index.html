@@ -1846,13 +1846,21 @@ function openFicha(jobId){
       '<button type="button" class="btn sm" data-cmp="' + esc(job.id) + '">' + (compared?'✓ Comparando':'⇄ Comparar') + '</button>' +
       '<button type="button" class="btn sm" data-share="' + esc(job.id) + '">↗ Compartir</button>' +
     '</div>' +
-    '<button type="button" class="btn primary" id="ficha-apply-btn">Postularme en ' + esc(plat.name) + ' →</button>' +
+    '<a class="btn primary" id="ficha-apply-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener noreferrer">Postularme en ' + esc(plat.name) + ' ↗</a>' +
+    '<p class="meta-txt" style="margin-top:10px">' + (job.partner ? '<strong>Enlace de socio:</strong> si te aceptan por este enlace, la plataforma puede pagarnos una comisión sin cambiar tu tarifa. ' : '') + 'Sin VPN ni proxy activos; ' + esc(job.payNote || 'pago por hora trabajada, horas no garantizadas.') + '</p>' +
     '<p class="meta-txt" style="margin-top:10px">¿La vacante ya cerró, no hay tareas o te bloquearon por país? ' +
     '<a href="mailto:contacto@trabajaia.com?subject=' + encodeURIComponent('Reporte de vacante: ' + job.title + ' (' + plat.name + ')') +
     '&body=' + encodeURIComponent('Hola, quiero reportar esta vacante de TrabajaIA:\n\n' + job.title + ' — ' + plat.name + '\nhttps://trabajaia.com/empleos/' + job.id + '/\n\nQué pasó (cerrada / sin tareas / país bloqueado / tarifa distinta): ') +
     '">Reportar vacante cerrada o sin tareas</a> — la reverificamos y la retiramos si ya no está activa.</p>';
 
-  document.getElementById('ficha-apply-btn').onclick = () => openHandoff(job.id);
+  document.getElementById('ficha-apply-btn').addEventListener('click', () => {
+    const prev = state.mesa[job.id] || {};
+    if (prev.status !== 'Postulado') {
+      state.mesa[job.id] = { status:'Postulado', updated:todayLabel(), notes:prev.notes||'' };
+      persistMesa(); renderFeed();
+    }
+    showToast('Abriendo ' + plat.name + ' · marcada como «Postulado» en Mi Mesa.');
+  });
   openOverlay('ficha-overlay');
 }
 
