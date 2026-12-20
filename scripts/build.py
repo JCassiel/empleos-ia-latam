@@ -1369,6 +1369,9 @@ def build_home_v5_payload(
                 "difficulty": role["difficulty"],
                 "difficultyLabel": DIFFICULTY_LABELS.get(role["difficulty"], role["difficulty"]),
                 "sinExperiencia": bool(role.get("sin_experiencia")),
+                # Chip «En español»: solo si el título lo dice (Spanish/español),
+                # nunca inferido del resumen para no prometer idioma no pedido.
+                "esEspanol": bool(re.search(r"\b(spanish|español)\b", role["title"], re.IGNORECASE)),
                 "type": role["type"],
                 "summary": role["summary"],
                 "location": role.get("location") or "Remoto · México",

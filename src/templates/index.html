@@ -756,6 +756,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       <div class="chips-sort">
         <div class="rail" id="quick-chips" style="flex:1;min-width:0">
           <button type="button" class="chip" aria-pressed="false" data-qchip="sinExp">Sin experiencia</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="esEspanol">En español</button>
+          <button type="button" class="chip" aria-pressed="false" data-qchip="pay100">Desde US$100/h</button>
           <button type="button" class="chip" aria-pressed="false" data-qchip="solidas">Señales sólidas</button>
           <button type="button" class="chip" aria-pressed="false" data-qchip="sencilla">Dif. Sencilla</button>
           <button type="button" class="chip" aria-pressed="false" data-qchip="matchOnly">Encaja contigo</button>
@@ -1419,7 +1421,7 @@ const state = {
   theme: resolvedTheme,
   reducedMotion: !!savedPrefs.reducedMotion,
   tab:'all',
-  quick:{ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false },
+  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false },
   filters:{ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' },
   sort:'fit',
   page:1,
@@ -1513,6 +1515,8 @@ function getFilteredJobs(opts = {}){
       else if (state.tab !== 'all' && state.tab !== 'entry' && job.type !== state.tab) return false;
     }
 
+    if (state.quick.esEspanol && !job.esEspanol) return false;
+    if (state.quick.pay100 && !(job.payMin !== null && job.payMin >= 100)) return false;
     if (state.quick.sinExp && !job.sinExperiencia) return false;
     const plat = PLATFORMS[job.platformId];
     if (state.quick.solidas && (!plat || (plat.semaforoNivel !== 'senales_solidas' && plat.semaforoNivel !== 'verificada'))) return false;
@@ -1576,6 +1580,8 @@ function renderActiveFilters(){
   const pills = [];
   if (state.query) pills.push({ label:'"' + state.query + '"', clear:()=>{ state.query=''; document.getElementById('search-input').value=''; } });
   if (state.tab !== 'all') pills.push({ label:'Pestaña: ' + (state.tab==='entry'?'Sin experiencia':state.tab), clear:()=>{ state.tab='all'; } });
+  if (state.quick.esEspanol) pills.push({ label:'En español', clear:()=>{ state.quick.esEspanol=false; } });
+  if (state.quick.pay100) pills.push({ label:'Desde US$100/h', clear:()=>{ state.quick.pay100=false; } });
   if (state.quick.sinExp) pills.push({ label:'Sin experiencia', clear:()=>{ state.quick.sinExp=false; } });
   if (state.quick.solidas) pills.push({ label:'Señales sólidas', clear:()=>{ state.quick.solidas=false; } });
   if (state.quick.sencilla) pills.push({ label:'Dif. Sencilla', clear:()=>{ state.quick.sencilla=false; } });
@@ -1621,7 +1627,7 @@ function renderActiveFilters(){
 function clearAllFilters(){
   state.query=''; document.getElementById('search-input').value='';
   state.tab='all';
-  state.quick={ sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false };
+  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false };
   state.filters={ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' };
   state.page=1;
   renderFeed(true);
@@ -1711,6 +1717,10 @@ function syncFilterUrl(){
     else url.searchParams.delete('paga');
     if (state.quick.sinExp) url.searchParams.set('experiencia', 'sin-experiencia');
     else url.searchParams.delete('experiencia');
+    if (state.quick.esEspanol) url.searchParams.set('idioma', 'espanol');
+    else url.searchParams.delete('idioma');
+    if (state.quick.pay100) url.searchParams.set('paga-min', '100');
+    else url.searchParams.delete('paga-min');
     history.replaceState(null, '', url);
   } catch (e) {}
 }
@@ -1756,6 +1766,8 @@ function renderFeed(withSkeleton = false){
   const paint = () => {
     if (!slice.length){
       const relax = [];
+      if (state.quick.esEspanol) relax.push({ key:'esEspanol', label:'Incluir roles en inglés', n:countWithoutQuick('esEspanol') });
+      if (state.quick.pay100) relax.push({ key:'pay100', label:'Aceptar paga menor a US$100/h', n:countWithoutQuick('pay100') });
       if (state.quick.withPay) relax.push({ key:'withPay', label:'Aceptar paga por consultar', n:countWithoutQuick('withPay') });
       if (state.quick.sinExp) relax.push({ key:'sinExp', label:'Incluir roles con experiencia', n:countWithoutQuick('sinExp') });
       if (state.quick.sencilla) relax.push({ key:'sencilla', label:'Incluir dificultad media y alta', n:countWithoutQuick('sencilla') });
@@ -2526,6 +2538,8 @@ try {
   if (initialQ) { state.query = initialQ; searchInput.value = initialQ; }
   if (params.get('paga') === 'publicada' || params.get('min_pay') === 'published') state.quick.withPay = true;
   if (params.get('experiencia') === 'sin-experiencia' || params.get('experience') === 'entry') state.quick.sinExp = true;
+  if (params.get('idioma') === 'espanol' || params.get('language') === 'spanish') state.quick.esEspanol = true;
+  if (params.get('paga-min') === '100' || params.get('min_pay') === '100') state.quick.pay100 = true;
 } catch (e) {}
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimer);

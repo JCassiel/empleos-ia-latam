@@ -156,3 +156,16 @@ def test_reporte_vacante_cerrada_en_ficha_y_detalle(tmp_path):
     detail = (out / "empleos" / role["id"] / "index.html").read_text(encoding="utf-8")
     assert "Reportar vacante cerrada o sin tareas" in detail
     assert f"subject=Reporte%20de%20vacante%3A%20{role['id']}" in detail
+
+
+def test_home_chips_espanol_y_desde_100(tmp_path):
+    """Atajos del feed: En español (solo título) y Desde US$100/h (paga mínima)."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    home = (out / "index.html").read_text(encoding="utf-8")
+    # Primeros chips: en móvil solo se ven tres, estos deben caber.
+    assert home.index('data-qchip="sinExp"') < home.index('data-qchip="esEspanol"') < home.index('data-qchip="pay100"') < home.index('data-qchip="solidas"')
+    assert 'data-qchip="pay100">Desde US$100/h</button>' in home
+    assert "job.payMin >= 100" in home
+    assert "params.get('idioma') === 'espanol'" in home
+    assert '"esEspanol":true' in home
