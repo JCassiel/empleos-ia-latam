@@ -20,7 +20,7 @@ def test_diagnostico_filtra_solo_referido_campos_registrados():
     tpl = (ROOT / "src/templates/diagnostico.html").read_text()
     assert "fetch('/vacantes.json')" in tpl
     # Idioma duro solo con evidencia registrada; sin rellenar.
-    assert "if(answers.idioma==='es'){ if(!isSpanish(r)) return null;" in tpl
+    assert "if((idioma||answers.idioma)==='es'){ if(!isSpanish(r)) return null;" in tpl
     assert "No rellenamos con vacantes sin referido" in tpl
     assert "carga no especificada por la plataforma" in tpl
     assert "if(r.hours_per_week>CAP[answers.horas]) return null;" in tpl
@@ -44,3 +44,25 @@ def test_feed_vacantes_trae_campos_diagnostico():
 def test_landings_chip_enlazan_diagnostico():
     tpl = (ROOT / "src/templates/landing-chip.html").read_text()
     assert "/diagnostico/?utm_source=landing" in tpl
+
+
+def test_simulador_ingles_sin_inventar_requisito():
+    tpl = (ROOT / "src/templates/diagnostico.html").read_text()
+    # Solo perfil solo-español y solo si el conteo real crece.
+    assert "if(answers.idioma==='es'){" in tpl
+    assert "if(simCount-scored.length>=2){" in tpl
+    assert "score(r,'en-basico')" in tpl
+    # Honestidad: no registramos nivel de inglés por vacante.
+    assert "No registramos el nivel de inglés por rol" in tpl
+    assert "confírmalo en cada ficha" in tpl
+    assert 'id="diag-sim-btn"' in tpl
+    assert "min-height:48px" in tpl
+
+
+def test_contraste_gradiente_cobre_oscuro():
+    # Texto sobre degradado cobre: blanco en claro, oscuro en tema
+    # oscuro (degradado claro); nunca #fff fijo.
+    for name in ("index.html", "descubre.html", "empleos-latam.html"):
+        tpl = (ROOT / "src/templates" / name).read_text()
+        assert "background:var(--grad-copper);color:#fff" not in tpl, name
+        assert "background:var(--grad-copper);color:var(--copper-fg)" in tpl, name

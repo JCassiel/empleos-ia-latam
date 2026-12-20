@@ -4,16 +4,16 @@
 .mode-toggle{display:flex;gap:4px;background:var(--subtle);border:1px solid var(--border);border-radius:99px;padding:4px;max-width:520px;margin:0 0 18px}
 .mode-toggle a{flex:1;text-align:center;padding:12px 10px;border-radius:99px;font-weight:800;font-size:15px;color:var(--muted);text-decoration:none;transition:transform .15s ease,color .15s ease}
 .mode-toggle a:hover{color:var(--ink);text-decoration:none;transform:translateY(-1px)}
-.mode-toggle a[aria-current="page"]{background:var(--grad-copper);color:#fff;box-shadow:var(--shadow)}
+.mode-toggle a[aria-current="page"]{background:var(--grad-copper);color:var(--copper-fg);box-shadow:var(--shadow)}
 .mode-toggle .mode-n{font-family:var(--font-mono);font-size:13px;opacity:.85}
 @media (prefers-reduced-motion:reduce){.mode-toggle a{transition:none}}
 .latam-head h1{font-size:clamp(28px,6vw,42px);line-height:1.08;margin:6px 0}
 .latam-head p{color:var(--muted);max-width:68ch;line-height:1.55}
 .latam-note{color:var(--muted);font-size:13px;line-height:1.45;margin:10px 0 0}
-.latam-hubs-more{margin:12px 0 0}.latam-hubs-more summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--copper);padding:10px 2px;min-height:44px;display:flex;align-items:center}.latam-hubs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.latam-hubs a{border:1px solid var(--border);background:var(--subtle);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;text-decoration:none;font-size:14px}.latam-hubs a[aria-current="page"]{background:var(--grad-copper);color:#fff;border-color:transparent}
+.latam-hubs-more{margin:12px 0 0}.latam-hubs-more summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--copper);padding:10px 2px;min-height:44px;display:flex;align-items:center}.latam-hubs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.latam-hubs a{border:1px solid var(--border);background:var(--subtle);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;text-decoration:none;font-size:14px}.latam-hubs a[aria-current="page"]{background:var(--grad-copper);color:var(--copper-fg);border-color:transparent}
 .latam-filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
 .latam-filters button{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer;transition:transform .15s ease}
-.latam-filters button[aria-pressed="true"]{background:var(--grad-copper);color:#fff;border-color:transparent}
+.latam-filters button[aria-pressed="true"]{background:var(--grad-copper);color:var(--copper-fg);border-color:transparent}
 .latam-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .latam-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:9px;box-shadow:var(--shadow);animation:latamin .45s ease both}
 .latam-card[hidden]{display:none}
@@ -23,7 +23,7 @@
 .latam-card p{color:var(--muted);line-height:1.5;margin:0;font-size:14px}
 .latam-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
 .latam-chips span{border:1px solid var(--border);background:var(--subtle);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600}
-.latam-apply{display:block;text-align:center;background:var(--grad-copper);color:#fff;font-weight:800;padding:13px;border-radius:14px;text-decoration:none}
+.latam-apply{display:block;text-align:center;background:var(--grad-copper);color:var(--copper-fg);font-weight:800;padding:13px;border-radius:14px;text-decoration:none}
 .latam-apply:hover{text-decoration:none;filter:brightness(1.06)}
 .latam-src{font-size:12.5px;color:var(--muted);text-align:center}
 @keyframes latamin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

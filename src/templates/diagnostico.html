@@ -37,8 +37,17 @@
 .diag-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .diag-chip{font-size:13px;border:1px solid var(--border);border-radius:999px;padding:6px 12px;background:var(--surface)}
 .diag-empty{padding:24px 18px;text-align:center;border:1px dashed var(--border);border-radius:16px;margin-top:14px}
+.diag-sim{border-top:1px solid var(--border);margin-top:18px;padding-top:14px}
+.diag-sim p{margin:0 0 10px;font-size:15px}
+.diag-sim .btn{min-height:48px;display:flex;width:100%;align-items:center;justify-content:center}
 .diag-share{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .diag-share .btn{min-height:48px;display:inline-flex;align-items:center}
+@media (max-width:480px){
+.diag-q legend{font-size:21px}
+.diag-q .diag-hint{margin-bottom:10px}
+.diag-opt{padding:8px 14px}
+.diag-nav{margin-top:12px}
+}
 @media (prefers-reduced-motion:reduce){.diag-opt{transition:none}}
 </style>
 <section class="page-header page-header--compact">
@@ -151,9 +160,9 @@
     run();
   });
   function isSpanish(r){ return /español/i.test(r.type||'')||/\b(spanish|español)\b/i.test(r.title||''); }
-  function score(r){
+  function score(r,idioma){
     var s=0, why=[];
-    if(answers.idioma==='es'){ if(!isSpanish(r)) return null; s+=3; why.push('pide español'); }
+    if((idioma||answers.idioma)==='es'){ if(!isSpanish(r)) return null; s+=3; why.push('pide español'); }
     else if(isSpanish(r)){ s+=1; why.push('pide español'); }
     var t=r.type||'', d=r.difficulty||'';
     if(answers.exp==='entrada'){
@@ -194,11 +203,19 @@
       scored.forEach(function(x){ if(top.length<3&&!seenPlat[x.r.platform]){ seenPlat[x.r.platform]=1; top.push(x); } });
       if(top.length<3) scored.forEach(function(x){ if(top.length<3&&top.indexOf(x)<0) top.push(x); });
       var chips='<div class="diag-chips"><span class="diag-chip">'+esc(LABELS[answers.idioma])+'</span><span class="diag-chip">'+esc(LABELS[answers.exp])+'</span><span class="diag-chip">'+esc(LABELS[answers.horas])+'</span><button class="btn" type="button" id="diag-edit" style="min-height:44px">Editar respuestas</button></div>';
+      var sim='';
+      if(answers.idioma==='es'){
+        var simCount=(data.roles||[]).map(function(r){return score(r,'en-basico');}).filter(Boolean).length;
+        if(simCount-scored.length>=2){
+          sim='<div class="diag-sim"><p><strong>¿Qué cambia sin el filtro de español?</strong> Hoy ves '+scored.length+' '+(scored.length===1?'coincidencia':'coincidencias')+' en roles que piden español; sin ese filtro aparecen '+simCount+' con tus mismas respuestas de experiencia y horas. No registramos el nivel de inglés por rol: esas opciones extra pueden pedir más nivel, así que confírmalo en cada ficha.</p>'+
+            '<button class="btn" type="button" id="diag-sim-btn">Explorar sin filtro de español</button></div>';
+        }
+      }
       var share='<div class="diag-share"><button class="btn" type="button" id="diag-copy">Copiar enlace de mi perfil</button><span class="section-meta" id="diag-copy-status" aria-live="polite"></span></div>'+
         '<p class="section-meta">El enlace solo incluye tus 3 respuestas, no datos personales, y se revisa contra el tablero vivo al abrirlo.</p>';
       if(!top.length){
         result.innerHTML='<div class="diag-empty"><h2 class="section-title" style="margin-top:0" tabindex="-1" id="diag-h">Hoy no hay vacantes activas que coincidan con estas 3 respuestas</h2>'+
-          '<p class="section-meta">En las vacantes de IA con referido verificado de hoy no encontramos ninguna que cumpla tus filtros al mismo tiempo. No rellenamos con vacantes sin referido ni de otros países: deja tu correo abajo o cambia una respuesta.</p>'+chips+'</div>'+share;
+          '<p class="section-meta">En las vacantes de IA con referido verificado de hoy no encontramos ninguna que cumpla tus filtros al mismo tiempo. No rellenamos con vacantes sin referido ni de otros países: deja tu correo abajo o cambia una respuesta.</p>'+chips+'</div>'+sim+share;
       } else {
         var rows=top.map(function(x){
           var r=x.r;
@@ -210,9 +227,16 @@
         result.innerHTML='<h2 class="section-title" tabindex="-1" id="diag-h" style="margin-top:22px">'+(top.length===1?'1 vacante activa para revisar según tu perfil':top.length+' vacantes activas para revisar según tu perfil')+'</h2>'+chips+
           (top.length===1?'<p class="section-meta">Hoy solo encontramos 1 que cumple tus 3 respuestas; preferimos mostrarte solo esa en lugar de completar con opciones fuera de tu perfil.</p>':'')+
           '<ul class="diag-rows">'+rows+'</ul>'+
-          '<p class="section-meta" style="margin-top:12px">Coincidencias orientativas según lo publicado y registrado; la ficha trae el enlace de referido verificado y los requisitos completos.</p>'+share;
+          '<p class="section-meta" style="margin-top:12px">Coincidencias orientativas según lo publicado y registrado; la ficha trae el enlace de referido verificado y los requisitos completos.</p>'+sim+share;
       }
       var h=document.getElementById('diag-h'); if(h) h.focus();
+      var simBtn=document.getElementById('diag-sim-btn');
+      if(simBtn) simBtn.addEventListener('click',function(){
+        answers.idioma='en-basico';
+        var el=form.querySelector('input[name="idioma"][value="en-basico"]');
+        if(el) el.checked=true;
+        show(2,false); run();
+      });
       var edit=document.getElementById('diag-edit');
       if(edit) edit.addEventListener('click',function(){ result.innerHTML=''; show(0,true); });
       var copy=document.getElementById('diag-copy'), st=document.getElementById('diag-copy-status');
