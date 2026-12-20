@@ -100,3 +100,20 @@ def test_hubs_mexico_por_area_solo_con_3_vivas():
     assert "México · {html.escape(label)}" in build
     # Sin referido en esta sección: el hub no inventa enlace de referido.
     assert "Sin referido: aplicas directo en la fuente" in build
+
+
+def test_barra_inferior_sin_confianza_y_hubs_colapsados():
+    # Cassiel 19 dic 23:11: fuera Confianza de la barra inferior, botones
+    # más grandes; Centro de Confianza sigue discreto en el pie.
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    nav = home.split('class="bottom-nav"', 1)[1].split("</nav>", 1)[0]
+    assert "Confianza" not in nav
+    assert nav.count("bnav-btn") == 4
+    assert "grid-template-columns:repeat(4,1fr)" in home
+    assert "min-height:64px" in home
+    assert 'data-open="trust"' in home  # pie
+    # Hubs /empleos-latam/ colapsados: primera vacante en primer pantallazo,
+    # enlaces siguen en el DOM para SEO.
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert 'class="latam-hubs-more"' in build
+    assert "Explorar por país y área" in build

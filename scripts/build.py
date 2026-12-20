@@ -8028,12 +8028,18 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f'México · {html.escape(label)} ({n})</a>')
         if not links and not area_links:
             return ""
-        out = ('<nav class="latam-hubs" aria-label="Empleos por elegibilidad">'
+        # Hubs colapsados (loop 19 dic 23:12): los 10 chips empujaban la
+        # primera vacante fuera del primer pantallazo a 390px. Los enlaces
+        # siguen en el DOM (SEO) tras un desplegable de un toque.
+        _open = " open" if current else ""
+        out = (f'<details class="latam-hubs-more"{_open}><summary>'
+               'Explorar por país y área</summary>'
+               '<nav class="latam-hubs" aria-label="Empleos por elegibilidad">'
                + "".join(links) + "</nav>")
         if area_links:
             out += ('<nav class="latam-hubs" aria-label="Empleos desde México por área">'
                     + "".join(area_links) + "</nav>")
-        return out
+        return out + "</details>"
 
     pages["empleos-latam/index.html"] = render_page(
         page_title=f"Empleos remotos para Latinoamérica — {site['site_name']}",
