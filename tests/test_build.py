@@ -4030,7 +4030,7 @@ def test_direct_apply_html_secundario_y_contador_ia():
     html_out = B.direct_apply_html(_card_role(), _card_platform(), "es", 74, 77)
     assert "Directo sin referido" in html_out
     assert "https://example.com/jobs/spanish" in html_out
-    assert "74 de 77 vacantes IA con enlace de referido activo" in html_out
+    assert "74 de 77 vacantes IA con enlace de referido en este corte" in html_out
     # Sin referido no se duplica el enlace directo (ya es el CTA).
     sin = B.direct_apply_html(_card_role(), _card_platform(referral_url=None), "es", 74, 77)
     assert "Directo sin referido" not in sin

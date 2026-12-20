@@ -7542,6 +7542,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
     busca_cv_tpl = load_template(TEMPLATES_DIR / "busca-cv.html")
     datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
+    privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -7602,6 +7603,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/plataformas/", "Plataformas"), ("/guias/", "Guías"),
             ("/empleos-latam/", "Empleos LATAM"), ("/novedades/", "Novedades"),
             ("/como-verificamos/", "Cómo verificamos"),
+            ("/privacidad/", "Privacidad"),
         ]
     )
     footer_nav_en = "\n".join(
@@ -7610,6 +7612,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/jobs/", "AI jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/empleos-latam/", "LATAM jobs"),
             ("/novedades/", "Newsletter"), ("/como-verificamos/", "How we verify"),
+            ("/privacidad/", "Privacy (ES)"),
         ]
     )
     footer_disclaimer_es = (
@@ -8995,6 +8998,26 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/datos-abiertos/")
+
+    # 5c-bis5. Privacidad (/privacidad/): página legal visible en el pie
+    # (hallazgo AntiGravity 20 dic: ni home ni /novedades/ enlazaban
+    # privacidad pese a pedir correo vía Buttondown). Sin absolutos.
+    privacidad_content = render_template(
+        privacidad_tpl,
+        {"reference_label": format_date_es(last_updated) if last_updated else "sin datos"},
+    )
+    pages["privacidad/index.html"] = render_page(
+        page_title=f"Privacidad — {site['site_name']}",
+        meta_description=(
+            "Qué guarda TrabajaIA en tu navegador, cómo funciona el "
+            "boletín con Buttondown y los enlaces de referido, en "
+            "palabras claras."
+        ),
+        canonical_path="/privacidad/",
+        content_html=privacidad_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/privacidad/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados

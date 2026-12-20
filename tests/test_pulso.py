@@ -50,3 +50,16 @@ def test_datos_abiertos_solo_referido_y_mediana_n_minimo():
     voz = next(x for x in rows if x["type"] == "Voz")
     assert voz["median_min"] is None  # n<5: sin mediana
     assert "n=3 bajo: sin mediana" in B.datos_abiertos_rows_html(rows)
+
+def test_privacidad_visible_sin_absolutos():
+    tpl = (ROOT / "src/templates/privacidad.html").read_text()
+    for needle in ("Buttondown", "localStorage", 'id="referidos"',
+                   "contacto@trabajaia.com", "Cloudflare"):
+        assert needle in tpl
+    for banned in ("cero rastreo", "sin cookies", "no recopilamos"):
+        assert banned not in tpl.lower()
+    build = (ROOT / "scripts/build.py").read_text()
+    assert '("/privacidad/", "Privacidad")' in build
+    assert 'sitemap_paths.append("/privacidad/")' in build
+    home = (ROOT / "src/templates/index.html").read_text()
+    assert '<a href="/privacidad/">Privacidad</a>' in home
