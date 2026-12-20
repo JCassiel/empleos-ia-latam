@@ -9,3 +9,9 @@ def test_hero_sello_y_top():
     assert "Haz match con vacantes" in home
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert '"reviewed_label"' in build and "last_verified" in build.split('"reviewed_label"')[1][:300]
+
+def test_contador_referido_honesto():
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    assert "{{ referral_roles_count }} de {{ roles_count }} vacantes IA con enlace de referido" in home
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert '"referral_roles_count"' in build and "has_referral" in build.split('"referral_roles_count"')[1][:200]

@@ -7503,6 +7503,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "mx_roles_count": str(mx_roles_count),
             "latam_roles_count": str(latam_roles_count),
             "paid_roles_count": str(paid_roles_count),
+            "referral_roles_count": str(sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"])))),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
             "reviewed_label": (
