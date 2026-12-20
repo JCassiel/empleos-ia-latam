@@ -287,6 +287,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   display:none;align-items:center;justify-content:center;font-size:15px;
 }
 .search-clear.show{display:inline-flex}
+.country-select[hidden]{display:none!important}
 .country-select{
   min-height:56px;padding:0 10px;border-radius:var(--r-lg);
   border:1px solid var(--border);background:var(--surface);font-weight:700;font-size:14px;
@@ -737,7 +738,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
           <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda">✕</button>
         </div>
         <label for="country-select" class="sr-only">País de elegibilidad</label>
-        <select id="country-select" class="country-select" aria-label="Filtrar por país">
+        <select id="country-select" class="country-select" hidden aria-label="Filtrar por país">
           <option value="MX">MX ({{ mx_roles_count }})</option>
         </select>
         <button type="button" id="open-filters-btn" class="btn" aria-label="Abrir filtros avanzados">
