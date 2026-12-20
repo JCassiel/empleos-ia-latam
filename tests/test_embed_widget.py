@@ -69,3 +69,17 @@ def test_incrustar_compartir_tactil_44px():
     assert "embed-share" in tpl and "min-height:44px" in tpl
     assert "border-radius:var(--radius)" in tpl
     assert "999px" not in tpl.split("embed-share")[1].split("</style>")[0]
+
+
+def test_embed_tema_forzable_y_selector_incrustar():
+    page = B.build_embed_html([], "20 de diciembre de 2026",
+                              "trabajaia.com")
+    assert 'get("theme")' in page
+    assert 't==="light"||t==="dark"' in page
+    assert 'html[data-theme="dark"] body' in page
+    assert 'html[data-theme="light"] body' in page
+    tpl = (ROOT / "src/templates/incrustar.html").read_text()
+    for th in ("auto", "light", "dark"):
+        assert f'data-embed-theme="{th}"' in tpl
+    assert "aria-pressed" in tpl and "?theme=" in tpl
+    assert ".embed-theme button{min-height:44px" in tpl

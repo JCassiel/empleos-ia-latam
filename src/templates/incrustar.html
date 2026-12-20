@@ -10,6 +10,10 @@
 .embed-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .embed-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:inherit;font-weight:600}
 .embed-share a:focus-visible{outline:3px solid var(--accent,var(--ink));outline-offset:2px}
+.embed-theme{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.embed-theme button{min-height:44px;padding:0 16px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:inherit;font-weight:600;cursor:pointer}
+.embed-theme button[aria-pressed="true"]{background:var(--ink,var(--accent));color:var(--surface);border-color:transparent}
+.embed-theme button:focus-visible{outline:3px solid var(--accent,var(--ink));outline-offset:2px}
 </style>
 <section class="page-header">
   <div class="container">
@@ -25,7 +29,8 @@
 <section class="section" aria-label="Vista previa y código del widget">
   <div class="container">
     <h2 class="section-title">Así se ve</h2>
-    <iframe class="embed-preview" src="/embed/" title="Vista previa del widget de vacantes de TrabajaIA" loading="lazy"></iframe>
+    <p class="embed-theme" role="group" aria-label="Tema del widget"><span>Tema:</span><button type="button" data-embed-theme="auto" aria-pressed="true">Automático</button><button type="button" data-embed-theme="light" aria-pressed="false">Claro</button><button type="button" data-embed-theme="dark" aria-pressed="false">Oscuro</button><span class="section-meta">Automático sigue el tema del dispositivo de quien visita tu sitio.</span></p>
+    <iframe class="embed-preview" id="embed-preview" src="/embed/" title="Vista previa del widget de vacantes de TrabajaIA" loading="lazy"></iframe>
     <h2 class="section-title">Copia y pega este código</h2>
     <textarea class="embed-code" id="embed-code" readonly aria-label="Código para incrustar el widget">{{ embed_code }}</textarea>
     <button class="btn btn--primary embed-copy" id="embed-copy" type="button">Copiar código</button>
@@ -35,7 +40,7 @@
       <li>Muestra {{ embed_count }} vacantes abiertas con referido verificado, máximo una por plataforma, ordenadas por el punto medio del rango publicado.</li>
       <li>Cada vacante enlaza a su ficha en TrabajaIA, donde está el enlace de referido; el widget nunca enlaza directo a la plataforma.</li>
       <li>La paga es la publicada por cada plataforma: no garantiza horas, ingresos ni que acepten tu perfil o tu país. Revisa cada ficha.</li>
-      <li>Sin cuenta, sin clave y sin rastreo extra: es una página estática de TrabajaIA dentro de un marco.</li>
+      <li>Sin cuenta, sin clave y sin rastreo extra: es una página estática de TrabajaIA dentro de un marco. El tema Automático sigue el modo claro/oscuro de quien visita tu sitio; Claro u Oscuro lo fija para que combine con tu diseño.</li>
       <li>Los enlaces llevan a fichas de TrabajaIA; algunos incluyen referido y podemos recibir una compensación si te registras, sin costo para ti.</li>
       <li>En Discord no se puede incrustar: comparte el enlace de esta página o el RSS de vacantes de <a href="/datos-abiertos/?utm_source=incrustar&utm_medium=recurso">datos abiertos</a>.</li>
     </ul>
@@ -44,5 +49,6 @@
   </div>
 </section>
 <script>
+(function(){var f=document.getElementById('embed-preview'),c=document.getElementById('embed-code'),bs=document.querySelectorAll('[data-embed-theme]');bs.forEach(function(x){x.addEventListener('click',function(){var th=x.getAttribute('data-embed-theme');bs.forEach(function(y){y.setAttribute('aria-pressed',y===x?'true':'false');});var q=th==='auto'?'':'?theme='+th;if(f)f.src='/embed/'+q;if(c)c.value=c.value.replace(/\/embed\/(\?theme=(?:light|dark))?/,'/embed/'+q);});});})();
 (function(){var b=document.getElementById('embed-copy'),t=document.getElementById('embed-code'),s=document.getElementById('embed-copy-status');if(!b||!t)return;b.addEventListener('click',function(){t.select();function ok(){s.textContent='Código copiado. Pégalo donde quieras mostrar las vacantes.';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,function(){document.execCommand('copy');ok();});}else{document.execCommand('copy');ok();}});})();
 </script>

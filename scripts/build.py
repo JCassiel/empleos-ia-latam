@@ -2797,8 +2797,9 @@ def embed_rows_html(roles: list) -> str:
 
 
 def build_embed_html(roles: list, reference_label: str, domain: str) -> str:
-    """Página autónoma del widget: sin nav ni scripts, noindex, tema
-    por prefers-color-scheme y enlaces que abren la ficha en pestaña
+    """Página autónoma del widget: sin nav, noindex, tema por
+    prefers-color-scheme o ?theme=light|dark forzado por quien incrusta
+    (loop 20 dic 17:12) y enlaces que abren la ficha en pestaña
     nueva. Solo /embed/ puede incrustarse (excepción en el Worker);
     el resto del sitio sigue con X-Frame-Options: DENY."""
     rows = embed_rows_html(roles) or (
@@ -2816,9 +2817,12 @@ def build_embed_html(roles: list, reference_label: str, domain: str) -> str:
 <meta property="og:description" content="Widget incrustable de vacantes con referido verificado.">
 <meta name="twitter:card" content="summary">
 <title>Vacantes de entrenamiento de IA — TrabajaIA</title>
+<script>(function(){{var t=new URLSearchParams(location.search).get("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}})();</script>
 <style>
 *{{box-sizing:border-box}}body{{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1c1a17;background:#fff}}
 @media(prefers-color-scheme:dark){{body{{color:#f2efe9;background:#171512}}a{{color:inherit}}.meta{{opacity:.72}}li{{border-color:#33302a}}}}
+html[data-theme="dark"] body{{color:#f2efe9;background:#171512}}html[data-theme="dark"] a{{color:inherit}}html[data-theme="dark"] li{{border-color:#33302a}}
+html[data-theme="light"] body{{color:#1c1a17;background:#fff}}html[data-theme="light"] li{{border-color:#e6e1d8}}
 .wrap{{padding:14px 16px}}h1{{font-size:16px;margin:0 0 2px}}.meta{{font-size:12.5px;opacity:.72;margin:0 0 8px}}
 ul{{list-style:none;margin:0;padding:0}}li{{border-top:1px solid #e6e1d8}}
 li a{{display:block;min-height:44px;padding:9px 2px;text-decoration:none;color:inherit}}
