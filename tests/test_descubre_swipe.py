@@ -54,3 +54,15 @@ def test_comparte_tu_match_whatsapp_interno():
         assert needle in tpl
     # el mensaje nunca lleva el enlace de referido directo
     assert "applyUrl" not in tpl.split("function shareUrl")[1].split("function showShare")[0]
+
+def test_descubre_tactiles_44_y_svg_sin_tofu():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for needle in (".detail-link{display:flex", "min-height:44px;margin:-8px 0 -12px",
+                   'class="detail-link"', ".match-btn svg", ":focus-visible{outline:3px",
+                   ".match-summary li a{display:inline-flex"):
+        assert needle in tpl
+    # glifos que salen tofu en algunos sistemas fuera de los botones
+    for glyph in (">✕</button>", ">↩</button>", ">♥</button>"):
+        assert glyph not in tpl
+    assert tpl.count('aria-hidden="true"><path') >= 2
+    assert "@media (max-width:480px)" in tpl and "height:min(500px,60vh)" in tpl

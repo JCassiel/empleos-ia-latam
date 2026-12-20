@@ -25,11 +25,16 @@
 .stamp.like{left:20px;color:var(--pay-conf-fg);border-color:var(--pay-conf-fg);transform:rotate(-10deg)}
 .stamp.pass{right:20px;color:var(--danger);border-color:var(--danger);transform:rotate(10deg)}
 .match-actions{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px}
-.match-btn{width:68px;height:68px;border-radius:50%;border:2px solid var(--border);background:var(--surface);font-size:28px;cursor:pointer;box-shadow:var(--shadow-lift);transition:transform .15s ease}
+.match-btn{width:68px;height:68px;border-radius:50%;border:2px solid var(--border);background:var(--surface);cursor:pointer;box-shadow:var(--shadow-lift);transition:transform .15s ease;display:grid;place-items:center;padding:0}
+.match-btn svg{width:28px;height:28px;display:block}
+.match-btn.undo svg{width:22px;height:22px}
+.match-btn:focus-visible,.apply-btn:focus-visible,.detail-link:focus-visible,.mesa-pill:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
+.detail-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-8px 0 -12px;font-weight:600}
+.match-summary li a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .match-btn:hover{transform:scale(1.07)} .match-btn:active{transform:scale(.95)}
 .match-btn.like{border-color:var(--pay-conf-fg);color:var(--pay-conf-fg)}
 .match-btn.pass{border-color:var(--danger);color:var(--danger)}
-.match-btn.undo{width:48px;height:48px;font-size:20px;color:var(--muted)}
+.match-btn.undo{width:48px;height:48px;color:var(--muted)}
 .apply-btn{display:block;text-align:center;background:var(--grad-copper);color:var(--copper-fg);font-weight:800;font-size:18px;padding:16px;border-radius:16px;text-decoration:none}
 .apply-btn:hover{text-decoration:none;filter:brightness(1.06)}
 .match-empty,.match-summary{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
@@ -49,6 +54,24 @@
 .share-match:hover{text-decoration:none;border-color:var(--pay-conf-fg)}
 .match-anim{animation:matchpop .45s ease}
 @keyframes matchpop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (max-width:480px){
+.match-wrap{padding:6px 14px 40px}
+.match-head h1{font-size:27px;margin:4px 0}
+.match-head p{font-size:14px;line-height:1.35}
+.match-top .eyebrow{font-size:11px;letter-spacing:.04em}
+.match-progress{margin:8px 0 2px}
+.match-count{margin-bottom:8px}
+.deck{height:min(500px,60vh);min-height:430px}
+.swipe-card{padding:20px;gap:9px}
+.swipe-card h2{font-size:25px}
+.swipe-card .pay{font-size:34px}
+.swipe-card .summary{font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips span{padding:5px 10px;font-size:12.5px}
+.apply-btn{padding:13px}
+.match-actions{margin-top:12px}
+.match-btn{width:60px;height:60px}
+.match-btn.undo{width:48px;height:48px}
+}
 @media (prefers-reduced-motion:reduce){.swipe-card,.match-btn,.match-progress i,.share-slot .saved{transition:none!important}.match-anim{animation:none}}
 </style>
 <section class="match-wrap" aria-labelledby="match-title">
@@ -61,9 +84,9 @@
   <p class="match-count" id="match-count" aria-live="polite"></p>
   <div class="deck" id="deck"></div>
   <div class="match-actions">
-    <button type="button" class="match-btn pass" id="btn-pass" aria-label="Paso, siguiente vacante">✕</button>
-    <button type="button" class="match-btn undo" id="btn-undo" aria-label="Deshacer último deslizamiento">↩</button>
-    <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi Mesa">♥</button>
+    <button type="button" class="match-btn pass" id="btn-pass" aria-label="Paso, siguiente vacante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button type="button" class="match-btn undo" id="btn-undo" aria-label="Deshacer último deslizamiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>
+    <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi Mesa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
   </div>
   <div class="share-slot" id="share-slot" aria-live="polite"><span class="saved" id="share-saved"></span><a class="share-match" id="share-match" href="#" target="_blank" rel="noopener">Comparte tu match ↗</a></div>
   <div id="match-end"></div>
@@ -101,7 +124,7 @@ function cardHTML(c,behind){
     +(c.referralLabel?'<p class="referral-label">'+esc(c.referralLabel)+'</p>':'')
     +'<p class="summary">'+esc(c.summary)+'</p><div class="chips">'+chips+'</div>'
     +(behind?'':'<a class="apply-btn" href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar con referido →</a>'
-    +'<a href="'+esc(c.detailUrl)+'" style="text-align:center">Ver ficha completa</a>')
+    +'<a class="detail-link" href="'+esc(c.detailUrl)+'">Ver ficha completa</a>')
     +'</article>';
 }
 function render(){
