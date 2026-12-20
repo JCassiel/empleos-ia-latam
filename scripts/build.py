@@ -7095,8 +7095,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 # tema, en móvil dentro del menú. Sustituye al enlace
                 # directo «English»/«Español» del nav.
                 "lang_switch_url": lang_switch_url,
-                "lang_capsule_label": "ES" if lang == "en" else "EN",
-                "lang_capsule_aria": "Switch to Spanish" if lang == "en" else "Cambiar a English",
+                "lang_capsule_label": "EN · USD" if lang == "en" else "ES · MXN",
+                "lang_capsule_aria": "Language and currency: English, USD. Switch to Spanish" if lang == "en" else "Idioma y moneda: español, MXN. Cambiar a English",
                 # Novedades no tiene versión /en/: en inglés enlaza a
                 # /novedades/ (mismo precedente que Academia → /academia/).
                 "nav_novedades_href": "/novedades/",
@@ -7169,19 +7169,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "js_version": js_version,
                 "rates_json": rates_json,
                 "site_name": site["site_name"],
-                "trust_banner_html": (
-                    '<div class="trust-banner" role="region" aria-label="Editorial vacancy verification">'
-                    f'<span><strong>{sum(1 for r in open_roles if is_en_ready_role(r))} verified open roles in English</strong> · {len(active_platforms)} active platforms</span>'
-                    '<a href="/como-verificamos/">How we verify</a>'
-                    '<a href="/es-legitima/">Is it legit?</a>'
-                    '</div>'
-                    if lang == "en"
-                    else '<div class="trust-banner" role="region" aria-label="Verificación editorial de vacantes">'
-                    f'<span><strong>{len(open_roles)} vacantes abiertas verificadas para México y LATAM</strong> · {len(active_platforms)} plataformas activas</span>'
-                    '<a href="/como-verificamos/">Cómo verificamos</a>'
-                    '<a href="/es-legitima/">¿Es legítima?</a>'
-                    '</div>'
-                ),
+                "trust_banner_html": "",  # UX Apple 19 dic: sin banner protagonista
                 "header_html": header_html,
                 "content_html": content_html,
                 "footer_html": footer_html_en if lang == "en" else footer_html,

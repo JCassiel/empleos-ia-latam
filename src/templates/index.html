@@ -187,6 +187,14 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 }
 .lang-capsule:hover{border-color:var(--copper);text-decoration:none}
 .lang-capsule--menu{margin-bottom:4px;align-self:flex-start}
+.locale-picker{position:relative}
+.locale-picker summary{cursor:pointer;list-style:none}
+.locale-picker summary::-webkit-details-marker{display:none}
+.locale-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:8px;z-index:70;display:flex;flex-direction:column;gap:2px}
+.locale-menu a,.locale-menu .locale-current,.locale-menu .locale-action{display:flex;padding:9px 10px;border-radius:var(--r-sm);font-size:14px;color:var(--text);text-align:left;width:100%}
+.locale-menu a:hover,.locale-menu .locale-action:hover{background:var(--subtle);text-decoration:none}
+.locale-current{font-weight:700;color:var(--copper)}
+@media (max-width:640px){.suggest-row{display:none}#quick-chips .chip:nth-child(n+4){display:none}}
 .badge-count{
   background:var(--copper);color:var(--copper-fg);font-family:var(--mono);font-size:11px;font-weight:700;
   min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-pill);
@@ -617,13 +625,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   </symbol>
 </svg>
 
-<!-- TRUST BAR -->
-<div class="trust-banner" role="region" aria-label="Verificación editorial de vacantes">
-  <span><strong>{{ roles_count }} vacantes abiertas verificadas para México y LATAM</strong> · {{ platforms_count }} plataformas en catálogo</span>
-  <a href="/como-verificamos/">Cómo verificamos</a>
-  <button type="button" data-open="trust">Centro de Confianza</button>
-</div>
-
+<!-- UX Apple 19 dic: sin banner protagonista; verificacion discreta en menu/pie -->
 <!-- HEADER -->
 <header class="site-header">
   <div class="container header-inner">
@@ -635,14 +637,17 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     <nav class="desktop-nav" aria-label="Navegación principal">
       <a href="/empleos/">Empleos</a>
       <a href="/plataformas/">Plataformas</a>
-      <a href="/es-legitima/">¿Es legítima?</a>
-      <a href="/indice-ia/">Índice de Pagas</a>
-      <a href="/academia/">Academia</a>
     </nav>
 
     <div class="header-actions">
-      <a class="lang-capsule lang-capsule--header" href="/en/" aria-label="EN — Cambiar a English">EN</a>
-      <button type="button" id="currency-btn" class="btn sm mono" aria-label="USD — Mostrar aproximado en MXN" title="Mostrar aproximado en MXN">USD</button>
+      <details class="locale-picker">
+        <summary class="lang-capsule lang-capsule--header" id="locale-summary" aria-label="Idioma y moneda">ES · USD</summary>
+        <div class="locale-menu" role="group" aria-label="Idioma y moneda">
+          <span class="locale-current" aria-current="true">Español</span>
+          <a href="/en/">English</a>
+          <button type="button" id="currency-btn" class="locale-action mono" aria-label="USD — Mostrar aproximado en MXN">Mostrar aprox. MXN</button>
+        </div>
+      </details>
       <button type="button" id="theme-btn" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Tema claro/oscuro">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <g class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g>
@@ -660,7 +665,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     <nav class="menu-panel" id="menu-panel" aria-label="Más secciones">
       <div class="menu-panel-inner">
         <span class="menu-panel-kicker" aria-hidden="true">EXPLORAR TRABAJAIA</span>
-        <a class="lang-capsule lang-capsule--menu" href="/en/" aria-label="Cambiar a English">EN</a>
+        <a class="lang-capsule lang-capsule--menu" href="/en/" aria-label="Cambiar a English">ES · USD → EN</a>
+        <a href="/como-verificamos/">Cómo verificamos</a>
         <a href="/empleos/">Todos los empleos</a>
         <a href="/plataformas/">Plataformas</a>
         <a href="/es-legitima/">¿Es legítima?</a>
@@ -683,17 +689,12 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
         <span><strong>El Radar</strong> · <span class="mono">{{ roles_count }}</span> roles abiertos · <span class="mono">{{ paid_roles_count }}</span> con tarifa publicada · <span class="mono">{{ platforms_count }}</span> plataformas activas</span>
       </div>
       <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
-      <p class="hero-sub">Roles remotos de entrenamiento y evaluación de IA verificados como elegibles desde México y Latinoamérica, con criterios y enlaces directos antes de postular.</p>
+      <p class="hero-sub">Trabajo remoto entrenando IA, elegible desde México y LATAM. Paga clara, enlace directo.</p>
       <div class="hero-match">
         <a class="hero-match-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Haz match con vacantes</a>
         <div class="mini-card" aria-hidden="true"><i>ME INTERESA →</i><b>AI Trainer · Remoto</b><span>$40/hora</span></div>
       </div>
-      <div class="trust-line">
-        <span>TrabajaIA nunca cobra ni pide dinero por WhatsApp.</span>
-        <a href="#indice-tarifas">Ver Índice de Tarifas →</a>
-        <a href="/empleos-latam/">Empleos remotos LATAM (sin referido) →</a>
-        <button type="button" data-open="trust">Metodología Semáforo →</button>
-      </div>
+      <p class="trust-line"><span>Nunca cobramos por postular.</span> <a href="/como-verificamos/">Cómo verificamos</a></p>
     </div>
   </section>
 
@@ -2268,7 +2269,8 @@ function applyMotion(){
 }
 function applyCurrencyUI(){
   const btn = document.getElementById('currency-btn');
-  btn.textContent = state.showLocal ? '+MXN' : 'USD';
+  btn.textContent = state.showLocal ? 'Solo USD' : 'Mostrar aprox. MXN';
+  const loc=document.getElementById('locale-summary'); if(loc) loc.textContent = state.showLocal ? 'ES · USD+MXN' : 'ES · USD';
   btn.setAttribute('aria-label', state.showLocal ? '+MXN — Volver a mostrar solo USD' : 'USD — Mostrar aproximado en MXN');
   document.getElementById('fx-note').textContent = state.showLocal
     ? 'Mostrando USD + aprox. MXN (1 USD ≈ ' + MXN_RATE + ' MXN)'

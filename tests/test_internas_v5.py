@@ -49,8 +49,8 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         assert '<symbol id="tino-svg"' in html, path
         assert 'class="tino-icon"' in html, path
         assert 'href="#tino-svg"' in html, path
-        assert 'class="trust-banner"' in html, path
-        assert f"{len(open_roles)} vacantes abiertas verificadas para México y LATAM" in html, path
+        assert 'class="trust-banner"' not in html, path  # UX Apple 19 dic
+        assert "ES · MXN" in html, path
         assert 'class="brand-mark"' not in html, path
         assert 'Trabaja<span class="ia">IA</span>' in html, path
         assert 'rel="canonical"' in html, path
@@ -70,9 +70,8 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         html = path.read_text(encoding="utf-8")
         assert '<symbol id="tino-svg"' in html, path
         assert 'href="#tino-svg"' in html, path
-        assert 'class="trust-banner"' in html, path
-        en_roles = [r for r in open_roles if B.is_en_ready_role(r)]
-        assert f"{len(en_roles)} verified open roles in English" in html, path
+        assert 'class="trust-banner"' not in html, path  # UX Apple 19 dic
+        assert "EN · USD" in html, path
         assert 'class="brand-mark"' not in html, path
 
 
