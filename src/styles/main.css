@@ -2595,3 +2595,24 @@ html.reduced-motion *::after {
   color: var(--ink-soft);
 }
 
+
+/* CTA fijo móvil en ficha de vacante (loop 19 dic 2026, distribución/
+   conversión): la paga y el botón de aplicar quedan al alcance del pulgar
+   mientras se lee la ficha; mismo href de referido, sin tocar atribución.
+   Solo móvil: en escritorio el hero ya muestra el botón. */
+.sticky-apply { display: none; }
+@media (max-width: 767px) {
+  .sticky-apply {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 0.75rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .sticky-apply-pay {
+    font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem;
+    color: var(--pay-conf-fg); min-width: 0;
+  }
+  .sticky-apply-btn { flex: 0 0 auto; min-height: 44px; }
+  body:has(.sticky-apply) { padding-bottom: 76px; }
+}
