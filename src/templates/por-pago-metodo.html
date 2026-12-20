@@ -1,0 +1,38 @@
+<!-- src/templates/por-pago-metodo.html — Landing por método de cobro
+     (loop 20 dic 2026): solo plataformas con pay_method registrado y
+     conteo de vacantes con referido verificado; se genera solo con
+     >=2 plataformas para no indexar páginas flacas. -->
+<style>
+.pago-rows{list-style:none;margin:0;padding:0}
+.pago-rows li{border-top:1px solid var(--border)}
+.pago-row{display:block;padding:12px 2px;text-decoration:none;color:inherit}
+.pago-row b{font-size:16px}
+.pago-row span{display:block;font-size:14px;opacity:.78;margin-top:2px}
+.pago-row .pago-cta{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;opacity:1;color:var(--copper)}
+.pago-cta-main{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+.pago-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+</style>
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <a href="/por-pago/">Cómo te pagan</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ method }}</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ reference_label }} · {{ platform_count }} plataformas registran {{ method }} · {{ referral_total }} vacantes abiertas con referido verificado entre ellas</p>
+    <h1 class="page-title">Plataformas que pagan por {{ method }}</h1>
+    <p class="page-subtitle">Solo cuando la plataforma publica ese método en su registro. Que aparezca aquí no garantiza que {{ method }} esté disponible en tu país, ni las comisiones o el tipo de cambio al cobrar: confirma método y costos en la plataforma antes de postularte; los impuestos aplican según tu régimen fiscal (consulta al SAT o a un contador).</p>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<section class="section" aria-label="Plataformas que pagan por {{ method }}">
+  <div class="container">
+    <ul class="pago-rows">{{{ rows_html }}}</ul>
+    <p><a class="btn btn--primary pago-cta-main" href="/empleos/?utm_source=por-pago-metodo&amp;utm_medium=cta">Ver vacantes con referido</a></p>
+    <p><a class="pago-back" href="/por-pago/">‹ Todos los métodos de cobro</a></p>
+    <details>
+      <summary>Cómo leer esta página</summary>
+      <p>Los datos salen del registro de cada plataforma en TrabajaIA. Una plataforma con varios métodos aparece también en la página de cada método; el conteo de vacantes es el mismo y no se suma entre métodos. El conteo incluye solo vacantes abiertas con enlace de referido verificado, así que una plataforma puede tener vacantes sin referido que aquí no se cuentan. TrabajaIA no procesa pagos ni garantiza cobros: el pago lo hace cada plataforma según su contrato contigo. Si te registras con un enlace de referido, TrabajaIA puede recibir una comisión sin costo extra para ti; eso no altera los métodos de cobro ni el orden de esta página.</p>
+    </details>
+  </div>
+</section>

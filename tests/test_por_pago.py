@@ -43,7 +43,7 @@ def test_grupos_por_metodo_y_no_publicado():
 def test_html_honesto_sin_rellenar():
     groups, unpublished = B.por_pago_groups(PLATS, [_role("a", "mercor")], BY_ID)
     chips, sections = B.por_pago_html(groups, unpublished)
-    assert 'href="#pago-stripe"' in chips
+    assert 'href="/por-pago/stripe/"' in chips  # >=2 con referido: landing
     assert "Método no publicado" in sections
     assert "Frecuencia: No publicada" in sections  # AnyoneAI
     assert "Día de pago: Viernes" in sections
@@ -69,3 +69,17 @@ def test_chip_solo_frecuencia_texto_plano():
     chip = B.pay_chip_html({"id": "t", "name": "Turing",
                             "pay_frequency": "Mensual"})
     assert "Pago mensual" in chip and "<a " not in chip
+
+
+def test_landing_metodo_filas_y_chip():
+    roles = [_role("a", "mercor"), _role("b", "alignerr")]
+    groups, _ = B.por_pago_groups(PLATS, roles, BY_ID)
+    stripe = next(g for g in groups if g["method"] == "Stripe")
+    rows = B.por_pago_metodo_rows_html(stripe)
+    assert "utm_source=por-pago-metodo" in rows
+    assert "Mercor" in rows and "Alignerr" in rows
+    chips, _sections = B.por_pago_html(groups, [])
+    # Stripe (2 plataformas con referido) enlaza a su landing;
+    # Airtm (1 plataforma) queda como ancla, sin página flaca.
+    assert 'href="/por-pago/stripe/"' in chips
+    assert 'href="#pago-airtm"' in chips

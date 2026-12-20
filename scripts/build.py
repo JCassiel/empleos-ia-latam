@@ -2349,7 +2349,7 @@ def por_pago_groups(platforms: list, open_roles: list,
     return groups, unpublished
 
 
-def _pago_row_html(row: dict) -> str:
+def _pago_row_html(row: dict, source: str = "por-pago") -> str:
     freq = row["frequency"] or "No publicada"
     day = f' · Día de pago: {html.escape(row["day"])}' if row["day"] else ""
     n = row["referral_count"]
@@ -2361,7 +2361,7 @@ def _pago_row_html(row: dict) -> str:
         cta = "Sin vacantes con referido hoy"
     return (
         f'<li><a class="pago-row" href="/plataformas/{html.escape(row["id"])}'
-        f'/?utm_source=por-pago&amp;utm_medium=plataforma">'
+        f'/?utm_source={source}&amp;utm_medium=plataforma">'
         f'<b>{html.escape(row["name"])}</b>'
         f'<span>{html.escape(row["method"] or "Método no publicado")}'
         f' · Frecuencia: {html.escape(freq)}{day}</span>'
@@ -2371,7 +2371,9 @@ def _pago_row_html(row: dict) -> str:
 
 def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
     chips = "".join(
-        f'<li><a href="#pago-{g["method"].lower()}">{g["method"]}</a></li>'
+        (f'<li><a href="/por-pago/{g["method"].lower()}/">{g["method"]} ›</a></li>'
+         if len(g["rows"]) >= 2 and any(r["referral_count"] for r in g["rows"]) else
+         f'<li><a href="#pago-{g["method"].lower()}">{g["method"]}</a></li>')
         for g in groups
     )
     if unpublished:
@@ -2398,6 +2400,13 @@ def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
             f'<ul class="pago-rows">{rows}</ul></div>'
         )
     return chips_html, sections
+
+def por_pago_metodo_rows_html(group: dict) -> str:
+    """Filas de la landing /por-pago/<metodo>/ (loop 20 dic 2026):
+    mismas filas honestas que /por-pago/, UTM propio de la landing."""
+    return "".join(_pago_row_html(r, source="por-pago-metodo")
+                   for r in group["rows"])
+
 
 def pay_chip_html(platform: dict, lang: str = "es") -> str:
     """Chips de pago en tarjeta de /plataformas/ (loop 20 dic 2026,
@@ -7700,6 +7709,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
+    por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -9279,6 +9289,56 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/por-pago/")
+    # Landings por método solo con >=2 plataformas (no indexar flacas:
+    # Airtm/ACH/Dots con 1 quedan en el grupo de /por-pago/).
+    for pago_group in pago_groups:
+        # Umbral Astra 6.3 Light: >=2 plataformas y >=1 vacante con
+        # referido verificado, o la landing no convierte ni compara.
+        if len(pago_group["rows"]) < 2 or not any(
+                r["referral_count"] for r in pago_group["rows"]):
+            continue
+        pago_method = pago_group["method"]
+        pago_slug = pago_method.lower()
+        pago_path = f"/por-pago/{pago_slug}/"
+        pago_ref_total = sum(r["referral_count"] for r in pago_group["rows"])
+        pago_metodo_content = render_template(
+            por_pago_metodo_tpl,
+            {
+                "method": pago_method,
+                "platform_count": str(len(pago_group["rows"])),
+                "referral_total": str(pago_ref_total),
+                "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+                "rows_html": por_pago_metodo_rows_html(pago_group),
+                "share_url": whatsapp_share_url(
+                    f"Plataformas de entrenamiento de IA que pagan por {pago_method}",
+                    pago_path, site["domain"]),
+                "share_telegram_url": telegram_share_url(
+                    f"Plataformas de entrenamiento de IA que pagan por {pago_method}",
+                    pago_path, site["domain"]),
+                "share_linkedin_url": linkedin_share_url(
+                    f"Plataformas de entrenamiento de IA que pagan por {pago_method}",
+                    pago_path, site["domain"]),
+            },
+        )
+        pages[f"por-pago/{pago_slug}/index.html"] = render_page(
+            page_title=f"Plataformas que pagan por {pago_method} — {site['site_name']}",
+            meta_description=(
+                f"Qué plataformas de entrenamiento de IA registran pago "
+                f"por {pago_method}, con frecuencia y vacantes con "
+                f"referido verificado. Confirma disponibilidad en tu país."
+            ),
+            canonical_path=pago_path,
+            content_html=pago_metodo_content,
+            active_nav="empleos",
+            # Gemini Helio Alto: indexar solo con >=5 plataformas
+            # (PayPal hoy); con 2-4 la landing existe para convertir
+            # pero noindex,follow y fuera del sitemap (anti thin/doorway).
+            extra_head_html=(
+                "" if len(pago_group["rows"]) >= 5 else
+                '<meta name="robots" content="noindex, follow">'),
+        )
+        if len(pago_group["rows"]) >= 5:
+            sitemap_paths.append(pago_path)
 
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
