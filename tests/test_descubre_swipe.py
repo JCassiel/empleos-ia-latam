@@ -66,3 +66,27 @@ def test_descubre_tactiles_44_y_svg_sin_tofu():
         assert glyph not in tpl
     assert tpl.count('aria-hidden="true"><path') >= 2
     assert "@media (max-width:480px)" in tpl and "height:min(500px,60vh)" in tpl
+
+def test_contraste_aplicar_aa_y_borde_deshacer():
+    # Degradado claro: texto blanco AA (>=4.5:1) en cada parada;
+    # antes #d35e38=3.87 y #c88a2b=2.95 (auditoría 390 ronda 14:12).
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+    def ratio(a, b):
+        l1, l2 = lum(a), lum(b)
+        return (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+    for stop in ("#b53d20", "#b84a26", "#9a5a14"):
+        assert ratio("#ffffff", stop) >= 4.5, stop
+    # degradado oscuro con texto #0e1216 también AA
+    for stop in ("#f07b5b", "#e8b85c"):
+        assert ratio("#0e1216", stop) >= 4.5, stop
+    css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    assert "#b84a26 55%, #9a5a14" in css and "#B84A26 55%,#9A5A14" in home
+    assert "#c88a2b 100%" not in css
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    # borde Deshacer identificable (>=3:1 no textual): --muted en claro/oscuro
+    assert ".match-btn.undo{width:48px;height:48px;color:var(--muted);border-color:var(--muted)}" in tpl
+    assert ratio("#59626e", "#ffffff") >= 3 and ratio("#939ca6", "#151b21") >= 3
