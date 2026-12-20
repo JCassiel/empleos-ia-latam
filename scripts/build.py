@@ -2264,6 +2264,50 @@ def top_decile_roles(open_roles: list, platform_by_id: dict) -> list:
     return [r for _mid, r in scored]
 
 
+def hero_top_role_html(open_roles: list, platform_by_id: dict) -> str:
+    """Mini-tarjeta real del hero (loop 20 dic 2026, idea AntiGravity
+    ronda 12:57): sustituye la tarjeta decorativa con paga inventada
+    por la vacante abierta mejor pagada (punto medio del rango
+    publicado, solo referido verificado), enlazada a su ficha interna
+    con UTM, nunca directo al referido. Sin candidata, cadena vacía
+    y el hero queda solo con el botón Haz match."""
+    verified = [r.get("last_verified") for r in open_roles
+                if is_valid_date(r.get("last_verified"))]
+    cutoff = None
+    if verified:
+        cutoff = (date.fromisoformat(max(verified)) - timedelta(days=14)).isoformat()
+    best = None
+    for r in open_roles:
+        if cutoff and (r.get("last_verified") or "") < cutoff:
+            continue
+        if not has_referral(r, platform_by_id.get(r["platform_id"])):
+            continue
+        rng = parse_pay_range(r.get("pay"))
+        if not rng or rng[0] is None or rng[1] is None:
+            continue
+        mid = (rng[0] + rng[1]) / 2
+        if best is None or (mid, ) > (best[0], ) or (
+                mid == best[0] and r["title"] < best[1]["title"]):
+            best = (mid, r)
+    if best is None:
+        return ""
+    r = best[1]
+    platform = platform_by_id.get(r["platform_id"], {})
+    title = r["title"].strip()
+    if len(title) > 44:
+        title = title[:43].rstrip() + "…"
+    return (
+        f'<a class="mini-card" href="/empleos/{html.escape(r["id"], quote=True)}/'
+        f'?utm_source=home&amp;utm_medium=hero-top" '
+        f'aria-label="Vacante con mayor tarifa publicada: {html.escape(r["title"], quote=True)}'
+        f' en {html.escape(platform.get("name", ""), quote=True)}, '
+        f'{html.escape(r.get("pay") or "", quote=True)}">'
+        f'<i>MAYOR TARIFA PUBLICADA →</i>'
+        f'<b>{html.escape(title)} · {html.escape(platform.get("name", ""))}</b>'
+        f'<span>{html.escape(r.get("pay") or "")}</span></a>'
+    )
+
+
 def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
     """Pulso semanal IA LATAM (loop 20 dic 2026, Astra 6.3): resumen
     citable del tablero — solo roles abiertos CON referido verificado.
@@ -8783,6 +8827,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "latam_roles_count": str(latam_roles_count),
             "paid_roles_count": str(paid_roles_count),
             "referral_roles_count": str(sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"])))),
+            "hero_top_role_html": hero_top_role_html(open_roles, platform_by_id),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
             "reviewed_label": (
