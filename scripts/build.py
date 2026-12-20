@@ -4025,6 +4025,52 @@ def country_roles_html(role: dict, open_roles: list, platform_by_id: dict,
     )
 
 
+def glossary_learn_html(role: dict, glossary: list, roles_by_id: dict,
+                        platform_by_id: dict, lang: str = "es") -> str:
+    """Bloque «Aprende antes de postular» en ficha (loop 20 dic 2026,
+    Astra 6.3): términos del glosario con relación DECLARADA con esta
+    vacante (related_roles en data/glossary.json), nunca «presentes en
+    la descripción» sin evidencia. Solo vacantes con referido verificado;
+    enlaza a la micro-página del término si tiene >=2 vacantes con
+    referido, si no al ancla del glosario. Filas cta-more existentes
+    (64px, variables de tema), sin caja nueva."""
+    if not has_referral(role, platform_by_id.get(role["platform_id"])):
+        return ""
+    terms = [t for t in glossary if role["id"] in (t.get("related_roles") or [])][:4]
+    if not terms:
+        return ""
+    rows = ""
+    for t in terms:
+        n = len(glossary_term_roles(t, roles_by_id, platform_by_id))
+        if lang == "en":
+            name = t.get("term_en") or t["term"]
+            sub = t["term"] if name != t["term"] else "Glossary term"
+            href = f"/en/glossary/#{t['id']}"
+        else:
+            name = t["term"]
+            sub = t.get("term_es") or "Término del glosario"
+            href = (f"/glosario/{t['id']}/" if n >= 2 else f"/glosario/#{t['id']}")
+        href += ("?utm_source=ficha&utm_medium=aprende-antes"
+                 f"&utm_campaign={t['id']}" if "?" not in href and "#" not in href else "")
+        rows += (
+            '<li><a class="cta-more-row" '
+            f'href="{html.escape(href, quote=True)}">'
+            f'<span class="cta-more-main"><strong>{html.escape(name)}</strong>'
+            f'<span>{html.escape(sub)}</span></span>'
+            '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
+        )
+    heading = "Learn before you apply" if lang == "en" else "Aprende antes de postular"
+    note = ("General terms related by topic in our data; they do not imply the official posting mentions or requires them."
+            if lang == "en" else
+            "Términos generales relacionados por tema en nuestros datos; no implican que aparezcan ni se exijan en la descripción oficial.")
+    return (
+        '<section class="cta-more" aria-labelledby="titulo-aprende">'
+        f'<h2 id="titulo-aprende">{heading}</h2>'
+        f'<p class="cta-more-note">{note}</p>'
+        f'<ul class="cta-more-list">{rows}</ul></section>'
+    )
+
+
 def platform_faq_items(platform: dict[str, Any], role_count: int, lang: str = "es") -> list[tuple[str, str]]:
     """Preguntas y respuestas de la sección de confianza de una plataforma.
 
@@ -6112,6 +6158,7 @@ def render_role_detail(
     apply_steps_html_text: str = "",
     lang: str = "es",
     country_roles_html_text: str = "",
+    learn_html_text: str = "",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -6314,6 +6361,7 @@ def render_role_detail(
                 else (NO_REFERRAL_NOTE_EN if lang == "en" else NO_REFERRAL_NOTE)
             ),
             "country_roles_html": country_roles_html_text,
+            "learn_html": learn_html_text,
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
             "jsonld_html": jsonld_html,
@@ -7713,6 +7761,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             test_prep_html, apply_steps_html(platform),
             country_roles_html_text=country_roles_html(
                 role, open_roles, platform_by_id),
+            learn_html_text=glossary_learn_html(
+                role, glossary, {r["id"]: r for r in open_roles}, platform_by_id),
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -10286,6 +10336,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             test_prep_html, apply_steps_html(platform, "en"), "en",
             country_roles_html_text=country_roles_html(
                 role, en_roles, platform_by_id, "en"),
+            learn_html_text=glossary_learn_html(
+                role, glossary, {r["id"]: r for r in open_roles}, platform_by_id, "en"),
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",

@@ -215,3 +215,20 @@ def test_glosario_micro_paginas_solo_con_referido(tmp_path):
     # Sin referido declarado: anotación y QA rater no generan página.
     assert not (tmp_path / "glosario" / "anotacion" / "index.html").exists()
     assert not (tmp_path / "glosario" / "qa-rater" / "index.html").exists()
+
+
+def test_aprende_antes_de_postular_solo_declarado_y_referido():
+    glossary = load("glossary.json")
+    roles = {r["id"]: r for r in load("roles.json") if r.get("status") == "open"}
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    con_termino = [r for r in roles.values()
+                   if any(r["id"] in (t.get("related_roles") or []) for t in glossary)
+                   and B.has_referral(r, platforms.get(r["platform_id"]))]
+    assert con_termino
+    html_out = B.glossary_learn_html(con_termino[0], glossary, roles, platforms)
+    assert "Aprende antes de postular" in html_out
+    assert "no implican que aparezcan ni se exijan" in html_out
+    assert "/glosario/" in html_out
+    sin_termino = [r for r in roles.values()
+                   if not any(r["id"] in (t.get("related_roles") or []) for t in glossary)]
+    assert B.glossary_learn_html(sin_termino[0], glossary, roles, platforms) == ""

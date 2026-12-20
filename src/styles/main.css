@@ -2652,3 +2652,4 @@ html.reduced-motion *::after {
 .cta-more-main span { font-size: 0.82rem; color: var(--ink-soft); }
 .cta-more-pay { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
 .cta-more-chevron { color: var(--ink-soft); font-size: 1.2rem; }
+.cta-more-note { margin: -0.35rem 0 0.5rem; font-size: 0.85rem; color: var(--ink-soft); }
