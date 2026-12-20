@@ -2149,6 +2149,26 @@ def has_referral(role: dict[str, Any], platform: dict[str, Any] | None = None) -
     return bool(platform and _is_referral_url(platform.get("referral_url")))
 
 
+def top_decile_threshold(open_roles: list, platform_by_id: dict):
+    """Umbral Top 10% honesto (loop 20 dic 2026, adaptación de
+    aitrainers.jobs; Gemini Helio Alto: punto medio, no techo, para
+    no inflar la promesa): percentil 90 (rango más cercano) del
+    punto medio del rango publicado, solo roles abiertos con
+    referido verificado y rango completo. Muestra explícita y
+    mínimo 10: sin muestra suficiente, None y la página no afirma
+    ningún umbral."""
+    tops = sorted(
+        (rng[0] + rng[1]) / 2 for r in open_roles
+        if has_referral(r, platform_by_id.get(r["platform_id"]))
+        for rng in [parse_pay_range(r.get("pay"))]
+        if rng and rng[0] is not None and rng[1] is not None
+    )
+    if len(tops) < 10:
+        return None, len(tops)
+    import math
+    return tops[math.ceil(0.9 * len(tops)) - 1], len(tops)
+
+
 def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
     """Pulso semanal IA LATAM (loop 20 dic 2026, Astra 6.3): resumen
     citable del tablero — solo roles abiertos CON referido verificado.
@@ -8416,22 +8436,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             'Revisa <a href="/empleos/">todos los roles abiertos</a>.</p>'
             "</div>"
         )
+    decile_threshold, decile_n = top_decile_threshold(
+        open_roles, platform_by_id)
+    decile_line = (
+        f'<p class="section-meta"><strong>Top 10% desde '
+        f'US${decile_threshold:.0f}/h</strong> · percentil 90 del punto medio '
+        f'publicado ({decile_n} roles con paga y referido).</p>'
+        if decile_threshold is not None else ""
+    )
+    share_title = (
+        f"Top 10% mejor pagado en IA desde México: desde "
+        f"US${decile_threshold:.0f}/h"
+        if decile_threshold is not None
+        else "Los roles de IA mejor pagados desde México"
+    )
     mejor_pagadas_content = render_template(
         mejor_pagadas_tpl,
         {
             "top_count": str(len(top_roles)),
+            "top_decile_line": decile_line,
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "top_roles_html": top_roles_html,
             "share_url": whatsapp_share_url(
-                "Los roles de IA mejor pagados desde México",
+                share_title,
                 "/mejor-pagadas/", site["domain"],
             ),
             "share_telegram_url": telegram_share_url(
-                "Los roles de IA mejor pagados desde México",
+                share_title,
                 "/mejor-pagadas/", site["domain"],
             ),
             "share_linkedin_url": linkedin_share_url(
-                "Los roles de IA mejor pagados desde México",
+                share_title,
                 "/mejor-pagadas/", site["domain"],
             ),
         },
