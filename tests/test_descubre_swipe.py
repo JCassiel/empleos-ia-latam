@@ -65,7 +65,7 @@ def test_descubre_tactiles_44_y_svg_sin_tofu():
     for glyph in (">✕</button>", ">↩</button>", ">♥</button>"):
         assert glyph not in tpl
     assert tpl.count('aria-hidden="true"><path') >= 2
-    assert "@media (max-width:480px)" in tpl and "height:min(500px,60vh)" in tpl
+    assert "@media (max-width:480px)" in tpl and "height:min(470px,56vh)" in tpl
 
 def test_contraste_aplicar_aa_y_borde_deshacer():
     # Degradado claro: texto blanco AA (>=4.5:1) en cada parada;
@@ -90,3 +90,16 @@ def test_contraste_aplicar_aa_y_borde_deshacer():
     # borde Deshacer identificable (>=3:1 no textual): --muted en claro/oscuro
     assert ".match-btn.undo{width:48px;height:48px;color:var(--muted);border-color:var(--muted)}" in tpl
     assert ratio("#59626e", "#ffffff") >= 3 and ratio("#939ca6", "#151b21") >= 3
+
+
+def test_submazos_filtrables_descubre():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for needle in ('data-deck="espanol"', 'data-deck="sin-experiencia"',
+                   'data-deck="mejor-pagadas"', "aria-pressed", "loadDeck",
+                   "get('mazo')", "window.history.replaceState",
+                   "c.spanish", "c.noExp", "(c.payMax||0)>=100",
+                   ".deck-chip{flex:none;min-height:44px", "btn-all-deck", "Tope US$100+/h"):
+        assert needle in tpl, needle
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert '"spanish": "español" in' in build
+    assert '"noExp": bool(r.get("sin_experiencia"))' in build

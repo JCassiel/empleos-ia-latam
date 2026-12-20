@@ -9479,6 +9479,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "payMxn": f"${pay_top * mxn_rate:,.0f}" if pay_top and mxn_rate else "",
             "difficulty": DIFFICULTY_LABELS.get(r["difficulty"], r["difficulty"]),
             "type": r["type"], "location": r.get("location") or "Remoto",
+            # Submazos /descubre/ (20 dic): solo campos declarados.
+            "spanish": "español" in (r["type"] or "").lower(),
+            "noExp": bool(r.get("sin_experiencia")),
             "summary": r["summary"],
             "legitimacy": (legit.get("veredicto") or {}).get("etiqueta", ""),
             # Etiqueta honesta swipe (Gemini+Astra 20 dic): el mazo solo

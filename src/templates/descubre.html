@@ -9,6 +9,13 @@
 .match-progress{height:6px;background:var(--subtle);border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .match-progress i{display:block;height:100%;width:0;background:var(--grad-copper);border-radius:99px;transition:width .35s ease}
 .match-count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.deck-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:6px -2px 0;scrollbar-width:none}
+.deck-chips::-webkit-scrollbar{display:none}
+.deck-chip{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer}
+.deck-chip b{color:var(--muted);font-weight:600}
+.deck-chip[aria-pressed="true"]{background:var(--grad-copper);color:var(--copper-fg);border-color:transparent}
+.deck-chip[aria-pressed="true"] b{color:inherit;opacity:.85}
+.deck-chip:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 .deck{position:relative;height:min(560px,72vh);min-height:440px}
 .swipe-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;overflow:hidden}
 .swipe-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--grad-copper)}
@@ -57,11 +64,12 @@
 @media (max-width:480px){
 .match-wrap{padding:6px 14px 40px}
 .match-head h1{font-size:27px;margin:4px 0}
-.match-head p{font-size:14px;line-height:1.35}
+.match-head p{display:none}
+.deck-chips{margin-top:2px}
 .match-top .eyebrow{font-size:11px;letter-spacing:.04em}
 .match-progress{margin:8px 0 2px}
 .match-count{margin-bottom:8px}
-.deck{height:min(500px,60vh);min-height:430px}
+.deck{height:min(470px,56vh);min-height:400px}
 .swipe-card{padding:20px;gap:9px}
 .swipe-card h2{font-size:25px}
 .swipe-card .pay{font-size:34px}
@@ -79,6 +87,12 @@
     <div class="match-top"><p class="eyebrow">HAZ MATCH · REFERIDO VERIFICADO</p><a class="mesa-pill" id="mesa-pill" href="/#mesa" aria-label="Abrir Mi Mesa: 0 vacantes guardadas">★ Mi Mesa <b id="mesa-pill-count" aria-live="polite">0</b></a></div>
     <h1 id="match-title">Desliza. Guarda. <span class="hero-grad">Aplica.</span></h1>
     <p>Derecha si te interesa (se guarda en Mi Mesa), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
+  </div>
+  <div class="deck-chips" role="group" aria-label="Elige tu mazo">
+    <button type="button" class="deck-chip" data-deck="todas" aria-pressed="true">Todas <b data-count></b></button>
+    <button type="button" class="deck-chip" data-deck="espanol" aria-pressed="false">En español <b data-count></b></button>
+    <button type="button" class="deck-chip" data-deck="sin-experiencia" aria-pressed="false">Sin experiencia <b data-count></b></button>
+    <button type="button" class="deck-chip" data-deck="mejor-pagadas" aria-pressed="false">Tope US$100+/h <b data-count></b></button>
   </div>
   <div class="match-progress" aria-hidden="true"><i id="match-bar"></i></div>
   <p class="match-count" id="match-count" aria-live="polite"></p>
@@ -105,7 +119,21 @@ var preSaved={};Object.keys(mesa).forEach(function(k){preSaved[k]=mesa[k]});
 var activeIds={};CARDS.forEach(function(c){activeIds[c.id]=1});
 function mesaCount(){return Object.keys(mesa).filter(function(k){return activeIds[k]}).length}
 function updateMesaPill(){var n=mesaCount(),el=document.getElementById('mesa-pill-count'),pill=document.getElementById('mesa-pill');if(el)el.textContent=n;if(pill)pill.setAttribute('aria-label','Abrir Mi Mesa: '+n+' vacantes guardadas')}
-var queue=CARDS.slice(),history=[],liked=[],seen=0,total=CARDS.length;
+var DECKS={'todas':function(c){return true},'espanol':function(c){return c.spanish},'sin-experiencia':function(c){return c.noExp},'mejor-pagadas':function(c){return (c.payMax||0)>=100}};
+var deckName='todas';try{var q=new URLSearchParams(location.search).get('mazo');if(q&&DECKS[q])deckName=q}catch(e){}
+var queue=[],history=[],liked=[],seen=0,total=0;
+function loadDeck(name){
+  deckName=name;var seenIds={};history.forEach(function(h){seenIds[h.card.id]=1});
+  queue=CARDS.filter(function(c){return DECKS[name](c)&&!seenIds[c.id]});
+  seen=0;total=queue.length;endBox.innerHTML='';
+  document.querySelector('.match-actions').style.display='';
+  document.querySelectorAll('.deck-chip').forEach(function(b){
+    var on=b.getAttribute('data-deck')===name;b.setAttribute('aria-pressed',on?'true':'false');
+    var n=CARDS.filter(DECKS[b.getAttribute('data-deck')]).length;
+    b.querySelector('[data-count]').textContent='· '+n;});
+  try{var u=new URL(location.href);if(name==='todas')u.searchParams.delete('mazo');else u.searchParams.set('mazo',name);window.history.replaceState(null,'',u)}catch(e){}
+  hideShare();render();
+}
 var taste={type:{},platform:{},minPay:0};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function score(c){var s=0;if(taste.type[c.type])s+=taste.type[c.type]*2;if(taste.platform[c.platform])s+=taste.platform[c.platform];if(c.payMax&&taste.minPay&&c.payMax>=taste.minPay)s+=1;return s}
@@ -147,7 +175,9 @@ function showEnd(){
                    :'<p>Pasaste todo el mazo. Vuelve mañana: el pipeline revisa vacantes a diario.</p>'))
     +(mesaCount()?'<a class="mesa-cta" href="/#mesa">Ver Mi Mesa ('+mesaCount()+') y aplicar →</a><p class="match-note">Guardar no confirma elegibilidad ni tareas; revisa requisitos en cada sitio.</p>':'')
     +'<p><a href="/novedades/">Alertas por correo de vacantes parecidas</a> · <a href="/empleos/">Ver todas las vacantes</a></p>'
+    +(deckName!=='todas'?'<button type="button" class="btn" id="btn-all-deck">Ver todas las vacantes</button> ':'')
     +'<button type="button" class="btn" id="btn-share">Compartir Haz match</button></div>';
+  var ba=document.getElementById('btn-all-deck');if(ba)ba.addEventListener('click',function(){loadDeck('todas')});
   var b=document.getElementById('btn-share');
   if(b)b.addEventListener('click',function(){
     var data={title:'Haz match con vacantes de IA — TrabajaIA',text:'Desliza vacantes remotas de entrenamiento de IA con paga clara y referido verificado.',url:'https://trabajaia.com/descubre/?utm_source=share&utm_medium=swipe'};
@@ -210,6 +240,7 @@ document.getElementById('btn-undo').addEventListener('click',function(){
   if(h.like){if(liked.length)showShare(liked[liked.length-1]);else hideShare()}
 });
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
-updateMesaPill();render();
+document.querySelectorAll('.deck-chip').forEach(function(b){b.addEventListener('click',function(){loadDeck(b.getAttribute('data-deck'))})});
+updateMesaPill();loadDeck(deckName);
 })();
 </script>
