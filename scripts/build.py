@@ -7231,6 +7231,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "paid_roles_count": str(paid_roles_count),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
+            "reviewed_label": (
+                format_date_es(max(r.get("last_verified") or r["first_seen"]
+                                   for r in open_roles))
+                if open_roles else "sin datos"
+            ),
             "faq_pay": faq_pay,
             "faq_answer_pay": FAQ_ITEMS[1][1].format(faq_pay=faq_pay),
             "monetization_note": MONETIZATION_NOTE,
