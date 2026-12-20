@@ -6628,20 +6628,15 @@ def poder_adquisitivo_context(
     }
 
 
-def req_similar_html(role: dict[str, Any], open_roles: list,
-                     platform_by_id: dict, lang: str = "es") -> str:
-    """«Vacantes con requisitos similares» al completar la checklist
-    (loop 20 dic 2026 ronda 09:12, Gemini Helio Alto + Astra 6.3 Light
-    + AntiGravity 390 en vivo): hasta 2 de OTRA plataforma, mismo tipo
-    declarado y misma geografía registrada (ambas elegibles desde
-    México o mismo país único), solo con referido verificado.
-    Deduplicadas contra los bloques ya visibles de la ficha (país
-    top-3 y otras-plataformas top-3) para no apilar un cuarto listado
-    repetido. Oculto hasta completar la checklist (JS); sin JS no se
-    muestra y los bloques visibles siguen ahí. Nunca «calificas»: la
-    similitud no confirma requisitos, la plataforma decide."""
+def similar_candidates(role: dict[str, Any], open_roles: list,
+                       platform_by_id: dict) -> list:
+    """Candidatas similares ordenadas (otra plataforma, mismo tipo y
+    geografía registrada, referido verificado, deduplicadas contra los
+    bloques visibles país/otras-plataformas). La primera es el plan B
+    de segunda postulación; las siguientes alimentan el bloque de
+    requisitos similares, sin repetir ninguna entre ambos."""
     if not role.get("type") or not open_roles:
-        return ""
+        return []
     def geo_ok(r):
         if role.get("mexico_eligible") and r.get("mexico_eligible"):
             return True
@@ -6655,9 +6650,7 @@ def req_similar_html(role: dict[str, Any], open_roles: list,
             and geo_ok(r)
             and has_referral(r, platform_by_id.get(r["platform_id"]))]
     if not pool:
-        return ""
-    # IDs ya visibles: bloque país top-3 + otras plataformas top-3
-    # (misma ordenación que country_roles_html/cross_platform_roles_html).
+        return []
     country = next(((c, n) for c, n, _s in COUNTRIES
                     if role_in_country(role, c, n, platform_by_id)), None)
     shown_ids = set()
@@ -6683,7 +6676,25 @@ def req_similar_html(role: dict[str, Any], open_roles: list,
     cands.sort(key=lambda r: (-abs(diff_order.get(r.get("difficulty"), 1) - base),
                               parse_pay_top(r.get("pay")) or 0.0,
                               r.get("last_verified", "")), reverse=True)
-    cands = cands[:2]
+    return cands
+
+
+def req_similar_html(role: dict[str, Any], open_roles: list,
+                     platform_by_id: dict, lang: str = "es") -> str:
+    """«Vacantes con requisitos similares» al completar la checklist
+    (loop 20 dic 2026 ronda 09:12, Gemini Helio Alto + Astra 6.3 Light
+    + AntiGravity 390 en vivo): hasta 2 de OTRA plataforma, mismo tipo
+    declarado y misma geografía registrada (ambas elegibles desde
+    México o mismo país único), solo con referido verificado.
+    Deduplicadas contra los bloques ya visibles de la ficha (país
+    top-3 y otras-plataformas top-3) para no apilar un cuarto listado
+    repetido. Oculto hasta completar la checklist (JS); sin JS no se
+    muestra y los bloques visibles siguen ahí. Nunca «calificas»: la
+    similitud no confirma requisitos, la plataforma decide."""
+    # Las 3 primeras candidatas son el plan B de segunda postulación
+    # (rotación si ya se postuló a alguna); este bloque usa las
+    # siguientes para no repetir ninguna vacante en la misma ficha.
+    cands = similar_candidates(role, open_roles, platform_by_id)[3:5]
     if not cands:
         return ""
     en = lang == "en"
@@ -6709,6 +6720,42 @@ def req_similar_html(role: dict[str, Any], open_roles: list,
         for r in cands)
     return (f'<div class="req-similar" data-req-similar hidden>'
             f'<h4>{heading}</h4><ul>{rows}</ul>'
+            f'<p class="req-similar-note">{note}</p></div>')
+
+
+def segunda_postulacion_html(role: dict[str, Any], open_roles: list,
+                             platform_by_id: dict, lang: str = "es") -> str:
+    """«Pase de segunda postulación» (loop 20 dic 2026 ronda 09:27,
+    Gemini Helio Alto + Astra 6.3 Light): al marcar «Me postulé» se
+    ofrece UNA vacante similar de otra plataforma como plan B, justo
+    bajo las acciones del hero, sin mover el CTA. Se renderizan hasta
+    3 candidatas ocultas y el JS muestra la primera a la que aún no se
+    haya postulado (rotación Gemini); al desmarcar se oculta. Enlace a
+    la ficha interna (ahí vive el referido), nunca promete elegibilidad
+    ni tareas. Sin JS no se muestra: la marca vive en el navegador."""
+    cands = similar_candidates(role, open_roles or [], platform_by_id or {})[:3]
+    if not cands:
+        return ""
+    en = lang == "en"
+    heading = ("Line up a backup option on another platform" if en
+               else "Deja lista una opción en otra plataforma")
+    note = ("Similar role with a verified referral; that platform "
+            "confirms eligibility and task availability." if en else
+            "Rol parecido con referido verificado; esa plataforma "
+            "confirma elegibilidad y disponibilidad de tareas.")
+    prefix = "/en/jobs/" if en else "/empleos/"
+    no_pay = "pay not published" if en else "paga no publicada"
+    rows = "".join(
+        '<li data-planb-row="' + html.escape(r["id"], quote=True) + '" hidden>'
+        '<a class="req-similar-row" '
+        f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=segunda-postulacion">'
+        f'<span class="req-similar-main"><strong>{html.escape(r["title"])}</strong>'
+        f'<span>{html.escape(r["platform"])} · {html.escape(str(r.get("location") or ""))}</span></span>'
+        f'<span class="req-similar-pay">{html.escape(str(r.get("pay") or no_pay))}</span>'
+        '<span aria-hidden="true">›</span></a></li>'
+        for r in cands)
+    return (f'<div class="planb" aria-live="polite" data-planb="{html.escape(str(role.get("id", "")), quote=True)}" hidden>'
+            f'<h2 class="planb-title">{heading}</h2><ul>{rows}</ul>'
             f'<p class="req-similar-note">{note}</p></div>')
 
 
@@ -7072,6 +7119,7 @@ def render_role_detail(
             "direct_apply_html": direct_apply_html(role, platform, lang, referral_count, total_ai_count),
             "antes_postular_html": antes_de_postular_html(role, lang, eligibility_open_roles, platform_by_id),
             "eligibility_html": eligibility_html(role, lang, eligibility_open_roles, platform_by_id),
+            "segunda_postulacion_html": segunda_postulacion_html(role, eligibility_open_roles or [], platform_by_id or {}, lang),
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(

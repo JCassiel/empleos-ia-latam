@@ -69,7 +69,7 @@ def _similar_pool():
     pool = [base]
     # 3 del bloque país + 3 de otras plataformas (deduplicados) y 2
     # similares reales de otra plataforma, mismo tipo y geografía.
-    for i in range(8):
+    for i in range(12):
         pool.append(dict(ROLE, id=f"r{i}", title=f"Rol {i}",
                          platform=f"P{i}", platform_id=f"p{i}",
                          pay=f"${90 - i}/hora", referral_url="https://x/?via=y",
@@ -97,3 +97,31 @@ def test_similares_ocultas_hasta_completar_checklist():
 def test_similares_sin_pool_no_muestra_bloque():
     html = build.antes_de_postular_html(ROLE, open_roles=[ROLE], platform_by_id={})
     assert "data-req-similar" not in html
+
+
+def test_segunda_postulacion_plan_b_sin_duplicar_similares():
+    pool = _similar_pool()
+    plats = {r["platform_id"]: {"eligible_countries": ["MX"]} for r in pool}
+    planb = build.segunda_postulacion_html(ROLE, pool, plats)
+    assert "Deja lista una opción en otra plataforma" in planb
+    assert 'data-planb="x" hidden' in planb
+    assert planb.count("data-planb-row=") == 3
+    assert "utm_medium=segunda-postulacion" in planb
+    assert "confirma elegibilidad y disponibilidad de tareas" in planb
+    # Ninguna candidata del plan B se repite en requisitos similares.
+    similar = build.antes_de_postular_html(ROLE, open_roles=pool, platform_by_id=plats)
+    import re
+    planb_ids = re.findall(r'data-planb-row="([^"]+)"', planb)
+    for rid in planb_ids:
+        assert f"/empleos/{rid}/" not in similar
+    en = build.segunda_postulacion_html(ROLE, pool, plats, lang="en")
+    assert "Line up a backup option on another platform" in en
+    assert "/en/jobs/" in en
+    # Sin candidatas no hay bloque; JS rota a la primera no postulada.
+    assert build.segunda_postulacion_html(ROLE, [ROLE], {}) == ""
+    js = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
+    assert "data-planb-row" in js and "planb.hidden = !shown" in js
+    css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".planb[hidden] { display: none; }" in css
+    for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
+        assert "segunda_postulacion_html" in (ROOT / tpl).read_text(encoding="utf-8")

@@ -2821,3 +2821,11 @@ html.reduced-motion *::after {
   display: flex; align-items: center; min-height: 44px;
   font-size: 20px; font-weight: 700; cursor: pointer;
 }
+
+/* Pase de segunda postulación (loop 20 dic 09:27, Astra 6.3 Light):
+ * bajo las acciones del hero, sin tarjeta ni sombra; fila 56px. */
+.planb { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border); text-align: left; }
+.planb[hidden] { display: none; }
+.planb-title { margin: 0 0 0.3rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.planb ul { margin: 0; padding: 0; list-style: none; }
+.planb li[hidden] { display: none; }

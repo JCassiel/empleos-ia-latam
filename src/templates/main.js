@@ -1106,6 +1106,19 @@
         button.setAttribute("aria-pressed", String(on));
         button.textContent = on ? button.dataset.labelOn : button.dataset.labelOff;
       }
+      // Pase de segunda postulación: visible solo con la marca puesta,
+      // primera candidata a la que aún no se haya postulado.
+      const planb = document.querySelector("[data-planb]");
+      if (planb) {
+        const on = Object.hasOwn(tracked, planb.dataset.planb);
+        let shown = false;
+        planb.querySelectorAll("[data-planb-row]").forEach(row => {
+          const show = on && !shown && !Object.hasOwn(tracked, row.dataset.planbRow);
+          row.hidden = !show;
+          if (show) shown = true;
+        });
+        planb.hidden = !shown;
+      }
       if (!panel) return;
       const ids = Object.keys(tracked).sort((a, b) => tracked[b].localeCompare(tracked[a]));
       panel.hidden = ids.length === 0;
