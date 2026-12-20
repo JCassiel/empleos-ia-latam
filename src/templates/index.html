@@ -202,16 +202,16 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 }
 .hide-xs{display:none}
 .menu-panel{
-  display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(92vw,310px);
+  display:none;position:absolute;right:0;top:calc(100% + 6px);width:min(92vw,280px);
   background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
-  padding:14px;box-shadow:var(--shadow-lg);z-index:60;
+  padding:10px;box-shadow:var(--shadow-lg);z-index:60;
 }
 .menu-panel.open{display:block}
-.menu-panel-inner{display:flex;flex-direction:column;gap:4px}
+.menu-panel-inner{display:flex;flex-direction:column;gap:2px}
 .menu-panel-kicker{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--copper);margin-bottom:4px}
 .menu-panel a,.menu-panel button.menu-action{
-  display:flex;align-items:center;justify-content:space-between;padding:8px 10px;
-  border-radius:var(--r-sm);font-size:14px;font-weight:500;color:var(--text);text-align:left;width:100%;
+  display:flex;align-items:center;justify-content:space-between;padding:7px 10px;min-height:44px;
+  border-radius:var(--r-sm);font-size:15px;font-weight:500;color:var(--text);text-align:left;width:100%;
 }
 .menu-panel a:hover,.menu-panel button.menu-action:hover{background:var(--subtle);text-decoration:none}
 
@@ -670,14 +670,6 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </nav>
 
     <div class="header-actions">
-      <details class="locale-picker">
-        <summary class="lang-capsule lang-capsule--header" id="locale-summary" aria-label="Idioma y moneda">ES · USD</summary>
-        <div class="locale-menu" role="group" aria-label="Idioma y moneda">
-          <span class="locale-current" aria-current="true">Español</span>
-          <a href="/en/">English</a>
-          <button type="button" id="currency-btn" class="locale-action mono" aria-label="USD — Mostrar aproximado en MXN">Mostrar aprox. MXN</button>
-        </div>
-      </details>
       <button type="button" id="theme-btn" class="icon-btn" aria-label="Cambiar tema claro u oscuro" title="Tema claro/oscuro">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <g class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></g>
@@ -695,9 +687,14 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     <nav class="menu-panel" id="menu-panel" aria-label="Más secciones">
       <div class="menu-panel-inner">
         <span class="menu-panel-kicker" aria-hidden="true">EXPLORAR TRABAJAIA</span>
-        <a class="lang-capsule lang-capsule--menu" href="/en/" aria-label="Cambiar a English">ES · USD → EN</a>
-        <a href="/como-verificamos/">Cómo verificamos</a>
-        <a href="/empleos/">Todos los empleos</a>
+        <details class="locale-picker">
+          <summary class="lang-capsule lang-capsule--header" id="locale-summary" aria-label="Idioma y moneda">ES · USD</summary>
+          <div class="locale-menu" role="group" aria-label="Idioma y moneda">
+            <span class="locale-current" aria-current="true">Español</span>
+            <a href="/en/">English</a>
+            <button type="button" id="currency-btn" class="locale-action mono" aria-label="USD — Mostrar aproximado en MXN">Mostrar aprox. MXN</button>
+          </div>
+        </details>
         <a href="/plataformas/">Plataformas</a>
         <a href="/es-legitima/">¿Es legítima?</a>
         <a href="/indice-ia/">Cuánto pagan</a>
