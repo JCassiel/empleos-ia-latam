@@ -1,0 +1,47 @@
+<!-- src/templates/pulso.html — Pulso semanal IA LATAM (loop 20 dic 2026):
+     resumen citable generado en cada build desde roles abiertos con
+     referido verificado; cada fila enlaza al listado (embudo a ficha). -->
+<style>
+.pulso-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.pulso-stat b{display:block;font-size:26px;line-height:1.1}
+.pulso-stat span{font-size:13px;opacity:.75}
+.pulso-rows{list-style:none;margin:0 0 24px;padding:0}
+.pulso-rows li{border-top:1px solid var(--linea,#ddd)}
+.pulso-rows a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 2px;text-decoration:none;color:inherit}
+.pulso-rows .pulso-bar{flex:1;height:6px;border-radius:99px;background:var(--superficie-2,#eee);overflow:hidden}
+.pulso-rows .pulso-bar i{display:block;height:100%;background:var(--acento,#0a7)}
+.pulso-rows .pulso-n{font-weight:700;min-width:2ch;text-align:right}
+.pulso-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+</style>
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Pulso semanal</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ reference_label }} · Fuente: tablero de TrabajaIA</p>
+    <h1 class="page-title">Pulso semanal de empleos en IA</h1>
+    <p class="page-subtitle">Vacantes activas de entrenamiento de IA en Latinoamérica, revisadas cada semana. Solo roles abiertos con enlace de referido verificado; es nuestro tablero, no todo el mercado.</p>
+    <div class="pulso-stats">
+      <div class="pulso-stat"><b>{{ total_count }}</b><span>vacantes activas con referido</span></div>
+      <div class="pulso-stat"><b>{{ median_label }}</b><span>paga mediana publicada (muestra de {{ median_n }} roles con rango)</span></div>
+      <div class="pulso-stat"><b>{{ new_count }}</b><span>roles vistos por primera vez en 7 días</span></div>
+      <div class="pulso-stat"><b>{{ platform_count }}</b><span>plataformas con roles abiertos</span></div>
+    </div>
+    <p><a class="btn btn--primary pulso-cta" href="/empleos/?utm_source=pulso&utm_medium=cta">Ver las {{ total_count }} vacantes activas</a></p>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<section class="section" aria-labelledby="titulo-pulso-pais">
+  <div class="container">
+    <h2 class="section-title" id="titulo-pulso-pais">Por país de elegibilidad</h2>
+    {{{ country_rows_html }}}
+    <h2 class="section-title">Por plataforma</h2>
+    {{{ platform_rows_html }}}
+    <p><a class="btn" href="/pulso/vacantes.csv" download>Descargar CSV (CC BY 4.0)</a> · <a href="/indice-ia/">Índice de Pagas completo</a> · <a href="/novedades/">Novedades de la semana</a></p>
+    <details>
+      <summary>Metodología y licencia</summary>
+      <p>Conteos de roles abiertos en TrabajaIA con enlace de referido verificado en la fecha indicada. La mediana usa el punto medio del rango de paga publicado por cada plataforma, solo en roles con rango comparable; no es un sueldo ni una promesa de ingreso. Un rol elegible en varios países cuenta en cada país. Datos del CSV bajo licencia CC BY 4.0: cita «TrabajaIA, pulso semanal» con enlace a esta página. Cada fila del CSV enlaza a la ficha del rol.</p>
+    </details>
+  </div>
+</section>

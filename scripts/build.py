@@ -2149,6 +2149,81 @@ def has_referral(role: dict[str, Any], platform: dict[str, Any] | None = None) -
     return bool(platform and _is_referral_url(platform.get("referral_url")))
 
 
+def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
+    """Pulso semanal IA LATAM (loop 20 dic 2026, Astra 6.3): resumen
+    citable del tablero — solo roles abiertos CON referido verificado.
+    Mediana del punto medio del rango publicado, con muestra explícita;
+    nunca se presenta como todo el mercado LATAM."""
+    roles = [r for r in open_roles
+             if has_referral(r, platform_by_id.get(r["platform_id"]))]
+    mids = []
+    for r in roles:
+        rng = parse_pay_range(r.get("pay"))
+        if rng and rng[0] is not None and rng[1] is not None:
+            mids.append((rng[0] + rng[1]) / 2)
+    dates = [r["first_seen"] for r in roles if is_valid_date(r.get("first_seen"))]
+    latest = max(dates) if dates else None
+    new_count = 0
+    if latest:
+        cutoff = (date.fromisoformat(latest) - timedelta(days=6)).isoformat()
+        new_count = sum(1 for d in dates if d >= cutoff)
+    countries = []
+    for code, name, slug in COUNTRIES:
+        n = sum(1 for r in roles if role_in_country(r, code, name, platform_by_id))
+        if n:
+            countries.append((name, f"/{slug}/", n))
+    countries.sort(key=lambda t: -t[2])
+    by_platform: dict[str, int] = {}
+    for r in roles:
+        by_platform[r["platform_id"]] = by_platform.get(r["platform_id"], 0) + 1
+    platforms = sorted(
+        ((platform_by_id.get(pid, {}).get("name", pid), f"/plataformas/{pid}", n)
+         for pid, n in by_platform.items()),
+        key=lambda t: -t[2],
+    )
+    return {
+        "roles": roles,
+        "total": len(roles),
+        "median": statistics.median(mids) if mids else None,
+        "median_n": len(mids),
+        "new_count": new_count,
+        "countries": countries,
+        "platforms": platforms,
+    }
+
+
+def pulso_rows_html(rows: list) -> str:
+    if not rows:
+        return '<p class="section-meta">Sin datos esta semana.</p>'
+    top = max(n for _label, _href, n in rows) or 1
+    items = "".join(
+        f'<li><a href="{html.escape(href, quote=True)}?utm_source=pulso&utm_medium=fila">'
+        f"<span>{html.escape(label)}</span>"
+        f'<span class="pulso-bar" aria-hidden="true"><i style="width:{round(n / top * 100)}%"></i></span>'
+        f'<span class="pulso-n">{n}</span></a></li>'
+        for label, href, n in rows
+    )
+    return f'<ul class="pulso-rows">{items}</ul>'
+
+
+def pulso_csv(roles: list, domain: str) -> str:
+    """CSV CC BY del pulso: cada fila enlaza a la ficha (con referido)."""
+    import io
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["licencia", "titulo", "plataforma", "paga_publicada",
+                     "dificultad", "ubicacion", "primera_vez_vista",
+                     "ultima_verificacion", "ficha_url"])
+    for r in sorted(roles, key=lambda r: (r["platform"], r["title"])):
+        writer.writerow([
+            "CC BY 4.0", r["title"], r["platform"], r.get("pay") or "",
+            r.get("difficulty") or "", r.get("location") or "",
+            r.get("first_seen") or "", r.get("last_verified") or "",
+            f"https://{domain}/empleos/{r['id']}/?utm_source=pulso&utm_medium=csv",
+        ])
+    return buf.getvalue()
+
+
 def guide_roles_html(post, open_roles, platform_by_id, lang="es"):
     """Bloque de conversión al final de cada guía (loop 19 dic, idea
     AntiGravity + Gemini): 3 vacantes abiertas CON referido (primero
@@ -7077,6 +7152,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     empleos_latam_tpl = load_template(TEMPLATES_DIR / "empleos-latam.html")
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
+    pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
@@ -8372,6 +8448,44 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/mejor-pagadas/")
+
+    # 5c-bis2. Pulso semanal (/pulso/ + CSV CC BY): resumen citable del
+    # tablero para que creadores/bots enlacen y traigan tráfico; cada
+    # fila y cada fila del CSV enlaza a listados/fichas con referido.
+    pulso = pulso_semanal_data(open_roles, platform_by_id)
+    pulso_content = render_template(
+        pulso_tpl,
+        {
+            "total_count": str(pulso["total"]),
+            "median_label": (
+                f"US${pulso['median']:.0f}/h" if pulso["median"] else "sin datos"
+            ),
+            "median_n": str(pulso["median_n"]),
+            "new_count": str(pulso["new_count"]),
+            "platform_count": str(len(pulso["platforms"])),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "country_rows_html": pulso_rows_html(pulso["countries"]),
+            "platform_rows_html": pulso_rows_html(pulso["platforms"]),
+            "share_url": whatsapp_share_url(
+                "Pulso semanal de empleos en IA en LATAM", "/pulso/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Pulso semanal de empleos en IA en LATAM", "/pulso/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Pulso semanal de empleos en IA en LATAM", "/pulso/", site["domain"]),
+        },
+    )
+    pages["pulso/index.html"] = render_page(
+        page_title=f"Pulso semanal de empleos en IA en LATAM — {site['site_name']}",
+        meta_description=(
+            "Vacantes de entrenamiento de IA en Latinoamérica: paga "
+            "mediana publicada, desglose por país y plataforma, CSV CC BY."
+        ),
+        canonical_path="/pulso/",
+        content_html=pulso_content,
+        active_nav="empleos",
+    )
+    pages["pulso/vacantes.csv"] = pulso_csv(pulso["roles"], site["domain"])
+    sitemap_paths.append("/pulso/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
