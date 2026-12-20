@@ -14,6 +14,7 @@ El build filtra lo vencido aunque el colector no haya corrido ese día.
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 import unicodedata
@@ -33,6 +34,19 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", norm.lower()).strip("-")[:80]
 
 
+def clean_excerpt(text: str) -> str:
+    """Texto plano sin entidades HTML («&hellip;» → «…») ni etiquetas."""
+    plain = text or ""
+    for _ in range(3):  # algunas fuentes doblemente codifican (&amp;hellip;)
+        decoded = html.unescape(plain)
+        if decoded == plain:
+            break
+        plain = decoded
+    plain = re.sub(r"<[^>]+>", " ", plain)
+    plain = re.sub(r"\s+", " ", plain).strip()[:420]
+    return re.sub(r"&[a-zA-Z#0-9]*$", "…", plain)  # entidad truncada al cortar
+
+
 def _date_only(value: str | None) -> str:
     return (value or "")[:10]
 
@@ -49,7 +63,7 @@ def normalize_jobicy(job: dict) -> dict | None:
         "type": ", ".join(job.get("jobType") or []),
         "level": (job.get("jobLevel") or "").strip(),
         "industry": ", ".join(job.get("jobIndustry") or []),
-        "excerpt": re.sub(r"\s+", " ", job.get("jobExcerpt") or "").strip()[:420],
+        "excerpt": clean_excerpt(job.get("jobExcerpt") or ""),
         "salary": "",
         "source": "Jobicy",
         "source_url": job["url"],
@@ -73,7 +87,7 @@ def normalize_remoteok(job: dict, today: date | None = None) -> dict | None:
     salary = ""
     if job.get("salary_min") and job.get("salary_max"):
         salary = f"US${int(job['salary_min']):,}–{int(job['salary_max']):,} / año"
-    excerpt = re.sub(r"<[^>]+>", " ", job.get("description") or "")
+    excerpt = job.get("description") or ""
     return {
         "id": f"remoteok-{job['id']}",
         "slug": slugify(f"{job['position']}-{job.get('company','')}") + f"-{job['id']}",
@@ -83,7 +97,7 @@ def normalize_remoteok(job: dict, today: date | None = None) -> dict | None:
         "type": "",
         "level": "",
         "industry": ", ".join(job.get("tags") or []),
-        "excerpt": re.sub(r"\s+", " ", excerpt).strip()[:420],
+        "excerpt": clean_excerpt(excerpt),
         "salary": salary,
         "source": "Remote OK",
         "source_url": job["url"],

@@ -117,3 +117,14 @@ def test_barra_inferior_sin_confianza_y_hubs_colapsados():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert 'class="latam-hubs-more"' in build
     assert "Explorar por país y área" in build
+
+
+def test_excerpt_decodifica_entidades_html():
+    job = normalize_jobicy({
+        "id": 2, "jobTitle": "Engineer", "companyName": "Acme",
+        "jobGeo": "LATAM", "jobExcerpt": "We&rsquo;re hiring&hellip; &amp; growing",
+        "url": "https://jobicy.com/jobs/2-x",
+        "pubDate": "2026-12-19", "expiryDate": "2027-01-18",
+    })
+    assert job["excerpt"] == "We’re hiring… & growing"
+    assert "&hellip;" not in job["excerpt"]

@@ -7988,6 +7988,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 continue
         except (KeyError, ValueError):
             continue
+        # Datos ya guardados pueden traer entidades («&hellip;»): se
+        # decodifican al cargar para no mostrarlas literales (19 dic).
+        _exc = job.get("excerpt", "")
+        for _ in range(3):
+            if html.unescape(_exc) == _exc:
+                break
+            _exc = html.unescape(_exc)
+        job = {**job, "excerpt": re.sub(r"&[a-zA-Z#0-9]*$", "…", _exc)}
         latam_jobs.append(job)
 
     def _latam_geo_keys(geo: str) -> str:
