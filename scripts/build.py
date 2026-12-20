@@ -2288,6 +2288,51 @@ def comparativa_live_html(platform_ids, open_roles, platform_by_id, platforms_by
     )
 
 
+CV_STOPWORDS = {
+    "para", "con", "una", "uno", "los", "las", "del", "por", "que", "como",
+    "desde", "remoto", "remota", "experto", "experta", "expert", "generalist",
+    "generalista", "entrenamiento", "training", "evaluador", "evaluadora",
+    "rol", "roles", "trabajo", "mexico", "latam", "hora", "usd",
+}
+
+
+def cv_roles_data(open_roles: list, platform_by_id: dict, glossary: list) -> list:
+    """Datos del buscador por CV local (/busca-con-tu-cv/, loop 20 dic 2026).
+
+    Solo vacantes abiertas con referido verificado (sesgo declarado en la
+    página). Palabras clave declaradas: título + tipo + términos del
+    glosario con relación declarada (related_roles). El texto del CV nunca
+    sale del navegador; aquí solo viaja el catálogo público. Sin % de
+    encaje: coincidencia léxica no es elegibilidad (Gemini Helio Alto)."""
+    terms_by_role: dict[str, list[str]] = defaultdict(list)
+    for term in glossary or []:
+        for rid in term.get("related_roles") or []:
+            terms_by_role[rid].append(term.get("term") or "")
+            terms_by_role[rid].append(term.get("term_es") or "")
+    out = []
+    for role in open_roles:
+        if not has_referral(role, platform_by_id.get(role["platform_id"])):
+            continue
+        text = " ".join([role.get("title") or "", role.get("type") or "",
+                         *terms_by_role.get(role["id"], [])])
+        norm = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+        keywords = sorted({
+            t for t in re.findall(r"[a-z0-9][a-z0-9+#.-]{2,}", norm)
+            if t not in CV_STOPWORDS
+        })
+        out.append({
+            "title": role["title"],
+            "platform": role.get("platform") or "",
+            "pay": role.get("pay") or "",
+            "payTop": parse_pay_top(role.get("pay")) or 0,
+            "type": role.get("type") or "",
+            "verified": role.get("last_verified") or role.get("first_seen") or "",
+            "href": f"/empleos/{role['id']}/?utm_source=busca-cv&utm_medium=cv-local",
+            "keywords": keywords,
+        })
+    return out
+
+
 def pulso_rows_html(rows: list) -> str:
     if not rows:
         return '<p class="section-meta">Sin datos esta semana.</p>'
@@ -7430,6 +7475,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
     pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
+    busca_cv_tpl = load_template(TEMPLATES_DIR / "busca-cv.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -8819,6 +8865,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     pages["pulso/vacantes.csv"] = pulso_csv(pulso["roles"], site["domain"])
     sitemap_paths.append("/pulso/")
+
+    # 5c-bis3. Buscador por CV 100% local (/busca-con-tu-cv/): hueco de
+    # competencia (aitrainers/Humans Wanted exigen cuenta/entrevista;
+    # Gemini Helio Alto 20 dic). El CV se analiza solo en el navegador,
+    # sin fetch ni storage; solo vacantes con referido verificado.
+    cv_roles = cv_roles_data(open_roles, platform_by_id, glossary)
+    busca_cv_content = render_template(
+        busca_cv_tpl,
+        {
+            "total_count": str(len(cv_roles)),
+            "roles_json": json.dumps(cv_roles, ensure_ascii=False).replace("<", "\\u003c"),
+            "share_url": whatsapp_share_url(
+                "Encuentra vacantes IA con tu CV, sin subirlo", "/busca-con-tu-cv/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Encuentra vacantes IA con tu CV, sin subirlo", "/busca-con-tu-cv/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Encuentra vacantes IA con tu CV, sin subirlo", "/busca-con-tu-cv/", site["domain"]),
+        },
+    )
+    pages["busca-con-tu-cv/index.html"] = render_page(
+        page_title=f"Encuentra vacantes IA con tu CV, sin subirlo — {site['site_name']}",
+        meta_description=(
+            "Pega tu CV y encuentra vacantes remotas de entrenamiento de IA "
+            "relacionadas. El análisis ocurre solo en tu navegador: tu CV "
+            "no se envía ni se guarda."
+        ),
+        canonical_path="/busca-con-tu-cv/",
+        content_html=busca_cv_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/busca-con-tu-cv/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados

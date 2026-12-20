@@ -1,0 +1,75 @@
+<!-- src/templates/busca-cv.html — Buscador por CV 100% local (loop 20 dic 2026,
+     Astra 6.3 Light layout/textos): el texto pegado nunca sale del navegador
+     (sin fetch, sin storage, sin analítica); solo vacantes abiertas con
+     referido verificado, sin porcentaje de encaje ni promesa de elegibilidad. -->
+<style>
+.cv-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.cv-privacy{font-size:13px;opacity:.8;margin:4px 0 12px}
+.cv-text{width:100%;min-height:104px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--linea,#ccc);background:var(--superficie,#fff);color:inherit;font:inherit;resize:vertical}
+.cv-actions{display:flex;gap:8px;margin:10px 0}
+.cv-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
+.cv-btn[disabled]{opacity:.45;cursor:default}
+.cv-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--linea,#ccc);color:inherit}
+.cv-kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.cv-kw span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--linea,#ccc)}
+.cv-card{display:block;padding:14px 2px;border-top:1px solid var(--linea,#ddd);text-decoration:none;color:inherit;min-height:44px}
+.cv-card b{display:block}
+.cv-card small{opacity:.75}
+.cv-empty{padding:16px 0}
+</style>
+<section class="page-header">
+  <div class="container cv-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Busca con tu CV</span>
+    </nav>
+    <h1 class="page-title">Encuentra vacantes con tu CV</h1>
+    <p class="cv-privacy">Tu CV no se envía ni se guarda: se analiza solo en tu navegador. Buscamos solo en vacantes abiertas con enlace de referido verificado ({{ total_count }} hoy), no en todo el mercado; coincidir en palabras no significa cumplir los requisitos. Evita pegar datos sensibles (CURP, teléfono, dirección): las extensiones de tu navegador podrían leer el campo.</p>
+    <label for="cv-input" class="section-meta">Pega el texto de tu CV o tus habilidades</label>
+    <textarea id="cv-input" class="cv-text" rows="5" placeholder="Pega aquí el texto de tu CV…"></textarea>
+    <div class="cv-actions">
+      <button type="button" id="cv-search" class="btn btn--primary cv-btn" disabled>Buscar vacantes</button>
+      <button type="button" id="cv-clear" class="cv-btn cv-btn--ghost" hidden>Borrar CV</button>
+    </div>
+    <div id="cv-results" aria-live="polite"></div>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+    <noscript><p class="cv-empty">Esta búsqueda necesita JavaScript porque corre en tu navegador. Sin él, revisa <a href="/empleos/">todas las vacantes abiertas</a>.</p></noscript>
+  </div>
+</section>
+<script type="application/json" id="cv-roles">{{{ roles_json }}}</script>
+<script>
+(function(){
+  var input=document.getElementById('cv-input'),btn=document.getElementById('cv-search'),
+      clear=document.getElementById('cv-clear'),out=document.getElementById('cv-results');
+  var roles=JSON.parse(document.getElementById('cv-roles').textContent);
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  function tokens(s){return norm(s).match(/[a-z0-9][a-z0-9+#.-]{1,}/g)||[];}
+  input.addEventListener('input',function(){btn.disabled=!input.value.trim();clear.hidden=!input.value;});
+  clear.addEventListener('click',function(){input.value='';out.innerHTML='';btn.disabled=true;clear.hidden=true;input.focus();});
+  btn.addEventListener('click',function(){
+    var cv={};tokens(input.value).forEach(function(t){cv[t]=1;});
+    var scored=[];
+    roles.forEach(function(r){
+      var hits=r.keywords.filter(function(k){return cv[k];});
+      if(hits.length)scored.push({r:r,hits:hits});
+    });
+    scored.sort(function(a,b){return b.hits.length-a.hits.length||(b.r.payTop||0)-(a.r.payTop||0);});
+    if(!scored.length){
+      out.innerHTML='<p class="cv-empty">No encontramos coincidencias. Prueba con otras habilidades o revisa <a href="/empleos/">todas las vacantes abiertas</a>.</p>';
+      return;
+    }
+    var kw={};scored.forEach(function(s){s.hits.forEach(function(h){kw[h]=1;});});
+    var html='<p><b>'+scored.length+' vacantes relacionadas</b> · Revisa los requisitos antes de postularte.</p>';
+    html+='<div class="cv-kw" aria-label="Palabras detectadas">'+Object.keys(kw).slice(0,12).map(function(k){
+      var s=document.createElement('span');s.textContent=k;return s.outerHTML;}).join('')+'</div>';
+    scored.slice(0,20).forEach(function(s){
+      var a=document.createElement('a');a.className='cv-card';a.href=s.r.href;
+      var b=document.createElement('b');b.textContent=s.r.title+' · '+s.r.platform;
+      var small=document.createElement('small');
+      small.textContent=[s.r.pay,s.r.type,'Coincide: '+s.hits.slice(0,4).join(', '),'Verificado '+s.r.verified].filter(Boolean).join(' · ');
+      a.appendChild(b);a.appendChild(small);html+=a.outerHTML;
+    });
+    out.innerHTML=html;
+  });
+})();
+</script>
