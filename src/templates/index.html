@@ -2154,16 +2154,34 @@ function toggleSaveJob(jobId){
   if (document.getElementById('mesa-overlay').classList.contains('open')) renderMesa();
 }
 
+let mesaFilter = 'Todas';
 function renderMesa(){
   const entries = Object.entries(state.mesa).filter(([id]) => JOBS.some(j => j.id === id));
   const body = document.getElementById('mesa-body');
   const note = '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px"><strong>Modo local:</strong> guardado solo en este navegador (<code>localStorage</code>), sin cuentas obligatorias.</p></div>';
   if (!entries.length){
-    body.innerHTML = note + '<div class="empty-state"><svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg><h3>Tu Mesa está vacía</h3><p class="meta-txt">Guarda cualquiera de las ' + JOBS.length + ' vacantes abiertas para dar seguimiento.</p><button type="button" class="btn primary" data-close="mesa-overlay">Explorar vacantes</button></div>';
+    mesaFilter = 'Todas';
+    body.innerHTML = note + '<div class="empty-state"><svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg><h3>Tu Mesa está vacía</h3><p class="meta-txt">Guarda cualquiera de las ' + JOBS.length + ' vacantes abiertas para dar seguimiento.</p><a class="btn primary" href="/descubre/?utm_source=mi-mesa&utm_medium=vacia" style="min-height:44px;display:inline-flex;align-items:center">♥ Haz match con vacantes</a></div>';
     return;
   }
+  /* Filtros de seguimiento por estado (loop 20 dic 09:57): chips con
+     conteos solo de vacantes activas; resumen de guardadas con referido
+     aún sin postular para convertir; nunca promete elegibilidad. */
+  const counts = {}; MESA_STATES.forEach(st => counts[st] = 0);
+  entries.forEach(([, rec]) => { if (counts[rec.status] !== undefined) counts[rec.status]++; });
+  if (mesaFilter !== 'Todas' && !counts[mesaFilter]) mesaFilter = 'Todas';
+  const pendingRef = entries.filter(([id, rec]) => rec.status === 'Guardada' && (JOBS.find(j => j.id === id) || {}).partner).length;
+  const chips = ['Todas'].concat(MESA_STATES.filter(st => counts[st] > 0)).map(st =>
+    '<button type="button" class="chip' + (mesaFilter === st ? ' active' : '') + '" style="min-height:44px" data-mesa-filter="' + st + '" aria-pressed="' + (mesaFilter === st) + '">' + st + ' · ' + (st === 'Todas' ? entries.length : counts[st]) + '</button>').join('');
+  const closedCount = Object.keys(state.mesa).length - entries.length;
+  const summary = '<div style="display:flex;flex-direction:column;gap:8px">' +
+    (pendingRef ? '<p style="font-size:13px"><strong>En tu mesa: te falta postular a ' + pendingRef + (pendingRef === 1 ? ' guardada' : ' guardadas') + ' con referido verificado.</strong> Según tu registro local; postular es gratis y la plataforma confirma tu elegibilidad.</p>' : '') +
+    (closedCount ? '<p style="font-size:13px;color:var(--muted)">' + closedCount + (closedCount === 1 ? ' guardada ya no está vigente' : ' guardadas ya no están vigentes') + ' (no se cuentan arriba).</p>' : '') +
+    '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px" role="group" aria-label="Filtrar Mi Mesa por estado">' + chips + '</div>' +
+    '<a href="/descubre/?utm_source=mi-mesa&utm_medium=seguir" style="font-size:13px;font-weight:700;color:var(--copper);min-height:44px;display:inline-flex;align-items:center">♥ Seguir en Haz match</a></div>';
+  const shown = mesaFilter === 'Todas' ? entries : entries.filter(([, rec]) => rec.status === mesaFilter);
   const pipe = ['Guardada','Postulado','En evaluación','Oferta'];
-  body.innerHTML = note + entries.map(([id, rec]) => {
+  body.innerHTML = note + summary + (shown.length ? shown.map(([id, rec]) => {
     const job = JOBS.find(j => j.id === id), plat = PLATFORMS[job.platformId] || { id:job.platformId, name:job.platform, accent:'#16425B' };
     const stepIdx = pipe.indexOf(rec.status), disc = rec.status === 'Descartada';
     return '<div class="panel" data-plat="' + esc(plat.id) + '" style="--plat-accent:' + esc(plat.accent) + ';box-shadow:none;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--plat-accent,var(--ink))">' +
@@ -2181,8 +2199,9 @@ function renderMesa(){
       '</div>' +
       (job.partner && rec.status === 'Guardada' ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-ics="' + esc(id) + '">Recordarme postular · mañana 10:00 a. m.</button>' : '') +
     '</div>';
-  }).join('');
+  }).join('') : '<div class="empty-state"><h3>Sin vacantes en «' + esc(mesaFilter) + '»</h3><button type="button" class="btn primary" style="min-height:44px" data-mesa-filter="Todas">Ver todas</button></div>');
 
+  body.querySelectorAll('[data-mesa-filter]').forEach(b => b.onclick = () => { mesaFilter = b.dataset.mesaFilter; renderMesa(); });
   body.querySelectorAll('[data-mesa-status]').forEach(s => s.onchange = () => {
     state.mesa[s.dataset.mesaStatus].status = s.value;
     state.mesa[s.dataset.mesaStatus].updated = todayLabel();

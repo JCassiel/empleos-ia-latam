@@ -32,3 +32,13 @@ def test_puente_mi_mesa_visible_y_hash():
         assert needle in tpl
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
     assert "openMesaFromHash" in home and "location.hash === '#mesa'" in home
+
+
+def test_mi_mesa_filtros_seguimiento():
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    for needle in ("data-mesa-filter", "mesaFilter", "pendingRef",
+                   "te falta postular a ", "Seguir en Haz match",
+                   "utm_source=mi-mesa", "aria-pressed"):
+        assert needle in home
+    # conteos solo de vacantes activas (entries ya filtradas contra JOBS)
+    assert "Object.entries(state.mesa).filter(([id]) => JOBS.some(j => j.id === id))" in home
