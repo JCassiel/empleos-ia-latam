@@ -66,3 +66,18 @@ def test_contraste_gradiente_cobre_oscuro():
         tpl = (ROOT / "src/templates" / name).read_text()
         assert "background:var(--grad-copper);color:#fff" not in tpl, name
         assert "background:var(--grad-copper);color:var(--copper-fg)" in tpl, name
+
+
+def test_tactiles_confianza_y_continuar_en_fold_movil():
+    home = (ROOT / "src/templates/index.html").read_text()
+    # Enlaces de confianza >=44px y reserva real para la barra fija
+    # (safe-area incluida), sin caja grande ni duplicar el menú.
+    assert ".trust-line button,.trust-line a{" in home
+    assert "min-height:44px;min-width:44px" in home
+    assert "scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom))" in home
+    assert "padding-bottom:calc(88px + env(safe-area-inset-bottom))" in home
+    diag = (ROOT / "src/templates/diagnostico.html").read_text()
+    # Continuar cabe en 390x844: compacto móvil sin ocultar texto.
+    assert ".page-header--compact .breadcrumb{display:none}" in diag
+    assert ".diag-opt{min-height:52px;padding:6px 12px}" in diag
+    assert ".diag-nav .btn{min-height:48px}" in diag

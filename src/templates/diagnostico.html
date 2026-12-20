@@ -43,10 +43,21 @@
 .diag-share{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .diag-share .btn{min-height:48px;display:inline-flex;align-items:center}
 @media (max-width:480px){
-.diag-q legend{font-size:21px}
-.diag-q .diag-hint{margin-bottom:10px}
-.diag-opt{padding:8px 14px}
-.diag-nav{margin-top:12px}
+/* Continuar dentro del fold 390x844 (auditoría 20 dic ronda 12:57):
+   sin ocultar información, solo aire y tamaños móviles. */
+.page-header--compact{padding:.6rem 0 .7rem}
+.page-header--compact .breadcrumb{display:none}
+.page-header--compact .page-title{font-size:26px;margin-bottom:.25rem}
+.page-header--compact .page-subtitle{font-size:13.5px;line-height:1.35}
+.section--compact{padding-top:.6rem}
+.diag-progress{margin:6px 0 4px}
+.diag-step-label{margin-bottom:10px}
+.diag-q legend{font-size:20px;margin-bottom:4px}
+.diag-q .diag-hint{font-size:13px;margin-bottom:8px}
+.diag-opts{gap:6px}
+.diag-opt{min-height:52px;padding:6px 12px}
+.diag-nav{margin-top:10px}
+.diag-nav .btn{min-height:48px}
 }
 @media (prefers-reduced-motion:reduce){.diag-opt{transition:none}}
 </style>
