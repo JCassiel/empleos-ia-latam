@@ -1178,6 +1178,20 @@ def telegram_share_url(text: str, path: str, domain: str = "trabajaia.com") -> s
             f"&text={quote(text, safe='')}")
 
 
+def linkedin_share_url(text: str, path: str, domain: str = "trabajaia.com") -> str:
+    """Enlace share-offsite de LinkedIn para la misma página (19 dic).
+
+    LinkedIn solo acepta la URL (arma la vista previa con Open Graph);
+    `text` se recibe por simetría con WhatsApp/Telegram y no se envía.
+    La URL compartida lleva UTM propio y apunta a TrabajaIA, nunca a la
+    página externa de aplicar. Va detrás de WhatsApp/Telegram: compartir
+    empleo es privado, LinkedIn es el canal público complementario.
+    """
+    target = _share_target_url(path, domain, "linkedin")
+    return ("https://www.linkedin.com/sharing/share-offsite/?url="
+            + quote(target, safe=""))
+
+
 def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
     """JSON-LD BreadcrumbList. items: (nombre, ruta relativa)."""
     payload: dict[str, Any] = {
@@ -4047,6 +4061,7 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
             "url": role_apply_url(role, platform),
             "share_url": whatsapp_share_url(share_text, share_path),
             "share_telegram_url": telegram_share_url(share_text, share_path),
+            "share_linkedin_url": linkedin_share_url(share_text, share_path),
             "jsonld_html": build_job_posting_jsonld(role, platform, lang),
         },
     )
@@ -5996,6 +6011,13 @@ def render_role_detail(
                 share_path,
                 domain,
             ),
+            "share_linkedin_url": linkedin_share_url(
+                f"{role['title']} — {platform_name}"
+                + (f" · {pay_display}" if has_pay else "")
+                + " — TrabajaIA",
+                share_path,
+                domain,
+            ),
             "monetization_note": (
                 (MONETIZATION_NOTE_EN if lang == "en" else MONETIZATION_NOTE)
                 if has_referral(role, platform)
@@ -7869,6 +7891,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "Los roles de IA mejor pagados desde México",
                 "/mejor-pagadas/", site["domain"],
             ),
+            "share_linkedin_url": linkedin_share_url(
+                "Los roles de IA mejor pagados desde México",
+                "/mejor-pagadas/", site["domain"],
+            ),
         },
     )
     pages["mejor-pagadas/index.html"] = render_page(
@@ -8121,6 +8147,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"/guias/{post['slug']}",
                     site["domain"],
                 ),
+                "share_linkedin_url": linkedin_share_url(
+                    f"{post['title']} — TrabajaIA",
+                    f"/guias/{post['slug']}",
+                    site["domain"],
+                ),
                 "more_posts_html": more_posts_html,
             },
         )
@@ -8242,6 +8273,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     site["domain"],
                 ),
                 "share_telegram_url": telegram_share_url(
+                    f"{post['title']} — TrabajaIA",
+                    f"/en/guides/{post['slug']}",
+                    site["domain"],
+                ),
+                "share_linkedin_url": linkedin_share_url(
                     f"{post['title']} — TrabajaIA",
                     f"/en/guides/{post['slug']}",
                     site["domain"],
@@ -8574,6 +8610,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     site["domain"],
                 ),
                 "share_telegram_url": telegram_share_url(
+                    f"{module['title']} — TrabajaIA",
+                    f"/academia/{module['slug']}",
+                    site["domain"],
+                ),
+                "share_linkedin_url": linkedin_share_url(
                     f"{module['title']} — TrabajaIA",
                     f"/academia/{module['slug']}",
                     site["domain"],

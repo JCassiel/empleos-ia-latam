@@ -1285,6 +1285,17 @@ def test_telegram_share_url_codifica_destino_y_texto():
     assert "utm_campaign%3Dcompartir" in url
 
 
+def test_linkedin_share_url_codifica_destino_con_utm():
+    # Distribución 19 dic: LinkedIn detrás de WhatsApp/Telegram; solo
+    # viaja la URL de TrabajaIA con UTM, nunca la de aplicar.
+    url = B.linkedin_share_url("Rol — TrabajaIA", "/empleos/rol-de-prueba/")
+    assert url.startswith("https://www.linkedin.com/sharing/share-offsite/?url=")
+    assert " " not in url
+    assert "trabajaia.com%2Fempleos%2Frol-de-prueba%2F%3Futm_source%3Dlinkedin" in url
+    assert "utm_medium%3Dshare" in url
+    assert "utm_campaign%3Dcompartir" in url
+
+
 def test_build_mejor_pagadas_ranking_referido_compartible(tmp_path):
     # Distribución/conversión 19 dic: ranking automático compartible,
     # solo roles con referido, en sitemap y enlazado desde novedades.
