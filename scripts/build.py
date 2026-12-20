@@ -2959,7 +2959,7 @@ def build_es_legitima_content(
         ']}</script>'
     )
     contenido = f"""<p><strong>Última auditoría: 5 de diciembre de 2026.</strong> {len(ranking)} plataformas indexadas · {open_roles_count} roles abiertos hoy (data/roles.json y data/platforms.json) · Tipo de cambio referencial: 1 USD = {tasa} MXN (ExchangeRate-API, 2026-12-05).</p>
-    <p class="aviso-provisionalidad"><strong>Todas las puntuaciones son provisionales</strong> (cobertura verificada del 55% en 21 plataformas y del 30% en Begun): los componentes de entidad corporativa, reputación externa e historial de pagos en LATAM están pendientes de verificación. Ninguna plataforma recibe el sello «Verificada» en este corte. Consulta los criterios completos en <a href="/como-verificamos/">Cómo verificamos</a> y la guía <a href="/guias/como-saber-si-una-plataforma-de-ia-es-confiable">Cómo saber si una plataforma de IA es confiable</a>.</p>
+    <p class="aviso-provisionalidad">Puntuaciones provisionales (cobertura verificada 55%; Begun 30%). <a href="/como-verificamos/">Cómo verificamos →</a></p>
     <p>Resumen por nivel: {resumen}.</p>
     <section id="ranking"><h2>Ranking de legitimidad</h2>{''.join(tarjetas)}</section>
     <section id="tabla-pagos"><h2>Tabla comparativa de pagos en México y LATAM</h2>

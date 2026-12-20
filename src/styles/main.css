@@ -1819,12 +1819,9 @@ input[type="search"] {
 }
 
 .aviso-provisionalidad {
-  padding: 1rem 1.15rem;
-  background: var(--pay-est-bg);
-  color: var(--pay-est-fg);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--ochre);
-  border-radius: var(--r-md);
+  color: var(--ink-mute);
+  font-size: 0.85rem;
+  margin: 0.5rem 0 1rem;
 }
 
 .aviso-provisionalidad a {
@@ -1878,14 +1875,9 @@ input[type="search"] {
 }
 
 .monetization-box {
-  margin: 1.5rem 0 0;
-  padding: 1rem 1.15rem;
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--copper);
-  border-radius: var(--radius);
-  font-size: 0.92rem;
-  color: var(--ink-soft);
+  margin: 1rem 0 0;
+  color: var(--ink-mute);
+  font-size: 0.85rem;
 }
 
 /* Cierre motivador */

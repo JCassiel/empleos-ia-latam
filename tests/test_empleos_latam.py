@@ -51,6 +51,9 @@ def test_seccion_secundaria_en_build_y_home():
     tpl = (REPO / "src/templates/empleos-latam.html").read_text(encoding="utf-8")
     assert "no tienen enlace de referido" in tpl
     assert "prefers-reduced-motion" in tpl
+    # Aviso mínimo móvil (Cassiel 19 dic 23:10): 1-2 líneas, sin caja.
+    assert "Transparencia:</strong>" not in tpl
+    assert ".latam-note{color:var(--muted);font-size:13px" in tpl
 
 
 def test_hubs_pseo_elegibilidad_y_filtro_mexico():
