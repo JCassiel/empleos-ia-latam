@@ -50,3 +50,15 @@ def test_plantillas_lo_incluyen_antes_del_boton():
     for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
         text = (ROOT / tpl).read_text(encoding="utf-8")
         assert text.index("antes_postular_html") < text.index('class="btn btn--accent" href="{{ apply_url }}"', text.index("antes_postular_html"))
+
+
+def test_checklist_local_marcable_sin_bloquear():
+    html = build.antes_de_postular_html(ROLE)
+    assert 'data-req-role="x"' in html
+    assert html.count('type="checkbox"') == 5
+    assert "Se guarda solo en este navegador" in html
+    js = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
+    assert "trabajaia:requisitos:" in js
+    assert "confirma elegibilidad y paga final" in js
+    css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".antes-postular-item" in css and "min-height: 44px" in css

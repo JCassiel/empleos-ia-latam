@@ -1821,10 +1821,34 @@ input[type="search"] {
 
 .antes-postular-list {
   margin: 0;
-  padding-left: 1.15rem;
+  padding: 0;
+  list-style: none;
   color: var(--ink-soft);
   font-size: 0.94rem;
   line-height: 1.55;
+}
+.antes-postular-item {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+.antes-postular-item input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  accent-color: var(--copper);
+}
+.antes-postular-item:has(input:checked) span {
+  color: var(--ink-mute);
+}
+.antes-postular-progress {
+  margin-top: 0.35rem !important;
+  font-size: 0.85rem;
+  color: var(--ink-mute);
 }
 
 .antes-postular-note {

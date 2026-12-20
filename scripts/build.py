@@ -6680,12 +6680,25 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es") -> str:
                 f"<strong>{html.escape(format_date_es(role['last_verified']))}</strong>."
             )
         title, note = "Antes de postular, revisa esto", "Solo lo registrado en esta vacante: lo que no aparece aquí no está publicado y no lo rellenamos."
-    lis = "".join(f"<li>{item}</li>" for item in items)
+    # Checklist local marcable (loop 20 dic 08:57, idea Astra): se guarda
+    # solo en el navegador, nunca bloquea el CTA ni promete aceptación.
+    lis = "".join(
+        f'<li><label class="antes-postular-item">'
+        f'<input type="checkbox" data-req-check="{i}">'
+        f"<span>{item}</span></label></li>"
+        for i, item in enumerate(items)
+    )
+    progress = (
+        "Tick each point as you check it — saved only in this browser."
+        if en else
+        "Marca cada punto al revisarlo: es una guía personal, no un filtro oficial. Se guarda solo en este navegador."
+    )
     return (
-        '<div class="antes-postular">'
+        f'<div class="antes-postular" data-req-role="{html.escape(str(role.get("id", "")), quote=True)}" data-req-lang="{lang}">'
         f"<h3>{title}</h3>"
         f'<ul class="antes-postular-list">{lis}</ul>'
         f'<p class="antes-postular-note">{note}</p>'
+        f'<p class="antes-postular-progress" data-req-progress role="status">{progress}</p>'
         "</div>"
     )
 

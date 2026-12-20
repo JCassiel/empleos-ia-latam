@@ -1549,6 +1549,42 @@
     }).observe(heroCta);
   }
 
+  // Checklist «Antes de postular» marcable (loop 20 dic 08:57): estado
+  // solo en este navegador por vacante; nunca bloquea aplicar.
+  function initReqChecklist() {
+    var box = document.querySelector("[data-req-role]");
+    if (!box) return;
+    var key = "trabajaia:requisitos:" + box.dataset.reqRole;
+    var en = box.dataset.reqLang === "en";
+    var checks = Array.from(box.querySelectorAll("[data-req-check]"));
+    var progress = box.querySelector("[data-req-progress]");
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch { saved = []; }
+    if (!Array.isArray(saved)) saved = [];
+    function render() {
+      var done = checks.filter(c => c.checked).length;
+      if (!progress) return;
+      if (done === checks.length && done > 0) {
+        progress.textContent = en
+          ? "All checked — apply on the platform; it confirms eligibility and final pay."
+          : "Todo revisado — aplica en la plataforma; ella confirma elegibilidad y paga final.";
+      } else if (done > 0) {
+        progress.textContent = en
+          ? done + " of " + checks.length + " checked — saved only in this browser."
+          : done + " de " + checks.length + " revisados — se guarda solo en este navegador.";
+      }
+    }
+    checks.forEach(function (c, i) {
+      c.checked = saved.indexOf(i) !== -1;
+      c.addEventListener("change", function () {
+        var state = checks.map((x, j) => x.checked ? j : -1).filter(j => j !== -1);
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch {}
+        render();
+      });
+    });
+    render();
+  }
+
   initTheme();
   initMenu();
   initLocalCurrency();
@@ -1561,6 +1597,7 @@
   if (catalog) initCatalog(catalog);
   initHoursSlider();
   initTracking();
+  initReqChecklist();
   initStickyApply();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);
