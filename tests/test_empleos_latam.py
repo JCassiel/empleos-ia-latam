@@ -1,0 +1,48 @@
+"""Empleos LATAM: colector con atribución, expiración y sección secundaria."""
+import sys
+from datetime import date
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts" / "pipeline"))
+
+from empleos_latam import is_live, normalize_jobicy, normalize_remoteok  # noqa: E402
+
+
+def test_jobicy_normaliza_con_atribucion_y_expiracion():
+    job = normalize_jobicy({
+        "id": 1, "jobTitle": "AI Deployment Strategist - Mexico",
+        "companyName": "Axion", "jobGeo": "Mexico", "jobType": ["Full-Time"],
+        "jobLevel": "Senior", "jobIndustry": ["AI"], "jobExcerpt": "Hola",
+        "url": "https://jobicy.com/jobs/1-x",
+        "pubDate": "2026-12-19T12:00:00+00:00",
+        "expiryDate": "2027-01-18T23:59:59+00:00",
+    })
+    assert job["source"] == "Jobicy"
+    assert job["apply_url"] == job["source_url"] == "https://jobicy.com/jobs/1-x"
+    assert job["expires"] == "2027-01-18"
+    assert is_live(job, date(2026, 12, 19))
+    assert not is_live(job, date(2027, 1, 19))
+
+
+def test_remoteok_solo_latam_worldwide_mexico():
+    base = {"id": "9", "position": "Engineer", "company": "Acme",
+            "url": "https://remoteok.com/remote-jobs/9",
+            "date": "2026-12-19T00:00:00+00:00", "tags": ["dev"],
+            "description": "<p>Hola</p>", "salary_min": 50000, "salary_max": 80000}
+    assert normalize_remoteok({**base, "location": "United States"}) is None
+    job = normalize_remoteok({**base, "location": "Latin America"})
+    assert job["source"] == "Remote OK" and job["expires"] == "2027-02-02"
+    assert "US$50,000" in job["salary"]
+
+
+def test_seccion_secundaria_en_build_y_home():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert 'pages["empleos-latam/index.html"]' in build
+    assert "JobPosting" in build.split("Empleos LATAM (/empleos-latam/)")[1][:6000]
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    # Referido primero: el swipe/IA va antes que el enlace LATAM secundario.
+    assert home.index("Haz match con vacantes") < home.index("/empleos-latam/")
+    tpl = (REPO / "src/templates/empleos-latam.html").read_text(encoding="utf-8")
+    assert "no tienen enlace de referido" in tpl
+    assert "prefers-reduced-motion" in tpl

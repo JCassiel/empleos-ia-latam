@@ -6936,6 +6936,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
     novedades_tpl = load_template(TEMPLATES_DIR / "novedades.html")
     descubre_tpl = load_template(TEMPLATES_DIR / "descubre.html")
+    empleos_latam_tpl = load_template(TEMPLATES_DIR / "empleos-latam.html")
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -7902,6 +7903,115 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/descubre/")
+    # Empleos LATAM (/empleos-latam/): sección secundaria SIN referido,
+    # recolectada a diario de Jobicy/Remote OK con atribución; lo vencido
+    # no se publica ni entra al sitemap aunque el colector no haya corrido.
+    latam_file = DATA_DIR / "empleos_latam.json"
+    latam_data = load_json(latam_file) if latam_file.exists() else {"jobs": []}
+    today_mx = hoy_mexico()
+    latam_jobs = []
+    for job in latam_data.get("jobs", []):
+        try:
+            if date.fromisoformat(job["expires"]) < today_mx:
+                continue
+        except (KeyError, ValueError):
+            continue
+        latam_jobs.append(job)
+
+    def _latam_geo_keys(geo: str) -> str:
+        g = geo.lower()
+        keys = []
+        if "mexico" in g or "méxico" in g:
+            keys.append("mexico")
+        if "latam" in g or "latin america" in g or "argentina" in g or "colombia" in g or "chile" in g or "peru" in g or "brazil" in g:
+            keys.append("latam")
+        if "anywhere" in g or "worldwide" in g:
+            keys.append("anywhere")
+        return " ".join(keys) or "latam"
+
+    def _latam_card(job: dict) -> str:
+        chips = [job["geo"]]
+        if job.get("type"):
+            chips.append(job["type"])
+        if job.get("level"):
+            chips.append(job["level"])
+        if job.get("salary"):
+            chips.append(job["salary"])
+        chips.append(f"Vence {job['expires']}")
+        chips_html = "".join(f"<span>{html.escape(c)}</span>" for c in chips)
+        return (
+            f'<article class="latam-card" data-geo="{_latam_geo_keys(job["geo"])}">'
+            f'<div class="co">{html.escape(job["company"])}</div>'
+            f'<h2><a href="/empleos-latam/{html.escape(job["slug"])}/">{html.escape(job["title"])}</a></h2>'
+            f"<p>{html.escape(job.get('excerpt', ''))}</p>"
+            f'<div class="latam-chips">{chips_html}</div>'
+            f'<a class="latam-apply" href="{html.escape(job["apply_url"], quote=True)}" rel="noopener">Aplicar en {html.escape(job["source"])} →</a>'
+            f'<div class="latam-src">Fuente: <a href="{html.escape(job["source_url"], quote=True)}">{html.escape(job["source"])}</a> · sin referido</div>'
+            "</article>"
+        )
+
+    pages["empleos-latam/index.html"] = render_page(
+        page_title=f"Empleos remotos para Latinoamérica — {site['site_name']}",
+        meta_description=(
+            f"{len(latam_jobs)} empleos remotos que declaran elegibilidad desde "
+            "México o LATAM, actualizados a diario desde Jobicy y Remote OK. "
+            "Sin referido: aplicas directo en la fuente."
+        ),
+        canonical_path="/empleos-latam/",
+        content_html=render_template(empleos_latam_tpl, {
+            "count_label": str(len(latam_jobs)),
+            "updated_label": latam_data.get("updated") or today_mx.isoformat(),
+            "cards_html": "".join(_latam_card(j) for j in latam_jobs),
+        }),
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/empleos-latam/")
+    for job in latam_jobs:
+        canonical = f"/empleos-latam/{job['slug']}/"
+        jobposting = {
+            "@context": "https://schema.org",
+            "@type": "JobPosting",
+            "title": job["title"],
+            "description": job.get("excerpt") or job["title"],
+            "datePosted": job["published"],
+            "validThrough": job["expires"],
+            "employmentType": "FULL_TIME",
+            "hiringOrganization": {"@type": "Organization", "name": job["company"]},
+            "jobLocationType": "TELECOMMUTE",
+            "applicantLocationRequirements": {"@type": "Country", "name": job["geo"]},
+            "directApply": False,
+        }
+        ficha = (
+            '<section class="latam-wrap"><div class="latam-head">'
+            '<p class="eyebrow">EMPLEOS LATAM · SIN REFERIDO</p>'
+            f"<h1>{html.escape(job['title'])}</h1>"
+            f"<p><strong>{html.escape(job['company'])}</strong> · Remoto · "
+            f"Elegible desde: {html.escape(job['geo'])}"
+            + (f" · {html.escape(job['type'])}" if job.get("type") else "")
+            + (f" · {html.escape(job['salary'])}" if job.get("salary") else "")
+            + f"</p><p>{html.escape(job.get('excerpt', ''))}</p>"
+            f"<p>Publicada {html.escape(job['published'])} · vence {html.escape(job['expires'])}. "
+            "Esta vacante no tiene enlace de referido: aplicas directo en la "
+            f"fuente, <a href=\"{html.escape(job['source_url'], quote=True)}\">{html.escape(job['source'])}</a>.</p>"
+            f'<p><a class="latam-apply" href="{html.escape(job["apply_url"], quote=True)}" rel="noopener">Aplicar en {html.escape(job["source"])} →</a></p>'
+            '<p><a href="/empleos-latam/">← Todos los empleos LATAM</a> · '
+            '<a href="/empleos/">Vacantes de IA con referido verificado</a></p>'
+            "</div></section>"
+            '<script type="application/ld+json">'
+            + json.dumps(jobposting, ensure_ascii=False).replace("<", "\\u003c")
+            + "</script>"
+        )
+        pages[f"empleos-latam/{job['slug']}/index.html"] = render_page(
+            page_title=f"{job['title']} — {job['company']} (remoto {job['geo']})",
+            meta_description=(
+                f"Remoto elegible desde {job['geo'][:40]} · vence {job['expires']} · "
+                f"aplica en {job['source']} (sin referido)."
+            )[:160],
+            canonical_path=canonical,
+            content_html=ficha,
+            active_nav="empleos",
+        )
+        sitemap_paths.append(canonical)
     feed_items = sorted(
         [
             {
