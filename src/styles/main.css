@@ -293,6 +293,10 @@ html[data-theme="dark"] .trust-banner {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -8px;
   color: var(--ink-soft);
   text-decoration: none;
   font-size: 0.95rem;
@@ -395,6 +399,8 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -419,7 +425,7 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
 
 .menu-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 12px;font-size:14px;font-weight:500}
 .seg{display:flex;background:var(--subtle,var(--surface));border:1px solid var(--border);border-radius:999px;padding:2px}
-.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .seg .seg-on{background:var(--surface);box-shadow:var(--shadow-sm)}
 .site-nav--menu .lang-capsule {
   align-self: flex-start;
@@ -588,7 +594,7 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
 
   html:not(.js) .menu-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 12px;font-size:14px;font-weight:500}
 .seg{display:flex;background:var(--subtle,var(--surface));border:1px solid var(--border);border-radius:999px;padding:2px}
-.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .seg .seg-on{background:var(--surface);box-shadow:var(--shadow-sm)}
 .site-nav--menu .lang-capsule {
     margin: 0;
