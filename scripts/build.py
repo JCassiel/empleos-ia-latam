@@ -10268,6 +10268,23 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     def _pay_min_real(r):
         pr = parse_pay_range(r.get("pay"))
         return pr[0] if pr else None
+    def _landing_median_label(roles):
+        # Respuesta rápida tipo competencia (aitrainers.jobs): mediana de
+        # la paga publicada, solo con >=3 rangos completos; punto medio
+        # de cada rango, nunca el tope «hasta» como si fuera típico.
+        mids = []
+        for r in roles:
+            pr = parse_pay_range(r.get("pay"))
+            if pr and pr[0] is not None and pr[1] is not None:
+                mids.append((pr[0] + pr[1]) / 2)
+        if len(mids) < 3:
+            return ""
+        mids.sort()
+        n = len(mids)
+        med = mids[n // 2] if n % 2 else (mids[n // 2 - 1] + mids[n // 2]) / 2
+        med_txt = f"{med:.0f}" if med == int(med) else f"{med:.1f}"
+        return f" · mediana publicada US${med_txt}/h (n={n})"
+
     chip_landings = [
         {
             "slug": "en-espanol",
@@ -10276,6 +10293,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "criterion": "el título del rol pide Spanish/español",
             "email_label": "Recibe vacantes en español nuevas por correo, gratis y sin spam",
             "list_title": "Roles en español abiertos hoy",
+            "honesty_short": "Solo roles cuyo título pide Spanish; pueden pedir inglés. Enlaces de referido.",
             "honesty": "Solo entran roles cuyo título indica Spanish/español; no inferimos el idioma del resumen. La plataforma puede pedir además inglés u otra prueba: revisa la ficha antes de postularte.",
             "share_title": "Vacantes de entrenamiento de IA en español, remotas y con paga publicada",
             "meta": "Roles remotos de entrenamiento de IA en español, elegibles desde México y LATAM, con paga publicada, fecha de revisión y enlace de referido.",
@@ -10290,6 +10308,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "criterion": "paga mínima publicada de US$100/h o más",
             "email_label": "Recibe vacantes desde US$100/h nuevas por correo, gratis y sin spam",
             "list_title": "Roles desde US$100/h abiertos hoy",
+            "honesty_short": "Solo roles con mínimo publicado ≥US$100/h; no garantiza horas. Enlaces de referido.",
             "honesty": "Solo entran roles cuyo mínimo publicado es US$100/h o más; un rango «hasta» no cuenta. La paga publicada no garantiza horas ni aceptación: revisa requisitos y dificultad en la ficha.",
             "share_title": "Vacantes de entrenamiento de IA desde US$100/h, remotas desde México y LATAM",
             "meta": "Roles remotos de entrenamiento de IA con paga mínima publicada desde US$100/h, elegibles desde México y LATAM, con fecha de revisión y enlace de referido.",
@@ -10306,6 +10325,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "criterion": "dificultad estimada sencilla según lo registrado",
             "email_label": "Recibe vacantes de entrada sencilla nuevas por correo, gratis y sin spam",
             "list_title": "Roles de entrada sencilla abiertos hoy",
+            "honesty_short": "Selección por dificultad estimada; no promete aceptación. Enlaces de referido.",
             "honesty": "La dificultad es una estimación de TrabajaIA según lo registrado, no una etiqueta oficial de la plataforma: cada una puede pedir prueba, entrevista o experiencia. Revisa requisitos y paga en la ficha antes de postularte; «sencilla» no promete aceptación, horas ni ingresos.",
             "share_title": "Vacantes de entrenamiento de IA de entrada sencilla, remotas desde México y LATAM",
             "meta": "Roles remotos de IA de entrada sencilla desde México y LATAM, con paga publicada, fecha de revisión y enlace de referido verificado.",
@@ -10375,17 +10395,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "email_label": landing["email_label"],
                 "list_title": landing["list_title"],
                 "honesty_label": landing["honesty"],
+                "honesty_short": landing["honesty_short"],
+                "median_label": _landing_median_label(lroles),
                 "count_label": (
                     f"{len(lroles)} rol abierto" if len(lroles) == 1
                     else f"{len(lroles)} roles abiertos"
                 ),
                 "freshness_label": (
-                    "Revisados por última vez el "
-                    + format_date_es(max(
+                    "revisados el "
+                    + format_date_short_es(max(
                         r.get("last_verified") or r["first_seen"] for r in lroles))
-                    + f" · {sum(1 for r in lroles if parse_pay_top(r.get('pay')))}"
-                    f" de {len(lroles)} con paga publicada"
-                    if lroles else "Sin roles que revisar hoy"
+                    if lroles else "sin roles que revisar hoy"
                 ),
                 "roles_html": lroles_html,
                 "share_url": whatsapp_share_url(landing["share_title"], lpath, site["domain"]),

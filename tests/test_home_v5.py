@@ -194,6 +194,15 @@ def test_landings_chip_en_espanol_y_desde_100(tmp_path):
     assert "no promete aceptación" in sencilla
     assert "trabajaia-entrada-sencilla-es" in sencilla
     assert "https://trabajaia.com/entrada-sencilla/" in sitemap
+    # Compactas 390px (ronda 11:27): encabezado corto, aviso corto visible,
+    # criterio+aviso completo en desplegable bajo la lista, mediana real.
+    for page in (esp, cien, sencilla):
+        assert "page-header--compact" in page
+        assert "Cómo se eligen estos roles" in page
+        assert "mediana publicada US$" in page
+        assert page.index("ledger ledger--standalone") < page.index("Cómo se eligen estos roles")
+    assert "pueden pedir inglés" in esp
+    assert "no garantiza horas" in cien
 
 
 def test_rss_por_landing_chip(tmp_path):

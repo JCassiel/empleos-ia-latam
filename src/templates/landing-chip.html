@@ -1,5 +1,5 @@
 <!-- src/templates/landing-chip.html -->
-<section class="page-header">
+<section class="page-header page-header--compact">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a>
@@ -7,17 +7,21 @@
       <span aria-current="page">{{ breadcrumb_label }}</span>
     </nav>
     <h1 class="page-title">{{ heading }}</h1>
-    <p class="page-subtitle">{{ count_label }} · {{ criterion_label }} · con enlace de referido verificado. {{ freshness_label }}.</p>
+    <p class="page-subtitle">{{ count_label }} con referido verificado{{ median_label }} · {{ freshness_label }}.</p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="titulo-{{ slug }}">
+<section class="section section--compact" aria-labelledby="titulo-{{ slug }}">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header section-header--compact">
       <h2 class="section-title" id="titulo-{{ slug }}">{{ list_title }}</h2>
-      <p class="section-meta">{{ honesty_label }}</p>
+      <p class="section-meta">{{ honesty_short }} <a href="#aviso-completo">Aviso completo abajo</a>.</p>
     </div>
     {{{ roles_html }}}
+    <details class="honesty-details" id="aviso-completo">
+      <summary>Cómo se eligen estos roles</summary>
+      <p>Criterio: {{ criterion_label }}. {{ honesty_label }}</p>
+    </details>
     <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form" aria-label="Alertas de vacantes por correo" style="margin-top:16px;max-width:520px">
       <label for="newsletter-email-{{ slug }}">{{ email_label }}</label>
       <div class="email-row">
