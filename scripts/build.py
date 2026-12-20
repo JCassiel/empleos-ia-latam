@@ -7980,6 +7980,31 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
          "abiertos a cualquier país, incluido México"),
     ]
 
+    # Hubs país+área (loop 19 dic 22:57, adaptación Himalayas/NomadAZ:
+    # cruzar elegibilidad con área ahorra leer cada vacante). Solo
+    # México+área con >=3 vivas: indexable sin páginas flacas, se
+    # regenera en cada build y expira sola con las vacantes.
+    _LATAM_AREAS = [
+        ("software", "Software", ("software", "programming", "devops", "qa", "cybersecurity")),
+        ("datos", "Datos", ("data",)),
+        ("ventas-marketing", "Ventas y marketing", ("marketing", "sales", "business development")),
+        ("soporte", "Soporte al cliente", ("support",)),
+        ("producto-operaciones", "Producto y operaciones", ("product", "project", "operations")),
+        ("diseno-contenido", "Diseño y contenido", ("creative", "design", "content", "editorial")),
+    ]
+
+    def _latam_area(job: dict) -> str | None:
+        ind = (job.get("industry") or "").lower()
+        for slug, _label, keys in _LATAM_AREAS:
+            if any(k in ind for k in keys):
+                return slug
+        return None
+
+    def _latam_area_jobs(slug: str) -> list:
+        return [j for j in latam_jobs
+                if "mexico" in _latam_geo_keys(j["geo"]).split()
+                and _latam_area(j) == slug]
+
     def _latam_hubs_html(current: str | None) -> str:
         links = []
         for slug, key, h1, _intro in _LATAM_HUBS:
@@ -7992,10 +8017,23 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                      "cualquier-pais": "Cualquier país"}[slug]
             links.append(
                 f'<a href="/empleos-latam/{slug}/"{cur}>{html.escape(label)} ({n})</a>')
-        if not links:
+        area_links = []
+        for slug, label, _keys in _LATAM_AREAS:
+            n = len(_latam_area_jobs(slug))
+            if n < 3:
+                continue
+            cur = ' aria-current="page"' if f"mexico/{slug}" == current else ""
+            area_links.append(
+                f'<a href="/empleos-latam/mexico/{slug}/"{cur}>'
+                f'México · {html.escape(label)} ({n})</a>')
+        if not links and not area_links:
             return ""
-        return ('<nav class="latam-hubs" aria-label="Empleos por elegibilidad">'
-                + "".join(links) + "</nav>")
+        out = ('<nav class="latam-hubs" aria-label="Empleos por elegibilidad">'
+               + "".join(links) + "</nav>")
+        if area_links:
+            out += ('<nav class="latam-hubs" aria-label="Empleos desde México por área">'
+                    + "".join(area_links) + "</nav>")
+        return out
 
     pages["empleos-latam/index.html"] = render_page(
         page_title=f"Empleos remotos para Latinoamérica — {site['site_name']}",
@@ -8046,6 +8084,32 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="empleos",
         )
         sitemap_paths.append(f"/empleos-latam/{hub_slug}/")
+    for area_slug, area_label, _keys in _LATAM_AREAS:
+        area_jobs = _latam_area_jobs(area_slug)
+        if len(area_jobs) < 3:
+            continue
+        h1 = f"Empleos remotos de {area_label.lower()} desde México"
+        pages[f"empleos-latam/mexico/{area_slug}/index.html"] = render_page(
+            page_title=f"{h1} — {site['site_name']}",
+            meta_description=(
+                f"{len(area_jobs)} empleos remotos de {area_label.lower()} "
+                "elegibles desde México, actualizados a diario. Sin "
+                "referido: aplicas directo en la fuente."
+            )[:160],
+            canonical_path=f"/empleos-latam/mexico/{area_slug}/",
+            content_html=render_template(empleos_latam_tpl, {
+                "count_label": str(len(area_jobs)),
+                "ia_roles_count": str(len(open_roles)),
+                "latam_roles_count": str(len(latam_jobs)),
+                "h1_label": h1,
+                "intro_label": f"de {area_label.lower()} elegibles desde México",
+                "hubs_html": _latam_hubs_html(f"mexico/{area_slug}"),
+                "updated_label": latam_data.get("updated") or today_mx.isoformat(),
+                "cards_html": "".join(_latam_card(j) for j in area_jobs),
+            }),
+            active_nav="empleos",
+        )
+        sitemap_paths.append(f"/empleos-latam/mexico/{area_slug}/")
     for job in latam_jobs:
         canonical = f"/empleos-latam/{job['slug']}/"
         jobposting = {

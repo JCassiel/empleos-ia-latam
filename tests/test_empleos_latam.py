@@ -39,7 +39,7 @@ def test_remoteok_solo_latam_worldwide_mexico():
 def test_seccion_secundaria_en_build_y_home():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert 'pages["empleos-latam/index.html"]' in build
-    assert "JobPosting" in build.split("Empleos LATAM (/empleos-latam/)")[1][:9000]
+    assert "JobPosting" in build.split("Empleos LATAM (/empleos-latam/)")[1][:16000]
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
     # Referido primero (toggle estilo Humans Wanted, Cassiel 19 dic 22:20):
     # el segmento Entrenamiento IA va primero y activo; Empleos LATAM es
@@ -88,3 +88,12 @@ def test_onboarding_v2_conteo_vivo_url_y_relaja_filtros():
     assert "data-relax" in home
     assert "Aceptar paga por consultar" in home
     assert "Incluir roles con experiencia" in home
+
+
+def test_hubs_mexico_por_area_solo_con_3_vivas():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert '"/empleos-latam/mexico/{slug}/"' in build
+    assert "len(area_jobs) < 3" in build
+    assert "México · {html.escape(label)}" in build
+    # Sin referido en esta sección: el hub no inventa enlace de referido.
+    assert "Sin referido: aplicas directo en la fuente" in build
