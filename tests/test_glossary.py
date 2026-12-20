@@ -184,3 +184,34 @@ def test_build_genera_glosario_y_sitemap(tmp_path):
 
 def test_build_check_only_con_glosario(tmp_path):
     B.build_site(tmp_path, check_only=True)
+
+
+def test_glosario_micro_paginas_solo_con_referido(tmp_path):
+    """Loop 20 dic 2026: micro-página por término solo con vacantes
+    abiertas con referido y relación declarada; nunca «mencionan»."""
+    B.build_site(tmp_path)
+    glossary = load("glossary.json")
+    roles = {r["id"]: r for r in load("roles.json") if r["status"] == "open"}
+    platforms = {p["id"]: p for p in load("platforms.json")}
+    sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+    index = (tmp_path / "glosario" / "index.html").read_text(encoding="utf-8")
+    assert "mencionan este concepto" not in index
+    made = 0
+    for term in glossary:
+        term_roles = B.glossary_term_roles(term, roles, platforms)
+        page = tmp_path / "glosario" / term["id"] / "index.html"
+        if len(term_roles) < 2:
+            assert not page.exists(), term["id"]
+            continue
+        made += 1
+        html_out = page.read_text(encoding="utf-8")
+        assert f"Qué es {term['term']}" in html_out
+        assert "con referido donde este concepto es parte del trabajo" in html_out
+        assert f'href="/glosario/{term["id"]}/"' in index
+        assert f"<loc>https://trabajaia.com/glosario/{term['id']}/</loc>" in sitemap
+        for role in term_roles:
+            assert f"/empleos/{role['id']}/?utm_source=glosario" in html_out
+    assert made >= 5
+    # Sin referido declarado: anotación y QA rater no generan página.
+    assert not (tmp_path / "glosario" / "anotacion" / "index.html").exists()
+    assert not (tmp_path / "glosario" / "qa-rater" / "index.html").exists()

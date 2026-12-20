@@ -2599,6 +2599,21 @@ html.reduced-motion *::after {
   color: var(--ink-soft);
 }
 
+/* Conteo honesto por término + micro-página (loop 20 dic 2026): fila
+   de 44px, texto y enlace al pulgar, variables de tema claro/oscuro. */
+.glossary-count {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  min-height: 44px; margin: 0.75rem 0 0; font-size: 0.9rem; font-weight: 600;
+}
+.glossary-count a { margin-left: auto; padding: 0.65rem 0; }
+.glossary-roles { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 0.75rem; }
+.glossary-role {
+  display: flex; flex-direction: column; gap: 0.2rem;
+  border: 1px solid var(--line, var(--ink-soft)); border-radius: 14px; padding: 0.9rem 1rem;
+}
+.glossary-role a { min-height: 44px; display: flex; align-items: center; }
+.glossary-role-meta { color: var(--ink-soft); font-size: 0.9rem; }
+
 
 /* CTA fijo móvil en ficha de vacante (loop 19 dic 2026, distribución/
    conversión): la paga y el botón de aplicar quedan al alcance del pulgar

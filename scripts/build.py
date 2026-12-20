@@ -6646,11 +6646,35 @@ def render_platform_card(
     )
 
 
+def glossary_term_roles(
+    term: dict[str, Any],
+    roles_by_id: dict[str, dict[str, Any]],
+    platform_by_id: dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Vacantes del término (loop 20 dic 2026): solo abiertas (roles_by_id
+    ya es el mapa de abiertas) CON referido verificado y relación
+    declarada en el glosario. Nunca «mencionan el concepto»: ningún
+    título/resumen actual lo menciona literalmente, así que la página
+    dice «donde este concepto es parte del trabajo», que es lo que la
+    relación curada afirma. Sin referido no entra (anotación/QA rater
+    quedan fuera hasta tener referido)."""
+    out = []
+    for rid in term.get("related_roles", []):
+        role = roles_by_id.get(rid)
+        if role is None:
+            continue
+        platform = (platform_by_id or {}).get(role["platform_id"])
+        if has_referral(role, platform):
+            out.append(role)
+    return out
+
+
 def render_glossary_term(
     term: dict[str, Any],
     roles_by_id: dict[str, dict[str, Any]],
     posts_by_slug: dict[str, dict[str, Any]],
     lang: str = "es",
+    platform_by_id: dict[str, dict[str, Any]] | None = None,
 ) -> str:
     """Tarjeta de un término del glosario con enlaces a roles y guías reales.
 
@@ -6734,6 +6758,29 @@ def render_glossary_term(
             + "</ul>"
         )
 
+    term_roles = glossary_term_roles(term, roles_by_id, platform_by_id)
+    count_html = ""
+    if term_roles:
+        n = len(term_roles)
+        label = (
+            "1 vacante activa con referido donde este concepto es parte del trabajo"
+            if n == 1 else
+            f"{n} vacantes activas con referido donde este concepto es parte del trabajo"
+        )
+        # Gemini Helio Alto 20 dic: micro-página solo con >=2 vacantes
+        # (con 1 sería thin para sitemap); con 1 se enlaza la ficha.
+        if n >= 2:
+            count_link = (
+                f'<a href="/glosario/{html.escape(term["id"], quote=True)}/">Ver vacantes ›</a>'
+            )
+        else:
+            count_link = (
+                f'<a href="/empleos/{html.escape(term_roles[0]["id"], quote=True)}/'
+                f'?utm_source=glosario&utm_medium=termino&utm_campaign={html.escape(term["id"], quote=True)}">Ver vacante ›</a>'
+            )
+        count_html = (
+            f'<p class="glossary-count"><span>{label}</span> {count_link}</p>\n'
+        )
     search_blob = " ".join(
         [term["term"], term.get("term_es") or "", term["definition"], term["example"]]
     )
@@ -6743,6 +6790,7 @@ def render_glossary_term(
         f'  <h2 class="glossary-term-name">{html.escape(term["term"])}{term_es_html}</h2>\n'
         f'  <p>{html.escape(term["definition"])}</p>\n'
         f'  <p class="glossary-example"><strong>Ejemplo:</strong> {html.escape(term["example"])}</p>\n'
+        f"  {count_html}"
         f"  {related_html}\n"
         "</article>"
     )
@@ -9908,7 +9956,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     roles_by_id = {r["id"]: r for r in open_roles}
     posts_by_slug = {p["slug"]: p for p in posts}
     terms_html = "\n".join(
-        render_glossary_term(t, roles_by_id, posts_by_slug) for t in glossary_sorted
+        render_glossary_term(t, roles_by_id, posts_by_slug, platform_by_id=platform_by_id)
+        for t in glossary_sorted
     )
     index_items: list[str] = []
     seen_letters: set[str] = set()
@@ -9942,6 +9991,81 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/en/glossary/",
     )
     sitemap_paths.append("/glosario/")
+
+    # 8b. Micro-páginas por término (/glosario/<id>/, loop 20 dic 2026):
+    # solo términos con >=2 vacantes abiertas con referido y relación
+    # declarada; definición + ejemplo + vacantes con paga y fecha de
+    # verificación, enlace a la ficha (nunca referido directo desde
+    # aquí) y compartir con UTM. Sin vacantes con referido no hay
+    # página: nada de páginas vacías para SEO.
+    for term in glossary_sorted:
+        term_roles = glossary_term_roles(term, roles_by_id, platform_by_id)
+        if len(term_roles) < 2:
+            continue
+        n = len(term_roles)
+        roles_items = []
+        for role in term_roles:
+            pay = role.get("pay") or "Paga no publicada"
+            verified = role.get("last_verified") or ""
+            verified_html = (
+                f' · verificado el {html.escape(format_date_es(verified))}'
+                if verified else ""
+            )
+            roles_items.append(
+                '<li class="glossary-role">'
+                f'<a href="/empleos/{html.escape(role["id"], quote=True)}/?utm_source=glosario&utm_medium=termino&utm_campaign={html.escape(term["id"], quote=True)}">'
+                f"<strong>{html.escape(role['title'])}</strong></a>"
+                f'<span class="glossary-role-meta">{html.escape(role["platform"])} · '
+                f"{html.escape(pay)}{verified_html}</span></li>"
+            )
+        share_text = (
+            f"Qué es {term['term']} en entrenamiento de IA y "
+            f"{'1 vacante activa' if n == 1 else f'{n} vacantes activas'} "
+            "con referido donde es parte del trabajo:"
+        )
+        term_path = f"/glosario/{term['id']}/"
+        term_es_line = (
+            f'<p class="glossary-term-es">{html.escape(term["term_es"])}</p>'
+            if term.get("term_es") else ""
+        )
+        term_content = (
+            '<section class="page-header"><div class="container">'
+            f'<p class="glossary-count"><a href="/glosario/">← Glosario</a></p>'
+            f'<h1 class="page-title">Qué es {html.escape(term["term"])}</h1>'
+            f"{term_es_line}"
+            f'<p class="page-subtitle">{html.escape(term["definition"])}</p>'
+            "</div></section>"
+            '<section class="section"><div class="container">'
+            f'<p class="glossary-example"><strong>Ejemplo:</strong> {html.escape(term["example"])}</p>'
+            f'<h2 class="section-title">{"1 vacante activa" if n == 1 else f"{n} vacantes activas"} '
+            "con referido donde este concepto es parte del trabajo</h2>"
+            '<p class="section-meta">Relación declarada en nuestro glosario, '
+            "no una promesa de contratación. La paga y la fecha son las de "
+            "la última verificación de cada ficha.</p>"
+            f'<ul class="glossary-roles">{"".join(roles_items)}</ul>'
+            '<p class="glossary-count"><span>¿Te sirve para alguien?</span> '
+            f'<a href="{html.escape(whatsapp_share_url(share_text, term_path), quote=True)}" rel="noopener">WhatsApp</a> · '
+            f'<a href="{html.escape(telegram_share_url(share_text, term_path), quote=True)}" rel="noopener">Telegram</a> · '
+            f'<a href="{html.escape(linkedin_share_url(share_text, term_path), quote=True)}" rel="noopener">LinkedIn</a></p>'
+            "</div></section>"
+            + build_breadcrumb_jsonld(
+                [("Inicio", "/"), ("Glosario", "/glosario/"),
+                 (term["term"], term_path)], site["domain"])
+        )
+        meta = (
+            f"Qué significa {term['term']} en entrenamiento de IA, con ejemplo "
+            f"y {'1 vacante activa' if n == 1 else f'{n} vacantes activas'} "
+            "con referido donde es parte del trabajo."
+        )[:160]
+        pages[f"glosario/{term['id']}/index.html"] = render_page(
+            page_title=f"Qué es {term['term']} en entrenamiento de IA — {site['site_name']}",
+            meta_description=meta,
+            canonical_path=term_path,
+            content_html=term_content,
+            active_nav="glosario",
+            lang_switch_url="/en/glossary/",
+        )
+        sitemap_paths.append(term_path)
 
     # 9. Versión en inglés (Fase 1, P2-4): /en/ — home, jobs, plataformas,
     # calculadora y glosario. Solo roles/plataformas con campos _en
