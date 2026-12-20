@@ -149,7 +149,7 @@ def test_reporte_vacante_cerrada_en_ficha_y_detalle(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
-    assert "Reportar vacante cerrada o sin tareas" in home
+    assert "Reportar si ya cerró" in home
     assert "mailto:contacto@trabajaia.com?subject=" in home
     roles = json.loads((DATA / "roles.json").read_text(encoding="utf-8"))
     role = next(r for r in roles if r["status"] == "open")

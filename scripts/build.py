@@ -2727,6 +2727,71 @@ def comparativa_live_html(platform_ids, open_roles, platform_by_id, platforms_by
     )
 
 
+
+def platform_alternatives_html(platform, platforms, open_roles, platform_by_id):
+    """Bloque «Alternativas a <plataforma>» en su ficha (loop 20 dic
+    2026, patrón Wellfound/Himalayas según Gemini Helio Alto; layout
+    Astra 6.3 Light; posición AntiGravity 390 en vivo): retiene a
+    quien no entra o no encuentra tareas con 3 plataformas que HOY
+    tienen vacantes abiertas con referido verificado, enlazando solo
+    a la ficha interna (nunca directo al referido). Orden: afinidad
+    de tipos de rol con la plataforma actual y luego conteo con
+    referido (sin roles propios, solo conteo). Mercor/Outlier ya
+    tienen guía manual /alternativas/<id>/: título diferenciado y
+    enlace puente, sin repetir su contenido."""
+    pid = platform["id"]
+    own_types = {r.get("type") for r in open_roles
+                 if r["platform_id"] == pid and r.get("type")}
+    candidates = []
+    for other in platforms:
+        oid = other["id"]
+        if oid == pid:
+            continue
+        roles = [r for r in open_roles if r["platform_id"] == oid
+                 and has_referral(r, platform_by_id.get(oid))]
+        if not roles:
+            continue
+        affinity = len(own_types & {r.get("type") for r in roles})
+        dates = [r["last_verified"] for r in roles
+                 if is_valid_date(r.get("last_verified"))]
+        candidates.append((affinity, len(roles), max(dates) if dates else "",
+                           other, roles))
+    if not candidates:
+        return ""
+    candidates.sort(key=lambda c: (-c[0], -c[1], c[3]["id"]))
+    rows = ""
+    for _, count, last, other, _ in candidates[:3]:
+        when = (f" · verificado el {format_date_short_es(last)}"
+                if last else "")
+        meta = (f"{count} vacante{'s' if count != 1 else ''} "
+                f"con referido{when}")
+        rows += (
+            f'<li><a href="/plataformas/{html.escape(other["id"], quote=True)}'
+            f'?utm_source=plataforma&utm_medium=alternativas'
+            f'&utm_campaign={html.escape(pid, quote=True)}">'
+            f'<span class="alt-main"><b>{html.escape(other["name"])}</b>'
+            f'<span>{html.escape(other.get("focus") or "")}</span></span>'
+            f'<span class="alt-meta">{html.escape(meta)}</span>'
+            '<span aria-hidden="true">›</span></a></li>'
+        )
+    manual = pid in ("mercor", "outlier")
+    title = ("Otras opciones abiertas hoy" if manual
+             else f"Alternativas a {platform['name']}")
+    bridge = (
+        f'<p class="alt-note"><a href="/alternativas/{pid}/">'
+        f'Ver guía de alternativas a {html.escape(platform["name"])} ›</a></p>'
+        if manual else "")
+    return (
+        '<section class="section alt-block" aria-label="'
+        f'{html.escape(title, quote=True)}"><div class="container">'
+        f'<h2 class="section-title">{html.escape(title)}</h2>'
+        '<p class="section-meta">Con vacantes y referido verificado hoy. '
+        'Cada empresa define admisión, tareas y pagos.</p>'
+        f'<ul class="alt-rows">{rows}</ul>{bridge}'
+        '</div></section>'
+    )
+
+
 CV_STOPWORDS = {
     "para", "con", "una", "uno", "los", "las", "del", "por", "que", "como",
     "desde", "remoto", "remota", "experto", "experta", "expert", "generalist",
@@ -8845,6 +8910,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "pay_terms_html": pay_terms_html(platform, "es"),
                 "trust_html": platform_trust_html(platform, len(p_roles)),
                 "legitimacy_badge_html": render_legitimacy_badge(legit_by_slug[pid], "ficha"),
+                "alternatives_top_html": (
+                    "" if p_roles else platform_alternatives_html(
+                        platform, sorted_platforms, open_roles,
+                        platform_by_id)),
+                "alternatives_html": (
+                    platform_alternatives_html(
+                        platform, sorted_platforms, open_roles,
+                        platform_by_id) if p_roles else ""),
             },
         )
         # JSON-LD FAQPage con las mismas preguntas visibles de la ficha.
