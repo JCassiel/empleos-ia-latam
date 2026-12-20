@@ -2871,3 +2871,33 @@ html.reduced-motion *::after {
 .section--compact .role-pay { font-size: 1.1rem; }
 .section--compact .ledger-top { margin-bottom: 0.35rem; }
 .section--compact .card-tags { margin-bottom: 0.35rem; }
+
+/* Táctiles ≥44px en tarjeta y footer (loop 20 dic ronda 13:27;
+   AntiGravity 390 en vivo ronda 11:42: plataforma 40px, «¿Cómo
+   verificamos esta tarifa?» 21px, título h3 22px, footer 18–22px).
+   Área expandida con margen negativo / ::after, cero cambio de
+   layout: Aplicar no se empuja fuera del fold. Claro/oscuro por
+   variables existentes, sin cajas nuevas. */
+.card-platform-link { min-height: 44px; margin-block: -2px; }
+.card-title a { position: relative; }
+.card-title a::after { content: ""; position: absolute; inset: -12px 0; }
+.como-verificamos-link { margin: 0.25rem 0 0; }
+.como-verificamos-link a {
+  display: inline-flex; align-items: center;
+  min-height: 44px; margin-block: -11px;
+  padding-inline: 0.25rem; margin-inline: -0.25rem;
+}
+.footer-nav a {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding-inline: 0.25rem; margin-inline: -0.25rem;
+}
+/* Foco visible también en los táctiles expandidos (Gemini Helio Alto
+   ronda 13:27: el área crece pero el foco seguía de 21px). */
+.card-platform-link:focus-visible,
+.card-title a:focus-visible,
+.como-verificamos-link a:focus-visible,
+.footer-nav a:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
