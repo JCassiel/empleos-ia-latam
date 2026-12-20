@@ -778,6 +778,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
         </div>
       </div>
       <p class="nuevos-visita" id="nuevos-visita" hidden><span id="nuevos-visita-txt"></span><button type="button" id="nuevos-visita-btn" aria-pressed="false">Ver nuevas ›</button></p>
+      <p class="nuevos-visita" id="ahora-paga" hidden><span id="ahora-paga-txt"></span><button type="button" id="ahora-paga-btn" aria-pressed="false">Ver ›</button></p>
       <div class="active-filters" id="active-filters" aria-label="Filtros activos"></div>
     </div>
 
@@ -1425,7 +1426,7 @@ const state = {
   theme: resolvedTheme,
   reducedMotion: !!savedPrefs.reducedMotion,
   tab:'all',
-  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false },
+  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false, ahoraPaga:false },
   filters:{ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' },
   sort:'fit',
   page:1,
@@ -1469,6 +1470,8 @@ function persistMesa(){
    cero nuevos = línea oculta. */
 const LS_VISTO = 'trabajaia:visto-v1';
 const SS_NUEVOS = 'trabajaia:nuevos-sesion';
+const SS_PAGA = 'trabajaia:ahora-paga-sesion';
+let AHORA_PAGA = new Set();
 const NUEVOS_VISITA = (() => {
   const partnerJobs = JOBS.filter(j => j.partner);
   const currentIds = partnerJobs.map(j => j.id);
@@ -1495,7 +1498,23 @@ const NUEVOS_VISITA = (() => {
     }
     try { sessionStorage.setItem(SS_NUEVOS, JSON.stringify(nuevos)); } catch {}
   }
-  saveJSON(LS_VISTO, { ids: currentIds, at: new Date().toISOString() });
+  // Ahora publica su paga: solo IDs ya vistos sin tarifa que hoy sí
+  // publican (partner + hasPay). Sin mapa previo = silencio (primera
+  // visita con este esquema guarda snapshot, no anuncia backlog).
+  let sessionPaga = null;
+  try { const rawP = sessionStorage.getItem(SS_PAGA); if (rawP) sessionPaga = JSON.parse(rawP); } catch { sessionPaga = null; }
+  if (Array.isArray(sessionPaga)) {
+    const aliveP = new Set(currentIds);
+    AHORA_PAGA = new Set(sessionPaga.filter(id => aliveP.has(id)));
+  } else {
+    const prevP = loadJSON(LS_VISTO, null);
+    if (prevP && prevP.pay && typeof prevP.pay === 'object') {
+      AHORA_PAGA = new Set(partnerJobs.filter(j => prevP.pay[j.id] === false && j.hasPay).map(j => j.id));
+    }
+    try { sessionStorage.setItem(SS_PAGA, JSON.stringify([...AHORA_PAGA])); } catch {}
+  }
+  const payMap = {}; partnerJobs.forEach(j => { payMap[j.id] = !!j.hasPay; });
+  saveJSON(LS_VISTO, { ids: currentIds, pay: payMap, at: new Date().toISOString() });
   return new Set(nuevos);
 })();
 function renderNuevosVisita(){
@@ -1512,6 +1531,22 @@ function renderNuevosVisita(){
   btn.textContent = on ? 'Ver todas' : (n === 1 ? 'Ver nueva ›' : 'Ver nuevas ›');
   btn.setAttribute('aria-pressed', String(on));
   if (!btn.dataset.bound) { btn.dataset.bound = '1'; btn.onclick = () => { state.quick.nuevosVisita = !state.quick.nuevosVisita; state.page = 1; renderFeed(true); }; }
+}
+
+function renderAhoraPaga(){
+  const wrap = document.getElementById('ahora-paga');
+  if (!wrap) return;
+  const n = AHORA_PAGA.size;
+  wrap.hidden = n === 0;
+  if (!n) return;
+  const on = !!state.quick.ahoraPaga;
+  document.getElementById('ahora-paga-txt').textContent = on
+    ? 'Paga recién publicada'
+    : (n === 1 ? '1 vacante ahora publica su paga' : n + ' vacantes ahora publican su paga');
+  const btn = document.getElementById('ahora-paga-btn');
+  btn.textContent = on ? 'Ver todas' : 'Ver ›';
+  btn.setAttribute('aria-pressed', String(on));
+  if (!btn.dataset.bound) { btn.dataset.bound = '1'; btn.onclick = () => { state.quick.ahoraPaga = !state.quick.ahoraPaga; state.page = 1; renderFeed(true); }; }
 }
 
 /* ===== 4. CURRENCY, FIT & BADGE HELPERS ===== */
@@ -1584,6 +1619,7 @@ function getFilteredJobs(opts = {}){
     if (state.quick.withPay && !job.hasPay) return false;
     if (state.quick.freshWeek && !(job.verifiedDaysAgo !== null && job.verifiedDaysAgo <= 7)) return false;
     if (state.quick.nuevosVisita && !NUEVOS_VISITA.has(job.id)) return false;
+    if (state.quick.ahoraPaga && !AHORA_PAGA.has(job.id)) return false;
 
     const f = state.filters;
     if (f.types.length && !f.types.includes(job.type)) return false;
@@ -1649,6 +1685,7 @@ function renderActiveFilters(){
   if (state.quick.withPay) pills.push({ label:'Con tarifa', clear:()=>{ state.quick.withPay=false; } });
   if (state.quick.freshWeek) pills.push({ label:'Verificadas esta semana', clear:()=>{ state.quick.freshWeek=false; } });
   if (state.quick.nuevosVisita) pills.push({ label:'Solo vacantes nuevas', clear:()=>{ state.quick.nuevosVisita=false; } });
+  if (state.quick.ahoraPaga) pills.push({ label:'Paga recién publicada', clear:()=>{ state.quick.ahoraPaga=false; } });
   ['types','tiers','semaforos','difficulties','exp'].forEach(k => {
     state.filters[k].forEach(v => pills.push({ label:v, clear:()=>{ state.filters[k]=state.filters[k].filter(x=>x!==v); } }));
   });
@@ -1688,7 +1725,7 @@ function renderActiveFilters(){
 function clearAllFilters(){
   state.query=''; document.getElementById('search-input').value='';
   state.tab='all';
-  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false };
+  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false, ahoraPaga:false };
   state.filters={ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' };
   state.page=1;
   renderFeed(true);
@@ -1814,6 +1851,7 @@ function renderFeed(withSkeleton = false){
   renderTabs();
   renderActiveFilters();
   renderNuevosVisita();
+  renderAhoraPaga();
 
   const filtered = sortJobs(getFilteredJobs());
   const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
