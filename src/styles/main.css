@@ -1805,6 +1805,33 @@ input[type="search"] {
   color: var(--ink-soft);
 }
 
+/* «Antes de postular» (loop 20 dic 2026): checklist compacta sin caja
+ * grande; solo condiciones registradas, antes del botón de aplicar. */
+.antes-postular {
+  margin: 0.9rem 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+}
+
+.antes-postular h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.antes-postular-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.antes-postular-note {
+  margin-top: 0.45rem !important;
+  font-size: 0.85rem;
+}
+
 /* Badges y bloques de auditoría de legitimidad */
 .legitimacy-badge {
   max-width: min(calc(100% - 2.5rem), 1080px);

@@ -6628,6 +6628,68 @@ def poder_adquisitivo_context(
     }
 
 
+def antes_de_postular_html(role: dict[str, Any], lang: str = "es") -> str:
+    """Checklist «Antes de postular» (loop 20 dic 2026, idea Astra 6.3).
+
+    Solo condiciones explícitas registradas en la ficha: ubicación,
+    dificultad, paga publicada (o su ausencia), horas solo si constan
+    (3/77) y fecha de última verificación. Nunca infiere flexibilidad,
+    requisitos ni elegibilidad más allá del campo registrado; lo que
+    no consta se dice como «no publicado», no se rellena.
+    """
+    en = lang == "en"
+    location = LOCATION_EN.get(role["location"], role["location"]) if en else role["location"]
+    difficulty = (DIFFICULTY_LABELS_EN if en else DIFFICULTY_LABELS)[role["difficulty"]]
+    pay_display, _cls, has_pay, _low, _top = role_pay_display(role.get("pay"), lang)
+    items: list[str] = []
+    if en:
+        items.append(f"Listed location: <strong>{html.escape(location)}</strong> — confirm your country is accepted in the original posting.")
+        items.append(f"Estimated difficulty (TrabajaIA): <strong>{html.escape(difficulty)}</strong>.")
+        if has_pay:
+            items.append(f"Published pay: <strong>{html.escape(pay_display)}</strong> — the platform confirms the final rate.")
+        else:
+            items.append("Pay <strong>not published</strong> in the listing — check it before investing time in tests.")
+        hours = role.get("hours_per_week")
+        if hours is not None:
+            hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+            items.append(f"Published hours: <strong>{hours_str} h/week</strong>.")
+        else:
+            items.append("Weekly hours <strong>not published</strong> — we don't assume a flexible schedule.")
+        if role.get("last_verified"):
+            items.append(
+                "Last verified on TrabajaIA: "
+                f"<strong>{html.escape(format_date_en(role['last_verified']))}</strong>."
+            )
+        title, note = "Before you apply, check this", "Only what's recorded for this listing — anything not listed here isn't published, and we don't fill it in."
+    else:
+        items.append(f"Ubicación registrada: <strong>{html.escape(location)}</strong> — confirma que tu país está aceptado en la publicación original.")
+        items.append(f"Dificultad estimada en TrabajaIA: <strong>{html.escape(difficulty)}</strong>.")
+        if has_pay:
+            items.append(f"Paga publicada: <strong>{html.escape(pay_display)}</strong> — la plataforma confirma la tarifa final.")
+        else:
+            items.append("Paga <strong>no publicada</strong> en la vacante — revísala antes de invertir tiempo en pruebas.")
+        hours = role.get("hours_per_week")
+        if hours is not None:
+            hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
+            items.append(f"Horas publicadas: <strong>{hours_str} h/semana</strong>.")
+        else:
+            items.append("Horas semanales <strong>no publicadas</strong> — no asumimos horario flexible.")
+        if role.get("last_verified"):
+            items.append(
+                "Última verificación en TrabajaIA: "
+                f"<strong>{html.escape(format_date_es(role['last_verified']))}</strong>."
+            )
+        title, note = "Antes de postular, revisa esto", "Solo lo registrado en esta vacante: lo que no aparece aquí no está publicado y no lo rellenamos."
+    lis = "".join(f"<li>{item}</li>" for item in items)
+    return (
+        '<div class="antes-postular">'
+        f"<h3>{title}</h3>"
+        f'<ul class="antes-postular-list">{lis}</ul>'
+        f'<p class="antes-postular-note">{note}</p>'
+        "</div>"
+    )
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -6817,6 +6879,7 @@ def render_role_detail(
             "stale_html": stale_html,
             "apply_url": role_apply_url(role, platform),
             "direct_apply_html": direct_apply_html(role, platform, lang, referral_count, total_ai_count),
+            "antes_postular_html": antes_de_postular_html(role, lang),
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
