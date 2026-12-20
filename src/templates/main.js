@@ -1535,6 +1535,20 @@
     });
   }
 
+
+  // CTA fijo de ficha solo tras salir el Aplicar del hero de pantalla
+  // (loop 20 dic, Gemini Helio Alto + Astra 6.3): sin duplicar la
+  // acción en el primer pantallazo; sin JS queda visible como antes.
+  function initStickyApply() {
+    var sticky = document.querySelector(".sticky-apply");
+    var heroCta = document.querySelector(".platform-detail-actions .btn--accent");
+    if (!sticky || !heroCta || !("IntersectionObserver" in window)) return;
+    sticky.classList.add("sticky-apply--hidden");
+    new IntersectionObserver(function (entries) {
+      sticky.classList.toggle("sticky-apply--hidden", entries[0].isIntersecting);
+    }).observe(heroCta);
+  }
+
   initTheme();
   initMenu();
   initLocalCurrency();
@@ -1547,6 +1561,7 @@
   if (catalog) initCatalog(catalog);
   initHoursSlider();
   initTracking();
+  initStickyApply();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);
   const compatPanel = document.querySelector("#compat-panel");

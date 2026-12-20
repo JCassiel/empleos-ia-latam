@@ -21,3 +21,12 @@ def test_sticky_apply_solo_movil():
     assert "@media (max-width: 767px)" in bloque
     assert "position: fixed" in bloque
     assert "safe-area-inset-bottom" in bloque
+
+
+def test_sticky_apply_solo_tras_scroll():
+    # Gemini/Astra 20 dic: no duplicar Aplicar en el primer pantallazo.
+    js = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
+    assert "initStickyApply" in js and "IntersectionObserver" in js
+    css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".sticky-apply--hidden" in css
+    assert "prefers-reduced-motion" in css

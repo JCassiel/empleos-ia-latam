@@ -25,11 +25,9 @@
       <div class="platform-detail-actions">
         <a class="btn btn--accent" href="{{ apply_url }}" target="_blank" rel="noopener">Apply at {{ platform }}</a>
         <a class="btn btn--ghost" href="{{ platform_url }}">View platform</a>
-        <a class="btn btn--ghost" href="{{ share_url }}" target="_blank" rel="noopener">Share on WhatsApp</a>
-        <a class="btn btn--ghost" href="{{ share_telegram_url }}" target="_blank" rel="noopener">Share on Telegram</a>
-        <a class="btn btn--ghost" href="{{ share_linkedin_url }}" target="_blank" rel="noopener" aria-label="Share this role on LinkedIn">Share on LinkedIn</a>
         <button type="button" class="btn btn--ghost track-btn" data-track-role="{{ id }}" data-label-off="I applied to this role" data-label-on="✓ Applied" aria-pressed="false">I applied to this role</button>
       </div>
+      <p class="share-line">Share: <a href="{{ share_url }}" target="_blank" rel="noopener" aria-label="Share this role on WhatsApp">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener" aria-label="Share this role on Telegram">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener" aria-label="Share this role on LinkedIn">LinkedIn</a></p>
     </div>
   </div>
 </section>

@@ -1759,6 +1759,18 @@ input[type="search"] {
   gap: 0.75rem;
 }
 
+/* Compartir compacto en ficha (loop 20 dic 2026, auditoría AntiGravity
+   390px): una línea discreta en vez de tres botones grandes antes del
+   detalle; enlaces de 44px al pulgar, claro/oscuro por variables. */
+.share-line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem;
+  margin: 0.5rem 0 0; font-size: 0.92rem; color: var(--ink-soft);
+}
+.share-line a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 0.25rem; font-weight: 600;
+}
+
 .detail-related {
   margin-top: 2rem;
 }
@@ -2634,6 +2646,9 @@ html.reduced-motion *::after {
   }
   .sticky-apply-btn { flex: 0 0 auto; min-height: 44px; }
   body:has(.sticky-apply) { padding-bottom: 76px; }
+  .sticky-apply { transition: transform 0.25s ease, visibility 0.25s; }
+  .sticky-apply--hidden { transform: translateY(110%); visibility: hidden; }
+  @media (prefers-reduced-motion: reduce) { .sticky-apply { transition: none; } }
 }
 
 /* Bloque bajo CTA «Más vacantes para ti en <país>» (loop 20 dic 2026):

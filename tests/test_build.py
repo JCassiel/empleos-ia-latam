@@ -2158,9 +2158,13 @@ def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
-    assert "Compartir por WhatsApp" in page
+    # Loop 20 dic: compartir compacto en una línea, no tres botones
+    # grandes antes del detalle; Aplicar sigue protagonista.
+    assert 'class="share-line">Compartir:' in page
+    assert "Compartir por WhatsApp</a>" not in page
+    assert page.index("Aplicar en") < page.index('class="share-line"') < page.index("Sobre este rol")
     assert "wa.me/?text=" in page
-    assert "Compartir por Telegram" in page
+    assert "t.me/share/url?url=" in page
     assert "t.me/share/url?url=" in page
     assert "trabajaia.com%2Fempleos%2Frubrics-expert-generalist-mercor%2F" in page
     first_post = sorted(B.POSTS_DIR.glob("*.md"))[0]
