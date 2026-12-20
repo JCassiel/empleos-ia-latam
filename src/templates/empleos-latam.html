@@ -4,6 +4,7 @@
 .latam-head h1{font-size:clamp(28px,6vw,42px);line-height:1.08;margin:6px 0}
 .latam-head p{color:var(--muted);max-width:68ch;line-height:1.55}
 .latam-note{background:var(--subtle);border:1px solid var(--border);border-radius:16px;padding:14px 18px;line-height:1.55;margin:18px 0}
+.latam-hubs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.latam-hubs a{border:1px solid var(--border);background:var(--subtle);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:700;text-decoration:none;font-size:14px}.latam-hubs a[aria-current="page"]{background:var(--grad-copper);color:#fff;border-color:transparent}
 .latam-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .latam-filters button{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer;transition:transform .15s ease}
 .latam-filters button[aria-pressed="true"]{background:var(--grad-copper);color:#fff;border-color:transparent}
@@ -25,10 +26,11 @@
 <section class="latam-wrap" aria-labelledby="latam-title">
   <div class="latam-head">
     <p class="eyebrow">EMPLEOS LATAM · SECCIÓN SECUNDARIA</p>
-    <h1 id="latam-title">Empleos remotos para Latinoamérica</h1>
-    <p>{{ count_label }} vacantes remotas que declaran elegibilidad desde México o LATAM, recolectadas a diario de tableros públicos. Se retiran solas cuando vencen.</p>
+    <h1 id="latam-title">{{ h1_label }}</h1>
+    <p>{{ count_label }} vacantes remotas {{ intro_label }}, recolectadas a diario de tableros públicos. Se retiran solas cuando vencen.</p>
   </div>
   <div class="latam-note"><strong>Transparencia:</strong> nuestra sección principal son las <a href="/empleos/">vacantes de entrenamiento de IA con referido verificado</a>. Estos empleos LATAM <strong>no tienen enlace de referido</strong>: aplicas directo en la fuente original (Jobicy o Remote OK, acreditadas en cada ficha) y TrabajaIA no gana nada si aplicas. Están aquí porque a mucha gente le sirven.</div>
+  {{{ hubs_html }}}
   <div class="latam-filters" role="group" aria-label="Filtrar por elegibilidad">
     <button type="button" data-filter="all" aria-pressed="true">Todas</button>
     <button type="button" data-filter="mexico" aria-pressed="false">Desde México</button>

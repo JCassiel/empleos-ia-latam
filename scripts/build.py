@@ -7907,10 +7907,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         keys = []
         if "mexico" in g or "méxico" in g:
             keys.append("mexico")
-        if "latam" in g or "latin america" in g or "argentina" in g or "colombia" in g or "chile" in g or "peru" in g or "brazil" in g:
+        region_latam = "latam" in g or "latin america" in g
+        if region_latam or any(c in g for c in
+                               ("argentina", "colombia", "chile", "peru", "brazil")):
             keys.append("latam")
         if "anywhere" in g or "worldwide" in g:
             keys.append("anywhere")
+        # Región LATAM o cualquier país también es elegible desde México;
+        # un país LATAM específico (p. ej. solo Brazil) NO lo es.
+        if (region_latam or "anywhere" in keys) and "mexico" not in keys:
+            keys.append("mexico")
         return " ".join(keys) or "latam"
 
     def _latam_card(job: dict) -> str:
@@ -7934,6 +7940,32 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "</article>"
         )
 
+    _LATAM_HUBS = [
+        ("mexico", "mexico", "Empleos remotos desde México",
+         "que declaran elegibilidad desde México"),
+        ("latam", "latam", "Empleos remotos para LATAM",
+         "que declaran elegibilidad desde Latinoamérica"),
+        ("cualquier-pais", "anywhere", "Empleos remotos desde cualquier país",
+         "abiertos a cualquier país, incluido México"),
+    ]
+
+    def _latam_hubs_html(current: str | None) -> str:
+        links = []
+        for slug, key, h1, _intro in _LATAM_HUBS:
+            n = sum(1 for j in latam_jobs
+                    if key in _latam_geo_keys(j["geo"]).split())
+            if n < 5:
+                continue
+            cur = ' aria-current="page"' if slug == current else ""
+            label = {"mexico": "Desde México", "latam": "Para LATAM",
+                     "cualquier-pais": "Cualquier país"}[slug]
+            links.append(
+                f'<a href="/empleos-latam/{slug}/"{cur}>{html.escape(label)} ({n})</a>')
+        if not links:
+            return ""
+        return ('<nav class="latam-hubs" aria-label="Empleos por elegibilidad">'
+                + "".join(links) + "</nav>")
+
     pages["empleos-latam/index.html"] = render_page(
         page_title=f"Empleos remotos para Latinoamérica — {site['site_name']}",
         meta_description=(
@@ -7944,12 +7976,41 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/empleos-latam/",
         content_html=render_template(empleos_latam_tpl, {
             "count_label": str(len(latam_jobs)),
+            "h1_label": "Empleos remotos para Latinoamérica",
+            "intro_label": "que declaran elegibilidad desde México o LATAM",
+            "hubs_html": _latam_hubs_html(None),
             "updated_label": latam_data.get("updated") or today_mx.isoformat(),
             "cards_html": "".join(_latam_card(j) for j in latam_jobs),
         }),
         active_nav="empleos",
     )
     sitemap_paths.append("/empleos-latam/")
+    # Hubs pSEO por elegibilidad (19 dic): solo con >=5 vivas, al sitemap;
+    # banner a IA con referido ya va en la plantilla. Sin referido aquí.
+    for hub_slug, hub_key, hub_h1, hub_intro in _LATAM_HUBS:
+        hub_jobs = [j for j in latam_jobs
+                    if hub_key in _latam_geo_keys(j["geo"]).split()]
+        if len(hub_jobs) < 5:
+            continue
+        pages[f"empleos-latam/{hub_slug}/index.html"] = render_page(
+            page_title=f"{hub_h1} — {site['site_name']}",
+            meta_description=(
+                f"{len(hub_jobs)} empleos remotos {hub_intro}, actualizados "
+                "a diario desde Jobicy y Remote OK. Sin referido: aplicas "
+                "directo en la fuente."
+            )[:160],
+            canonical_path=f"/empleos-latam/{hub_slug}/",
+            content_html=render_template(empleos_latam_tpl, {
+                "count_label": str(len(hub_jobs)),
+                "h1_label": hub_h1,
+                "intro_label": hub_intro,
+                "hubs_html": _latam_hubs_html(hub_slug),
+                "updated_label": latam_data.get("updated") or today_mx.isoformat(),
+                "cards_html": "".join(_latam_card(j) for j in hub_jobs),
+            }),
+            active_nav="empleos",
+        )
+        sitemap_paths.append(f"/empleos-latam/{hub_slug}/")
     for job in latam_jobs:
         canonical = f"/empleos-latam/{job['slug']}/"
         jobposting = {

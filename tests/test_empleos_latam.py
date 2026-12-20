@@ -39,10 +39,19 @@ def test_remoteok_solo_latam_worldwide_mexico():
 def test_seccion_secundaria_en_build_y_home():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert 'pages["empleos-latam/index.html"]' in build
-    assert "JobPosting" in build.split("Empleos LATAM (/empleos-latam/)")[1][:6000]
+    assert "JobPosting" in build.split("Empleos LATAM (/empleos-latam/)")[1][:9000]
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
     # Referido primero: el swipe/IA va antes que el enlace LATAM secundario.
     assert home.index("Haz match con vacantes") < home.index("/empleos-latam/")
     tpl = (REPO / "src/templates/empleos-latam.html").read_text(encoding="utf-8")
     assert "no tienen enlace de referido" in tpl
     assert "prefers-reduced-motion" in tpl
+
+
+def test_hubs_pseo_elegibilidad_y_filtro_mexico():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert '("mexico", "mexico"' in build and "len(hub_jobs) < 5" in build
+    # LATAM/Anywhere también elegible desde México (filtro y hub).
+    assert 'keys.append("mexico")' in build
+    tpl = (REPO / "src/templates/empleos-latam.html").read_text(encoding="utf-8")
+    assert "{{{ hubs_html }}}" in tpl and "{{ h1_label }}" in tpl
