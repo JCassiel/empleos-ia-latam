@@ -21,6 +21,13 @@ export default {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
       headers.set(name, value);
     }
+    // Solo el widget /embed/ puede incrustarse en sitios ajenos
+    // (blogs/Notion/Discord); el resto sigue DENY anti-clickjacking.
+    const path = new URL(request.url).pathname;
+    if (path === "/embed" || path.startsWith("/embed/")) {
+      headers.delete("X-Frame-Options");
+      headers.set("Content-Security-Policy", "frame-ancestors *");
+    }
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

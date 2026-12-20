@@ -165,8 +165,13 @@ def test_build_headers_seguridad_sin_csp():
     assert "X-Frame-Options: DENY" in headers
     assert "X-Content-Type-Options: nosniff" in headers
     assert "Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()" in headers
-    # Sin CSP a propósito: scripts/estilos inline la romperían.
-    assert "Content-Security-Policy" not in headers
+    # Sin CSP general a propósito: scripts/estilos inline la
+    # romperían. Única excepción: frame-ancestors en /embed/* para
+    # el widget incrustable (loop 20 dic 2026).
+    assert headers.count("Content-Security-Policy") == 1
+    assert "Content-Security-Policy: frame-ancestors *" in headers
+    assert headers.index("/embed/*") < headers.index(
+        "Content-Security-Policy")
 
 
 def test_worker_aplica_cabeceras_en_direct_upload():

@@ -1,0 +1,44 @@
+<!-- src/templates/incrustar.html — Widget incrustable (loop 20 dic
+     2026): distribución para blogs/Notion/Discord; el widget enlaza a
+     fichas internas con referido, nunca directo al referido. -->
+<style>
+.embed-preview{width:100%;max-width:520px;height:430px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.embed-code{width:100%;min-height:88px;padding:12px;border:1px solid var(--border);border-radius:12px;font:13px/1.5 ui-monospace,monospace;background:var(--surface);color:inherit}
+.embed-copy{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;font-weight:700;cursor:pointer}
+.embed-rows{list-style:none;margin:0;padding:0}
+.embed-rows li{border-top:1px solid var(--border);padding:10px 2px;font-size:15px}
+</style>
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Incrustar vacantes</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ reference_label }} · Se regenera con el tablero, sin que muevas nada</p>
+    <h1 class="page-title">Incrusta las vacantes en tu sitio</h1>
+    <p class="page-subtitle">Un widget gratis con las vacantes de entrenamiento de IA mejor pagadas según el rango publicado, solo con enlace de referido verificado. Pégalo en tu blog, Notion o comunidad y se actualiza solo cada vez que TrabajaIA revisa el tablero.</p>
+  </div>
+</section>
+<section class="section" aria-label="Vista previa y código del widget">
+  <div class="container">
+    <h2 class="section-title">Así se ve</h2>
+    <iframe class="embed-preview" src="/embed/" title="Vista previa del widget de vacantes de TrabajaIA" loading="lazy"></iframe>
+    <h2 class="section-title">Copia y pega este código</h2>
+    <textarea class="embed-code" id="embed-code" readonly aria-label="Código para incrustar el widget">{{ embed_code }}</textarea>
+    <button class="btn btn--primary embed-copy" id="embed-copy" type="button">Copiar código</button>
+    <p class="section-meta" id="embed-copy-status" aria-live="polite"></p>
+    <h2 class="section-title">Cómo funciona</h2>
+    <ul class="embed-rows">
+      <li>Muestra {{ embed_count }} vacantes abiertas con referido verificado, máximo una por plataforma, ordenadas por el punto medio del rango publicado.</li>
+      <li>Cada vacante enlaza a su ficha en TrabajaIA, donde está el enlace de referido; el widget nunca enlaza directo a la plataforma.</li>
+      <li>La paga es la publicada por cada plataforma: no garantiza horas, ingresos ni que acepten tu perfil o tu país. Revisa cada ficha.</li>
+      <li>Sin cuenta, sin clave y sin rastreo extra: es una página estática de TrabajaIA dentro de un marco.</li>
+      <li>Los enlaces llevan a fichas de TrabajaIA; algunos incluyen referido y podemos recibir una compensación si te registras, sin costo para ti.</li>
+      <li>En Discord no se puede incrustar: comparte el enlace de esta página o el RSS de vacantes de <a href="/datos-abiertos/?utm_source=incrustar&utm_medium=recurso">datos abiertos</a>.</li>
+    </ul>
+    <p class="section-meta">¿Prefieres datos? <a href="/datos-abiertos/?utm_source=incrustar&utm_medium=recurso">CSV, RSS y tarifas abiertas</a> · Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){var b=document.getElementById('embed-copy'),t=document.getElementById('embed-code'),s=document.getElementById('embed-copy-status');if(!b||!t)return;b.addEventListener('click',function(){t.select();function ok(){s.textContent='Código copiado. Pégalo donde quieras mostrar las vacantes.';}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,function(){document.execCommand('copy');ok();});}else{document.execCommand('copy');ok();}});})();
+</script>

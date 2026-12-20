@@ -2517,6 +2517,92 @@ def acepta_mexico_rows_html(rows: list, estado: str) -> str:
     return out
 
 
+def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
+    """Roles del widget /embed/ (loop 20 dic 2026): solo abiertos con
+    referido verificado y rango por hora completo (un «hasta» suelto
+    inflaría el orden), ordenados por punto medio publicado y máximo
+    uno por plataforma para que el widget no sea de una sola marca.
+    Cada fila enlaza a la ficha interna, nunca directo al referido."""
+    scored = []
+    for r in open_roles:
+        if not has_referral(r, platform_by_id.get(r["platform_id"])):
+            continue
+        rng = parse_pay_range(r.get("pay"))
+        if not rng or rng[0] is None or rng[1] is None:
+            continue
+        scored.append(((rng[0] + rng[1]) / 2, r))
+    scored.sort(key=lambda t: (-t[0], t[1]["title"]))
+    out, seen = [], set()
+    for _mid, r in scored:
+        if r["platform_id"] in seen:
+            continue
+        seen.add(r["platform_id"])
+        out.append(r)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def embed_rows_html(roles: list) -> str:
+    out = ""
+    for r in roles:
+        href = (f"/empleos/{r['id']}/?utm_source=embed"
+                "&utm_medium=widget&utm_campaign=incrustar")
+        fecha = r.get("last_verified") or ""
+        meta = " · ".join(x for x in [
+            r.get("platform") or "", str(r.get("pay") or ""),
+            f"verificada el {format_date_es(fecha)}" if fecha else "",
+        ] if x)
+        out += (
+            f'<li><a href="{html.escape(href, quote=True)}" '
+            f'target="_blank" rel="noopener">'
+            f'<b>{html.escape(r["title"])}</b>'
+            f'<span>{html.escape(meta)}</span></a></li>'
+        )
+    return out
+
+
+def build_embed_html(roles: list, reference_label: str, domain: str) -> str:
+    """Página autónoma del widget: sin nav ni scripts, noindex, tema
+    por prefers-color-scheme y enlaces que abren la ficha en pestaña
+    nueva. Solo /embed/ puede incrustarse (excepción en el Worker);
+    el resto del sitio sigue con X-Frame-Options: DENY."""
+    rows = embed_rows_html(roles) or (
+        '<li class="vacio">Hoy no hay vacantes con rango publicado '
+        'para mostrar. Vuelve pronto.</li>')
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="Widget de TrabajaIA con las vacantes de entrenamiento de IA mejor pagadas según el rango publicado, solo con referido verificado.">
+<link rel="canonical" href="https://{html.escape(domain)}/embed/">
+<meta property="og:title" content="Vacantes de entrenamiento de IA — TrabajaIA">
+<meta property="og:description" content="Widget incrustable de vacantes con referido verificado.">
+<meta name="twitter:card" content="summary">
+<title>Vacantes de entrenamiento de IA — TrabajaIA</title>
+<style>
+*{{box-sizing:border-box}}body{{margin:0;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1c1a17;background:#fff}}
+@media(prefers-color-scheme:dark){{body{{color:#f2efe9;background:#171512}}a{{color:inherit}}.meta{{opacity:.72}}li{{border-color:#33302a}}}}
+.wrap{{padding:14px 16px}}h1{{font-size:16px;margin:0 0 2px}}.meta{{font-size:12.5px;opacity:.72;margin:0 0 8px}}
+ul{{list-style:none;margin:0;padding:0}}li{{border-top:1px solid #e6e1d8}}
+li a{{display:block;min-height:44px;padding:9px 2px;text-decoration:none;color:inherit}}
+li b{{display:block;font-size:14.5px}}li span{{display:block;font-size:12.5px;opacity:.75;margin-top:1px}}
+.vacio{{padding:12px 2px;font-size:14px;opacity:.8}}
+.foot{{font-size:12.5px;margin:10px 0 0}}.foot a{{font-weight:700;text-decoration:none}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Vacantes de entrenamiento de IA</h1>
+<p class="meta">Mejor pagadas según el rango publicado · Actualizado: {html.escape(reference_label)} · Paga publicada no garantiza horas ni elegibilidad.</p>
+<ul>{rows}</ul>
+<p class="foot"><a href="https://{html.escape(domain)}/empleos/?utm_source=embed&amp;utm_medium=widget&amp;utm_campaign=incrustar" target="_blank" rel="noopener">Ver todas en TrabajaIA ›</a></p>
+</div></body>
+</html>
+"""
+
+
 def verificar_dominio_catalog(platforms: list, open_roles: list,
                               platform_by_id: dict) -> list:
     """Catálogo para /verificar-dominio/ (loop 20 dic 2026): dominios
@@ -7836,6 +7922,12 @@ def build_headers() -> str:
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
         "  Cross-Origin-Opener-Policy: same-origin\n"
+        # Solo el widget /embed/ puede incrustarse en sitios ajenos;
+        # el Worker aplica la misma excepción (Direct Upload no
+        # procesa _headers, esto es la copia legible de la regla).
+        "/embed/*\n"
+        "  ! X-Frame-Options\n"
+        "  Content-Security-Policy: frame-ancestors *\n"
     )
 
 
@@ -8104,6 +8196,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
     acepta_mexico_tpl = load_template(TEMPLATES_DIR / "acepta-mexico.html")
+    incrustar_tpl = load_template(TEMPLATES_DIR / "incrustar.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -9780,6 +9873,49 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/acepta-mexico/")
+
+    # 5c-bis10. Widget incrustable (/embed/ noindex + /incrustar/):
+    # distribución para blogs/Notion/Discord; filas solo con referido
+    # verificado enlazando a la ficha interna (loop 20 dic 2026).
+    embed_list = embed_roles(open_roles, platform_by_id)
+    embed_ref = format_date_es(last_updated) if last_updated else "sin datos"
+    pages["embed/index.html"] = build_embed_html(
+        embed_list, embed_ref, site["domain"])
+    embed_code = (
+        f'<iframe src="https://{site["domain"]}/embed/" '
+        'title="Vacantes de entrenamiento de IA — TrabajaIA" '
+        'width="100%" height="430" loading="lazy" '
+        'style="border:1px solid #e6e1d8;border-radius:14px;'
+        'max-width:520px"></iframe>')
+    incrustar_content = render_template(
+        incrustar_tpl,
+        {
+            "reference_label": embed_ref,
+            "embed_count": str(len(embed_list)),
+            "embed_code": embed_code,
+            "share_url": whatsapp_share_url(
+                "Incrusta las vacantes de IA de TrabajaIA en tu sitio",
+                "/incrustar/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Incrusta las vacantes de IA de TrabajaIA en tu sitio",
+                "/incrustar/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Incrusta las vacantes de IA de TrabajaIA en tu sitio",
+                "/incrustar/", site["domain"]),
+        },
+    )
+    pages["incrustar/index.html"] = render_page(
+        page_title=f"Incrusta las vacantes en tu sitio — {site['site_name']}",
+        meta_description=(
+            "Widget gratis y autoactualizable con las vacantes de "
+            "entrenamiento de IA mejor pagadas según el rango "
+            "publicado, solo con referido verificado."
+        ),
+        canonical_path="/incrustar/",
+        content_html=incrustar_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/incrustar/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
