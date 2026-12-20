@@ -5,14 +5,14 @@
 <style>
 .cv-wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .cv-privacy{font-size:13px;opacity:.8;margin:4px 0 12px}
-.cv-text{width:100%;min-height:104px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--linea,#ccc);background:var(--superficie,#fff);color:inherit;font:inherit;resize:vertical}
+.cv-text{width:100%;min-height:104px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit;resize:vertical}
 .cv-actions{display:flex;gap:8px;margin:10px 0}
 .cv-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
 .cv-btn[disabled]{opacity:.45;cursor:default}
-.cv-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--linea,#ccc);color:inherit}
+.cv-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--border,#ccc);color:inherit}
 .cv-kw{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.cv-kw span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--linea,#ccc)}
-.cv-card{display:block;padding:14px 2px;border-top:1px solid var(--linea,#ddd);text-decoration:none;color:inherit;min-height:44px}
+.cv-kw span{font-size:12.5px;padding:4px 10px;border-radius:99px;border:1px solid var(--border,#ccc)}
+.cv-card{display:block;padding:14px 2px;border-top:1px solid var(--border,#ddd);text-decoration:none;color:inherit;min-height:44px}
 .cv-card b{display:block}
 .cv-card small{opacity:.75}
 .cv-empty{padding:16px 0}
@@ -32,6 +32,7 @@
       <button type="button" id="cv-clear" class="cv-btn cv-btn--ghost" hidden>Borrar CV</button>
     </div>
     <div id="cv-results" aria-live="polite"></div>
+    <p class="section-meta">¿No sabes qué poner en tu CV? <a href="/cv-ia/?utm_source=busca-cv&amp;utm_medium=cross">Ejemplos honestos ES/EN por tipo de tarea</a>.</p>
     <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
     <noscript><p class="cv-empty">Esta búsqueda necesita JavaScript porque corre en tu navegador. Sin él, revisa <a href="/empleos/">todas las vacantes abiertas</a>.</p></noscript>
   </div>

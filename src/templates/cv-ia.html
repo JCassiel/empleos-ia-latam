@@ -1,0 +1,113 @@
+<!-- src/templates/cv-ia.html — Viñetas de CV honestas (loop 20 dic 2026,
+     Astra 6.3 Light layout/textos): ejemplos ES/EN por tipo de tarea,
+     sin experiencia inventada ni nombrar plataformas (NDA); la tercera
+     viñeta de cada grupo es solo con experiencia real. Copiar es
+     local (clipboard), sin fetch ni storage. -->
+<style>
+.cvia-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.cvia-lang{display:flex;gap:8px;margin:12px 0 4px}
+.cvia-lang button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--border,#ccc);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.cvia-lang button[aria-pressed="true"]{background:var(--copper);color:var(--copper-fg)}
+.cvia-note{font-size:13px;opacity:.8;margin:8px 0 4px}
+.cvia-group h2{margin:22px 0 2px}
+.cvia-bullet{border-top:1px solid var(--border,#ddd);padding:10px 2px 6px}
+.cvia-bullet p{margin:0;font-size:16px;line-height:1.45}
+.cvia-copy{display:block;margin:4px 0 0 auto;min-height:44px;min-width:96px;padding:8px 16px;border-radius:99px;border:1px solid var(--border,#ccc);background:transparent;color:inherit;font-weight:600;cursor:pointer}
+.cvia-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700;margin:18px 0 4px}
+[hidden]{display:none!important}
+</style>
+<section class="page-header">
+  <div class="container cvia-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Tu CV para entrenar IA</span>
+    </nav>
+    <h1 class="page-title">Tu CV para entrenar IA</h1>
+    <p class="page-subtitle">Ejemplos en español e inglés para tu CV o LinkedIn, para tareas de entrenamiento y evaluación de IA (no ingeniería de ML). Hoy hay {{ total_count }} vacantes abiertas con enlace de referido verificado en TrabajaIA.</p>
+    <div class="cvia-lang" role="group" aria-label="Idioma de los ejemplos">
+      <button type="button" data-cvia-lang="es" aria-pressed="true">Español</button>
+      <button type="button" data-cvia-lang="en" aria-pressed="false">English</button>
+    </div>
+    <p class="cvia-note">Usa solo lo que describa tus habilidades reales. No agregues clientes, plataformas ni ejemplos cubiertos por confidencialidad (NDA), ni inventes porcentajes. La última viñeta de cada grupo es solo con experiencia real; sin ella, usa las de habilidades e interés.</p>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<section class="section">
+  <div class="container cvia-wrap">
+    <div class="cvia-group">
+      <h2 class="section-title">Generalista</h2>
+      <div class="cvia-bullet" data-lang="es"><p>Capacidad para analizar información, seguir instrucciones detalladas e identificar inconsistencias en textos.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Interés en evaluar respuestas de IA comparándolas contra una rúbrica: precisión, claridad y seguimiento de instrucciones.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Evaluación y comparación de respuestas generadas por IA siguiendo guías de calidad, criterios de factualidad y seguridad, sin divulgar datos confidenciales.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Ability to analyze information, follow detailed instructions, and identify inconsistencies in written content.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Interested in evaluating AI responses against a rubric: accuracy, clarity, and instruction following.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Evaluated and ranked AI-generated responses against quality guidelines, factuality and safety criteria under NDA compliance.</p><button type="button" class="cvia-copy">Copy</button></div>
+    </div>
+    <a class="btn btn--primary cvia-cta" href="/empleos/?utm_source=cv-ia&amp;utm_medium=cta">Ver vacantes con referido</a>
+    <div class="cvia-group">
+      <h2 class="section-title">Español</h2>
+      <div class="cvia-bullet" data-lang="es"><p>Interés en aplicar mis conocimientos de español para evaluar la claridad, gramática y naturalidad de textos generados por IA.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Español nativo; revisión de ortografía, tono y registro (formal e informal) en textos en español de México y LATAM.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Evaluación y corrección de textos en español generados por IA, cuidando gramática, tono y naturalidad.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Interested in applying my Spanish language skills to assess the clarity, grammar, and naturalness of AI-generated text.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Native Spanish speaker; proofreading for spelling, tone, and register (formal and informal) in Mexican and Latin American Spanish.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Evaluated and corrected Spanish AI-generated text for grammar, tone, and naturalness.</p><button type="button" class="cvia-copy">Copy</button></div>
+    </div>
+    <div class="cvia-group">
+      <h2 class="section-title">STEM</h2>
+      <div class="cvia-bullet" data-lang="es"><p>Formación en [tu área: matemáticas, ingeniería, finanzas…]; interés en verificar el razonamiento y los cálculos en respuestas de IA de mi especialidad.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Capacidad para detectar errores de cálculo y pasos lógicos incompletos en soluciones paso a paso.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Revisión de respuestas STEM de modelos de IA, con verificación de resultados y procedimiento.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Background in [your field: mathematics, engineering, finance…]; interested in checking the reasoning and calculations in AI answers within my specialty.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Able to spot calculation errors and incomplete logical steps in step-by-step solutions.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Reviewed STEM AI model answers, verifying both results and procedure.</p><button type="button" class="cvia-copy">Copy</button></div>
+    </div>
+    <div class="cvia-group">
+      <h2 class="section-title">Código</h2>
+      <div class="cvia-bullet" data-lang="es"><p>Conocimientos de [lenguajes: Python, SQL…]; interés en evaluar código generado por IA: corrección, claridad y casos borde.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Lectura y depuración de código ajeno, con atención a errores lógicos y de seguridad básicos.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Evaluación de respuestas de código de modelos de IA: corrección, casos borde y claridad.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Knowledge of [languages: Python, SQL…]; interested in evaluating AI-generated code for correctness, clarity, and edge cases.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Code reading and debugging, with attention to logic errors and basic security issues.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Evaluated AI model code responses for correctness, edge cases, and clarity.</p><button type="button" class="cvia-copy">Copy</button></div>
+    </div>
+    <div class="cvia-group">
+      <h2 class="section-title">Voz</h2>
+      <div class="cvia-bullet" data-lang="es"><p>Interés en tareas de voz en español: grabación de frases, transcripción y evaluación de pronunciación y naturalidad.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Dicción clara en español de México y escucha atenta para detectar errores en transcripciones automáticas.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="es"><p>Tareas de voz y audio en español: grabación, transcripción y revisión de calidad.</p><button type="button" class="cvia-copy">Copiar</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Interested in Spanish voice tasks: recording prompts, transcription, and assessing pronunciation and naturalness.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Clear Mexican Spanish diction and careful listening to catch errors in automatic transcriptions.</p><button type="button" class="cvia-copy">Copy</button></div>
+      <div class="cvia-bullet" data-lang="en" lang="en" hidden><p>Spanish voice and audio tasks: recording, transcription, and quality review.</p><button type="button" class="cvia-copy">Copy</button></div>
+    </div>
+    <a class="btn btn--primary cvia-cta" href="/busca-con-tu-cv/?utm_source=cv-ia&amp;utm_medium=cta">Buscar vacantes con tu CV, sin subirlo</a>
+    <p class="cvia-note">Ninguna viñeta garantiza elegibilidad ni horas de trabajo: cada plataforma decide con su propio proceso. Nunca pagues por postular.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var langBtns=document.querySelectorAll('[data-cvia-lang]');
+  langBtns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var lang=btn.getAttribute('data-cvia-lang');
+      langBtns.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});
+      document.querySelectorAll('.cvia-bullet').forEach(function(el){
+        el.hidden=el.getAttribute('data-lang')!==lang;
+      });
+    });
+  });
+  document.querySelectorAll('.cvia-copy').forEach(function(btn){
+    var original=btn.textContent;
+    btn.addEventListener('click',function(){
+      var text=btn.parentElement.querySelector('p').textContent.trim();
+      function done(ok){
+        btn.textContent=ok?'✓ Copiado':'No se pudo copiar';
+        setTimeout(function(){btn.textContent=original;},2000);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+      }else{done(false);}
+    });
+  });
+})();
+</script>

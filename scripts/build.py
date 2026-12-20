@@ -7571,6 +7571,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
     verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
+    cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -9081,6 +9082,36 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/verificar-dominio/")
+
+    # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
+    # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN
+    # sin experiencia inventada (Astra 6.3 Light 20 dic), copiar local.
+    cvia_content = render_template(
+        cv_ia_tpl,
+        {
+            "total_count": str(pulso["total"]),
+            "share_url": whatsapp_share_url(
+                "Tu CV para entrenar IA: ejemplos honestos ES/EN",
+                "/cv-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Tu CV para entrenar IA: ejemplos honestos ES/EN",
+                "/cv-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Tu CV para entrenar IA: ejemplos honestos ES/EN",
+                "/cv-ia/", site["domain"]),
+        },
+    )
+    pages["cv-ia/index.html"] = render_page(
+        page_title=f"Tu CV para entrenar IA: ejemplos ES/EN — {site['site_name']}",
+        meta_description=(
+            "Viñetas copiables ES/EN para tu CV o LinkedIn si buscas "
+            "trabajo remoto entrenando IA, sin inventar experiencia."
+        ),
+        canonical_path="/cv-ia/",
+        content_html=cvia_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/cv-ia/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
