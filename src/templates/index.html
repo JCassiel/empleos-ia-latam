@@ -2503,6 +2503,7 @@ function closeOverlay(id){
   const el = document.getElementById(id);
   if (!el) return;
   el.classList.remove('open');
+  if (id === 'mesa-overlay' && location.hash === '#mesa') history.replaceState(null, '', location.pathname + location.search);
   const i = openStack.indexOf(id); if (i > -1) openStack.splice(i, 1);
   if (!openStack.length){ setBackgroundInert(false); document.body.style.overflow = ''; state.lastFocus?.focus?.(); }
 }
@@ -2797,8 +2798,11 @@ document.querySelectorAll('[data-diag] .seg-btn').forEach(btn => {
   };
 });
 applyTheme(); applyMotion(); applyCurrencyUI(); updateRadar(); updateDiagUI();
+/* Puente swipe -> Mi Mesa: /#mesa abre el overlay directo (loop 20 dic). */
+const openMesaFromHash = () => { if (location.hash === '#mesa'){ renderMesa(); openOverlay('mesa-overlay'); } };
+window.addEventListener('hashchange', openMesaFromHash);
 updateMesaBadges(); renderFeed(); renderIndiceTarifas(); updateCalc();
-renderTrial(); renderPlatformCards();
+renderTrial(); renderPlatformCards(); openMesaFromHash();
 })();
 </script>
 </body>

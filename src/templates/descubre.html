@@ -1,10 +1,12 @@
 <!-- src/templates/descubre.html — Haz match: mazo swipe de vacantes con referido -->
 <style>
-.match-wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-.match-head{text-align:center;margin-bottom:14px}
+.match-wrap{max-width:560px;margin:0 auto;padding:10px 16px 48px}
+.match-head{text-align:center;margin-bottom:8px}
+.match-top{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.match-top .eyebrow{margin:0}
 .match-head h1{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:6px 0}
 .match-head p{color:var(--muted);margin:0}
-.match-progress{height:6px;background:var(--subtle);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.match-progress{height:6px;background:var(--subtle);border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .match-progress i{display:block;height:100%;width:0;background:var(--grad-copper);border-radius:99px;transition:width .35s ease}
 .match-count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
 .deck{position:relative;height:min(560px,72vh);min-height:440px}
@@ -32,6 +34,11 @@
 .apply-btn:hover{text-decoration:none;filter:brightness(1.06)}
 .match-empty,.match-summary{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
 .match-summary li{margin:12px 0;line-height:1.45}
+.mesa-pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;font-size:13px;flex:none;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:var(--shadow)}
+.mesa-pill:hover{text-decoration:none;border-color:var(--copper)}
+.mesa-pill b{background:var(--grad-copper);color:#fff;border-radius:99px;min-width:26px;padding:2px 8px;text-align:center}
+.mesa-cta{display:block;text-align:center;background:var(--grad-copper);color:#fff;font-weight:800;font-size:17px;padding:15px;border-radius:16px;text-decoration:none;margin:14px 0 10px}
+.mesa-cta:hover{text-decoration:none;filter:brightness(1.06)}
 .match-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.5}
 .match-anim{animation:matchpop .45s ease}
 @keyframes matchpop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
@@ -39,7 +46,7 @@
 </style>
 <section class="match-wrap" aria-labelledby="match-title">
   <div class="match-head">
-    <p class="eyebrow">HAZ MATCH · VACANTES CON REFERIDO VERIFICADO</p>
+    <div class="match-top"><p class="eyebrow">HAZ MATCH · REFERIDO VERIFICADO</p><a class="mesa-pill" id="mesa-pill" href="/#mesa" aria-label="Abrir Mi Mesa: 0 vacantes guardadas">★ Mi Mesa <b id="mesa-pill-count" aria-live="polite">0</b></a></div>
     <h1 id="match-title">Desliza. Guarda. <span class="hero-grad">Aplica.</span></h1>
     <p>Derecha si te interesa (se guarda en Mi Mesa), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
   </div>
@@ -63,6 +70,10 @@ var deck=document.getElementById('deck'),endBox=document.getElementById('match-e
 var bar=document.getElementById('match-bar'),count=document.getElementById('match-count');
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var mesa={};try{mesa=JSON.parse(localStorage.getItem('trabajaia:mesa')||'{}')}catch(e){}
+var preSaved={};Object.keys(mesa).forEach(function(k){preSaved[k]=mesa[k]});
+var activeIds={};CARDS.forEach(function(c){activeIds[c.id]=1});
+function mesaCount(){return Object.keys(mesa).filter(function(k){return activeIds[k]}).length}
+function updateMesaPill(){var n=mesaCount(),el=document.getElementById('mesa-pill-count'),pill=document.getElementById('mesa-pill');if(el)el.textContent=n;if(pill)pill.setAttribute('aria-label','Abrir Mi Mesa: '+n+' vacantes guardadas')}
 var queue=CARDS.slice(),history=[],liked=[],seen=0,total=CARDS.length;
 var taste={type:{},platform:{},minPay:0};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -99,7 +110,9 @@ function showEnd(){
       +' <a href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar →</a></li>'}).join('');
   endBox.innerHTML='<div class="match-summary match-anim"><h2>'+(liked.length?'Tus matches ('+liked.length+')':'Sin matches esta vez')+'</h2>'
     +(liked.length?'<ol>'+items+'</ol><p>Ya están guardados en Mi Mesa. Aplica en un clic desde aquí.</p>'
-      :'<p>Pasaste todo el mazo. Vuelve mañana: el pipeline revisa vacantes a diario.</p>')
+      :(mesaCount()?'<p>No guardaste nuevas vacantes en esta sesión. Tienes '+mesaCount()+' vacantes guardadas en Mi Mesa.</p>'
+                   :'<p>Pasaste todo el mazo. Vuelve mañana: el pipeline revisa vacantes a diario.</p>'))
+    +(mesaCount()?'<a class="mesa-cta" href="/#mesa">Ver Mi Mesa ('+mesaCount()+') y aplicar →</a><p class="match-note">Guardar no confirma elegibilidad ni tareas; revisa requisitos en cada sitio.</p>':'')
     +'<p><a href="/novedades/">Alertas por correo de vacantes parecidas</a> · <a href="/empleos/">Ver todas las vacantes</a></p>'
     +'<button type="button" class="btn" id="btn-share">Compartir Haz match</button></div>';
   var b=document.getElementById('btn-share');
@@ -114,10 +127,10 @@ function decide(like){
   if(like){
     liked.push(c);taste.type[c.type]=(taste.type[c.type]||0)+1;taste.platform[c.platform]=(taste.platform[c.platform]||0)+1;
     if(c.payMax)taste.minPay=taste.minPay?Math.min(taste.minPay,c.payMax):c.payMax;
-    mesa[c.id]={status:'Guardada',updated:new Date().toISOString(),notes:'Haz match /descubre/'};
+    if(!mesa[c.id])mesa[c.id]={status:'Guardada',updated:new Date().toISOString(),notes:'Haz match /descubre/'};
     try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}
   }
-  reorder();render();
+  updateMesaPill();reorder();render();
   if(like&&deck.firstChild&&!reduced)deck.classList.add('match-anim'),setTimeout(function(){deck.classList.remove('match-anim')},480);
 }
 function attach(el){
@@ -141,10 +154,10 @@ document.getElementById('btn-like').addEventListener('click',function(){decide(t
 document.getElementById('btn-pass').addEventListener('click',function(){decide(false)});
 document.getElementById('btn-undo').addEventListener('click',function(){
   var h=history.pop();if(!h)return;seen--;
-  if(h.like){liked=liked.filter(function(c){return c.id!==h.card.id});delete mesa[h.card.id];try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}}
+  if(h.like){liked=liked.filter(function(c){return c.id!==h.card.id});if(preSaved[h.card.id])mesa[h.card.id]=preSaved[h.card.id];else delete mesa[h.card.id];try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}updateMesaPill()}
   queue.unshift(h.card);endBox.innerHTML='';document.querySelector('.match-actions').style.display='';render();
 });
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
-render();
+updateMesaPill();render();
 })();
 </script>
