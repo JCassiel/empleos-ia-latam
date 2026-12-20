@@ -2,8 +2,8 @@
 <style>
 .alt-rows{list-style:none;margin:0;padding:0}
 .alt-rows li{border-top:1px solid var(--border,#ddd)}
-.alt-rows a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 2px;text-decoration:none;color:inherit}
-.alt-main{flex:1;min-width:0}
+.alt-rows a{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,38%) auto;align-items:center;gap:12px;min-height:56px;padding:8px 2px;text-decoration:none;color:inherit}
+.alt-main{min-width:0}
 .alt-main b{display:block}
 .alt-main span{display:block;font-size:13px;opacity:.75}
 .alt-meta{font-size:13px;opacity:.75;text-align:right}

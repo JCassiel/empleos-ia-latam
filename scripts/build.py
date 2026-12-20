@@ -2517,6 +2517,74 @@ def acepta_mexico_rows_html(rows: list, estado: str) -> str:
     return out
 
 
+def con_vacantes_hoy_rows(platforms: list, open_roles: list,
+                          platform_by_id: dict) -> list:
+    """Filas /plataformas/con-vacantes-hoy/ (loop 20 dic 2026, idea
+    AntiGravity 390 en vivo): solo plataformas con vacantes abiertas
+    con referido verificado hoy; orden conteo y luego última
+    verificación. Sin vacantes con referido = no aparece (sigue en
+    el directorio completo); nunca se promete admisión ni tareas."""
+    rows = []
+    for plat in platforms:
+        roles = [r for r in open_roles
+                 if r["platform_id"] == plat["id"]
+                 and has_referral(r, platform_by_id.get(plat["id"]))]
+        if not roles:
+            continue
+        dates = [r["last_verified"] for r in roles
+                 if is_valid_date(r.get("last_verified"))]
+        rows.append({"id": plat["id"], "name": plat["name"],
+                     "focus": plat.get("focus") or "",
+                     "referral_count": len(roles),
+                     "last_verified": max(dates) if dates else ""})
+    rows.sort(key=lambda r: (-r["referral_count"],
+                             tuple(-int(x) for x in
+                                   (r["last_verified"] or "0000-00-00")
+                                   .split("-")),
+                             r["name"]))
+    return rows
+
+
+def con_vacantes_hoy_rows_html(rows: list) -> str:
+    out = ""
+    for r in rows:
+        n = r["referral_count"]
+        meta = f"{n} vacante{'s' if n != 1 else ''} con referido"
+        if r["last_verified"]:
+            meta += (f" · verificado el "
+                     f"{format_date_short_es(r['last_verified'])}")
+        focus = (f'<span>{html.escape(r["focus"])}</span>'
+                 if r["focus"] else "")
+        out += (
+            f'<li><a class="hoy-row" href="/plataformas/'
+            f'{html.escape(r["id"], quote=True)}/'
+            f'?utm_source=con-vacantes-hoy&amp;utm_medium=plataforma">'
+            f'<span class="hoy-main"><b>{html.escape(r["name"])}</b>'
+            f'{focus}</span>'
+            f'<span class="hoy-meta">{html.escape(meta)}</span>'
+            '<span aria-hidden="true">›</span></a></li>'
+        )
+    return out
+
+
+def con_vacantes_hoy_jsonld(rows: list, domain: str) -> str:
+    """CollectionPage + ItemList del hub (Gemini Helio Alto 20 dic):
+    nunca JobPosting aquí, las vacantes viven en su ficha."""
+    items = [{"@type": "ListItem", "position": i + 1,
+              "name": r["name"],
+              "url": f"https://{domain}/plataformas/{r['id']}/"}
+             for i, r in enumerate(rows)]
+    return _safe_jsonld_block({
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": "Plataformas de IA con vacantes abiertas hoy",
+        "url": f"https://{domain}/plataformas/con-vacantes-hoy/",
+        "inLanguage": "es",
+        "mainEntity": {"@type": "ItemList",
+                       "numberOfItems": len(items),
+                       "itemListElement": items}})
+
+
+
 def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     """Roles del widget /embed/ (loop 20 dic 2026): solo abiertos con
     referido verificado y rango por hora completo (un «hasta» suelto
@@ -2781,6 +2849,11 @@ def platform_alternatives_html(platform, platforms, open_roles, platform_by_id):
         f'<p class="alt-note"><a href="/alternativas/{pid}/">'
         f'Ver guía de alternativas a {html.escape(platform["name"])} ›</a></p>'
         if manual else "")
+    bridge += (
+        '<p class="alt-note"><a href="/plataformas/con-vacantes-hoy/'
+        '?utm_source=plataforma&amp;utm_medium=alternativas'
+        f'&amp;utm_campaign={html.escape(pid, quote=True)}">'
+        'Ver todas las plataformas con vacantes hoy ›</a></p>')
     return (
         '<section class="section alt-block" aria-label="'
         f'{html.escape(title, quote=True)}"><div class="container">'
@@ -8325,6 +8398,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
     acepta_mexico_tpl = load_template(TEMPLATES_DIR / "acepta-mexico.html")
+    con_vacantes_hoy_tpl = load_template(
+        TEMPLATES_DIR / "con-vacantes-hoy.html")
     incrustar_tpl = load_template(TEMPLATES_DIR / "incrustar.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
@@ -10014,6 +10089,46 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/acepta-mexico/")
+
+    # 5c-bis9b. Con vacantes hoy (/plataformas/con-vacantes-hoy/):
+    # hub de conversión solo con referido verificado, destino de la
+    # fila final del bloque de alternativas (loop 20 dic 2026).
+    hoy_rows = con_vacantes_hoy_rows(
+        active_platforms, open_roles, platform_by_id)
+    hoy_content = render_template(
+        con_vacantes_hoy_tpl,
+        {
+            "platforms_count": str(len(hoy_rows)),
+            "roles_count": str(sum(r["referral_count"] for r in hoy_rows)),
+            "rows_html": con_vacantes_hoy_rows_html(hoy_rows),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "share_url": whatsapp_share_url(
+                "Plataformas de entrenamiento de IA con vacantes hoy",
+                "/plataformas/con-vacantes-hoy/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Plataformas de entrenamiento de IA con vacantes hoy",
+                "/plataformas/con-vacantes-hoy/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Plataformas de entrenamiento de IA con vacantes hoy",
+                "/plataformas/con-vacantes-hoy/", site["domain"]),
+        },
+    )
+    pages["plataformas/con-vacantes-hoy/index.html"] = render_page(
+        page_title="Plataformas de IA con vacantes abiertas hoy | TrabajaIA",
+        meta_description=(
+            "Plataformas de entrenamiento de IA con vacantes abiertas "
+            "y referido verificado hoy, ordenadas por conteo y última "
+            "verificación. Sin prometer admisión ni tareas."
+        ),
+        canonical_path="/plataformas/con-vacantes-hoy/",
+        content_html=hoy_content,
+        active_nav="plataformas",
+        extra_head_html=con_vacantes_hoy_jsonld(hoy_rows, site["domain"])
+        + ("" if len(hoy_rows) >= 3 else
+           '\n<meta name="robots" content="noindex, follow">'),
+    )
+    if len(hoy_rows) >= 3:
+        sitemap_paths.append("/plataformas/con-vacantes-hoy/")
 
     # 5c-bis10. Widget incrustable (/embed/ noindex + /incrustar/):
     # distribución para blogs/Notion/Discord; filas solo con referido
