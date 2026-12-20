@@ -1598,7 +1598,7 @@ def test_build_ficha_en_sin_espanol_en_alt_ni_etiquetas(tmp_path):
     assert 'aria-label="Enlaces del pie"' in es_page
     # Mismo defecto en otras páginas EN: home y calculadora.
     en_home = (out / "en" / "index.html").read_text(encoding="utf-8")
-    assert 'aria-label="Catalog summary"' in en_home
+    assert 'aria-label="Job type"' in en_home  # paridad ES/EN 20 dic: sin stats en hero
     assert "Resumen del catálogo" not in en_home
     en_calc = (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
     assert 'aria-label="Pay shortcuts"' in en_calc
@@ -3345,7 +3345,7 @@ def test_en_paginas_existen_con_hreflang(tmp_path):
     assert 'hreflang="en" href="https://trabajaia.com/en/"' in en_home
     assert 'hreflang="x-default" href="https://trabajaia.com/"' in en_home
     assert "AI training jobs for Latin America" in en_home
-    assert "highest posted pay" in en_home
+    assert "Match with roles" in en_home  # paridad ES/EN 20 dic: sin stat de paga en hero
     for role in [r for r in open_roles if B.is_en_ready_role(r)]:
         page = (out / "en" / "jobs" / role["id"] / "index.html").read_text(encoding="utf-8")
         assert f'hreflang="en" href="https://trabajaia.com/en/jobs/{role["id"]}/"' in page
