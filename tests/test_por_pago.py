@@ -50,3 +50,22 @@ def test_html_honesto_sin_rellenar():
     assert "Ver 1 vacante con referido" in sections
     assert "Sin vacantes con referido hoy" in sections
     assert "/plataformas/mercor/?utm_source=por-pago" in sections
+
+
+def test_chip_pago_en_tarjeta_solo_registrado():
+    chip = B.pay_chip_html(PLATS[0])  # Mercor Stripe semanal
+    assert "Stripe · semanal ›" in chip
+    assert "/por-pago/?utm_source=plataformas&amp;utm_medium=chip-pago#pago-stripe" in chip
+    multi = B.pay_chip_html(PLATS[2])  # Outlier: 3 métodos, freq una vez
+    assert multi.count('class="pay-chip"') == 3
+    assert multi.count("· semanal</span>") == 1
+    assert B.pay_chip_html(PLATS[3]) == ""  # sin método: fila oculta
+    assert B.pay_chip_html(PLATS[0], lang="en") == ""  # /por-pago/ solo ES
+    sin_freq = B.pay_chip_html({"id": "x", "name": "X", "pay_method": "PayPal"})
+    assert "PayPal ›" in sin_freq and "·" not in sin_freq.split("PayPal")[1].split("<")[0]
+
+
+def test_chip_solo_frecuencia_texto_plano():
+    chip = B.pay_chip_html({"id": "t", "name": "Turing",
+                            "pay_frequency": "Mensual"})
+    assert "Pago mensual" in chip and "<a " not in chip

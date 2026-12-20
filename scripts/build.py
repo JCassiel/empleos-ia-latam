@@ -2399,6 +2399,43 @@ def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
         )
     return chips_html, sections
 
+def pay_chip_html(platform: dict, lang: str = "es") -> str:
+    """Chips de pago en tarjeta de /plataformas/ (loop 20 dic 2026,
+    Astra 6.3 Light + AntiGravity): solo métodos reconocidos en el
+    pay_method registrado, enlazando al grupo de /por-pago/. Sin
+    método registrado la fila se oculta (nunca «no publicado» en la
+    tarjeta ni frecuencia inventada); frecuencia común a varios
+    métodos se muestra una sola vez. Solo ES: /por-pago/ no tiene
+    versión EN y no se manda a una página en otro idioma."""
+    if lang != "es":
+        return ""
+    method = (platform.get("pay_method") or "").strip()
+    methods = [m for m in PAGO_METHODS if m.lower() in method.lower()]
+    freq = (platform.get("pay_frequency") or "").strip().lower()
+    if not methods:
+        # Solo frecuencia registrada (Gemini Helio Alto): texto plano
+        # sin enlace, nunca inventar el método.
+        if freq:
+            return (f'<p class="pay-chips"><span class="pay-chip-freq">'
+                    f'Pago {html.escape(freq)}</span></p>')
+        return ""
+    chips = ""
+    for m in methods:
+        label = m
+        if len(methods) == 1 and freq:
+            label = f"{m} · {freq}"
+        chips += (
+            f'<a class="pay-chip" href="/por-pago/?utm_source=plataformas'
+            f'&amp;utm_medium=chip-pago#pago-{m.lower()}" '
+            f'aria-label="Pago registrado: {html.escape(m)}'
+            f'{", " + html.escape(freq) if freq else ""}. '
+            f'Ver otras plataformas que pagan por {html.escape(m)}">'
+            f'{html.escape(label)} ›</a>'
+        )
+    if len(methods) > 1 and freq:
+        chips += f'<span class="pay-chip-freq">· {html.escape(freq)}</span>'
+    return f'<p class="pay-chips">{chips}</p>'
+
 def verificar_dominio_catalog(platforms: list, open_roles: list,
                               platform_by_id: dict) -> list:
     """Catálogo para /verificar-dominio/ (loop 20 dic 2026): dominios
@@ -7038,6 +7075,7 @@ def render_platform_card(
             "eligibility_class": eligibility_class,
             "roles_badge": roles_badge,
             "notes_html": notes_html,
+            "pay_chip_html": pay_chip_html(platform, lang),
             "detail_url": f"/en/platforms/{platform['id']}" if lang == "en" else f"/plataformas/{platform['id']}",
             "target_url": target_url,
         },
