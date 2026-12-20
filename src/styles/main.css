@@ -2687,3 +2687,10 @@ html.reduced-motion *::after {
 .pay-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.35rem 0 0}
 .pay-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--subtle);color:inherit;font-size:13px;font-weight:600;text-decoration:none}
 .pay-chip-freq{font-size:13px;color:var(--ink-mute)}
+
+/* Compresión 390px (loop 20 dic, AntiGravity): resúmenes colapsables
+   de «Método no publicado» y tabla de cobro, táctiles >=44px. */
+.pago-sin-metodo summary, .pay-table-details summary {
+  display: flex; align-items: center; min-height: 44px;
+  font-size: 20px; font-weight: 700; cursor: pointer;
+}

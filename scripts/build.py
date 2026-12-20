@@ -2393,15 +2393,36 @@ def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
             f'<ul class="pago-rows">{rows}</ul></div>'
         )
     if unpublished:
-        rows = "".join(_pago_row_html(r) for r in unpublished)
-        sections += (
-            '<div class="pago-grupo" id="pago-no-publicado">'
-            '<h2 class="section-title">Método no publicado</h2>'
-            '<p class="section-meta">No consta en el registro de '
-            'TrabajaIA; no significa que no paguen. Pregunta el método '
-            'antes de invertir horas en su proceso.</p>'
-            f'<ul class="pago-rows">{rows}</ul></div>'
-        )
+        # Compresión 390px (AntiGravity 20 dic, medido en vivo): el
+        # bloque sin método ocupaba 1,894px (37% de la página), pero
+        # AnyoneAI/Terac/micro1 suman 51 vacantes con referido: esas
+        # quedan visibles y solo se colapsan las sin referido hoy.
+        con_ref = [r for r in unpublished if r["referral_count"]]
+        sin_ref = [r for r in unpublished if not r["referral_count"]]
+        if con_ref:
+            rows = "".join(_pago_row_html(r) for r in con_ref)
+            sections += (
+                '<div class="pago-grupo" id="pago-no-publicado">'
+                '<h2 class="section-title">Con referido hoy · '
+                'método no publicado</h2>'
+                '<p class="section-meta">No consta en el registro de '
+                'TrabajaIA; no significa que no paguen. Pregunta el '
+                'medio de cobro antes de postularte.</p>'
+                f'<ul class="pago-rows">{rows}</ul></div>'
+            )
+        if sin_ref:
+            rows = "".join(_pago_row_html(r) for r in sin_ref)
+            n = len(sin_ref)
+            label = "plataforma" if n == 1 else "plataformas"
+            anchor = "" if con_ref else ' id="pago-no-publicado"'
+            sections += (
+                f'<details class="pago-grupo pago-sin-metodo"{anchor}>'
+                f'<summary>Otras {n} sin método publicado ni '
+                f'vacantes con referido hoy</summary>'
+                '<p class="section-meta">No consta en el registro de '
+                'TrabajaIA; no significa que no paguen.</p>'
+                f'<ul class="pago-rows">{rows}</ul></details>'
+            )
     return chips_html, sections
 
 def por_pago_metodo_rows_html(group: dict) -> str:
@@ -4960,12 +4981,7 @@ def pay_terms_table_html(platforms: list[dict[str, Any]], lang: str = "es") -> s
             f"<td>{html.escape(day or unpublished)}</td>"
             "</tr>"
         )
-    return (
-        f'<section class="section" aria-labelledby="{anchor}">'
-        '<div class="container">'
-        '<div class="section-header">'
-        f'<h2 class="section-title" id="{anchor}">{html.escape(title)}</h2>'
-        "</div>"
+    table = (
         '<div class="table-scroll">'
         '<table class="calc-table">'
         "<thead><tr>"
@@ -4978,6 +4994,29 @@ def pay_terms_table_html(platforms: list[dict[str, Any]], lang: str = "es") -> s
         "</table>"
         "</div>"
         f'<p class="section-note">{html.escape(note)}</p>'
+    )
+    if lang == "es":
+        # Compresión 390px (AntiGravity 20 dic): la tabla repetía
+        # /por-pago/ al final del directorio; colapsada, con enlace
+        # a la vista agrupada. EN no tiene /por-pago/: queda abierta.
+        return (
+            f'<section class="section" aria-labelledby="{anchor}">'
+            '<div class="container">'
+            f'<details class="pay-table-details" id="{anchor}">'
+            f"<summary>{html.escape(title)} · ver tabla</summary>"
+            '<p class="section-meta"><a href="/por-pago/'
+            '?utm_source=plataformas&amp;utm_medium=tabla-cobro">'
+            "Ver agrupado por método →</a></p>"
+            f"{table}</details>"
+            "</div></section>"
+        )
+    return (
+        f'<section class="section" aria-labelledby="{anchor}">'
+        '<div class="container">'
+        '<div class="section-header">'
+        f'<h2 class="section-title" id="{anchor}">{html.escape(title)}</h2>'
+        "</div>"
+        f"{table}"
         "</div></section>"
     )
 

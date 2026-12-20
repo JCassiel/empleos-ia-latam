@@ -99,3 +99,26 @@ def test_estado_vacio_neutro_y_compartir_tras_listado():
             "groups_html" if tpl == "por-pago.html" else "rows_html")
     pago_tpl = (ROOT / "src/templates/por-pago.html").read_text()
     assert "{{ apariciones_count }} menciones por método" in pago_tpl
+
+
+def test_no_publicado_colapsado_y_tabla_es_colapsada():
+    # Compresión 390px (AntiGravity 20 dic): filas sin método y tabla
+    # final del directorio colapsadas; EN sin /por-pago/ queda abierta.
+    groups, unpublished = B.por_pago_groups(PLATS, [], BY_ID)
+    _, sections = B.por_pago_html(groups, unpublished)
+    # AnyoneAI sin referido hoy: colapsada, no borrada.
+    assert '<details class="pago-grupo pago-sin-metodo"' in sections
+    assert "Otras 1 sin método publicado ni vacantes con referido hoy" in sections
+    assert "AnyoneAI" in sections
+    # Con referido y sin método: visible, nunca colapsada (AntiGravity).
+    roles2 = [_role("d", "anyoneai")]
+    _, sections2 = B.por_pago_html(*B.por_pago_groups(PLATS, roles2, BY_ID))
+    assert "Con referido hoy · método no publicado" in sections2
+    assert "pago-sin-metodo" not in sections2
+    es = B.pay_terms_table_html(PLATS, "es")
+    assert '<details class="pay-table-details"' in es
+    assert "Cómo cobra cada plataforma · ver tabla" in es
+    assert "/por-pago/?utm_source=plataformas" in es
+    en = B.pay_terms_table_html(
+        [{"id": "x", "name": "X"}], "en")
+    assert "<details" not in en and "How each platform pays" in en
