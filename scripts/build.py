@@ -2162,6 +2162,21 @@ def has_referral(role: dict[str, Any], platform: dict[str, Any] | None = None) -
     return bool(platform and _is_referral_url(platform.get("referral_url")))
 
 
+def direct_apply_html(role, platform=None, lang="es", referral_count=None, total_ai_count=None):
+    """Transparencia doble enlace (loop 20 dic, patrón aitrainers.jobs):
+    referido primero en el CTA; directo secundario y discreto solo si
+    existe URL propia distinta y no es agregador competidor. Contador
+    automático sobre vacantes IA (no Empleos LATAM) en este corte."""
+    parts=[]
+    direct=role.get("url") or ""
+    if has_referral(role, platform) and direct and not _is_aggregator_url(direct) and direct != role_apply_url(role, platform):
+        label="Direct link (no referral)" if lang=="en" else "Directo sin referido"
+        parts.append(f'<a href="{html.escape(direct, quote=True)}" target="_blank" rel="noopener">{label}</a>')
+    if referral_count is not None and total_ai_count:
+        parts.append(f"{referral_count} of {total_ai_count} AI roles with a referral link in this snapshot" if lang=="en" else f"{referral_count} de {total_ai_count} vacantes IA con enlace de referido en este corte")
+    return f'<p class="form-note">{" · ".join(parts)}</p>' if parts else ""
+
+
 def top_decile_threshold(open_roles: list, platform_by_id: dict):
     """Umbral Top 10% honesto (loop 20 dic 2026, adaptación de
     aitrainers.jobs; Gemini Helio Alto: punto medio, no techo, para
@@ -6374,6 +6389,8 @@ def render_role_detail(
     country_roles_html_text: str = "",
     learn_html_text: str = "",
     cross_platform_html_text: str = "",
+    referral_count: int | None = None,
+    total_ai_count: int | None = None,
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -6547,6 +6564,7 @@ def render_role_detail(
             "closes_html": closes_html,
             "stale_html": stale_html,
             "apply_url": role_apply_url(role, platform),
+            "direct_apply_html": direct_apply_html(role, platform, lang, referral_count, total_ai_count),
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
@@ -7983,6 +8001,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 role, glossary, {r["id"]: r for r in open_roles}, platform_by_id),
             cross_platform_html_text=cross_platform_roles_html(
                 role, open_roles, platform_by_id),
+            referral_count=sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
+            total_ai_count=len(open_roles),
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -10625,6 +10645,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 role, glossary, {r["id"]: r for r in open_roles}, platform_by_id, "en"),
             cross_platform_html_text=cross_platform_roles_html(
                 role, en_roles, platform_by_id, "en"),
+            referral_count=sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
+            total_ai_count=len(open_roles),
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
