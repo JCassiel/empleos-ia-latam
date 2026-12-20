@@ -103,3 +103,12 @@ def test_submazos_filtrables_descubre():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert '"spanish": "español" in' in build
     assert '"noExp": bool(r.get("sin_experiencia"))' in build
+
+
+def test_descubre_jsonld_itemlist_solo_fichas_internas():
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    seg = build.split("def descubre_jsonld")[1].split("def embed_roles")[0]
+    assert "CollectionPage" in seg and "ItemList" in seg
+    assert "/empleos/{c['id']}/" in seg and "numberOfItems" in seg
+    assert "applyUrl" not in seg and "referral" not in seg
+    assert "extra_head_html=descubre_jsonld(match_cards" in build

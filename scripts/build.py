@@ -2667,10 +2667,31 @@ def con_vacantes_hoy_jsonld(rows: list, domain: str) -> str:
         "url": f"https://{domain}/plataformas/con-vacantes-hoy/",
         "inLanguage": "es",
         "mainEntity": {"@type": "ItemList",
+                       "name": "Vacantes abiertas con referido verificado",
+                       "itemListOrder": "https://schema.org/ItemListOrderDescending",
                        "numberOfItems": len(items),
                        "itemListElement": items}})
 
 
+
+def descubre_jsonld(cards: list, domain: str) -> str:
+    """CollectionPage + ItemList de /descubre/ (loop 20 dic): solo fichas
+    internas /empleos/<id>/, nunca el referido ni JobPosting aquí (cada
+    vacante vive en su ficha); sin paga en schema para no prometerla."""
+    items = [{"@type": "ListItem", "position": i + 1,
+              "name": f"{c['title']} — {c['platform']}",
+              "url": f"https://{domain}/empleos/{c['id']}/"}
+             for i, c in enumerate(cards)]
+    return _safe_jsonld_block({
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": "Haz match con vacantes de IA",
+        "description": "Mazo de vacantes remotas de entrenamiento de IA "
+                       "con enlace de referido verificado.",
+        "url": f"https://{domain}/descubre/",
+        "inLanguage": "es",
+        "mainEntity": {"@type": "ItemList",
+                       "numberOfItems": len(items),
+                       "itemListElement": items}})
 
 def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     """Roles del widget /embed/ (loop 20 dic 2026): solo abiertos con
@@ -9512,6 +9533,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/descubre/",
         content_html=descubre_content,
         active_nav="empleos",
+        extra_head_html=descubre_jsonld(match_cards, site["domain"]),
     )
     sitemap_paths.append("/descubre/")
     # Empleos LATAM (/empleos-latam/): sección secundaria SIN referido,
