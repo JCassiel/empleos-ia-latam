@@ -354,6 +354,9 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .diag-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
 .diag-summary-line{display:flex;align-items:center;gap:10px;min-width:0;flex:1;font-size:14px}
 .diag-summary-line>span:last-child{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.simple-chips{display:none!important}
+.diag-step{display:none}
+.diag-step.current{display:block}
 .diag-body{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--border)}
 .diag-body.open{display:block}
 .diag-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
@@ -810,7 +813,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       </div>
       <div class="diag-body" id="diag-body">
         <div class="diag-grid">
-          <fieldset class="diag-step">
+          <fieldset class="diag-step current">
             <legend>1. Dificultad cómoda</legend>
             <div class="seg-group" data-diag="difficulty">
               <button type="button" class="seg-btn active" aria-pressed="true" data-val="sencilla">Sencilla</button>
@@ -2839,6 +2842,8 @@ document.querySelectorAll('[data-diag] .seg-btn').forEach(btn => {
   btn.onclick = () => {
     const k = btn.closest('[data-diag]').dataset.diag;
     state.diag[k] = btn.dataset.val;
+    const steps=[...document.querySelectorAll('.diag-step')]; const cur=btn.closest('.diag-step'); const i=steps.indexOf(cur);
+    if(i>=0 && i<steps.length-1){ steps.forEach(x=>x.classList.remove('current')); steps[i+1].classList.add('current'); }
     persistPrefs(); updateDiagUI(); renderFeed();
   };
 });
