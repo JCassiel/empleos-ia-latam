@@ -12,6 +12,7 @@
 .pago-row b{font-size:16px}
 .pago-row span{display:block;font-size:14px;opacity:.78;margin-top:2px}
 .pago-row .pago-cta{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;opacity:1;color:var(--copper)}
+.pago-row .pago-cta--vacio{color:inherit;opacity:.62;font-weight:500}
 .pago-cta-main{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
 </style>
 <section class="page-header">
@@ -20,16 +21,16 @@
       <a href="/">Inicio</a><span aria-hidden="true">/</span>
       <span aria-current="page">Cómo te pagan</span>
     </nav>
-    <p class="section-meta">Actualizado: {{ reference_label }} · {{ con_metodo_count }} de {{ total_count }} plataformas publican su método de cobro</p>
+    <p class="section-meta">Actualizado: {{ reference_label }} · {{ con_metodo_count }} de {{ total_count }} plataformas publican su método de cobro · abajo hay {{ apariciones_count }} menciones por método porque varias aceptan más de uno</p>
     <h1 class="page-title">¿Cómo te pagan?</h1>
     <p class="page-subtitle">Método, frecuencia y día de pago por plataforma de entrenamiento de IA, solo cuando la plataforma lo publica. Que un método aparezca aquí no garantiza que esté disponible en tu país ni cuánto te costará cobrar: confirma método y comisiones en la plataforma antes de postularte; los impuestos aplican según tu régimen fiscal (consulta al SAT o a un contador).</p>
     {{{ chips_html }}}
-    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 <section class="section" aria-label="Métodos de cobro por plataforma">
   <div class="container">
     {{{ groups_html }}}
+    <p class="section-meta">¿Te sirvió esta lista? Compártela: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
     <p><a class="btn btn--primary pago-cta-main" href="/empleos/?utm_source=por-pago&amp;utm_medium=cta">Ver vacantes con referido</a></p>
     <details>
       <summary>Cómo leer esta página</summary>

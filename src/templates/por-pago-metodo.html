@@ -9,6 +9,7 @@
 .pago-row b{font-size:16px}
 .pago-row span{display:block;font-size:14px;opacity:.78;margin-top:2px}
 .pago-row .pago-cta{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;opacity:1;color:var(--copper)}
+.pago-row .pago-cta--vacio{color:inherit;opacity:.62;font-weight:500}
 .pago-cta-main{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
 .pago-back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 </style>
@@ -22,12 +23,12 @@
     <p class="section-meta">Actualizado: {{ reference_label }} · {{ platform_count }} plataformas registran {{ method }} · {{ referral_total }} vacantes abiertas con referido verificado entre ellas</p>
     <h1 class="page-title">Plataformas que pagan por {{ method }}</h1>
     <p class="page-subtitle">Solo cuando la plataforma publica ese método en su registro. Que aparezca aquí no garantiza que {{ method }} esté disponible en tu país, ni las comisiones o el tipo de cambio al cobrar: confirma método y costos en la plataforma antes de postularte; los impuestos aplican según tu régimen fiscal (consulta al SAT o a un contador).</p>
-    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 <section class="section" aria-label="Plataformas que pagan por {{ method }}">
   <div class="container">
     <ul class="pago-rows">{{{ rows_html }}}</ul>
+    <p class="section-meta">¿Te sirvió esta lista? Compártela: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
     <p><a class="btn btn--primary pago-cta-main" href="/empleos/?utm_source=por-pago-metodo&amp;utm_medium=cta">Ver vacantes con referido</a></p>
     <p><a class="pago-back" href="/por-pago/">‹ Todos los métodos de cobro</a></p>
     <details>

@@ -2359,13 +2359,16 @@ def _pago_row_html(row: dict, source: str = "por-pago") -> str:
         cta = f"Ver {n} vacantes con referido ›"
     else:
         cta = "Sin vacantes con referido hoy"
+    # AntiGravity 20 dic: el estado vacío no es un CTA; neutro
+    # atenuado, nunca cobre/rojo como el enlace accionable.
+    cta_cls = "pago-cta" if n else "pago-cta pago-cta--vacio"
     return (
         f'<li><a class="pago-row" href="/plataformas/{html.escape(row["id"])}'
         f'/?utm_source={source}&amp;utm_medium=plataforma">'
         f'<b>{html.escape(row["name"])}</b>'
         f'<span>{html.escape(row["method"] or "Método no publicado")}'
         f' · Frecuencia: {html.escape(freq)}{day}</span>'
-        f'<span class="pago-cta">{cta}</span></a></li>'
+        f'<span class="{cta_cls}">{cta}</span></a></li>'
     )
 
 
@@ -9263,6 +9266,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         {
             "total_count": str(len(active_platforms)),
             "con_metodo_count": str(pago_con_metodo),
+            # AntiGravity 20 dic: los grupos suman más que las
+            # plataformas únicas (multi-método); decirlo con números.
+            "apariciones_count": str(sum(len(g["rows"]) for g in pago_groups)),
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "chips_html": pago_chips,
             "groups_html": pago_sections,

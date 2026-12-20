@@ -83,3 +83,19 @@ def test_landing_metodo_filas_y_chip():
     # Airtm (1 plataforma) queda como ancla, sin página flaca.
     assert 'href="/por-pago/stripe/"' in chips
     assert 'href="#pago-airtm"' in chips
+
+
+def test_estado_vacio_neutro_y_compartir_tras_listado():
+    # AntiGravity 20 dic: «Sin vacantes…» no es CTA (neutro, sin
+    # cobre) y compartir va tras el listado, no en la cabecera.
+    groups, unpublished = B.por_pago_groups(PLATS, [_role("a", "mercor")], BY_ID)
+    _chips, sections = B.por_pago_html(groups, unpublished)
+    assert 'class="pago-cta pago-cta--vacio">Sin vacantes' in sections
+    assert 'class="pago-cta">Ver 1 vacante' in sections
+    for tpl in ("por-pago.html", "por-pago-metodo.html"):
+        html_tpl = (ROOT / "src/templates" / tpl).read_text()
+        assert ".pago-cta--vacio{color:inherit" in html_tpl
+        assert html_tpl.index("Compártela:") > html_tpl.index(
+            "groups_html" if tpl == "por-pago.html" else "rows_html")
+    pago_tpl = (ROOT / "src/templates/por-pago.html").read_text()
+    assert "{{ apariciones_count }} menciones por método" in pago_tpl
