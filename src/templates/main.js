@@ -1552,6 +1552,26 @@
   // CTA fijo de ficha solo tras salir el Aplicar del hero de pantalla
   // (loop 20 dic, Gemini Helio Alto + Astra 6.3): sin duplicar la
   // acción en el primer pantallazo; sin JS queda visible como antes.
+  // Copiar enlace de ficha (loop 20 dic 15:57): distribución sin salir
+  // a otra app; UTM propio, nunca el enlace de referido.
+  function initCopyLink() {
+    document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var url = location.origin + location.pathname +
+          "?utm_source=copy_link&utm_medium=share&utm_campaign=ficha";
+        var en = document.documentElement.lang === "en";
+        function done(ok) {
+          btn.textContent = ok ? (en ? "Link copied ✓" : "Enlace copiado ✓")
+                               : (en ? "Copy: " + url : "Copia: " + url);
+          setTimeout(function () { btn.textContent = btn.dataset.labelOff; }, 4000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function(){done(true);},function(){done(false);});
+        } else { done(false); }
+      });
+    });
+  }
+
   function initStickyApply() {
     var sticky = document.querySelector(".sticky-apply");
     var heroCta = document.querySelector(".platform-detail-actions .btn--accent");
@@ -1614,6 +1634,7 @@
   initTracking();
   initReqChecklist();
   initStickyApply();
+  initCopyLink();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);
   const compatPanel = document.querySelector("#compat-panel");

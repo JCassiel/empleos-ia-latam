@@ -2167,6 +2167,12 @@ def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     assert "t.me/share/url?url=" in page
     assert "t.me/share/url?url=" in page
     assert "trabajaia.com%2Fempleos%2Frubrics-expert-generalist-mercor%2F" in page
+    # Loop 20 dic 15:57: copiar enlace interno con UTM propio, 44px.
+    assert 'data-copy-link' in page and 'Copiar enlace' in page
+    css = (out / "main.css").read_text(encoding="utf-8")
+    assert ".share-copy" in css and "min-height: 44px" in css.split(".share-copy")[1][:200]
+    js = (out / "main.js").read_text(encoding="utf-8")
+    assert "utm_source=copy_link" in js
     first_post = sorted(B.POSTS_DIR.glob("*.md"))[0]
     slug = first_post.name.removesuffix(".md")
     guide = (out / "guias" / f"{slug}.html").read_text(encoding="utf-8")
