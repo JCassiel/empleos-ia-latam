@@ -295,7 +295,8 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 }
 .search-sticky.is-compact .country-select,.search-sticky.is-compact #open-filters-btn{min-height:46px}
 #open-filters-btn{min-height:56px;border-radius:var(--r-lg)}
-.suggest-row{display:flex;align-items:center;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.suggest-row{display:none!important;/* filtros solo tras Filtros (20 dic) */
+.suggest-row-x{display:flex;align-items:center;gap:8px;margin-top:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
 .suggest-row::-webkit-scrollbar{display:none}
 .search-sticky.is-compact .suggest-row{display:none}
 .sug-chip{flex:none;scroll-snap-align:start;font-size:13px;font-weight:600;color:var(--muted);padding:4px 11px;min-height:32px;border-radius:var(--r-pill);background:var(--subtle)}
@@ -589,6 +590,9 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   .hero-inner{gap:10px}
   .hero h1{font-size:32px}
   .mode-toggle{margin-top:6px}
+  .hero-match{gap:10px;flex-wrap:nowrap}
+  .hero-match-btn{flex:1 1 auto;min-width:0;padding:16px 14px;font-size:17px;justify-content:center;text-align:center}
+  .mini-card{width:128px;flex:none;padding:8px 10px}
   .container{padding:0 10px}
   .logo{font-size:17px;gap:5px}
   .tino-icon{width:22px;height:22px}
@@ -761,9 +765,9 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   <div class="container">
     <!-- TABS + QUICK CHIPS + SORT -->
     <div class="controls-strip">
-      <div class="rail" id="tabs-row" role="tablist" aria-label="Categorías"></div>
+      <div class="rail" id="tabs-row" hidden style="display:none" role="tablist" aria-label="Categorías"></div>
       <div class="chips-sort">
-        <div class="rail" id="quick-chips" style="flex:1;min-width:0">
+        <div class="rail" id="quick-chips" hidden style="display:none">
           <button type="button" class="chip" aria-pressed="false" data-qchip="sinExp">Sin experiencia</button>
           <button type="button" class="chip" aria-pressed="false" data-qchip="esEspanol">En español</button>
           <button type="button" class="chip" aria-pressed="false" data-qchip="pay100">Desde US$100/h</button>
