@@ -248,5 +248,6 @@ def test_indice_ia_pagina_en_build_completo(tmp_path):
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/indice-ia/</loc>" in sitemap
     assert "<priority>0.9</priority>" in sitemap
-    _, rates_date = B.load_mxn_rate(DATA / "rates.json")
-    assert f"<lastmod>{rates_date}</lastmod>" in sitemap
+    lastmod = max(r.get("last_verified") or r["first_seen"]
+                  for r in roles if r.get("status") == "open")
+    assert f"<lastmod>{lastmod}</lastmod>" in sitemap

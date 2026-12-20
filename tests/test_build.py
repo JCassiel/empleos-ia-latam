@@ -25,8 +25,9 @@ def open_roles():
     active = {p["id"] for p in load("platforms.json")
               if p["status"] == "active" and p.get("mexico_eligible") is not False}
     return [r for r in load("roles.json")
-            if r["status"] == "open" and r["mexico_eligible"]
-            and r["platform_id"] in active]
+            if r["status"] == "open" and r["platform_id"] in active
+            and (r["mexico_eligible"]
+                 or str(r.get("location", "")).startswith("Remoto · "))]
 
 
 # --- Funciones puras ---
@@ -1876,7 +1877,7 @@ def test_rss_por_area(tmp_path):
     open_roles = [
         r
         for r in roles
-        if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids
+        if r["status"] == "open" and (r["mexico_eligible"] or str(r.get("location","")).startswith("Remoto · ")) and r["platform_id"] in active_ids
     ]
     areas = sorted({r["type"] for r in open_roles})
     assert len(areas) >= 8
@@ -3280,7 +3281,7 @@ def _open_roles_and_platforms():
     platforms = load("platforms.json")
     active = [p for p in platforms if p["status"] == "active" and p.get("mexico_eligible") is not False]
     active_ids = {p["id"] for p in active}
-    open_roles = [r for r in roles if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids]
+    open_roles = [r for r in roles if r["status"] == "open" and (r["mexico_eligible"] or str(r.get("location","")).startswith("Remoto · ")) and r["platform_id"] in active_ids]
     return open_roles, active
 
 

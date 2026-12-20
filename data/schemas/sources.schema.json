@@ -111,6 +111,13 @@
               "type": "string",
               "minLength": 1
             }
+          },
+          "latam_ai_training_countries": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         }
       },

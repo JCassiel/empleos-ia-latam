@@ -113,6 +113,35 @@ def _has_phrase(haystack_norm: str, phrase_norm: str) -> bool:
     return f" {phrase_norm} " in f" {haystack_norm} "
 
 
+LATAM_COUNTRY_LABELS = {
+    "argentina": "Argentina",
+    "colombia": "Colombia",
+    "ecuador": "Ecuador",
+    "peru": "Perú",
+    "chile": "Chile",
+    "brazil": "Brasil",
+}
+
+
+def latam_ai_training_country(job: RawATSJob, region_filter: dict[str, Any]) -> str | None:
+    """País LATAM de un rol «AI Training/Trainer» por país, o None.
+
+    Desbloqueo 19 dic 2026: AnyoneAI publica AI Training Expert por país
+    (Ecuador/Colombia/Argentina/Perú) con referido verificado. Se publican
+    etiquetados por país y nunca como elegibles desde México; el resto de
+    roles de esos países sigue en cuarentena.
+    """
+    title_low = norm_name(job.title)
+    if "ai training" not in title_low and "ai trainer" not in title_low:
+        return None
+    loc_low = norm_name(job.location)
+    for country in region_filter.get("latam_ai_training_countries", []):
+        key = norm_name(country)
+        if key and _has_phrase(loc_low, key):
+            return LATAM_COUNTRY_LABELS.get(key, str(country).title())
+    return None
+
+
 def _check_region(job: RawATSJob, region_filter: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     loc_low = norm_name(job.location)
@@ -123,6 +152,9 @@ def _check_region(job: RawATSJob, region_filter: dict[str, Any]) -> list[str]:
     if require_remote and not job.is_remote:
         reasons.append("not_remote")
     excludes = [norm_name(p) for p in region_filter.get("exclude_patterns", []) if norm_name(p)]
+    country = latam_ai_training_country(job, region_filter)
+    if country:
+        excludes = [p for p in excludes if p != norm_name(country)]
     includes = [norm_name(p) for p in region_filter.get("include_patterns", []) if norm_name(p)]
     if any(_has_phrase(combined, pat) for pat in excludes) or any(
         _has_phrase(desc_low, phrase) for phrase in DESC_EXCLUDE_PHRASES
@@ -229,6 +261,10 @@ def evaluate_and_normalize(
             reasons.append("pay_below_floor")
 
         rid, curl, triple = dedup_keys(job)
+        country = latam_ai_training_country(job, region_filter)
+        if country:
+            # Id por país: evita colisión con el rol global del mismo título.
+            rid = build_role_id(f"{job.title} {country}", job.platform_id)
         dup_reasons: list[str] = []
         if rid in seen_ids:
             dup_reasons.append("duplicate_id")
@@ -257,11 +293,17 @@ def evaluate_and_normalize(
             )
             continue
 
-        summary_text = (
-            f"{job.title} en {platform['name']}: remoto para México y LATAM."
-            if len(job.title) > 55
-            else f"{job.title} en {platform['name']}: rol remoto de entrenamiento de IA, elegible desde México."
-        )
+        if country:
+            summary_text = (
+                f"{job.title} en {platform['name']}: rol remoto de entrenamiento "
+                f"de IA para {country}; la ficha lo limita a ese país, no a México."
+            )
+        else:
+            summary_text = (
+                f"{job.title} en {platform['name']}: remoto para México y LATAM."
+                if len(job.title) > 55
+                else f"{job.title} en {platform['name']}: rol remoto de entrenamiento de IA, elegible desde México."
+            )
         candidate: dict[str, Any] = {
             "closed_on": None,
             "closed_reason": None,
@@ -271,8 +313,8 @@ def evaluate_and_normalize(
             "hours_per_week": None,
             "id": rid,
             "last_verified": today,
-            "location": "Remoto" if job.is_remote else job.location,
-            "mexico_eligible": True,
+            "location": f"Remoto · {country}" if country else ("Remoto" if job.is_remote else job.location),
+            "mexico_eligible": country is None,
             "pay": pay_str,
             "pay_note": pay_note,
             "platform": platform["name"],

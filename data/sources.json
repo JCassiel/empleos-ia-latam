@@ -568,6 +568,12 @@
         "australia",
         "japan",
         "korea"
+      ],
+      "latam_ai_training_countries": [
+        "argentina",
+        "colombia",
+        "ecuador",
+        "peru"
       ]
     },
     "role_filter": {
@@ -583,7 +589,8 @@
         "quant finance expert",
         "biology expert",
         "chemistry expert",
-        "computer science phd"
+        "computer science phd",
+        "expert"
       ],
       "exclude_keywords": [
         "anyone ai internal team",
@@ -602,7 +609,7 @@
         "intern"
       ]
     },
-    "notes": "Tablero público jobs.anyoneai.com (sin login). Filtra explícitamente roles Mexico - Fully Remote o Fully Remote globales de entrenamiento de IA excluyendo otros países y equipo interno."
+    "notes": "Tablero público jobs.anyoneai.com (sin login). Roles Mexico/Fully Remote globales de entrenamiento de IA (incluye Expert globales) y AI Training Expert de Argentina/Colombia/Ecuador/Perú etiquetados por país, nunca como elegibles desde México."
   },
   {
     "id": "terac-board",

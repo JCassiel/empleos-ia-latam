@@ -33,7 +33,7 @@ def test_rss_por_plataforma(tmp_path):
         assert channel.find("title").text == f"TrabajaIA — Roles en {p['name']}"
         expected = [
             r for r in roles
-            if r["status"] == "open" and r["mexico_eligible"]
+            if r["status"] == "open" and (r["mexico_eligible"] or str(r.get("location","")).startswith("Remoto · "))
             and r["platform_id"] == pid
         ]
         items = channel.findall("item")

@@ -1,0 +1,148 @@
+<!-- src/templates/descubre.html — Haz match: mazo swipe de vacantes con referido -->
+<style>
+.match-wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+.match-head{text-align:center;margin-bottom:14px}
+.match-head h1{font-size:clamp(28px,7vw,40px);line-height:1.08;margin:6px 0}
+.match-head p{color:var(--muted);margin:0}
+.match-progress{height:6px;background:var(--subtle);border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.match-progress i{display:block;height:100%;width:0;background:var(--grad-copper);border-radius:99px;transition:width .35s ease}
+.match-count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.deck{position:relative;height:min(560px,72vh);min-height:440px}
+.swipe-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;overflow:hidden}
+.swipe-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--grad-copper)}
+.swipe-card.behind{transform:scale(.96) translateY(14px);opacity:.75;pointer-events:none}
+.swipe-card .plat{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);font-weight:700}
+.swipe-card h2{font-size:clamp(24px,6vw,34px);line-height:1.12;margin:0}
+.swipe-card .pay{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1;color:var(--pay-conf-fg)}
+.swipe-card .pay small{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:6px}
+.swipe-card .summary{color:var(--muted);line-height:1.5;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.chips span{border:1px solid var(--border);background:var(--subtle);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.stamp{position:absolute;top:34px;padding:8px 16px;border:4px solid;border-radius:12px;font-weight:900;letter-spacing:.08em;font-size:22px;opacity:0;pointer-events:none;background:var(--surface)}
+.stamp.like{left:20px;color:var(--pay-conf-fg);border-color:var(--pay-conf-fg);transform:rotate(-10deg)}
+.stamp.pass{right:20px;color:var(--danger);border-color:var(--danger);transform:rotate(10deg)}
+.match-actions{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px}
+.match-btn{width:68px;height:68px;border-radius:50%;border:2px solid var(--border);background:var(--surface);font-size:28px;cursor:pointer;box-shadow:var(--shadow-lift);transition:transform .15s ease}
+.match-btn:hover{transform:scale(1.07)} .match-btn:active{transform:scale(.95)}
+.match-btn.like{border-color:var(--pay-conf-fg);color:var(--pay-conf-fg)}
+.match-btn.pass{border-color:var(--danger);color:var(--danger)}
+.match-btn.undo{width:48px;height:48px;font-size:20px;color:var(--muted)}
+.apply-btn{display:block;text-align:center;background:var(--grad-copper);color:#fff;font-weight:800;font-size:18px;padding:16px;border-radius:16px;text-decoration:none}
+.apply-btn:hover{text-decoration:none;filter:brightness(1.06)}
+.match-empty,.match-summary{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.match-summary li{margin:12px 0;line-height:1.45}
+.match-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.5}
+.match-anim{animation:matchpop .45s ease}
+@keyframes matchpop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.swipe-card,.match-btn,.match-progress i{transition:none!important}.match-anim{animation:none}}
+</style>
+<section class="match-wrap" aria-labelledby="match-title">
+  <div class="match-head">
+    <p class="eyebrow">HAZ MATCH · VACANTES CON REFERIDO VERIFICADO</p>
+    <h1 id="match-title">Desliza. Guarda. <span class="hero-grad">Aplica.</span></h1>
+    <p>Derecha si te interesa (se guarda en Mi Mesa), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
+  </div>
+  <div class="match-progress" aria-hidden="true"><i id="match-bar"></i></div>
+  <p class="match-count" id="match-count" aria-live="polite"></p>
+  <div class="deck" id="deck"></div>
+  <div class="match-actions">
+    <button type="button" class="match-btn pass" id="btn-pass" aria-label="Paso, siguiente vacante">✕</button>
+    <button type="button" class="match-btn undo" id="btn-undo" aria-label="Deshacer último deslizamiento">↩</button>
+    <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi Mesa">♥</button>
+  </div>
+  <div id="match-end"></div>
+  <p class="match-note">Solo vacantes abiertas con enlace de referido verificado. La paga en MXN es aproximada al tipo de cambio del día; confirma siempre en la ficha oficial. ¿Quieres alertas de vacantes parecidas? <a href="/novedades/">Recíbelas por correo</a>.</p>
+  <noscript><p>Activa JavaScript para deslizar, o explora las vacantes:</p><ul>{{{ noscript_html }}}</ul></noscript>
+</section>
+<script>
+(function(){
+"use strict";
+var CARDS={{{ cards_json }}};
+var deck=document.getElementById('deck'),endBox=document.getElementById('match-end');
+var bar=document.getElementById('match-bar'),count=document.getElementById('match-count');
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var mesa={};try{mesa=JSON.parse(localStorage.getItem('trabajaia:mesa')||'{}')}catch(e){}
+var queue=CARDS.slice(),history=[],liked=[],seen=0,total=CARDS.length;
+var taste={type:{},platform:{},minPay:0};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function score(c){var s=0;if(taste.type[c.type])s+=taste.type[c.type]*2;if(taste.platform[c.platform])s+=taste.platform[c.platform];if(c.payMax&&taste.minPay&&c.payMax>=taste.minPay)s+=1;return s}
+function reorder(){
+  if(seen>0&&seen%6===0&&queue.length>3){var i=queue.findIndex(function(c){return !taste.type[c.type]});if(i>0){var s=queue.splice(i,1)[0];s.surprise=true;queue.unshift(s);return}}
+  queue.sort(function(a,b){return score(b)-score(a)||(b.payMax||0)-(a.payMax||0)});
+}
+function cardHTML(c,behind){
+  var chips='<span>'+esc(c.location)+'</span><span>Dificultad '+esc(c.difficulty)+'</span><span>'+esc(c.type)+'</span>';
+  if(c.legitimacy)chips+='<span>Semáforo: '+esc(c.legitimacy)+'</span>';
+  if(c.surprise)chips+='<span>✦ Sorpresa de otra área</span>';
+  return '<article class="swipe-card'+(behind?' behind':'')+'" '+(behind?'aria-hidden="true"':'')+'>'
+    +'<span class="stamp like">ME INTERESA</span><span class="stamp pass">PASO</span>'
+    +'<div class="plat">'+esc(c.platform)+'</div><h2>'+esc(c.title)+'</h2>'
+    +'<div class="pay">'+esc(c.pay)+(c.payMxn?'<small>≈ '+esc(c.payMxn)+' MXN/hora aprox.</small>':'')+'</div>'
+    +'<p class="summary">'+esc(c.summary)+'</p><div class="chips">'+chips+'</div>'
+    +(behind?'':'<a class="apply-btn" href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar con referido →</a>'
+    +'<a href="'+esc(c.detailUrl)+'" style="text-align:center">Ver ficha completa</a>')
+    +'</article>';
+}
+function render(){
+  bar.style.width=(total?Math.round(seen/total*100):100)+'%';
+  count.textContent=queue.length?('Quedan '+queue.length+' de '+total+' · '+liked.length+' en tus matches'):'';
+  if(!queue.length){deck.innerHTML='';showEnd();return}
+  deck.innerHTML=(queue[1]?cardHTML(queue[1],true):'')+cardHTML(queue[0],false);
+  attach(deck.querySelector('.swipe-card:not(.behind)'));
+}
+function showEnd(){
+  document.querySelector('.match-actions').style.display='none';
+  var items=liked.slice().sort(function(a,b){return(b.payMax||0)-(a.payMax||0)}).map(function(c){
+    return '<li><strong>'+esc(c.title)+'</strong> — '+esc(c.platform)+' · '+esc(c.pay)+' · '+esc(c.location)
+      +' <a href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar →</a></li>'}).join('');
+  endBox.innerHTML='<div class="match-summary match-anim"><h2>'+(liked.length?'Tus matches ('+liked.length+')':'Sin matches esta vez')+'</h2>'
+    +(liked.length?'<ol>'+items+'</ol><p>Ya están guardados en Mi Mesa. Aplica en un clic desde aquí.</p>'
+      :'<p>Pasaste todo el mazo. Vuelve mañana: el pipeline revisa vacantes a diario.</p>')
+    +'<p><a href="/novedades/">Alertas por correo de vacantes parecidas</a> · <a href="/empleos/">Ver todas las vacantes</a></p>'
+    +'<button type="button" class="btn" id="btn-share">Compartir Haz match</button></div>';
+  var b=document.getElementById('btn-share');
+  if(b)b.addEventListener('click',function(){
+    var data={title:'Haz match con vacantes de IA — TrabajaIA',text:'Desliza vacantes remotas de entrenamiento de IA con paga clara y referido verificado.',url:'https://trabajaia.com/descubre/?utm_source=share&utm_medium=swipe'};
+    if(navigator.share)navigator.share(data);else if(navigator.clipboard){navigator.clipboard.writeText(data.url);b.textContent='Enlace copiado ✓'}
+  });
+}
+function decide(like){
+  if(!queue.length)return;
+  var c=queue.shift();history.push({card:c,like:like});seen++;
+  if(like){
+    liked.push(c);taste.type[c.type]=(taste.type[c.type]||0)+1;taste.platform[c.platform]=(taste.platform[c.platform]||0)+1;
+    if(c.payMax)taste.minPay=taste.minPay?Math.min(taste.minPay,c.payMax):c.payMax;
+    mesa[c.id]={status:'Guardada',updated:new Date().toISOString(),notes:'Haz match /descubre/'};
+    try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}
+  }
+  reorder();render();
+  if(like&&deck.firstChild&&!reduced)deck.classList.add('match-anim'),setTimeout(function(){deck.classList.remove('match-anim')},480);
+}
+function attach(el){
+  if(!el)return;var x0=null,dx=0;
+  el.addEventListener('pointerdown',function(e){if(e.target.closest('a'))return;x0=e.clientX;el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',function(e){
+    if(x0===null)return;dx=e.clientX-x0;
+    el.style.transform='translateX('+dx+'px) rotate('+(dx/18)+'deg)';
+    el.querySelector('.stamp.like').style.opacity=Math.max(0,Math.min(1,dx/90));
+    el.querySelector('.stamp.pass').style.opacity=Math.max(0,Math.min(1,-dx/90));
+  });
+  function up(){
+    if(x0===null)return;
+    if(Math.abs(dx)>90){var like=dx>0;el.style.transition=reduced?'none':'transform .25s ease';el.style.transform='translateX('+(like?520:-520)+'px) rotate('+(like?18:-18)+'deg)';setTimeout(function(){decide(like)},reduced?0:220)}
+    else{el.style.transition=reduced?'none':'transform .25s ease';el.style.transform='';el.querySelectorAll('.stamp').forEach(function(s){s.style.opacity=0})}
+    x0=null;dx=0;
+  }
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+}
+document.getElementById('btn-like').addEventListener('click',function(){decide(true)});
+document.getElementById('btn-pass').addEventListener('click',function(){decide(false)});
+document.getElementById('btn-undo').addEventListener('click',function(){
+  var h=history.pop();if(!h)return;seen--;
+  if(h.like){liked=liked.filter(function(c){return c.id!==h.card.id});delete mesa[h.card.id];try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}}
+  queue.unshift(h.card);endBox.innerHTML='';document.querySelector('.match-actions').style.display='';render();
+});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
+render();
+})();
+</script>

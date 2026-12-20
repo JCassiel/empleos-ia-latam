@@ -1107,7 +1107,9 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
         "jobLocationType": "TELECOMMUTE",
         "applicantLocationRequirements": {
             "@type": "Country",
-            "name": "MX",
+            "name": {"Argentina": "AR", "Colombia": "CO", "Ecuador": "EC",
+                     "Perú": "PE", "Chile": "CL", "Brasil": "BR"}.get(
+                str(role.get("location", "")).removeprefix("Remoto · "), "MX"),
         },
         "url": role_apply_url(role, platform),
     }
@@ -1370,6 +1372,7 @@ def build_home_v5_payload(
                 "type": role["type"],
                 "summary": role["summary"],
                 "location": role.get("location") or "Remoto · México",
+                "mexicoEligible": bool(role.get("mexico_eligible")),
                 "lastVerified": role.get("last_verified") or role["first_seen"],
                 "firstSeen": role["first_seen"],
                 "payouts": payouts,
@@ -2144,6 +2147,37 @@ def has_referral(role: dict[str, Any], platform: dict[str, Any] | None = None) -
     if _is_referral_url(role.get("referral_url")):
         return True
     return bool(platform and _is_referral_url(platform.get("referral_url")))
+
+
+def guide_roles_html(post, open_roles, platform_by_id, lang="es"):
+    """Bloque de conversión al final de cada guía (loop 19 dic, idea
+    AntiGravity + Gemini): 3 vacantes abiertas CON referido (primero
+    las de la plataforma de la guía, luego mejor pagadas) enlazando a
+    su ficha con UTM, + CTA a la calculadora de ingreso neto."""
+    cands = [r for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))
+             and (lang != "en" or is_en_ready_role(r))]
+    if not cands:
+        return ""
+    plat = post.get("platform")
+    cands.sort(key=lambda r: (r["platform_id"] == plat, parse_pay_top(r.get("pay")) or 0), reverse=True)
+    utm = f"utm_source=trabajaia&utm_medium=internal_guide&utm_campaign=guia_{post['slug']}"
+    items = ""
+    for r in cands[:3]:
+        href = (f"/en/jobs/{r['id']}/?{utm}" if lang == "en" else f"/empleos/{r['id']}/?{utm}")
+        pay = r.get("pay") or ("pay not published" if lang == "en" else "paga no publicada")
+        items += (f'<li><a href="{html.escape(href, quote=True)}">{html.escape(r["title"])}</a>'
+                  f" — {html.escape(r['platform'])} · {html.escape(str(pay))}</li>")
+    if lang == "en":
+        return ('<section class="more-posts"><div class="container">'
+                "<h2>Open roles for your profile</h2>"
+                f"<ul>{items}</ul>"
+                '<p>Not sure what you would earn? <a href="/en/calculator/?' + utm + '">'
+                "Calculate your net income</a> before applying.</p></div></section>")
+    return ('<section class="more-posts"><div class="container">'
+            "<h2>Oportunidades activas para tu perfil</h2>"
+            f"<ul>{items}</ul>"
+            '<p>¿No sabes cuánto ganarías? <a href="/calculadora/?' + utm + '">'
+            "Calcula tu ingreso neto</a> antes de postularte.</p></div></section>")
 
 
 def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
@@ -6827,10 +6861,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         p for p in platforms if p["status"] == "active" and p["mexico_eligible"] is not False
     ]
     active_ids = {p["id"] for p in active_platforms}
+    # Vacantes vivas: elegibles desde México + AI Training por país LATAM
+    # (location «Remoto · <país>», mexico_eligible=False, etiquetadas).
     open_roles = [
         r for r in roles
-        if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids
+        if r["status"] == "open" and r["platform_id"] in active_ids
+        and (r["mexico_eligible"] or str(r.get("location", "")).startswith("Remoto · "))
     ]
+    mx_roles_count = sum(1 for r in open_roles if r["mexico_eligible"])
     # Regla 14 dic 2026: IA con referido funcionando primero; las vacantes
     # sin referido (hoy TELUS x2 y Outlier x1) van secundarias, al final,
     # marcadas como tales en su ficha. Dentro de cada grupo, lo más nuevo.
@@ -6897,6 +6935,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     categoria_tpl = load_template(TEMPLATES_DIR / "categoria.html")
     areas_tpl = load_template(TEMPLATES_DIR / "areas.html")
     novedades_tpl = load_template(TEMPLATES_DIR / "novedades.html")
+    descubre_tpl = load_template(TEMPLATES_DIR / "descubre.html")
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -7137,7 +7176,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     '</div>'
                     if lang == "en"
                     else '<div class="trust-banner" role="region" aria-label="Verificación editorial de vacantes">'
-                    f'<span><strong>{len(open_roles)} vacantes abiertas verificadas para México</strong> · {len(active_platforms)} plataformas activas</span>'
+                    f'<span><strong>{len(open_roles)} vacantes abiertas verificadas para México y LATAM</strong> · {len(active_platforms)} plataformas activas</span>'
                     '<a href="/como-verificamos/">Cómo verificamos</a>'
                     '<a href="/es-legitima/">¿Es legítima?</a>'
                     '</div>'
@@ -7208,6 +7247,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "og_image_height": "630",
             "og_image_alt": home_page_title,
             "roles_count": str(len(open_roles)),
+            "mx_roles_count": str(mx_roles_count),
             "paid_roles_count": str(paid_roles_count),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
@@ -7818,6 +7858,50 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/novedades/")
+
+    # Haz match (/descubre/): mazo swipe insignia, solo vacantes con
+    # referido verificado; favoritas en Mi Mesa (localStorage).
+    mxn_rate = (rates.get("rates") or {}).get("MXN") or 0
+    match_cards = []
+    for r in sorted(
+        (r for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
+        key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
+        reverse=True,
+    ):
+        pay_top = parse_pay_top(r.get("pay"))
+        legit = legit_by_slug.get(r["platform_id"]) or {}
+        match_cards.append({
+            "id": r["id"], "title": r["title"], "platform": r["platform"],
+            "pay": r.get("pay") or "Paga no publicada",
+            "payMax": pay_top,
+            "payMxn": f"${pay_top * mxn_rate:,.0f}" if pay_top and mxn_rate else "",
+            "difficulty": DIFFICULTY_LABELS.get(r["difficulty"], r["difficulty"]),
+            "type": r["type"], "location": r.get("location") or "Remoto",
+            "summary": r["summary"],
+            "legitimacy": (legit.get("veredicto") or {}).get("etiqueta", ""),
+            "applyUrl": role_apply_url(r, platform_by_id.get(r["platform_id"])),
+            "detailUrl": f"/empleos/{r['id']}/",
+        })
+    descubre_content = render_template(descubre_tpl, {
+        "cards_json": json.dumps(match_cards, ensure_ascii=False).replace("<", r"\u003c"),
+        "noscript_html": "".join(
+            f'<li><a href="/empleos/{html.escape(c["id"])}/">{html.escape(c["title"])}</a>'
+            f' — {html.escape(c["platform"])} · {html.escape(c["pay"])}</li>'
+            for c in match_cards[:20]
+        ),
+    })
+    pages["descubre/index.html"] = render_page(
+        page_title=f"Haz match con vacantes de IA — {site['site_name']}",
+        meta_description=(
+            f"Desliza {len(match_cards)} vacantes remotas de entrenamiento de IA "
+            "con paga clara, semáforo de legitimidad y referido verificado. "
+            "Guarda tus matches y aplica en un clic."
+        ),
+        canonical_path="/descubre/",
+        content_html=descubre_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/descubre/")
     feed_items = sorted(
         [
             {
@@ -8152,7 +8236,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"/guias/{post['slug']}",
                     site["domain"],
                 ),
-                "more_posts_html": more_posts_html,
+                "more_posts_html": guide_roles_html(post, open_roles, platform_by_id) + more_posts_html,
             },
         )
         rel_path = f"guias/{post['slug']}.html"
@@ -8282,7 +8366,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"/en/guides/{post['slug']}",
                     site["domain"],
                 ),
-                "more_posts_html": en_more_posts_html,
+                "more_posts_html": guide_roles_html(post, open_roles, platform_by_id, "en") + en_more_posts_html,
             },
         )
         en_rel_path = f"en/guides/{post['slug']}.html"

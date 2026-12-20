@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-19T11:39:16Z",
+  "generated_at_utc": "2026-12-20T02:22:46Z",
   "run_date": "2026-12-19",
-  "count": 289,
+  "count": 274,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -2493,7 +2493,6 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/55157704-873f-45d7-af63-33bd74489f2a",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "aws-trainium-nki-kernel-expert-anyoneai"
@@ -2708,139 +2707,12 @@
       "source_id": "anyoneai-board",
       "platform_id": "anyoneai",
       "ats": "anyoneai_board",
-      "external_id": "235c1c1f-6694-4278-9a76-da207b08b673",
-      "title": "Astronomy & Cosmology Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/235c1c1f-6694-4278-9a76-da207b08b673",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "astronomy-cosmology-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "52591d8d-c6c6-42cb-8e3b-6eb61121cc1b",
-      "title": "Ecology & Evolution Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/52591d8d-c6c6-42cb-8e3b-6eb61121cc1b",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "ecology-evolution-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "3174c08e-52c9-4384-98ed-72457ae04be4",
-      "title": "Neuroscience Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/3174c08e-52c9-4384-98ed-72457ae04be4",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "neuroscience-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "64190bec-7098-41e0-9cfe-f28ebfc31761",
-      "title": "Healthcare & Medical Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/64190bec-7098-41e0-9cfe-f28ebfc31761",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "healthcare-medical-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "496f0eb5-f5c2-4745-87e2-19d7bb0f914f",
-      "title": "Animation Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/496f0eb5-f5c2-4745-87e2-19d7bb0f914f",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "animation-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "44eb3522-e24b-4822-a144-839fbe938408",
-      "title": "Electrical Engineering Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/44eb3522-e24b-4822-a144-839fbe938408",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "electrical-engineering-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "62833f35-35a8-40d3-bf6f-a2a0bfe80b5c",
-      "title": "Accounting Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/62833f35-35a8-40d3-bf6f-a2a0bfe80b5c",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "accounting-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "6654fde9-b511-49e6-a0a3-a149e702778a",
-      "title": "Mechnical Engineering Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/6654fde9-b511-49e6-a0a3-a149e702778a",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "mechnical-engineering-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "e7a9dade-2666-4368-8dfa-ab19041f5912",
-      "title": "Civil Engineering Expert",
-      "location": "Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/e7a9dade-2666-4368-8dfa-ab19041f5912",
-      "reasons": [
-        "not_ai_training_role"
-      ],
-      "candidate_id": "civil-engineering-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
       "external_id": "69d1f6d6-590c-4a53-b312-57b621c7e5c0",
       "title": "Mathematics Expert",
       "location": "Argentina - Fully Remote",
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/69d1f6d6-590c-4a53-b312-57b621c7e5c0",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "mathematics-expert-anyoneai"
@@ -2855,7 +2727,6 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/eba1ffe5-9e97-45ee-92e3-46babd584645",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "bioinformatics-expert-anyoneai"
@@ -2870,7 +2741,6 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/225bdb3a-e0d5-443f-a8b5-f93bc648706c",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "bioinformatics-expert-anyoneai"
@@ -2885,7 +2755,6 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/a7b215b1-fbed-4c3d-af32-897c0d700a3e",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "bioinformatics-expert-anyoneai"
@@ -2900,25 +2769,9 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/14f94e8d-af6e-4b49-af1c-5368945bafa7",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "energy-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "dbd4168f-6b9f-4317-a51f-52df53f979bc",
-      "title": "Electrical Engineering Expert",
-      "location": "Argentina - Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/dbd4168f-6b9f-4317-a51f-52df53f979bc",
-      "reasons": [
-        "not_ai_training_role",
-        "region_excluded"
-      ],
-      "candidate_id": "electrical-engineering-expert-anyoneai"
     },
     {
       "source_id": "anyoneai-board",
@@ -2930,25 +2783,9 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/c59e5e9e-111f-4c0b-b2a8-6f167b5c0c96",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "architectural-engineering-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "57e33d7f-f488-412e-96a2-ad903ea0aec0",
-      "title": "Civil Engineering Expert",
-      "location": "Argentina - Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/57e33d7f-f488-412e-96a2-ad903ea0aec0",
-      "reasons": [
-        "not_ai_training_role",
-        "region_excluded"
-      ],
-      "candidate_id": "civil-engineering-expert-anyoneai"
     },
     {
       "source_id": "anyoneai-board",
@@ -2960,38 +2797,9 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/8971c5a1-d326-4d68-87c8-ada97aef29e9",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "mechanical-engineering-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "2c2045fc-57de-471a-acc2-749d9f65a5f6",
-      "title": "Chemistry Expert - AI Trainer",
-      "location": "Ecuador - Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/2c2045fc-57de-471a-acc2-749d9f65a5f6",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "chemistry-expert-ai-trainer-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "ab3a08ad-8e0e-470f-b22e-54a7372ad7a7",
-      "title": "Chemistry AI Training Expert",
-      "location": "Colombia - Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/ab3a08ad-8e0e-470f-b22e-54a7372ad7a7",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "chemistry-ai-training-expert-anyoneai"
     },
     {
       "source_id": "anyoneai-board",
@@ -3013,27 +2821,12 @@
       "source_id": "anyoneai-board",
       "platform_id": "anyoneai",
       "ats": "anyoneai_board",
-      "external_id": "974c7bd0-fb1d-422c-bdff-f992d207afdb",
-      "title": "Chemistry AI Training Expert",
-      "location": "Argentina - Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/974c7bd0-fb1d-422c-bdff-f992d207afdb",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "chemistry-ai-training-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
       "external_id": "42b1c3db-7d03-4b38-9b07-9820235e93ba",
       "title": "Mathematics Expert",
       "location": "Egypt",
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/42b1c3db-7d03-4b38-9b07-9820235e93ba",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3049,7 +2842,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/b25eb47a-5c67-4280-82fc-0536b9c5b4d5",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3065,7 +2857,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/329f7941-e9fb-4847-9d0a-36293b6a391b",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3081,7 +2872,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/7b7df7c8-0f1e-4b22-bb9d-f4630c503122",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_excluded",
         "region_not_mexico_latam"
@@ -3098,7 +2888,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/92a594c0-0a66-45ea-99f2-36d33d9e0c04",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3114,7 +2903,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/1bf6c7e7-8e8e-450e-87fd-e499773f17e2",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3130,7 +2918,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/237aeef9-3025-49fa-9e86-91143f0d0c91",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_excluded",
         "region_not_mexico_latam"
@@ -3147,7 +2934,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/947cc953-37a1-4c13-be6a-01ac4c20ce77",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_excluded",
         "region_not_mexico_latam"
@@ -3164,7 +2950,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/0638770e-baaa-496b-a74c-ab56dfe4c75a",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3180,7 +2965,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/ab35033b-fdbd-4ade-94f0-17562eed13cb",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_excluded",
         "region_not_mexico_latam"
@@ -3197,7 +2981,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/e98c889e-3de4-4ca7-9c5f-164b2d791b31",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3213,7 +2996,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/abfa7cdd-1969-41b1-bd59-71e09fa2d845",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3229,7 +3011,6 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/e795562e-4cfb-4903-bcca-6edfc4aca554",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "mathematics-expert-anyoneai"
@@ -3244,7 +3025,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/481887ac-571f-4498-973a-ac5b3aded0a6",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_excluded",
         "region_not_mexico_latam"
@@ -3261,7 +3041,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/a0df609e-a1d4-4f16-ad8b-bab395696a24",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_not_mexico_latam"
       ],
@@ -3277,7 +3056,6 @@
       "is_remote": false,
       "url": "https://jobs.anyoneai.com/jobs/881f9538-40f9-4ac8-b517-56e1067d95dd",
       "reasons": [
-        "not_ai_training_role",
         "not_remote",
         "region_excluded",
         "region_not_mexico_latam"
@@ -3294,24 +3072,9 @@
       "is_remote": true,
       "url": "https://jobs.anyoneai.com/jobs/7260bc61-c5f4-4f66-8921-5217f927647a",
       "reasons": [
-        "not_ai_training_role",
         "region_excluded"
       ],
       "candidate_id": "mathematics-expert-anyoneai"
-    },
-    {
-      "source_id": "anyoneai-board",
-      "platform_id": "anyoneai",
-      "ats": "anyoneai_board",
-      "external_id": "366dc165-8c43-4ee0-9459-b937e26d7fac",
-      "title": "Mathematics AI Training Expert",
-      "location": "Peru - Fully Remote",
-      "is_remote": true,
-      "url": "https://jobs.anyoneai.com/jobs/366dc165-8c43-4ee0-9459-b937e26d7fac",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "mathematics-ai-training-expert-anyoneai"
     },
     {
       "source_id": "anyoneai-board",

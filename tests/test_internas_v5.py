@@ -19,7 +19,7 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         p["id"] for p in platforms if p["status"] == "active" and p.get("mexico_eligible") is not False
     }
     open_roles = [
-        r for r in roles if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids
+        r for r in roles if r["status"] == "open" and r["platform_id"] in active_ids and (r["mexico_eligible"] or str(r.get("location","")).startswith("Remoto · "))
     ]
     sample_role_id = open_roles[0]["id"]
     en_role_id = next(r["id"] for r in open_roles if r.get("summary_en"))
@@ -50,7 +50,7 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         assert 'class="tino-icon"' in html, path
         assert 'href="#tino-svg"' in html, path
         assert 'class="trust-banner"' in html, path
-        assert f"{len(open_roles)} vacantes abiertas verificadas para México" in html, path
+        assert f"{len(open_roles)} vacantes abiertas verificadas para México y LATAM" in html, path
         assert 'class="brand-mark"' not in html, path
         assert 'Trabaja<span class="ia">IA</span>' in html, path
         assert 'rel="canonical"' in html, path

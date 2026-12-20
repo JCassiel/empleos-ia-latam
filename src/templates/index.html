@@ -234,6 +234,14 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .hero-sub{color:var(--muted);font-size:17px;line-height:1.48;max-width:58ch}
 .trust-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding-top:2px}
 .trust-line button,.trust-line a{color:var(--ink);font-weight:600;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+.hero-match{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.hero-match-btn{display:inline-flex;align-items:center;gap:10px;background:var(--grad-copper);color:#fff;font-weight:800;font-size:19px;padding:18px 28px;border-radius:18px;text-decoration:none;box-shadow:var(--shadow-lift);transition:transform .15s ease}
+.hero-match-btn:hover{transform:translateY(-2px) scale(1.02);text-decoration:none}
+.mini-card{width:128px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-lift);animation:miniswipe 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.mini-card b{display:block;font-size:12px;line-height:1.25}.mini-card span{color:var(--pay-conf-fg);font-weight:800;font-size:15px}
+.mini-card i{display:block;font-style:normal;color:var(--pay-conf-fg);font-weight:900;font-size:11px;letter-spacing:.06em;margin-bottom:4px}
+@keyframes miniswipe{0%,100%{transform:rotate(-4deg) translateX(-6px)}50%{transform:rotate(5deg) translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.mini-card{animation:none}.hero-match-btn{transition:none}}
 
 /* ===== 5. STICKY SEARCH (56px mobile / 64px desktop, compacts on scroll) ===== */
 .search-sticky{
@@ -611,7 +619,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
 
 <!-- TRUST BAR -->
 <div class="trust-banner" role="region" aria-label="Verificación editorial de vacantes">
-  <span><strong>{{ roles_count }} vacantes abiertas verificadas para México</strong> · {{ platforms_count }} plataformas en catálogo</span>
+  <span><strong>{{ roles_count }} vacantes abiertas verificadas para México y LATAM</strong> · {{ platforms_count }} plataformas en catálogo</span>
   <a href="/como-verificamos/">Cómo verificamos</a>
   <button type="button" data-open="trust">Centro de Confianza</button>
 </div>
@@ -676,6 +684,10 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       </div>
       <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
       <p class="hero-sub">Roles remotos de entrenamiento y evaluación de IA verificados como elegibles desde México y Latinoamérica, con criterios y enlaces directos antes de postular.</p>
+      <div class="hero-match">
+        <a class="hero-match-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Haz match con vacantes</a>
+        <div class="mini-card" aria-hidden="true"><i>ME INTERESA →</i><b>AI Trainer · Remoto</b><span>$40/hora</span></div>
+      </div>
       <div class="trust-line">
         <span>TrabajaIA nunca cobra ni pide dinero por WhatsApp.</span>
         <a href="#indice-tarifas">Ver Índice de Tarifas →</a>
@@ -695,7 +707,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
         </div>
         <label for="country-select" class="sr-only">País de elegibilidad</label>
         <select id="country-select" class="country-select" aria-label="Filtrar por país">
-          <option value="MX">MX ({{ roles_count }})</option>
+          <option value="MX">MX ({{ mx_roles_count }})</option>
         </select>
         <button type="button" id="open-filters-btn" class="btn" aria-label="Abrir filtros avanzados">
           <span class="hide-xs">Filtros</span>

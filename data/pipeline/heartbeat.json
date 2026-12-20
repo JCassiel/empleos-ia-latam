@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_at_utc": "2026-12-19T11:39:16Z",
+  "run_at_utc": "2026-12-20T02:22:46Z",
   "run_date": "2026-12-19",
   "status": "ok",
   "dry_run": false,
@@ -8,15 +8,15 @@
     "sources_configured": 13,
     "sources_active": 7,
     "fetched": 416,
-    "publishable": 0,
-    "added": 0,
-    "updated": 25,
-    "quarantined": 289,
-    "duplicates": 127,
+    "publishable": 21,
+    "added": 21,
+    "updated": 0,
+    "quarantined": 274,
+    "duplicates": 121,
     "collector_errors": 0,
     "roles_changed": true,
-    "fx_changed": true,
-    "catalog_roles_after": 52
+    "fx_changed": false,
+    "catalog_roles_after": 77
   },
   "sources": [
     {
@@ -143,9 +143,9 @@
       "configured_mode": "publish",
       "effective_mode": "publish",
       "fetched": 175,
-      "publishable": 0,
-      "quarantined": 81,
-      "duplicates": 94,
+      "publishable": 21,
+      "quarantined": 66,
+      "duplicates": 88,
       "verified_existing": 13,
       "error": null
     },
@@ -193,8 +193,8 @@
     "today": "2026-12-19",
     "aging_threshold_days": 14,
     "stale_threshold_days": 30,
-    "total_open_before": 52,
-    "fresh_count": 38,
+    "total_open_before": 77,
+    "fresh_count": 63,
     "aging_count": 14,
     "stale_count": 0,
     "expired_count": 0,
@@ -290,11 +290,11 @@
   "fx": {
     "status": "ok",
     "provider": "ExchangeRate-API (open.er-api.com)",
-    "date": "2026-12-19",
-    "usd_mxn": 20.0627,
+    "date": "2026-12-20",
+    "usd_mxn": 20.077,
     "age_days": 0,
     "is_stale": false,
-    "changed": true,
+    "changed": false,
     "errors": []
   }
 }

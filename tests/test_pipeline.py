@@ -332,11 +332,15 @@ def test_board_adapters_offline_anyoneai_terac_alignerr_micro1():
         today="2026-12-12",
         role_schema=role_schema,
     )
-    assert len(pub_a) == 1
-    assert pub_a[0]["id"] == "software-engineering-ai-trainer-anyoneai"
-    assert pub_a[0]["pay"] == "$45–$80/hora"
-    assert pub_a[0]["referral_url"] == platforms["anyoneai"]["referral_url"]
-    assert len(quar_a) == 3
+    # Desbloqueo 19 dic: Biology Expert - AI Trainer (Argentina) también
+    # publica, etiquetado por país y sin elegibilidad desde México.
+    assert len(pub_a) == 2
+    by_id_a = {r["id"]: r for r in pub_a}
+    assert by_id_a["software-engineering-ai-trainer-anyoneai"]["pay"] == "$45–$80/hora"
+    assert by_id_a["software-engineering-ai-trainer-anyoneai"]["referral_url"] == platforms["anyoneai"]["referral_url"]
+    assert by_id_a["biology-expert-ai-trainer-argentina-anyoneai"]["location"] == "Remoto · Argentina"
+    assert by_id_a["biology-expert-ai-trainer-argentina-anyoneai"]["mexico_eligible"] is False
+    assert len(quar_a) == 2
     assert dups_a == []
 
     # 2. Terac: diferencia paga por hora vs por tarea, descarta cerradas y US-only.

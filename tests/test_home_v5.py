@@ -28,7 +28,7 @@ def test_home_v5_genera_roles_y_plataformas_dinamicamente(tmp_path):
     roles_data = json.loads((DATA / "roles.json").read_text(encoding="utf-8"))
     platforms_data = json.loads((DATA / "platforms.json").read_text(encoding="utf-8"))
     active_ids = {p["id"] for p in platforms_data if p["status"] == "active" and p.get("mexico_eligible") is not False}
-    open_roles = [r for r in roles_data if r["status"] == "open" and r["mexico_eligible"] and r["platform_id"] in active_ids]
+    open_roles = [r for r in roles_data if r["status"] == "open" and r["platform_id"] in active_ids and (r["mexico_eligible"] or str(r.get("location","")).startswith("Remoto · "))]
     plat_with_roles = {r["platform_id"] for r in open_roles}
 
     embedded_roles = _extract_json_script(home, "v5-roles-data")
@@ -36,8 +36,9 @@ def test_home_v5_genera_roles_y_plataformas_dinamicamente(tmp_path):
     assert len(embedded_roles) == len(open_roles)
     assert {r["id"] for r in embedded_roles} == {r["id"] for r in open_roles}
     assert set(embedded_plats.keys()) == plat_with_roles
-    assert f"{len(open_roles)} vacantes abiertas verificadas para México" in home
-    assert f'value="MX">MX ({len(open_roles)})</option>' in home
+    assert f"{len(open_roles)} vacantes abiertas verificadas para México y LATAM" in home
+    mx_count = sum(1 for r in open_roles if r["mexico_eligible"])
+    assert f'value="MX">MX ({mx_count})</option>' in home
 
 
 def test_home_v5_cambia_cuando_cambia_roles_json(tmp_path, monkeypatch):
@@ -58,14 +59,14 @@ def test_home_v5_cambia_cuando_cambia_roles_json(tmp_path, monkeypatch):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
 
-    expected_count = len([r for r in real_load(DATA / "roles.json") if r["status"] == "open" and r["mexico_eligible"]]) + 1
+    expected_count = len([r for r in real_load(DATA / "roles.json") if r["status"] == "open" and (r["mexico_eligible"] or str(r.get("location","")).startswith("Remoto · "))]) + 1
     embedded_roles = _extract_json_script(home, "v5-roles-data")
     assert len(embedded_roles) == expected_count
     extra_item = next(r for r in embedded_roles if r["id"] == "qa-synthetic-check-mercor")
     assert extra_item["title"] == "QA Synthetic Check Role"
     assert extra_item["payMin"] == 99.0
-    assert f"{expected_count} vacantes abiertas verificadas para México" in home
-    assert f'value="MX">MX ({expected_count})</option>' in home
+    assert f"{expected_count} vacantes abiertas verificadas para México y LATAM" in home
+    assert f'value="MX">MX ({expected_count - 12})</option>' in home  # 12 por país LATAM
 
 
 def test_home_v5_preserva_seo_jsonld_y_subpaginas(tmp_path):
