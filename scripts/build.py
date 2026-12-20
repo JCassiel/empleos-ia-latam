@@ -6690,7 +6690,9 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es") -> str:
     )
 
 
-def eligibility_html(role: dict[str, Any], lang: str = "es") -> str:
+def eligibility_html(role: dict[str, Any], lang: str = "es",
+                     open_roles: list | None = None,
+                     platform_by_id: dict | None = None) -> str:
     """Semáforo de elegibilidad por país en ficha (loop 20 dic 2026).
 
     Una línea discreta bajo el subtítulo, solo desde lo registrado:
@@ -6698,6 +6700,16 @@ def eligibility_html(role: dict[str, Any], lang: str = "es") -> str:
     Ecuador/Colombia/Argentina/Perú). Nunca promete aceptación; la
     plataforma confirma al postular. Sin rojo alarmista: verde/ámbar
     de tema y texto completo (no solo color).
+
+    Alternativa MX en el hero (loop 20 dic 2026 ronda 08:42, patrón
+    Humans Wanted «parecidos, el más cercano primero» + aitrainers.jobs
+    elegibilidad por país): en fichas solo-otro-país, una línea
+    compacta bajo el semáforo con la vacante elegible desde México
+    más cercana — mismo tipo declarado y referido verificado, misma
+    materia en el título primero y luego mayor paga publicada — para
+    no perder al visitante mexicano en un callejón sin salida. Sin
+    prometer aceptación ni «también calificas»; sin alternativa del
+    mismo tipo, solo queda el enlace a /acepta-mexico/.
     """
     en = lang == "en"
     if role.get("mexico_eligible"):
@@ -6720,7 +6732,51 @@ def eligibility_html(role: dict[str, Any], lang: str = "es") -> str:
         where = f"Solo {country} según lo registrado" if country else "No aparece como elegible desde México"
         text = f"{where} — si estás en México, esta no es para ti."
         link = ' <a href="/acepta-mexico/">Ver qué acepta México</a>'
-    return f'<p class="eligibility-line {cls}"><span class="eligibility-dot" aria-hidden="true"></span>{html.escape(text)}{link}</p>'
+    line = f'<p class="eligibility-line {cls}"><span class="eligibility-dot" aria-hidden="true"></span>{html.escape(text)}{link}</p>'
+    alt = mx_alternative_html(role, open_roles or [], platform_by_id or {}, lang)
+    return line + alt
+
+
+def mx_alternative_html(role: dict[str, Any], open_roles: list,
+                        platform_by_id: dict, lang: str = "es") -> str:
+    """Mejor alternativa elegible desde México para una ficha
+    solo-otro-país: mismo tipo declarado, referido verificado,
+    misma materia (primera palabra del slug) primero y mayor paga
+    publicada después. Una fila táctil compacta, sin caja."""
+    if role.get("mexico_eligible") or not role.get("type"):
+        return ""
+    subject = str(role.get("id", "")).split("-")[0]
+    cands = [
+        r for r in open_roles
+        if r["id"] != role["id"]
+        and r.get("mexico_eligible")
+        and r.get("type") == role["type"]
+        and has_referral(r, platform_by_id.get(r["platform_id"]))
+    ]
+    if not cands:
+        return ""
+    cands.sort(key=lambda r: (
+        bool(subject) and str(r.get("id", "")).split("-")[0] == subject,
+        parse_pay_top(r.get("pay")) or 0.0,
+        r.get("last_verified", ""),
+    ), reverse=True)
+    best = cands[0]
+    en = lang == "en"
+    prefix = "/en/jobs/" if en else "/empleos/"
+    label = ("✓ Alternative open to applicants in Mexico, same role type (subject to screening)"
+             if en else
+             "✓ Alternativa que admite México, mismo tipo de rol (admisión sujeta a evaluación)")
+    pay = str(best.get("pay") or ("pay not published" if en else "paga no publicada"))
+    return (
+        '<p class="mx-alternative">'
+        f'<a href="{prefix}{html.escape(best["id"], quote=True)}/'
+        '?utm_source=ficha&utm_medium=alternativa-mx">'
+        f'<span class="mx-alternative-label">{label}</span>'
+        f'<span class="mx-alternative-main"><strong>{html.escape(best["title"])}</strong> · '
+        f'{html.escape(str(best.get("platform") or ""))} · '
+        f'{html.escape(pay)}</span>'
+        '<span class="mx-alternative-chevron" aria-hidden="true">›</span></a></p>'
+    )
 
 
 def render_role_detail(
@@ -6738,6 +6794,8 @@ def render_role_detail(
     cross_platform_html_text: str = "",
     referral_count: int | None = None,
     total_ai_count: int | None = None,
+    eligibility_open_roles: list | None = None,
+    platform_by_id: dict | None = None,
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -6913,7 +6971,7 @@ def render_role_detail(
             "apply_url": role_apply_url(role, platform),
             "direct_apply_html": direct_apply_html(role, platform, lang, referral_count, total_ai_count),
             "antes_postular_html": antes_de_postular_html(role, lang),
-            "eligibility_html": eligibility_html(role, lang),
+            "eligibility_html": eligibility_html(role, lang, eligibility_open_roles, platform_by_id),
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
@@ -8361,6 +8419,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 role, open_roles, platform_by_id),
             referral_count=sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
             total_ai_count=len(open_roles),
+            eligibility_open_roles=open_roles,
+            platform_by_id=platform_by_id,
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -11224,6 +11284,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 role, en_roles, platform_by_id, "en"),
             referral_count=sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
             total_ai_count=len(open_roles),
+            eligibility_open_roles=en_roles,
+            platform_by_id=platform_by_id,
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",

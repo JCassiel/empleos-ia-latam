@@ -1852,6 +1852,41 @@ input[type="search"] {
 .eligibility-line--warn .eligibility-dot { background: var(--amber-text); }
 .eligibility-line a { white-space: nowrap; }
 
+/* Alternativa MX en hero de ficha solo-otro-país (loop 20 dic 2026,
+   Astra 6.3 Light): fila completa enlazable sin caja, >=52px,
+   dos renglones + chevrón, variables de tema claro/oscuro. */
+.mx-alternative {
+  margin: 0.35rem 0 0;
+  border-bottom: 1px solid var(--border);
+}
+.mx-alternative a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 0.5rem;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.45rem 0;
+  text-decoration: none;
+}
+.mx-alternative-label {
+  grid-column: 1;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--lime-text);
+}
+.mx-alternative-main {
+  grid-column: 1;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.mx-alternative-chevron {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
 /* Badges y bloques de auditoría de legitimidad */
 .legitimacy-badge {
   max-width: min(calc(100% - 2.5rem), 1080px);
