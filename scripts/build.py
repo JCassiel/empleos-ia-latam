@@ -2248,6 +2248,53 @@ def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
         "platforms": platforms,
     }
 
+def datos_abiertos_rows(open_roles: list, platform_by_id: dict) -> list:
+    """Tarifas por tipo para /datos-abiertos/ (loop 20 dic 2026): solo
+    roles abiertos CON referido verificado y tipos con >=3 vacantes.
+    Mediana del MÍNIMO publicado por hora (n explícita); «hasta» sin
+    mínimo no entra, para no inflar con techos."""
+    by_type: dict[str, dict] = {}
+    for r in open_roles:
+        if not has_referral(r, platform_by_id.get(r["platform_id"])):
+            continue
+        t = (r.get("type") or "").strip()
+        if not t:
+            continue
+        slot = by_type.setdefault(t, {"type": t, "count": 0, "mins": []})
+        slot["count"] += 1
+        rng = parse_pay_range(r.get("pay"))
+        if rng and rng[0] is not None:
+            slot["mins"].append(rng[0])
+    rows = []
+    for slot in by_type.values():
+        if slot["count"] < 3:
+            continue
+        rows.append({
+            "type": slot["type"], "count": slot["count"],
+            "median_min": (statistics.median(slot["mins"])
+                           if len(slot["mins"]) >= 5 else None),
+            "n": len(slot["mins"]),
+        })
+    rows.sort(key=lambda x: (-x["count"], x["type"]))
+    return rows
+
+
+def datos_abiertos_rows_html(rows: list) -> str:
+    if not rows:
+        return '<p class="section-meta">Sin tipos con muestra suficiente hoy.</p>'
+    items = ""
+    for row in rows:
+        pay = (f"mediana mín. US${row['median_min']:g}/h · n={row['n']}"
+               if row["median_min"] is not None
+               else f"n={row['n']} bajo: sin mediana")
+        items += (
+            '<li><div class="datos-row">'
+            f"<b>{html.escape(row['type'])}</b>"
+            f"<span>{row['count']} vacantes<br>{html.escape(pay)}</span>"
+            "</div></li>"
+        )
+    return f'<ul class="datos-rows">{items}</ul>'
+
 def comparativa_live_html(platform_ids, open_roles, platform_by_id, platforms_by_id):
     """Franja viva en comparativas (loop 20 dic 2026): el cuerpo trae
     cifras del 5 dic; esto se recalcula en cada build solo con roles
@@ -7476,6 +7523,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
     pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
     busca_cv_tpl = load_template(TEMPLATES_DIR / "busca-cv.html")
+    datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -8896,6 +8944,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/busca-con-tu-cv/")
+
+
+    # 5c-bis4. Datos abiertos (/datos-abiertos/): reúne CSV/RSS/llms ya
+    # existentes + tarifas por tipo, para que creadores y agentes citen
+    # el tablero y traigan tráfico a fichas con referido.
+    datos_rows = datos_abiertos_rows(open_roles, platform_by_id)
+    datos_content = render_template(
+        datos_abiertos_tpl,
+        {
+            "total_count": str(pulso["total"]),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "type_rows_html": datos_abiertos_rows_html(datos_rows),
+            "share_url": whatsapp_share_url(
+                "Datos abiertos de empleos en IA en LATAM", "/datos-abiertos/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Datos abiertos de empleos en IA en LATAM", "/datos-abiertos/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Datos abiertos de empleos en IA en LATAM", "/datos-abiertos/", site["domain"]),
+        },
+    )
+    pages["datos-abiertos/index.html"] = render_page(
+        page_title=f"Datos abiertos de empleos en IA — {site['site_name']}",
+        meta_description=(
+            "CSV CC BY, RSS y tarifas por tipo de rol de vacantes remotas "
+            "de entrenamiento de IA en LATAM, solo con referido verificado."
+        ),
+        canonical_path="/datos-abiertos/",
+        content_html=datos_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/datos-abiertos/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados

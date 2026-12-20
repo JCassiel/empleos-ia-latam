@@ -35,3 +35,18 @@ def test_filas_enlazan_listados():
     html = B.pulso_rows_html([("México", "/mexico/", 10), ("Perú", "/peru/", 5)])
     assert 'href="/mexico/?utm_source=pulso&utm_medium=fila"' in html
     assert "width:50%" in html
+
+def test_datos_abiertos_solo_referido_y_mediana_n_minimo():
+    def r(rid, typ, pay, ref="https://x.example/?via=cassiel"):
+        d = role(rid, pay, ref=ref); d["type"] = typ; return d
+    roles = [r(f"a{i}", "STEM", f"${10+i}–$20/hora") for i in range(5)]
+    roles += [r(f"b{i}", "Voz", "$30/hora") for i in range(3)]
+    roles += [r("c", "STEM", "$999/hora", ref=None),
+              r("d", "STEM", "Hasta $500/hora")]
+    rows = B.datos_abiertos_rows(roles, PLAT)
+    stem = next(x for x in rows if x["type"] == "STEM")
+    assert stem["count"] == 6 and stem["n"] == 5  # sin referido y «hasta» fuera
+    assert stem["median_min"] == 12
+    voz = next(x for x in rows if x["type"] == "Voz")
+    assert voz["median_min"] is None  # n<5: sin mediana
+    assert "n=3 bajo: sin mediana" in B.datos_abiertos_rows_html(rows)
