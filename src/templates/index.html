@@ -709,16 +709,12 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="container hero-inner">
-      <div class="radar-line" id="radar-line">
-        <span class="pulse-dot" aria-hidden="true"></span>
-        <span><strong>El Radar</strong> · <span class="mono">{{ roles_count }}</span> roles abiertos · <span class="mono">{{ paid_roles_count }}</span> con tarifa publicada · <span class="mono">{{ platforms_count }}</span> plataformas activas</span>
-      </div>
+      <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
+      <p class="hero-sub">Trabajo remoto entrenando IA, elegible desde México y LATAM. Paga clara, enlace directo.</p>
       <nav class="mode-toggle" aria-label="Tipo de empleo">
         <a href="/" aria-current="page">Entrenamiento IA <span class="mode-n">{{ roles_count }}</span></a>
         <a href="/empleos-latam/?utm_source=home&utm_medium=mode-toggle">Empleos LATAM <span class="mode-n">{{ latam_roles_count }}</span></a>
       </nav>
-      <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
-      <p class="hero-sub">Trabajo remoto entrenando IA, elegible desde México y LATAM. Paga clara, enlace directo.</p>
       <div class="hero-match">
         <a class="hero-match-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Haz match con vacantes</a>
         <div class="mini-card" aria-hidden="true"><i>ME INTERESA →</i><b>AI Trainer · Remoto</b><span>$40/hora</span></div>
@@ -1693,7 +1689,7 @@ function sortJobs(list){
 function updateRadar(){
   const withPay = JOBS.filter(j => j.hasPay).length;
   const platCount = Object.keys(PLATFORMS).length;
-  document.getElementById('radar-line').innerHTML =
+  const _rl=document.getElementById('radar-line'); if(_rl) _rl.innerHTML =
     '<span class="pulse-dot" aria-hidden="true"></span><span><strong>El Radar</strong> · <span class="mono">' + JOBS.length + '</span> roles abiertos · <span class="mono">' + withPay + '</span> con tarifa publicada · <span class="mono">' + platCount + '</span> plataformas con vacantes</span>';
   const platNumEl = document.getElementById('plat-active-num');
   if (platNumEl) platNumEl.textContent = String(platCount);
