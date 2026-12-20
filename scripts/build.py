@@ -2248,6 +2248,45 @@ def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
         "platforms": platforms,
     }
 
+def comparativa_live_html(platform_ids, open_roles, platform_by_id, platforms_by_id):
+    """Franja viva en comparativas (loop 20 dic 2026): el cuerpo trae
+    cifras del 5 dic; esto se recalcula en cada build solo con roles
+    abiertos CON referido verificado. 0 no afirma que la plataforma no
+    tenga roles: solo que hoy no hay ninguno con referido en TrabajaIA.
+    Techo = máximo techo publicado entre esos roles, no promesa."""
+    rows = ""
+    for pid in platform_ids:
+        roles = [r for r in open_roles if r["platform_id"] == pid
+                 and has_referral(r, platform_by_id.get(pid))]
+        name = platforms_by_id.get(pid, pid)
+        if roles:
+            tops = [parse_pay_top(r.get("pay")) for r in roles]
+            tops = [x for x in tops if x]
+            pay = f"tope publicado US${max(tops):g}/h" if tops else "paga no publicada"
+            dates = [r["last_verified"] for r in roles if is_valid_date(r.get("last_verified"))]
+            when = f" · verificado el {format_date_short_es(max(dates))}" if dates else ""
+            detail = f"{len(roles)} vacante{'s' if len(roles) != 1 else ''} con referido{when}"
+        else:
+            pay = "sin referido hoy"
+            detail = "Sin vacantes con enlace de referido hoy en TrabajaIA"
+        rows += (
+            f'<li><a class="cta-more-row" href="/plataformas/{html.escape(pid, quote=True)}'
+            f'?utm_source=comparativa&utm_medium=franja-viva">'
+            f'<span class="cta-more-main"><strong>{html.escape(name)}</strong>'
+            f"<span>{html.escape(detail)}</span></span>"
+            f'<span class="cta-more-pay">{html.escape(pay)}</span>'
+            f'<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
+        )
+    return (
+        '<section class="cta-more" aria-label="Vacantes con referido hoy">'
+        "<h2>Al corte de esta página</h2>"
+        '<p class="cta-more-note">Conteo al generar esta página, no monitoreo '
+        "en tiempo real; la comparativa de abajo conserva sus cifras del 5 de "
+        "diciembre de 2026. El tope publicado suele ser de perfiles muy "
+        "específicos, no la tarifa típica ni garantiza elegibilidad en tu país.</p>"
+        f'<ul class="cta-more-list">{rows}</ul></section>'
+    )
+
 
 def pulso_rows_html(rows: list) -> str:
     if not rows:
@@ -9373,6 +9412,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "date_iso": item["date"],
                 "date_label": item["date_label"],
                 "body_html": item["body_html"],
+                "live_html": comparativa_live_html(item["platforms"], open_roles, platform_by_id, platforms_by_id),
                 "faq_html": faq_html,
                 "related_html": related_html,
             },
@@ -9419,6 +9459,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "date_iso": item["date"],
                 "date_label": item["date_label"],
                 "body_html": item["body_html"],
+                "live_html": "",
                 "faq_html": faq_html,
                 "related_html": related_html,
             },
@@ -9533,6 +9574,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "date_iso": item["date"],
                 "date_label": item["date_label"],
                 "body_html": item["body_html"],
+                "live_html": "",
                 "faq_html": faq_html,
                 "related_html": related_html,
             },
