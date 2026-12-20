@@ -214,6 +214,10 @@ html.js .reveal.is-visible{opacity:1;transform:none}
   border-radius:var(--r-sm);font-size:15px;font-weight:500;color:var(--text);text-align:left;width:100%;
 }
 .menu-panel a:hover,.menu-panel button.menu-action:hover{background:var(--subtle);text-decoration:none}
+.menu-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 10px;font-size:14px;font-weight:500}
+.seg{display:flex;background:var(--subtle);border:1px solid var(--border);border-radius:var(--r-pill);padding:2px}
+.seg a,.seg button,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:4px 12px;border-radius:var(--r-pill);font-size:13px;font-weight:600;color:var(--text);width:auto}
+.seg .seg-on,.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:var(--shadow-sm)}
 
 /* ===== 4. HERO: EDITORIAL TYPE SCALE + TRAMA LATTICE ===== */
 .hero{
@@ -687,14 +691,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     <nav class="menu-panel" id="menu-panel" aria-label="Más secciones">
       <div class="menu-panel-inner">
         <span class="menu-panel-kicker" aria-hidden="true">EXPLORAR TRABAJAIA</span>
-        <details class="locale-picker">
-          <summary class="lang-capsule lang-capsule--header" id="locale-summary" aria-label="Idioma y moneda">ES · USD</summary>
-          <div class="locale-menu" role="group" aria-label="Idioma y moneda">
-            <span class="locale-current" aria-current="true">Español</span>
-            <a href="/en/">English</a>
-            <button type="button" id="currency-btn" class="locale-action mono" aria-label="USD — Mostrar aproximado en MXN">Mostrar aprox. MXN</button>
-          </div>
-        </details>
+        <div class="menu-pref"><span>Idioma</span><div class="seg" role="group" aria-label="Idioma"><span class="seg-on" aria-current="true">ES</span><a href="/en/">EN</a></div></div>
+        <div class="menu-pref"><span>Moneda</span><div class="seg" role="group" aria-label="Moneda"><button type="button" id="curr-usd" aria-pressed="true">USD</button><button type="button" id="curr-mxn" aria-pressed="false">USD+MXN</button></div></div>
         <a href="/plataformas/">Plataformas</a>
         <a href="/es-legitima/">¿Es legítima?</a>
         <a href="/indice-ia/">Cuánto pagan</a>
@@ -2564,10 +2562,9 @@ function applyMotion(){
   if (b){ b.setAttribute('aria-pressed', String(state.reducedMotion)); }
 }
 function applyCurrencyUI(){
-  const btn = document.getElementById('currency-btn');
-  btn.textContent = state.showLocal ? 'Solo USD' : 'Mostrar aprox. MXN';
-  const loc=document.getElementById('locale-summary'); if(loc) loc.textContent = state.showLocal ? 'ES · USD+MXN' : 'ES · USD';
-  btn.setAttribute('aria-label', state.showLocal ? '+MXN — Volver a mostrar solo USD' : 'USD — Mostrar aproximado en MXN');
+  const cu=document.getElementById('curr-usd'), cm=document.getElementById('curr-mxn');
+  if(cu) cu.setAttribute('aria-pressed', String(!state.showLocal));
+  if(cm) cm.setAttribute('aria-pressed', String(state.showLocal));
   document.getElementById('fx-note').textContent = state.showLocal
     ? 'Mostrando USD + aprox. MXN (1 USD ≈ ' + MXN_RATE + ' MXN)'
     : 'Tarifas publicadas en USD · Activa moneda local arriba';
@@ -2758,11 +2755,12 @@ searchInput.addEventListener('input', () => {
 document.getElementById('search-clear').onclick = () => { searchInput.value=''; state.query=''; state.page=1; syncQueryUrl(); renderFeed(); searchInput.focus(); };
 document.getElementById('sort-select').onchange = e => { state.sort = e.target.value; state.page = 1; renderFeed(true); };
 
-document.getElementById('currency-btn').onclick = () => {
-  state.showLocal = !state.showLocal;
+const setCurrency = v => { state.showLocal = v;
   persistPrefs(); applyCurrencyUI(); renderFeed(); renderIndiceTarifas();
   if (document.getElementById('ficha-overlay').classList.contains('open') && state.activeFicha) openFicha(state.activeFicha);
 };
+document.getElementById('curr-usd').onclick = () => setCurrency(false);
+document.getElementById('curr-mxn').onclick = () => setCurrency(true);
 document.getElementById('theme-btn').onclick = () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem(LS_TEMA, state.theme === 'dark' ? 'oscuro' : 'claro'); } catch {}
