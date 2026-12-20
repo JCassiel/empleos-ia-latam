@@ -2310,6 +2310,95 @@ def datos_abiertos_rows_html(rows: list) -> str:
         )
     return f'<ul class="datos-rows">{items}</ul>'
 
+
+# Métodos de cobro reconocidos en /por-pago/ (loop 20 dic 2026): se
+# detectan por subcadena en pay_method registrado; nada se inventa y
+# lo que no consta queda «No publicado» (Gemini Helio Alto: no afirmar
+# disponibilidad en México, comisiones ni garantía de pago).
+PAGO_METHODS = ("Stripe", "PayPal", "Airtm", "ACH", "Dots")
+
+
+def por_pago_groups(platforms: list, open_roles: list,
+                    platform_by_id: dict) -> tuple[list, list]:
+    """Grupos por método de cobro + plataformas sin método publicado.
+
+    Solo plataformas activas del registro; conteo = vacantes abiertas
+    CON referido verificado (la plataforma con varios métodos se repite
+    en cada grupo sin duplicar el total global)."""
+    def row(plat):
+        n = sum(1 for r in open_roles
+                if r["platform_id"] == plat["id"]
+                and has_referral(r, platform_by_id.get(r["platform_id"])))
+        return {
+            "id": plat["id"], "name": plat["name"],
+            "method": (plat.get("pay_method") or "").strip(),
+            "frequency": (plat.get("pay_frequency") or "").strip(),
+            "day": (plat.get("pay_day") or "").strip(),
+            "referral_count": n,
+        }
+
+    rows = [row(pl) for pl in platforms]
+    groups = []
+    for method in PAGO_METHODS:
+        members = [r for r in rows if method.lower() in r["method"].lower()]
+        if members:
+            members.sort(key=lambda r: (-r["referral_count"], r["name"]))
+            groups.append({"method": method, "rows": members})
+    unpublished = [r for r in rows if not r["method"]]
+    unpublished.sort(key=lambda r: (-r["referral_count"], r["name"]))
+    return groups, unpublished
+
+
+def _pago_row_html(row: dict) -> str:
+    freq = row["frequency"] or "No publicada"
+    day = f' · Día de pago: {html.escape(row["day"])}' if row["day"] else ""
+    n = row["referral_count"]
+    if n == 1:
+        cta = "Ver 1 vacante con referido ›"
+    elif n > 1:
+        cta = f"Ver {n} vacantes con referido ›"
+    else:
+        cta = "Sin vacantes con referido hoy"
+    return (
+        f'<li><a class="pago-row" href="/plataformas/{html.escape(row["id"])}'
+        f'/?utm_source=por-pago&amp;utm_medium=plataforma">'
+        f'<b>{html.escape(row["name"])}</b>'
+        f'<span>{html.escape(row["method"] or "Método no publicado")}'
+        f' · Frecuencia: {html.escape(freq)}{day}</span>'
+        f'<span class="pago-cta">{cta}</span></a></li>'
+    )
+
+
+def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
+    chips = "".join(
+        f'<li><a href="#pago-{g["method"].lower()}">{g["method"]}</a></li>'
+        for g in groups
+    )
+    if unpublished:
+        chips += '<li><a href="#pago-no-publicado">No publicado</a></li>'
+    chips_html = f'<ul class="pago-chips">{chips}</ul>' if chips else ""
+    sections = ""
+    for g in groups:
+        n = len(g["rows"])
+        label = "plataforma" if n == 1 else "plataformas"
+        rows = "".join(_pago_row_html(r) for r in g["rows"])
+        sections += (
+            f'<div class="pago-grupo" id="pago-{g["method"].lower()}">'
+            f'<h2 class="section-title">{g["method"]} · {n} {label}</h2>'
+            f'<ul class="pago-rows">{rows}</ul></div>'
+        )
+    if unpublished:
+        rows = "".join(_pago_row_html(r) for r in unpublished)
+        sections += (
+            '<div class="pago-grupo" id="pago-no-publicado">'
+            '<h2 class="section-title">Método no publicado</h2>'
+            '<p class="section-meta">No consta en el registro de '
+            'TrabajaIA; no significa que no paguen. Pregunta el método '
+            'antes de invertir horas en su proceso.</p>'
+            f'<ul class="pago-rows">{rows}</ul></div>'
+        )
+    return chips_html, sections
+
 def verificar_dominio_catalog(platforms: list, open_roles: list,
                               platform_by_id: dict) -> list:
     """Catálogo para /verificar-dominio/ (loop 20 dic 2026): dominios
@@ -7572,6 +7661,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
     verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
+    por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -9112,6 +9202,46 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/cv-ia/")
+
+    # 5c-bis8. Métodos de cobro (/por-pago/): intención «cómo pagan en
+    # X / PayPal o Stripe» en español; solo pay_method registrado,
+    # resto «No publicado», conteo solo con referido (loop 20 dic).
+    pago_groups, pago_unpublished = por_pago_groups(
+        active_platforms, open_roles, platform_by_id)
+    pago_chips, pago_sections = por_pago_html(pago_groups, pago_unpublished)
+    pago_con_metodo = len(active_platforms) - len(pago_unpublished)
+    pago_content = render_template(
+        por_pago_tpl,
+        {
+            "total_count": str(len(active_platforms)),
+            "con_metodo_count": str(pago_con_metodo),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "chips_html": pago_chips,
+            "groups_html": pago_sections,
+            "share_url": whatsapp_share_url(
+                "¿Cómo te pagan las plataformas de entrenamiento de IA?",
+                "/por-pago/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "¿Cómo te pagan las plataformas de entrenamiento de IA?",
+                "/por-pago/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "¿Cómo te pagan las plataformas de entrenamiento de IA?",
+                "/por-pago/", site["domain"]),
+        },
+    )
+    pages["por-pago/index.html"] = render_page(
+        page_title=f"¿Cómo te pagan? Métodos de cobro por plataforma — {site['site_name']}",
+        meta_description=(
+            "Stripe, PayPal, Airtm o ACH: método, frecuencia y día de "
+            "pago por plataforma de entrenamiento de IA. Lo no "
+            "publicado se dice como tal."
+        ),
+        canonical_path="/por-pago/",
+        content_html=pago_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/por-pago/")
+
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
