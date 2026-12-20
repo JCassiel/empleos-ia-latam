@@ -242,6 +242,12 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .hero-sub{color:var(--muted);font-size:17px;line-height:1.48;max-width:58ch}
 .trust-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding-top:2px}
 .trust-line button,.trust-line a{color:var(--ink);font-weight:600;text-decoration:underline;min-height:32px;display:inline-flex;align-items:center}
+.mode-toggle{display:flex;gap:4px;background:var(--subtle);border:1px solid var(--border);border-radius:99px;padding:4px;max-width:520px;margin:14px 0 4px}
+.mode-toggle a{flex:1;text-align:center;padding:12px 10px;border-radius:99px;font-weight:800;font-size:15px;color:var(--muted);text-decoration:none;transition:transform .15s ease,color .15s ease}
+.mode-toggle a:hover{color:var(--ink);text-decoration:none;transform:translateY(-1px)}
+.mode-toggle a[aria-current="page"]{background:var(--grad-copper);color:#fff;box-shadow:var(--shadow)}
+.mode-toggle .mode-n{font-family:var(--font-mono);font-size:13px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.mode-toggle a{transition:none}}
 .hero-match{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
 .hero-match-btn{display:inline-flex;align-items:center;gap:10px;background:var(--grad-copper);color:#fff;font-weight:800;font-size:19px;padding:18px 28px;border-radius:18px;text-decoration:none;box-shadow:var(--shadow-lift);transition:transform .15s ease}
 .hero-match-btn:hover{transform:translateY(-2px) scale(1.02);text-decoration:none}
@@ -688,6 +694,10 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
         <span class="pulse-dot" aria-hidden="true"></span>
         <span><strong>El Radar</strong> · <span class="mono">{{ roles_count }}</span> roles abiertos · <span class="mono">{{ paid_roles_count }}</span> con tarifa publicada · <span class="mono">{{ platforms_count }}</span> plataformas activas</span>
       </div>
+      <nav class="mode-toggle" aria-label="Tipo de empleo">
+        <a href="/" aria-current="page">Entrenamiento IA <span class="mode-n">{{ roles_count }}</span></a>
+        <a href="/empleos-latam/?utm_source=home&utm_medium=mode-toggle">Empleos LATAM <span class="mode-n">{{ latam_roles_count }}</span></a>
+      </nav>
       <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
       <p class="hero-sub">Trabajo remoto entrenando IA, elegible desde México y LATAM. Paga clara, enlace directo.</p>
       <div class="hero-match">

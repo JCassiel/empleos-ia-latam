@@ -6886,6 +6886,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         and (r["mexico_eligible"] or str(r.get("location", "")).startswith("Remoto · "))
     ]
     mx_roles_count = sum(1 for r in open_roles if r["mexico_eligible"])
+    # Conteo Empleos LATAM vivas para el toggle segmentado del hero
+    # (estilo Humans Wanted, 19 dic): misma regla de expiración que la
+    # sección, sin duplicar la recolección.
+    _latam_early_file = DATA_DIR / "empleos_latam.json"
+    _latam_early = load_json(_latam_early_file) if _latam_early_file.exists() else {"jobs": []}
+    _today_early = hoy_mexico()
+    latam_roles_count = 0
+    for _job in _latam_early.get("jobs", []):
+        try:
+            if date.fromisoformat(_job["expires"]) >= _today_early:
+                latam_roles_count += 1
+        except (KeyError, ValueError):
+            continue
     # Regla 14 dic 2026: IA con referido funcionando primero; las vacantes
     # sin referido (hoy TELUS x2 y Outlier x1) van secundarias, al final,
     # marcadas como tales en su ficha. Dentro de cada grupo, lo más nuevo.
@@ -7245,6 +7258,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "og_image_alt": home_page_title,
             "roles_count": str(len(open_roles)),
             "mx_roles_count": str(mx_roles_count),
+            "latam_roles_count": str(latam_roles_count),
             "paid_roles_count": str(paid_roles_count),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
@@ -7993,6 +8007,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/empleos-latam/",
         content_html=render_template(empleos_latam_tpl, {
             "count_label": str(len(latam_jobs)),
+            "ia_roles_count": str(len(open_roles)),
+            "latam_roles_count": str(len(latam_jobs)),
             "h1_label": "Empleos remotos para Latinoamérica",
             "intro_label": "que declaran elegibilidad desde México o LATAM",
             "hubs_html": _latam_hubs_html(None),
@@ -8019,6 +8035,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=f"/empleos-latam/{hub_slug}/",
             content_html=render_template(empleos_latam_tpl, {
                 "count_label": str(len(hub_jobs)),
+                "ia_roles_count": str(len(open_roles)),
+                "latam_roles_count": str(len(latam_jobs)),
                 "h1_label": hub_h1,
                 "intro_label": hub_intro,
                 "hubs_html": _latam_hubs_html(hub_slug),

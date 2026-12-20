@@ -1,6 +1,12 @@
 <!-- src/templates/empleos-latam.html — Empleos LATAM (secundario, sin referido) -->
 <style>
 .latam-wrap{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
+.mode-toggle{display:flex;gap:4px;background:var(--subtle);border:1px solid var(--border);border-radius:99px;padding:4px;max-width:520px;margin:0 0 18px}
+.mode-toggle a{flex:1;text-align:center;padding:12px 10px;border-radius:99px;font-weight:800;font-size:15px;color:var(--muted);text-decoration:none;transition:transform .15s ease,color .15s ease}
+.mode-toggle a:hover{color:var(--ink);text-decoration:none;transform:translateY(-1px)}
+.mode-toggle a[aria-current="page"]{background:var(--grad-copper);color:#fff;box-shadow:var(--shadow)}
+.mode-toggle .mode-n{font-family:var(--font-mono);font-size:13px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.mode-toggle a{transition:none}}
 .latam-head h1{font-size:clamp(28px,6vw,42px);line-height:1.08;margin:6px 0}
 .latam-head p{color:var(--muted);max-width:68ch;line-height:1.55}
 .latam-note{background:var(--subtle);border:1px solid var(--border);border-radius:16px;padding:14px 18px;line-height:1.55;margin:18px 0}
@@ -24,6 +30,10 @@
 @media (prefers-reduced-motion:reduce){.latam-card{animation:none}.latam-filters button{transition:none}}
 </style>
 <section class="latam-wrap" aria-labelledby="latam-title">
+  <nav class="mode-toggle" aria-label="Tipo de empleo">
+    <a href="/?utm_source=empleos-latam&utm_medium=mode-toggle">Entrenamiento IA <span class="mode-n">{{ ia_roles_count }}</span></a>
+    <a href="/empleos-latam/" aria-current="page">Empleos LATAM <span class="mode-n">{{ latam_roles_count }}</span></a>
+  </nav>
   <div class="latam-head">
     <p class="eyebrow">EMPLEOS LATAM · SECCIÓN SECUNDARIA</p>
     <h1 id="latam-title">{{ h1_label }}</h1>

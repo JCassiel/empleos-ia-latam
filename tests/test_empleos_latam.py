@@ -41,8 +41,13 @@ def test_seccion_secundaria_en_build_y_home():
     assert 'pages["empleos-latam/index.html"]' in build
     assert "JobPosting" in build.split("Empleos LATAM (/empleos-latam/)")[1][:9000]
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
-    # Referido primero: el swipe/IA va antes que el enlace LATAM secundario.
-    assert home.index("Haz match con vacantes") < home.index("/empleos-latam/")
+    # Referido primero (toggle estilo Humans Wanted, Cassiel 19 dic 22:20):
+    # el segmento Entrenamiento IA va primero y activo; Empleos LATAM es
+    # el segundo segmento. El botón swipe sigue siendo el CTA del hero.
+    assert 'class="mode-toggle"' in home
+    assert home.index("Entrenamiento IA") < home.index("/empleos-latam/")
+    assert 'href="/" aria-current="page">Entrenamiento IA' in home
+    assert "Haz match con vacantes" in home
     tpl = (REPO / "src/templates/empleos-latam.html").read_text(encoding="utf-8")
     assert "no tienen enlace de referido" in tpl
     assert "prefers-reduced-motion" in tpl
