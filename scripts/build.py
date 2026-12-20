@@ -4064,6 +4064,89 @@ def country_roles_html(role: dict, open_roles: list, platform_by_id: dict,
     )
 
 
+def cross_platform_roles_html(role: dict, open_roles: list,
+                              platform_by_id: dict,
+                              lang: str = "es") -> str:
+    """Bloque «Otras plataformas buscan este perfil» (loop 20 dic 2026,
+    patrón aitrainers.jobs validado por Gemini Helio Alto + Astra 6.3
+    Light): hasta 3 vacantes de OTRA plataforma con el mismo tipo
+    declarado en nuestros datos, elegibles desde el mismo país y con
+    referido verificado. Sin rellenar: si pasan 1-2 se muestran 1-2 y
+    si pasan 0 el bloque se oculta. Nunca «también calificas» ni % de
+    compatibilidad: compartir tipo no garantiza cumplir inglés, título
+    o equipo. Se declara que solo se listan vacantes con referido
+    (sesgo de afiliación abierto, Gemini). Excluye las ya mostradas en
+    el bloque de país para no repetir filas en la misma ficha."""
+    if not role.get("type"):
+        return ""
+    country = next(
+        ((code, name) for code, name, _slug in COUNTRIES
+         if role_in_country(role, code, name, platform_by_id)),
+        None,
+    )
+    if country is None:
+        return ""
+    code, name = country
+    same_country = [
+        r for r in open_roles
+        if r["id"] != role["id"]
+        and role_in_country(r, code, name, platform_by_id)
+        and has_referral(r, platform_by_id.get(r["platform_id"]))
+    ]
+    shown = sorted(
+        same_country,
+        key=lambda r: (parse_pay_top(r.get("pay")) or 0.0,
+                       r.get("first_seen", "")), reverse=True)[:3]
+    shown_ids = {r["id"] for r in shown}
+    cands = [
+        r for r in same_country
+        if r["platform_id"] != role["platform_id"]
+        and r.get("type") == role["type"]
+        and r["id"] not in shown_ids
+    ]
+    cands.sort(key=lambda r: (parse_pay_top(r.get("pay")) or 0.0,
+                              r.get("last_verified", "")), reverse=True)
+    cands = cands[:3]
+    if not cands:
+        return ""
+    if lang == "en":
+        heading = "Other platforms are hiring this profile"
+        note = ("Same declared role type in our data and eligible from "
+                f"{name}; each platform sets its own filters, so check "
+                "them before applying. Only roles with a verified "
+                "referral link are listed here.")
+        prefix = "/en/jobs/"
+        no_pay = "pay not published"
+        reviewed = "Reviewed"
+    else:
+        heading = "Otras plataformas buscan este perfil"
+        note = ("Mismo tipo declarado en nuestros datos y elegibles "
+                f"desde {name}; cada plataforma pone sus filtros, "
+                "revísalos antes de postular. Aquí solo se listan "
+                "vacantes con enlace de referido verificado.")
+        prefix = "/empleos/"
+        no_pay = "paga no publicada"
+        reviewed = "Revisada el"
+    rows = "".join(
+        '<li><a class="cta-more-row" '
+        f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=otras-plataformas">'
+        f'<span class="cta-more-main"><strong>{html.escape(r["title"])}</strong>'
+        f'<span>{html.escape(r["platform"])} · {html.escape(str(r.get("type") or ""))}'
+        + (f' · {reviewed} {html.escape(str(r["last_verified"]))}'
+           if r.get("last_verified") else "")
+        + '</span></span>'
+        f'<span class="cta-more-pay">{html.escape(str(r.get("pay") or no_pay))}</span>'
+        '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
+        for r in cands
+    )
+    return (
+        '<aside class="cta-more" aria-labelledby="titulo-otras-plataformas">'
+        f'<h2 id="titulo-otras-plataformas">{html.escape(heading)}</h2>'
+        f'<p class="cta-more-note">{html.escape(note)}</p>'
+        f'<ul class="cta-more-list">{rows}</ul></aside>'
+    )
+
+
 def glossary_learn_html(role: dict, glossary: list, roles_by_id: dict,
                         platform_by_id: dict, lang: str = "es") -> str:
     """Bloque «Aprende antes de postular» en ficha (loop 20 dic 2026,
@@ -6198,6 +6281,7 @@ def render_role_detail(
     lang: str = "es",
     country_roles_html_text: str = "",
     learn_html_text: str = "",
+    cross_platform_html_text: str = "",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -6401,6 +6485,7 @@ def render_role_detail(
             ),
             "country_roles_html": country_roles_html_text,
             "learn_html": learn_html_text,
+            "cross_platform_html": cross_platform_html_text,
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
             "jsonld_html": jsonld_html,
@@ -7802,6 +7887,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 role, open_roles, platform_by_id),
             learn_html_text=glossary_learn_html(
                 role, glossary, {r["id"]: r for r in open_roles}, platform_by_id),
+            cross_platform_html_text=cross_platform_roles_html(
+                role, open_roles, platform_by_id),
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -10380,6 +10467,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 role, en_roles, platform_by_id, "en"),
             learn_html_text=glossary_learn_html(
                 role, glossary, {r["id"]: r for r in open_roles}, platform_by_id, "en"),
+            cross_platform_html_text=cross_platform_roles_html(
+                role, en_roles, platform_by_id, "en"),
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
