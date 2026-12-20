@@ -1204,6 +1204,49 @@ def linkedin_share_url(text: str, path: str, domain: str = "trabajaia.com") -> s
             + quote(target, safe=""))
 
 
+def _ics_escape(text: str) -> str:
+    return (text.replace("\\", "\\\\").replace(";", "\\;")
+            .replace(",", "\\,").replace("\n", "\\n"))
+
+
+def weekly_reminder(slug: str, heading: str, domain: str = "trabajaia.com"):
+    """Recordatorio semanal sin correo (loop 20 dic ronda 11:42, idea
+    Gemini): .ics descargable + Google Calendar, lunes 09:00 hora de
+    México (UTC-6 fijo desde 2022, va en UTC para que ningún cliente
+    pelee con TZID). Enlaza a la landing con UTM, nunca al referido;
+    no promete vacantes nuevas ni horas. Devuelve (ics, google_url).
+    """
+    today = hoy_mexico()
+    monday = today + timedelta(days=(7 - today.weekday()) % 7 or 7)
+    start = f"{monday:%Y%m%d}T150000Z"
+    end = f"{monday:%Y%m%d}T151500Z"
+    target = (f"https://{domain}/{slug}/?utm_source=recordatorio"
+              f"&utm_medium=calendario&utm_campaign={slug}")
+    title = f"Revisar vacantes: {heading}"
+    detail = (f"Lista viva con referido verificado: {target} "
+              "Revisa paga, requisitos y fecha antes de postularte; "
+              "nunca pagues por postular.")
+    ics = "\r\n".join([
+        "BEGIN:VCALENDAR", "VERSION:2.0",
+        "PRODID:-//TrabajaIA//Recordatorio semanal//ES",
+        "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+        f"UID:recordatorio-{slug}@trabajaia.com",
+        f"DTSTAMP:{today:%Y%m%d}T150000Z",
+        f"DTSTART:{start}", f"DTEND:{end}",
+        "RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=8",
+        "TRANSP:TRANSPARENT",
+        f"SUMMARY:{_ics_escape(title)}",
+        f"DESCRIPTION:{_ics_escape(detail)}",
+        f"URL:{target}", "END:VEVENT", "END:VCALENDAR", "",
+    ])
+    google = (
+        "https://calendar.google.com/calendar/render?action=TEMPLATE"
+        f"&text={quote(title, safe='')}&dates={start}/{end}"
+        f"&recur={quote('RRULE:FREQ=WEEKLY;BYDAY=MO;COUNT=8', safe='')}"
+        f"&details={quote(detail, safe='')}"
+    )
+    return ics, google
+
 def build_breadcrumb_jsonld(items: list[tuple[str, str]], domain: str) -> str:
     """JSON-LD BreadcrumbList. items: (nombre, ruta relativa)."""
     payload: dict[str, Any] = {
@@ -10335,6 +10378,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         },
     ]
     landing_feeds = {}
+    landing_reminders = {}
     for landing in chip_landings:
         lroles = sorted(
             landing["roles"],
@@ -10385,6 +10429,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f"Solo vacantes con referido verificado. {landing['meta']} Criterio: {landing['criterion']}."
             ),
         )
+        reminder_ics, reminder_google = weekly_reminder(
+            landing["slug"], landing["heading"], site["domain"])
+        landing_reminders[landing["slug"]] = reminder_ics
         lcontent = render_template(
             landing_chip_tpl,
             {
@@ -10413,6 +10460,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "share_linkedin_url": linkedin_share_url(landing["share_title"], lpath, site["domain"]),
                 "rss_path": f"/{landing['slug']}.xml",
                 "rss_aria": f"Seguir vacantes {landing['breadcrumb'].lower()} por RSS",
+                "reminder_ics_path": f"/recordatorio-{landing['slug']}.ics",
+                "reminder_google_url": reminder_google,
             },
         )
         pages[f"{landing['slug']}/index.html"] = render_page(
@@ -12397,6 +12446,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         (tmp_dir / "top10.xml").write_text(top10_feed_xml, encoding="utf-8")
         for feed_slug, feed_content in landing_feeds.items():
             (tmp_dir / f"{feed_slug}.xml").write_text(feed_content, encoding="utf-8")
+        for reminder_slug, reminder_ics in landing_reminders.items():
+            (tmp_dir / f"recordatorio-{reminder_slug}.ics").write_text(
+                reminder_ics, encoding="utf-8", newline="")
         # Artefactos del índice de pagas (JSON + 2 CSV + llms.txt). Se
         # escriben en el directorio temporal, no en out_dir: la publicación
         # atómica reemplazaría site/ y borraría lo escrito antes. El HTML

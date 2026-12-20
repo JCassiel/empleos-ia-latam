@@ -218,3 +218,23 @@ def test_rss_por_landing_chip(tmp_path):
         page = (out / slug / "index.html").read_text(encoding="utf-8")
         assert f'href="/{slug}.xml" aria-label="Seguir vacantes' in page and ">Seguir por RSS</a>" in page
     assert "en-espanol.xml" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+
+
+def test_recordatorio_semanal_landings_chip(tmp_path):
+    """Recordatorio sin correo: .ics semanal + Google Calendar con UTM
+    a la landing (nunca al referido) y píldoras 44px bajo la lista."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    for slug in ("en-espanol", "desde-100-usd", "entrada-sencilla"):
+        ics = (out / f"recordatorio-{slug}.ics").read_text(encoding="utf-8")
+        assert "BEGIN:VCALENDAR" in ics and "RRULE:FREQ=WEEKLY;BYDAY=MO" in ics
+        assert f"utm_source=recordatorio" in ics and f"utm_campaign={slug}" in ics
+        assert "nunca pagues por postular" in ics
+        page = (out / slug / "index.html").read_text(encoding="utf-8")
+        assert f'href="/recordatorio-{slug}.ics" download' in page
+        assert "calendar.google.com/calendar/render?action=TEMPLATE" in page
+        assert "Recordarme revisar en PC (sin correo)" in page
+        assert page.index("ledger ledger--standalone") < page.index("Recordarme revisar en PC")
+    css = (out / "main.css").read_text(encoding="utf-8")
+    assert ".landing-actions a" in css and "min-height: 44px" in css
+    assert ".page-header--compact .breadcrumb a" in css

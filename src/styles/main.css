@@ -2835,6 +2835,16 @@ html.reduced-motion *::after {
    completo desplegable bajo la lista. Solo estas landings. */
 .page-header--compact { padding: 1rem 0 1.1rem; }
 .page-header--compact .breadcrumb { margin-bottom: 0.5rem; }
+/* Táctil 44px sin empujar la primera tarjeta (AntiGravity 390 en vivo
+   ronda 11:42: Aplicar ya asoma 34px en el fold): área expandida con
+   margen negativo / ::after, cero cambio de layout. */
+.page-header--compact .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -11px; padding: 0 0.25rem; }
+.section-header--compact .section-meta a { position: relative; }
+.section-header--compact .section-meta a::after { content: ""; position: absolute; inset: -12px 0; }
+/* Recordatorio/compartir/otras listas (ronda 11:42): píldoras 44px
+   bajo la lista, sin caja grande; claro/oscuro por variables. */
+.landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0.75rem 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+.landing-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.8rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--subtle); font-weight: 600; text-decoration: none; }
 .page-header--compact .page-title { font-size: clamp(1.55rem, 6.5vw, 2.1rem); margin-bottom: 0.35rem; }
 .page-header--compact .page-subtitle { font-size: 0.92rem; line-height: 1.4; }
 .section--compact { padding-block: 1.25rem 2.5rem; }
