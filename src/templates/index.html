@@ -779,6 +779,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       </div>
       <p class="nuevos-visita" id="nuevos-visita" hidden><span id="nuevos-visita-txt"></span><button type="button" id="nuevos-visita-btn" aria-pressed="false">Ver nuevas ›</button></p>
       <p class="nuevos-visita" id="ahora-paga" hidden><span id="ahora-paga-txt"></span><button type="button" id="ahora-paga-btn" aria-pressed="false">Ver ›</button></p>
+      <p class="nuevos-visita" id="ahora-pais" hidden><span id="ahora-pais-txt"></span><button type="button" id="ahora-pais-btn" aria-pressed="false">Ver ›</button></p>
       <div class="active-filters" id="active-filters" aria-label="Filtros activos"></div>
     </div>
 
@@ -1426,7 +1427,7 @@ const state = {
   theme: resolvedTheme,
   reducedMotion: !!savedPrefs.reducedMotion,
   tab:'all',
-  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false, ahoraPaga:false },
+  quick:{ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false, ahoraPaga:false, ahoraPais:false },
   filters:{ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' },
   sort:'fit',
   page:1,
@@ -1471,7 +1472,9 @@ function persistMesa(){
 const LS_VISTO = 'trabajaia:visto-v1';
 const SS_NUEVOS = 'trabajaia:nuevos-sesion';
 const SS_PAGA = 'trabajaia:ahora-paga-sesion';
+const SS_PAIS = 'trabajaia:ahora-pais-sesion';
 let AHORA_PAGA = new Set();
+let AHORA_PAIS = new Set();
 const NUEVOS_VISITA = (() => {
   const partnerJobs = JOBS.filter(j => j.partner);
   const currentIds = partnerJobs.map(j => j.id);
@@ -1513,8 +1516,25 @@ const NUEVOS_VISITA = (() => {
     }
     try { sessionStorage.setItem(SS_PAGA, JSON.stringify([...AHORA_PAGA])); } catch {}
   }
+  // Ahora incluye México: solo IDs ya vistos no elegibles desde México
+  // que hoy sí lo son (partner + mexicoEligible). Sin mapa previo =
+  // silencio; nunca se afirma que la plataforma cambió su política,
+  // solo que hoy consta elegible en el tablero revisado.
+  let sessionPais = null;
+  try { const rawPais = sessionStorage.getItem(SS_PAIS); if (rawPais) sessionPais = JSON.parse(rawPais); } catch { sessionPais = null; }
+  if (Array.isArray(sessionPais)) {
+    const alivePais = new Set(currentIds);
+    AHORA_PAIS = new Set(sessionPais.filter(id => alivePais.has(id)));
+  } else {
+    const prevPais = loadJSON(LS_VISTO, null);
+    if (prevPais && prevPais.mx && typeof prevPais.mx === 'object') {
+      AHORA_PAIS = new Set(partnerJobs.filter(j => prevPais.mx[j.id] === false && j.mexicoEligible).map(j => j.id));
+    }
+    try { sessionStorage.setItem(SS_PAIS, JSON.stringify([...AHORA_PAIS])); } catch {}
+  }
   const payMap = {}; partnerJobs.forEach(j => { payMap[j.id] = !!j.hasPay; });
-  saveJSON(LS_VISTO, { ids: currentIds, pay: payMap, at: new Date().toISOString() });
+  const mxMap = {}; partnerJobs.forEach(j => { mxMap[j.id] = !!j.mexicoEligible; });
+  saveJSON(LS_VISTO, { ids: currentIds, pay: payMap, mx: mxMap, at: new Date().toISOString() });
   return new Set(nuevos);
 })();
 function renderNuevosVisita(){
@@ -1547,6 +1567,22 @@ function renderAhoraPaga(){
   btn.textContent = on ? 'Ver todas' : 'Ver ›';
   btn.setAttribute('aria-pressed', String(on));
   if (!btn.dataset.bound) { btn.dataset.bound = '1'; btn.onclick = () => { state.quick.ahoraPaga = !state.quick.ahoraPaga; state.page = 1; renderFeed(true); }; }
+}
+
+function renderAhoraPais(){
+  const wrap = document.getElementById('ahora-pais');
+  if (!wrap) return;
+  const n = AHORA_PAIS.size;
+  wrap.hidden = n === 0;
+  if (!n) return;
+  const on = !!state.quick.ahoraPais;
+  document.getElementById('ahora-pais-txt').textContent = on
+    ? 'Ahora incluyen México'
+    : (n === 1 ? '1 vacante ahora incluye México' : n + ' vacantes ahora incluyen México');
+  const btn = document.getElementById('ahora-pais-btn');
+  btn.textContent = on ? 'Ver todas' : 'Ver ›';
+  btn.setAttribute('aria-pressed', String(on));
+  if (!btn.dataset.bound) { btn.dataset.bound = '1'; btn.onclick = () => { state.quick.ahoraPais = !state.quick.ahoraPais; state.page = 1; renderFeed(true); }; }
 }
 
 /* ===== 4. CURRENCY, FIT & BADGE HELPERS ===== */
@@ -1620,6 +1656,7 @@ function getFilteredJobs(opts = {}){
     if (state.quick.freshWeek && !(job.verifiedDaysAgo !== null && job.verifiedDaysAgo <= 7)) return false;
     if (state.quick.nuevosVisita && !NUEVOS_VISITA.has(job.id)) return false;
     if (state.quick.ahoraPaga && !AHORA_PAGA.has(job.id)) return false;
+    if (state.quick.ahoraPais && !AHORA_PAIS.has(job.id)) return false;
 
     const f = state.filters;
     if (f.types.length && !f.types.includes(job.type)) return false;
@@ -1686,6 +1723,7 @@ function renderActiveFilters(){
   if (state.quick.freshWeek) pills.push({ label:'Verificadas esta semana', clear:()=>{ state.quick.freshWeek=false; } });
   if (state.quick.nuevosVisita) pills.push({ label:'Solo vacantes nuevas', clear:()=>{ state.quick.nuevosVisita=false; } });
   if (state.quick.ahoraPaga) pills.push({ label:'Paga recién publicada', clear:()=>{ state.quick.ahoraPaga=false; } });
+  if (state.quick.ahoraPais) pills.push({ label:'Ahora incluyen México', clear:()=>{ state.quick.ahoraPais=false; } });
   ['types','tiers','semaforos','difficulties','exp'].forEach(k => {
     state.filters[k].forEach(v => pills.push({ label:v, clear:()=>{ state.filters[k]=state.filters[k].filter(x=>x!==v); } }));
   });
@@ -1725,7 +1763,7 @@ function renderActiveFilters(){
 function clearAllFilters(){
   state.query=''; document.getElementById('search-input').value='';
   state.tab='all';
-  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false, ahoraPaga:false };
+  state.quick={ esEspanol:false, pay100:false, sinExp:false, solidas:false, sencilla:false, matchOnly:false, withPay:false, freshWeek:false, nuevosVisita:false, ahoraPaga:false, ahoraPais:false };
   state.filters={ types:[], tiers:[], semaforos:[], difficulties:[], exp:[], platform:'' };
   state.page=1;
   renderFeed(true);
@@ -1852,6 +1890,7 @@ function renderFeed(withSkeleton = false){
   renderActiveFilters();
   renderNuevosVisita();
   renderAhoraPaga();
+  renderAhoraPais();
 
   const filtered = sortJobs(getFilteredJobs());
   const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
