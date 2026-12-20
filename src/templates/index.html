@@ -1957,9 +1957,7 @@ function renderPagination(totalPages){
   const nav = document.getElementById('pagination');
   if (totalPages <= 1){ nav.innerHTML=''; return; }
   let html = '<button type="button" class="page-btn" data-page="' + (state.page-1) + '" ' + (state.page===1?'disabled':'') + ' aria-label="Anterior">‹</button>';
-  for (let p=1; p<=totalPages; p++){
-    html += '<button type="button" class="page-btn ' + (p===state.page?'active':'') + '" data-page="' + p + '" aria-current="' + (p===state.page?'page':'false') + '">' + p + '</button>';
-  }
+  html += '<span class="mono" style="font-size:14px;font-weight:600" aria-current="page">Página ' + state.page + ' de ' + totalPages + '</span>';
   html += '<button type="button" class="page-btn" data-page="' + (state.page+1) + '" ' + (state.page===totalPages?'disabled':'') + ' aria-label="Siguiente">›</button>';
   nav.innerHTML = html;
 }
