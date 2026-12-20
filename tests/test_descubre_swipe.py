@@ -42,3 +42,15 @@ def test_mi_mesa_filtros_seguimiento():
         assert needle in home
     # conteos solo de vacantes activas (entries ya filtradas contra JOBS)
     assert "Object.entries(state.mesa).filter(([id]) => JOBS.some(j => j.id === id))" in home
+
+
+def test_comparte_tu_match_whatsapp_interno():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for needle in ("Comparte tu match", "shareUrl", "wa.me/?text=",
+                   "encodeURIComponent", "utm_campaign=match_swipe",
+                   "c.detailUrl", "Tarifa publicada: ",
+                   "sujetos a la evaluación", "min-height:44px",
+                   "aria-live=\"polite\"", "hideShare"):
+        assert needle in tpl
+    # el mensaje nunca lleva el enlace de referido directo
+    assert "applyUrl" not in tpl.split("function shareUrl")[1].split("function showShare")[0]

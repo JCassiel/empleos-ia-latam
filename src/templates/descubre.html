@@ -40,9 +40,16 @@
 .mesa-cta{display:block;text-align:center;background:var(--grad-copper);color:var(--copper-fg);font-weight:800;font-size:17px;padding:15px;border-radius:16px;text-decoration:none;margin:14px 0 10px}
 .mesa-cta:hover{text-decoration:none;filter:brightness(1.06)}
 .match-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.5}
+.share-slot{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.share-slot .saved{color:var(--pay-conf-fg);font-size:13px;font-weight:600;opacity:0;transition:opacity .16s ease}
+.share-slot.on .saved{opacity:1}
+.share-match{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--pay-conf-fg);font-size:13px;font-weight:700;text-decoration:none;visibility:hidden}
+.share-slot.on .share-match{visibility:visible}
+.share-match:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.share-match:hover{text-decoration:none;border-color:var(--pay-conf-fg)}
 .match-anim{animation:matchpop .45s ease}
 @keyframes matchpop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.swipe-card,.match-btn,.match-progress i{transition:none!important}.match-anim{animation:none}}
+@media (prefers-reduced-motion:reduce){.swipe-card,.match-btn,.match-progress i,.share-slot .saved{transition:none!important}.match-anim{animation:none}}
 </style>
 <section class="match-wrap" aria-labelledby="match-title">
   <div class="match-head">
@@ -58,6 +65,7 @@
     <button type="button" class="match-btn undo" id="btn-undo" aria-label="Deshacer último deslizamiento">↩</button>
     <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi Mesa">♥</button>
   </div>
+  <div class="share-slot" id="share-slot" aria-live="polite"><span class="saved" id="share-saved"></span><a class="share-match" id="share-match" href="#" target="_blank" rel="noopener">Comparte tu match ↗</a></div>
   <div id="match-end"></div>
   <p class="match-note">Solo vacantes abiertas con enlace de referido verificado. La paga en MXN es aproximada al tipo de cambio del día; confirma siempre en la ficha oficial. ¿Quieres alertas de vacantes parecidas? <a href="/novedades/">Recíbelas por correo</a>.</p>
   <noscript><p>Activa JavaScript para deslizar, o explora las vacantes:</p><ul>{{{ noscript_html }}}</ul></noscript>
@@ -104,10 +112,12 @@ function render(){
   attach(deck.querySelector('.swipe-card:not(.behind)'));
 }
 function showEnd(){
+  hideShare();
   document.querySelector('.match-actions').style.display='none';
   var items=liked.slice().sort(function(a,b){return(b.payMax||0)-(a.payMax||0)}).map(function(c){
     return '<li><strong>'+esc(c.title)+'</strong> — '+esc(c.platform)+' · '+esc(c.pay)+' · '+esc(c.location)
-      +' <a href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar →</a></li>'}).join('');
+      +' <a href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar →</a>'
+      +' · <a href="'+esc(shareUrl(c))+'" target="_blank" rel="noopener">Compartir ↗</a></li>'}).join('');
   endBox.innerHTML='<div class="match-summary match-anim"><h2>'+(liked.length?'Tus matches ('+liked.length+')':'Sin matches esta vez')+'</h2>'
     +(liked.length?'<ol>'+items+'</ol><p>Ya están guardados en Mi Mesa. Aplica en un clic desde aquí.</p>'
       :(mesaCount()?'<p>No guardaste nuevas vacantes en esta sesión. Tienes '+mesaCount()+' vacantes guardadas en Mi Mesa.</p>'
@@ -121,6 +131,23 @@ function showEnd(){
     if(navigator.share)navigator.share(data);else if(navigator.clipboard){navigator.clipboard.writeText(data.url);b.textContent='Enlace copiado ✓'}
   });
 }
+var shareTimer=null;
+function shareUrl(c){
+  var url='https://trabajaia.com'+c.detailUrl+'?utm_source=whatsapp&utm_medium=share&utm_campaign=match_swipe';
+  var msg='Guardé esta vacante remota de IA en TrabajaIA por si quieres revisarla:\n\n*'+c.title+'* ('+c.platform+')'
+    +(c.pay&&c.pay!=='Paga no publicada'?'\nTarifa publicada: '+c.pay:'')
+    +'\n\nFicha, requisitos y detalles:\n'+url
+    +'\n\n(Elegibilidad, disponibilidad y pago sujetos a la evaluación de cada proyecto.)';
+  return 'https://wa.me/?text='+encodeURIComponent(msg);
+}
+function showShare(c){
+  var slot=document.getElementById('share-slot'),a=document.getElementById('share-match');
+  document.getElementById('share-saved').textContent='✓ Guardada en Mi Mesa';
+  a.href=shareUrl(c);a.setAttribute('aria-label','Comparte tu match por WhatsApp: '+c.title);
+  slot.classList.add('on');
+  clearTimeout(shareTimer);shareTimer=setTimeout(hideShare,6000);
+}
+function hideShare(){clearTimeout(shareTimer);document.getElementById('share-slot').classList.remove('on')}
 function decide(like){
   if(!queue.length)return;
   var c=queue.shift();history.push({card:c,like:like});seen++;
@@ -131,6 +158,7 @@ function decide(like){
     try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}
   }
   updateMesaPill();reorder();render();
+  if(like)showShare(c);
   if(like&&deck.firstChild&&!reduced)deck.classList.add('match-anim'),setTimeout(function(){deck.classList.remove('match-anim')},480);
 }
 function attach(el){
@@ -156,6 +184,7 @@ document.getElementById('btn-undo').addEventListener('click',function(){
   var h=history.pop();if(!h)return;seen--;
   if(h.like){liked=liked.filter(function(c){return c.id!==h.card.id});if(preSaved[h.card.id])mesa[h.card.id]=preSaved[h.card.id];else delete mesa[h.card.id];try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}updateMesaPill()}
   queue.unshift(h.card);endBox.innerHTML='';document.querySelector('.match-actions').style.display='';render();
+  if(h.like){if(liked.length)showShare(liked[liked.length-1]);else hideShare()}
 });
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
 updateMesaPill();render();
