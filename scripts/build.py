@@ -3823,7 +3823,24 @@ COUNTRIES = (
     ("AR", "Argentina", "argentina"),
     ("CL", "Chile", "chile"),
     ("PE", "Perú", "peru"),
+    ("EC", "Ecuador", "ecuador"),
 )
+
+
+def role_in_country(role: dict, code: str, country_name: str,
+                    platform_by_id: dict) -> bool:
+    """Elegibilidad por rol, no solo por plataforma (19 dic 2026).
+
+    Un rol «Remoto · Colombia» es solo de Colombia aunque su plataforma
+    también acepte México; un rol «Remoto» a secas cuenta para los países
+    que su plataforma declara en eligible_countries. Así /mexico/ deja de
+    mostrar los roles de otros países y /colombia/ etc. muestran los suyos
+    (AnyoneAI, con referido verificado)."""
+    loc = str(role.get("location", ""))
+    if loc.startswith("Remoto · "):
+        return loc == f"Remoto · {country_name}"
+    plat = platform_by_id.get(role.get("platform_id"), {})
+    return code in (plat.get("eligible_countries") or [])
 
 
 def platform_faq_items(platform: dict[str, Any], role_count: int, lang: str = "es") -> list[tuple[str, str]]:
@@ -8158,9 +8175,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             p for p in active_platforms
             if code in (p.get("eligible_countries") or [])
         ]
-        c_pids = {p["id"] for p in c_platforms}
         c_roles = [
-            r for r in open_roles if r["platform_id"] in c_pids
+            r for r in open_roles
+            if role_in_country(r, code, country_name, platform_by_id)
         ]
         if c_roles:
             c_roles_html = (
@@ -8185,6 +8202,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "</div>"
             )
             count_label = "Aún sin roles verificados"
+        if not c_platforms and c_roles:
+            seen = {r["platform_id"] for r in c_roles}
+            c_platforms = [p for p in active_platforms if p["id"] in seen]
         if c_platforms:
             p_items = "".join(
                 f'<li><a href="/plataformas/{html.escape(p["id"], quote=True)}">{html.escape(p["name"])}</a>'
@@ -8263,11 +8283,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             sitemap_paths.append(f"/{cslug}/")
     countries_items = []
     for code, name, slug in COUNTRIES:
-        c_pids = {
-            p["id"] for p in active_platforms
-            if code in (p.get("eligible_countries") or [])
-        }
-        c_count = len([r for r in open_roles if r["platform_id"] in c_pids])
+        c_count = len([
+            r for r in open_roles
+            if role_in_country(r, code, name, platform_by_id)
+        ])
         status = (
             f"{c_count} rol verificado" if c_count == 1 else
             f"{c_count} roles verificados" if c_count > 1 else

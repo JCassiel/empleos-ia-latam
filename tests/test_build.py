@@ -2055,24 +2055,31 @@ def test_build_paginas_por_pais(tmp_path):
     B.build_site(out)
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "<title>Trabajos de entrenamiento de IA en México — TrabajaIA</title>" in mexico
-    assert f"{len(open_roles())} roles abiertos verificados" in mexico
+    mx_roles = [r for r in open_roles() if r["location"] == "Remoto"]
+    assert f"{len(mx_roles)} roles abiertos verificados" in mexico
     assert "Plataformas verificadas en México" in mexico
-    colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
-    assert "Aún no tenemos roles con elegibilidad verificada para Colombia." in colombia
-    assert "Aún sin roles verificados" in colombia
+    # Roles específicos por país (AnyoneAI CO/AR/PE/EC): aparecen en su
+    # país con referido y NO inflan México.
+    for slug, pais in (("colombia", "Colombia"), ("argentina", "Argentina"),
+                       ("peru", "Perú"), ("ecuador", "Ecuador")):
+        page = (out / slug / "index.html").read_text(encoding="utf-8")
+        n = len([r for r in open_roles()
+                 if r["location"] == f"Remoto · {pais}"])
+        assert n >= 1 and f"{n} roles abiertos verificados" in page, slug
+        assert "AnyoneAI" in page
+    chile = (out / "chile" / "index.html").read_text(encoding="utf-8")
+    assert "Aún no tenemos roles con elegibilidad verificada para Chile." in chile
     paises = (out / "paises" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/mexico/"' in paises
-    assert f"{len(open_roles())} roles verificados" in paises
+    assert 'href="/mexico/"' in paises and 'href="/ecuador/"' in paises
+    assert f"{len(mx_roles)} roles verificados" in paises
     assert "Próximamente — aún sin roles verificados" in paises
     assert 'href="/mexico/#que-esperar"' in paises
-    # Solo México (con roles) y el índice entran al sitemap.
+    # Países con roles + índice al sitemap; Chile (sin roles) no.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "/mexico/" in sitemap
+    for slug in ("mexico", "colombia", "argentina", "peru", "ecuador"):
+        assert f"/{slug}/" in sitemap, slug
     assert "/paises/" in sitemap
-    assert "/colombia/" not in sitemap
-    assert "/argentina/" not in sitemap
     assert "/chile/" not in sitemap
-    assert "/peru/" not in sitemap
 
 
 def test_mexico_profunda_que_esperar(tmp_path):
