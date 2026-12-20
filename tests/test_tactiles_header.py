@@ -28,3 +28,9 @@ def test_main_css_capsula_seg_nav_44px():
     assert "min-height:36px" not in CSS
     bloque = CSS.split(".nav-link {", 1)[1].split("}", 1)[0]
     assert "min-height: 44px" in bloque
+
+
+def test_header_movil_separacion_y_aria_mesa():
+    assert ".header-actions{gap:8px}" in HOME
+    assert ".header-actions{gap:3px}" not in HOME
+    assert 'id="mesa-header-btn" class="btn sm" data-open="mesa" aria-label="Abrir Mi Mesa, vacantes guardadas"' in HOME
