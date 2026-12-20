@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-20T02:22:46Z",
-  "run_date": "2026-12-19",
+  "generated_at_utc": "2026-12-20T11:39:27Z",
+  "run_date": "2026-12-20",
   "count": 274,
   "items": [
     {
@@ -4288,6 +4288,23 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "cec30419-8f39-44f6-acce-c77a418b9d5b",
+      "title": "Lead Solutions Architect",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/cec30419-8f39-44f6-acce-c77a418b9d5b",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "lead-solutions-architect-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "9b51cdb7-c74a-4d95-90f5-c299a2ac080b",
       "title": "Medical Writer (Pharmaceutical)",
       "location": "Sin ubicación pública en SSR",
@@ -4436,23 +4453,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "cybersecurity-challenge-expert-tryhackme-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "96aef7a9-da0f-43c9-957a-a6e12904bd22",
-      "title": "Audit and Controls Reviewer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/96aef7a9-da0f-43c9-957a-a6e12904bd22",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "audit-and-controls-reviewer-micro1"
     }
   ]
 }
