@@ -60,7 +60,7 @@ html[data-theme="light"] {
   --subtle: #ece6da;
   --border: #dbd3c4;
   --text: #161b22;
-  --muted: #59626e;
+  --muted: #4e5763; /* AA claro */
   --copper: #b53d20;
   --copper-fg: #ffffff;
   --ink-blue: #16425b;
@@ -81,7 +81,7 @@ html[data-theme="light"] {
   --bg: #f6f3ec;
   --ink: #161b22;
   --ink-soft: #2e3742;
-  --ink-mute: #59626e;
+  --ink-mute: #4e5763;
   --line: #dbd3c4;
   --line-soft: rgba(22, 27, 34, 0.08);
   --lime: #b53d20;
@@ -1099,6 +1099,7 @@ button.chip {
 input[type="email"]::placeholder,
 input[type="search"]::placeholder {
   color: var(--ink-mute);
+  opacity: 1;
 }
 
 input[type="email"],
