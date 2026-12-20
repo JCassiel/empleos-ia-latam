@@ -1,0 +1,41 @@
+<!-- src/templates/acepta-mexico.html — Estado de acceso desde México
+     por plataforma (loop 20 dic 2026, Gemini Helio Alto + Astra 6.3
+     Light): solo mexico_eligible registrado; sin dato = «Sin
+     confirmar», nunca se rellena. Filas escaneables 390px, sin tabla
+     ni cajas de aviso. -->
+<style>
+.mx-rows{list-style:none;margin:0;padding:0}
+.mx-rows li{border-top:1px solid var(--border)}
+.mx-row{display:block;padding:12px 2px;text-decoration:none;color:inherit}
+.mx-row b{font-size:16px}
+.mx-row span{display:block;font-size:14px;opacity:.78;margin-top:2px}
+.mx-row .mx-cta{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;opacity:1;color:var(--copper)}
+.mx-row .mx-cta--vacio{color:inherit;opacity:.62;font-weight:500}
+.mx-cta-main{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+</style>
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Acepta México</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ reference_label }} · {{ acepta_count }} de {{ total_count }} plataformas registran acceso desde México · {{ sin_confirmar_count }} sin confirmar</p>
+    <h1 class="page-title">¿Qué plataformas aceptan México?</h1>
+    <p class="page-subtitle">Estado de acceso desde México por plataforma de entrenamiento de IA, según el registro de TrabajaIA a esta fecha. Que una plataforma acepte México no garantiza proyectos activos ni aprobación: depende de tu perfil, el idioma y los cupos de cada vacante, y puede cambiar sin aviso.</p>
+  </div>
+</section>
+<section class="section" aria-label="Plataformas que aceptan México">
+  <div class="container">
+    <h2 class="section-title">Acepta México · {{ acepta_count }}</h2>
+    <ul class="mx-rows">{{{ acepta_rows_html }}}</ul>
+    <h2 class="section-title">Sin confirmar · {{ sin_confirmar_count }}</h2>
+    <p class="section-meta">No consta acceso desde México en el registro; no significa que te rechacen. Confírmalo en la plataforma antes de invertir horas en su proceso.</p>
+    <ul class="mx-rows">{{{ sin_confirmar_rows_html }}}</ul>
+    <p class="section-meta">¿Te sirvió esta lista? Compártela: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p><a class="btn btn--primary mx-cta-main" href="/empleos/?utm_source=acepta-mexico&amp;utm_medium=cta">Ver vacantes con referido</a></p>
+    <details>
+      <summary>Cómo leer esta página</summary>
+      <p>El estado sale del registro de cada plataforma en TrabajaIA y de la verificación de sus vacantes abiertas; la fecha por fila es la última verificación de una vacante suya cuando existe. «Sin confirmar» significa que no consta, no que la plataforma excluya a México. El conteo incluye solo vacantes abiertas con enlace de referido verificado; si te registras con uno, TrabajaIA puede recibir una comisión sin costo extra para ti, y eso no altera el orden de esta página. Poder registrarte no es lo mismo que tener proyectos pagando en México: revisa cada vacante.</p>
+    </details>
+  </div>
+</section>

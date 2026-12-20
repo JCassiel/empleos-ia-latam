@@ -2448,6 +2448,54 @@ def pay_chip_html(platform: dict, lang: str = "es") -> str:
         chips += f'<span class="pay-chip-freq">· {html.escape(freq)}</span>'
     return f'<p class="pay-chips">{chips}</p>'
 
+def acepta_mexico_rows(platforms: list, open_roles: list,
+                       platform_by_id: dict) -> tuple[list, list]:
+    """Filas /acepta-mexico/ (loop 20 dic 2026): estado solo desde
+    mexico_eligible registrado (True = acepta, resto = sin confirmar,
+    nunca «no acepta» sin dato explícito); conteo solo vacantes con
+    referido verificado y fecha = última verificación de vacante
+    abierta de la plataforma, si existe."""
+    acepta, sin_confirmar = [], []
+    for plat in platforms:
+        roles = [r for r in open_roles if r["platform_id"] == plat["id"]]
+        n = sum(1 for r in roles
+                if has_referral(r, platform_by_id.get(r["platform_id"])))
+        fechas = [r.get("last_verified") or "" for r in roles]
+        row = {"id": plat["id"], "name": plat["name"],
+               "referral_count": n,
+               "last_verified": max(fechas) if fechas else ""}
+        (acepta if plat.get("mexico_eligible") is True
+         else sin_confirmar).append(row)
+    for rows in (acepta, sin_confirmar):
+        rows.sort(key=lambda r: (-r["referral_count"], r["name"]))
+    return acepta, sin_confirmar
+
+
+def acepta_mexico_rows_html(rows: list, estado: str) -> str:
+    out = ""
+    for r in rows:
+        n = r["referral_count"]
+        if n == 1:
+            cta = "Ver 1 vacante con referido ›"
+        elif n > 1:
+            cta = f"Ver {n} vacantes con referido ›"
+        else:
+            cta = "Sin vacantes con referido hoy"
+        cta_cls = "mx-cta" if n else "mx-cta mx-cta--vacio"
+        fecha = (f' · Última vacante verificada el '
+                 f'{format_date_es(r["last_verified"])}'
+                 if r["last_verified"] else "")
+        out += (
+            f'<li><a class="mx-row" href="/plataformas/'
+            f'{html.escape(r["id"])}/?utm_source=acepta-mexico'
+            f'&amp;utm_medium=plataforma">'
+            f'<b>{html.escape(r["name"])}</b>'
+            f'<span>{estado}{fecha}</span>'
+            f'<span class="{cta_cls}">{cta}</span></a></li>'
+        )
+    return out
+
+
 def verificar_dominio_catalog(platforms: list, open_roles: list,
                               platform_by_id: dict) -> list:
     """Catálogo para /verificar-dominio/ (loop 20 dic 2026): dominios
@@ -7713,6 +7761,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
+    acepta_mexico_tpl = load_template(TEMPLATES_DIR / "acepta-mexico.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -9346,6 +9395,47 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if len(pago_group["rows"]) >= 5:
             sitemap_paths.append(pago_path)
 
+
+
+    # 5c-bis9. Acepta México (/acepta-mexico/): intención «¿X acepta
+    # México?» en español; estado solo registrado, sin confirmar
+    # honesto, conteo solo con referido (loop 20 dic 2026).
+    mx_acepta, mx_sin = acepta_mexico_rows(
+        active_platforms, open_roles, platform_by_id)
+    mx_content = render_template(
+        acepta_mexico_tpl,
+        {
+            "total_count": str(len(active_platforms)),
+            "acepta_count": str(len(mx_acepta)),
+            "sin_confirmar_count": str(len(mx_sin)),
+            "acepta_rows_html": acepta_mexico_rows_html(
+                mx_acepta, "✓ Acepta México"),
+            "sin_confirmar_rows_html": acepta_mexico_rows_html(
+                mx_sin, "Disponibilidad sin confirmar"),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "share_url": whatsapp_share_url(
+                "¿Qué plataformas de entrenamiento de IA aceptan México?",
+                "/acepta-mexico/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "¿Qué plataformas de entrenamiento de IA aceptan México?",
+                "/acepta-mexico/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "¿Qué plataformas de entrenamiento de IA aceptan México?",
+                "/acepta-mexico/", site["domain"]),
+        },
+    )
+    pages["acepta-mexico/index.html"] = render_page(
+        page_title=f"¿Qué plataformas aceptan México? — {site['site_name']}",
+        meta_description=(
+            "Qué plataformas de entrenamiento de IA registran acceso "
+            "desde México y cuáles están sin confirmar, con fecha y "
+            "vacantes con referido verificado."
+        ),
+        canonical_path="/acepta-mexico/",
+        content_html=mx_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/acepta-mexico/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
