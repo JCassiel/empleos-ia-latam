@@ -6968,6 +6968,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     descubre_tpl = load_template(TEMPLATES_DIR / "descubre.html")
     empleos_latam_tpl = load_template(TEMPLATES_DIR / "empleos-latam.html")
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
+    sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
@@ -8254,6 +8255,78 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/mejor-pagadas/")
 
+    # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
+    # intención de búsqueda principiante, solo roles IA abiertos marcados
+    # sin_experiencia, elegibles en México y CON referido real (nunca TELUS/
+    # Outlier sin referido). Se regenera en cada build; entra al sitemap
+    # solo con >=3 roles para no indexar una página flaca.
+    sin_exp_roles = sorted(
+        (
+            r for r in open_roles
+            if r.get("sin_experiencia")
+            and role_in_country(r, "MX", "México", platform_by_id)
+            and has_referral(r, platform_by_id.get(r["platform_id"]))
+        ),
+        key=lambda r: (
+            -(parse_pay_top(r.get("pay")) or 0),
+            -(date.fromisoformat(r.get("last_verified") or r["first_seen"]).toordinal()),
+            r["title"],
+        ),
+    )
+    if sin_exp_roles:
+        sin_exp_html = (
+            '<div class="ledger ledger--standalone">\n'
+            + "\n".join(
+                render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+                for r in sin_exp_roles
+            )
+            + "\n</div>"
+        )
+    else:
+        sin_exp_html = (
+            '<div class="empty-state">'
+            "<p>Hoy no hay roles sin experiencia con referido verificado "
+            'desde México. Revisa <a href="/empleos/">todos los roles abiertos</a> '
+            "o deja tu correo arriba y te avisamos cuando aparezca uno.</p>"
+            "</div>"
+        )
+    sin_exp_content = render_template(
+        sin_experiencia_tpl,
+        {
+            "count_label": (
+                f"{len(sin_exp_roles)} rol abierto" if len(sin_exp_roles) == 1
+                else f"{len(sin_exp_roles)} roles abiertos"
+            ),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "roles_html": sin_exp_html,
+            "share_url": whatsapp_share_url(
+                "Entrenamiento de IA sin experiencia desde México",
+                "/mexico/entrenamiento-ia-sin-experiencia/", site["domain"],
+            ),
+            "share_telegram_url": telegram_share_url(
+                "Entrenamiento de IA sin experiencia desde México",
+                "/mexico/entrenamiento-ia-sin-experiencia/", site["domain"],
+            ),
+            "share_linkedin_url": linkedin_share_url(
+                "Entrenamiento de IA sin experiencia desde México",
+                "/mexico/entrenamiento-ia-sin-experiencia/", site["domain"],
+            ),
+        },
+    )
+    pages["mexico/entrenamiento-ia-sin-experiencia/index.html"] = render_page(
+        page_title=f"Entrenamiento de IA sin experiencia desde México — {site['site_name']}",
+        meta_description=(
+            "Roles remotos de entrenamiento de IA sin experiencia previa, "
+            "elegibles desde México, con paga publicada, fecha de revisión "
+            "y enlace de referido."
+        ),
+        canonical_path="/mexico/entrenamiento-ia-sin-experiencia/",
+        content_html=sin_exp_content,
+        active_nav="empleos",
+    )
+    if len(sin_exp_roles) >= 3:
+        sitemap_paths.append("/mexico/entrenamiento-ia-sin-experiencia/")
+
     # 5d. Páginas por país LATAM (P1-5). El modelo de datos se amplió con
     # `eligible_countries` en platforms.json, pero solo México tiene
     # elegibilidad verificada: los demás países muestran un estado vacío
@@ -8318,6 +8391,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 for p in sorted(sorted_platforms, key=lambda p: p["name"].casefold())
             )
             trabajar_html = (
+                '<p>¿Empiezas desde cero? '
+                '<a href="/mexico/entrenamiento-ia-sin-experiencia/">Roles de entrenamiento de IA sin experiencia desde México</a>.</p>'
                 '<section class="detail-related" aria-labelledby="titulo-trabajar-pais">'
                 '<h2 id="titulo-trabajar-pais">Trabajar en cada plataforma desde México</h2>'
                 "<p>Una página por plataforma con su elegibilidad, su paga, "

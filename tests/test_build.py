@@ -3992,3 +3992,15 @@ def test_build_trabajar_paginas_es_y_en(tmp_path):
     assert "Trabajar en cada plataforma desde México" in mexico
     for platform in platforms:
         assert f'href="/trabajar-en-{platform["id"]}-desde-mexico/"' in mexico
+
+
+def test_build_sin_experiencia_solo_referido_mexico(tmp_path):
+    # Landing principiante 19 dic: solo sin_experiencia + México + referido.
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "mexico" / "entrenamiento-ia-sin-experiencia" / "index.html").read_text(encoding="utf-8")
+    assert "sin experiencia desde México" in page
+    assert "trabajaia-sin-experiencia-es" in page
+    assert "TELUS" not in page and "Outlier" not in page
+    mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
+    assert "/mexico/entrenamiento-ia-sin-experiencia/" in mexico
