@@ -57,7 +57,7 @@ def test_comparte_tu_match_whatsapp_interno():
 
 def test_descubre_tactiles_44_y_svg_sin_tofu():
     tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
-    for needle in (".detail-link{display:flex", "min-height:44px;margin:-8px 0 -12px",
+    for needle in (".detail-link{display:flex", "min-height:44px;margin:-8px 0 -6px",
                    'class="detail-link"', ".match-btn svg", ":focus-visible{outline:3px",
                    ".match-summary li a{display:inline-flex"):
         assert needle in tpl

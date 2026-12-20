@@ -2916,3 +2916,16 @@ html.reduced-motion *::after {
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
+
+/* Táctiles ≥44px en enlaces de footer fuera de .footer-nav (loop
+   20 dic ronda 17:42; AntiGravity 390 ronda 17:27: footer 21px).
+   .footer-nav a ya es 44px desde ronda 13:27; quedan los enlaces
+   en línea de contacto/disclaimer. Área expandida ::after sin
+   mover el párrafo; foco visible igual que el resto. */
+.site-footer p a { position: relative; }
+.site-footer p a::after { content: ""; position: absolute; inset: -11px 0; }
+.site-footer p a:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}

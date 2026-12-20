@@ -36,7 +36,10 @@
 .match-btn svg{width:28px;height:28px;display:block}
 .match-btn.undo svg{width:22px;height:22px}
 .match-btn:focus-visible,.apply-btn:focus-visible,.detail-link:focus-visible,.mesa-pill:focus-visible{outline:3px solid var(--copper);outline-offset:3px}
-.detail-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-8px 0 -12px;font-weight:600}
+/* margin-bottom -6 (antes -12): hueco real de 6px sobre Aplicar,
+   sin el solape de 2px medido a 390px (ronda 17:27); el mazo tiene
+   altura fija y .chips{margin-top:auto} absorbe los 6px. */
+.detail-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:-8px 0 -6px;font-weight:600}
 .match-summary li a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .match-btn:hover{transform:scale(1.07)} .match-btn:active{transform:scale(.95)}
 .match-btn.like{border-color:var(--pay-conf-fg);color:var(--pay-conf-fg)}

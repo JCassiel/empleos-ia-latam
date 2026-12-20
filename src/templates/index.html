@@ -393,8 +393,13 @@ fieldset.diag-step{margin:0;padding:0;border:0;min-width:0}
   background:color-mix(in srgb,var(--plat-accent,var(--ink)) 14%,transparent);
 }
 .plat-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;font-size:13px;color:var(--muted);line-height:1.25}
-.plat-btn{font-weight:600;color:var(--text);font-size:14px;text-align:left}
+.plat-btn{position:relative;font-weight:600;color:var(--text);font-size:14px;text-align:left}
+/* Táctil ≥44px sin mover layout (AntiGravity 390 ronda 17:27: 17.5px):
+   área expandida ::after como .card-title a; el vecino es texto no
+   interactivo (semáforo/meta), sin solape de táctiles. */
+.plat-btn::after{content:"";position:absolute;inset:-13px 0}
 .plat-btn:hover{color:var(--copper);text-decoration:underline}
+.plat-btn:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:var(--r-sm,6px)}
 .sem-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
 .sem-dot-ok{background:var(--pay-conf-fg)}
 .sem-dot-warn{background:var(--ochre)}
@@ -502,7 +507,7 @@ mark.hl{background:rgba(200,138,43,.30);color:inherit;padding:0 2px;border-radiu
 .tool-link-tile:hover{border-color:var(--copper);text-decoration:none}
 
 details.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:14px 16px;margin-bottom:10px}
-details.faq-item summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px;gap:12px}
+details.faq-item summary{font-weight:700;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px;gap:12px}
 details.faq-item summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--copper)}
 details.faq-item[open] summary::after{content:"−"}
 details.faq-item p{margin-top:10px;color:var(--muted);font-size:15px}
@@ -743,7 +748,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       <div class="search-row">
         <div class="search-box">
           <label for="search-input" class="sr-only">Buscar vacantes en español o inglés</label>
-          <input id="search-input" type="search" autocomplete="off" placeholder="Busca: español, código, voz, Mercor…">
+          <input id="search-input" type="search" autocomplete="off" placeholder="Busca: español, código, voz…">
           <button type="button" id="search-clear" class="search-clear" aria-label="Limpiar búsqueda">✕</button>
         </div>
         <label for="country-select" class="sr-only">País de elegibilidad</label>
