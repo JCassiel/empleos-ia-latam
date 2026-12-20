@@ -4018,5 +4018,9 @@ def test_build_sin_experiencia_solo_referido_mexico(tmp_path):
     assert "sin experiencia desde México" in page
     assert "trabajaia-sin-experiencia-es" in page
     assert "TELUS" not in page and "Outlier" not in page
+    # Frescura + paga visible (loop 20 dic): sin inventar hora.
+    assert "Revisados por última vez el" in page
+    assert "con paga publicada" in page
+    assert "{{ freshness_label }}" not in page
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
     assert "/mexico/entrenamiento-ia-sin-experiencia/" in mexico

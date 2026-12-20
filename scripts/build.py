@@ -8525,6 +8525,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sin_exp_content = render_template(
         sin_experiencia_tpl,
         {
+                        # Frescura honesta (loop 20 dic, aitrainers.jobs): fecha de la
+            # revisión más reciente de ESTOS roles (los datos solo guardan
+            # fecha, nunca se inventa una hora) + proporción con paga
+            # publicada visible antes de bajar.
+            "freshness_label": (
+                "Revisados por última vez el "
+                + format_date_es(max(
+                    r.get("last_verified") or r["first_seen"]
+                    for r in sin_exp_roles))
+                + f" · {sum(1 for r in sin_exp_roles if parse_pay_top(r.get('pay')))}"
+                f" de {len(sin_exp_roles)} con paga publicada"
+                if sin_exp_roles else "Sin roles que revisar hoy"
+            ),
             "count_label": (
                 f"{len(sin_exp_roles)} rol abierto" if len(sin_exp_roles) == 1
                 else f"{len(sin_exp_roles)} roles abiertos"
