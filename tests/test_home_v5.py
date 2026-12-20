@@ -188,13 +188,19 @@ def test_landings_chip_en_espanol_y_desde_100(tmp_path):
     # según el chip de la ronda anterior; el mínimo real puede variar).
     assert "https://trabajaia.com/en-espanol/" in sitemap
     assert "https://trabajaia.com/desde-100-usd/" in sitemap
+    sencilla = (out / "entrada-sencilla" / "index.html").read_text(encoding="utf-8")
+    assert "Vacantes de entrada sencilla para entrenar IA" in sencilla
+    assert "estimación de TrabajaIA" in sencilla
+    assert "no promete aceptación" in sencilla
+    assert "trabajaia-entrada-sencilla-es" in sencilla
+    assert "https://trabajaia.com/entrada-sencilla/" in sitemap
 
 
 def test_rss_por_landing_chip(tmp_path):
     """RSS por landing: mismo criterio, enlace a ficha UTM, nunca referido directo."""
     out = tmp_path / "site"
     B.build_site(out)
-    for slug in ("en-espanol", "desde-100-usd"):
+    for slug in ("en-espanol", "desde-100-usd", "entrada-sencilla"):
         feed = (out / f"{slug}.xml").read_text(encoding="utf-8")
         assert "<rss" in feed and feed.count("<item>") >= 3
         assert f"utm_source=rss&amp;utm_medium={slug}" in feed

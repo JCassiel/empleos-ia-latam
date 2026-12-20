@@ -10297,6 +10297,22 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       if (_pay_min_real(r) or 0) >= 100
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
+        {
+            # Loop 20 dic 2026 ronda 11:12: el chip «Dif. Sencilla» del
+            # feed tampoco capturaba búsqueda; misma regla honesta.
+            "slug": "entrada-sencilla",
+            "breadcrumb": "Entrada sencilla",
+            "heading": "Vacantes de entrada sencilla para entrenar IA",
+            "criterion": "dificultad estimada sencilla según lo registrado",
+            "email_label": "Recibe vacantes de entrada sencilla nuevas por correo, gratis y sin spam",
+            "list_title": "Roles de entrada sencilla abiertos hoy",
+            "honesty": "La dificultad es una estimación de TrabajaIA según lo registrado, no una etiqueta oficial de la plataforma: cada una puede pedir prueba, entrevista o experiencia. Revisa requisitos y paga en la ficha antes de postularte; «sencilla» no promete aceptación, horas ni ingresos.",
+            "share_title": "Vacantes de entrenamiento de IA de entrada sencilla, remotas desde México y LATAM",
+            "meta": "Roles remotos de IA de entrada sencilla desde México y LATAM, con paga publicada, fecha de revisión y enlace de referido verificado.",
+            "roles": [r for r in open_roles
+                      if r.get("difficulty") == "sencilla"
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
     ]
     landing_feeds = {}
     for landing in chip_landings:
