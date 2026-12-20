@@ -23,5 +23,6 @@ def test_website_jsonld_search_action():
 def test_home_lee_y_sincroniza_q():
     tpl = (ROOT / "src/templates/index.html").read_text(encoding="utf-8")
     assert "{{{ website_jsonld_html }}}" in tpl
-    assert "new URLSearchParams(location.search).get('q')" in tpl
+    assert "params.get('q')" in tpl
+    assert "params.get('paga')" in tpl
     assert "url.searchParams.set('q'" in tpl

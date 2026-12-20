@@ -337,7 +337,7 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 .onboarding-card .diag-summary-line>span:last-child{white-space:normal;overflow:visible;text-overflow:clip}
 @media (max-width:560px){.onboarding-card .diag-row{flex-direction:column;align-items:stretch}.onboarding-card #diag-toggle{min-height:48px}}
 .simple-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.simple-chip{min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:600;transition:transform .15s ease,background .15s ease}
+.simple-chip{min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:600;transition:transform .15s ease,background .15s ease}
 .simple-chip:hover{transform:translateY(-1px)}
 .simple-chip.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.simple-chip{transition:none}.simple-chip:hover{transform:none}}
@@ -812,7 +812,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
             </div>
           </fieldset>
           <div class="diag-step" style="display:flex;flex-direction:column;justify-content:flex-end;gap:8px">
-            <button type="button" class="btn primary" id="diag-apply-filter">Aplicar al listado</button>
+            <button type="button" class="btn primary" id="diag-apply-filter" aria-live="polite">Ver vacantes para mí</button>
           </div>
         </div>
       </div>
@@ -1691,6 +1691,41 @@ function renderJobCard(job, idx, qInfo){
   '</article>';
 }
 
+/* Onboarding v2 (loop 19 dic): conteo vivo del perfil, chips en URL
+   compartible y estado vacío que relaja filtros con conteos cercanos. */
+function diagMatchCount(){
+  return JOBS.filter(job => {
+    if (state.diag.area !== 'ALL' && job.type !== state.diag.area) return false;
+    if (state.diag.difficulty === 'sencilla' && job.difficulty !== 'sencilla') return false;
+    if (state.diag.difficulty === 'media' && job.difficulty === 'alta') return false;
+    if (state.diag.exp === 'entry' && !job.sinExperiencia) return false;
+    return true;
+  }).length;
+}
+function updateDiagCta(){
+  const btn = document.getElementById('diag-apply-filter');
+  if (!btn) return;
+  const n = diagMatchCount();
+  btn.textContent = n === 1 ? 'Ver 1 vacante para mí' : 'Ver ' + n + ' vacantes para mí';
+}
+function syncFilterUrl(){
+  try {
+    const url = new URL(location.href);
+    if (state.quick.withPay) url.searchParams.set('paga', 'publicada');
+    else url.searchParams.delete('paga');
+    if (state.quick.sinExp) url.searchParams.set('experiencia', 'sin-experiencia');
+    else url.searchParams.delete('experiencia');
+    history.replaceState(null, '', url);
+  } catch (e) {}
+}
+function countWithoutQuick(key){
+  const prev = state.quick[key];
+  state.quick[key] = false;
+  const n = getFilteredJobs().length;
+  state.quick[key] = prev;
+  return n;
+}
+
 function renderFeed(withSkeleton = false){
   const listEl = document.getElementById('job-list');
   const qInfo = expandQuery(state.query);
@@ -1717,17 +1752,29 @@ function renderFeed(withSkeleton = false){
   if (state.page > totalPages) state.page = totalPages;
   const slice = filtered.slice((state.page - 1) * state.perPage, state.page * state.perPage);
 
+  syncFilterUrl();
+  updateDiagCta();
   document.getElementById('results-summary').innerHTML =
     '<strong>' + filtered.length + '</strong> de ' + JOBS.length + ' vacantes abiertas · <strong>México (MX)</strong> · Pág. <span class="mono">' + state.page + '/' + totalPages + '</span>';
 
   const paint = () => {
     if (!slice.length){
+      const relax = [];
+      if (state.quick.withPay) relax.push({ key:'withPay', label:'Aceptar paga por consultar', n:countWithoutQuick('withPay') });
+      if (state.quick.sinExp) relax.push({ key:'sinExp', label:'Incluir roles con experiencia', n:countWithoutQuick('sinExp') });
+      if (state.quick.sencilla) relax.push({ key:'sencilla', label:'Incluir dificultad media y alta', n:countWithoutQuick('sencilla') });
+      const relaxHtml = relax.filter(r => r.n > 0).map(r =>
+        '<button type="button" class="btn" data-relax="' + r.key + '">' + esc(r.label) + ' · ver ' + r.n + '</button>').join('');
       listEl.innerHTML = '<div class="empty-state" style="grid-column:1/-1">' +
         '<svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg>' +
-        '<h3>Tino no encontró vacantes con esos filtros</h3>' +
-        '<p class="meta-txt">Prueba limpiar filtros o buscar términos como software, finanzas, voz o español.</p>' +
-        '<button type="button" class="btn primary" id="empty-reset-btn">Limpiar filtros</button>' +
+        '<h3>Con esos filtros no queda ninguna, pero estás cerca</h3>' +
+        '<p class="meta-txt">' + (relaxHtml ? 'Relaja un filtro y sigue sin empezar de cero:' : 'Prueba limpiar filtros o buscar términos como software, finanzas, voz o español.') + '</p>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">' + relaxHtml +
+        '<button type="button" class="btn primary" id="empty-reset-btn">Limpiar filtros</button></div>' +
       '</div>';
+      listEl.querySelectorAll('[data-relax]').forEach(b => b.onclick = () => {
+        state.quick[b.dataset.relax] = false; state.page = 1; renderFeed(true);
+      });
       document.getElementById('empty-reset-btn').onclick = clearAllFilters;
     } else {
       listEl.innerHTML = slice.map((j,i) => renderJobCard(j,i,qInfo)).join('');
@@ -2478,8 +2525,11 @@ const syncQueryUrl = () => {
   } catch (e) {}
 };
 try {
-  const initialQ = new URLSearchParams(location.search).get('q');
+  const params = new URLSearchParams(location.search);
+  const initialQ = params.get('q');
   if (initialQ) { state.query = initialQ; searchInput.value = initialQ; }
+  if (params.get('paga') === 'publicada' || params.get('min_pay') === 'published') state.quick.withPay = true;
+  if (params.get('experiencia') === 'sin-experiencia' || params.get('experience') === 'entry') state.quick.sinExp = true;
 } catch (e) {}
 searchInput.addEventListener('input', () => {
   clearTimeout(searchTimer);

@@ -73,3 +73,18 @@ def test_onboarding_perfil_1_minuto_y_chips_simples():
     assert "state.quick.withPay = false" in home
     assert "state.quick.sinExp = !state.quick.sinExp" in home
     assert "prefers-reduced-motion" in home
+
+
+def test_onboarding_v2_conteo_vivo_url_y_relaja_filtros():
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    # CTA del perfil con conteo vivo según diagnóstico.
+    assert "function diagMatchCount()" in home
+    assert "'Ver ' + n + ' vacantes para mí'" in home
+    # Chips reflejados en URL compartible y leídos al abrir el enlace.
+    assert "url.searchParams.set('paga', 'publicada')" in home
+    assert "url.searchParams.set('experiencia', 'sin-experiencia')" in home
+    assert "params.get('paga') === 'publicada'" in home
+    # 0 resultados: relajar paga -> experiencia con conteos, nunca vacío seco.
+    assert "data-relax" in home
+    assert "Aceptar paga por consultar" in home
+    assert "Incluir roles con experiencia" in home
