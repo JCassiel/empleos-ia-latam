@@ -188,3 +188,18 @@ def test_landings_chip_en_espanol_y_desde_100(tmp_path):
     # según el chip de la ronda anterior; el mínimo real puede variar).
     assert "https://trabajaia.com/en-espanol/" in sitemap
     assert "https://trabajaia.com/desde-100-usd/" in sitemap
+
+
+def test_rss_por_landing_chip(tmp_path):
+    """RSS por landing: mismo criterio, enlace a ficha UTM, nunca referido directo."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    for slug in ("en-espanol", "desde-100-usd"):
+        feed = (out / f"{slug}.xml").read_text(encoding="utf-8")
+        assert "<rss" in feed and feed.count("<item>") >= 3
+        assert f"utm_source=rss&amp;utm_medium={slug}" in feed
+        assert "referido verificado" in feed
+        assert "referral" not in feed.lower().split("referido verificado")[0][-200:]
+        page = (out / slug / "index.html").read_text(encoding="utf-8")
+        assert f'href="/{slug}.xml" aria-label="Seguir vacantes' in page and ">Seguir por RSS</a>" in page
+    assert "en-espanol.xml" not in (out / "sitemap.xml").read_text(encoding="utf-8")

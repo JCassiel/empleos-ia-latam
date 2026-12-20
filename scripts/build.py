@@ -8703,6 +8703,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
     ]
+    landing_feeds = {}
     for landing in chip_landings:
         lroles = sorted(
             landing["roles"],
@@ -8730,6 +8731,29 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "</div>"
             )
         lpath = f"/{landing['slug']}/"
+        # RSS por landing (loop 20 dic, Astra 6.3): suscripción sin
+        # servidor al criterio exacto (en español / desde US$100);
+        # mismo criterio honesto y solo referido verificado, cada
+        # ítem enlaza a la ficha con UTM, nunca directo a la plataforma.
+        landing_feeds[landing['slug']] = build_feed(
+            site["domain"],
+            [{
+                "title": f"{r['title']} — {r['platform']} · {r.get('pay', '')}",
+                "path": f"/empleos/{r['id']}/?utm_source=rss&utm_medium={landing['slug']}",
+                "description": (
+                    f"{r.get('summary', '')} Paga publicada: {r.get('pay', '')}. "
+                    f"Criterio: {landing['criterion']}. "
+                    f"Verificado: {r.get('last_verified') or r['first_seen']}. "
+                    "La ficha enlaza con referido verificado."
+                ),
+                "pub_date": r.get("last_verified") or r["first_seen"],
+            } for r in lroles],
+            title=f"TrabajaIA — {landing['heading']} (RSS)",
+            link_path=lpath,
+            description=(
+                f"Solo vacantes con referido verificado. {landing['meta']} Criterio: {landing['criterion']}."
+            ),
+        )
         lcontent = render_template(
             landing_chip_tpl,
             {
@@ -8756,6 +8780,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "share_url": whatsapp_share_url(landing["share_title"], lpath, site["domain"]),
                 "share_telegram_url": telegram_share_url(landing["share_title"], lpath, site["domain"]),
                 "share_linkedin_url": linkedin_share_url(landing["share_title"], lpath, site["domain"]),
+                "rss_path": f"/{landing['slug']}.xml",
+                "rss_aria": f"Seguir vacantes {landing['breadcrumb'].lower()} por RSS",
             },
         )
         pages[f"{landing['slug']}/index.html"] = render_page(
@@ -10651,6 +10677,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             shutil.copy2(WORKER_FILE, tmp_dir / "_worker.js")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
         (tmp_dir / "top10.xml").write_text(top10_feed_xml, encoding="utf-8")
+        for feed_slug, feed_content in landing_feeds.items():
+            (tmp_dir / f"{feed_slug}.xml").write_text(feed_content, encoding="utf-8")
         # Artefactos del índice de pagas (JSON + 2 CSV + llms.txt). Se
         # escriben en el directorio temporal, no en out_dir: la publicación
         # atómica reemplazaría site/ y borraría lo escrito antes. El HTML
