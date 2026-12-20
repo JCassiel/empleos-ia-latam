@@ -8237,6 +8237,9 @@ def build_vacantes_json(domain: str, roles: list[dict[str, Any]],
             "platform": r["platform"],
             "pay": r.get("pay"),
             "difficulty": r.get("difficulty"),
+            "type": r.get("type"),
+            "hours_per_week": r.get("hours_per_week"),
+            "sin_experiencia": bool(r.get("sin_experiencia")),
             "location": r.get("location"),
             "mexico_eligible": r.get("mexico_eligible"),
             "first_seen": r.get("first_seen"),
@@ -8480,6 +8483,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "con-vacantes-hoy.html")
     incrustar_tpl = load_template(TEMPLATES_DIR / "incrustar.html")
     seleccion_tpl = load_template(TEMPLATES_DIR / "seleccion.html")
+    diagnostico_tpl = load_template(TEMPLATES_DIR / "diagnostico.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -8632,6 +8636,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 # directo «English»/«Español» del nav.
                 "lang_switch_url": lang_switch_url,
                 "lang_capsule_label": "EN · USD" if lang == "en" else "ES · MXN",
+                "lang_current": "EN" if lang == "en" else "ES",
+                "lang_other": "ES" if lang == "en" else "EN",
+                "lang_label": "Language" if lang == "en" else "Idioma",
                 "lang_capsule_aria": "Language and currency: English, USD. Switch to Spanish" if lang == "en" else "Idioma y moneda: español, MXN. Cambiar a English",
                 # Novedades no tiene versión /en/: en inglés enlaza a
                 # /novedades/ (mismo precedente que Academia → /academia/).
@@ -10272,6 +10279,26 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         extra_head_html=('<meta name="robots" content="noindex, follow">'
                          '<meta name="referrer" content="no-referrer">'),
     )
+
+    # 5c-bis12. Diagnóstico exprés (/diagnostico/): 3 preguntas sin
+    # cuenta (inglés/experiencia/horas) que filtran en el navegador
+    # /vacantes.json (solo referido verificado) con campos
+    # registrados; la URL guarda solo las respuestas (allowlist) y
+    # re-filtra contra el tablero vivo. Indexable sin parámetros:
+    # intención propia de autoevaluación, no duplica /descubre/ ni
+    # las landings chip (loop 20 dic 2026 ronda 12:27).
+    pages["diagnostico/index.html"] = render_page(
+        page_title=f"Diagnóstico exprés: vacantes de IA según tu perfil — {site['site_name']}",
+        meta_description=(
+            "Responde 3 preguntas (inglés, experiencia y horas) y "
+            "explora de 1 a 3 vacantes remotas de entrenamiento de "
+            "IA activas con referido verificado, sin cuenta."
+        ),
+        canonical_path="/diagnostico/",
+        content_html=render_template(diagnostico_tpl, {}),
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/diagnostico/")
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
