@@ -1832,6 +1832,26 @@ input[type="search"] {
   font-size: 0.85rem;
 }
 
+/* Semáforo de elegibilidad por país (loop 20 dic 2026): una línea
+   discreta bajo el subtítulo, sin caja; verde/ámbar de tema. */
+.eligibility-line {
+  margin: 0.35rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.eligibility-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  vertical-align: baseline;
+}
+.eligibility-line--ok .eligibility-dot { background: var(--lime-text); }
+.eligibility-line--warn .eligibility-dot { background: var(--amber-text); }
+.eligibility-line a { white-space: nowrap; }
+
 /* Badges y bloques de auditoría de legitimidad */
 .legitimacy-badge {
   max-width: min(calc(100% - 2.5rem), 1080px);

@@ -6690,6 +6690,39 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es") -> str:
     )
 
 
+def eligibility_html(role: dict[str, Any], lang: str = "es") -> str:
+    """Semáforo de elegibilidad por país en ficha (loop 20 dic 2026).
+
+    Una línea discreta bajo el subtítulo, solo desde lo registrado:
+    mexico_eligible (65/77) o país único en location (12/77:
+    Ecuador/Colombia/Argentina/Perú). Nunca promete aceptación; la
+    plataforma confirma al postular. Sin rojo alarmista: verde/ámbar
+    de tema y texto completo (no solo color).
+    """
+    en = lang == "en"
+    if role.get("mexico_eligible"):
+        cls = "eligibility-line--ok"
+        text = (
+            "Mexico-eligible as recorded — the platform confirms when you apply."
+            if en else
+            "Elegible desde México según lo registrado — la plataforma confirma al postular."
+        )
+        return f'<p class="eligibility-line {cls}"><span class="eligibility-dot" aria-hidden="true"></span>{text}</p>'
+    location = role.get("location", "")
+    country = location.split("·")[-1].strip() if "·" in location else ""
+    country_en = {"Ecuador": "Ecuador", "Colombia": "Colombia", "Argentina": "Argentina", "Perú": "Peru"}
+    cls = "eligibility-line--warn"
+    if en:
+        where = f"Only {country_en.get(country, country)} as recorded" if country else "Not listed as Mexico-eligible"
+        text = f"{where} — if you're in Mexico, this one isn't for you."
+        link = ' <a href="/en/jobs/">See Mexico-eligible roles</a>'
+    else:
+        where = f"Solo {country} según lo registrado" if country else "No aparece como elegible desde México"
+        text = f"{where} — si estás en México, esta no es para ti."
+        link = ' <a href="/acepta-mexico/">Ver qué acepta México</a>'
+    return f'<p class="eligibility-line {cls}"><span class="eligibility-dot" aria-hidden="true"></span>{html.escape(text)}{link}</p>'
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -6880,6 +6913,7 @@ def render_role_detail(
             "apply_url": role_apply_url(role, platform),
             "direct_apply_html": direct_apply_html(role, platform, lang, referral_count, total_ai_count),
             "antes_postular_html": antes_de_postular_html(role, lang),
+            "eligibility_html": eligibility_html(role, lang),
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
