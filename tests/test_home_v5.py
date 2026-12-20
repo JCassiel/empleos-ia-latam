@@ -130,8 +130,10 @@ def test_home_v5_frescura_anti_ghosting(tmp_path):
     # Chip de filtro por verificación reciente y su lógica completa
     assert 'data-qchip="freshWeek">Verificadas esta semana</button>' in home
     assert "state.quick.freshWeek" in home
-    # Etiqueta relativa honesta, con aviso si lleva >14 días sin reverificar
-    assert "Sin reverificar hace" in home
+    # Etiqueta honesta sin alarma roja: >14 días muestra la fecha de verificación
+    assert "Sin reverificar hace" not in home
+    assert "fresh-stale" not in home
+    assert "Verificada el " in home
     assert "Verificada hoy" in home
     assert "freshnessLabel" in home
     # «Reciente» dinámico (≤7 días), nunca una fecha fija en el código

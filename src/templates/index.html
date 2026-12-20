@@ -392,7 +392,6 @@ mark.hl{background:rgba(200,138,43,.30);color:inherit;padding:0 2px;border-radiu
 
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:var(--r-sm);border:1px solid transparent;white-space:nowrap}
 .sem-verificado{background:var(--pay-conf-bg);color:var(--pay-conf-fg)}
-.fresh-stale{color:var(--copper);font-weight:700}
 .sem-revision{background:var(--pay-est-bg);color:var(--pay-est-fg)}
 .sem-avisos{background:var(--danger-bg);color:var(--danger)}
 .badge-neutral{background:var(--subtle);color:var(--text);border-color:var(--border)}
@@ -655,17 +654,12 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
         <span class="menu-panel-kicker" aria-hidden="true">EXPLORAR TRABAJAIA</span>
         <a class="lang-capsule lang-capsule--menu" href="/en/" aria-label="Cambiar a English">EN</a>
         <a href="/empleos/">Todos los empleos</a>
-        <a href="/plataformas/">Directorio de plataformas</a>
-        <a href="/academia/">Academia</a>
-        <a href="/guias/">Guías</a>
+        <a href="/plataformas/">Plataformas</a>
+        <a href="/es-legitima/">¿Es legítima?</a>
+        <a href="/indice-ia/">Cuánto pagan</a>
+        <a href="/guias/">Guías para aplicar</a>
         <a href="/calculadora/">Calculadora de sueldo</a>
-        <a href="/compatibilidad/">Compatibilidad</a>
-        <a href="/simulador/">Simulador</a>
-        <a href="/saturacion/">Saturación</a>
-        <a href="/poder-adquisitivo/">Poder adquisitivo</a>
-        <a href="/glosario/">Glosario</a>
-        <a href="/novedades/">Novedades</a>
-        <a href="/como-verificamos/">Cómo verificamos</a>
+        <a href="/novedades/">Alertas por correo</a>
         <button type="button" class="menu-action" id="motion-btn" aria-pressed="false">Reducir movimiento <span class="mono" aria-hidden="true">✦</span></button>
       </div>
     </nav>
@@ -1203,12 +1197,12 @@ function daysAgo(iso){
   const now = new Date(); now.setHours(12,0,0,0);
   return Math.max(0, Math.round((now - t) / 86400000));
 }
-function freshnessText(days){
-  if (days === null) return 'Sin fecha de verificación';
+function freshnessText(days, iso){
+  if (days === null) return '';
   if (days === 0) return 'Verificada hoy';
   if (days === 1) return 'Verificada ayer';
   if (days <= 14) return 'Verificada hace ' + days + ' días';
-  return 'Sin reverificar hace ' + days + ' días';
+  return 'Verificada el ' + shortDate(iso);
 }
 
 const JOBS = RAW_ROLES.map(r => {
@@ -1218,7 +1212,7 @@ const JOBS = RAW_ROLES.map(r => {
     ...r,
     payTier,
     verifiedDaysAgo,
-    freshnessLabel: freshnessText(verifiedDaysAgo),
+    freshnessLabel: freshnessText(verifiedDaysAgo, r.lastVerified || r.firstSeen),
     shortDateLabel: shortDate(r.lastVerified || r.firstSeen),
     difficultyLabel: DIFF_LABELS[r.difficulty] || r.difficulty || 'Media',
     expKey: r.sinExperiencia ? 'entry' : 'spec',
@@ -1621,7 +1615,7 @@ function renderJobCard(job, idx, qInfo){
         '<div class="plat-line">' +
           '<button type="button" class="plat-btn" data-open-plat="' + esc(plat.id) + '">' + esc(plat.name) + '</button>' +
           '<span class="sem-dot ' + semDotClass(plat) + '" role="img" aria-label="Semáforo: ' + esc(plat.semaforo) + '" title="Semáforo: ' + esc(plat.semaforo) + '"></span>' +
-          '<span' + (job.verifiedDaysAgo !== null && job.verifiedDaysAgo > 14 ? ' class="fresh-stale"' : '') + ' title="Última verificación: ' + esc(job.lastVerified || job.firstSeen) + '">' + esc(job.freshnessLabel) + '</span>' +
+          (job.freshnessLabel ? '<span title="Última verificación: ' + esc(job.lastVerified || job.firstSeen) + '">' + esc(job.freshnessLabel) + '</span>' : '') +
           (job.partner ? '<span class="micro-socio" title="Enlace de referido (detalle en ficha)">· Socio</span>' : '') +
         '</div>' +
       '</div>' +

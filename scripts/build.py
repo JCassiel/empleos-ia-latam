@@ -7060,7 +7060,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 # Novedades no tiene versión /en/: en inglés enlaza a
                 # /novedades/ (mismo precedente que Academia → /academia/).
                 "nav_novedades_href": "/novedades/",
-                "nav_novedades_label": "News" if lang == "en" else "Novedades",
+                "nav_novedades_label": "Email alerts" if lang == "en" else "Alertas por correo",
                 # Academia: solo en español por ahora (fase aparte);
                 # en inglés enlaza a /academia/ con etiqueta «Academy».
                 "nav_academia_href": "/academia/",

@@ -3108,7 +3108,6 @@ def test_header_movil_compacto(tmp_path):
     assert 'href="{{ nav_plataformas_href }}"' in header
     assert 'href="{{ nav_guias_href }}"' in header
     assert 'href="{{ nav_calculadora_href }}"' in header
-    assert 'href="{{ nav_glosario_href }}"' in header
     assert 'href="{{ nav_novedades_href }}"' in header
     primary = header.split('id="menu-panel"', 1)[0]
     for key in ("plataformas", "es_legitima", "indice_ia"):
@@ -3124,10 +3123,14 @@ def test_header_movil_compacto(tmp_path):
     for key in ("plataformas", "es_legitima", "indice_ia"):
         assert f"nav_{key}_href" in panel
         assert f'class="nav-mobile-only {{{{ nav_{key}_class }}}}"' in panel
-    for key in ("guias", "academia", "calculadora", "compatibilidad",
-                "simulador", "saturacion", "poder_adquisitivo",
-                "glosario", "novedades"):
+    # Panel simplificado por intención (19 dic 2026, Cassiel): solo
+    # Guías, Calculadora y Alertas; Academia/herramientas/glosario
+    # viven en Guías, Calculadora y el pie, no en la hamburguesa.
+    for key in ("guias", "calculadora", "novedades"):
         assert f"nav_{key}_href" in panel
+    for key in ("academia", "compatibilidad", "simulador",
+                "saturacion", "poder_adquisitivo", "glosario"):
+        assert f"nav_{key}_href" not in panel
     # Cápsula de idioma: una en el header (escritorio) y una en el
     # panel (móvil); ambas enlazan a la misma página en el otro
     # idioma. Nada de enlace directo «English»/«Español» en el nav.
