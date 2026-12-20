@@ -60,6 +60,15 @@
 .share-slot.on .share-match{visibility:visible}
 .share-match:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
 .share-match:hover{text-decoration:none;border-color:var(--pay-conf-fg)}
+.match-email{margin-top:10px;padding:14px 16px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.match-email[hidden]{display:none}
+.match-email p{margin:0 36px 10px 0;font-weight:700;line-height:1.35}
+.match-email .email-row{display:flex;gap:8px}
+.match-email input[type=email]{flex:1;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg,var(--surface));color:var(--ink);font:inherit}
+.match-email button[type=submit]{min-height:44px;padding:10px 16px;border:0;border-radius:12px;background:var(--grad-copper);color:var(--copper-fg);font-weight:800;cursor:pointer}
+.match-email .form-note{margin:8px 0 0;font-weight:400;color:var(--muted);font-size:12.5px}
+.match-email-close{float:right;width:44px;height:44px;margin:-8px -8px 0 0;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;border-radius:12px}
+.match-email-close:focus-visible,.match-email button[type=submit]:focus-visible,.match-email input:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 .match-anim{animation:matchpop .45s ease}
 @keyframes matchpop{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
 @media (max-width:480px){
@@ -106,6 +115,20 @@
     <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi Mesa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
   </div>
   <div class="share-slot" id="share-slot" aria-live="polite"><span class="saved" id="share-saved"></span><a class="share-match" id="share-match" href="#" target="_blank" rel="noopener">Comparte tu match ↗</a></div>
+  <form class="match-email" id="match-email" hidden action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" aria-label="Alertas de vacantes parecidas por correo">
+    <button type="button" class="match-email-close" id="match-email-close" aria-label="Cerrar, no quiero alertas por correo">×</button>
+    <p>Tus 3 matches ya están guardados. ¿Te mando cada semana vacantes parecidas, con referido verificado?</p>
+    <div class="email-row">
+      <input type="email" id="newsletter-email-descubre" name="email" autocomplete="email" placeholder="tu@correo.com" required aria-label="Tu correo">
+      <input type="hidden" value="1" name="embed">
+      <input type="hidden" value="es" name="tag">
+      <input type="hidden" value="es" name="metadata__idioma">
+      <input type="hidden" value="trabajaia-descubre-3matches" name="metadata__origen">
+      <input type="hidden" value="" name="metadata__perfil" id="match-email-perfil">
+      <button type="submit">Avísame</button>
+    </div>
+    <p class="form-note">Resumen semanal con roles verificados y enlace de referido. Sin spam; te das de baja cuando quieras.</p>
+  </form>
   <div id="match-end"></div>
   <p class="match-note">Solo vacantes abiertas con enlace de referido verificado. La paga en MXN es aproximada al tipo de cambio del día; confirma siempre en la ficha oficial. ¿Quieres alertas de vacantes parecidas? <a href="/novedades/">Recíbelas por correo</a>.</p>
   <noscript><p>Activa JavaScript para deslizar, o explora las vacantes:</p><ul>{{{ noscript_html }}}</ul></noscript>
@@ -208,6 +231,21 @@ function showShare(c){
   clearTimeout(shareTimer);shareTimer=setTimeout(hideShare,6000);
 }
 function hideShare(){clearTimeout(shareTimer);document.getElementById('share-slot').classList.remove('on')}
+// Captación en el momento de intención: tras el 3er match de la sesión,
+// una sola vez (cerrable; si cierra o se suscribe no vuelve a salir).
+function updateEmailOffer(){
+  var box=document.getElementById('match-email');if(!box)return;
+  var off=false;try{off=!!localStorage.getItem('trabajaia:descubre-email')}catch(e){}
+  box.hidden=off||liked.length<3;
+  if(!box.hidden){var p=document.getElementById('match-email-perfil');if(p)p.value=Object.keys(taste.type).join(', ')}
+}
+document.getElementById('match-email-close').addEventListener('click',function(){
+  try{localStorage.setItem('trabajaia:descubre-email','cerrado')}catch(e){}
+  document.getElementById('match-email').hidden=true;
+});
+document.getElementById('match-email').addEventListener('submit',function(){
+  try{localStorage.setItem('trabajaia:descubre-email','suscrito')}catch(e){}
+});
 function decide(like){
   if(!queue.length)return;
   var c=queue.shift();history.push({card:c,like:like});seen++;
@@ -217,7 +255,7 @@ function decide(like){
     if(!mesa[c.id])mesa[c.id]={status:'Guardada',updated:new Date().toISOString(),notes:'Haz match /descubre/'};
     try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}
   }
-  updateMesaPill();reorder();render();
+  updateMesaPill();reorder();render();updateEmailOffer();
   if(like)showShare(c);
   if(like&&deck.firstChild&&!reduced)deck.classList.add('match-anim'),setTimeout(function(){deck.classList.remove('match-anim')},480);
 }
@@ -243,7 +281,7 @@ document.getElementById('btn-pass').addEventListener('click',function(){decide(f
 document.getElementById('btn-undo').addEventListener('click',function(){
   var h=history.pop();if(!h)return;seen--;
   if(h.like){liked=liked.filter(function(c){return c.id!==h.card.id});if(preSaved[h.card.id])mesa[h.card.id]=preSaved[h.card.id];else delete mesa[h.card.id];try{localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa))}catch(e){}updateMesaPill()}
-  queue.unshift(h.card);endBox.innerHTML='';document.querySelector('.match-actions').style.display='';render();
+  queue.unshift(h.card);endBox.innerHTML='';document.querySelector('.match-actions').style.display='';render();updateEmailOffer();
   if(h.like){if(liked.length)showShare(liked[liked.length-1]);else hideShare()}
 });
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});

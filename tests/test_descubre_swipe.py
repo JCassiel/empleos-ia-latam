@@ -135,3 +135,16 @@ def test_mazo_del_dia_top10_compartible():
                    "DECKS[name](c,i)", "mazo=hoy&", "utm_campaign=mazo_hoy",
                    "tarifa publicada ≠ ganancia garantizada"):
         assert needle in tpl, needle
+
+
+def test_captacion_email_tras_tercer_match():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for needle in ('id="match-email" hidden',
+                   "buttondown.com/api/emails/embed-subscribe/trabajaia",
+                   "trabajaia-descubre-3matches",
+                   "liked.length<3",
+                   "trabajaia:descubre-email",
+                   'id="match-email-close"',
+                   ".match-email[hidden]{display:none}",
+                   "min-height:44px;padding:10px 12px"):
+        assert needle in tpl, needle
