@@ -28,6 +28,13 @@ export default {
       headers.delete("X-Frame-Options");
       headers.set("Content-Security-Policy", "frame-ancestors *");
     }
+    // API JSON pública sin clave: CORS abierto solo en /api/* para
+    // creadores y agentes; caché 1 hora (loop 20 dic 2026).
+    if (path.startsWith("/api/")) {
+      headers.set("Access-Control-Allow-Origin", "*");
+      headers.set("Cache-Control", "public, max-age=3600");
+      headers.set("X-Robots-Tag", "noindex");
+    }
     return new Response(response.body, {
       status: response.status,
       statusText: response.statusText,

@@ -8,6 +8,8 @@
 .datos-row b{flex:1;font-weight:600}
 .datos-row span{font-size:13px;opacity:.75;text-align:right}
 .datos-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+.datos-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.datos-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border,#ddd);border-radius:999px;text-decoration:none;color:inherit;font-weight:600}
 </style>
 <section class="page-header">
   <div class="container">
@@ -19,7 +21,7 @@
     <h1 class="page-title">Datos abiertos de empleos en IA</h1>
     <p class="page-subtitle">Cita y reutiliza el tablero: {{ total_count }} vacantes abiertas con enlace de referido verificado. Es nuestro tablero revisado, no todo el mercado LATAM.</p>
     <p><a class="btn btn--primary datos-cta" href="/pulso/vacantes.csv" download>Descargar CSV (CC BY 4.0)</a></p>
-    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p class="section-meta datos-share"><span>Compartir:</span> <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="titulo-datos-tipo">
@@ -29,6 +31,7 @@
     {{{ type_rows_html }}}
     <h2 class="section-title">Recursos para citar y seguir</h2>
     <ul class="datos-rows">
+      <li><a href="/api/vacantes.json"><b>API JSON de vacantes</b><span>sin clave · CC BY 4.0</span></a></li>
       <li><a href="/pulso/?utm_source=datos-abiertos&utm_medium=recurso"><b>Pulso semanal</b><span>resumen + CSV</span></a></li>
       <li><a href="/feed.xml"><b>RSS de vacantes</b><span>feed.xml</span></a></li>
       <li><a href="/top10.xml"><b>RSS top 10% mejor pagado</b><span>top10.xml</span></a></li>
@@ -40,7 +43,7 @@
     </ul>
     <details>
       <summary>Metodología y licencia</summary>
-      <p>Solo roles abiertos en TrabajaIA con enlace de referido verificado en la fecha indicada; por eso el tablero tiene un sesgo hacia plataformas con programa de referidos. Tipos con menos de 3 vacantes no se listan. CC BY 4.0 cubre el CSV y las tablas agregadas, no descripciones ni marcas de empleadores. Cita: «TrabajaIA. Datos abiertos de empleos en IA. {{ reference_label }}. https://trabajaia.com/datos-abiertos/» Cada fila del CSV enlaza a la ficha del rol, nunca directo al referido.</p>
+      <p>Solo roles abiertos en TrabajaIA con enlace de referido verificado en la fecha indicada; por eso el tablero tiene un sesgo hacia plataformas con programa de referidos. Tipos con menos de 3 vacantes no se listan. CC BY 4.0 cubre el CSV, la API JSON y las tablas agregadas, no descripciones ni marcas de empleadores. Cita: «TrabajaIA. Datos abiertos de empleos en IA. {{ reference_label }}. https://trabajaia.com/datos-abiertos/» Cada fila del CSV y cada vacante de la API enlazan a la ficha del rol, nunca directo al referido; si reutilizas la API, conserva la atribución y esos enlaces.</p>
     </details>
   </div>
 </section>

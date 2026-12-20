@@ -2543,6 +2543,64 @@ def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     return out
 
 
+def api_vacantes_json(open_roles: list, platform_by_id: dict,
+                      domain: str, updated: str | None) -> str:
+    """API JSON pública /api/vacantes.json (loop 20 dic 2026, patrón
+    aitrainers.jobs API sin clave): solo vacantes abiertas CON referido
+    verificado; cada registro enlaza a la ficha interna con UTM, nunca
+    directo al referido, para que la reutilización traiga tráfico que
+    convierte. CC BY 4.0 con atribución obligatoria en los metadatos.
+    La paga va como texto publicado Y como rango numérico USD/hora
+    cuando es comparable (null si no: «hasta», por tarea, no publicada).
+    """
+    vacantes = []
+    for r in open_roles:
+        if not has_referral(r, platform_by_id.get(r["platform_id"])):
+            continue
+        rng = parse_pay_range(r.get("pay"))
+        vacantes.append({
+            "id": r["id"],
+            "titulo": r["title"],
+            "plataforma": r.get("platform") or "",
+            "tipo": r.get("type") or "",
+            "paga_publicada": r.get("pay") or "",
+            "paga_min_usd_hora": rng[0] if rng else None,
+            "paga_max_usd_hora": rng[1] if rng else None,
+            "dificultad_estimada": r.get("difficulty") or "",
+            "ubicacion": r.get("location") or "",
+            "elegible_mexico_registrado": bool(r.get("mexico_eligible")),
+            "primera_vez_vista": r.get("first_seen") or "",
+            "ultima_verificacion": r.get("last_verified") or "",
+            "referido_verificado": True,
+            "url": (f"https://{domain}/empleos/{r['id']}/"
+                    "?utm_source=api&utm_medium=json"
+                    "&utm_campaign=vacantes"),
+        })
+    vacantes.sort(key=lambda v: (v["plataforma"], v["titulo"]))
+    payload = {
+        "version_esquema": "1.0",
+        "fuente": "TrabajaIA",
+        "descripcion": (
+            "Vacantes remotas de entrenamiento de IA elegibles desde "
+            "México/LATAM, solo con enlace de referido verificado. "
+            "Es el tablero revisado de TrabajaIA, no todo el mercado."),
+        "actualizado": updated or "",
+        "ttl_segundos": 3600,
+        "total": len(vacantes),
+        "licencia": "CC BY 4.0",
+        "atribucion_obligatoria": (
+            "Datos: TrabajaIA (https://trabajaia.com/datos-abiertos/). "
+            "Enlaza cada vacante a su url de este archivo."),
+        "aviso": (
+            "Paga publicada no garantiza horas, ingresos ni "
+            "elegibilidad; la plataforma confirma al postular. "
+            "Verifica la fecha de ultima_verificacion de cada vacante."),
+        "documentacion": f"https://{domain}/datos-abiertos/",
+        "vacantes": vacantes,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+
+
 def embed_rows_html(roles: list) -> str:
     out = ""
     for r in roles:
@@ -7928,6 +7986,12 @@ def build_headers() -> str:
         "/embed/*\n"
         "  ! X-Frame-Options\n"
         "  Content-Security-Policy: frame-ancestors *\n"
+        # API JSON pública: CORS abierto solo aquí para que creadores
+        # y agentes la consuman desde el navegador (loop 20 dic 2026).
+        "/api/*\n"
+        "  Access-Control-Allow-Origin: *\n"
+        "  Cache-Control: public, max-age=3600\n"
+        "  X-Robots-Tag: noindex\n"
     )
 
 
@@ -9654,6 +9718,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/datos-abiertos/")
+    # API JSON pública sin clave (loop 20 dic 2026): mismo dataset con
+    # referido; CORS abierto solo en /api/* (Worker + _headers).
+    pages["api/vacantes.json"] = api_vacantes_json(
+        open_roles, platform_by_id, site["domain"], last_updated)
 
     # 5c-bis5. Privacidad (/privacidad/): página legal visible en el pie
     # (hallazgo AntiGravity 20 dic: ni home ni /novedades/ enlazaban
