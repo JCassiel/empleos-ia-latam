@@ -2668,3 +2668,16 @@ html.reduced-motion *::after {
 .cta-more-pay { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
 .cta-more-chevron { color: var(--ink-soft); font-size: 1.2rem; }
 .cta-more-note { margin: -0.35rem 0 0.5rem; font-size: 0.85rem; color: var(--ink-soft); }
+
+/* /estafas/ móvil (loop 20 dic): la tabla de dominios se apila como
+   tarjetas con etiqueta por fila; sin scroll horizontal ni veredicto
+   recortado a 390px. Escritorio conserva la tabla. */
+@media (max-width: 767px) {
+  .estafas-table, .estafas-table tbody, .estafas-table tr, .estafas-table td { display: block; width: 100%; }
+  .estafas-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .estafas-table tr { border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 0.75rem; padding: 0.35rem 0.9rem; background: var(--surface); }
+  .estafas-table td { border: 0; padding: 0.35rem 0; overflow-wrap: anywhere; }
+  .estafas-table td::before { content: attr(data-label); display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted, inherit); }
+  .estafas-table td:first-child { font-size: 1.05rem; font-weight: 700; }
+  .estafas-table td:first-child::before { content: none; }
+}

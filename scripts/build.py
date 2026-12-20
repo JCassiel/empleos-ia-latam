@@ -3009,10 +3009,10 @@ def build_estafas_page(
         verdict = leg["veredicto"]["etiqueta"] if leg else "Sin auditar"
         mx = "Sí" if p.get("mexico_eligible") is True else "Sin confirmar"
         rows.append(
-            f"<tr><td><a href=\"/plataformas/{html.escape(pid, quote=True)}/es-legitima/\">{html.escape(p['name'])}</a></td>"
-            f"<td><code>{html.escape(website)}</code></td>"
-            f"<td>{mx}</td>"
-            f"<td>{html.escape(verdict)}</td></tr>"
+            f"<tr><td data-label=\"Plataforma\"><a href=\"/plataformas/{html.escape(pid, quote=True)}/es-legitima/\">{html.escape(p['name'])}</a></td>"
+            f"<td data-label=\"Dominio oficial\"><code>{html.escape(website)}</code></td>"
+            f"<td data-label=\"México\">{mx}</td>"
+            f"<td data-label=\"Veredicto\">{html.escape(verdict)}</td></tr>"
         )
     jsonld = "\n".join(
         [
@@ -3075,7 +3075,7 @@ def build_estafas_page(
     <p>¿Te llegó un enlace o correo dudoso? <a href="/verificar-dominio/">Compáralo en tu navegador contra el directorio de dominios</a>, sin enviarlo a ningún servidor.</p>
     <h2>Directorio de dominios oficiales verificados ({len(platforms)} plataformas)</h2>
     <div class="table-scroll">
-    <table class="data-table">
+    <table class="data-table estafas-table">
       <thead><tr><th>Plataforma (auditoría)</th><th>Dominio oficial</th><th>México</th><th>Veredicto</th></tr></thead>
       <tbody>{''.join(rows)}</tbody>
     </table>
