@@ -8223,6 +8223,41 @@ def build_feed(
     return "\n".join(lines) + "\n"
 
 
+def build_vacantes_json(domain: str, roles: list[dict[str, Any]],
+                        platform_by_id: dict[str, Any]) -> str:
+    """Feed JSON público /vacantes.json (loop 20 dic, patrón API sin
+    clave de aitrainers.jobs): solo roles abiertos CON referido
+    verificado, para que creadores/bots citen y traigan tráfico.
+    Cada ítem enlaza a la ficha con UTM, nunca directo a la
+    plataforma; sin datos personales ni URLs de referido crudas."""
+    items = [
+        {
+            "id": r["id"],
+            "title": r["title"],
+            "platform": r["platform"],
+            "pay": r.get("pay"),
+            "difficulty": r.get("difficulty"),
+            "location": r.get("location"),
+            "mexico_eligible": r.get("mexico_eligible"),
+            "first_seen": r.get("first_seen"),
+            "last_verified": r.get("last_verified"),
+            "url": (f"https://{domain}/empleos/{r['id']}/"
+                    "?utm_source=json&utm_medium=vacantes"),
+        }
+        for r in sorted(roles, key=lambda r: (r.get("first_seen") or "",
+                                              r["title"]), reverse=True)
+        if has_referral(r, platform_by_id.get(r["platform_id"]))
+    ]
+    payload = {
+        "source": "TrabajaIA",
+        "description": ("Vacantes abiertas de entrenamiento de IA con "
+                        "referido verificado, elegibles desde México/LATAM."),
+        "count": len(items),
+        "roles": items,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=1) + "\n"
+
+
 def check_required_assets() -> list[str]:
     missing: list[str] = []
     required_paths = (
@@ -12444,6 +12479,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             shutil.copy2(WORKER_FILE, tmp_dir / "_worker.js")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
         (tmp_dir / "top10.xml").write_text(top10_feed_xml, encoding="utf-8")
+        (tmp_dir / "vacantes.json").write_text(
+            build_vacantes_json(site["domain"], open_roles, platform_by_id),
+            encoding="utf-8")
         for feed_slug, feed_content in landing_feeds.items():
             (tmp_dir / f"{feed_slug}.xml").write_text(feed_content, encoding="utf-8")
         for reminder_slug, reminder_ics in landing_reminders.items():
