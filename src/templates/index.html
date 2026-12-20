@@ -2139,6 +2139,7 @@ function renderMesa(){
         '</select></div>' +
         '<div class="field"><label for="mn-' + esc(id) + '">Notas</label><textarea id="mn-' + esc(id) + '" rows="2" data-mesa-note="' + esc(id) + '" placeholder="Notas privadas…">' + esc(rec.notes||'') + '</textarea></div>' +
       '</div>' +
+      (job.partner && rec.status === 'Guardada' ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-ics="' + esc(id) + '">Recordarme postular · mañana 10:00 a. m.</button>' : '') +
     '</div>';
   }).join('');
 
@@ -2149,6 +2150,36 @@ function renderMesa(){
   });
   body.querySelectorAll('[data-mesa-note]').forEach(t => t.oninput = () => { state.mesa[t.dataset.mesaNote].notes = t.value; persistMesa(); });
   body.querySelectorAll('[data-mesa-rm]').forEach(b => b.onclick = () => toggleSaveJob(b.dataset.mesaRm));
+  body.querySelectorAll('[data-mesa-ics]').forEach(b => b.onclick = () => downloadPostularIcs(b.dataset.mesaIcs));
+}
+
+/* Recordatorio .ics local (loop 20 dic 2026): postular en escritorio
+   sin cuenta ni push. Solo vacantes con referido verificado (partner)
+   aún en estado Guardada. El evento enlaza a la ficha de TrabajaIA
+   (nunca al referido directo) para que el clic en Postularme conserve
+   la atribución. Fecha sugerida: mañana 10:00 hora local del usuario. */
+function icsEscape(s){ return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function downloadPostularIcs(jobId){
+  const job = JOBS.find(j => j.id === jobId);
+  if (!job || !job.partner) return;
+  const plat = PLATFORMS[job.platformId] || { name: job.platform };
+  const start = new Date(); start.setDate(start.getDate() + 1); start.setHours(10,0,0,0);
+  const end = new Date(start.getTime() + 30*60000);
+  const stamp = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + 'T' + String(d.getHours()).padStart(2,'0') + String(d.getMinutes()).padStart(2,'0') + '00';
+  const ficha = 'https://trabajaia.com/empleos/' + job.id + '/?utm_source=recordatorio-ics&utm_medium=calendario&utm_campaign=postular-escritorio';
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//TrabajaIA//Recordatorio//ES','BEGIN:VEVENT',
+    'UID:postular-' + job.id + '-' + stamp(start) + '@trabajaia.com',
+    'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(start), 'DTEND:' + stamp(end),
+    'SUMMARY:' + icsEscape('Postular: ' + job.title + ' — ' + plat.name),
+    'DESCRIPTION:' + icsEscape(ficha + '\nAbre la ficha y postúlate desde ahí (enlace verificado el ' + (job.lastVerified || job.firstSeen || '') + '): ' + '\nSin VPN ni proxy activos. Pago por hora trabajada; horas no garantizadas.'),
+    'URL:' + ficha, 'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:' + icsEscape('Postular: ' + job.title),'END:VALARM','END:VEVENT','END:VCALENDAR'];
+  const blob = new Blob([lines.join('\r\n')], {type:'text/calendar;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'trabajaia-postular-' + job.id + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  showToast('Recordatorio descargado: ábrelo para agregarlo a tu calendario.');
 }
 
 /* ===== 9. COMPARAR MAX 3 ===== */
