@@ -62,3 +62,38 @@ def test_checklist_local_marcable_sin_bloquear():
     assert "confirma elegibilidad y paga final" in js
     css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".antes-postular-item" in css and "min-height: 44px" in css
+
+
+def _similar_pool():
+    base = dict(ROLE)
+    pool = [base]
+    # 3 del bloque país + 3 de otras plataformas (deduplicados) y 2
+    # similares reales de otra plataforma, mismo tipo y geografía.
+    for i in range(8):
+        pool.append(dict(ROLE, id=f"r{i}", title=f"Rol {i}",
+                         platform=f"P{i}", platform_id=f"p{i}",
+                         pay=f"${90 - i}/hora", referral_url="https://x/?via=y",
+                         first_seen="2026-12-19", last_verified="2026-12-20"))
+    return pool
+
+
+def test_similares_ocultas_hasta_completar_checklist():
+    pool = _similar_pool()
+    plats = {r["platform_id"]: {"eligible_countries": ["MX"]} for r in pool}
+    html = build.antes_de_postular_html(ROLE, open_roles=pool, platform_by_id=plats)
+    assert "Vacantes con requisitos similares" in html
+    assert "data-req-similar hidden" in html
+    assert "utm_medium=requisitos-similares" in html
+    assert "La similitud no confirma que cumplas los requisitos" in html
+    # Dedupe: las top del bloque país/otras plataformas no se repiten.
+    assert "/empleos/r0/" not in html and "/empleos/r3/" not in html
+    js = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
+    assert "data-req-similar" in js and "similar.hidden" in js
+    css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".req-similar[hidden] { display: none; }" in css
+    assert ".btn.track-btn { min-height: 44px; }" in css
+
+
+def test_similares_sin_pool_no_muestra_bloque():
+    html = build.antes_de_postular_html(ROLE, open_roles=[ROLE], platform_by_id={})
+    assert "data-req-similar" not in html

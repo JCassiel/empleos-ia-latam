@@ -6628,7 +6628,93 @@ def poder_adquisitivo_context(
     }
 
 
-def antes_de_postular_html(role: dict[str, Any], lang: str = "es") -> str:
+def req_similar_html(role: dict[str, Any], open_roles: list,
+                     platform_by_id: dict, lang: str = "es") -> str:
+    """«Vacantes con requisitos similares» al completar la checklist
+    (loop 20 dic 2026 ronda 09:12, Gemini Helio Alto + Astra 6.3 Light
+    + AntiGravity 390 en vivo): hasta 2 de OTRA plataforma, mismo tipo
+    declarado y misma geografía registrada (ambas elegibles desde
+    México o mismo país único), solo con referido verificado.
+    Deduplicadas contra los bloques ya visibles de la ficha (país
+    top-3 y otras-plataformas top-3) para no apilar un cuarto listado
+    repetido. Oculto hasta completar la checklist (JS); sin JS no se
+    muestra y los bloques visibles siguen ahí. Nunca «calificas»: la
+    similitud no confirma requisitos, la plataforma decide."""
+    if not role.get("type") or not open_roles:
+        return ""
+    def geo_ok(r):
+        if role.get("mexico_eligible") and r.get("mexico_eligible"):
+            return True
+        return (not role.get("mexico_eligible")
+                and not r.get("mexico_eligible")
+                and r.get("location") == role.get("location"))
+    pool = [r for r in open_roles
+            if r["id"] != role["id"]
+            and r.get("type") == role["type"]
+            and r["platform_id"] != role["platform_id"]
+            and geo_ok(r)
+            and has_referral(r, platform_by_id.get(r["platform_id"]))]
+    if not pool:
+        return ""
+    # IDs ya visibles: bloque país top-3 + otras plataformas top-3
+    # (misma ordenación que country_roles_html/cross_platform_roles_html).
+    country = next(((c, n) for c, n, _s in COUNTRIES
+                    if role_in_country(role, c, n, platform_by_id)), None)
+    shown_ids = set()
+    if country:
+        code, name = country
+        same_country = [r for r in open_roles
+                        if r["id"] != role["id"]
+                        and role_in_country(r, code, name, platform_by_id)
+                        and has_referral(r, platform_by_id.get(r["platform_id"]))]
+        same_country.sort(key=lambda r: (parse_pay_top(r.get("pay")) or 0.0,
+                                         r.get("first_seen", "")), reverse=True)
+        shown_ids = {r["id"] for r in same_country[:3]}
+        cross = [r for r in same_country
+                 if r["platform_id"] != role["platform_id"]
+                 and r.get("type") == role["type"]
+                 and r["id"] not in shown_ids]
+        cross.sort(key=lambda r: (parse_pay_top(r.get("pay")) or 0.0,
+                                  r.get("last_verified", "")), reverse=True)
+        shown_ids |= {r["id"] for r in cross[:3]}
+    cands = [r for r in pool if r["id"] not in shown_ids]
+    diff_order = {"sencilla": 0, "media": 1, "alta": 2}
+    base = diff_order.get(role.get("difficulty"), 1)
+    cands.sort(key=lambda r: (-abs(diff_order.get(r.get("difficulty"), 1) - base),
+                              parse_pay_top(r.get("pay")) or 0.0,
+                              r.get("last_verified", "")), reverse=True)
+    cands = cands[:2]
+    if not cands:
+        return ""
+    en = lang == "en"
+    heading = ("Job with similar requirements" if len(cands) == 1
+               else "Jobs with similar requirements") if en else (
+               "Vacante con requisitos similares" if len(cands) == 1
+               else "Vacantes con requisitos similares")
+    note = ("Verified referral link. Similarity does not confirm that "
+            "you meet the requirements; the platform decides eligibility "
+            "when you apply.") if en else (
+            "Enlace con referido verificado. La similitud no confirma "
+            "que cumplas los requisitos; la plataforma decide la "
+            "elegibilidad al postular.")
+    prefix = "/en/jobs/" if en else "/empleos/"
+    no_pay = "pay not published" if en else "paga no publicada"
+    rows = "".join(
+        '<li><a class="req-similar-row" '
+        f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=requisitos-similares">'
+        f'<span class="req-similar-main"><strong>{html.escape(r["title"])}</strong>'
+        f'<span>{html.escape(r["platform"])} · {html.escape(str(r.get("type") or ""))}</span></span>'
+        f'<span class="req-similar-pay">{html.escape(str(r.get("pay") or no_pay))}</span>'
+        '<span aria-hidden="true">›</span></a></li>'
+        for r in cands)
+    return (f'<div class="req-similar" data-req-similar hidden>'
+            f'<h4>{heading}</h4><ul>{rows}</ul>'
+            f'<p class="req-similar-note">{note}</p></div>')
+
+
+def antes_de_postular_html(role: dict[str, Any], lang: str = "es",
+                           open_roles: list | None = None,
+                           platform_by_id: dict | None = None) -> str:
     """Checklist «Antes de postular» (loop 20 dic 2026, idea Astra 6.3).
 
     Solo condiciones explícitas registradas en la ficha: ubicación,
@@ -6699,7 +6785,8 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es") -> str:
         f'<ul class="antes-postular-list">{lis}</ul>'
         f'<p class="antes-postular-note">{note}</p>'
         f'<p class="antes-postular-progress" data-req-progress role="status">{progress}</p>'
-        "</div>"
+        + req_similar_html(role, open_roles or [], platform_by_id or {}, lang)
+        + "</div>"
     )
 
 
@@ -6983,7 +7070,7 @@ def render_role_detail(
             "stale_html": stale_html,
             "apply_url": role_apply_url(role, platform),
             "direct_apply_html": direct_apply_html(role, platform, lang, referral_count, total_ai_count),
-            "antes_postular_html": antes_de_postular_html(role, lang),
+            "antes_postular_html": antes_de_postular_html(role, lang, eligibility_open_roles, platform_by_id),
             "eligibility_html": eligibility_html(role, lang, eligibility_open_roles, platform_by_id),
             "test_prep_html": test_prep_html,
             "apply_steps_html": apply_steps_html_text,

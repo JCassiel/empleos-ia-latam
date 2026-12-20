@@ -1851,6 +1851,27 @@ input[type="search"] {
   color: var(--ink-mute);
 }
 
+/* «Vacantes con requisitos similares» (loop 20 dic 09:12): aparece
+ * solo al completar la checklist; filas 56px, sin caja grande. */
+.req-similar { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--border); }
+.req-similar[hidden] { display: none; }
+.req-similar h4 { margin: 0 0 0.3rem; font-size: 1rem; color: var(--ink); }
+.req-similar ul { margin: 0; padding: 0; list-style: none; }
+.req-similar-row {
+  display: flex; align-items: center; gap: 0.6rem;
+  min-height: 56px; padding: 0.45rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink); text-decoration: none;
+}
+.req-similar-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.req-similar-main strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.req-similar-main span { font-size: 0.85rem; color: var(--ink-mute); }
+.req-similar-pay { flex: 0 0 auto; font-weight: 600; color: var(--ink-soft); }
+.req-similar-note { margin-top: 0.45rem !important; font-size: 0.85rem; color: var(--ink-mute); }
+/* «Me postulé» en ficha lleva .btn y quedaba en 40.8px (AntiGravity
+ * 390 en vivo 20 dic): mínimo táctil 44px también con .btn. */
+.btn.track-btn { min-height: 44px; }
+
 .antes-postular-note {
   margin-top: 0.45rem !important;
   font-size: 0.85rem;

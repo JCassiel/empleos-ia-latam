@@ -1561,8 +1561,10 @@
     var saved = [];
     try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch { saved = []; }
     if (!Array.isArray(saved)) saved = [];
+    var similar = box.querySelector("[data-req-similar]");
     function render() {
       var done = checks.filter(c => c.checked).length;
+      if (similar) similar.hidden = !(done === checks.length && done > 0);
       if (!progress) return;
       if (done === checks.length && done > 0) {
         progress.textContent = en
