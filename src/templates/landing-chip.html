@@ -1,0 +1,37 @@
+<!-- src/templates/landing-chip.html -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ breadcrumb_label }}</span>
+    </nav>
+    <h1 class="page-title">{{ heading }}</h1>
+    <p class="page-subtitle">{{ count_label }} · {{ criterion_label }} · con enlace de referido verificado. {{ freshness_label }}.</p>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/descubre/">Haz match deslizando</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-{{ slug }}">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title" id="titulo-{{ slug }}">{{ list_title }}</h2>
+      <p class="section-meta">{{ honesty_label }}</p>
+    </div>
+    {{{ roles_html }}}
+    <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form" aria-label="Alertas de vacantes por correo" style="margin-top:16px;max-width:520px">
+      <label for="newsletter-email-{{ slug }}">{{ email_label }}</label>
+      <div class="email-row">
+        <input type="email" id="newsletter-email-{{ slug }}" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <input type="hidden" value="1" name="embed">
+        <input type="hidden" value="es" name="tag">
+        <input type="hidden" value="es" name="metadata__idioma">
+        <input type="hidden" value="trabajaia-{{ slug }}-es" name="metadata__origen">
+        <button class="btn btn--primary" type="submit">Avísame</button>
+      </div>
+      <p class="form-note" role="status">Resumen semanal con roles verificados y enlace de referido. Sin spam; te das de baja cuando quieras.</p>
+    </form>
+    <p>Otras listas vivas: <a href="/en-espanol/">en español</a> · <a href="/desde-100-usd/">desde US$100/h</a> · <a href="/mejor-pagadas/">mejor pagadas</a> · <a href="/mexico/entrenamiento-ia-sin-experiencia/">sin experiencia</a>.</p>
+    <p>Si ninguno encaja, revisa <a href="/empleos/">todos los roles abiertos</a>, el <a href="/mejor-pagadas/">top mejor pagadas</a> o las <a href="/guias/">guías por profesión y plataforma</a>. Nunca pagues por postular.</p>
+  </div>
+</section>

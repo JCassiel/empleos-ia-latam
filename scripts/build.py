@@ -7200,6 +7200,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
     pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
+    landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
     guias_tpl = load_template(TEMPLATES_DIR / "guias.html")
@@ -8661,6 +8662,111 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     if len(sin_exp_roles) >= 3:
         sitemap_paths.append("/mexico/entrenamiento-ia-sin-experiencia/")
+
+    # 5c-quater. Landings indexables por chip (/en-espanol/ y
+    # /desde-100-usd/): el chip JS del feed no captura búsqueda; estas
+    # páginas sí, con el MISMO criterio honesto del chip y solo roles
+    # abiertos con referido verificado. En español = el título dice
+    # Spanish/español (nunca inferido). Desde US$100 = el MÍNIMO
+    # publicado es >=100 (un «hasta $150» no entra: no garantiza 100).
+    # Al sitemap solo con >=3 roles, como sin-experiencia.
+    def _pay_min_real(r):
+        pr = parse_pay_range(r.get("pay"))
+        return pr[0] if pr else None
+    chip_landings = [
+        {
+            "slug": "en-espanol",
+            "breadcrumb": "En español",
+            "heading": "Vacantes de entrenamiento de IA en español",
+            "criterion": "el título del rol pide Spanish/español",
+            "email_label": "Recibe vacantes en español nuevas por correo, gratis y sin spam",
+            "list_title": "Roles en español abiertos hoy",
+            "honesty": "Solo entran roles cuyo título indica Spanish/español; no inferimos el idioma del resumen. La plataforma puede pedir además inglés u otra prueba: revisa la ficha antes de postularte.",
+            "share_title": "Vacantes de entrenamiento de IA en español, remotas y con paga publicada",
+            "meta": "Roles remotos de entrenamiento de IA en español, elegibles desde México y LATAM, con paga publicada, fecha de revisión y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if re.search(r"\b(spanish|español)\b", r["title"], re.IGNORECASE)
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+        {
+            "slug": "desde-100-usd",
+            "breadcrumb": "Desde US$100/h",
+            "heading": "Vacantes de IA desde US$100 por hora",
+            "criterion": "paga mínima publicada de US$100/h o más",
+            "email_label": "Recibe vacantes desde US$100/h nuevas por correo, gratis y sin spam",
+            "list_title": "Roles desde US$100/h abiertos hoy",
+            "honesty": "Solo entran roles cuyo mínimo publicado es US$100/h o más; un rango «hasta» no cuenta. La paga publicada no garantiza horas ni aceptación: revisa requisitos y dificultad en la ficha.",
+            "share_title": "Vacantes de entrenamiento de IA desde US$100/h, remotas desde México y LATAM",
+            "meta": "Roles remotos de entrenamiento de IA con paga mínima publicada desde US$100/h, elegibles desde México y LATAM, con fecha de revisión y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if (_pay_min_real(r) or 0) >= 100
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+    ]
+    for landing in chip_landings:
+        lroles = sorted(
+            landing["roles"],
+            key=lambda r: (
+                -(parse_pay_top(r.get("pay")) or 0),
+                -(date.fromisoformat(r.get("last_verified") or r["first_seen"]).toordinal()),
+                r["title"],
+            ),
+        )
+        if lroles:
+            lroles_html = (
+                '<div class="ledger ledger--standalone">\n'
+                + "\n".join(
+                    render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+                    for r in lroles
+                )
+                + "\n</div>"
+            )
+        else:
+            lroles_html = (
+                '<div class="empty-state">'
+                "<p>Hoy no hay roles con este criterio y referido verificado. "
+                'Revisa <a href="/empleos/">todos los roles abiertos</a> '
+                "o deja tu correo arriba y te avisamos cuando aparezca uno.</p>"
+                "</div>"
+            )
+        lpath = f"/{landing['slug']}/"
+        lcontent = render_template(
+            landing_chip_tpl,
+            {
+                "slug": landing["slug"],
+                "breadcrumb_label": landing["breadcrumb"],
+                "heading": landing["heading"],
+                "criterion_label": landing["criterion"],
+                "email_label": landing["email_label"],
+                "list_title": landing["list_title"],
+                "honesty_label": landing["honesty"],
+                "count_label": (
+                    f"{len(lroles)} rol abierto" if len(lroles) == 1
+                    else f"{len(lroles)} roles abiertos"
+                ),
+                "freshness_label": (
+                    "Revisados por última vez el "
+                    + format_date_es(max(
+                        r.get("last_verified") or r["first_seen"] for r in lroles))
+                    + f" · {sum(1 for r in lroles if parse_pay_top(r.get('pay')))}"
+                    f" de {len(lroles)} con paga publicada"
+                    if lroles else "Sin roles que revisar hoy"
+                ),
+                "roles_html": lroles_html,
+                "share_url": whatsapp_share_url(landing["share_title"], lpath, site["domain"]),
+                "share_telegram_url": telegram_share_url(landing["share_title"], lpath, site["domain"]),
+                "share_linkedin_url": linkedin_share_url(landing["share_title"], lpath, site["domain"]),
+            },
+        )
+        pages[f"{landing['slug']}/index.html"] = render_page(
+            page_title=f"{landing['heading']} — {site['site_name']}",
+            meta_description=landing["meta"],
+            canonical_path=lpath,
+            content_html=lcontent,
+            active_nav="empleos",
+        )
+        if len(lroles) >= 3:
+            sitemap_paths.append(lpath)
 
     # 5d. Páginas por país LATAM (P1-5). El modelo de datos se amplió con
     # `eligible_countries` en platforms.json, pero solo México tiene

@@ -169,3 +169,22 @@ def test_home_chips_espanol_y_desde_100(tmp_path):
     assert "job.payMin >= 100" in home
     assert "params.get('idioma') === 'espanol'" in home
     assert '"esEspanol":true' in home
+
+
+def test_landings_chip_en_espanol_y_desde_100(tmp_path):
+    """Landings indexables de los chips: mismo criterio honesto, solo referido."""
+    out = tmp_path / "site"
+    B.build_site(out)
+    esp = (out / "en-espanol" / "index.html").read_text(encoding="utf-8")
+    assert "Vacantes de entrenamiento de IA en español" in esp
+    assert "el título del rol pide Spanish/español" in esp
+    assert "trabajaia-en-espanol-es" in esp
+    cien = (out / "desde-100-usd" / "index.html").read_text(encoding="utf-8")
+    assert "Vacantes de IA desde US$100 por hora" in cien
+    assert "paga mínima publicada de US$100/h o más" in cien
+    assert "un rango «hasta» no cuenta" in cien
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    # Con >=3 roles reales entran al sitemap (10 en español, 14 desde 100
+    # según el chip de la ronda anterior; el mínimo real puede variar).
+    assert "https://trabajaia.com/en-espanol/" in sitemap
+    assert "https://trabajaia.com/desde-100-usd/" in sitemap
