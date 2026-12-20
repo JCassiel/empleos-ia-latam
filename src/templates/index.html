@@ -862,7 +862,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- ÍNDICE DE TARIFAS -->
-    <section class="section reveal" id="indice-tarifas">
+    <section class="section reveal" id="indice-tarifas" hidden style="display:none">
       <div class="section-head">
         <div>
           <span class="eyebrow">Datos en vivo · n visible</span>
@@ -893,7 +893,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- CALCULADORA DE COBRO -->
-    <section class="section reveal" id="calculadora">
+    <section class="section reveal" id="calculadora" hidden style="display:none">
       <div class="section-head">
         <div>
           <span class="eyebrow">Tipo de cambio diario · Cálculo orientativo</span>
@@ -933,7 +933,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- EL SEMILLERO RLHF -->
-    <section class="section reveal" id="semillero">
+    <section class="section reveal" id="semillero" hidden style="display:none">
       <div class="section-head">
         <div>
           <span class="eyebrow">Práctica gratuita · 3 ejercicios</span>
@@ -946,7 +946,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- ESCUDO ANTI-ESTAFAS -->
-    <section class="section reveal" id="escudo">
+    <section class="section reveal" id="escudo" hidden style="display:none">
       <div class="section-head">
         <div>
           <span class="eyebrow">Seguridad comunitaria</span>
@@ -975,7 +975,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- SEMÁFORO DE PLATAFORMAS -->
-    <section class="section reveal" id="semaforo">
+    <section class="section reveal" id="semaforo" hidden style="display:none">
       <div class="section-head">
         <div>
           <span class="eyebrow"><span id="plat-active-num">{{ platforms_with_roles_count }}</span> con vacantes abiertas · {{ platforms_count }} en directorio</span>
@@ -988,7 +988,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- ACADEMIA Y HERRAMIENTAS DEL SITIO -->
-    <section class="section reveal" id="academia">
+    <section class="section reveal" id="academia" hidden style="display:none">
       <div class="section-head">
         <div>
           <span class="eyebrow">Preparación y análisis</span>
@@ -1023,6 +1023,12 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <!-- ALERTAS & FAQ -->
+    <nav aria-label="Herramientas" style="display:grid;gap:8px;margin:8px 0 24px">
+      <a href="/indice-ia/" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-weight:600">Índice de tarifas <span aria-hidden="true">→</span></a>
+      <a href="/calculadora/" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-weight:600">Calculadora de sueldo <span aria-hidden="true">→</span></a>
+      <a href="/plataformas/" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-weight:600">Plataformas y semáforo <span aria-hidden="true">→</span></a>
+      <a href="/guias/" style="display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);font-weight:600">Guías para aplicar <span aria-hidden="true">→</span></a>
+    </nav>
     <section class="section reveal" id="alertas">
       <div class="grid-2">
         <div class="panel">
