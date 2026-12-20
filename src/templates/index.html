@@ -330,6 +330,17 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 
 /* Diagnóstico: single collapsed banner row on homepage */
 .diag-banner{margin:4px 0 18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:10px 16px}
+.onboarding-card{padding:18px;background:linear-gradient(135deg,var(--surface),var(--subtle));box-shadow:var(--shadow)}
+.onboarding-kicker{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--copper)}
+.onboarding-title{font-size:20px;line-height:1.2;margin:2px 0 4px}
+.onboarding-sub{font-size:14px;color:var(--muted);margin:0}
+.onboarding-card .diag-summary-line>span:last-child{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:560px){.onboarding-card .diag-row{flex-direction:column;align-items:stretch}.onboarding-card #diag-toggle{min-height:48px}}
+.simple-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.simple-chip{min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);font-size:14px;font-weight:600;transition:transform .15s ease,background .15s ease}
+.simple-chip:hover{transform:translateY(-1px)}
+.simple-chip.active{background:var(--ink);color:var(--ink-fg);border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.simple-chip{transition:none}.simple-chip:hover{transform:none}}
 .diag-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
 .diag-summary-line{display:flex;align-items:center;gap:10px;min-width:0;flex:1;font-size:14px}
 .diag-summary-line>span:last-child{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -765,13 +776,19 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </div>
 
     <!-- COLLAPSED DIAGNÓSTICO ROW -->
-    <section class="diag-banner" aria-label="Diagnóstico de perfil">
+    <section class="diag-banner onboarding-card" aria-label="Tu perfil en 1 minuto">
       <div class="diag-row">
         <div class="diag-summary-line">
           <span class="match-dot" aria-hidden="true"></span>
-          <span><strong>Tu perfil:</strong> <span id="diag-summary" class="muted">MX · Sencilla · Sin experiencia</span></span>
+          <span><span class="onboarding-kicker">Sin cuenta · se guarda en tu navegador</span><br><strong class="onboarding-title">Tu perfil en 1 minuto</strong><br><span class="onboarding-sub">3 toques y el tablero se ordena para ti: <span id="diag-summary">MX · Sencilla · Sin experiencia</span></span></span>
         </div>
-        <button type="button" class="btn sm" id="diag-toggle" aria-expanded="false" aria-controls="diag-body">Diagnóstico (3 toques)</button>
+        <button type="button" class="btn sm primary" id="diag-toggle" aria-expanded="false" aria-controls="diag-body">Empezar · 3 toques</button>
+      </div>
+      <div class="simple-chips" aria-label="Filtros simples">
+        <button type="button" class="simple-chip active" aria-pressed="true" data-simple="anyPay">Cualquier paga</button>
+        <button type="button" class="simple-chip" aria-pressed="false" data-simple="withPay">Solo con paga publicada</button>
+        <button type="button" class="simple-chip active" aria-pressed="true" data-simple="anySchedule">Cualquier horario</button>
+        <button type="button" class="simple-chip" aria-pressed="false" data-simple="sinExp">Sin experiencia</button>
       </div>
       <div class="diag-body" id="diag-body">
         <div class="diag-grid">
@@ -1586,6 +1603,15 @@ function renderActiveFilters(){
     b.classList.toggle('active', on);
     b.setAttribute('aria-pressed', String(on));
   });
+  document.querySelectorAll('[data-simple]').forEach(b => {
+    const k = b.dataset.simple;
+    const on = k === 'anyPay' ? !state.quick.withPay
+      : k === 'withPay' ? !!state.quick.withPay
+      : k === 'sinExp' ? !!state.quick.sinExp
+      : true; /* anySchedule: todo el tablero es remoto, sin filtro de horario que aplicar */
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
 
   const wrap = document.getElementById('active-filters');
   if (!pills.length){ wrap.classList.remove('show'); wrap.innerHTML=''; return; }
@@ -2374,6 +2400,16 @@ document.addEventListener('click', e => {
   const qchip = e.target.closest('[data-qchip]');
   if (qchip){ state.quick[qchip.dataset.qchip] = !state.quick[qchip.dataset.qchip]; state.page = 1; renderFeed(true); return; }
 
+  const simple = e.target.closest('[data-simple]');
+  if (simple){
+    const k = simple.dataset.simple;
+    if (k === 'anyPay') state.quick.withPay = false;
+    else if (k === 'withPay') state.quick.withPay = true;
+    else if (k === 'sinExp') state.quick.sinExp = !state.quick.sinExp;
+    else if (k === 'anySchedule') showToast('Todo el tablero es remoto: ningún rol te exige horario fijo de oficina.');
+    state.page = 1; renderFeed(true); return;
+  }
+
   const pageBtn = e.target.closest('[data-page]');
   if (pageBtn && !pageBtn.disabled){
     state.page = +pageBtn.dataset.page;
@@ -2479,7 +2515,7 @@ document.getElementById('diag-toggle').onclick = () => {
   b.classList.toggle('open', next);
   const btn = document.getElementById('diag-toggle');
   btn.setAttribute('aria-expanded', next);
-  btn.textContent = next ? 'Ocultar' : 'Diagnóstico (3 toques)';
+  btn.textContent = next ? 'Ocultar' : 'Empezar · 3 toques';
 };
 
 document.getElementById('diag-apply-filter').onclick = () => {
@@ -2489,7 +2525,7 @@ document.getElementById('diag-apply-filter').onclick = () => {
   state.sort = 'fit'; document.getElementById('sort-select').value = 'fit';
   state.page = 1;
   document.getElementById('diag-body').classList.remove('open');
-  document.getElementById('diag-toggle').textContent = 'Diagnóstico (3 toques)';
+  document.getElementById('diag-toggle').textContent = 'Empezar · 3 toques';
   document.getElementById('diag-toggle').setAttribute('aria-expanded','false');
   renderFeed(true);
   showToast('Listado ajustado con tu Diagnóstico.');

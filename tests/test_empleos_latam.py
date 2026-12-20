@@ -60,3 +60,16 @@ def test_hubs_pseo_elegibilidad_y_filtro_mexico():
     assert 'keys.append("mexico")' in build
     tpl = (REPO / "src/templates/empleos-latam.html").read_text(encoding="utf-8")
     assert "{{{ hubs_html }}}" in tpl and "{{ h1_label }}" in tpl
+
+
+def test_onboarding_perfil_1_minuto_y_chips_simples():
+    home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
+    assert "Tu perfil en 1 minuto" in home
+    for chip in ("Cualquier paga", "Solo con paga publicada",
+                 "Cualquier horario", "Sin experiencia"):
+        assert chip in home
+    # Los chips filtran de verdad sobre el mismo estado que los qchips.
+    assert "data-simple=\"anyPay\"" in home
+    assert "state.quick.withPay = false" in home
+    assert "state.quick.sinExp = !state.quick.sinExp" in home
+    assert "prefers-reduced-motion" in home
