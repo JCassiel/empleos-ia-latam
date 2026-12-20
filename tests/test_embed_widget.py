@@ -62,3 +62,10 @@ def test_incrustar_template_codigo_copiable_y_honesto():
     assert "no garantiza horas" in tpl
     datos = (ROOT / "src/templates/datos-abiertos.html").read_text()
     assert "/incrustar/?utm_source=datos-abiertos" in datos
+
+
+def test_incrustar_compartir_tactil_44px():
+    tpl = (ROOT / "src/templates/incrustar.html").read_text()
+    assert "embed-share" in tpl and "min-height:44px" in tpl
+    assert "border-radius:var(--radius)" in tpl
+    assert "999px" not in tpl.split("embed-share")[1].split("</style>")[0]

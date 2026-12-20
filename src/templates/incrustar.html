@@ -7,6 +7,9 @@
 .embed-copy{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;font-weight:700;cursor:pointer}
 .embed-rows{list-style:none;margin:0;padding:0}
 .embed-rows li{border-top:1px solid var(--border);padding:10px 2px;font-size:15px}
+.embed-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.embed-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;color:inherit;font-weight:600}
+.embed-share a:focus-visible{outline:3px solid var(--accent,var(--ink));outline-offset:2px}
 </style>
 <section class="page-header">
   <div class="container">
@@ -36,7 +39,8 @@
       <li>Los enlaces llevan a fichas de TrabajaIA; algunos incluyen referido y podemos recibir una compensación si te registras, sin costo para ti.</li>
       <li>En Discord no se puede incrustar: comparte el enlace de esta página o el RSS de vacantes de <a href="/datos-abiertos/?utm_source=incrustar&utm_medium=recurso">datos abiertos</a>.</li>
     </ul>
-    <p class="section-meta">¿Prefieres datos? <a href="/datos-abiertos/?utm_source=incrustar&utm_medium=recurso">CSV, RSS y tarifas abiertas</a> · Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p class="section-meta">¿Prefieres datos?</p>
+    <p class="section-meta embed-share"><a href="/datos-abiertos/?utm_source=incrustar&utm_medium=recurso">CSV, RSS y tarifas abiertas</a> <span>Compartir:</span> <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
 <script>
