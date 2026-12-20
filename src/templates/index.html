@@ -2183,11 +2183,15 @@ function renderMesa(){
   const chips = ['Todas'].concat(MESA_STATES.filter(st => counts[st] > 0)).map(st =>
     '<button type="button" class="chip' + (mesaFilter === st ? ' active' : '') + '" style="min-height:44px" data-mesa-filter="' + st + '" aria-pressed="' + (mesaFilter === st) + '">' + st + ' · ' + (st === 'Todas' ? entries.length : counts[st]) + '</button>').join('');
   const closedCount = Object.keys(state.mesa).length - entries.length;
+  const shareIds = entries.filter(([id, rec]) => rec.status !== 'Descartada' && (JOBS.find(j => j.id === id) || {}).partner).map(([id]) => id).slice(0, 5);
   const summary = '<div style="display:flex;flex-direction:column;gap:8px">' +
     (pendingRef ? '<p style="font-size:13px"><strong>En tu mesa: te falta postular a ' + pendingRef + (pendingRef === 1 ? ' guardada' : ' guardadas') + ' con referido verificado.</strong> Según tu registro local; postular es gratis y la plataforma confirma tu elegibilidad.</p>' : '') +
     (closedCount ? '<p style="font-size:13px;color:var(--muted)">' + closedCount + (closedCount === 1 ? ' guardada ya no está vigente' : ' guardadas ya no están vigentes') + ' (no se cuentan arriba).</p>' : '') +
     '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px" role="group" aria-label="Filtrar Mi Mesa por estado">' + chips + '</div>' +
-    '<a href="/descubre/?utm_source=mi-mesa&utm_medium=seguir" style="font-size:13px;font-weight:700;color:var(--copper);min-height:44px;display:inline-flex;align-items:center">♥ Seguir en Haz match</a></div>';
+    '<a href="/descubre/?utm_source=mi-mesa&utm_medium=seguir" style="font-size:13px;font-weight:700;color:var(--copper);min-height:44px;display:inline-flex;align-items:center">♥ Seguir en Haz match</a>' +
+    (shareIds.length ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-share>Compartir selección (' + shareIds.length + (shareIds.length === 1 ? ' vacante' : ' vacantes') + ')</button>' +
+      '<p style="font-size:12px;color:var(--muted)">El enlace solo lleva estas vacantes con referido verificado (máx. 5): sin tus notas ni estados. Si alguna cierra, el enlace lo avisa.</p>' : '') +
+    '</div>';
   const shown = mesaFilter === 'Todas' ? entries : entries.filter(([, rec]) => rec.status === mesaFilter);
   const pipe = ['Guardada','Postulado','En evaluación','Oferta'];
   body.innerHTML = note + summary + (shown.length ? shown.map(([id, rec]) => {
@@ -2219,6 +2223,15 @@ function renderMesa(){
   body.querySelectorAll('[data-mesa-note]').forEach(t => t.oninput = () => { state.mesa[t.dataset.mesaNote].notes = t.value; persistMesa(); });
   body.querySelectorAll('[data-mesa-rm]').forEach(b => b.onclick = () => toggleSaveJob(b.dataset.mesaRm));
   body.querySelectorAll('[data-mesa-ics]').forEach(b => b.onclick = () => downloadPostularIcs(b.dataset.mesaIcs));
+  const shareBtn = body.querySelector('[data-mesa-share]');
+  if (shareBtn) shareBtn.onclick = () => {
+    const url = 'https://trabajaia.com/seleccion/?ids=' + shareIds.join(',') + '&utm_source=mi-mesa&utm_medium=compartir';
+    const text = 'Te comparto ' + shareIds.length + (shareIds.length === 1 ? ' vacante' : ' vacantes') + ' de entrenamiento de IA con referido verificado en TrabajaIA:';
+    if (navigator.share) { navigator.share({ title: 'Vacantes en TrabajaIA', text, url }).catch(() => {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text + ' ' + url).then(() => showToast('Enlace copiado · incluye solo estas vacantes (máx. 5).'), () => showToast(url));
+    } else showToast(url);
+  };
 }
 
 /* Recordatorio .ics local (loop 20 dic 2026): postular en escritorio

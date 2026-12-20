@@ -8479,6 +8479,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     con_vacantes_hoy_tpl = load_template(
         TEMPLATES_DIR / "con-vacantes-hoy.html")
     incrustar_tpl = load_template(TEMPLATES_DIR / "incrustar.html")
+    seleccion_tpl = load_template(TEMPLATES_DIR / "seleccion.html")
     landing_chip_tpl = load_template(TEMPLATES_DIR / "landing-chip.html")
     pais_tpl = load_template(TEMPLATES_DIR / "pais.html")
     paises_tpl = load_template(TEMPLATES_DIR / "paises.html")
@@ -10250,6 +10251,27 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/incrustar/")
+
+    # 5c-bis11. Selección compartida (/seleccion/?ids=...): enlace que
+    # Mi Mesa genera con hasta 5 vacantes guardadas con referido
+    # verificado; noindex y fuera del sitemap (contenido por enlace,
+    # no indexable). La plantilla lee /vacantes.json en el navegador:
+    # un id fuera del feed se avisa como cerrada (loop 20 dic 2026).
+    pages["seleccion/index.html"] = render_page(
+        page_title=f"Vacantes que te compartieron — {site['site_name']}",
+        meta_description=(
+            "Selección de vacantes de entrenamiento de IA compartida "
+            "desde Mi Mesa, solo con referido verificado y revisada "
+            "contra el tablero de hoy."
+        ),
+        canonical_path="/seleccion/",
+        content_html=render_template(seleccion_tpl, {}),
+        active_nav="empleos",
+        # no-referrer: los ids de la selección no viajan a terceros
+        # al salir de la página (revisión Gemini Helio Alto 20 dic).
+        extra_head_html=('<meta name="robots" content="noindex, follow">'
+                         '<meta name="referrer" content="no-referrer">'),
+    )
 
     # 5c-ter. Landing sin experiencia (/mexico/entrenamiento-ia-sin-experiencia/):
     # intención de búsqueda principiante, solo roles IA abiertos marcados
