@@ -112,3 +112,8 @@ def test_descubre_jsonld_itemlist_solo_fichas_internas():
     assert "/empleos/{c['id']}/" in seg and "numberOfItems" in seg
     assert "applyUrl" not in seg and "referral" not in seg
     assert "extra_head_html=descubre_jsonld(match_cards" in build
+
+
+def test_descubre_hover_aplicar_conserva_contraste():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    assert ".apply-btn:hover{text-decoration:none;filter:brightness(1.06);color:var(--copper-fg)}" in tpl
