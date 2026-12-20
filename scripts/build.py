@@ -5276,10 +5276,15 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
         calc_url = "/calculadora/"
         method_display = pay_method or ""
     rows = ""
+    first_fee_pct = None
     for option in options:
         result = compute_net(float(gross), option, payments_per_month)
         if result is None:
             continue
+        if first_fee_pct is None:
+            net100 = ((result["net_min"] + result["net_max"]) / 2
+                      if option == "wise" else result["net"])
+            first_fee_pct = max(0.0, min(50.0, 100.0 - net100))
         if option == "stripe":
             fees = f"{no_fee}. {stripe_note}"
             net_display = f"<strong>{format_currency(result['net'])} USD</strong>"
@@ -5338,12 +5343,63 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
             f'<p><strong>{html.escape(onboarding_label)}:</strong> '
             f"{html.escape(onboarding)}</p>"
         )
+
+    # Mini-calculadora neto MXN en la ficha (19 dic 23:42, Gemini Helio
+    # Alto + Astra 6.3): horas/semana (default conservador 10, nunca 40)
+    # y comisión total editables; servidor pinta el ejemplo y main.js
+    # recalcula. Solo con medio documentado (rows) y tasa MXN: sin medio
+    # no se inventa neto. Antes de impuestos, horas no garantizadas.
+    mini_html = ""
+    rate = mxn_rate()
+    if rows and rate and first_fee_pct is not None:
+        fee_default = round(first_fee_pct, 1)
+        net_mxn_default = int(round(
+            pay_top * 10 * 4.33 * (1 - fee_default / 100) * rate))
+        if lang == "en":
+            mini_title = "Estimate in MXN (before taxes)"
+            hours_label = "Hours per week"
+            fee_label = "Total collection fee % (editable)"
+            mini_note = (
+                f"Arithmetic on the published top pay "
+                f"({format_currency(pay_top)} USD/hr), 1 USD \u2248 {rate:g} MXN. "
+                "Hours can vary by project; not a salary.")
+            result_text = f"\u2248 {format_currency(net_mxn_default)} MXN/month estimated"
+        else:
+            mini_title = "Estimar en MXN (antes de impuestos)"
+            hours_label = "Horas por semana"
+            fee_label = "Comisión total de cobro % (editable)"
+            mini_note = (
+                f"Aritmética sobre el tope publicado "
+                f"({format_currency(pay_top)} USD/hora), 1 USD \u2248 {rate:g} MXN. "
+                "Las horas pueden variar por proyecto; no es un sueldo.")
+            result_text = f"\u2248 {format_currency(net_mxn_default)} MXN/mes estimado"
+        mini_html = (
+            '<div class="mini-neto" data-mini-neto '
+            f'data-pay-top="{pay_top:g}" data-mxn-rate="{rate:g}">'
+            f"<h3>{html.escape(mini_title)}</h3>"
+            '<div class="mini-neto-fields">'
+            '<div class="calc-field">'
+            f'<label for="mini-neto-horas">{html.escape(hours_label)}</label>'
+            '<input type="number" id="mini-neto-horas" data-mini-hours '
+            'min="1" max="60" step="1" inputmode="numeric" value="10">'
+            "</div>"
+            '<div class="calc-field">'
+            f'<label for="mini-neto-comision">{html.escape(fee_label)}</label>'
+            '<input type="number" id="mini-neto-comision" data-mini-fee '
+            f'min="0" max="50" step="0.1" inputmode="decimal" value="{fee_default:g}">'
+            "</div></div>"
+            '<p class="mini-neto-result" data-mini-result aria-live="polite">'
+            f"<strong>{html.escape(result_text)}</strong></p>"
+            f'<p class="calc-note">{html.escape(mini_note)}</p>'
+            "</div>"
+        )
     return (
         '<section class="detail-related" aria-labelledby="titulo-neto">'
         f'<h2 id="titulo-neto">{html.escape(title)}</h2>'
         f"<p>{intro}</p>"
         f"{body}"
         f"{onboarding_html}"
+        f"{mini_html}"
         f'<p class="semaforo-note">{html.escape(fiscal_note)}'
         f'<a href="{mexico_url}">{html.escape(fiscal_link_text)}</a>.</p>'
         f'<p><a href="{guide_url}">{html.escape(guide_link_text)}</a> · '

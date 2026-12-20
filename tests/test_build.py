@@ -3821,6 +3821,22 @@ def test_role_net_html_paypal_muestra_desglose_y_onboarding():
     assert "30–90 minutos por proyecto" in html_out
 
 
+
+def test_role_net_html_mini_calculadora_mxn_editable():
+    roles = {r["id"]: r for r in load("roles.json")}
+    plats = {p["id"]: p for p in load("platforms.json")}
+    role = roles["android-ai-evaluator-spanish-mexico-outlier"]
+    html_out = B.role_net_html(role, plats["outlier"])
+    assert "data-mini-neto" in html_out
+    assert "Estimar en MXN (antes de impuestos)" in html_out
+    assert "data-mini-hours" in html_out and 'value="10"' in html_out
+    assert "data-mini-fee" in html_out
+    assert "MXN/mes estimado" in html_out
+    assert "no es un sueldo" in html_out
+    sin_medio = B.role_net_html(_card_role(pay="$30/hora"), _card_platform())
+    assert "data-mini-neto" not in sin_medio
+
+
 def test_role_net_html_sin_medio_no_inventa_neto():
     role = _card_role(pay="$30/hora", hours_per_week=20)
     html_out = B.role_net_html(role, _card_platform())

@@ -1510,6 +1510,31 @@
     render();
   }
 
+  // Mini-calculadora neto MXN en ficha (19 dic): espejo del ejemplo de
+  // build.py role_net_html; recalcula con tope/tasa de la ficha.
+  function initMiniNeto() {
+    document.querySelectorAll("[data-mini-neto]").forEach(box => {
+      const payTop = Number(box.getAttribute("data-pay-top"));
+      const rate = Number(box.getAttribute("data-mxn-rate"));
+      const hours = box.querySelector("[data-mini-hours]");
+      const fee = box.querySelector("[data-mini-fee]");
+      const result = box.querySelector("[data-mini-result]");
+      if (!payTop || !rate || !hours || !fee || !result) return;
+      const en = document.documentElement.lang.startsWith("en");
+      function update() {
+        const h = Math.min(60, Math.max(1, Number(hours.value) || 10));
+        const f = Math.min(50, Math.max(0, Number(fee.value) || 0));
+        const mxn = Math.round(payTop * h * 4.33 * (1 - f / 100) * rate);
+        const fmt = "$" + new Intl.NumberFormat("en-US").format(mxn);
+        result.innerHTML = "<strong>\u2248 " + fmt
+          + (en ? " MXN/month estimated" : " MXN/mes estimado") + "</strong>";
+      }
+      hours.addEventListener("input", update);
+      fee.addEventListener("input", update);
+      update();
+    });
+  }
+
   initTheme();
   initMenu();
   initLocalCurrency();
@@ -1528,6 +1553,7 @@
   if (compatPanel) initCompat(compatPanel);
   initSimulador();
   initPoderAdquisitivo();
+  initMiniNeto();
   const newsletter = document.querySelector("#newsletter-form");
   if (newsletter) {
     newsletter.addEventListener("submit", event => {
