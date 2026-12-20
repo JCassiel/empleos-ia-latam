@@ -728,6 +728,16 @@ def format_date_es(iso_date: str) -> str:
     return f"{parsed.day} de {MESES_ES[parsed.month - 1]} de {parsed.year}"
 
 
+MESES_ES_CORTOS = ("ene", "feb", "mar", "abr", "may", "jun",
+                   "jul", "ago", "sep", "oct", "nov", "dic")
+
+
+def format_date_short_es(iso_date: str) -> str:
+    """'2026-12-19' -> '19 dic 2026' para etiquetas cortas (swipe)."""
+    parsed = date.fromisoformat(iso_date)
+    return f"{parsed.day} {MESES_ES_CORTOS[parsed.month - 1]} {parsed.year}"
+
+
 def format_date_en(iso_date: str) -> str:
     """Fecha en inglés, p. ej. "December 2, 2026" (Fase 1 /en/)."""
     parsed = date.fromisoformat(iso_date)
@@ -8130,6 +8140,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "type": r["type"], "location": r.get("location") or "Remoto",
             "summary": r["summary"],
             "legitimacy": (legit.get("veredicto") or {}).get("etiqueta", ""),
+            # Etiqueta honesta swipe (Gemini+Astra 20 dic): el mazo solo
+            # trae referido verificado; se dice enlace verificado con su
+            # fecha real, sin prometer «sin comisión» ni empresa verificada.
+            "referralLabel": (
+                "✓ Referido · enlace verif. "
+                + format_date_short_es(r.get("last_verified") or r["first_seen"])
+            ),
             "applyUrl": role_apply_url(r, platform_by_id.get(r["platform_id"])),
             "detailUrl": f"/empleos/{r['id']}/",
         })

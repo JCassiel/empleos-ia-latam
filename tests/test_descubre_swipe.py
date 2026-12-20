@@ -14,3 +14,12 @@ def test_descubre_template_y_hero():
     build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
     assert 'pages["descubre/index.html"]' in build
     assert "has_referral" in build.split("Haz match (/descubre/)")[1][:600]
+
+
+def test_etiqueta_referido_con_fecha_real():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    assert "referral-label" in tpl and "c.referralLabel" in tpl
+    assert "Sin comisión" not in tpl and "Empresa verificada" not in tpl
+    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
+    assert "Referido · enlace verif." in build
+    assert 'r.get("last_verified") or r["first_seen"]' in build
