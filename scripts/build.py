@@ -3843,6 +3843,56 @@ def role_in_country(role: dict, code: str, country_name: str,
     return code in (plat.get("eligible_countries") or [])
 
 
+def country_roles_html(role: dict, open_roles: list, platform_by_id: dict,
+                       lang: str = "es") -> str:
+    """Bloque de conversión bajo el CTA «Aplicar» (loop 20 dic 2026,
+    Astra 6.3 + Gemini Helio Alto): hasta 3 vacantes vivas elegibles
+    desde el mismo país que esta ficha y con referido verificado,
+    ordenadas por paga. Filas compactas pulsables, sin caja grande;
+    se oculta si no hay país confirmado o ninguna candidata. Nunca
+    vacantes sin referido: el enlace va a la ficha, que aplica con
+    referido."""
+    country = next(
+        ((code, name) for code, name, _slug in COUNTRIES
+         if role_in_country(role, code, name, platform_by_id)),
+        None,
+    )
+    if country is None:
+        return ""
+    code, name = country
+    cands = [
+        r for r in open_roles
+        if r["id"] != role["id"]
+        and role_in_country(r, code, name, platform_by_id)
+        and has_referral(r, platform_by_id.get(r["platform_id"]))
+    ]
+    cands.sort(key=lambda r: (parse_pay_top(r.get("pay")) or 0.0,
+                              r.get("first_seen", "")), reverse=True)
+    cands = cands[:3]
+    if not cands:
+        return ""
+    if lang == "en":
+        heading = f"More roles for you in {name}"
+        prefix = "/en/jobs/"
+    else:
+        heading = f"Más vacantes para ti en {name}"
+        prefix = "/empleos/"
+    rows = "".join(
+        '<li><a class="cta-more-row" '
+        f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=bloque-pais">'
+        f'<span class="cta-more-main"><strong>{html.escape(r["title"])}</strong>'
+        f'<span>{html.escape(r["platform"])}</span></span>'
+        f'<span class="cta-more-pay">{html.escape(str(r.get("pay") or ("pay not published" if lang == "en" else "paga no publicada")))}</span>'
+        '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
+        for r in cands
+    )
+    return (
+        '<section class="cta-more" aria-labelledby="titulo-mas-pais">'
+        f'<h2 id="titulo-mas-pais">{html.escape(heading)}</h2>'
+        f'<ul class="cta-more-list">{rows}</ul></section>'
+    )
+
+
 def platform_faq_items(platform: dict[str, Any], role_count: int, lang: str = "es") -> list[tuple[str, str]]:
     """Preguntas y respuestas de la sección de confianza de una plataforma.
 
@@ -5929,6 +5979,7 @@ def render_role_detail(
     test_prep_html: str = "",
     apply_steps_html_text: str = "",
     lang: str = "es",
+    country_roles_html_text: str = "",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -6130,6 +6181,7 @@ def render_role_detail(
                 if has_referral(role, platform)
                 else (NO_REFERRAL_NOTE_EN if lang == "en" else NO_REFERRAL_NOTE)
             ),
+            "country_roles_html": country_roles_html_text,
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
             "jsonld_html": jsonld_html,
@@ -7476,6 +7528,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         role_content = render_role_detail(
             empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
             test_prep_html, apply_steps_html(platform),
+            country_roles_html_text=country_roles_html(
+                role, open_roles, platform_by_id),
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -9739,6 +9793,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         role_content = render_role_detail(
             en_empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
             test_prep_html, apply_steps_html(platform, "en"), "en",
+            country_roles_html_text=country_roles_html(
+                role, en_roles, platform_by_id, "en"),
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
             page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",

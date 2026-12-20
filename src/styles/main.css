@@ -2620,3 +2620,20 @@ html.reduced-motion *::after {
   .sticky-apply-btn { flex: 0 0 auto; min-height: 44px; }
   body:has(.sticky-apply) { padding-bottom: 76px; }
 }
+
+/* Bloque bajo CTA «Más vacantes para ti en <país>» (loop 20 dic 2026):
+   filas compactas pulsables, sin caja ni sombra, claro/oscuro por vars. */
+.cta-more { margin-top: 2rem; text-align: left; }
+.cta-more h2 { font-size: 1.125rem; margin: 0 0 0.75rem; color: var(--ink); }
+.cta-more-list { list-style: none; margin: 0; padding: 0; }
+.cta-more-row {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 64px;
+  padding: 0.65rem 0.25rem; border-top: 1px solid var(--border);
+  color: var(--ink); text-decoration: none;
+}
+.cta-more-row:last-child { border-bottom: 1px solid var(--border); }
+.cta-more-main { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+.cta-more-main strong { font-size: 0.95rem; }
+.cta-more-main span { font-size: 0.82rem; color: var(--ink-soft); }
+.cta-more-pay { font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+.cta-more-chevron { color: var(--ink-soft); font-size: 1.2rem; }
