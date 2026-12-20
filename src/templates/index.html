@@ -529,6 +529,11 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
 .ov-head{padding:16px 24px;border-bottom:1px solid var(--border);background:var(--surface);display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex:none}
 .ov-body{padding:24px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:20px}
 .ov-foot{padding:16px 24px;border-top:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex:none}
+#ficha-foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:6px}
+.ficha-actions{display:flex;gap:6px;align-items:center}
+.ficha-actions .btn{flex:1;min-height:44px;padding:6px 4px;font-size:13px;justify-content:center}
+#ficha-apply-btn{min-height:48px;justify-content:center}
+.ficha-foot-note{font-size:11px;line-height:1.35;color:var(--muted);text-align:center}
 .close-btn{min-width:44px;min-height:44px;border-radius:var(--r-md);border:1px solid var(--border);font-size:20px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .ficha-h2{font-family:var(--serif);font-size:24px;line-height:1.18;letter-spacing:-.015em;margin-top:4px}
 .ficha-pay-big{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
@@ -2072,17 +2077,16 @@ function openFicha(jobId){
     '</div>';
 
   document.getElementById('ficha-foot').innerHTML =
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+    '<a class="btn primary" id="ficha-apply-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener noreferrer">Postularme en ' + esc(plat.name) + ' ↗</a>' +
+    '<div class="ficha-actions">' +
       '<button type="button" class="btn sm" data-save="' + esc(job.id) + '">' + (saved?'★ En Mi Mesa':'☆ Guardar') + '</button>' +
       '<button type="button" class="btn sm" data-cmp="' + esc(job.id) + '">' + (compared?'✓ Comparando':'⇄ Comparar') + '</button>' +
       '<button type="button" class="btn sm" data-share="' + esc(job.id) + '">↗ Compartir</button>' +
     '</div>' +
-    '<a class="btn primary" id="ficha-apply-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener noreferrer">Postularme en ' + esc(plat.name) + ' ↗</a>' +
-    '<p class="meta-txt" style="margin-top:10px">' + (job.partner ? '<strong>Enlace de socio:</strong> si te aceptan por este enlace, la plataforma puede pagarnos una comisión sin cambiar tu tarifa. ' : '') + 'Sin VPN ni proxy activos; ' + esc(job.payNote || 'pago por hora trabajada, horas no garantizadas.') + '</p>' +
-    '<p class="meta-txt" style="margin-top:10px">¿La vacante ya cerró, no hay tareas o te bloquearon por país? ' +
+    '<p class="ficha-foot-note">Sin VPN ni proxy' + (job.partner ? ' · enlace de socio, sin costo para ti' : '') + ' · ' +
     '<a href="mailto:contacto@trabajaia.com?subject=' + encodeURIComponent('Reporte de vacante: ' + job.title + ' (' + plat.name + ')') +
     '&body=' + encodeURIComponent('Hola, quiero reportar esta vacante de TrabajaIA:\n\n' + job.title + ' — ' + plat.name + '\nhttps://trabajaia.com/empleos/' + job.id + '/\n\nQué pasó (cerrada / sin tareas / país bloqueado / tarifa distinta): ') +
-    '">Reportar vacante cerrada o sin tareas</a> — la reverificamos y la retiramos si ya no está activa.</p>';
+    '">Reportar si ya cerró</a></p>';
 
   document.getElementById('ficha-apply-btn').addEventListener('click', () => {
     const prev = state.mesa[job.id] || {};
