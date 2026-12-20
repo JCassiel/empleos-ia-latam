@@ -32,3 +32,17 @@ def test_pagina_muestra_umbral_y_muestra(tmp_path):
     assert "percentil 90 del punto medio" in page
     assert "roles con paga y referido" in page
     assert "top 10% mejor pagado nuevo por correo" in page
+
+def test_rss_top10_solo_referido_sobre_umbral(tmp_path):
+    roles = [role(f"r{i}", f"${i * 10}–${i * 10}/hora") for i in range(1, 21)]
+    roles.append(role("sin-ref", "$999/hora", ref=None))
+    got = [r["id"] for r in B.top_decile_roles(roles, PLAT)]
+    assert got == ["r20", "r19"]  # punto medio > 180, empate fuera
+    out = tmp_path / "site"
+    B.build_site(out)
+    feed = (out / "top10.xml").read_text(encoding="utf-8")
+    assert "<rss" in feed and "Top 10% mejor pagado" in feed
+    assert "utm_source=rss" in feed and "utm_medium=top10" in feed
+    assert "top10.xml" not in (out / "sitemap.xml").read_text(encoding="utf-8")
+    page = (out / "mejor-pagadas" / "index.html").read_text(encoding="utf-8")
+    assert 'href="/top10.xml"' in page

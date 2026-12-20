@@ -2169,6 +2169,30 @@ def top_decile_threshold(open_roles: list, platform_by_id: dict):
     return tops[math.ceil(0.9 * len(tops)) - 1], len(tops)
 
 
+def top_decile_roles(open_roles: list, platform_by_id: dict) -> list:
+    """Roles del RSS /top10.xml (loop 20 dic 2026): solo abiertos con
+    referido verificado cuyo punto medio publicado supera el umbral
+    del percentil 90 (estricto: los empates exactos en el umbral
+    quedan fuera, o el «top 10%» sería 20% por empates). Sin
+    umbral (muestra <10) no se afirma top 10%
+    y el feed va vacío. Orden: punto medio descendente."""
+    threshold, _n = top_decile_threshold(open_roles, platform_by_id)
+    if threshold is None:
+        return []
+    scored = []
+    for r in open_roles:
+        if not has_referral(r, platform_by_id.get(r["platform_id"])):
+            continue
+        rng = parse_pay_range(r.get("pay"))
+        if not rng or rng[0] is None or rng[1] is None:
+            continue
+        mid = (rng[0] + rng[1]) / 2
+        if mid > threshold:
+            scored.append((mid, r))
+    scored.sort(key=lambda t: (-t[0], t[1]["title"]))
+    return [r for _mid, r in scored]
+
+
 def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
     """Pulso semanal IA LATAM (loop 20 dic 2026, Astra 6.3): resumen
     citable del tablero — solo roles abiertos CON referido verificado.
@@ -8441,8 +8465,36 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     decile_line = (
         f'<p class="section-meta"><strong>Top 10% desde '
         f'US${decile_threshold:.0f}/h</strong> · percentil 90 del punto medio '
-        f'publicado ({decile_n} roles con paga y referido).</p>'
+        f'publicado ({decile_n} roles con paga y referido) · '
+        f'<a href="/top10.xml">RSS top 10%</a></p>'
         if decile_threshold is not None else ""
+    )
+    # RSS por umbral /top10.xml: distribución sin servidor (lectores,
+    # bots y Telegram vía RSS) solo con referido verificado; cada
+    # ítem enlaza a la ficha con UTM, nunca directo a la plataforma.
+    top10_items = [
+        {
+            "title": f"{r['title']} — {r['platform']} · {r.get('pay', '')}",
+            "path": f"/empleos/{r['id']}/?utm_source=rss&utm_medium=top10",
+            "description": (
+                f"{r.get('summary', '')} Paga publicada: {r.get('pay', '')}. "
+                f"Verificado: {r.get('last_verified') or r['first_seen']}. "
+                "La ficha enlaza con referido verificado."
+            ),
+            "pub_date": r.get("last_verified") or r["first_seen"],
+        }
+        for r in top_decile_roles(open_roles, platform_by_id)
+    ]
+    top10_feed_xml = build_feed(
+        site["domain"], top10_items,
+        title="TrabajaIA — Top 10% mejor pagado (RSS)",
+        link_path="/mejor-pagadas/",
+        description=(
+            "Roles de entrenamiento de IA con referido verificado sobre "
+            f"el umbral del top 10%: percentil 90 del punto medio "
+            f"publicado de {decile_n} roles con paga y referido; "
+            "empates exactos en el umbral quedan fuera."
+        ),
     )
     share_title = (
         f"Top 10% mejor pagado en IA desde México: desde "
@@ -10489,6 +10541,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if WORKER_FILE.is_file():
             shutil.copy2(WORKER_FILE, tmp_dir / "_worker.js")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+        (tmp_dir / "top10.xml").write_text(top10_feed_xml, encoding="utf-8")
         # Artefactos del índice de pagas (JSON + 2 CSV + llms.txt). Se
         # escriben en el directorio temporal, no en out_dir: la publicación
         # atómica reemplazaría site/ y borraría lo escrito antes. El HTML
