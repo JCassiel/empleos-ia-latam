@@ -1159,7 +1159,7 @@ def test_build_v5_radar_completo(tmp_path):
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
-    assert "vacantes abiertas verificadas para México" in home
+    assert "roles abiertos elegibles desde México" in home
     assert "USD/hora" in home
     assert "application/ld+json" in home
 
@@ -1945,13 +1945,13 @@ def test_academia_indice_y_seis_modulos(tmp_path):
     assert "/academia/" in sitemap
     for slug in slugs:
         assert f"/academia/{slug}" in sitemap
-    # Enlazada desde la home, el menú y el pie.
+    # Enlazada desde la home y el menú (pie simple 19 dic: fuera del pie).
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/academia/"' in home
     assert "Ir a la Academia" in home
     home_header = home.split("<header", 1)[1].split("</header>", 1)[0]
-    assert 'href="/academia/"' in home_header
-    assert 'href="/academia/"' in home.split("<footer", 1)[1]
+    assert 'href="/academia/"' not in home_header  # nav simple 19 dic
+    assert 'href="/academia/"' not in home.split("<footer", 1)[1]
 
 
 def test_load_modules_rechaza_dificultad_tiempo_y_orden(tmp_path):
@@ -2447,7 +2447,7 @@ def test_mapa_compatibilidad_paginas(tmp_path):
     assert 'hreflang="es" href="https://trabajaia.com/compatibilidad/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/compatibilidad/"' in home
-    assert 'href="/en/compatibility/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert "https://trabajaia.com/en/compatibility/" in sitemap  # pie simple: fuera de home EN
     assert 'href="/compatibilidad/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
     assert 'href="/en/compatibility/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
     # Sin promesas de contratación ni probabilidades inventadas.
@@ -2535,7 +2535,7 @@ def test_simulador_paginas(tmp_path):
     assert 'hreflang="es" href="https://trabajaia.com/simulador/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/simulador/"' in home
-    assert 'href="/en/simulator/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert "https://trabajaia.com/en/simulator/" in sitemap
     academia = (out / "academia" / "index.html").read_text(encoding="utf-8")
     assert 'href="/simulador/"' in academia
     assert 'href="/simulador/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
@@ -2660,9 +2660,8 @@ def test_indice_saturacion_paginas(tmp_path):
     assert 'hreflang="es" href="https://trabajaia.com/saturacion/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/saturacion/"' in home
-    assert 'href="/en/saturation/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/saturacion/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
-    assert 'href="/en/saturation/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
+    assert "https://trabajaia.com/en/saturation/" in sitemap
+    # Pie simple 19 dic: el cruce desde calculadora ya no va en el pie.
 
 
 # --- Zona horaria del build (America/Mexico_City) ---
@@ -2948,7 +2947,7 @@ def test_poder_adquisitivo_paginas(tmp_path):
     assert 'hreflang="es" href="https://trabajaia.com/poder-adquisitivo/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/poder-adquisitivo/"' in home
-    assert 'href="/en/purchasing-power/"' in (out / "en" / "index.html").read_text(encoding="utf-8")
+    assert "https://trabajaia.com/en/purchasing-power/" in sitemap
     assert 'href="/poder-adquisitivo/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
     assert 'href="/en/purchasing-power/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
 
@@ -3111,9 +3110,10 @@ def test_header_movil_compacto(tmp_path):
     assert 'href="{{ nav_calculadora_href }}"' in header
     assert 'href="{{ nav_novedades_href }}"' in header
     primary = header.split('id="menu-panel"', 1)[0]
-    for key in ("plataformas", "es_legitima", "indice_ia"):
-        assert f"nav_{key}_href" in primary
-    assert primary.count('class="nav-desktop-only') == 3
+    assert "nav_plataformas_href" in primary  # nav escritorio 2 enlaces (19 dic)
+    for key in ("es_legitima", "indice_ia"):
+        assert f"nav_{key}_href" not in primary
+    assert primary.count('class="nav-desktop-only') == 1
     # El panel contiene Plataformas, ¿Es legítima? e Índice solo para
     # móvil (nav-mobile-only, ocultos en ≥768 px), además de Guías,
     # Academia, Calculadora, Compatibilidad, Simulador, Saturación,
@@ -3121,9 +3121,10 @@ def test_header_movil_compacto(tmp_path):
     # permanece fuera del panel.
     panel = header.split('id="menu-panel"', 1)[1]
     assert 'nav_empleos_href' not in panel
-    for key in ("plataformas", "es_legitima", "indice_ia"):
+    assert "nav_plataformas_href" in panel
+    assert 'class="nav-mobile-only {{ nav_plataformas_class }}"' in panel
+    for key in ("es_legitima", "indice_ia"):
         assert f"nav_{key}_href" in panel
-        assert f'class="nav-mobile-only {{{{ nav_{key}_class }}}}"' in panel
     # Panel simplificado por intención (19 dic 2026, Cassiel): solo
     # Guías, Calculadora y Alertas; Academia/herramientas/glosario
     # viven en Guías, Calculadora y el pie, no en la hamburguesa.
@@ -3192,7 +3193,7 @@ def test_header_movil_compacto(tmp_path):
     assert 'href="/en/"' in home_header
     assert home_header.count("lang-capsule--header") == 1
     assert home_header.count("lang-capsule--menu") == 1
-    assert ">English<" not in home_header
+    assert ">English</a>" in home_header  # selector ES·USD único (19 dic)
     assert ">Inicio<" not in home_header
     en_jobs = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
     en_header = en_jobs.split("<header", 1)[1].split("</header>", 1)[0]

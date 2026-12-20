@@ -173,15 +173,13 @@ def test_build_genera_glosario_y_sitemap(tmp_path):
     assert 'id="glossary-search"' in html_out
     assert 'id="glossary-empty"' in html_out
     assert "glossary-counter" in html_out
-    assert 'href="/glosario/"' in html_out  # enlace en el header
-    assert 'aria-current="page"' in html_out
+    # Menú y pie simples 19 dic: glosario vive en sitemap/Guías, no en nav ni pie.
 
     sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/glosario/</loc>" in sitemap
 
-    # El header de la home también enlaza al glosario.
     home = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert 'href="/glosario/"' in home
+    assert 'href="/glosario/"' not in home.split("<footer", 1)[1]
 
 
 def test_build_check_only_con_glosario(tmp_path):

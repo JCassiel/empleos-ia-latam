@@ -6988,32 +6988,23 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         else ""
     )
 
+    # Pie simple (Cassiel 19 dic 21:07): máx. 8 enlaces visibles
+    # (7 de navegación + contacto); el resto vive en sitemap/menú.
     footer_nav_es = "\n".join(
         f'        <a href="{href}">{label}</a>'
         for href, label in [
-            ("/", "Inicio"), ("/empleos/", "Empleos"), ("/plataformas/", "Plataformas"),
-            ("/areas/", "Áreas"), ("/paises/", "Países"), ("/guias/", "Guías"),
-            ("/academia/", "Academia"), ("/compatibilidad/", "Compatibilidad"),
-            ("/simulador/", "Simulador"), ("/saturacion/", "Saturación"),
-            ("/poder-adquisitivo/", "Poder adquisitivo"),
-            ("/glosario/", "Glosario"), ("/novedades/", "Novedades"),
-            ("/es-legitima/", "¿Es legítima?"), ("/estafas/", "Anti-estafas"),
-            ("/indice-ia/", "Índice de Pagas"), ("/publicar-vacante/", "Publicar vacante"),
-            ("/llms.txt", "llms.txt"),
-            ("/como-verificamos/", "Cómo verificamos"), ("/feed.xml", "RSS"),
+            ("/descubre/", "Haz match"), ("/empleos/", "Vacantes IA"),
+            ("/plataformas/", "Plataformas"), ("/guias/", "Guías"),
+            ("/empleos-latam/", "Empleos LATAM"), ("/novedades/", "Novedades"),
+            ("/como-verificamos/", "Cómo verificamos"),
         ]
     )
     footer_nav_en = "\n".join(
         f'        <a href="{href}">{label}</a>'
         for href, label in [
-            ("/en/", "Home"), ("/en/jobs/", "Jobs"), ("/en/platforms/", "Platforms"),
-            ("/en/guides/", "Guides"), ("/academia/", "Academy"), ("/en/calculator/", "Calculator"),
-            ("/en/compatibility/", "Compatibility"), ("/en/simulator/", "Simulator"),
-            ("/en/saturation/", "Saturation"), ("/en/purchasing-power/", "Purchasing power"),
-            ("/en/glossary/", "Glossary"), ("/es-legitima/", "Is it legit?"),
-            ("/indice-ia/", "Pay Index"), ("/llms.txt", "llms.txt"),
-            ("/como-verificamos/", "How we verify"),
-            ("/feed.xml", "RSS"),
+            ("/en/jobs/", "AI jobs"), ("/en/platforms/", "Platforms"),
+            ("/en/guides/", "Guides"), ("/empleos-latam/", "LATAM jobs"),
+            ("/novedades/", "Newsletter"), ("/como-verificamos/", "How we verify"),
         ]
     )
     footer_disclaimer_es = (
