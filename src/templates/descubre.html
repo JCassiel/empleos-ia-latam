@@ -52,7 +52,8 @@
 .mesa-cta{display:block;text-align:center;background:var(--grad-copper);color:var(--copper-fg);font-weight:800;font-size:17px;padding:15px;border-radius:16px;text-decoration:none;margin:14px 0 10px}
 .mesa-cta:hover{text-decoration:none;filter:brightness(1.06)}
 .match-note{text-align:center;color:var(--muted);font-size:13px;margin-top:16px;line-height:1.5}
-.share-slot{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.share-slot{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.match-note a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:-12px -4px}
 .share-slot .saved{color:var(--pay-conf-fg);font-size:13px;font-weight:600;opacity:0;transition:opacity .16s ease}
 .share-slot.on .saved{opacity:1}
 .share-match{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--pay-conf-fg);font-size:13px;font-weight:700;text-decoration:none;visibility:hidden}
@@ -69,15 +70,16 @@
 .match-top .eyebrow{font-size:11px;letter-spacing:.04em}
 .match-progress{margin:8px 0 2px}
 .match-count{margin-bottom:8px}
-.deck{height:min(470px,56vh);min-height:400px}
-.swipe-card{padding:20px;gap:9px}
-.swipe-card h2{font-size:25px}
-.swipe-card .pay{font-size:34px}
-.swipe-card .summary{font-size:14.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.deck{height:min(456px,54dvh);min-height:400px}
+.swipe-card{padding:14px 18px;gap:6px}
+.swipe-card h2{font-size:23px;line-height:1.2;flex:0 0 auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.swipe-card .pay{font-size:32px;flex:0 0 auto}
+.swipe-card .summary{font-size:14.5px;line-height:1.35;flex:0 0 auto;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{flex:0 0 auto}
 .chips span{padding:5px 10px;font-size:12.5px}
-.apply-btn{padding:13px}
-.match-actions{margin-top:12px}
-.match-btn{width:60px;height:60px}
+.apply-btn{padding:10px 16px;min-height:44px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.match-actions{margin-top:8px}
+.match-btn{width:52px;height:52px}
 .match-btn.undo{width:48px;height:48px}
 }
 @media (prefers-reduced-motion:reduce){.swipe-card,.match-btn,.match-progress i,.share-slot .saved{transition:none!important}.match-anim{animation:none}}

@@ -65,7 +65,15 @@ def test_descubre_tactiles_44_y_svg_sin_tofu():
     for glyph in (">✕</button>", ">↩</button>", ">♥</button>"):
         assert glyph not in tpl
     assert tpl.count('aria-hidden="true"><path') >= 2
-    assert "@media (max-width:480px)" in tpl and "height:min(470px,56vh)" in tpl
+    assert "@media (max-width:480px)" in tpl and "height:min(456px,54dvh)" in tpl
+    # resumen no aplastado por flex y compartir dentro del fold 390x844
+    for needle in (".swipe-card .summary{font-size:14.5px;line-height:1.35;flex:0 0 auto;min-height:2.7em",
+                   "-webkit-line-clamp:3", ".match-btn{width:52px;height:52px}",
+                   ".share-slot{min-height:44px", "margin-top:4px}",
+                   ".match-note a{display:inline-flex;align-items:center;min-height:44px"):
+        assert needle in tpl, needle
+    css = (REPO / "src/styles/main.css").read_text(encoding="utf-8")
+    assert "min-height: 44px;\n  margin-block: -8px;" in css
 
 def test_contraste_aplicar_aa_y_borde_deshacer():
     # Degradado claro: texto blanco AA (>=4.5:1) en cada parada;

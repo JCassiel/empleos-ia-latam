@@ -263,6 +263,8 @@ html[data-theme="dark"] .trust-banner {
   letter-spacing: -0.015em;
   flex-shrink: 0;
   white-space: nowrap;
+  min-height: 44px;
+  margin-block: -8px;
 }
 
 .brand:hover,
