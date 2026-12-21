@@ -2496,6 +2496,81 @@ def cambios_recent_html(roles: list, limit: int = 10) -> str:
             f'<span class="cambios-reciente-m">{meta}</span></a></li>')
     return f'<ul class="cambios-recientes">{items}</ul>'
 
+def contratando_data(open_roles: list, platform_by_id: dict) -> dict:
+    """¿Qué plataformas están contratando realmente? (/contratando/,
+    loop 21 dic 2026, idea Astra 6.3): actividad por plataforma solo
+    con roles abiertos CON referido verificado y fechas reales del
+    tablero (first_seen/last_verified). Nunca cierres inventados ni
+    garantía de contratación: «actividad reciente» es lo que vimos."""
+    roles = [r for r in open_roles
+             if has_referral(r, platform_by_id.get(r["platform_id"]))]
+    dates = [r["first_seen"] for r in roles if is_valid_date(r.get("first_seen"))]
+    latest = max(dates) if dates else None
+    cutoff = ((date.fromisoformat(latest) - timedelta(days=6)).isoformat()
+              if latest else None)
+    by_pid: dict[str, list] = {}
+    for r in roles:
+        by_pid.setdefault(r["platform_id"], []).append(r)
+    rows = []
+    for pid, proles in by_pid.items():
+        firsts = [r["first_seen"] for r in proles
+                  if is_valid_date(r.get("first_seen"))]
+        verified = [r["last_verified"] for r in proles
+                    if is_valid_date(r.get("last_verified"))]
+        newest = max(
+            (r for r in proles if is_valid_date(r.get("first_seen"))),
+            key=lambda r: (r["first_seen"], r["id"]), default=None)
+        rows.append({
+            "id": pid,
+            "name": platform_by_id.get(pid, {}).get("name", pid),
+            "total": len(proles),
+            "new_7d": (sum(1 for d in firsts if cutoff and d >= cutoff)),
+            "latest_first": max(firsts) if firsts else None,
+            "latest_verified": max(verified) if verified else None,
+            "newest": newest,
+        })
+    rows.sort(key=lambda r: (-r["new_7d"], -r["total"], r["name"]))
+    return {"roles": roles, "total": len(roles), "rows": rows,
+            "active_platforms": sum(1 for r in rows if r["new_7d"]),
+            "latest": latest}
+
+
+def contratando_rows_html(rows: list) -> str:
+    if not rows:
+        return "<p>Sin plataformas con vacantes activas todavía.</p>"
+    items = ""
+    for row in rows:
+        estado = (f'+{row["new_7d"]} vistas por primera vez en 7 días'
+                  if row["new_7d"] else
+                  "Sin aperturas nuevas en 7 días en nuestro tablero")
+        meta = " · ".join(x for x in [
+            f'{row["total"]} activas con referido',
+            estado,
+            ("última apertura vista el "
+             + format_date_short_es(row["latest_first"]))
+            if row["latest_first"] else "",
+            ("reverificada el "
+             + format_date_short_es(row["latest_verified"]))
+            if row["latest_verified"] else "",
+        ] if x)
+        newest_html = ""
+        if row["newest"]:
+            n = row["newest"]
+            newest_html = (
+                f'<a class="contratando-newest" href="/empleos/'
+                f'{html.escape(n["id"])}/?utm_source=contratando'
+                f'&utm_medium=recien-vista">Más reciente: '
+                f'{html.escape(n.get("title") or n["id"])}</a>')
+        items += (
+            f'<li><a class="contratando-main" href="/plataformas/'
+            f'{html.escape(row["id"], quote=True)}/'
+            f'?utm_source=contratando&utm_medium=plataforma">'
+            f'<span class="contratando-name">{html.escape(row["name"])}</span>'
+            f'<span class="contratando-meta">{html.escape(meta)}</span></a>'
+            f'{newest_html}</li>')
+    return f'<ul class="contratando-rows">{items}</ul>'
+
+
 def movimientos_json(cambios: dict, domain: str, updated: str | None) -> str:
     """JSON público /data/movimientos.json (loop 20 dic 2026, idea Gemini
     Helio Alto): aperturas por día y roles vistos por primera vez más
@@ -8817,6 +8892,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
     pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
     cambios_tpl = load_template(TEMPLATES_DIR / "cambios.html")
+    contratando_tpl = load_template(TEMPLATES_DIR / "contratando.html")
     busca_cv_tpl = load_template(TEMPLATES_DIR / "busca-cv.html")
     datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
@@ -10351,6 +10427,43 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sitemap_paths.append("/cambios/")
     pages["data/movimientos.json"] = movimientos_json(
         cambios, site["domain"], last_updated)
+
+    # 5c-bis2c. ¿Contratando realmente? (/contratando/, loop 21 dic
+    # 2026, idea Astra 6.3): actividad por plataforma desde fechas
+    # reales, solo referido verificado; convierte intención «¿X está
+    # contratando?» en clic a plataforma/ficha interna con UTM.
+    contratando = contratando_data(open_roles, platform_by_id)
+    contratando_content = render_template(
+        contratando_tpl,
+        {
+            "total_count": str(contratando["total"]),
+            "platform_count": str(len(contratando["rows"])),
+            "active_count": str(contratando["active_platforms"]),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "rows_html": contratando_rows_html(contratando["rows"]),
+            "share_url": whatsapp_share_url(
+                "¿Qué plataformas de IA están contratando desde México?",
+                "/contratando/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "¿Qué plataformas de IA están contratando desde México?",
+                "/contratando/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "¿Qué plataformas de IA están contratando desde México?",
+                "/contratando/", site["domain"]),
+        },
+    )
+    pages["contratando/index.html"] = render_page(
+        page_title=f"¿Qué plataformas de IA están contratando desde México? — {site['site_name']}",
+        meta_description=(
+            f"{contratando['active_platforms']} plataformas con aperturas "
+            f"vistas en 7 días y {contratando['total']} vacantes activas "
+            "con referido verificado, elegibles desde México/LATAM."
+        )[:160],
+        canonical_path="/contratando/",
+        content_html=contratando_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/contratando/")
 
 
     # 5c-bis3. Buscador por CV 100% local (/busca-con-tu-cv/): hueco de

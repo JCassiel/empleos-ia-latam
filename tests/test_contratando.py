@@ -1,0 +1,44 @@
+"""¿Contratando realmente? /contratando/ (loop 21 dic 2026): actividad
+por plataforma solo con referido verificado y fechas reales; enlaces
+internos con UTM, nunca referido directo ni cierres inventados."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import build as B  # noqa: E402
+
+BY_ID = {
+    "mercor": {"id": "mercor", "name": "Mercor",
+               "referral_url": "https://mercor.example/?via=ref"},
+    "terac": {"id": "terac", "name": "Terac", "referral_url": None},
+}
+ROLES = [
+    {"id": "m1", "platform_id": "mercor", "title": "Rol m1",
+     "first_seen": "2026-12-20", "last_verified": "2026-12-20",
+     "referral_url": None},
+    {"id": "m2", "platform_id": "mercor", "title": "Rol m2",
+     "first_seen": "2026-12-01", "last_verified": "2026-12-19",
+     "referral_url": None},
+    {"id": "t1", "platform_id": "terac", "title": "Rol t1",
+     "first_seen": "2026-12-20", "last_verified": "2026-12-20",
+     "referral_url": None},
+]
+
+
+def test_solo_referido_y_actividad_real():
+    data = B.contratando_data(ROLES, BY_ID)
+    assert data["total"] == 2  # t1 sin referido queda fuera
+    assert data["active_platforms"] == 1
+    row = data["rows"][0]
+    assert row["id"] == "mercor" and row["total"] == 2
+    assert row["new_7d"] == 1
+    assert row["latest_first"] == "2026-12-20"
+    assert row["newest"]["id"] == "m1"
+
+
+def test_filas_enlazan_interno_con_utm_sin_cierres():
+    html = B.contratando_rows_html(B.contratando_data(ROLES, BY_ID)["rows"])
+    assert 'href="/plataformas/mercor/?utm_source=contratando' in html
+    assert 'href="/empleos/m1/?utm_source=contratando' in html
+    assert "mercor.example" not in html
+    assert "cerr" not in html.lower()

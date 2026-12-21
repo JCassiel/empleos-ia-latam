@@ -1,0 +1,46 @@
+<!-- src/templates/contratando.html — ¿Contratando realmente? (loop
+     21 dic 2026): actividad por plataforma con fechas reales del
+     tablero, solo referido verificado; nunca cierres inventados ni
+     garantía de contratación. -->
+<style>
+.contratando-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.contratando-stat b{display:block;font-size:26px;line-height:1.1}
+.contratando-stat span{font-size:13px;opacity:.75}
+.contratando-rows{list-style:none;margin:0 0 24px;padding:0}
+.contratando-rows li{border-top:1px solid var(--border,#ddd);padding:6px 0}
+.contratando-main{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 2px;text-decoration:none;color:inherit}
+.contratando-name{font-weight:700}
+.contratando-meta{font-size:13px;opacity:.75}
+.contratando-newest{display:flex;align-items:center;min-height:44px;padding:2px;font-size:14px}
+.contratando-share a,.contratando-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.contratando-page summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.contratando-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+</style>
+<section class="page-header contratando-page">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">¿Están contratando?</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ reference_label }} · Fuente: tablero de TrabajaIA</p>
+    <h1 class="page-title">¿Qué plataformas de IA están contratando desde México?</h1>
+    <p class="page-subtitle">Actividad real de nuestro tablero, no promesas: vacantes abiertas con enlace de referido verificado, aperturas vistas por primera vez en 7 días y última reverificación por plataforma. Que una plataforma no tenga aperturas nuevas aquí no prueba que dejó de contratar en todo el mundo.</p>
+    <div class="contratando-stats">
+      <div class="contratando-stat"><b>{{ active_count }}</b><span>plataformas con aperturas vistas en 7 días</span></div>
+      <div class="contratando-stat"><b>{{ total_count }}</b><span>vacantes activas con referido en {{ platform_count }} plataformas</span></div>
+    </div>
+    <p><a class="btn btn--primary contratando-cta" href="/descubre/?utm_source=contratando&utm_medium=cta">Haz match con las vacantes activas</a></p>
+    <p class="section-meta contratando-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<section class="section contratando-page" aria-labelledby="titulo-contratando">
+  <div class="container">
+    <h2 class="section-title" id="titulo-contratando">Actividad por plataforma</h2>
+    {{{ rows_html }}}
+    <p class="contratando-links"><a href="/cambios/?utm_source=contratando&utm_medium=cambios">Cambios día a día</a> · <a href="/mejor-pagadas/?utm_source=contratando&utm_medium=mejor-pagadas">Mejor pagadas</a> · <a href="/novedades/?utm_source=contratando&utm_medium=novedades">Novedades</a></p>
+    <details>
+      <summary>Cómo leemos esta actividad</summary>
+      <p>«Vista por primera vez» es el día en que el rol entró a nuestro tablero, no necesariamente el día en que la plataforma lo publicó. Solo contamos roles abiertos elegibles desde México/LATAM con enlace de referido verificado. La paga publicada no garantiza horas ni ingresos, y aplicar no garantiza contratación. Nunca pagues por aplicar: si alguien te pide dinero por WhatsApp o transferencia para «entrar», es estafa.</p>
+    </details>
+  </div>
+</section>
