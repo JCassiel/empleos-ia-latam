@@ -3044,3 +3044,17 @@ input[type="number"], textarea, select,
 .post-content a { font-weight: 600; }
 .post-content figure { margin: 1.6em 0; }
 .post-content figcaption { font-size: 0.85rem; color: var(--ink-mute); margin-top: 0.5em; line-height: 1.5; }
+
+/* --- Formato Xataka mejorado (21 dic 2026) --- */
+.post { max-width: 720px; }
+.post-title { font-size: clamp(2rem, 6vw, 2.75rem); }
+.post-deck { font-size: clamp(1.25rem, 3.5vw, 1.6rem); line-height: 1.4; color: var(--ink-mute); margin: .6em 0 1.1em; text-wrap: pretty; }
+.post-content { font-family: Charter, "Bitstream Charter", Georgia, "Times New Roman", serif; font-size: 1.1875rem; line-height: 1.68; }
+.post-content p { margin-bottom: 1.35em; }
+.post-content > p:first-of-type { font-size: 1.25rem; line-height: 1.62; }
+.post-content h2 { font-size: clamp(1.55rem, 4.5vw, 1.95rem); margin-top: 2.4em; font-family: var(--font-sans); }
+.post-content h3 { font-size: 1.3rem; font-family: var(--font-sans); }
+.post-content em { font-style: italic; }
+.post-content figure, .post-content img { margin-block: 2em; }
+.key-points { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent, var(--ink)); border-radius: var(--radius); padding: 1.1em 1.25em; margin: 1.6em 0; font-family: var(--font-sans); font-size: 1.02rem; line-height: 1.6; }
+@media (max-width: 640px) { .post-content { font-size: 1.125rem; line-height: 1.68; } }
