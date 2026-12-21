@@ -2985,3 +2985,12 @@ html.reduced-motion *::after {
    0.8px en /mejor-pagadas/). Solo aire entre bloques, sin cajas. */
 .section--compact .ledger-top { margin-bottom: 0.65rem; }
 .section--compact .ledger-action { margin-top: 0.5rem; }
+
+/* Aplicar dentro del fold en /mejor-pagadas/ (loop 21 dic ronda
+   02:42; AntiGravity 390×844: Aplicar y=853, fuera del fold).
+   Solo aire de cabecera/sección y área táctil expandida de
+   compartir: cero cajas nuevas, claro/oscuro por variables. */
+.page-header--compact { padding-bottom: 0.55rem; }
+.page-header--compact .share-line { margin-top: 0; }
+.page-header--compact .share-line a { margin-block: -6px; }
+.section--compact { padding-top: 0.6rem; }
