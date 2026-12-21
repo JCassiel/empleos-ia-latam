@@ -1,0 +1,93 @@
+<!-- src/templates/errores-anotacion-ia.html — Biblioteca de errores
+     frecuentes al anotar/evaluar respuestas de IA (loop 20 dic 2026).
+     Ejemplos originales de TrabajaIA: no reproduce evaluaciones privadas
+     de ninguna plataforma ni promete contratación. -->
+<style>
+.ea-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.ea-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.ea-index{display:grid;gap:8px;margin:12px 0 20px}
+.ea-index a{display:flex;align-items:center;min-height:52px;padding:10px 14px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.ea-card{border:1px solid var(--border,#ddd);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.ea-card h2{font-size:19px;line-height:1.35;margin:0 0 8px}
+.ea-card p{font-size:15px;line-height:1.55;margin:0 0 10px}
+.ea-ex{border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:15px;line-height:1.5}
+.ea-bad{background:var(--subtle,#f3f3f3);border-left:4px solid #b3261e}
+.ea-good{background:var(--subtle,#f3f3f3);border-left:4px solid #1a7f37}
+.ea-ex b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.ea-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ea-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.ea-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.ea-index a:focus-visible,.ea-links a:focus-visible,.ea-share a:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+</style>
+<section class="page-header">
+  <div class="container ea-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Errores de anotación IA</span>
+    </nav>
+    <h1 class="page-title">5 errores frecuentes al anotar respuestas de IA</h1>
+    <p class="ea-note">Si vas a postular a trabajo de entrenamiento o evaluación de IA, estos son los fallos que más bajan la calidad de una anotación. Ejemplos originales de TrabajaIA para repasar antes de postular: no son preguntas de ninguna plataforma y leerlos no garantiza selección, horas ni pagos.</p>
+    <nav class="ea-index" aria-label="Los 5 errores">
+      <a href="#ignorar-la-rubrica">1. Etiquetar por gusto, no por la rúbrica</a>
+      <a href="#aceptar-datos-inventados">2. Aceptar datos precisos sin fuente</a>
+      <a href="#incumplir-instrucciones">3. Pasar por alto una instrucción incumplida</a>
+      <a href="#premiar-lo-largo">4. Premiar la respuesta más larga</a>
+      <a href="#inventar-el-dato-faltante">5. Inventar el dato que falta</a>
+    </nav>
+
+    <article class="ea-card" id="ignorar-la-rubrica">
+      <h2>1. Etiquetar por gusto, no por la rúbrica</h2>
+      <p>La rúbrica es el criterio de la tarea: si define «útil» de una forma, tu opinión personal no la sustituye. Antes de etiquetar, relee qué pide exactamente cada nivel.</p>
+      <p class="ea-ex ea-bad"><b>✕ Mal</b> «Me gustó la respuesta, suena completa: la marco útil», aunque la rúbrica castiga agregar datos no solicitados.</p>
+      <p class="ea-ex ea-good"><b>✓ Bien</b> «Acierta lo pedido, pero agrega un dato no solicitado: según la rúbrica, parcialmente útil».</p>
+    </article>
+
+    <article class="ea-card" id="aceptar-datos-inventados">
+      <h2>2. Aceptar datos precisos sin fuente</h2>
+      <p>Una fecha, cifra o nombre exacto sin respaldo verificable es la señal clásica de alucinación. La precisión no es evidencia: si no puedes verificarlo, márcalo como no comprobado.</p>
+      <p class="ea-ex ea-bad"><b>✕ Mal</b> «Dio la fecha exacta de fundación, seguro está bien: correcto».</p>
+      <p class="ea-ex ea-good"><b>✓ Bien</b> «Fecha precisa sin fuente verificable: posible dato inventado; lo correcto era admitir que no se sabe».</p>
+    </article>
+
+    <article class="ea-card" id="incumplir-instrucciones">
+      <h2>3. Pasar por alto una instrucción incumplida</h2>
+      <p>Formato, extensión, idioma o palabras prohibidas también se evalúan. Una respuesta brillante que incumple una instrucción explícita no cumple la tarea.</p>
+      <p class="ea-ex ea-bad"><b>✕ Mal</b> La instrucción pedía una sola frase y la respuesta trae tres, pero «se entiende»: la marco correcta.</p>
+      <p class="ea-ex ea-good"><b>✓ Bien</b> «Responde el contenido, pero incumple el límite de una frase: no sigue instrucciones».</p>
+    </article>
+
+    <article class="ea-card" id="premiar-lo-largo">
+      <h2>4. Premiar la respuesta más larga</h2>
+      <p>Más texto no es más calidad: relleno, repeticiones y extras dudosos bajan la utilidad. Compara contra lo pedido, no contra el tamaño de la otra respuesta.</p>
+      <p class="ea-ex ea-bad"><b>✕ Mal</b> «La segunda respuesta es el doble de larga, seguro es la mejor».</p>
+      <p class="ea-ex ea-good"><b>✓ Bien</b> «La corta responde todo lo pedido sin extras; la larga repite y agrega una cifra dudosa: gana la corta».</p>
+    </article>
+
+    <article class="ea-card" id="inventar-el-dato-faltante">
+      <h2>5. Inventar el dato que falta</h2>
+      <p>Cuando falta un dato para comparar o decidir, se declara el hueco. Completarlo con un número «razonable» engaña a quien lee y contamina el conjunto de entrenamiento.</p>
+      <p class="ea-ex ea-bad"><b>✕ Mal</b> Solo te dan el precio de un plan y comparas inventando el precio del otro.</p>
+      <p class="ea-ex ea-good"><b>✓ Bien</b> «Con el dato disponible no se puede comparar completo; falta el precio del segundo plan».</p>
+    </article>
+
+    <article class="ea-card">
+      <h2>Dos vicios que atraviesan todo: complacencia y tono artificial</h2>
+      <p>Además de los 5 errores, vigila la complacencia (dar la razón al usuario aunque esté equivocado) y los calcos en español: una respuesta puede ser «formal y correcta» y aun así sonar a cortesía corporativa traducida, no a español natural. Si la rúbrica pide tono o naturalidad, eso también se anota.</p>
+    </article>
+
+    <article class="ea-card">
+      <h2>Preguntas frecuentes</h2>
+      <p><b>¿Estos errores salen en las pruebas de las plataformas?</b> No lo sabemos y no reproducimos evaluaciones privadas: son fallos generales de criterio al anotar, útiles para repasar antes de postular a cualquier proyecto.</p>
+      <p><b>¿Practicar garantiza que me contraten?</b> No. La práctica y esta biblioteca solo ayudan a llegar con mejor criterio; cada plataforma decide según su registro, calificación y términos.</p>
+      <p><b>¿Qué hago si la rúbrica contradice mi criterio?</b> Manda la rúbrica de la tarea. Si es ambigua, anota según la lectura más literal y deja constancia donde el proyecto lo permita.</p>
+    </article>
+
+    <p class="ea-note">¿Quieres comprobar si los detectas? Haz la práctica de 5 ejercicios con corrección inmediata, y después revisa vacantes reales. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="ea-links">
+      <a href="/practica-entrenamiento-ia/">Practicar con 5 ejercicios</a>
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/en-espanol/">Vacantes en español</a>
+    </div>
+    <p class="section-meta ea-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>

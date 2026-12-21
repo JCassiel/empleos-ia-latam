@@ -8646,6 +8646,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     detector_estafas_tpl = load_template(TEMPLATES_DIR / "detector-estafas.html")
     scam_detector_en_tpl = load_template(TEMPLATES_DIR / "en" / "scam-detector.html")
     practica_ia_tpl = load_template(TEMPLATES_DIR / "practica-entrenamiento-ia.html")
+    errores_anotacion_tpl = load_template(TEMPLATES_DIR / "errores-anotacion-ia.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10272,6 +10273,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/practica-entrenamiento-ia/")
+
+    # 5c-bis6e. Biblioteca de errores de anotación IA
+    # (/errores-anotacion-ia/): 5 errores frecuentes originales con
+    # ejemplo mal/bien, enlazada a la práctica y a vacantes con
+    # referido; intención «errores al anotar/evaluar IA» (loop 20:12).
+    ea_content = render_template(
+        errores_anotacion_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "5 errores frecuentes al anotar respuestas de IA",
+                "/errores-anotacion-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "5 errores frecuentes al anotar respuestas de IA",
+                "/errores-anotacion-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "5 errores frecuentes al anotar respuestas de IA",
+                "/errores-anotacion-ia/", site["domain"]),
+        },
+    )
+    pages["errores-anotacion-ia/index.html"] = render_page(
+        page_title=f"5 errores al anotar respuestas de IA — {site['site_name']}",
+        meta_description=(
+            "Los 5 errores frecuentes al anotar y evaluar respuestas "
+            "de IA, con ejemplo mal y bien: rúbrica, alucinaciones, "
+            "instrucciones y datos faltantes."
+        ),
+        canonical_path="/errores-anotacion-ia/",
+        content_html=ea_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/errores-anotacion-ia/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN
