@@ -3659,6 +3659,7 @@ def build_estafas_page(
     platforms: list[dict[str, Any]],
     legit_by_slug: dict[str, dict[str, Any]],
     domain: str,
+    roles: list[dict[str, Any]] | None = None,
 ) -> tuple[str, str, str]:
     """Genera /estafas/index.html dinámicamente con la tabla de dominios oficiales verificados."""
     rows = []
@@ -3673,6 +3674,45 @@ def build_estafas_page(
             f"<td data-label=\"Dominio oficial\"><code>{html.escape(website)}</code></td>"
             f"<td data-label=\"México\">{mx}</td>"
             f"<td data-label=\"Veredicto\">{html.escape(verdict)}</td></tr>"
+        )
+    # Puente anti-estafa -> vacantes reales (loop 20 dic ronda 19:12):
+    # quien llega asustado por una oferta falsa ve 3 alternativas abiertas
+    # elegibles desde Mexico, con tarifa publicada y referido verificado,
+    # enlazadas a la ficha interna (nunca al referido directo). Conteo y
+    # seleccion salen del mismo corte diario; sin candidatas, no hay bloque.
+    _plat_by_id = {p["id"]: p for p in platforms}
+    _cand = [
+        r for r in (roles or [])
+        if r.get("status") == "open" and r.get("mexico_eligible") is True
+        and r.get("pay") and has_referral(r, _plat_by_id.get(r.get("platform_id")))
+    ]
+    def _pay_lo(r: dict[str, Any]) -> float:
+        m = NUMBER_RE.search(str(r.get("pay") or ""))
+        return float(m.group().replace(",", "")) if m else 0.0
+    _cand.sort(key=lambda r: (_pay_lo(r), str(r.get("last_verified") or "")), reverse=True)
+    _picks, _seen = [], set()
+    for r in _cand:
+        if _pay_lo(r) > 60 or r.get("platform_id") in _seen:
+            continue
+        _seen.add(r.get("platform_id")); _picks.append(r)
+        if len(_picks) == 3:
+            break
+    alternativas_html = ""
+    if len(_picks) == 3:
+        _items = "".join(
+            f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/?utm_source=estafas&utm_medium=puente">'
+            f'<b>{html.escape(r["title"])}</b>'
+            f'<span>{html.escape(r["platform"])} · {html.escape(str(r["pay"]))} publicada</span></a></li>'
+            for r in _picks
+        )
+        alternativas_html = (
+            f'<h2>Alternativas reales hoy · {len(_cand)} abiertas desde México</h2>'
+            '<p>Vacantes abiertas elegibles desde México con enlace de referido verificado en TrabajaIA. '
+            f'Tres ejemplos con tarifa publicada (revisadas al {max(str(r.get("last_verified") or "") for r in _picks)}):</p>'
+            f'<ul class="estafas-alt">{_items}</ul>'
+            '<p class="section-meta">Tarifa publicada por la plataforma: no garantiza elegibilidad, horas ni pago. '
+            'Postular nunca cuesta; si te piden dinero, es la señal de arriba. '
+            '<a href="/descubre/?utm_source=estafas&utm_medium=puente">Ver más vacantes verificadas</a></p>'
         )
     jsonld = "\n".join(
         [
@@ -3733,6 +3773,7 @@ def build_estafas_page(
       <li><strong>Solicitud anticipada de selfie + INE fuera de verificación formal:</strong> solo completa KYC en portales legítimos oficiales (Stripe, Persona, Onfido) dentro del dominio oficial.</li>
     </ul>
     <p>¿Te llegó un enlace o correo dudoso? <a href="/verificar-dominio/">Compáralo en tu navegador contra el directorio de dominios</a> o pega el mensaje completo en el <a href="/detector-estafas/">detector de señales</a>, sin enviarlo a ningún servidor.</p>
+    {alternativas_html}
     <h2>Directorio de dominios oficiales verificados ({len(platforms)} plataformas)</h2>
     <div class="table-scroll">
     <table class="data-table estafas-table">
@@ -11583,6 +11624,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         platforms=sorted_platforms,
         legit_by_slug=legit_by_slug,
         domain=site["domain"],
+        roles=open_roles,
     )
     pages["estafas/index.html"] = render_page(
         page_title=estafas_title,

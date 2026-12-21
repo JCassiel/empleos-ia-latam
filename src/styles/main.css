@@ -2832,6 +2832,15 @@ html.reduced-motion *::after {
   .estafas-table td:first-child::before { content: none; }
 }
 
+/* Puente /estafas/ -> vacantes reales (loop 20 dic ronda 19:12):
+   filas tocables 44px, titulo + plataforma/tarifa, sin caja de aviso. */
+.estafas-alt { list-style: none; margin: 0 0 0.75rem; padding: 0; }
+.estafas-alt li { border-top: 1px solid var(--border); }
+.estafas-alt a { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height:64px; padding: 10px 2px; text-decoration: none; color: inherit; }
+.estafas-alt a:focus-visible { outline: 3px solid var(--copper, currentColor); outline-offset: 2px; }
+.estafas-alt b { font-weight: 650; }
+.estafas-alt span { font-size: 0.85rem; color: var(--ink-soft, inherit); }
+
 /* Chips de pago en tarjeta de plataforma (loop 20 dic 2026): área
    táctil 44px, fondo neutro de tema, sin logotipos multicolor. */
 .pay-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.35rem 0 0}
