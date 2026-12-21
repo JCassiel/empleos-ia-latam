@@ -775,7 +775,13 @@
     if (filtersToggle && !filtersInitDone) {
       filtersInitDone = true;
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
-      setFiltersCollapsed(isMobile && countActiveFilters() === 0);
+      const filtersRequested = location.hash === "#filters-toggle";
+      setFiltersCollapsed(isMobile && !filtersRequested && countActiveFilters() === 0);
+      if (filtersRequested && search) {
+        const focusSearch = () => requestAnimationFrame(() => search.focus({ preventScroll: true }));
+        if (document.readyState === "complete") focusSearch();
+        else window.addEventListener("load", focusSearch, { once: true });
+      }
       filtersToggle.addEventListener("click", () => {
         setFiltersCollapsed(!form.classList.contains("filters--collapsed"));
       });
@@ -1070,6 +1076,146 @@
     applyHours(hours);
   }
 
+  function initSavedJobs() {
+    const dialog = document.getElementById("en-mesa");
+    if (!dialog) return;
+
+    const roles = JSON.parse(document.getElementById("en-saved-roles").textContent);
+    const list = document.getElementById("en-mesa-list");
+    const filter = document.getElementById("en-mesa-filter");
+    const filterLabel = document.getElementById("en-mesa-filter-label");
+    const count = document.getElementById("en-mesa-count");
+    const badge = document.getElementById("mesa-count-bot");
+    const closeButton = dialog.querySelector("button[autofocus]");
+    const itemTemplate = document.getElementById("en-mesa-item");
+    const saveButtons = document.querySelectorAll("[data-en-save]");
+    const mesaKey = "trabajaia:mesa";
+    const trackingKey = "trabajaia:postulaciones";
+    let opener;
+    let localMesa = {};
+    let localTracking = {};
+
+    function read(key, fallback) {
+      try {
+        const value = JSON.parse(localStorage.getItem(key) || "{}");
+        return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+      } catch {
+        return fallback;
+      }
+    }
+
+    function load() {
+      localMesa = read(mesaKey, localMesa);
+      localTracking = read(trackingKey, localTracking);
+      for (const [id, updated] of Object.entries(localTracking)) {
+        if (!localMesa[id]) localMesa[id] = { status: "Postulado", updated, notes: "" };
+      }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(mesaKey, JSON.stringify(localMesa));
+        localStorage.setItem(trackingKey, JSON.stringify(localTracking));
+        document.dispatchEvent(new Event("trabajaia:mesa-tracking-updated"));
+      } catch {
+        // The current page still works when browser storage is unavailable.
+      }
+    }
+
+    function render() {
+      const ids = Object.keys(localMesa).filter(id => Object.hasOwn(roles, id));
+      const visible = ids.filter(id => !filter.value || localMesa[id].status === filter.value);
+      badge.textContent = String(ids.length);
+      filter.hidden = filterLabel.hidden = ids.length === 0;
+      count.textContent = ids.length === 0 ? "No active saved jobs."
+        : visible.length === 0 ? "No jobs with this status."
+        : `${visible.length} of ${ids.length} saved jobs`;
+      for (const button of saveButtons) {
+        const saved = Boolean(localMesa[button.dataset.enSave]);
+        button.textContent = saved ? "Saved" : "Save";
+        button.setAttribute("aria-pressed", String(saved));
+      }
+      if (!dialog.open) return;
+      list.replaceChildren(...visible.map(id => {
+        const role = roles[id];
+        const item = itemTemplate.content.firstElementChild.cloneNode(true);
+        const link = item.querySelector("[data-role-link]");
+        link.href = "/en/jobs/" + id + "/";
+        link.textContent = role.title + " · " + role.platform;
+        item.querySelector("[data-terms]").textContent = [
+          role.location, role.pay || "Pay not published", role.schedule,
+        ].filter(Boolean).join(" · ");
+        const status = item.querySelector("[data-status]");
+        status.value = localMesa[id].status;
+        status.addEventListener("change", () => {
+          load();
+          if (!localMesa[id]) return;
+          const updated = new Date().toISOString();
+          localMesa[id].status = status.value;
+          localMesa[id].updated = updated;
+          if (status.value === "Postulado") localTracking[id] = updated.slice(0, 10);
+          else delete localTracking[id];
+          save();
+          render();
+          filter.focus();
+        });
+        const notes = item.querySelector("[data-notes]");
+        notes.value = localMesa[id].notes || "";
+        notes.addEventListener("input", () => {
+          load();
+          if (!localMesa[id]) return;
+          localMesa[id].notes = notes.value;
+          save();
+        });
+        item.querySelector("[data-remove]").addEventListener("click", () => {
+          load();
+          delete localMesa[id];
+          delete localTracking[id];
+          save();
+          render();
+          (list.querySelector("a") || closeButton).focus();
+        });
+        return item;
+      }));
+    }
+
+    document.querySelectorAll('[aria-controls="en-mesa"]').forEach(button => {
+      button.addEventListener("click", () => {
+        opener = button;
+        load();
+        dialog.showModal();
+        render();
+      });
+    });
+    dialog.addEventListener("close", () => opener?.focus());
+    filter.addEventListener("change", render);
+    for (const button of saveButtons) {
+      button.addEventListener("click", () => {
+        load();
+        const id = button.dataset.enSave;
+        if (localMesa[id]) {
+          delete localMesa[id];
+          delete localTracking[id];
+        } else {
+          localMesa[id] = { status: "Guardada", updated: new Date().toISOString(), notes: "" };
+        }
+        save();
+        render();
+      });
+    }
+    window.addEventListener("storage", event => {
+      if (event.key !== mesaKey && event.key !== trackingKey) return;
+      load();
+      render();
+    });
+    document.addEventListener("trabajaia:tracking-updated", () => {
+      load();
+      render();
+    });
+    load();
+    render();
+  }
+
   // Seguimiento de postulaciones en localStorage, sin cuentas (P1-2).
   function initTracking() {
     const STORAGE_KEY = "trabajaia:postulaciones";
@@ -1157,8 +1303,13 @@
       else tracked[id] = new Date().toISOString().slice(0, 10);
       save(tracked);
       render();
+      document.dispatchEvent(new Event("trabajaia:tracking-updated"));
     });
 
+    document.addEventListener("trabajaia:mesa-tracking-updated", () => {
+      tracked = load();
+      render();
+    });
     render();
   }
 
@@ -1631,6 +1782,7 @@
   const catalog = document.querySelector("#roles-filters");
   if (catalog) initCatalog(catalog);
   initHoursSlider();
+  initSavedJobs();
   initTracking();
   initReqChecklist();
   initStickyApply();

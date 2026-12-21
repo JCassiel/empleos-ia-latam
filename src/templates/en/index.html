@@ -3,6 +3,7 @@
      selector MX, filtros tras botón, perfil 1 minuto paso a paso, sin conteo
      ni tipo de cambio, sin secciones largas, herramientas tarjeta. -->
 <style>
+{{{ home_bottom_nav_css }}}
 .en-home .mode-toggle{display:flex;gap:4px;background:var(--subtle);border:1px solid var(--border);border-radius:99px;padding:4px;max-width:520px;margin:14px 0 4px}
 .en-home .mode-toggle a{flex:1;text-align:center;padding:12px 10px;border-radius:99px;font-weight:800;font-size:15px;color:var(--muted);text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center}
 .en-home .mode-toggle a[aria-current="page"]{background:var(--grad-copper);color:var(--copper-fg);box-shadow:var(--shadow)}
@@ -29,6 +30,19 @@
 .en-home .tool-tile{display:flex;justify-content:space-between;align-items:center;min-height:80px;padding:16px 18px;font-size:17px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(135deg,var(--surface),var(--subtle));box-shadow:var(--shadow);font-weight:700;color:var(--ink);text-decoration:none}
 .en-home .tool-tile:hover{border-color:var(--copper)}
 .en-home a:focus-visible,.en-home button:focus-visible,.en-home input:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
+.en-saved-desktop{display:none}
+#en-mesa{width:min(100% - 24px,40rem);max-height:calc(100dvh - 24px);padding:1rem 1.25rem;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);color:var(--text)}
+#en-mesa::backdrop{background:rgba(14,18,22,.6)}
+html:has(#en-mesa[open]){overflow:hidden}
+.en-mesa-head,.en-featured-actions{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.en-mesa-head{justify-content:space-between;margin-bottom:.75rem}
+.en-mesa-list{display:grid;gap:1rem;padding:0;list-style:none}
+.en-mesa-list li{border-top:1px solid var(--border);padding-top:.75rem;overflow-wrap:anywhere}
+.en-mesa-fields{display:grid;gap:.75rem;margin:.75rem 0}
+.en-mesa-fields label{display:grid;gap:.25rem}
+.en-mesa-fields :is(select,textarea),#en-mesa-filter{width:100%;min-height:44px;padding:.5rem;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:var(--r-sm);font:inherit}
+#en-mesa :focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+@media (min-width:768px){.en-saved-desktop{display:inline-flex}}
 @media (min-width:720px){.en-home .tool-grid{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){.en-home *{transition:none!important;animation:none!important}}
 </style>
@@ -53,7 +67,7 @@
       <form class="en-search" action="/en/jobs/" method="get" role="search">
         <label class="sr-only" for="en-home-search">Search roles in English or Spanish</label>
         <input id="en-home-search" name="q" type="search" autocomplete="off" placeholder="Spanish, code, voice…">
-        <a class="btn btn--secondary" href="/en/jobs/" aria-label="Open filters on the roles board">Filters</a>
+        <a class="btn btn--secondary" href="/en/jobs/#filters-toggle" aria-label="Open filters on the roles board">Filters</a>
         <button class="btn btn--primary" type="submit">Search</button>
       </form>
     </div>
@@ -109,7 +123,10 @@
         <h2 id="titulo-destacados" class="section-title">Featured roles</h2>
         <p class="section-meta">Highest posted rates first, eligible from Mexico. Posted pay is not guaranteed income.</p>
       </div>
-      <a class="btn btn--secondary" href="/en/jobs/">See all roles</a>
+      <div class="en-featured-actions">
+        <button class="btn btn--secondary en-saved-desktop" type="button" data-open="mesa" aria-haspopup="dialog" aria-controls="en-mesa">Saved jobs</button>
+        <a class="btn btn--secondary" href="/en/jobs/">See all roles</a>
+      </div>
     </div>
     <div class="ledger ledger--standalone" id="en-featured">
       {{{ featured_roles_html }}}
@@ -187,6 +204,46 @@
   </div>
 </section>
 </div>
+{{{ home_bottom_nav_html }}}
+<dialog id="en-mesa" aria-labelledby="en-mesa-title">
+  <form method="dialog" class="en-mesa-head">
+    <h2 id="en-mesa-title">Saved jobs</h2>
+    <button type="submit" class="btn btn--secondary" autofocus>Close</button>
+  </form>
+  <p>Saved in this browser.</p>
+  <p id="en-mesa-count" role="status"></p>
+  <label for="en-mesa-filter" id="en-mesa-filter-label" hidden>Filter by status</label>
+  <select id="en-mesa-filter" hidden>
+    <option value="">All saved jobs</option>
+    <option value="Guardada">Saved</option>
+    <option value="Postulado">Applied</option>
+    <option value="En evaluación">In review</option>
+    <option value="Oferta">Offer</option>
+    <option value="Descartada">Dismissed</option>
+  </select>
+  <ul class="en-mesa-list" id="en-mesa-list"></ul>
+  <a href="/en/jobs/">Browse jobs</a>
+</dialog>
+<template id="en-mesa-item">
+  <li>
+    <a data-role-link></a>
+    <p data-terms></p>
+    <div class="en-mesa-fields">
+      <label>Status
+        <select data-status>
+          <option value="Guardada">Saved</option>
+          <option value="Postulado">Applied</option>
+          <option value="En evaluación">In review</option>
+          <option value="Oferta">Offer</option>
+          <option value="Descartada">Dismissed</option>
+        </select>
+      </label>
+      <label>Notes <textarea data-notes rows="2"></textarea></label>
+    </div>
+    <button type="button" class="btn btn--secondary" data-remove>Remove</button>
+  </li>
+</template>
+<script type="application/json" id="en-saved-roles">{{{ saved_roles_json }}}</script>
 <script>
 (function(){
   var box=document.getElementById('en-diag'); if(!box) return; box.hidden=false;

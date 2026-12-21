@@ -1465,6 +1465,26 @@ def v5_platform_mono(name: str) -> str:
     return (alnum[:2] or "IA").ljust(2, "A")
 
 
+def home_bottom_nav(lang: str = "es") -> str:
+    en = lang == "en"
+    return render_template(load_template(TEMPLATES_DIR / "partials" / "home-bottom-nav.html"), {
+        "nav_label": "Mobile navigation" if en else "Navegación móvil",
+        "jobs_url": "/en/jobs/" if en else "#vacantes",
+        "jobs_label": "Jobs" if en else "Vacantes",
+        "filters_open": (
+            '<a class="bnav-btn" href="/en/jobs/#filters-toggle">' if en else
+            '<button type="button" class="bnav-btn" id="bnav-filters" '
+            'aria-haspopup="dialog" aria-controls="filter-overlay">'
+        ),
+        "filters_close": "</a>" if en else "</button>",
+        "filters_label": "Filters" if en else "Filtros",
+        "saved_label": "Saved" if en else "Mi Mesa",
+        "saved_dialog": "en-mesa" if en else "mesa-overlay",
+        "rates_url": "/en/best-paying/" if en else "/mejor-pagadas/",
+        "rates_label": "Rates" if en else "Tarifas",
+    })
+
+
 def build_home_v5_payload(
     open_roles: list[dict[str, Any]],
     platforms_with_roles: list[dict[str, Any]],
@@ -5515,7 +5535,7 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
         "</div>"
     )
 
-def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
+def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es", *, can_save: bool = False) -> str:
     pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang, role=role)
     pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
     if lang == "en" and not pay_note:
@@ -5593,6 +5613,11 @@ def render_role_card(template: str, role: dict[str, Any], platform: dict[str, An
     return render_template(
         template,
         {
+            "save_button_html": (
+                f'<button type="button" class="track-btn" aria-pressed="false" '
+                f'data-en-save="{html.escape(role["id"], quote=True)}">Save</button>'
+                if can_save else ""
+            ),
             "id": role["id"],
             "title": role["title"],
             "platform": role["platform"],
@@ -9275,9 +9300,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     paid_roles_count = sum(1 for r in v5_roles_payload if r["hasPay"])
     home_page_title = f"{site['h1']} — {site['site_name']}"
     pages: dict[str, str] = {}
+    home_bottom_nav_css = load_template(ROOT_DIR / "src" / "styles" / "home-bottom-nav.css")
     pages["index.html"] = render_template(
         index_tpl,
         {
+            "home_bottom_nav_html": home_bottom_nav(),
+            "home_bottom_nav_css": home_bottom_nav_css,
             "language": site["language"],
             "og_locale": "es_MX",
             "site_name": site["site_name"],
@@ -10276,7 +10304,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # techo del rango, desempate por verificación más reciente. Se
     # regenera en cada build: nadie lo mantiene a mano y una cifra
     # vieja se ve vieja en su tarjeta (fecha de verificación).
-    top_roles = sorted(
+    ranked_roles = sorted(
         (
             r for r in open_roles
             if parse_pay_top(r.get("pay")) is not None
@@ -10287,7 +10315,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             -(date.fromisoformat(r.get("last_verified") or r["first_seen"]).toordinal()),
             r["title"],
         ),
-    )[:10]
+    )
+    top_roles = ranked_roles[:10]
     # Loop 21 dic ronda 01:27: la captación de correo sale de la
     # cabecera y va tras la vacante #3 (primera tarjeta en el fold a
     # 390px; el correo se pide tras ver valor, no antes).
@@ -10418,6 +10447,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         og_image=og_top_path,
         og_image_alt="TrabajaIA: roles de IA mejor pagados desde México, top 10% por paga publicada",
         content_html=mejor_pagadas_content,
+        hreflang=hreflang_html("/mejor-pagadas/", "/en/best-paying/", site["domain"]),
+        lang_switch_url="/en/best-paying/",
         active_nav="empleos",
         # Loop 21 dic ronda 03:12: autodiscovery del RSS top 10% en el
         # head (lectores/bots lo detectan sin buscar el enlace en la
@@ -13330,8 +13361,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
          for ctype, items in en_roles_by_type.items()],
         key=lambda item: (-item[2], item[0].casefold()),
     )
-    en_catalog_json = json.dumps(
-        [role_filter_data(role, "en") for role in en_roles], ensure_ascii=False, separators=(",", ":")
+    en_saved_roles_json = json.dumps(
+        {
+            role["id"]: {
+                "title": role["title"],
+                "platform": role["platform"],
+                "pay": role_pay_label(role, "en"),
+                "location": LOCATION_EN.get(role["location"], role["location"]),
+                "schedule": role_schedule_label(role, "en"),
+            }
+            for role in en_roles
+        }, ensure_ascii=False, separators=(",", ":"),
     ).replace("<", r"\u003c")
     en_faq_pay = "Check the posted pay on each vacancy."
     en_top_stat = ""
@@ -13361,7 +13401,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         reverse=True,
     )[:6]
     en_featured_roles_html = "\n".join(
-        render_role_card(en_role_card_tpl, r, platform_by_id.get(r["platform_id"]), "en")
+        render_role_card(en_role_card_tpl, r, platform_by_id.get(r["platform_id"]), "en", can_save=True)
         for r in en_featured_roles
     )
     en_home_platforms = en_platforms[:6]
@@ -13378,7 +13418,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "faq_pay": en_faq_pay,
             "hero_title": "AI training jobs for Latin America",
             "hero_subtitle": "Remote AI training and evaluation roles, verified as eligible from Mexico and Latin America, with transparent pay.",
-            "catalog_json": en_catalog_json,
+            "home_bottom_nav_html": home_bottom_nav("en"),
+            "home_bottom_nav_css": home_bottom_nav_css,
+            "saved_roles_json": en_saved_roles_json,
             "featured_roles_html": en_featured_roles_html,
             "category_chips_html": build_category_chips_en(en_categories),
             "home_platforms_html": en_home_platforms_html,
@@ -13398,6 +13440,34 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         extra_head_html=build_organization_jsonld(site),
     )
     sitemap_paths.append("/en/")
+
+    en_ranked_roles = [role for role in ranked_roles if is_en_ready_role(role)][:10]
+    en_ranked_cards = "\n".join(
+        render_role_card(en_role_card_tpl, role, platform_by_id.get(role["platform_id"]), "en")
+        for role in en_ranked_roles
+    )
+    en_rates_path = "/en/best-paying/"
+    es_rates_path = "/mejor-pagadas/"
+    rates_content = (
+        '<section class="page-header"><div class="container">'
+        '<h1 class="page-title">Best-paying AI training jobs</h1>'
+        '<p class="page-subtitle">Open roles with a referral link, ranked by published hourly pay. '
+        'First-week sprint rates are shown on the role and excluded from the ranking.</p>'
+        '<p><a href="/en/jobs/">Browse all open roles</a></p></div></section>'
+        f'<section class="section"><div class="container"><div class="ledger ledger--standalone">'
+        f'{en_ranked_cards}</div></div></section>'
+    )
+    pages["en/best-paying/index.html"] = render_page(
+        page_title=f"Best-paying AI training jobs | {site['site_name']}",
+        meta_description="Compare published hourly rates for open AI training jobs with a referral link.",
+        canonical_path=en_rates_path,
+        content_html=rates_content,
+        active_nav="empleos",
+        lang="en",
+        hreflang=hreflang_html(es_rates_path, en_rates_path, site["domain"]),
+        lang_switch_url=es_rates_path,
+    )
+    sitemap_paths.append(en_rates_path)
 
     # 9b. Listado de empleos en inglés (/en/jobs/).
     en_grouped_sections: list[str] = []

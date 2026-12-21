@@ -1,0 +1,20 @@
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="{{ nav_label }}">
+  <a href="{{ jobs_url }}" class="bnav-btn active">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+    <span>{{ jobs_label }}</span>
+  </a>
+  {{{ filters_open }}}
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2"/></svg>
+    <span>{{ filters_label }}</span>
+  {{{ filters_close }}}
+  <button type="button" class="bnav-btn" data-open="mesa" aria-haspopup="dialog" aria-controls="{{ saved_dialog }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/></svg>
+    <span>{{ saved_label }}</span>
+    <span class="bnav-badge" id="mesa-count-bot" aria-hidden="true">0</span>
+  </button>
+  <a href="{{ rates_url }}" class="bnav-btn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
+    <span>{{ rates_label }}</span>
+  </a>
+</nav>

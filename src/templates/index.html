@@ -528,15 +528,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
 .c-chip{background:rgba(255,255,255,.16);padding:5px 10px;border-radius:var(--r-pill);font-size:13px;display:inline-flex;align-items:center;gap:6px}
 .c-chip button{color:inherit;font-weight:700}
 
-.bottom-nav{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;height:72px;padding-bottom:env(safe-area-inset-bottom);
-  background:var(--surface);border-top:1px solid var(--border);
-  display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
-}
-.bnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;font-size:12.5px;font-weight:600;color:var(--muted);position:relative}
-.bnav-btn svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.bnav-btn.active,.bnav-btn:hover{color:var(--copper);text-decoration:none}
-.bnav-badge{position:absolute;top:5px;right:calc(50% - 21px);background:var(--copper);color:var(--copper-fg);font-family:var(--mono);font-size:10px;font-weight:700;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-pill);display:flex;align-items:center;justify-content:center}
+{{{ home_bottom_nav_css }}}
 
 /* ===== 10. OVERLAYS, FICHA SLIDE-OVER & MODALS ===== */
 .overlay{position:fixed;inset:0;z-index:80;background:rgba(14,18,22,.60);display:none;align-items:flex-end;justify-content:center}
@@ -617,13 +609,17 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   .diag-row{flex-wrap:wrap}
 }
 
+@media (max-width:767px){
+  #mesa-header-btn{display:none}
+  .compare-tray{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
 @media (min-width:768px){
   body{padding-bottom:28px}
+  html{scroll-padding-bottom:0}
   .container{padding:0 24px}
   .header-inner{min-height:72px}
   .desktop-nav{display:flex}
   .hide-xs{display:inline}
-  .bottom-nav{display:none}
   .compare-tray{bottom:20px}
   .toast-wrap{bottom:24px;left:auto;align-items:flex-end}
   .btn.primary{min-height:48px;font-size:15px}
@@ -1132,26 +1128,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   </div>
 </div>
 
-<!-- MOBILE BOTTOM NAV -->
-<nav class="bottom-nav" aria-label="Navegación móvil">
-  <a href="#vacantes" class="bnav-btn active">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
-    <span>Vacantes</span>
-  </a>
-  <button type="button" class="bnav-btn" id="bnav-filters">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="15" cy="17" r="2"/></svg>
-    <span>Filtros</span>
-  </button>
-  <button type="button" class="bnav-btn" data-open="mesa">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17l-7-4-7 4z"/></svg>
-    <span>Mi Mesa</span>
-    <span class="bnav-badge" id="mesa-count-bot">0</span>
-  </button>
-  <a href="/mejor-pagadas/" class="bnav-btn">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
-    <span>Tarifas</span>
-  </a>
-</nav>
+{{{ home_bottom_nav_html }}}
 
 <!-- ===== OVERLAYS / DRAWERS / MODALS ===== -->
 
@@ -1860,6 +1837,8 @@ function renderJobCard(job, idx, qInfo){
     '<h3 class="job-title-heading"><button type="button" class="job-title" data-open-ficha="' + esc(job.id) + '">' + highlightText(job.title, qInfo.highlightTerms) + '</button></h3>' +
 
     '<div class="card-meta-line">' + esc(job.type) + ' · Dif. ' + esc(job.difficultyLabel) + ' · ' + esc(job.expLabel) + '</div>' +
+    '<p class="card-meta-line">' + esc(job.mexicoEligible ? 'Remoto desde México' : job.location) +
+      (job.publishedSchedule ? ' · ' + esc(job.publishedSchedule) : '') + '</p>' +
 
     '<div class="card-signal-row">' +
       '<span class="single-badge ' + badge.cls + '">' + esc(badge.label) + '</span>' +
