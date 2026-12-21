@@ -148,3 +148,17 @@ def test_captacion_email_tras_tercer_match():
                    ".match-email[hidden]{display:none}",
                    "min-height:44px;padding:10px 12px"):
         assert needle in tpl, needle
+
+
+def test_recuperar_postulaciones_pendientes():
+    tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for needle in ("showPending", "pending-wrap", "trabajaia:descubre-pendientes",
+                   "24*60*60*1000", "rec.status!=='Guardada'", "activeIds[id]",
+                   "por revisar →", "descubre-pendientes-cierre",
+                   "72*60*60*1000", "countPending",
+                   "has-pending", "pending-close"):
+        assert needle in tpl
+    # sin fecha válida no se afirma antigüedad; nunca referido directo
+    assert "if(t&&t<cutoff)n++" in tpl
+    assert "applyUrl" not in tpl.split("function countPending")[1].split("pending-close")[0]
+    assert "utm_medium=pendientes" not in tpl  # sin UTM interno (Gemini+Astra)

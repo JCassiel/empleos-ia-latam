@@ -9,6 +9,13 @@
 .match-progress{height:6px;background:var(--subtle);border-radius:99px;overflow:hidden;margin:10px 0 4px}
 .match-progress i{display:block;height:100%;width:0;background:var(--grad-copper);border-radius:99px;transition:width .35s ease}
 .match-count{text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px}
+.match-count-row{position:relative}
+.match-count-row.has-pending .match-count{text-align:left;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pending-wrap{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center}
+.pending-wrap[hidden]{display:none}
+.pending-link{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--pay-conf-fg);white-space:nowrap}
+.pending-close{width:44px;height:44px;margin-right:-12px;border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer}
+.pending-link:focus-visible,.pending-close:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 .deck-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:6px -2px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
 .deck-chips::-webkit-scrollbar{display:none}
 .deck-chip{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:var(--surface);color:var(--ink);font-weight:700;font-size:13.5px;cursor:pointer}
@@ -110,7 +117,7 @@
     <button type="button" class="deck-chip" data-deck="mejor-pagadas" aria-pressed="false">Tope US$100+/h <b data-count></b></button>
   </div>
   <div class="match-progress" aria-hidden="true"><i id="match-bar"></i></div>
-  <p class="match-count" id="match-count" aria-live="polite"></p>
+  <div class="match-count-row"><p class="match-count" id="match-count" aria-live="polite"></p><span class="pending-wrap" id="pending-wrap" hidden><a class="pending-link" id="pending-link" href="/#mesa"></a><button type="button" class="pending-close" id="pending-close" aria-label="Cerrar recordatorio de postulaciones pendientes">×</button></span></div>
   <div class="deck" id="deck"></div>
   <div class="match-actions">
     <button type="button" class="match-btn pass" id="btn-pass" aria-label="Paso, siguiente vacante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -189,7 +196,8 @@ function cardHTML(c,behind){
 }
 function render(){
   bar.style.width=(total?Math.round(seen/total*100):100)+'%';
-  count.textContent=queue.length?((deckName==='hoy'?'Tarifa publicada, no garantizada · ':'')+'Quedan '+queue.length+' de '+total+' · '+liked.length+' en tus matches'):'';
+  var pendOn=!document.getElementById('pending-wrap').hidden;
+  count.textContent=queue.length?(pendOn?('Quedan '+queue.length+'/'+total+' · '+liked.length+' guardadas'):((deckName==='hoy'?'Tarifa publicada, no garantizada · ':'')+'Quedan '+queue.length+' de '+total+' · '+liked.length+' en tus matches')):'';
   if(!queue.length){deck.innerHTML='';showEnd();return}
   deck.innerHTML=(queue[1]?cardHTML(queue[1],true):'')+cardHTML(queue[0],false);
   attach(deck.querySelector('.swipe-card:not(.behind)'));
@@ -289,6 +297,40 @@ document.getElementById('btn-undo').addEventListener('click',function(){
 });
 document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')decide(true);if(e.key==='ArrowLeft')decide(false)});
 document.querySelectorAll('.deck-chip').forEach(function(b){b.addEventListener('click',function(){loadDeck(b.getAttribute('data-deck'))})});
-updateMesaPill();loadDeck(deckName);
+// Recuperar postulaciones pendientes: guardadas hace >24h, aún abiertas
+// (en CARDS) y sin postular (status Guardada). Solo local, 1 vez al día:
+// se marca el día al mostrarlo; sin fecha válida no se afirma antigüedad.
+function countPending(){
+  var cutoff=Date.now()-24*60*60*1000,n=0;
+  Object.keys(mesa).forEach(function(id){
+    var rec=mesa[id]||{};if(!activeIds[id]||rec.status!=='Guardada')return;
+    var t=Date.parse(rec.updated||'');if(t&&t<cutoff)n++;});
+  return n;
+}
+function showPending(){
+  var wrap=document.getElementById('pending-wrap');if(!wrap)return;
+  var dismissed=0;try{dismissed=+localStorage.getItem('trabajaia:descubre-pendientes-cierre')||0}catch(e){}
+  if(dismissed&&Date.now()-dismissed<72*60*60*1000)return;
+  var now=new Date(),today=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)+'-'+('0'+now.getDate()).slice(-2),seenDay='';
+  try{seenDay=localStorage.getItem('trabajaia:descubre-pendientes')||''}catch(e){}
+  if(seenDay===today)return;
+  var n=countPending();if(!n)return;
+  var a=document.getElementById('pending-link');
+  a.textContent=n+(n===1?' por revisar →':' por revisar →');
+  a.setAttribute('aria-label','Tienes '+n+(n===1?' vacante guardada':' vacantes guardadas')+' hace más de un día sin postular. Ver en Mi Mesa');
+  wrap.hidden=false;wrap.parentElement.classList.add('has-pending');
+  try{localStorage.setItem('trabajaia:descubre-pendientes',today)}catch(e){}
+}
+document.getElementById('pending-close').addEventListener('click',function(){
+  var w=document.getElementById('pending-wrap');w.hidden=true;
+  w.parentElement.classList.remove('has-pending');
+  try{localStorage.setItem('trabajaia:descubre-pendientes-cierre',String(Date.now()))}catch(e){}});
+window.addEventListener('storage',function(e){
+  if(e.key!=='trabajaia:mesa')return;
+  try{mesa=JSON.parse(e.newValue||'{}')}catch(err){return}
+  updateMesaPill();
+  var w=document.getElementById('pending-wrap');
+  if(w&&!w.hidden&&!countPending()){w.hidden=true;w.parentElement.classList.remove('has-pending')}});
+updateMesaPill();showPending();loadDeck(deckName);
 })();
 </script>
