@@ -15,6 +15,10 @@ def test_cabecera_compacta_mejor_pagadas():
     assert 'class="page-header page-header--compact"' in html
     assert 'class="section section--compact"' in html
     assert 'href="#titulo-mejor-pagadas">Ir al #1' in html
+    # Sin H2 redundante (ronda 01:42): el ancla vive en la sección y la
+    # primera tarjeta sube ~70px hacia el primer pantallazo.
+    assert 'id="titulo-mejor-pagadas"' in html
+    assert "section-header--compact" not in html
     assert "Novedades de la semana" not in html
     assert "Alerta del top 10% por correo, gratis" in html
     # La captación y el compartir táctil se quedan: solo se compactan.
