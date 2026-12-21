@@ -1976,3 +1976,689 @@ tarjetas [media], (4) filtros expandidos en /empleos/ [media-baja],
 (8) pasada móvil pendiente por tercera semana. Se avisa a Cassiel por
 (1), (3) y (7): defectos visibles hoy y un hueco de descubrimiento.
 No se modificó el sitio ni los datos; solo auditoría.
+
+## 14 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin cambios desde la mañana y la auditoría semanal)
+
+- Sitio en vivo sin errores (DoH Google + `curl --resolve` a
+  104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor; con barra final 308 al canónico sin barra)
+  y categoría /categorias/evaluacion-en-espanol (idem), todos en
+  200 con título, meta description y canonical correctos;
+  hreflang es/en/x-default en home, /empleos/, /plataformas/ y
+  Mercor (categoría ES sin hreflang, consistente con que no hay
+  /en/categories/). JSON-LD presente (home 7 bloques, /empleos/
+  49, Mercor 18, categoría 8). Sitemap.xml y robots.txt en 200;
+  sitemap con 284 locs. 404 real verificado
+  (/no-existe-xyz-monitoreo-2026-12-14-tarde/ -> 404). Sin assets
+  rotos: /main.css, /main.js, /favicon.svg, /og-image.jpg,
+  /hero.webp, feed.xml, llms.txt y los logos referenciados en
+  200. De 142 enlaces/assets internos únicos de las 5 páginas
+  clave, 141 en 200; el restante es `/cdn-cgi/l/email-protection`
+  sin el hash (protección de correo de Cloudflare en el footer,
+  se decodifica con JS en el navegador; no es un enlace roto).
+  La home y /empleos/ anuncian 51 vacantes/roles abiertos,
+  consistente con roles.json (51 open).
+- Sync de hoy (sync-log-2026-12-14.md), sin cambio desde la
+  mañana: 152 roles revisados, 2 nuevos ya publicados y avisados
+  (Mercor "Internet-Native Bilingual Evaluator Expert (Spanish –
+  Latin America)", $25/hora, y Mercor "Mexican ChatGPT User
+  (Spanish ChatGPT Specialist - AI Trainer)", $50/hora; ambas
+  fichas en 200 esta tarde y presentes en el sitemap). Deploy OK
+  (Cloudflare Pages). Sin commits nuevos desde la auditoría
+  semanal de hoy (e8f203a).
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  todas ya evaluadas y excluidas en días anteriores por la regla
+  durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva hoy que valga agregar.
+- Frescura: 51 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (19 días, 3 roles) y 28
+  roles fueron reverificados hoy (2026-12-14).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Persisten sin cambio los
+  hallazgos ya avisados hoy en la auditoría semanal (conteo EN
+  51 vs 17, MXN duplicado en tarjetas, "Cómo te pagan" fuera del
+  contenedor en /plataformas/mercor, filtros expandidos en
+  /empleos/, JobPosting sin validThrough/employmentType,
+  cabeceras de seguridad incompletas y descubrimiento orgánico
+  débil). Sin idea concreta nueva que amerite aviso aparte.
+- Sin errores en vivo y sin novedad que avisar a Cassiel (los 2
+  roles nuevos y los defectos de la auditoría semanal ya se
+  avisaron hoy). No se modificó el sitio ni los datos en este
+  monitoreo; solo se registró esta entrada.
+
+## 15 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH Cloudflare + `curl --resolve` a
+  104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor; con barra final 308 al canónico sin barra)
+  y categoría /categorias/evaluacion-en-espanol (idem), todos en
+  200 con título, meta description, canonical y og:title
+  correctos en home. Sitemap.xml (284 locs) y robots.txt en 200;
+  404 real verificado. Sin assets rotos: /main.css y /main.js en
+  200. De 143 enlaces/assets internos únicos de las 5 páginas
+  clave, 142 en 200/308; el restante es
+  `/cdn-cgi/l/email-protection` sin el hash (protección de correo
+  de Cloudflare, no es un enlace roto). La home anuncia 51
+  vacantes abiertas, consistente con roles.json (51 open).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP).
+- Sync de hoy (sync-log-2026-12-15.md): 155 roles revisados,
+  0 nuevos para el sitio; 26 roles reverificados hoy
+  (last_verified 2026-12-15). Commits del loop nocturno y del
+  pipeline diario ya en el repo (671b1b9, 76918e3, 3b4decd).
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas en días anteriores por la
+  regla durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva que valga agregar.
+- Frescura: 51 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (20 días, 3 roles).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 15 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH Cloudflare + `curl --resolve` a
+  104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor; con barra final 308 al canónico sin barra)
+  y categoría /categorias/evaluacion-en-espanol, todos en 200 con
+  título y canonical correctos. Sitemap.xml (284 locs) y
+  robots.txt en 200; 404 real verificado. Sin assets rotos:
+  /main.css, /main.js, /favicon.svg, /og-image.jpg, /hero.webp,
+  feed.xml y llms.txt en 200. Los 140 enlaces/assets internos
+  únicos de las 5 páginas clave responden 200/308, sin ninguno
+  roto. La home anuncia 51 vacantes abiertas, consistente con
+  roles.json (51 open). Cabeceras de seguridad presentes
+  (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP). JSON-LD presente (home 7 bloques,
+  /empleos/ 49, Mercor 18, categoría 8).
+- Sync de hoy (sync-log-2026-12-15.md), sin cambio desde la
+  mañana: 155 roles revisados, 0 nuevos para el sitio; 26 roles
+  reverificados hoy (last_verified 2026-12-15). Sin commits
+  nuevos desde el monitoreo de la mañana (671b1b9).
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas en días anteriores por la
+  regla durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva que valga agregar.
+- Frescura: 51 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (20 días, 3 roles).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 16 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH + `curl --resolve` a
+  172.67.175.31): home, /empleos/, /plataformas/, /en/,
+  plataforma Mercor (/plataformas/mercor; con barra final 308 al
+  canónico sin barra), categoría
+  /categorias/evaluacion-en-espanol, /areas/, /areas/medicos/ y
+  una ficha de empleo, todos en 200 con título, meta description,
+  canonical y og:title correctos en home. Sitemap.xml (285 locs,
+  lastmod 2026-12-16) y robots.txt en 200; 404 real verificado.
+  Sin assets rotos: /main.css, /favicon.svg, feed.xml y llms.txt
+  en 200. Los 131 enlaces/assets internos únicos de home,
+  /empleos/, /plataformas/ y /areas/ responden 200/308, sin
+  ninguno roto. La home anuncia 52 vacantes abiertas, consistente
+  con roles.json (52 open). Cabeceras de seguridad presentes
+  (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP). JSON-LD presente en home.
+- Sync de hoy (sync-log-2026-12-16.md): 158 roles revisados,
+  0 nuevos para el sitio por esa vía, sin ingest/build/deploy.
+  El pipeline diario de hoy (commit b720976) ya publicó 1 rol
+  nuevo (Terac Video Annotators, $32/hora) y reverificó 26;
+  27 roles con last_verified 2026-12-16. Ese rol nuevo ya quedó
+  registrado hoy en memoria y en el panel de Notion, así que no
+  amerita aviso duplicado.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas en días anteriores por la
+  regla durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva que valga agregar.
+- Frescura: 52 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (21 días, 3 roles).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 16 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH Cloudflare + `curl --resolve` a
+  104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor) y categoría
+  /categorias/evaluacion-en-espanol, todos en 200 con título y
+  canonical correctos. Sitemap.xml (285 locs, lastmod 2026-12-16)
+  y robots.txt en 200; 404 real verificado. Los 142 enlaces/assets
+  internos únicos de las 5 páginas clave responden 200/308, sin
+  ninguno roto. La home anuncia 52 vacantes abiertas, consistente
+  con roles.json (52 open). Cabeceras de seguridad presentes
+  (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP). JSON-LD presente (home 7 bloques,
+  /empleos/ 50, Mercor 18, categoría 8).
+- Sync de hoy (sync-log-2026-12-16.md), sin cambio desde la
+  mañana: 158 roles revisados, 0 nuevos para el sitio por esa vía,
+  sin ingest/build/deploy. El pipeline diario de hoy (commit
+  b720976, sin commits nuevos desde el monitoreo de la mañana) ya
+  publicó 1 rol nuevo (Terac Video Annotators, $32/hora) y
+  reverificó 26; 27 roles con last_verified 2026-12-16. Ese rol
+  nuevo ya quedó registrado hoy, así que no amerita aviso duplicado.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas en días anteriores por la
+  regla durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva que valga agregar.
+- Frescura: 52 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (21 días, 3 roles).
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 17 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH Cloudflare + `curl --resolve` a
+  104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con
+  título, meta description, canonical y og:title correctos en
+  home. Sitemap.xml (285 locs, lastmod más reciente 2026-12-17)
+  y robots.txt en 200; 404 real verificado. Sin assets rotos:
+  /main.css, /favicon.svg, feed.xml y llms.txt en 200. Los 142
+  enlaces/assets internos únicos de las 5 páginas clave
+  responden 200/308; un timeout transitorio en
+  /logos/dataannotation.png se resolvió en el reintento (200 en
+  ambas IPs de Cloudflare). La home anuncia 52 vacantes abiertas,
+  consistente con roles.json (52 open). Cabeceras de seguridad
+  presentes (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP). JSON-LD presente en home (7 bloques).
+- Sync de hoy (sync-log-2026-12-17.md): 161 roles revisados,
+  0 nuevos para el sitio por esa vía, sin ingest/build/deploy.
+  El pipeline diario de hoy (commit e6a4084) tampoco publicó
+  roles nuevos: 0 nuevos, 27 re-verificados, 339 en cuarentena.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas en días anteriores por la
+  regla durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva que valga agregar.
+- Frescura: 52 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (22 días, 3 roles) y 27
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 17 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos)
+
+- Sitio en vivo sin errores (DoH Cloudflare + `curl --resolve` a
+  104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor
+  (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con
+  título y canonical correctos. Sitemap.xml (287 locs, lastmod más
+  reciente 2026-12-17) y robots.txt en 200; 404 real verificado.
+  Sin assets rotos: /main.css, /favicon.svg, feed.xml, llms.txt y
+  /manifest.webmanifest en 200. Los 143 enlaces/assets internos
+  únicos de las 5 páginas clave responden 200/308, ninguno roto.
+  La home anuncia 52 vacantes abiertas, consistente con roles.json
+  (52 open). Cabeceras de seguridad presentes (nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP).
+  JSON-LD presente (home 8 bloques, /empleos/ 50, Mercor 18,
+  categoría 8).
+- Desde la mañana el loop de mejora desplegó y se verificó en vivo:
+  manifest PWA instalable, llms.txt con vacantes, WebSite
+  SearchAction/búsqueda ?q= y la guía «Cuánto pagan los trabajos
+  de IA en español desde México (diciembre 2026)» (200; sitemap
+  pasó de 285 a 287 locs). Sin errores derivados.
+- Sync de hoy (sync-log-2026-12-17.md), sin cambio desde la
+  mañana: 161 roles revisados, 0 nuevos para el sitio por esa vía,
+  sin ingest/build/deploy. El pipeline diario de hoy (commit
+  e6a4084) tampoco publicó roles nuevos: 0 nuevos, 27
+  re-verificados, 339 en cuarentena.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas en días anteriores por la
+  regla durable (sin programa de referidos / paga bajo el piso).
+  Sin plataforma nueva que valga agregar.
+- Frescura: 52 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (22 días, 3 roles) y 27
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 18 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin hallazgos nuevos que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con título
+  y canonical correctos; home con meta description y og:title.
+  Sitemap.xml (306 locs, lastmod más reciente 2026-12-18; creció
+  desde 287 por las guías ES+EN del loop de mejora) y robots.txt en
+  200; 404 real verificado. Sin assets rotos: /main.css,
+  /favicon.svg, feed.xml, llms.txt y /manifest.webmanifest en 200.
+  Los 144 enlaces/assets internos únicos de las 5 páginas clave
+  responden 200/308, ninguno roto. La home anuncia 52 vacantes
+  abiertas, consistente con roles.json (52 open). Cabeceras de
+  seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP). JSON-LD presente
+  (home 8 bloques, /empleos/ 50, Mercor 18, categoría 8;
+  /plataformas/ sigue sin JSON-LD, hallazgo bajo ya registrado el
+  14 dic). hreflang es/en/x-default presente en home, /empleos/ y
+  /plataformas/.
+- Sync de hoy (sync-log-2026-12-18.md): 167 roles revisados,
+  0 nuevos para el sitio por esa vía, sin ingest/build/deploy.
+  El pipeline diario de hoy (commit 8201a73) tampoco publicó roles
+  nuevos: 0 nuevas, 25 re-verificadas.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano y Grayder,
+  las mismas ya evaluadas y excluidas por la regla durable (sin
+  programa de referidos / paga bajo el piso), más una nueva hoy:
+  uTest (Localization Specialists for Subtitles, México). Ese rol
+  ya fue alertado a Cassiel hoy en la revisión diaria de vacantes
+  ($450/lote de 30 clips, ~$18/hora efectivos), así que no amerita
+  aviso duplicado; para el sitio no conviene agregarla sin
+  verificar antes programa de referidos (búsqueda rápida sin
+  evidencia de uno) y encaje con la regla de referidos, pues es
+  testing/localización, no entrenamiento de IA.
+- Frescura: 52 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (23 días, 3 roles) y 25
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 18 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con título
+  y canonical correctos; home con meta description, og:title y
+  hreflang es/en/x-default. Sitemap.xml (323 locs, lastmod más
+  reciente 2026-12-18; creció desde 306 en la mañana por las guías
+  y comparativas ES+EN del loop de mejora) y robots.txt en 200; 404
+  real verificado. Sin assets rotos: /main.css, /favicon.svg,
+  feed.xml, llms.txt y /manifest.webmanifest en 200. Los enlaces/
+  assets internos únicos de las 5 páginas clave responden 200/308
+  (150 detectados; 6 son plantillas JS `esc(...)`, no enlaces
+  reales, así que 144 reales, ninguno roto). La home anuncia 52
+  vacantes abiertas, consistente con roles.json (52 open).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP). JSON-LD presente
+  (home 9 bloques, /empleos/ 50, /plataformas/ 2 —el hallazgo bajo
+  del 14 dic de /plataformas/ sin JSON-LD ya quedó resuelto—,
+  Mercor 18, categoría 8).
+- Sync de hoy (sync-log-2026-12-18.md), sin cambio desde la
+  mañana: 167 roles revisados, 0 nuevos para el sitio por esa vía,
+  sin ingest/build/deploy. El pipeline diario de hoy (commit
+  8201a73) tampoco publicó roles nuevos: 0 nuevas, 25
+  re-verificadas.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano, Grayder y
+  uTest, las mismas ya evaluadas en la mañana y excluidas por la
+  regla durable (sin programa de referidos / paga bajo el piso;
+  uTest ya alertado a Cassiel hoy por la revisión diaria y sin
+  evidencia de referidos). Sin plataforma nueva que valga agregar.
+- Frescura: 52 roles abiertos, ninguno con last_verified mayor
+  a 30 días; el más viejo es 2026-11-25 (23 días, 3 roles) y 25
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 19 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 4 roles nuevos ya alertados)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 172.67.175.31 y
+  104.21.56.5; `curl --resolve` a 172.67.175.31): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con título
+  correcto; home con canonical, hreflang es/en/x-default y 9 bloques
+  JSON-LD. Sitemap.xml (382 locs, lastmod más reciente 2026-12-19;
+  creció desde 323 ayer por las guías ES+EN del loop de mejora) y
+  robots.txt en 200; 404 real verificado. Sin assets rotos:
+  /main.css, /favicon.svg, feed.xml, llms.txt y
+  /manifest.webmanifest en 200. De los 148 enlaces/assets internos
+  únicos de las 5 páginas clave, todos responden 200/308 salvo
+  /cdn-cgi/l/email-protection sin fragmento (ofuscación de correo de
+  Cloudflare; con su #hash es el enlace mailto normal, no está roto).
+  La home anuncia 56 vacantes abiertas, consistente con roles.json
+  (56 open). Cabeceras de seguridad presentes (nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP).
+  JSON-LD presente (home 9 bloques, /empleos/ 54, /plataformas/ 2,
+  Mercor 21, categoría 9).
+- Sync de hoy (sync-log-2026-12-19.md): 175 roles revisados,
+  4 nuevos publicados con ingest/build/deploy OK y commit+push
+  (e6c949f): Mercor Reviewer: AI Agent Evaluation ($70/hora),
+  Auditor: AI Agent Evaluation ($80/hora) y Quality Lead: AI Agent
+  Evaluation ($80/hora, listón alto), más Alignerr Voice Talent -
+  Spanish (Mexico). Los 4 están en roles.json como open y ya fueron
+  alertados a Cassiel hoy en la revisión diaria de vacantes
+  (run-log-2026-12-19.md), así que no amerita aviso duplicado.
+  Alignerr AI Voice Trainer - Spanish quedó fuera por URL http
+  (no https), ya anotado en el sync.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano, Grayder y
+  uTest, las mismas ya evaluadas y excluidas por la regla durable
+  (sin programa de referidos / paga bajo el piso; uTest ya alertado
+  ayer por la revisión diaria y sin evidencia de referidos). Sin
+  plataforma nueva que valga agregar.
+- Frescura: 56 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (24 días, 3 roles) y 29
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados
+  en la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel (los roles
+  nuevos ya se alertaron por la revisión diaria). No se modificó
+  el sitio ni los datos en este monitoreo; solo se registró esta
+  entrada.
+
+## 19 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin hallazgos nuevos que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare y Google: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con título
+  correcto; home con canonical, meta description, og:title,
+  hreflang es/en/x-default y 9 bloques JSON-LD (/empleos/ 54,
+  /plataformas/ 2, Mercor 21, categoría 9). Sitemap.xml (389 locs,
+  lastmod más reciente 2026-12-19; creció desde 382 en la mañana por
+  las piezas de distribución del loop de mejora) y robots.txt en
+  200; 404 real verificado. Sin assets rotos: /main.css,
+  /favicon.svg, feed.xml, llms.txt y /manifest.webmanifest en 200.
+  De los 149 enlaces/assets internos únicos de las 5 páginas clave,
+  todos responden 200/308 salvo /cdn-cgi/l/email-protection sin
+  fragmento (ofuscación de correo de Cloudflare; con su #hash es el
+  enlace mailto normal, no está roto). La home anuncia 56 vacantes
+  abiertas, consistente con roles.json (56 open). Cabeceras de
+  seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP). Escaneo local de las
+  394 páginas HTML: ninguna sin title, meta description, canonical
+  ni h1.
+- Sync de hoy (sync-log-2026-12-19.md), sin cambio desde la mañana:
+  175 roles revisados, 4 nuevos publicados (Mercor Reviewer
+  $70/hora, Auditor $80/hora y Quality Lead $80/hora de AI Agent
+  Evaluation, más Alignerr Voice Talent - Spanish (Mexico)
+  $40–$80/hora), los 4 open en roles.json y ya alertados a Cassiel
+  hoy en la revisión diaria de vacantes, así que no amerita aviso
+  duplicado.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano, Grayder y
+  uTest, las mismas ya evaluadas y excluidas por la regla durable
+  (sin programa de referidos / paga bajo el piso; uTest ya alertado
+  por la revisión diaria y sin evidencia de referidos). Sin
+  plataforma nueva que valga agregar.
+- Frescura: 56 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (24 días, 3 roles) y 29
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta tarde. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados en
+  la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel (los roles
+  nuevos ya se alertaron por la revisión diaria). No se modificó el
+  sitio ni los datos en este monitoreo; solo se registró esta
+  entrada.
+
+## 20 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin novedad que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare y Google: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y /en/, todos en 200 con título
+  correcto; canonical, meta description, og:title y JSON-LD presentes
+  (home 9 bloques, /empleos/ 75, /plataformas/ 2, Mercor 21,
+  categoría 9; hreflang es/en/x-default en home, /empleos/,
+  /plataformas/ y Mercor). Sitemap.xml (497 locs, lastmod más
+  reciente 2026-12-20; creció desde 389 ayer por el desbloqueo de
+  AnyoneAI y las piezas del loop) y robots.txt en 200; 404 real
+  verificado. Sin assets rotos: /main.css, /favicon.svg, feed.xml,
+  llms.txt y /manifest.webmanifest en 200. De los 172 enlaces/assets
+  internos únicos de las 5 páginas clave, todos responden 200/308
+  salvo /cdn-cgi/l/email-protection sin fragmento (ofuscación de
+  correo de Cloudflare; con su #hash es el enlace mailto normal, no
+  está roto). La home anuncia 77 vacantes abiertas, consistente con
+  roles.json (77 open) más 55 de Empleos LATAM. Cabeceras de
+  seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP). Escaneo local de las
+  500 páginas HTML: ninguna sin title, meta description, canonical
+  ni h1.
+- Sync de hoy (sync-log-2026-12-20.md): 178 roles revisados, 0
+  nuevos para el sitio; sin ingest, build ni deploy por el sync
+  (tasas ya con fecha 2026-12-20).
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano, Grayder y
+  uTest, las mismas ya evaluadas y excluidas por la regla durable
+  (sin programa de referidos / paga bajo el piso), más una nueva:
+  Your Personal AI | Spanish Linguist: AI Training Contributor
+  (Mexico), $15–43/hora, México elegible, publicado 19 dic. Ya fue
+  alertado a Cassiel hoy en la revisión diaria de vacantes
+  (seen_vacancies.json: "ALERTADO 20 Dic 2026"), así que no amerita
+  aviso duplicado; para el sitio no se agrega sin evidencia de
+  programa de referidos, por la regla durable.
+- Frescura: 77 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (25 días, 3 roles) y 46
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos esta mañana. Sin idea concreta nueva que
+  amerite aviso aparte; persisten los hallazgos ya registrados en
+  la auditoría semanal del 14 dic.
+- Sin errores en vivo y sin novedad que avisar a Cassiel (el rol
+  nuevo de Your Personal AI ya se alertó por la revisión diaria).
+  No se modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 20 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedad que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare y Google: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol, /en/ y la nueva
+  /detector-estafas/, todos en 200 con título correcto; canonical,
+  meta description y og:title presentes en las páginas clave,
+  hreflang es/en/x-default donde hay equivalente EN. JSON-LD más
+  ligero que en la mañana (home 3 bloques, /empleos/ 1, Mercor 2)
+  tras el ajuste del loop de hoy (JobPosting solo en ficha, ItemList
+  en listado). Sitemap.xml en 200 con 502 locs (497 en la mañana) y
+  lastmod más reciente 2026-12-20; robots.txt en 200; 404 real
+  verificado. Sin assets rotos: /main.css, /favicon.svg, feed.xml,
+  llms.txt y /manifest.webmanifest en 200. De los 201 enlaces/assets
+  internos únicos de las páginas clave, todos responden 200/308
+  salvo /cdn-cgi/l/email-protection sin fragmento (ofuscación de
+  correo de Cloudflare, no está roto). La home anuncia 77 vacantes,
+  consistente con roles.json (77 open). Cabeceras de seguridad
+  presentes (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP). Escaneo local de las 507 páginas HTML:
+  ninguna sin title, meta description, canonical ni h1.
+- Sync de hoy (sync-log-2026-12-20.md): 178 roles revisados, 0
+  nuevos para el sitio; sin ingest, build ni deploy por el sync.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2 roles), Lilt, Rise Data Labs, Sovrano, Grayder,
+  uTest y Your Personal AI (Spanish Linguist, México, $15–43/hora),
+  las mismas ya evaluadas esta mañana: excluidas por la regla
+  durable (sin programa de referidos evidenciado / paga bajo el
+  piso) y el rol de Your Personal AI ya alertado a Cassiel en la
+  revisión diaria. Ninguna nueva que valga agregar esta tarde.
+- Frescura: 77 roles abiertos, ninguno con last_verified mayor a
+  30 días; el más viejo es 2026-11-25 (25 días, 3 roles) y 46
+  fueron verificados hoy.
+- Mejoras: sin enlaces rotos, sin roles desactualizados y sin
+  huecos de SEO nuevos. Idea menor para el loop, sin aviso aparte:
+  las 10 páginas de /categorias/ no llevan JSON-LD (ItemList como
+  en /empleos/ les daría paridad; hreflang no aplica, no hay
+  equivalente EN de categorías).
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 21 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin novedad que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5, 172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/, /plataformas/, plataforma Mercor, categoría /categorias/evaluacion-en-espanol, /en/, /contratando/ y /descubre/ en 200; títulos, canonical, meta description, og:title y h1 presentes; JSON-LD en home (3), /empleos/ (1), /plataformas/ (2), Mercor (2), /en/ (2), /contratando/ (1), /descubre/ (1); hreflang es/en/x-default en páginas con equivalente EN.
+- Enlaces internos: 234 únicos verificados 200/308, sin rotos salvo /cdn-cgi/* (skip email protection). Assets /main.css, /favicon.svg, /feed.xml, /llms.txt, /manifest.webmanifest en 200. Sitemap 530 locs lastmod 2026-12-21; robots en 200; 404 real verificado.
+- Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP).
+- Frescura: 79 roles abiertos en roles.json, 47 verificados hoy 2026-12-21, el más antiguo 2026-11-25 (dentro de 30 días). Home anuncia 79 vacantes, consistente.
+- Sync de hoy: 2 roles nuevos Mercor (Small-Business Marketer $80/h y Bookkeeper $105/h) agregados, ya alertados a Cassiel hoy (seen_vacancies.json: ALERTADO 21 Dic 2026); sin despliegue adicional requerido.
+- Plataformas marcadas como no en platforms.json: RWS TrainAI, Lilt, Rise Data Labs (excluidas por regla durable sin programa de referidos), Sovrano, Grayder, uTest y Your Personal AI (ya alertadas hoy las variantes Social Media Marketer $48-100/h y Spanish Linguist $15-43/h). Sin plataforma nueva que valga agregar.
+- SEO/Mejoras: no se detectan enlaces rotos ni roles desactualizados; categorías sin JSON-LD (paridad con /empleos/) sin equivalente EN; sin idea concreta nueva que amerite aviso aparte.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se modificó el sitio ni los datos en este monitoreo; solo se registró esta entrada.
+
+## 21 dic 2026 — Auditoría semanal (trabajaia.com; empleos.cassielrom.com 301 → canónico)
+
+### 1. Visual (navegador cloud, escritorio 1920×959, tema oscuro, 17 vistas)
+- Bien: jerarquía clara, tarjetas legibles sin encimados ni desborde
+  horizontal, logos reales o mosaico de iniciales sin imágenes rotas en
+  home, /empleos/, /plataformas/, /plataformas/mercor/,
+  /categorias/evaluacion-en-espanol/, /en/, /en/jobs/, /en/platforms/ y
+  ficha EN. Categoría es la mejor primera pantalla (primera vacante sin
+  scroll en escritorio).
+- **Crítica:** /empleos/ anuncia «79 roles abiertos y elegibles desde
+  México» pero 12 tarjetas dicen «Remoto · Perú/Ecuador/Colombia/
+  Argentina» (3 por país, verificado también por curl): la promesa de
+  elegibilidad contradice las propias tarjetas. O el titular pasa a
+  México/LATAM con país por tarjeta, o esos 12 salen del conteo MX.
+- **Media:** ninguna vacante visible sin scroll en home ni en
+  /empleos/ (ES y EN): hero de pantalla completa con mitad derecha
+  vacía + filtros expandidos ocupan más de una pantalla; barra
+  sticky de búsqueda/filtros persiste hasta FAQ/footer.
+- **Media:** frescura contradictoria en home («Tablero revisado el 21
+  de diciembre» junto a tarjetas verificadas 25/30 nov); /plataformas/
+  dice «Todas las plataformas activas» con 15 de 22 en «0 roles» y
+  botón «Aplicar» activo sin roles; hero de /plataformas/mercor/
+  desbalanceado y su paga se contradice en la misma página
+  (encabezado $20–200/hora, FAQ/meta $40–150/hora).
+- Baja: «Destacadas: Página 1 de 14» = todo el tablero (79) diluye el
+  concepto; errata «Mechnical Engineering» en tarjeta y ficha; títulos
+  duplicados por país; iconos guardar/comparar y enlaces de
+  compartir/footer ~20–32 px, justos para dedo.
+- Consola: no accesible en la herramienta; no se afirma consola limpia.
+
+### 2. Técnico (curl)
+- Sin bloqueantes: home, /empleos/, /plataformas/, plataforma Mercor,
+  categoría, /en/, /en/jobs/, /en/platforms/, /contratando/ y
+  /descubre/ en 200; empleos.cassielrom.com, http:// y www. redirigen
+  al canónico; 404 real verificado. Sitemap válido: 530 locs (157 en
+  /en/), sin URLs `.html`, los 530 en 200, lastmod 2026-11-25 a
+  2026-12-21 (18 valores, ya no uniforme). robots.txt correcto
+  (Allow: / + Sitemap). Assets en 200: main.css, main.js, hero.webp,
+  favicon.svg, og-image.jpg, feed.xml, llms.txt, manifest y los 20
+  logos referenciados. De 304 enlaces/assets internos únicos de las
+  páginas clave, sin rotos reales (solo plantillas JS `esc(...)` y
+  /cdn-cgi/l/email-protection, ofuscación de Cloudflare).
+- Baja: home y /empleos/ pesan ~271 KB de HTML cada una; conviene
+  vigilar peso al crecer el tablero.
+
+### 3. Seguridad
+- HTTPS correcto. Cabeceras presentes (mejora desde el 14 dic):
+  `x-content-type-options: nosniff`, `X-Frame-Options: DENY`,
+  `referrer-policy: strict-origin-when-cross-origin`,
+  `Permissions-Policy` restrictiva y `Cross-Origin-Opener-Policy:
+  same-origin`.
+- **Media-baja (persiste):** sin HSTS ni CSP;
+  `Access-Control-Allow-Origin: *` innecesario en el HTML. Arreglo de
+  minutos vía `_headers` de Pages.
+- Sin secretos expuestos (patrones de claves/tokens/passwords en HTML
+  clave y main.js: 0). Enlaces externos `target="_blank"` todos con
+  `rel="noopener"` (0 faltantes en las 10 páginas clave).
+
+### 4. SEO y descubrimiento
+- Título, meta description, canonical, Open Graph, lang (es-MX/en) y
+  hreflang es/en/x-default correctos donde hay equivalente EN;
+  escaneo local de 535 HTML: ninguno sin title, description,
+  canonical ni h1. JSON-LD parsea (home 3, /empleos/ 1 CollectionPage,
+  /plataformas/ 2, Mercor 2, /en/ 2).
+- **Media-baja (persiste):** JobPosting de la ficha muestreada sin
+  `validThrough` ni `employmentType` (sí baseSalary, datePosted y
+  applicantLocationRequirements MX): debilita Google for Jobs.
+  Categorías sin JSON-LD ni hreflang (sin equivalente EN, consistente).
+- Indexación (mejora vs 14 dic): `site:trabajaia.com` ya devuelve
+  guías y fichas rastreadas hace horas/días en el buscador usado.
+  Sigue sin probarse posición en Google; verificar en Search Console
+  el lunes contra la semana anterior.
+
+### 5. UX móvil vs escritorio
+- **No verificado en móvil otra vez:** la ventana cloud no permite
+  viewport ~390 px; no se afirma nada de móvil (primera vacante,
+  desbordes, filtros colapsados). En escritorio los filtros vienen
+  expandidos y empujan la primera vacante bajo el fold, lo que en
+  móvil pesaría más si se repite. La pasada móvil sigue pendiente y
+  es el hueco de verificación más viejo de esta auditoría.
+
+### 6. Tracción y retención (vs. competencia)
+- Humans Wanted (21 dic): 11,672 proyectos de 124 plataformas,
+  matching por entrevista de 3 min, un correo semanal con matches,
+  alertas Telegram por palabra clave/profesión/país y páginas por
+  país («710 proyectos nombran México», cómo paga cada plataforma en
+  México). Su motor es alerta + matching, no el listado.
+- Propuestas concretas (Pareto): (1) arreglar la contradicción de
+  elegibilidad/conteo (§1/§7), que resta confianza justo donde se
+  decide aplicar; (2) alertas de roles nuevos (correo ya capturado
+  vía Buttondown, digest #1 pendiente de prueba; Telegram sigue sin
+  integrar) enganchadas al sync diario; (3) página «cómo te pagan
+  desde México» por plataforma, adaptando el formato país de la
+  competencia con datos propios verificados; (4) completar
+  JobPosting (validThrough/employmentType) para Google for Jobs.
+
+### 7. Versión en inglés (/en/)
+- /en/, /en/jobs/, /en/platforms/ y fichas EN en 200, lang="en",
+  hreflang es/en/x-default correcto (x-default → ES) y el botón de
+  aplicar EN lleva el mismo link de referido que su equivalente ES
+  (verificado en ficha Mercor: misma URL con referralCode).
+- **Crítica (persiste, creció):** ES publica 79 roles y EN 49 con la
+  misma promesa «eligible from Mexico» (AnyoneAI 36→15, Mercor
+  21→13); la ficha EN además filtra «76 of 79 AI roles with a
+  referral link», contradiciendo el 49 de /en/jobs/. /en/ no muestra
+  total ni barra de estadísticas (la ES sí) y sus destacadas son
+  6 frente a 79 en ES.
+- **Media:** español mezclado en ficha EN («More roles for you in
+  México», «$350/hora», «Evaluación generalista» junto a «$350/hr» en
+  la misma página; verificado también por curl en ficha Mercor EN);
+  rango Mercor cambia por idioma ($20–200 ES, $25–200 EN). Baja:
+  filtros duplicados por capitalización («Generalist Evaluation» /
+  «Generalist evaluation»), «Privacy (ES)» en footer EN.
+
+### Veredicto
+Técnicamente sano (530/530 URLs en 200, sin enlaces rotos, sin
+secretos, cabeceras mejoradas, indexación ya visible), pero con tres
+contradicciones visibles que sí ameritan aviso a Cassiel: (1) 12
+tarjetas de Perú/Ecuador/Colombia/Argentina dentro de «79 elegibles
+desde México» [crítica], (2) paridad EN 49 vs 79 y fuga del «76 of
+79» en fichas EN [crítica], (3) español mezclado y rangos Mercor
+inconsistentes por página/idioma [media]. Persisten sin cambio:
+primera vacante bajo el fold en home/empleos, HSTS/CSP ausentes,
+JobPosting incompleto y pasada móvil ~390 px sin verificar. No se
+modificó el sitio ni los datos; solo auditoría.
