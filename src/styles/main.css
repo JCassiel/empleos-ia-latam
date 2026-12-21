@@ -2957,3 +2957,13 @@ html.reduced-motion *::after {
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
+
+/* Captación tras la vacante #3 en /mejor-pagadas/ (loop 21 dic ronda
+   01:27): bloque discreto de una línea, sin cuadro grande; el correo
+   se pide tras ver valor y la primera tarjeta sube al fold 390px.
+   RSS top 10% de la cabecera a 44px (AntiGravity 390: 19px). */
+.capture-inline { margin: 1rem 0; }
+.page-header--compact .section-meta a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  padding: 0 0.25rem; font-weight: 600;
+}

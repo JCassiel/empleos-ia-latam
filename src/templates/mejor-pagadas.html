@@ -10,6 +10,17 @@
     <p class="page-subtitle">Top {{ top_count }} por paga máxima publicada, con referido verificado. La paga es la publicada, no una promesa. Actualizado: {{ reference_label }}. <a href="#titulo-mejor-pagadas">Ir al #1 ↓</a></p>
     {{{ top_decile_line }}}
     <p class="share-line"><span>Compartir:</span> <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+
+<section class="section section--compact" aria-labelledby="titulo-mejor-pagadas">
+  <div class="container">
+    <div class="section-header section-header--compact">
+      <h2 class="section-title" id="titulo-mejor-pagadas">Top {{ top_count }} por paga máxima</h2>
+      <p class="section-meta">Ordenado por el techo del rango publicado; revisa dificultad y fecha en cada ficha.</p>
+    </div>
+    {{{ top_roles_first_html }}}
+    <div class="capture-inline">
     <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form" aria-label="Alertas de vacantes por correo" style="margin-top:8px;max-width:520px">
       <label for="newsletter-email-mejor-pagadas">Alerta del top 10% por correo, gratis</label>
       <div class="email-row">
@@ -22,16 +33,8 @@
       </div>
       <p class="form-note" role="status" style="margin:4px 0 0;font-size:.85rem">Semanal, sin spam; baja cuando quieras.</p>
     </form>
-  </div>
-</section>
-
-<section class="section section--compact" aria-labelledby="titulo-mejor-pagadas">
-  <div class="container">
-    <div class="section-header section-header--compact">
-      <h2 class="section-title" id="titulo-mejor-pagadas">Top {{ top_count }} por paga máxima</h2>
-      <p class="section-meta">Ordenado por el techo del rango publicado; revisa dificultad y fecha en cada ficha.</p>
     </div>
-    {{{ top_roles_html }}}
+    {{{ top_roles_rest_html }}}
     <p>¿Ninguno encaja con tu perfil? Revisa <a href="/empleos/">todos los roles abiertos</a> o las <a href="/guias/">guías por profesión y plataforma</a>.</p>
   </div>
 </section>

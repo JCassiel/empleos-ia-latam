@@ -10092,22 +10092,31 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             r["title"],
         ),
     )[:10]
+    # Loop 21 dic ronda 01:27: la captación de correo sale de la
+    # cabecera y va tras la vacante #3 (primera tarjeta en el fold a
+    # 390px; el correo se pide tras ver valor, no antes).
     if top_roles:
-        top_roles_html = (
+        cards = [
+            render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
+            for r in top_roles
+        ]
+        top_roles_first_html = (
             '<div class="ledger ledger--standalone">\n'
-            + "\n".join(
-                render_role_card(role_card_tpl, r, platform_by_id.get(r["platform_id"]))
-                for r in top_roles
-            )
-            + "\n</div>"
+            + "\n".join(cards[:3]) + "\n</div>"
+        )
+        top_roles_rest_html = (
+            '<div class="ledger ledger--standalone">\n'
+            + "\n".join(cards[3:]) + "\n</div>"
+            if len(cards) > 3 else ""
         )
     else:
-        top_roles_html = (
+        top_roles_first_html = (
             '<div class="empty-state">'
             "<p>Aún no hay roles con paga publicada y enlace de referido. "
             'Revisa <a href="/empleos/">todos los roles abiertos</a>.</p>'
             "</div>"
         )
+        top_roles_rest_html = ""
     decile_threshold, decile_n = top_decile_threshold(
         open_roles, platform_by_id)
     decile_line = (
@@ -10156,7 +10165,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "top_count": str(len(top_roles)),
             "top_decile_line": decile_line,
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
-            "top_roles_html": top_roles_html,
+            "top_roles_first_html": top_roles_first_html,
+            "top_roles_rest_html": top_roles_rest_html,
             "share_url": whatsapp_share_url(
                 share_title,
                 "/mejor-pagadas/", site["domain"],
