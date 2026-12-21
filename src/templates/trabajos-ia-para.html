@@ -1,0 +1,77 @@
+<!-- src/templates/trabajos-ia-para.html — Trabajos de IA por perfil
+     (loop 20 dic 2026 ronda 22:42, idea Gemini 21:57). Competencias
+     EN copiables arriba y vacantes compatibles debajo, solo con
+     referido verificado; compatibilidad = tipo de rol declarado,
+     nunca promete selección, elegibilidad ni pago. -->
+<style>
+.tp-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.tp-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.tp-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.tp-card h2{font-size:19px;margin:0 0 8px}
+.tp-list{list-style:none;margin:0;padding:0}
+.tp-list li{border-top:1px solid var(--border,#ccc);padding:10px 0;font-size:15px;line-height:1.55}
+.tp-list li:first-child{border-top:0;padding-top:0}
+.tp-en{display:block;font-weight:700;margin:2px 0;overflow-wrap:break-word}
+.tp-copy{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-top:6px;border:1.5px solid var(--ink-mute,#666);border-radius:12px;background:transparent;color:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.tp-jobs{list-style:none;margin:0;padding:0}
+.tp-job{display:block;padding:12px 0;border-top:1px solid var(--border,#ccc);text-decoration:none;color:inherit}
+.tp-job:first-child{border-top:0}
+.tp-job b{display:block;font-size:16px;line-height:1.35}
+.tp-job span{display:block;font-size:14px;line-height:1.5;margin-top:2px}
+.tp-cta{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:14px;background:var(--copper,#b84a26);color:var(--copper-fg,#fff);font-weight:700;text-decoration:none}
+.tp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tp-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.tp-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.tp-copy:focus-visible,.tp-job:focus-visible,.tp-cta:focus-visible,.tp-links a:focus-visible,.tp-share a:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.tp-copy{transition:background-color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container tp-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <a href="/trabajos-ia-para/">Trabajos de IA por perfil</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ profile_name }}</span>
+    </nav>
+    <h1 class="page-title">{{ heading }}</h1>
+    <p class="tp-note">{{ intro }}</p>
+    <p><a class="tp-cta" href="#vacantes">{{ cta_label }}</a></p>
+
+    <div class="tp-card">
+      <h2>Tus competencias en inglés, listas para copiar</h2>
+      <p class="tp-note">Úsalas solo si describen experiencia real tuya y adapta el dato concreto (años, herramientas, tipo de clientes o alumnos). Inventar experiencia se nota en la primera evaluación.</p>
+      <p class="tp-note" id="tp-copied" aria-live="polite"></p>
+      <ul class="tp-list">{{{ skills_html }}}</ul>
+    </div>
+
+    <div class="tp-card" id="vacantes">
+      <h2>Vacantes compatibles abiertas hoy</h2>
+      <p class="tp-note">{{ jobs_note }}</p>
+      <ul class="tp-jobs">{{{ jobs_html }}}</ul>
+      <div class="tp-links">
+        <a href="/descubre/?utm_source=trabajos-ia-para&amp;utm_medium=perfil">Haz match con más vacantes</a>
+        <a href="/traducir-experiencia-a-ia/">Traducir otra experiencia</a>
+      </div>
+    </div>
+
+    <div class="tp-card">
+      <h2>Antes de postularte</h2>
+      <p class="tp-note">Confirma en la ficha de cada vacante el país elegible, el idioma y la paga publicada: aquí solo listamos vacantes abiertas con enlace de referido verificado y compatibilidad por tipo de rol declarado. Nada de esto garantiza selección, horas ni pagos; cada plataforma decide con su propia evaluación. Ninguna plataforma legítima te pide dinero por WhatsApp para postularte. ¿Te llegó una oferta rara? <a href="/que-significa-esta-vacante/">Pégala en el interpretador</a> y revisa su letra chica.</p>
+      <p class="tp-note">Otros perfiles: {{{ other_profiles_html }}}</p>
+      <p class="tp-share">Compartir: <a href="{{ share_url }}" rel="noopener" target="_blank">WhatsApp</a> · <a href="{{ share_telegram_url }}" rel="noopener" target="_blank">Telegram</a> · <a href="{{ share_linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var copied=document.getElementById('tp-copied');
+  document.querySelectorAll('.tp-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.getAttribute('data-copy')||'';
+      function done(){copied.textContent='Frase copiada. Adáptala con tu dato real antes de pegarla.';}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done,function(){copied.textContent=text;});
+      }else{copied.textContent=text;}
+    });
+  });
+})();
+</script>

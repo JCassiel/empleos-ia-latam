@@ -8660,6 +8660,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "traducir-experiencia-a-ia.html")
     que_significa_tpl = load_template(
         TEMPLATES_DIR / "que-significa-esta-vacante.html")
+    trabajos_para_tpl = load_template(
+        TEMPLATES_DIR / "trabajos-ia-para.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10551,6 +10553,209 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/que-significa-esta-vacante/")
+
+    # 5c-bis6m. Trabajos de IA por perfil (/trabajos-ia-para/<perfil>/):
+    # intención «trabajos de IA para docentes/finanzas/atención al
+    # cliente»; competencias EN copiables + vacantes compatibles solo
+    # con referido verificado, compatibilidad por tipo declarado o
+    # título (finanzas), nunca promete selección (loop 22:42, Gemini
+    # 21:57 + Astra 6.3 Light 22:42: CTA ancho completo, vacío honesto).
+    _tp_profiles = [
+        {
+            "slug": "docentes", "name": "Docentes",
+            "heading": "Trabajos de IA para docentes: tu criterio ya es la vacante",
+            "intro": ("Evaluar respuestas de IA es, en el fondo, calificar "
+                      "con rúbrica y justificar la nota: justo lo que un "
+                      "docente hace a diario. Abajo tienes tus competencias "
+                      "en inglés listas para copiar y las vacantes abiertas "
+                      "compatibles con ese perfil, solo con enlace de "
+                      "referido verificado."),
+            "types": {"Evaluación en español", "Rúbricas / evaluación",
+                      "Evaluación generalista"},
+            "title_re": None,
+            "skills": [
+                ("Calificar contra una rúbrica y justificar cada nota",
+                 "Experienced in rubric-based assessment with written justification for each score"),
+                ("Detectar errores de razonamiento y explicarlos claro",
+                 "Skilled at spotting reasoning errors and explaining corrections clearly"),
+                ("Dar retroalimentación útil y accionable",
+                 "Provides specific, actionable feedback that improves the next attempt"),
+                ("Seguir lineamientos detallados sin perder criterio",
+                 "Follows detailed guidelines while applying sound professional judgment"),
+            ],
+        },
+        {
+            "slug": "finanzas", "name": "Finanzas y contabilidad",
+            "heading": "Trabajos de IA para finanzas: revisa lo que la IA calcula",
+            "intro": ("Las plataformas buscan contadores y financieros que "
+                      "detecten errores en trabajo generado por IA: cifras "
+                      "que no cuadran, supuestos flojos, reportes mal "
+                      "armados. Abajo, tus competencias en inglés y las "
+                      "vacantes de finanzas abiertas con referido verificado."),
+            "types": {"Finanzas / contabilidad"},
+            "title_re": r"financ|account|tax|quant",
+            "skills": [
+                ("Revisar estados y reportes financieros buscando errores",
+                 "Reviews financial statements and reports to detect errors and inconsistencies"),
+                ("Validar cifras contra su fuente y documentar diferencias",
+                 "Validates figures against source documents and documents every discrepancy"),
+                ("Explicar supuestos y riesgos con criterio profesional",
+                 "Explains assumptions, estimates and risks with professional judgment"),
+                ("Trabajar con hojas de cálculo y datos estructurados",
+                 "Comfortable working with spreadsheets and structured financial data"),
+            ],
+        },
+        {
+            "slug": "atencion-al-cliente", "name": "Atención al cliente",
+            "heading": "Trabajos de IA para atención al cliente: tu paciencia vale",
+            "intro": ("Quien atiende clientes sabe leer intención, tono y "
+                      "frustración entre líneas: eso mismo se evalúa en las "
+                      "respuestas de un asistente de IA. Abajo, tus "
+                      "competencias en inglés y las vacantes abiertas "
+                      "compatibles, solo con referido verificado."),
+            "types": {"Evaluación generalista", "Evaluación en español",
+                      "Entrenamiento de IA"},
+            "title_re": None,
+            "skills": [
+                ("Entender qué pide el cliente aunque lo diga mal",
+                 "Identifies the real user intent behind unclear or frustrated messages"),
+                ("Responder claro, amable y sin rodeos",
+                 "Writes clear, friendly, to-the-point responses in Spanish and English"),
+                ("Seguir guiones y políticas sin sonar robot",
+                 "Follows scripts and policies while keeping a natural, human tone"),
+                ("Documentar casos y escalar con contexto completo",
+                 "Documents cases thoroughly and escalates with full context"),
+            ],
+        },
+    ]
+    _tp_hub_links = []
+    for _tp in _tp_profiles:
+        _tp_roles = [
+            r for r in open_roles
+            if has_referral(r, platform_by_id.get(r["platform_id"]))
+            and (r["type"] in _tp["types"]
+                 or (_tp["title_re"] and re.search(
+                     _tp["title_re"], r["title"], re.IGNORECASE)))
+        ]
+        _tp_roles.sort(
+            key=lambda r: parse_pay_top(r.get("pay")) or 0, reverse=True)
+        _tp_shown = _tp_roles[:12]
+        _tp_path = f"/trabajos-ia-para/{_tp['slug']}/"
+        _tp_hub_links.append((_tp["name"], _tp_path, len(_tp_roles)))
+        _tp_skills_html = "".join(
+            f'<li>{html.escape(es)}'
+            f'<span class="tp-en" lang="en">{html.escape(en)}</span>'
+            f'<button type="button" class="tp-copy" '
+            f'data-copy="{html.escape(en, quote=True)}">Copiar frase</button></li>'
+            for es, en in _tp["skills"])
+        if _tp_shown:
+            _tp_jobs_html = "".join(
+                f'<li><a class="tp-job" href="/empleos/{html.escape(r["id"])}/'
+                f'?utm_source=trabajos-ia-para&amp;utm_medium={_tp["slug"]}">'
+                f'<b>{html.escape(r["title"])}</b>'
+                f'<span>{html.escape(r["platform"])} · {html.escape(r["type"])}'
+                + (f' · Paga publicada: {html.escape(r["pay"])}'
+                   if r.get("pay") else " · Paga no publicada")
+                + ' · Referido verificado ›</span></a></li>'
+                for r in _tp_shown)
+            _tp_jobs_note = (
+                f"Hoy hay {len(_tp_roles)} vacantes abiertas compatibles "
+                f"con este perfil y con referido verificado"
+                + (f"; mostramos las {len(_tp_shown)} de mayor paga "
+                   "publicada." if len(_tp_roles) > len(_tp_shown) else ".")
+                + " La compatibilidad es por tipo de rol declarado, no "
+                  "una promesa de que pidan tu profesión.")
+            _tp_cta = f"Ver {len(_tp_roles)} vacantes compatibles ↓"
+        else:
+            _tp_jobs_html = (
+                '<li><a class="tp-job" href="/descubre/">'
+                '<b>Explorar otros empleos de IA</b>'
+                '<span>Ver el mazo de vacantes abiertas con referido ›'
+                '</span></a></li>')
+            _tp_jobs_note = (
+                "Hoy no encontramos vacantes abiertas relacionadas con "
+                "este perfil. Vuelve pronto: el catálogo se actualiza y "
+                "esta página se regenera sola.")
+            _tp_cta = "Ver vacantes abiertas ↓"
+        _tp_others = " · ".join(
+            f'<a href="/trabajos-ia-para/{o["slug"]}/">{html.escape(o["name"])}</a>'
+            for o in _tp_profiles if o["slug"] != _tp["slug"])
+        _tp_content = render_template(trabajos_para_tpl, {
+            "profile_name": _tp["name"],
+            "heading": _tp["heading"],
+            "intro": _tp["intro"],
+            "cta_label": _tp_cta,
+            "skills_html": _tp_skills_html,
+            "jobs_note": _tp_jobs_note,
+            "jobs_html": _tp_jobs_html,
+            "other_profiles_html": _tp_others,
+            "share_url": whatsapp_share_url(_tp["heading"], _tp_path,
+                                            site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                _tp["heading"], _tp_path, site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                _tp["heading"], _tp_path, site["domain"]),
+        })
+        pages[f"trabajos-ia-para/{_tp['slug']}/index.html"] = render_page(
+            page_title=f"{_tp['heading']} — {site['site_name']}",
+            meta_description=(
+                f"Vacantes de entrenamiento de IA compatibles con "
+                f"{_tp['name'].lower()}, solo con referido verificado, "
+                f"y tus competencias en inglés listas para copiar."),
+            canonical_path=_tp_path,
+            content_html=_tp_content,
+            active_nav="",
+            extra_head_html=(
+                "" if _tp_roles else
+                '<meta name="robots" content="noindex, follow">'),
+        )
+        if _tp_roles:
+            sitemap_paths.append(_tp_path)
+    _tp_hub_html = "".join(
+        f'<li><a class="tp-job" href="{path}">'
+        f'<b>Trabajos de IA para {html.escape(name.lower())}</b>'
+        f'<span>{n} vacantes compatibles abiertas con referido '
+        f'verificado ›</span></a></li>'
+        for name, path, n in _tp_hub_links)
+    _tp_hub_content = render_template(trabajos_para_tpl, {
+        "profile_name": "Todos los perfiles",
+        "heading": "Trabajos de IA según tu perfil, sin empezar de cero",
+        "intro": ("No necesitas ser programador para entrenar IA: las "
+                  "plataformas buscan criterio de docentes, financieros y "
+                  "gente de atención al cliente. Elige tu perfil y copia "
+                  "tus competencias en inglés."),
+        "cta_label": "Ver perfiles ↓",
+        "skills_html": ("<li>Elige tu perfil abajo: cada página trae "
+                        "tus competencias en inglés listas para copiar "
+                        "y las vacantes compatibles de hoy.</li>"),
+        "jobs_note": "Cada perfil lista solo vacantes abiertas con "
+                     "referido verificado.",
+        "jobs_html": _tp_hub_html,
+        "other_profiles_html": " · ".join(
+            f'<a href="{path}">{html.escape(name)}</a>'
+            for name, path, _n in _tp_hub_links),
+        "share_url": whatsapp_share_url(
+            "Trabajos de IA según tu perfil",
+            "/trabajos-ia-para/", site["domain"]),
+        "share_telegram_url": telegram_share_url(
+            "Trabajos de IA según tu perfil",
+            "/trabajos-ia-para/", site["domain"]),
+        "share_linkedin_url": linkedin_share_url(
+            "Trabajos de IA según tu perfil",
+            "/trabajos-ia-para/", site["domain"]),
+    })
+    pages["trabajos-ia-para/index.html"] = render_page(
+        page_title=(f"Trabajos de IA por perfil: docentes, finanzas y "
+                    f"atención al cliente — {site['site_name']}"),
+        meta_description=(
+            "Trabajos remotos de entrenamiento de IA según tu experiencia: "
+            "docencia, finanzas o atención al cliente, con referido "
+            "verificado."),
+        canonical_path="/trabajos-ia-para/",
+        content_html=_tp_hub_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/trabajos-ia-para/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN
