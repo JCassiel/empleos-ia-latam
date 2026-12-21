@@ -1,0 +1,98 @@
+<!-- src/templates/detector-estafas.html — Detector local de mensajes
+     sospechosos (loop 20 dic 2026): pega el mensaje y reglas locales lo
+     revisan SOLO en el navegador. Sin fetch, sin storage. Nunca declara
+     estafa ni legitima: marca señales para revisar con calma. -->
+<style>
+.de-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.de-note{font-size:13px;opacity:.8;margin:4px 0 12px}
+.de-input{width:100%;min-height:132px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit;resize:vertical}
+.de-actions{display:flex;gap:8px;margin:10px 0}
+.de-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
+.de-btn[disabled]{opacity:.45;cursor:default}
+.de-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--border,#ccc);color:inherit}
+.de-result{padding:14px 2px;border-top:1px solid var(--border,#ddd);min-height:44px}
+.de-result b{display:block}
+.de-result ul{margin:8px 0;padding-left:20px}
+.de-result li{margin:4px 0}
+.de-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.de-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:600}
+</style>
+<section class="page-header">
+  <div class="container de-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Detector de estafas</span>
+    </nav>
+    <h1 class="page-title">¿Este mensaje de trabajo es sospechoso?</h1>
+    <p class="de-note">Pega el mensaje que te llegó por WhatsApp, Telegram o correo. Se revisa solo en tu navegador con reglas locales: no se envía ni se guarda nada. Esto no prueba que sea estafa ni que sea legítimo; solo marca señales para que revises con calma antes de pagar, subir tu INE o dar clic.</p>
+    <label for="de-input" class="section-meta">Mensaje a revisar</label>
+    <textarea id="de-input" class="de-input" autocomplete="off" spellcheck="false" placeholder="Pega aquí el mensaje completo, con el enlace si trae uno"></textarea>
+    <div class="de-actions">
+      <button type="button" id="de-check" class="btn btn--primary de-btn" disabled>Revisar señales</button>
+      <button type="button" id="de-clear" class="de-btn de-btn--ghost" hidden>Borrar</button>
+    </div>
+    <div id="de-result" aria-live="polite"></div>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/verificar-dominio/">Verificar un dominio</a> · <a href="/estafas/">Guía anti-estafas</a></p>
+    <noscript><p class="de-result">Esta revisión necesita JavaScript porque corre en tu navegador. Sin él, lee la <a href="/estafas/">guía anti-estafas</a> y compara el dominio en <a href="/verificar-dominio/">verificar dominio</a>.</p></noscript>
+  </div>
+</section>
+<script>
+(function(){
+  var input=document.getElementById('de-input'),btn=document.getElementById('de-check'),
+      clear=document.getElementById('de-clear'),out=document.getElementById('de-result');
+  var RULES=[
+    {w:3,t:'Te piden pagar para empezar (cuota, kit, curso, «activación» o depósito): un empleo legítimo no cobra por contratarte.',
+     re:/(paga|pagar|deposita|dep[oó]sito|cuota|transferencia).{0,40}(activaci[oó]n|kit|curso|registro|inscripci[oó]n|empezar|ingresar)|cuota de (registro|inscripci[oó]n)/i},
+    {w:3,t:'Te piden INE, pasaporte, selfie con documento o datos bancarios antes de un proceso formal en el sitio oficial.',
+     re:/(ine|pasaporte|selfie con|clabe|tarjeta|cuenta bancaria|n[uú]mero de cuenta)/i},
+    {w:3,t:'Te piden código de verificación, contraseña o que compartas pantalla: nadie legítimo necesita eso.',
+     re:/(c[oó]digo de verificaci[oó]n|contrase[nñ]a|comparte (tu )?pantalla|anydesk|teamviewer)/i},
+    {w:2,t:'Promesa de ingreso alto por tareas mínimas o «sin experiencia» con paga fuera de mercado.',
+     re:/(gana|ganar|ingreso).{0,30}(\$|usd|d[oó]lares|pesos).{0,30}(d[ií]a|semana|hora)|sin experiencia.{0,40}(\$|usd)/i},
+    {w:2,t:'Urgencia artificial: «solo hoy», cupos que se acaban o presión para decidir ya.',
+     re:/(solo hoy|[uú]ltimos? (cupos|lugares)|urgente|act[uú]a ya|antes de que|se acaba)/i},
+    {w:2,t:'Enlace acortado o dominio raro que no deja ver quién está detrás.',
+     re:/(bit\.ly|tinyurl|t\.co|rb\.gy|goo\.gl|cutt\.ly|shorturl)/i},
+    {w:2,t:'Te contactaron sin que postularas, o el «reclutador» escribe desde un número/correo personal.',
+     re:/(vimos tu perfil|te contactamos|tu n[uú]mero fue seleccionado|fuiste seleccionado)/i},
+    {w:1,t:'Te mueven a Telegram/WhatsApp para «seguir el proceso» fuera de la plataforma oficial.',
+     re:/(telegram|whatsapp).{0,40}(proceso|registro|entrevista|seguir|continuar)/i},
+    {w:1,t:'Paga solo por criptomonedas, gift cards o métodos sin rastro.',
+     re:/(cripto|bitcoin|usdt|gift card|tarjeta de regalo)/i},
+    {w:1,t:'Errores graves de ortografía o texto genérico sin nombre de empresa, rol ni requisitos.',
+     re:/(estimado candidato|apreciado usuario|oportunidad laboral incre[ií]ble)/i},
+    {w:1,t:'Te piden descargar una app o archivo fuera de la tienda oficial.',
+     re:/(descarga (la|esta) app|instala (la|esta) aplicaci[oó]n|\.apk)/i},
+    {w:1,t:'«Contratación inmediata» sin entrevista, prueba ni contrato.',
+     re:/(contrataci[oó]n inmediata|sin entrevista|empiezas hoy mismo)/i}
+  ];
+  input.addEventListener('input',function(){btn.disabled=input.value.trim().length<20;clear.hidden=!input.value;});
+  clear.addEventListener('click',function(){input.value='';out.innerHTML='';btn.disabled=true;clear.hidden=true;input.focus();});
+  btn.addEventListener('click',function(){
+    var text=input.value,hits=[],score=0;
+    RULES.forEach(function(r){if(r.re.test(text)){hits.push(r);score+=r.w;}});
+    var level,advice;
+    if(score>=4){level='Varias señales graves: pausa antes de seguir';
+      advice='No pagues, no subas documentos y no des clic desde ese mensaje. Busca la empresa escribiendo tú mismo su sitio oficial y confirma ahí si el rol existe.';}
+    else if(score>=2){level='Hay señales para revisar con calma';
+      advice='No es prueba de estafa, pero verifica el dominio y busca el rol en el sitio oficial de la empresa antes de compartir datos.';}
+    else{level='Pocas señales en este texto';
+      advice='Eso no garantiza que sea legítimo: un mensaje limpio también puede venir de un impostor. Confirma siempre en el sitio oficial.';}
+    out.innerHTML='';
+    var box=document.createElement('div');box.className='de-result';
+    var b=document.createElement('b');b.textContent=level;box.appendChild(b);
+    var p=document.createElement('p');p.textContent=advice;box.appendChild(p);
+    if(hits.length){
+      var ul=document.createElement('ul');
+      hits.forEach(function(h){var li=document.createElement('li');li.textContent=h.t;ul.appendChild(li);});
+      box.appendChild(ul);
+    }
+    var links=document.createElement('div');links.className='de-links';
+    [['/verificar-dominio/','Verificar el dominio'],['/estafas/','Guía anti-estafas'],
+     ['/descubre/','Vacantes con referido verificado'],['/en-espanol/','Vacantes en español']
+    ].forEach(function(l){var a=document.createElement('a');a.href=l[0];a.textContent=l[1];links.appendChild(a);});
+    box.appendChild(links);
+    out.appendChild(box);
+  });
+})();
+</script>

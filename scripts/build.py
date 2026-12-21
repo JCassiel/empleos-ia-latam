@@ -3732,7 +3732,7 @@ def build_estafas_page(
       <li><strong>Promesas de salario fijo garantizado sin evaluación:</strong> el trabajo real paga por hora trabajada o tarea aprobada tras pasar un assessment técnico.</li>
       <li><strong>Solicitud anticipada de selfie + INE fuera de verificación formal:</strong> solo completa KYC en portales legítimos oficiales (Stripe, Persona, Onfido) dentro del dominio oficial.</li>
     </ul>
-    <p>¿Te llegó un enlace o correo dudoso? <a href="/verificar-dominio/">Compáralo en tu navegador contra el directorio de dominios</a>, sin enviarlo a ningún servidor.</p>
+    <p>¿Te llegó un enlace o correo dudoso? <a href="/verificar-dominio/">Compáralo en tu navegador contra el directorio de dominios</a> o pega el mensaje completo en el <a href="/detector-estafas/">detector de señales</a>, sin enviarlo a ningún servidor.</p>
     <h2>Directorio de dominios oficiales verificados ({len(platforms)} plataformas)</h2>
     <div class="table-scroll">
     <table class="data-table estafas-table">
@@ -8602,6 +8602,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
     verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
+    detector_estafas_tpl = load_template(TEMPLATES_DIR / "detector-estafas.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10132,6 +10133,36 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/verificar-dominio/")
+
+    # 5c-bis6b. Detector local de mensajes (/detector-estafas/): reglas
+    # en el navegador sobre el texto pegado; complementa verificar
+    # dominio sin declarar estafa ni legitimidad.
+    de_content = render_template(
+        detector_estafas_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Revisa si un mensaje de trabajo es sospechoso",
+                "/detector-estafas/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Revisa si un mensaje de trabajo es sospechoso",
+                "/detector-estafas/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Revisa si un mensaje de trabajo es sospechoso",
+                "/detector-estafas/", site["domain"]),
+        },
+    )
+    pages["detector-estafas/index.html"] = render_page(
+        page_title=f"Detector de estafas de empleo en IA — {site['site_name']}",
+        meta_description=(
+            "Pega el mensaje sospechoso de WhatsApp, Telegram o correo y "
+            "revisa sus señales en tu navegador. Sin enviar nada a un "
+            "servidor y sin acusar en falso."
+        ),
+        canonical_path="/detector-estafas/",
+        content_html=de_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/detector-estafas/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

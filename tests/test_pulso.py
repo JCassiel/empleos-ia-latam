@@ -87,3 +87,16 @@ def test_verificar_dominio_catalogo_registrado_sin_declarar_estafa():
     build = (ROOT / "scripts/build.py").read_text()
     assert 'sitemap_paths.append("/verificar-dominio/")' in build
     assert 'href="/verificar-dominio/"' in build
+
+
+def test_detector_estafas_local_sin_acusar():
+    tpl = (ROOT / "src/templates/detector-estafas.html").read_text()
+    for needle in ("no se envía ni se guarda", "no prueba que sea estafa",
+                   "/verificar-dominio/", "/estafas/", "/descubre/",
+                   "aria-live"):
+        assert needle in tpl
+    for banned in ("fetch(", "localStorage"):
+        assert banned not in tpl
+    build = (ROOT / "scripts/build.py").read_text()
+    assert 'sitemap_paths.append("/detector-estafas/")' in build
+    assert 'href="/detector-estafas/"' in build
