@@ -77,3 +77,14 @@ def test_enlaces_internos_novedades_y_con_vacantes_hoy():
         encoding="utf-8")
     assert "/contratando/?utm_source=novedades&utm_medium=interno" in novedades
     assert "/contratando/?utm_source=con-vacantes-hoy" in hoy
+
+
+def test_sin_activo_fuera_de_seccion_y_chevron_summary():
+    root = Path(__file__).resolve().parents[1]
+    build = (root / "scripts/build.py").read_text(encoding="utf-8")
+    bloque = build.split('canonical_path="/contratando/"', 1)[1][:400]
+    assert 'active_nav=""' in bloque
+    tpl = (root / "src/templates/contratando.html").read_text(
+        encoding="utf-8")
+    assert "summary::after" in tpl
+    assert "details[open] summary::after" in tpl

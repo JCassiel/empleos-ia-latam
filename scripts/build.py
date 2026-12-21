@@ -10492,7 +10492,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )[:160],
         canonical_path="/contratando/",
         content_html=contratando_content,
-        active_nav="empleos",
+        # Página propia, no sección Empleos: sin activo en el nav
+        # (AntiGravity 390, 21 dic: «Empleos» activo fuera de sección).
+        active_nav="",
         extra_head_html=contratando_faq_jsonld(contratando),
     )
     sitemap_paths.append("/contratando/")
