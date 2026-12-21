@@ -67,3 +67,13 @@ def test_faq_jsonld_cifras_vivas_sin_garantias():
     tpl = (Path(__file__).resolve().parents[1]
            / "src/templates/contratando.html").read_text(encoding="utf-8")
     assert "Respuesta rápida" in tpl
+
+
+def test_enlaces_internos_novedades_y_con_vacantes_hoy():
+    root = Path(__file__).resolve().parents[1]
+    novedades = (root / "src/templates/novedades.html").read_text(
+        encoding="utf-8")
+    hoy = (root / "src/templates/con-vacantes-hoy.html").read_text(
+        encoding="utf-8")
+    assert "/contratando/?utm_source=novedades&utm_medium=interno" in novedades
+    assert "/contratando/?utm_source=con-vacantes-hoy" in hoy
