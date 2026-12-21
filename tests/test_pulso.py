@@ -80,7 +80,9 @@ def test_verificar_dominio_catalogo_registrado_sin_declarar_estafa():
     }]
     tpl = (ROOT / "src/templates/verificar-dominio.html").read_text()
     for needle in ("no prueba que sea estafa", "no se envía ni se guarda",
-                   "xn--", "Subdominio de", "/estafas/"):
+                   "xn--", "Subdominio de", "/estafas/", "/detector-estafas/",
+                   "vd-share", "min-height:44px", "2px solid var(--ink-mute",
+                   ".vd-input::placeholder"):
         assert needle in tpl
     for banned in ("fetch(", "localStorage"):
         assert banned not in tpl

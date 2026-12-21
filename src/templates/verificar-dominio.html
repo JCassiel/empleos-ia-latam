@@ -6,14 +6,17 @@
 <style>
 .vd-wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .vd-note{font-size:13px;opacity:.8;margin:4px 0 12px}
-.vd-input{width:100%;min-height:52px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit}
+.vd-input{width:100%;min-height:52px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:2px solid var(--ink-mute,#666);background:var(--surface,#fff);color:inherit;font:inherit}
 .vd-actions{display:flex;gap:8px;margin:10px 0}
 .vd-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
-.vd-btn[disabled]{opacity:.45;cursor:default}
+.vd-btn[disabled]{opacity:.65;cursor:default}
 .vd-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--border,#ccc);color:inherit}
 .vd-result{padding:14px 2px;border-top:1px solid var(--border,#ddd);min-height:44px}
 .vd-result b{display:block;overflow-wrap:anywhere}
 .vd-result small{opacity:.8}
+.vd-input::placeholder{color:var(--ink-mute,#666);opacity:1}
+.vd-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.vd-wrap .breadcrumb a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:-11px 0}
 </style>
 <section class="page-header">
   <div class="container vd-wrap">
@@ -30,7 +33,7 @@
       <button type="button" id="vd-clear" class="vd-btn vd-btn--ghost" hidden>Borrar</button>
     </div>
     <div id="vd-result" aria-live="polite"></div>
-    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/estafas/">Guía anti-estafas</a></p>
+    <p class="section-meta vd-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/detector-estafas/">Detector de mensajes</a> · <a href="/estafas/">Guía anti-estafas</a></p>
     <noscript><p class="vd-result">Esta comparación necesita JavaScript porque corre en tu navegador. Sin él, revisa el <a href="/estafas/">directorio de dominios en la guía anti-estafas</a>.</p></noscript>
   </div>
 </section>
