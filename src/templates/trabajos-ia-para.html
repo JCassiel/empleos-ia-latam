@@ -15,12 +15,13 @@
 .tp-copy{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-top:6px;border:1.5px solid var(--ink-mute,#666);border-radius:12px;background:transparent;color:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .tp-jobs{list-style:none;margin:0;padding:0}
 .tp-job{display:block;padding:12px 0;border-top:1px solid var(--border,#ccc);text-decoration:none;color:inherit}
-.tp-job:first-child{border-top:0}
+.tp-jobs li:first-child .tp-job{border-top:0}
 .tp-job b{display:block;font-size:16px;line-height:1.35}
 .tp-job span{display:block;font-size:14px;line-height:1.5;margin-top:2px}
 .tp-cta{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:14px;background:var(--copper,#b84a26);color:var(--copper-fg,#fff);font-weight:700;text-decoration:none}
 .tp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .tp-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.tp-note a{position:relative}.tp-note a::after{content:"";position:absolute;inset:-12px 0}
 .tp-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .tp-copy:focus-visible,.tp-job:focus-visible,.tp-cta:focus-visible,.tp-links a:focus-visible,.tp-share a:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.tp-copy{transition:background-color .16s ease}}

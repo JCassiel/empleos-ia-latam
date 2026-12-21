@@ -1,0 +1,72 @@
+<!-- src/templates/diccionario-puestos-ia.html — Diccionario de puestos
+     equivalentes (loop 20 dic 2026 ronda 23:12, idea Astra 6.3 Light
+     22:42). Puesto tradicional -> título en inglés usado en ofertas de
+     entrenamiento de IA; cada entrada solo aparece si hoy hay vacantes
+     abiertas con referido verificado cuyo título coincide. Nunca
+     promete equivalencia de requisitos, selección, elegibilidad ni pago. -->
+<style>
+.dp-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.dp-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.dp-search{display:block;width:100%;box-sizing:border-box;min-height:52px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:var(--surface,#fff);color:inherit;font-size:16px;margin:0 0 14px}
+.dp-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.dp-card h2{font-size:19px;margin:0 0 4px;line-height:1.3}
+.dp-en{font-weight:700;font-size:16px;margin:0 0 6px;overflow-wrap:break-word}
+.dp-count{font-size:14px;margin:0 0 8px}
+.dp-jobs{list-style:none;margin:0;padding:0}
+.dp-job{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:8px 0;border-top:1px solid var(--border,#ccc);text-decoration:none;color:inherit}
+.dp-job b{font-size:15px;line-height:1.35}
+.dp-job span{font-size:14px;line-height:1.5;margin-top:2px}
+.dp-empty{border:1.5px dashed var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px}
+.dp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.dp-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.dp-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.dp-search:focus-visible,.dp-job:focus-visible,.dp-links a:focus-visible,.dp-share a:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.dp-card[hidden],.dp-empty[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.dp-card{transition:border-color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container dp-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <a href="/trabajos-ia-para/">Trabajos de IA por perfil</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Diccionario de puestos</span>
+    </nav>
+    <h1 class="page-title">¿Cómo se llama tu puesto en las ofertas de IA?</h1>
+    <p class="dp-note">Las plataformas no buscan «profesor de matemáticas» ni «contador»: buscan <b lang="en">Mathematics AI Training Expert</b> o <b lang="en">Accountant</b>. Busca tu puesto de siempre y mira el título en inglés que usan hoy, con las vacantes abiertas que coinciden y llevan enlace de referido verificado. Solo aparecen puestos con vacantes reales hoy: si el tuyo no está, hoy no hay una coincidencia clara en el catálogo.</p>
+    <label class="dp-note" for="dp-q"><b>Busca tu puesto</b> (ej. contador, traductor, programador)</label>
+    <input class="dp-search" id="dp-q" type="search" autocomplete="off" placeholder="Escribe tu puesto o profesión…">
+    <p class="dp-note" id="dp-status" aria-live="polite">{{ entries_note }}</p>
+    <div id="dp-list">{{{ entries_html }}}</div>
+    <div class="dp-empty" id="dp-empty" hidden>
+      <p class="dp-note"><b>Sin coincidencia hoy.</b> Prueba con otra palabra (ej. «finanzas» en vez de «tesorero») o explora el mazo de vacantes abiertas: el catálogo se actualiza y esta página se regenera sola.</p>
+      <div class="dp-links"><a href="/descubre/?utm_source=diccionario-puestos&amp;utm_medium=vacio">Haz match con vacantes</a></div>
+    </div>
+    <div class="dp-card">
+      <h2>Antes de postularte</h2>
+      <p class="dp-note">Que el título se parezca a tu puesto no significa que pidan lo mismo: confirma en la ficha de cada vacante el país elegible, el idioma, la experiencia exigida y la paga publicada. Nada de esto garantiza selección, horas ni pagos; cada plataforma decide con su propia evaluación. Ninguna plataforma legítima te pide dinero por WhatsApp para postularte. TrabajaIA no es el empleador: puede recibir una comisión por el referido, sin costo adicional para ti.</p>
+      <div class="dp-links">
+        <a href="/trabajos-ia-para/">Trabajos de IA según tu perfil</a>
+        <a href="/traducir-experiencia-a-ia/">Traducir tu experiencia a IA</a>
+        <a href="/descubre/?utm_source=diccionario-puestos&amp;utm_medium=pie">Haz match con vacantes</a>
+      </div>
+      <p class="dp-share">Compartir: <a href="{{ share_url }}" rel="noopener" target="_blank">WhatsApp</a> · <a href="{{ share_telegram_url }}" rel="noopener" target="_blank">Telegram</a> · <a href="{{ share_linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var q=document.getElementById('dp-q'),cards=[].slice.call(document.querySelectorAll('.dp-entry')),
+      empty=document.getElementById('dp-empty'),status=document.getElementById('dp-status'),
+      total=cards.length;
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  q.addEventListener('input',function(){
+    var needle=norm(q.value.trim()),shown=0;
+    cards.forEach(function(c){
+      var hit=!needle||norm(c.getAttribute('data-search')).indexOf(needle)>-1;
+      c.hidden=!hit;if(hit)shown++;
+    });
+    empty.hidden=shown>0;
+    status.textContent=needle?(shown+' de '+total+' puestos coinciden con tu búsqueda.'):'';
+  });
+})();
+</script>

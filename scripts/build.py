@@ -8662,6 +8662,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "que-significa-esta-vacante.html")
     trabajos_para_tpl = load_template(
         TEMPLATES_DIR / "trabajos-ia-para.html")
+    diccionario_puestos_tpl = load_template(
+        TEMPLATES_DIR / "diccionario-puestos-ia.html")
     alternativas_tpl = load_template(
         TEMPLATES_DIR / "alternativas.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
@@ -10758,6 +10760,149 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/trabajos-ia-para/")
+
+    # 5c-bis6m2. Diccionario de puestos equivalentes
+    # (/diccionario-puestos-ia/): puesto tradicional -> título en
+    # inglés usado en ofertas de entrenamiento de IA; cada entrada
+    # solo aparece si hoy hay vacantes abiertas con referido
+    # verificado cuyo título coincide con el patrón declarado
+    # (loop 23:12, idea Astra 6.3 Light 22:42). Nunca promete
+    # equivalencia de requisitos, selección, elegibilidad ni pago.
+    _dp_entries = [
+        ("Profesor/a de matemáticas", "Mathematics AI Training Expert",
+         "matematicas docente maestro tutor algebra calculo",
+         r"mathematics"),
+        ("Químico/a", "Chemistry Expert / AI Trainer",
+         "quimica laboratorio quimico",
+         r"chemistr"),
+        ("Biólogo/a", "Biology Expert / AI Trainer",
+         "biologia biologo ciencias naturales",
+         r"biolog"),
+        ("Físico/a", "Physics Expert / AI Trainer",
+         "fisica fisico",
+         r"physics"),
+        ("Contador/a", "Accountant / Accounting Expert",
+         "contabilidad contador contable finanzas impuestos",
+         r"account|tax accountant"),
+        ("Auditor/a", "Auditor",
+         "auditoria auditor control interno",
+         r"\bauditor\b"),
+        ("Analista financiero / FP&A", "FP&A Analyst / Finance Expert",
+         "finanzas financiero analista fp&a tesoreria",
+         r"fp&a|finance expert|financial"),
+        ("Programador/a", "Software Engineering AI Trainer",
+         "programador desarrollador software codigo ingeniero de software",
+         r"software engineering|technical project builder"),
+        ("Diseñador/a gráfico/a", "Senior Designer / Art Director",
+         "disenador diseno grafico director de arte",
+         r"designers"),
+        ("Abogado/a", "Legal Professional",
+         "abogado legal derecho juridico",
+         r"legal professionals"),
+        ("Médico/a", "Healthcare & Medical Expert",
+         "medico medicina salud dermatologo clinico",
+         r"healthcare|dermatologist"),
+        ("Economista", "Economist",
+         "economista economia",
+         r"economists"),
+        ("Gerente de producto", "Product Manager",
+         "product manager gerente de producto producto",
+         r"product managers"),
+        ("Traductor/a y lingüista (español)",
+         "Spanish Linguistic / Language Expert",
+         "traductor linguista idioma espanol interprete corrector",
+         r"spanish linguistic|spanish language|bilingual expert|spanish bilingual"),
+        ("Locutor/a y talento de voz", "Voice Talent / Audio Recording Expert",
+         "locutor voz audio grabacion doblaje",
+         r"voice talent|audio recording"),
+        ("Analista de datos", "Data Analysis Expert",
+         "datos analista data excel reportes",
+         r"data analysis"),
+        ("Investigador/a de mercado", "Market Research Expert",
+         "investigacion de mercado encuestas insights",
+         r"market research"),
+        ("Ingeniero/a (eléctrico, civil, mecánico)",
+         "Engineering Expert",
+         "ingeniero ingenieria electrica civil mecanica",
+         r"engineering expert"),
+        ("Animador/a", "Animation Expert",
+         "animador animacion motion",
+         r"animation expert"),
+        ("Evaluador/a de calidad en español",
+         "Quality Assurance Rater (Spanish)",
+         "calidad qa evaluador atencion al cliente soporte",
+         r"quality assurance rater|android ai evaluator"),
+        ("Generalista / evaluador de respuestas",
+         "Generalist / AI Evaluator",
+         "generalista evaluador anotador sin experiencia rubricas",
+         r"generalist|rubrics expert|ai trainer specialist|global ai expert"),
+    ]
+    _dp_cards = []
+    for _dp_name, _dp_en, _dp_kw, _dp_re in _dp_entries:
+        _dp_roles = [
+            r for r in open_roles
+            if has_referral(r, platform_by_id.get(r["platform_id"]))
+            and re.search(_dp_re, r["title"], re.IGNORECASE)
+        ]
+        if not _dp_roles:
+            continue
+        _dp_roles.sort(
+            key=lambda r: parse_pay_top(r.get("pay")) or 0, reverse=True)
+        _dp_jobs = "".join(
+            f'<a class="dp-job" href="/empleos/{html.escape(r["id"])}/'
+            f'?utm_source=diccionario-puestos&amp;utm_medium=tarjeta">'
+            f'<b lang="en">{html.escape(r["title"])}</b>'
+            f'<span>{html.escape(r["platform"])} · '
+            + (f'Paga publicada: {html.escape(r["pay"])}'
+               if r.get("pay") else "Paga no publicada")
+            + ' · Referido verificado ›</span></a>'
+            for r in _dp_roles[:3])
+        _dp_cards.append((len(_dp_roles),
+            f'<article class="dp-card dp-entry" '
+            f'data-search="{html.escape(_dp_name + " " + _dp_en + " " + _dp_kw, quote=True)}">'
+            f'<h2>{html.escape(_dp_name)}</h2>'
+            f'<p class="dp-en" lang="en">→ {html.escape(_dp_en)}</p>'
+            f'<p class="dp-count">Hoy: {len(_dp_roles)} '
+            + ("vacante abierta" if len(_dp_roles) == 1
+               else "vacantes abiertas")
+            + ' con ese título y referido verificado'
+            + (f' (mostramos {min(3, len(_dp_roles))} de mayor paga '
+               'publicada)' if len(_dp_roles) > 3 else '')
+            + '.</p>'
+            f'<div class="dp-jobs">{_dp_jobs}</div></article>'))
+    _dp_cards.sort(key=lambda c: c[0], reverse=True)
+    _dp_content = render_template(diccionario_puestos_tpl, {
+        "entries_note": (
+            f"{len(_dp_cards)} puestos con vacantes abiertas hoy. "
+            "El conteo se regenera con el catálogo; la paga es la "
+            "publicada por cada plataforma, no una garantía."),
+        "entries_html": "".join(c for _n, c in _dp_cards),
+        "share_url": whatsapp_share_url(
+            "¿Cómo se llama tu puesto en las ofertas de IA?",
+            "/diccionario-puestos-ia/", site["domain"]),
+        "share_telegram_url": telegram_share_url(
+            "¿Cómo se llama tu puesto en las ofertas de IA?",
+            "/diccionario-puestos-ia/", site["domain"]),
+        "share_linkedin_url": linkedin_share_url(
+            "¿Cómo se llama tu puesto en las ofertas de IA?",
+            "/diccionario-puestos-ia/", site["domain"]),
+    })
+    pages["diccionario-puestos-ia/index.html"] = render_page(
+        page_title=("Diccionario de puestos IA: tu rol en inglés | "
+                    f"{site['site_name']}"),
+        meta_description=(
+            "Busca tu profesión y descubre cómo se llama en ofertas de "
+            "entrenamiento IA en inglés. Vacantes remotas verificadas "
+            "para LATAM en TrabajaIA."),
+        canonical_path="/diccionario-puestos-ia/",
+        content_html=_dp_content,
+        active_nav="",
+        extra_head_html=(
+            "" if _dp_cards else
+            '<meta name="robots" content="noindex, follow">'),
+    )
+    if _dp_cards:
+        sitemap_paths.append("/diccionario-puestos-ia/")
 
     # 5c-bis6n. Alternativas a <plataforma> (/alternativas/<slug>/):
     # intención «alternativas a Mercor/Outlier…» en español; solo datos
