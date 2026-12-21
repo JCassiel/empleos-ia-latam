@@ -102,3 +102,6 @@ def test_detector_estafas_local_sin_acusar():
     build = (ROOT / "scripts/build.py").read_text()
     assert 'sitemap_paths.append("/detector-estafas/")' in build
     assert 'href="/detector-estafas/"' in build
+    home = (ROOT / "src/templates/index.html").read_text()
+    assert "¿Te llegó una oferta rara? Revisa el mensaje" in home
+    assert 'href="/detector-estafas/"' in home
