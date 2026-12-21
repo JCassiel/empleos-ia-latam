@@ -2994,3 +2994,17 @@ html.reduced-motion *::after {
 .page-header--compact .share-line { margin-top: 0; }
 .page-header--compact .share-line a { margin-block: -6px; }
 .section--compact { padding-top: 0.6rem; }
+
+/* Contraste de bordes de controles ≥3:1 (loop 21 dic ronda 02:57;
+   AntiGravity 390 en vivo ronda 02:42: input newsletter y botón
+   «Me postulé» con borde <3:1 en claro y oscuro). Solo controles
+   interactivos; los bordes decorativos siguen suaves. Valores
+   verificados: oscuro #5d7185 = 3.44:1 sobre --surface; claro
+   #96876a = 3.17:1 sobre --canvas y 3.52:1 sobre --surface. */
+:root { --border-strong: #5d7185; }
+html[data-theme="light"] { --border-strong: #96876a; }
+input[type="email"], input[type="search"], input[type="text"],
+input[type="number"], textarea, select,
+.btn--ghost, .landing-actions a {
+  border-color: var(--border-strong);
+}
