@@ -8658,6 +8658,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "requisitos-equipo-entrenamiento-ia.html")
     traducir_experiencia_tpl = load_template(
         TEMPLATES_DIR / "traducir-experiencia-a-ia.html")
+    que_significa_tpl = load_template(
+        TEMPLATES_DIR / "que-significa-esta-vacante.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10517,6 +10519,38 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/traducir-experiencia-a-ia/")
+
+    # 5c-bis6l. Qué significa esta vacante (/que-significa-esta-vacante/):
+    # interpretador local de descripciones en inglés por palabras clave;
+    # nunca garantiza elegibilidad ni legitimidad (loop 22:12, Astra).
+    qv_content = render_template(
+        que_significa_tpl,
+        {
+            "total_count": str(len(open_roles)),
+            "share_url": whatsapp_share_url(
+                "¿Qué significa esta vacante de entrenamiento de IA?",
+                "/que-significa-esta-vacante/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "¿Qué significa esta vacante de entrenamiento de IA?",
+                "/que-significa-esta-vacante/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "¿Qué significa esta vacante de entrenamiento de IA?",
+                "/que-significa-esta-vacante/", site["domain"]),
+        },
+    )
+    pages["que-significa-esta-vacante/index.html"] = render_page(
+        page_title=(
+            "¿Qué significa esta vacante de IA? Te la explicamos — "
+            f"{site['site_name']}"),
+        meta_description=(
+            "Pega la descripción en inglés de una vacante de "
+            "entrenamiento de IA y te explicamos en español qué pide: "
+            "idioma, país, paga, contrato y banderas rojas."),
+        canonical_path="/que-significa-esta-vacante/",
+        content_html=qv_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/que-significa-esta-vacante/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

@@ -1,0 +1,130 @@
+<!-- src/templates/que-significa-esta-vacante.html — Interpretador local
+     de vacantes en inglés (loop 20 dic 2026 ronda 22:12, idea Astra
+     6.3 Light 21:57; glosario y blindajes Gemini Helio Alto 22:12).
+     Solo palabras clave en el navegador: nunca garantiza elegibilidad,
+     legitimidad, horas ni pagos; el texto no sale del dispositivo. -->
+<style>
+.qv-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.qv-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.qv-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.qv-q{font-weight:700;font-size:15px;margin:0 0 8px}
+.qv-text{width:100%;box-sizing:border-box;min-height:144px;padding:12px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:transparent;color:inherit;font:inherit;font-size:15px;line-height:1.5;resize:vertical}
+.qv-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.qv-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--copper,#b84a26);border-radius:14px;background:var(--copper,#b84a26);color:var(--copper-fg,#fff);font-weight:700;font-size:15px;cursor:pointer}
+.qv-ghost{display:inline-flex;align-items:center;min-height:52px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.qv-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.qv-result[hidden]{display:none}
+.qv-summary{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px}
+.qv-list{list-style:none;margin:0;padding:0}
+.qv-list li{border-top:1px solid var(--border,#ccc);padding:10px 0;font-size:15px;line-height:1.55}
+.qv-list li:first-child{border-top:0;padding-top:0}
+.qv-tag{display:inline-block;font-weight:700;margin-right:6px}
+.qv-frag{display:block;font-style:italic;overflow-wrap:break-word;margin-top:2px}
+.qv-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qv-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.qv-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.qv-btn:focus-visible,.qv-ghost:focus-visible,.qv-links a:focus-visible,.qv-share a:focus-visible,.qv-mid:focus-visible,.qv-text:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.qv-faq p{font-size:15px;line-height:1.55;margin:0 0 10px}
+@media (prefers-reduced-motion:no-preference){.qv-btn,.qv-ghost{transition:background-color .16s ease,color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container qv-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">¿Qué significa esta vacante?</span>
+    </nav>
+    <h1 class="page-title">¿Qué significa esta vacante? Pégala en inglés y te la explicamos</h1>
+    <p class="qv-note">Las vacantes de entrenamiento de IA vienen en inglés y con letra chica: «up to», «independent contractor», «talent pool»… Pega la descripción y detectamos las señales que de verdad importan —idioma, país, paga, tipo de contrato y banderas rojas— explicadas en español. El texto se analiza en tu dispositivo: no lo enviamos ni guardamos, y no queda en la URL. Evita pegar datos personales o enlaces privados. Hoy hay {{ total_count }} vacantes abiertas en el catálogo.</p>
+    <p><a class="qv-mid" href="/descubre/">Ver vacantes abiertas con referido →</a></p>
+
+    <div class="qv-card" id="qv-form">
+      <p class="qv-q"><label for="qv-input">Descripción de la vacante (en inglés)</label></p>
+      <textarea class="qv-text" id="qv-input" autocomplete="off" spellcheck="false" placeholder="Paste the job description here…"></textarea>
+      <div class="qv-row">
+        <button type="button" class="qv-btn" id="qv-check">Explicarme esta vacante</button>
+        <button type="button" class="qv-ghost" id="qv-example">Cargar un ejemplo</button>
+      </div>
+    </div>
+
+    <div class="qv-card qv-result" id="qv-result" hidden>
+      <p class="qv-summary" id="qv-summary" aria-live="polite" tabindex="-1"></p>
+      <ul class="qv-list" id="qv-list"></ul>
+      <p class="qv-note">Esto solo revisa palabras clave del texto que pegaste: que no aparezca una alerta no garantiza elegibilidad ni legitimidad, y una señal detectada puede estar fuera de contexto. Confirma siempre los requisitos en la publicación oficial antes de postularte. Las definiciones son orientativas, no asesoría fiscal ni legal, y no prometen aprobación, horas ni pagos.</p>
+    </div>
+
+    <article class="qv-card qv-faq">
+      <p><b>¿«Remote» significa que puedo aplicar desde México?</b> No necesariamente: «remoto» suele ser dentro de EE. UU. o de los países listados. Si la vacante no menciona México o LATAM, no asumas elegibilidad; busca «work authorization», «based in» o la lista de países admitidos.</p>
+      <p><b>¿«Up to $40/hr» es lo que voy a ganar?</b> Es el techo máximo, normalmente para perfiles especialistas o tareas puntuales, no una tarifa garantizada ni un sueldo mensual. Y «per task» paga por tarea aprobada, no por reloj: tardar más o que te rechacen baja tu pago efectivo por hora.</p>
+      <p><b>¿Qué es «talent pool» o «bench»?</b> Una lista de espera hasta que abre un proyecto para tu idioma o área. Entrar no es tener trabajo: la cola vacía («empty queue») al inicio suele ser normal, pero tampoco promete horas.</p>
+      <p><b>¿Y el examen sin paga?</b> «Unpaid assessment» es un filtro sin paga, a menudo de 1 a 3 horas. Aprobarlo no garantiza horas inmediatas; decide con eso en mente antes de invertir tu tiempo.</p>
+    </article>
+
+    <p class="qv-note">¿Prefieres vacantes ya revisadas? Explora las abiertas con países admitidos y tarifas publicadas. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti, y eso no altera este análisis.</p>
+    <div class="qv-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/en-espanol/">Vacantes en español</a>
+      <a href="/detector-estafas/">Detector de estafas</a>
+      <a href="/instrucciones-entrenamiento-ia-ingles/">Consignas en inglés</a>
+    </div>
+    <p class="section-meta qv-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var SIGNALS=[
+    {re:/\b(spanish|español|bilingual)\b/i,tag:'✓ Mencionado · Idioma',es:'Menciona español o bilingüe: puede ser vacante en español o que el español suma. Revisa si dice «required» (obligatorio) o «preferred» (deseable).'},
+    {re:/\b(voice|audio|speech|microphone|recording)\b/i,tag:'✓ Mencionado · Voz/audio',es:'Trabajo de voz o audio: probablemente grabas o evalúas grabaciones y necesitas micrófono y un lugar sin ruido.'},
+    {re:/\b(python|javascript|typescript|java|coding|software engineer|code review)\b/i,tag:'✓ Mencionado · Código',es:'Pide código o perfil de software: suele pagar más, pero la evaluación técnica es real y no se pasa con experiencia generalista.'},
+    {re:/\b(bachelor|master|phd|degree|graduate)\b/i,tag:'△ Posible requisito · Estudios',es:'Menciona título universitario. Distingue «required» de «preferred»: si es deseable, tu experiencia comprobable puede compensar.'},
+    {re:/(\d+)\s*\+?\s*years?\s+(of\s+)?experience/i,tag:'△ Posible requisito · Experiencia',es:'Pide años de experiencia específicos. No inventes años: se nota en la evaluación y puede cerrar tu cuenta.'},
+    {re:/\b(must be (located|based)|based in|residents? of|work authorization|authorized to work|u\.?s\.?-based|united states only)\b/i,tag:'△ Posible requisito · País',es:'Hay restricción de país o autorización laboral. Si no lista México/LATAM, probablemente no eres elegible aunque diga «remote».'},
+    {re:/\bup to\s*\$?\s*\d+/i,tag:'△ Posible requisito · Paga techo',es:'«Up to» es el máximo posible, no tu tarifa: lo típico es menos y depende de tarea y perfil.'},
+    {re:/\b(per task|per deliverable|piece rate)\b/i,tag:'✓ Mencionado · Pago por tarea',es:'Paga por tarea aprobada, no por hora de reloj: tu ingreso por hora real depende de tu velocidad y de los rechazos.'},
+    {re:/\b(independent contractor|1099|freelance contract)\b/i,tag:'✓ Mencionado · Contratista',es:'Contratista independiente: sin sueldo fijo, prestaciones ni horas garantizadas; declaras impuestos en tu país. «1099» suele aplicar a personas fiscales en EE. UU.'},
+    {re:/\bw-?8ben\b/i,tag:'✓ Mencionado · W-8BEN',es:'Formulario para certificar que no eres residente fiscal en EE. UU. y evitar retenciones por defecto. No es un pago ni asesoría fiscal.'},
+    {re:/\b(unpaid (assessment|test|training)|qualification (test|exam)|assessment)\b/i,tag:'△ Posible requisito · Evaluación',es:'Hay evaluación o examen filtro, a veces sin paga y de 1 a 3 horas. Aprobar no garantiza horas inmediatas.'},
+    {re:/\b(talent pool|bench|waitlist|waiting list)\b/i,tag:'✓ Mencionado · Lista de espera',es:'«Talent pool»/«bench» es lista de espera hasta que abre proyecto para tu perfil: entrar no es tener trabajo ni horas.'},
+    {re:/\b(rubric|rlhf|golden response|annotation|labeling)\b/i,tag:'✓ Mencionado · El trabajo en sí',es:'El trabajo es calificar o anotar respuestas de IA siguiendo una rúbrica («rubric»): criterio y justificación, no «usar ChatGPT».'},
+    {re:/\b(part[- ]time|full[- ]time|\d+\s*(hours?|hrs?)\s*(per|\/)\s*week)\b/i,tag:'✓ Mencionado · Horas',es:'Menciona jornada u horas semanales: verifica si son mínimas obligatorias o solo una estimación, porque en contratista rara vez hay horas garantizadas.'},
+    {re:/\b(pay (a |an )?(fee|deposit)|gift cards?|wire transfer|crypto(currency)? payment|equipment fee|processing fee|telegram|whatsapp)\b/i,tag:'✕ Bandera roja · Posible estafa',es:'Pedir dinero, tarjetas de regalo, cripto o mover la conversación a Telegram/WhatsApp es señal clásica de estafa: ninguna plataforma seria cobra por darte trabajo. Revisa nuestro detector de estafas.'}
+  ];
+  var EXAMPLE='Spanish AI Trainer (Remote, Contract). We are looking for bilingual Spanish speakers to evaluate AI responses against a rubric. Independent contractor role, up to $25/hr, paid per task. No degree required; 2+ years of experience in writing or teaching preferred. You will complete an unpaid assessment before joining our talent pool. Must be based in Latin America with work authorization in your country of residence.';
+  var input=document.getElementById('qv-input');
+  var result=document.getElementById('qv-result');
+  var summary=document.getElementById('qv-summary');
+  var list=document.getElementById('qv-list');
+  document.getElementById('qv-example').addEventListener('click',function(){
+    input.value=EXAMPLE;result.hidden=true;input.focus();
+  });
+  document.getElementById('qv-check').addEventListener('click',function(){
+    var text=input.value||'';
+    list.innerHTML='';
+    if(text.trim().length<80){
+      summary.textContent='Pega una descripción más completa para detectar señales (al menos un párrafo).';
+      result.hidden=false;summary.focus();return;
+    }
+    var found=0;
+    SIGNALS.forEach(function(s){
+      var m=text.match(s.re);
+      if(!m)return;
+      found++;
+      var li=document.createElement('li');
+      var tag=document.createElement('span');tag.className='qv-tag';tag.textContent=s.tag;
+      li.appendChild(tag);
+      li.appendChild(document.createTextNode(s.es));
+      var frag=document.createElement('span');frag.className='qv-frag';
+      frag.textContent='En el texto: «'+m[0]+'»';
+      li.appendChild(frag);
+      list.appendChild(li);
+    });
+    if(!found){
+      summary.textContent='No encontramos términos conocidos. Puede haber otros requisitos: revisa país admitido, tipo de contrato y cómo pagan antes de postularte.';
+    }else{
+      summary.textContent='Esto encontramos en la vacante ('+found+' señal'+(found===1?'':'es')+'). Confirma los requisitos en la publicación original:';
+    }
+    result.hidden=false;summary.focus();
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    result.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+})();
+</script>
