@@ -12223,8 +12223,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     pages["glosario/index.html"] = render_page(
         page_title=f"Glosario de términos de entrenamiento de IA — {site['site_name']}",
         meta_description=(
-            "Qué significan RLHF, rúbrica, red teaming, SME, anotación y los demás "
-            "términos de las vacantes de entrenamiento de IA, explicados en español llano."
+            "Qué significan RLHF, rúbrica, SME y la letra chica en inglés de las "
+            "vacantes de IA: up to, per task, talent pool, W-8BEN, en español llano."
         ),
         canonical_path="/glosario/",
         content_html=glosario_content,

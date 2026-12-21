@@ -3483,7 +3483,8 @@ def test_en_glosario_usa_term_en_y_solo_roles(tmp_path):
     assert "Ejemplo:" not in page
     assert "Guía:" not in page
     assert 'href="/en/jobs/#rol-' in page
-    assert "Showing 15 of 15 terms" in page
+    # 25 términos: 15 técnicos + 10 de letra chica (loop 20 dic 2026).
+    assert "Showing 25 of 25 terms" in page
 
 
 def test_en_calculadora_enlaces_y_unidades(tmp_path):

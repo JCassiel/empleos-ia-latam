@@ -43,9 +43,12 @@ def test_glosario_real_pasa_validacion():
     assert B.validate_glossary(glossary, roles, _post_slugs()) == []
 
 
-def test_glosario_tiene_entre_12_y_15_terminos():
+def test_glosario_tiene_entre_12_y_30_terminos():
+    # 15 técnicos + 10 de letra chica (loop 20 dic 2026 ronda 22:27).
     glossary = load("glossary.json")
-    assert 12 <= len(glossary) <= 15
+    assert 12 <= len(glossary) <= 30
+    ids = {t["id"] for t in glossary}
+    assert {"up-to", "per-task", "w-8ben", "talent-pool"} <= ids
 
 
 def test_glosario_sin_ids_duplicados_y_con_definicion_corta():
@@ -232,3 +235,22 @@ def test_aprende_antes_de_postular_solo_declarado_y_referido():
     sin_termino = [r for r in roles.values()
                    if not any(r["id"] in (t.get("related_roles") or []) for t in glossary)]
     assert B.glossary_learn_html(sin_termino[0], glossary, roles, platforms) == ""
+
+
+def test_letra_chica_solo_pagina_con_relacion_real(tmp_path):
+    """Loop 20 dic 2026 ronda 22:27: «up to» tiene 2 vacantes AnyoneAI
+    con pay_note literal «Up to» y referido → micro-página. Los demás
+    términos de letra chica sin relación declarada con vacantes quedan
+    como ancla en el índice, sin tarjetas inventadas."""
+    B.build_site(tmp_path)
+    assert (tmp_path / "glosario" / "up-to" / "index.html").is_file()
+    for slug in ("w-8ben", "talent-pool", "empty-queue",
+                 "independent-contractor", "work-authorization"):
+        assert not (tmp_path / "glosario" / slug / "index.html").exists(), slug
+    index = (tmp_path / "glosario" / "index.html").read_text(encoding="utf-8")
+    for slug in ("up-to", "per-task", "w-8ben", "golden-response"):
+        assert f'id="{slug}"' in index
+    qv = (tmp_path / "que-significa-esta-vacante" / "index.html").read_text(
+        encoding="utf-8")
+    assert 'href="/glosario/up-to/"' in qv
+    assert 'href="/glosario/#w-8ben"' in qv
