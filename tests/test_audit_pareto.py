@@ -164,5 +164,5 @@ def test_home_v5_a11y_semantics_contrast_and_theme_color(tmp_path):
     assert "<legend>1. Dificultad cómoda</legend>" in home
     assert "setBackgroundInert" in home
     assert 'aria-controls="job-list"' in home
-    assert "aria-label=\"Cambiar a English\"" in home
+    assert ">EN</a>" in home  # selector idioma en menú (20 dic)
     assert "fmtPayShortUSD(job)" in home

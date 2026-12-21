@@ -50,7 +50,7 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         assert 'class="tino-icon"' in html, path
         assert 'href="#tino-svg"' in html, path
         assert 'class="trust-banner"' not in html, path  # UX Apple 19 dic
-        assert "ES · MXN" in html, path
+        assert "menu-pref" in html, path  # selector idioma en menú (20 dic)
         assert 'class="brand-mark"' not in html, path
         assert 'Trabaja<span class="ia">IA</span>' in html, path
         assert 'rel="canonical"' in html, path
@@ -71,7 +71,7 @@ def test_internas_v5_tino_y_trust_banner_es_y_en(tmp_path):
         assert '<symbol id="tino-svg"' in html, path
         assert 'href="#tino-svg"' in html, path
         assert 'class="trust-banner"' not in html, path  # UX Apple 19 dic
-        assert "EN · USD" in html, path
+        assert "menu-pref" in html, path  # selector idioma en menú (20 dic)
         assert 'class="brand-mark"' not in html, path
 
 

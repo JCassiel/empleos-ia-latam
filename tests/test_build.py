@@ -3180,13 +3180,11 @@ def test_header_movil_compacto(tmp_path):
     # panel (móvil); ambas enlazan a la misma página en el otro
     # idioma. Nada de enlace directo «English»/«Español» en el nav.
     assert "lang_switch_html" not in header
-    assert 'class="lang-capsule lang-capsule--header"' in header
-    assert 'class="lang-capsule lang-capsule--menu"' in header
-    assert header.count('href="{{ lang_switch_url }}"') == 2
-    assert 'aria-label="{{ lang_capsule_aria }}"' in header
-    assert "{{ lang_capsule_label }}" in header
-    # La cápsula es el primer enlace del panel (antes de Guías).
-    assert panel.index("lang-capsule--menu") < panel.index("nav_guias_href")
+    # Selector de idioma segmentado solo en el menú (20 dic).
+    assert 'class="menu-pref"' in header
+    assert header.count('href="{{ lang_switch_url }}"') == 1
+    assert "{{ lang_current }}" in header and "{{ lang_other }}" in header
+    assert panel.index("menu-pref") < panel.index("nav_guias_href")
     # Hamburguesa con su panel (aria).
     assert 'id="menu-toggle"' in header
     assert 'aria-expanded="false"' in header
@@ -3219,9 +3217,7 @@ def test_header_movil_compacto(tmp_path):
     assert "html:not(.js) .menu-toggle" in css
     assert "html:not(.js) .site-nav--menu" in css
     assert "@media (min-width: 768px)" in css
-    assert ".lang-capsule" in css
-    assert ".lang-capsule--header" in css
-    assert ".lang-capsule--menu" in css
+    assert ".menu-pref" in css
     # Sin píldoras redondas: El Radar usa radios pequeños.
     assert "border-radius: 999px" not in css
     # En el sitio construido: header con hamburguesa y panel, cápsula
@@ -3234,9 +3230,8 @@ def test_header_movil_compacto(tmp_path):
     assert 'id="menu-toggle"' in home_header
     assert 'id="menu-panel"' in home_header
     assert 'href="/en/"' in home_header
-    assert home_header.count("lang-capsule--header") == 1
-    assert home_header.count("lang-capsule--menu") == 1
-    assert ">English</a>" in home_header  # selector ES·USD único (19 dic)
+    assert home_header.count("menu-pref") == 2  # idioma + moneda separados (20 dic)
+    assert ">EN</a>" in home_header  # selector segmentado en menú (20 dic)
     assert ">Inicio<" not in home_header
     en_jobs = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
     en_header = en_jobs.split("<header", 1)[1].split("</header>", 1)[0]

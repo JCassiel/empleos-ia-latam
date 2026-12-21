@@ -10352,10 +10352,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             # vivas en el snippet (mediana punto medio + top 10% +
             # muestra), solo referido verificado; sin muestra, texto
             # genérico honesto.
-            f"Roles remotos de IA desde México: mediana publicada "
-            f"US${_med:.0f}/h y top 10% desde US${decile_threshold:.0f}/h "
-            f"({_med_n} con paga y referido verificado). Ranking con "
-            "fecha de verificación y enlace de referido."
+            f"Roles remotos de IA desde México: mediana US${_med:.0f}/h, "
+            f"top 10% desde US${decile_threshold:.0f}/h ({_med_n} con paga "
+            "y referido verificado). Ranking con fecha y enlace de referido."
             if (_med := pay_median_midpoint(open_roles, platform_by_id)[0])
             is not None and decile_threshold is not None
             and (_med_n := pay_median_midpoint(open_roles, platform_by_id)[1])
