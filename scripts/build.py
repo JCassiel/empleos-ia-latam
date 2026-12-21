@@ -8652,6 +8652,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "instrucciones-entrenamiento-ia-ingles.html")
     justificar_ingles_tpl = load_template(
         TEMPLATES_DIR / "justificar-respuestas-ia-ingles.html")
+    revisar_justificacion_tpl = load_template(
+        TEMPLATES_DIR / "revisar-justificacion-ia.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10404,6 +10406,39 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/justificar-respuestas-ia-ingles/")
+
+    # 5c-bis6i. Revisar justificación (/revisar-justificacion-ia/):
+    # editor local por reglas (claridad/evidencia/especificidad), sin
+    # enviar ni almacenar el texto ni simular calificación oficial;
+    # intención «revisar mi justificación de evaluación IA» (loop
+    # 21:12, idea Astra 6.3 Light 20:57).
+    rj_content = render_template(
+        revisar_justificacion_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Revisa tu justificación de evaluación de IA",
+                "/revisar-justificacion-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Revisa tu justificación de evaluación de IA",
+                "/revisar-justificacion-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Revisa tu justificación de evaluación de IA",
+                "/revisar-justificacion-ia/", site["domain"]),
+        },
+    )
+    pages["revisar-justificacion-ia/index.html"] = render_page(
+        page_title=(
+            "Revisar tu justificación de evaluación de IA — "
+            f"{site['site_name']}"),
+        meta_description=(
+            "Pega tu justificación de evaluación y revisa claridad, "
+            "evidencia y especificidad con reglas locales en tu "
+            "navegador, sin guardar tu texto."),
+        canonical_path="/revisar-justificacion-ia/",
+        content_html=rj_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/revisar-justificacion-ia/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

@@ -1,0 +1,152 @@
+<!-- src/templates/revisar-justificacion-ia.html — Editor local de
+     revisión de justificaciones de evaluación (loop 20 dic 2026 ronda
+     21:12, idea Astra 6.3 Light 20:57). Reglas simples en el navegador:
+     no envía ni almacena el texto, no simula calificación oficial de
+     ninguna plataforma, no promete selección, horas ni pagos. -->
+<style>
+.rj-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.rj-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.rj-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.rj-label{display:block;font-weight:700;font-size:15px;margin:0 0 8px}
+.rj-text{width:100%;box-sizing:border-box;min-height:150px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;padding:12px;font:inherit;font-size:16px;line-height:1.55;background:transparent;color:inherit;resize:vertical}
+.rj-count{font-size:13px;margin:6px 0 0}
+.rj-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rj-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.rj-btn-primary{background:var(--copper,#b84a26);border-color:var(--copper,#b84a26);color:var(--copper-fg,#fff)}
+.rj-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.rj-result[hidden]{display:none}
+.rj-summary{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px}
+.rj-list{list-style:none;margin:0;padding:0}
+.rj-list li{border-top:1px solid var(--border,#ccc);padding:10px 0;font-size:15px;line-height:1.55}
+.rj-list li:first-child{border-top:0;padding-top:0}
+.rj-tag{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:8px}
+.rj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rj-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.rj-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.rj-btn:focus-visible,.rj-links a:focus-visible,.rj-share a:focus-visible,.rj-mid:focus-visible,.rj-text:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.rj-faq p{font-size:15px;line-height:1.55;margin:0 0 10px}
+@media (prefers-reduced-motion:no-preference){.rj-btn{transition:background-color .16s ease,color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container rj-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Revisar tu justificación de evaluación</span>
+    </nav>
+    <h1 class="page-title">Revisa tu justificación de evaluación de IA antes de entregarla</h1>
+    <p class="rj-note">Pega tu borrador (en inglés o español) y recibe sugerencias de claridad, evidencia y especificidad. TrabajaIA procesa el texto en tu navegador y no lo envía a sus servidores; aun así, extensiones o funciones de tu navegador podrían leer el campo. Es una revisión por reglas simples de TrabajaIA, no una calificación oficial de ninguna plataforma, y no garantiza selección, horas ni pagos. No pegues material confidencial de un proyecto real: practica con texto tuyo o de ejemplo.</p>
+    <p><a class="rj-mid" href="/justificar-respuestas-ia-ingles/">Frases en inglés para justificar por criterio →</a></p>
+
+    <div class="rj-card">
+      <label class="rj-label" for="rj-text">Tu justificación (borrador)</label>
+      <textarea class="rj-text" id="rj-text" rows="6" autocomplete="off" spellcheck="false" placeholder="Ejemplo: I prefer B because it states the deadline without inventing a price, while A adds a fee the source never mentions."></textarea>
+      <p class="rj-count" id="rj-count" aria-live="polite">0 palabras</p>
+      <div class="rj-actions">
+        <button type="button" class="rj-btn rj-btn-primary" id="rj-check">Revisar mi justificación</button>
+        <button type="button" class="rj-btn" id="rj-example">Probar con un ejemplo débil</button>
+        <button type="button" class="rj-btn" id="rj-clear">Borrar</button>
+      </div>
+    </div>
+
+    <div class="rj-card rj-result" id="rj-result" hidden>
+      <p class="rj-summary" id="rj-summary" aria-live="polite" tabindex="-1"></p>
+      <ul class="rj-list" id="rj-list"></ul>
+      <p class="rj-note">Señales presentes no equivalen a una nota: cada proyecto tiene su guía y esa manda siempre. Si una señal falta, reescribe esa parte con el detalle concreto de tu caso.</p>
+    </div>
+
+    <article class="rj-card rj-faq">
+      <p><b>¿Qué revisa exactamente?</b> Nueve señales detectables sin leer tu tarea: veredicto claro, criterio nombrado, evidencia o cita concreta, diferencia decisiva, adjetivos genéricos sin respaldo, corchetes sin completar, afirmaciones absolutas, oraciones demasiado largas y extensión razonable.</p>
+      <p><b>¿Se guarda mi texto?</b> No. No hay servidor ni almacenamiento: si cierras la pestaña, el texto desaparece. Aun así, nunca pegues material confidencial de un proyecto en ninguna herramienta externa.</p>
+      <p><b>¿Una justificación larga es mejor?</b> No necesariamente. Lo que suele faltar no es extensión, es la diferencia decisiva: el dato concreto que separa una respuesta de la otra según la rúbrica.</p>
+    </article>
+
+    <p class="rj-note">¿Te encaja este trabajo? Explora vacantes remotas y consulta requisitos, tarifas publicadas y países admitidos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="rj-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/practica-entrenamiento-ia/">Práctica de entrenamiento IA</a>
+      <a href="/errores-anotacion-ia/">Errores de anotación IA</a>
+    </div>
+    <p class="section-meta rj-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var text=document.getElementById('rj-text');
+  var count=document.getElementById('rj-count');
+  var result=document.getElementById('rj-result');
+  var summary=document.getElementById('rj-summary');
+  var list=document.getElementById('rj-list');
+  function words(s){var m=s.trim().match(/\S+/g);return m?m.length:0;}
+  function updateCount(){count.textContent=words(text.value)+' palabras';}
+  text.addEventListener('input',updateCount);updateCount();
+
+  var RULES=[
+    {name:'Veredicto claro',
+     test:function(s){return /\b(prefer|rated|rating|score|better|worse|correct|incorrect|fails?|meets?|tie|prefiero|califiqu|correcta|incorrecta|incumple|cumple|mejor|peor|empate)\b/i.test(s);},
+     ok:'Se entiende qué decidiste.',
+     fix:'Abre con tu decisión: qué respuesta prefieres o qué calificación diste, antes de explicar por qué.'},
+    {name:'Criterio nombrado',
+     test:function(s){return /\b(accuracy|instruction|complete|tone|format|safety|rubric|precisi|instruccion|completitud|tono|formato|seguridad|r[úu]brica|criterio)\w*/i.test(s);},
+     ok:'Nombras el criterio que decide.',
+     fix:'Nombra el criterio de la rúbrica (precisión, instrucciones, completitud, tono, formato o seguridad); un adjetivo solo no es un criterio.'},
+    {name:'Evidencia concreta',
+     test:function(s){return /[“”"«»]/.test(s)||/\d/.test(s)||/\b(because|since|while|whereas|porque|ya que|mientras|en cambio)\b/i.test(s);},
+     ok:'Hay un dato, cita o contraste que respalda el veredicto.',
+     fix:'Agrega la evidencia: cita el fragmento exacto o el dato concreto (una fecha, una cifra, el límite pedido) que sostiene tu decisión.'},
+    {name:'Diferencia decisiva',
+     test:function(s){return /\b(while|whereas|unlike|instead|but|however|mientras|en cambio|en lugar|pero|sin embargo|a diferencia)\b/i.test(s);},
+     ok:'Contrastas lo que una hace y la otra no.',
+     fix:'Marca la diferencia decisiva con un contraste: «mientras A…, B…». Sin contraste, la justificación describe, no decide.'},
+    {name:'Sin adjetivos genéricos sueltos',
+     test:function(s){return !/\b(very good|really good|good response|bad response|nice|great answer|muy buena|muy mala|est[áa] bien|es buena|es mala|respuesta buena|respuesta mala)\b/i.test(s);},
+     ok:'No dependes de «buena/mala» sin respaldo.',
+     fix:'«Buena» o «mala» sin el dato concreto es lo primero que calidad marca como débil: sustituye el adjetivo por el hecho observable.'},
+    {name:'Sin corchetes sin completar',
+     test:function(s){return !/\[[^\]]*\]/.test(s);},
+     ok:'No quedan plantillas a medio llenar.',
+     fix:'Quedan corchetes de plantilla sin completar: reemplázalos por el detalle real de tu caso antes de entregar.'},
+    {name:'Sin afirmaciones absolutas',
+     test:function(s){return !/\b(always|never|perfect|completely wrong|totally|siempre|nunca|perfecta|totalmente mal)\b/i.test(s);},
+     ok:'Evitas absolutos difíciles de sostener.',
+     fix:'«Siempre», «nunca» o «perfecta» exigen una evidencia total que casi nunca tienes: gradúa (falla menor, moderada o crítica).'},
+    {name:'Oraciones claras',
+     test:function(s){return !s.split(/[.!?]+/).some(function(o){return words(o)>35;});},
+     ok:'Ninguna oración se extiende de más.',
+     fix:'Hay una oración de más de 35 palabras: divídela en dos, idea principal primero y sustento después.'},
+    {name:'Extensión razonable',
+     test:function(s){var n=words(s);return n>=12&&n<=120;},
+     ok:'Extensión suficiente sin relleno.',
+     fix:'Si es muy corta, falta la evidencia; si es muy larga, recorta a la diferencia decisiva. La guía de tu proyecto manda sobre cualquier rango.'}
+  ];
+
+  document.getElementById('rj-check').addEventListener('click',function(){
+    var s=text.value.trim();
+    list.innerHTML='';
+    if(!s){
+      summary.textContent='Pega primero tu borrador: sin texto no hay nada que revisar.';
+      result.hidden=false;return;
+    }
+    var present=0;
+    var ordered=RULES.slice().sort(function(a,b){
+      return (a.test(s)?1:0)-(b.test(s)?1:0);});
+    ordered.forEach(function(rule){
+      var pass=rule.test(s);if(pass)present++;
+      var li=document.createElement('li');
+      var tag=document.createElement('span');tag.className='rj-tag';
+      tag.textContent=pass?'✓ Presente':'△ Revisar';
+      li.appendChild(tag);
+      li.appendChild(document.createTextNode(rule.name+'. '+(pass?rule.ok:rule.fix)));
+      list.appendChild(li);
+    });
+    summary.textContent='Sugerencias de revisión: '+present+' de '+RULES.length+' señales presentes en tu borrador ('+words(s)+' palabras).';
+    result.hidden=false;summary.focus();
+  });
+  document.getElementById('rj-example').addEventListener('click',function(){
+    text.value='B is a very good response and A is bad. I prefer B.';
+    updateCount();text.focus();
+  });
+  document.getElementById('rj-clear').addEventListener('click',function(){
+    text.value='';updateCount();result.hidden=true;text.focus();
+  });
+})();
+</script>
