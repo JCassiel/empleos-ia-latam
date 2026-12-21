@@ -2967,3 +2967,15 @@ html.reduced-motion *::after {
   display: inline-flex; align-items: center; min-height: 44px;
   padding: 0 0.25rem; font-weight: 600;
 }
+
+/* «Ir al #1» táctil 44px en /mejor-pagadas/ (loop 21 dic ronda 01:57;
+   AntiGravity 390: 18px). Área expandida con margen negativo, cero
+   cambio de layout: la primera vacante no baja del fold. */
+.page-header--compact .jump-link {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin-block: -12px; padding: 0 0.25rem; font-weight: 600;
+}
+.page-header--compact .jump-link:focus-visible {
+  outline: 2px solid var(--copper); outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}

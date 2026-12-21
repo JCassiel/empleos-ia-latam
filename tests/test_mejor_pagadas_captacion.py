@@ -15,3 +15,10 @@ def test_build_parte_top_en_tres_y_resto():
     css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".capture-inline" in css
     assert ".page-header--compact .section-meta a" in css
+
+def test_ir_al_1_tactil_44px():
+    html = (ROOT / "src/templates/mejor-pagadas.html").read_text(encoding="utf-8")
+    assert 'class="jump-link" href="#titulo-mejor-pagadas"' in html
+    css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".page-header--compact .jump-link" in css
+    assert "min-height: 44px" in css.split(".page-header--compact .jump-link")[1][:200]
