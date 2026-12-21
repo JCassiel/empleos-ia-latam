@@ -8645,6 +8645,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
     detector_estafas_tpl = load_template(TEMPLATES_DIR / "detector-estafas.html")
     scam_detector_en_tpl = load_template(TEMPLATES_DIR / "en" / "scam-detector.html")
+    practica_ia_tpl = load_template(TEMPLATES_DIR / "practica-entrenamiento-ia.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10240,6 +10241,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/detector-estafas/",
     )
     sitemap_paths.append("/en/scam-detector/")
+
+    # 5c-bis6d. Práctica local de entrenamiento IA
+    # (/practica-entrenamiento-ia/): 5 ejercicios originales con
+    # corrección en el navegador; intención «practicar antes de
+    # postular» que convierte a vacantes con referido (loop 19:57).
+    pe_content = render_template(
+        practica_ia_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Practica 5 tareas de entrenamiento de IA",
+                "/practica-entrenamiento-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Practica 5 tareas de entrenamiento de IA",
+                "/practica-entrenamiento-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Practica 5 tareas de entrenamiento de IA",
+                "/practica-entrenamiento-ia/", site["domain"]),
+        },
+    )
+    pages["practica-entrenamiento-ia/index.html"] = render_page(
+        page_title=f"Practica entrenamiento de IA: 5 ejercicios gratis — {site['site_name']}",
+        meta_description=(
+            "5 ejercicios originales de entrenamiento de IA con "
+            "corrección inmediata en tu navegador: rúbricas, "
+            "alucinaciones e instrucciones, antes de postular."
+        ),
+        canonical_path="/practica-entrenamiento-ia/",
+        content_html=pe_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/practica-entrenamiento-ia/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

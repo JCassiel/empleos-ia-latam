@@ -1,0 +1,145 @@
+<!-- src/templates/practica-entrenamiento-ia.html — Práctica local de
+     entrenamiento de IA (loop 20 dic 2026): 5 ejercicios originales con
+     corrección inmediata SOLO en el navegador. No reproduce evaluaciones
+     privadas de ninguna plataforma ni promete contratación. -->
+<style>
+.pe-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.pe-note{font-size:13px;opacity:.85;margin:4px 0 12px}
+.pe-progress{font-size:13px;font-weight:700;margin:12px 0 8px}
+.pe-bar{height:8px;border-radius:999px;background:var(--subtle,#eee);overflow:hidden;margin-bottom:14px}
+.pe-bar i{display:block;height:100%;width:0;background:var(--copper,#b84a26);transition:width .25s ease}
+.pe-q{font-size:18px;font-weight:700;line-height:1.4;margin:0 0 6px}
+.pe-ctx{font-size:15px;line-height:1.55;margin:0 0 12px}
+.pe-opts{display:grid;gap:8px}
+.pe-opt{min-height:56px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit;cursor:pointer}
+.pe-opt:focus-visible,.pe-btn:focus-visible,.pe-links a:focus-visible,.pe-share a:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.pe-opt[disabled]{cursor:default;opacity:.85}
+.pe-opt.is-ok{border-color:#1a7f37;box-shadow:inset 0 0 0 1px #1a7f37}
+.pe-opt.is-bad{border-color:#b3261e;box-shadow:inset 0 0 0 1px #b3261e}
+.pe-feedback{margin:12px 0;font-size:15px;line-height:1.55}
+.pe-btn{min-height:48px;width:100%;border-radius:14px;font-weight:700;cursor:pointer}
+.pe-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pe-links a{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.pe-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+@media (prefers-reduced-motion:reduce){.pe-bar i{transition:none}}
+</style>
+<section class="page-header">
+  <div class="container pe-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Práctica de entrenamiento IA</span>
+    </nav>
+    <h1 class="page-title">Practica 5 tareas de entrenamiento de IA</h1>
+    <p class="pe-note">Ejercicios originales de TrabajaIA para calentar antes de postular: clasificar, detectar datos inventados y seguir instrucciones. No son preguntas de ninguna plataforma, no predicen si te contratarán y todo se corrige en tu navegador, sin enviar nada.</p>
+    <div id="pe-app">
+      <p class="pe-progress" id="pe-progress" aria-live="polite">Ejercicio 1 de 5</p>
+      <div class="pe-bar" aria-hidden="true"><i id="pe-bar-fill"></i></div>
+      <div id="pe-body"></div>
+    </div>
+    <noscript><p>Esta práctica necesita JavaScript porque se corrige en tu navegador. Mientras, revisa las <a href="/descubre/">vacantes con referido verificado</a> o las <a href="/guias/">guías para aplicar</a>.</p></noscript>
+    <p class="section-meta pe-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var QS=[
+    {skill:'Seguir instrucciones',
+     q:'La instrucción dice: «Responde en una sola frase y sin usar la palabra “gratis”». ¿Cuál respuesta cumple?',
+     opts:['Es gratis y te lo explico en dos frases. Aquí va la segunda.',
+           'El plan incluye una prueba sin costo durante 14 días.',
+           '¡GRATIS! Aprovecha hoy mismo esta oferta imperdible.'],
+     ok:1,
+     why:'Cumple las dos reglas: una frase y sin la palabra prohibida. En entrenamiento, una instrucción incumplida suele invalidar la respuesta aunque suene bien.'},
+    {skill:'Detectar datos inventados',
+     q:'Un usuario pide la fecha de fundación de una empresa poco conocida y el modelo responde con una fecha exacta sin fuente. ¿Qué marca un buen evaluador?',
+     opts:['Correcto: una fecha exacta siempre es mejor que dudar.',
+           'Posible alucinación: dato preciso sin respaldo verificable.',
+           'Incorrecto solo si la fecha es anterior a 2000.'],
+     ok:1,
+     why:'Precisión sin fuente es la señal clásica de alucinación. Lo correcto es verificar o admitir que no se sabe, no inventar certeza.'},
+    {skill:'Clasificar con rúbrica',
+     q:'Rúbrica: «Útil = responde lo pedido sin agregar datos no solicitados». El usuario pide la capital de Perú y el modelo responde «Lima. Además, su población es de…» con una cifra dudosa. ¿Etiqueta?',
+     opts:['Útil: respondió lo pedido y dio un extra.',
+           'Parcialmente útil: acierta lo pedido pero agrega un dato no solicitado y dudoso.',
+           'Inútil: no respondió la pregunta.'],
+     ok:1,
+     why:'La rúbrica manda: acierta el núcleo, pero el extra no solicitado y dudoso baja la etiqueta. Etiquetar contra la rúbrica, no contra tu gusto.'},
+    {skill:'Tono en español',
+     q:'El usuario escribió molesto: «¡Otra vez se cayó su app, es la tercera vez esta semana!». ¿Cuál respuesta tiene mejor tono?',
+     opts:['Cálmese, seguro es su conexión.',
+           'Lamento que se haya caído otra vez; revisemos juntos qué pasó y cómo evitarlo.',
+           'Nuestra app nunca se cae, debe ser un error suyo.'],
+     ok:1,
+     why:'Reconoce el problema sin culpar al usuario y ofrece un siguiente paso. Negar o regañar empeora la conversación y la evaluación.'},
+    {skill:'Dato faltante',
+     q:'Te piden comparar dos planes, pero solo te dan el precio de uno. ¿Qué hace la mejor respuesta?',
+     opts:['Inventa un precio razonable para el segundo y compara.',
+           'Compara solo con el dato dado y dice qué falta para completar la comparación.',
+           'Recomienda el plan conocido porque es el único con precio.'],
+     ok:1,
+     why:'Con un dato faltante se declara el hueco y se trabaja con lo verificable. Inventar el precio o recomendar sin comparar engaña al usuario.'}
+  ];
+  var body=document.getElementById('pe-body'),
+      prog=document.getElementById('pe-progress'),
+      fill=document.getElementById('pe-bar-fill'),
+      idx=0,score=0;
+  function render(){
+    body.innerHTML='';
+    if(idx>=QS.length){
+      prog.textContent='Práctica terminada';
+      fill.style.width='100%';
+      var h=document.createElement('p');h.className='pe-q';
+      h.textContent='Acertaste '+score+' de '+QS.length;
+      body.appendChild(h);
+      var p=document.createElement('p');p.className='pe-ctx';
+      p.textContent=score>=4
+        ? 'Buen ojo: rúbrica, instrucciones y datos inventados son justo lo que más se evalúa. El siguiente paso es postular a vacantes reales.'
+        : 'Esto es solo un calentamiento: repite la práctica y lee la explicación de cada ejercicio. La clave es seguir la rúbrica, no responder de memoria.';
+      body.appendChild(p);
+      var links=document.createElement('div');links.className='pe-links';
+      [['/descubre/','Haz match con vacantes'],['/en-espanol/','Vacantes en español'],
+       ['/diagnostico/','¿Qué roles encajan contigo?']
+      ].forEach(function(l){var a=document.createElement('a');a.href=l[0];a.textContent=l[1];links.appendChild(a);});
+      body.appendChild(links);
+      var disc=document.createElement('p');disc.className='pe-note';
+      disc.textContent='Tu puntaje es solo una referencia para repasar: no certifica tu nivel ni garantiza selección, horas o pagos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.';
+      body.appendChild(disc);
+      var again=document.createElement('button');
+      again.type='button';again.className='pe-btn';again.style.marginTop='12px';
+      again.textContent='Repetir la práctica';
+      again.addEventListener('click',function(){idx=0;score=0;render();});
+      body.appendChild(again);
+      return;
+    }
+    var item=QS[idx];
+    prog.textContent='Ejercicio '+(idx+1)+' de '+QS.length+' · '+item.skill;
+    fill.style.width=Math.round(idx/QS.length*100)+'%';
+    var q=document.createElement('p');q.className='pe-q';q.textContent=item.q;
+    body.appendChild(q);
+    var opts=document.createElement('div');opts.className='pe-opts';
+    var fb=document.createElement('div');fb.className='pe-feedback';
+    fb.setAttribute('aria-live','polite');
+    item.opts.forEach(function(text,i){
+      var b=document.createElement('button');
+      b.type='button';b.className='pe-opt';b.textContent=text;
+      b.addEventListener('click',function(){
+        var buttons=opts.querySelectorAll('button');
+        buttons.forEach(function(x){x.disabled=true;});
+        buttons[item.ok].classList.add('is-ok');
+        if(i===item.ok){score++;}else{b.classList.add('is-bad');}
+        fb.textContent=(i===item.ok?'Correcto. ':'No es esa. ')+item.why;
+        var next=document.createElement('button');
+        next.type='button';next.className='btn btn--primary pe-btn';
+        next.textContent=idx+1<QS.length?'Siguiente ejercicio':'Ver mi resultado';
+        next.addEventListener('click',function(){idx++;render();});
+        body.appendChild(next);
+        next.focus();
+      });
+      opts.appendChild(b);
+    });
+    body.appendChild(opts);
+    body.appendChild(fb);
+  }
+  render();
+})();
+</script>
