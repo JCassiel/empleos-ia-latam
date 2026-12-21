@@ -103,6 +103,7 @@ def test_seo_404_noindex_article_og_and_structured_data(tmp_path):
         assert "Organization" in types, f"Falta Organization en {rel}"
         assert '<meta property="og:image:alt"' in html_text
         assert '<meta name="twitter:image:alt"' in html_text
+        assert '<meta name="robots" content="max-image-preview:large">' in html_text
 
     # ItemList + BreadcrumbList on platforms directory (ES & EN)
     for rel in ("plataformas/index.html", "en/platforms/index.html"):
@@ -118,6 +119,7 @@ def test_seo_404_noindex_article_og_and_structured_data(tmp_path):
     assert '<meta property="og:type" content="article">' in es_guide
     assert '<meta property="article:published_time"' in es_guide
     assert '<meta property="og:image:alt"' in es_guide
+    assert '<meta name="robots" content="max-image-preview:large">' in es_guide
     blog_ld = next(b for b in _jsonld_blocks(es_guide) if b.get("@type") == "BlogPosting")
     assert blog_ld["publisher"]["@type"] == "Organization"
     assert blog_ld["inLanguage"] == "es-MX"
