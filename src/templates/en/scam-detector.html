@@ -1,0 +1,103 @@
+<!-- src/templates/en/scam-detector.html — English version of the local
+     suspicious-message detector (loop 20 Dec 2026): paste the message and
+     local rules check it ONLY in the browser. No fetch, no storage. It
+     never declares a scam or legitimacy: it flags signals to review. -->
+<style>
+.de-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.de-note{font-size:13px;opacity:.8;margin:4px 0 12px}
+.de-input{width:100%;min-height:132px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:2px solid var(--ink-mute,#666);background:var(--surface,#fff);color:inherit;font:inherit;resize:vertical}
+.de-actions{display:flex;gap:8px;margin:10px 0}
+.de-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
+.de-btn[disabled]{opacity:.65;cursor:default}
+.de-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--border,#ccc);color:inherit}
+.de-result{padding:14px 2px;border-top:1px solid var(--border,#ddd);min-height:44px}
+.de-result b{display:block}
+.de-result ul{margin:8px 0;padding-left:20px}
+.de-result li{margin:4px 0}
+.de-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.de-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:600}
+.de-input::placeholder{color:var(--ink-mute,#666);opacity:1}
+.de-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+</style>
+<section class="page-header">
+  <div class="container de-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Scam detector</span>
+    </nav>
+    <h1 class="page-title">Does this job message look suspicious?</h1>
+    <p class="de-note">Paste the message you got on WhatsApp, Telegram or email. It is checked only in your browser with local rules: nothing is sent or stored. This does not prove it is a scam or that it is legitimate; it only flags signals so you can slow down before paying, uploading your ID or clicking.</p>
+    <label for="de-input" class="section-meta">Message to check</label>
+    <textarea id="de-input" class="de-input" autocomplete="off" spellcheck="false" placeholder="Paste the full message here, including any link"></textarea>
+    <div class="de-actions">
+      <button type="button" id="de-check" class="btn btn--primary de-btn" disabled>Check signals</button>
+      <button type="button" id="de-clear" class="de-btn de-btn--ghost" hidden>Clear</button>
+    </div>
+    <div id="de-result" aria-live="polite"></div>
+    <p class="section-meta de-share">Share: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/detector-estafas/">Versión en español</a> · <a href="/estafas/">Anti-scam guide (Spanish)</a></p>
+    <noscript><p class="de-result">This check needs JavaScript because it runs in your browser. Without it, read the <a href="/estafas/">anti-scam guide (Spanish)</a> or browse <a href="/en/jobs/">verified AI training jobs</a>.</p></noscript>
+  </div>
+</section>
+<script>
+(function(){
+  var input=document.getElementById('de-input'),btn=document.getElementById('de-check'),
+      clear=document.getElementById('de-clear'),out=document.getElementById('de-result');
+  var RULES=[
+    {w:3,t:'They ask you to pay to start (fee, kit, course, “activation” or deposit): a legitimate employer does not charge you to hire you.',
+     re:/(pay|payment|deposit|wire transfer|fee).{0,40}(activation|kit|course|registration|training|start|equipment)|registration fee|paga|deposita|cuota de (registro|inscripci[oó]n)/i},
+    {w:3,t:'They ask for ID, passport, a selfie with your document or bank details before a formal process on the official site.',
+     re:/(passport|selfie with|bank account|routing number|social security|ssn|ine|clabe)/i},
+    {w:3,t:'They ask for a verification code, your password or screen sharing: nobody legitimate needs that.',
+     re:/(verification code|one[- ]time code|password|share your screen|anydesk|teamviewer|c[oó]digo de verificaci[oó]n|contrase[nñ]a)/i},
+    {w:3,t:'They want you to deposit a check and send money back, or buy gift cards / equipment with funds they “sent” you.',
+     re:/(deposit (the|this|a) check|mobile check deposit|buy (gift cards|equipment)|gift cards?.{0,30}(send|code|photo))/i},
+    {w:2,t:'High income promised for minimal tasks, or “no experience” with pay far above market.',
+     re:/(earn|make|income).{0,30}(\$|usd|dollars).{0,30}(day|week|hour)|no experience.{0,40}(\$|usd)|gana.{0,30}(\$|usd)/i},
+    {w:2,t:'Artificial urgency: “only today”, spots running out or pressure to decide right now.',
+     re:/(only today|last (spots|slots)|urgent|act now|before it|running out|solo hoy|[uú]ltimos? (cupos|lugares))/i},
+    {w:2,t:'Shortened link or odd domain that hides who is behind it.',
+     re:/(bit\.ly|tinyurl|t\.co|rb\.gy|goo\.gl|cutt\.ly|shorturl)/i},
+    {w:2,t:'They contacted you without you applying, or the “recruiter” writes from a personal number/email.',
+     re:/(we saw your profile|your number was selected|you (have been|were) selected|vimos tu perfil|fuiste seleccionado)/i},
+    {w:1,t:'They move you to Telegram/WhatsApp to “continue the process” outside the official platform.',
+     re:/(telegram|whatsapp).{0,40}(process|registration|interview|continue|proceed|proceso|registro|entrevista)/i},
+    {w:1,t:'Pay only in crypto, gift cards or untraceable methods.',
+     re:/(crypto|bitcoin|usdt|gift card|tarjeta de regalo)/i},
+    {w:1,t:'Generic text with no company name, role or requirements (“dear candidate”).',
+     re:/(dear candidate|dear applicant|amazing job opportunity|estimado candidato)/i},
+    {w:1,t:'They ask you to download an app or file outside the official store.',
+     re:/(download (the|this) app|install (the|this) app|\.apk|descarga (la|esta) app)/i},
+    {w:1,t:'“Immediate hiring” with no interview, test or contract.',
+     re:/(immediate hiring|hired immediately|no interview|start today|contrataci[oó]n inmediata|sin entrevista)/i}
+  ];
+  input.addEventListener('input',function(){btn.disabled=input.value.trim().length<20;clear.hidden=!input.value;});
+  clear.addEventListener('click',function(){input.value='';out.innerHTML='';btn.disabled=true;clear.hidden=true;input.focus();});
+  btn.addEventListener('click',function(){
+    var text=input.value,hits=[],score=0;
+    RULES.forEach(function(r){if(r.re.test(text)){hits.push(r);score+=r.w;}});
+    var level,advice;
+    if(score>=4){level='Several serious signals: pause before going further';
+      advice='Do not pay, do not upload documents and do not click from that message. Type the company’s official site yourself and confirm there whether the role exists.';}
+    else if(score>=2){level='There are signals worth reviewing calmly';
+      advice='This is not proof of a scam, but verify the domain and look for the role on the company’s official site before sharing any data.';}
+    else{level='Few signals in this text';
+      advice='That does not guarantee it is legitimate: a clean message can still come from an impostor. Always confirm on the official site.';}
+    out.innerHTML='';
+    var box=document.createElement('div');box.className='de-result';
+    var b=document.createElement('b');b.textContent=level;box.appendChild(b);
+    var p=document.createElement('p');p.textContent=advice;box.appendChild(p);
+    if(hits.length){
+      var ul=document.createElement('ul');
+      hits.forEach(function(h){var li=document.createElement('li');li.textContent=h.t;ul.appendChild(li);});
+      box.appendChild(ul);
+    }
+    var links=document.createElement('div');links.className='de-links';
+    [['/en/jobs/','Explore AI job openings'],
+     ['/en/platforms/','Platforms and traffic light'],
+     ['/detector-estafas/','Versión en español'],['/estafas/','Anti-scam guide (Spanish)']
+    ].forEach(function(l){var a=document.createElement('a');a.href=l[0];a.textContent=l[1];links.appendChild(a);});
+    box.appendChild(links);
+    out.appendChild(box);
+  });
+})();
+</script>

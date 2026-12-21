@@ -8644,6 +8644,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
     verificar_dominio_tpl = load_template(TEMPLATES_DIR / "verificar-dominio.html")
     detector_estafas_tpl = load_template(TEMPLATES_DIR / "detector-estafas.html")
+    scam_detector_en_tpl = load_template(TEMPLATES_DIR / "en" / "scam-detector.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10202,8 +10203,43 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/detector-estafas/",
         content_html=de_content,
         active_nav="",
+        hreflang=hreflang_html("/detector-estafas/", "/en/scam-detector/", site["domain"]),
+        lang_switch_url="/en/scam-detector/",
     )
     sitemap_paths.append("/detector-estafas/")
+
+    # 5c-bis6c. English scam detector (/en/scam-detector/): same local
+    # rules translated (plus check/gift-card patterns), reciprocal
+    # hreflang so the EN button no longer drops the page (loop 19:42).
+    de_en_content = render_template(
+        scam_detector_en_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Check if a job message looks suspicious",
+                "/en/scam-detector/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Check if a job message looks suspicious",
+                "/en/scam-detector/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Check if a job message looks suspicious",
+                "/en/scam-detector/", site["domain"]),
+        },
+    )
+    pages["en/scam-detector/index.html"] = render_page(
+        page_title=f"Job scam signal checker: check a suspicious message — {site['site_name']}",
+        meta_description=(
+            "Paste a suspicious WhatsApp, Telegram or email job offer and "
+            "check its warning signals in your browser. Nothing is sent "
+            "to a server."
+        ),
+        canonical_path="/en/scam-detector/",
+        content_html=de_en_content,
+        active_nav="",
+        lang="en",
+        hreflang=hreflang_html("/detector-estafas/", "/en/scam-detector/", site["domain"]),
+        lang_switch_url="/detector-estafas/",
+    )
+    sitemap_paths.append("/en/scam-detector/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN
