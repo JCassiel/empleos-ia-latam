@@ -2217,6 +2217,7 @@ function renderMesa(){
     (closedCount ? '<p style="font-size:13px;color:var(--muted)">' + closedCount + (closedCount === 1 ? ' guardada ya no está vigente' : ' guardadas ya no están vigentes') + ' (no se cuentan arriba).</p>' : '') +
     '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px" role="group" aria-label="Filtrar Mi Mesa por estado">' + chips + '</div>' +
     '<a href="/descubre/?utm_source=mi-mesa&utm_medium=seguir" style="font-size:13px;font-weight:700;color:var(--copper);min-height:44px;display:inline-flex;align-items:center">♥ Seguir en Haz match</a>' +
+    (pendingRef ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-checklist>Copiar checklist de postulación (' + pendingRef + ')</button>' : '') +
     (shareIds.length ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-share>Compartir selección (' + shareIds.length + (shareIds.length === 1 ? ' vacante' : ' vacantes') + ')</button>' +
       '<p style="font-size:12px;color:var(--muted)">El enlace solo lleva estas vacantes con referido verificado (máx. 5): sin tus notas ni estados. Si alguna cierra, el enlace lo avisa.</p>' : '') +
     '</div>';
@@ -2251,6 +2252,27 @@ function renderMesa(){
   body.querySelectorAll('[data-mesa-note]').forEach(t => t.oninput = () => { state.mesa[t.dataset.mesaNote].notes = t.value; persistMesa(); });
   body.querySelectorAll('[data-mesa-rm]').forEach(b => b.onclick = () => toggleSaveJob(b.dataset.mesaRm));
   body.querySelectorAll('[data-mesa-ics]').forEach(b => b.onclick = () => downloadPostularIcs(b.dataset.mesaIcs));
+  /* Checklist copiable (loop 21 dic): pendientes Guardada con referido,
+     ordenadas por paga publicada, enlaces a ficha interna con UTM
+     (nunca al referido directo), sin notas ni estados privados. */
+  const checklistBtn = body.querySelector('[data-mesa-checklist]');
+  if (checklistBtn) checklistBtn.onclick = () => {
+    const pending = entries
+      .filter(([id, rec]) => rec.status === 'Guardada' && (JOBS.find(j => j.id === id) || {}).partner)
+      .map(([id]) => JOBS.find(j => j.id === id))
+      .sort((a, b) => ((b.hasPay ? b.payMax : -1) - (a.hasPay ? a.payMax : -1)) || ((b.payMin || -1) - (a.payMin || -1)));
+    const lines = ['Checklist de postulación — TrabajaIA (' + pending.length + (pending.length === 1 ? ' pendiente' : ' pendientes') + ')',
+      'Orden: mayor tarifa publicada primero. Postular es gratis; cada plataforma confirma elegibilidad y tareas.']
+      .concat(pending.map(job => {
+        const plat = PLATFORMS[job.platformId] || { name: job.platform };
+        return '☐ ' + job.title + ' — ' + plat.name + ' · ' + fmtPayShortUSD(job) +
+          '\n  https://trabajaia.com/empleos/' + job.id + '/?utm_source=mi-mesa&utm_medium=checklist&utm_campaign=postulacion';
+      }));
+    const text = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('Checklist copiado · ' + pending.length + (pending.length === 1 ? ' vacante pendiente.' : ' vacantes pendientes.')), () => showToast(text));
+    } else showToast(text);
+  };
   const shareBtn = body.querySelector('[data-mesa-share]');
   if (shareBtn) shareBtn.onclick = () => {
     const url = 'https://trabajaia.com/seleccion/?ids=' + shareIds.join(',') + '&utm_source=mi-mesa&utm_medium=compartir';
