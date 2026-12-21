@@ -8656,6 +8656,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "revisar-justificacion-ia.html")
     requisitos_equipo_tpl = load_template(
         TEMPLATES_DIR / "requisitos-equipo-entrenamiento-ia.html")
+    traducir_experiencia_tpl = load_template(
+        TEMPLATES_DIR / "traducir-experiencia-a-ia.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10483,6 +10485,38 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/requisitos-equipo-entrenamiento-ia/")
+
+    # 5c-bis6k. Traducir experiencia (/traducir-experiencia-a-ia/):
+    # selector local experiencia real -> competencias en inglés para el
+    # perfil; nunca inventa experiencia (loop 21:57, idea Astra 21:42).
+    te_content = render_template(
+        traducir_experiencia_tpl,
+        {
+            "total_count": str(len(open_roles)),
+            "share_url": whatsapp_share_url(
+                "Tu experiencia ya cuenta para entrenar IA",
+                "/traducir-experiencia-a-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Tu experiencia ya cuenta para entrenar IA",
+                "/traducir-experiencia-a-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Tu experiencia ya cuenta para entrenar IA",
+                "/traducir-experiencia-a-ia/", site["domain"]),
+        },
+    )
+    pages["traducir-experiencia-a-ia/index.html"] = render_page(
+        page_title=(
+            "Traduce tu experiencia a entrenamiento de IA — "
+            f"{site['site_name']}"),
+        meta_description=(
+            "Marca tu experiencia real (atención al cliente, docencia, "
+            "redacción y más) y obtén tus competencias transferibles en "
+            "inglés para postularte a entrenar IA."),
+        canonical_path="/traducir-experiencia-a-ia/",
+        content_html=te_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/traducir-experiencia-a-ia/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

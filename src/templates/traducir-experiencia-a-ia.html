@@ -1,0 +1,134 @@
+<!-- src/templates/traducir-experiencia-a-ia.html — Traducir experiencia
+     previa a competencias IA (loop 20 dic 2026 ronda 21:57, idea Astra
+     6.3 Light 21:42). Selector local: marca solo experiencia real y
+     recibe frases en inglés para su perfil; nunca inventa experiencia
+     ni credenciales, no promete selección, horas ni pagos. -->
+<style>
+.te-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.te-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.te-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.te-q{font-weight:700;font-size:15px;margin:0 0 8px}
+.te-opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.te-opt{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.te-opt[aria-pressed="true"]{background:var(--copper,#b84a26);border-color:var(--copper,#b84a26);color:var(--copper-fg,#fff)}
+.te-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--copper,#b84a26);border-radius:14px;background:var(--copper,#b84a26);color:var(--copper-fg,#fff);font-weight:700;font-size:15px;cursor:pointer}
+.te-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.te-result[hidden]{display:none}
+.te-summary{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px}
+.te-list{list-style:none;margin:0;padding:0}
+.te-list li{border-top:1px solid var(--border,#ccc);padding:10px 0;font-size:15px;line-height:1.55}
+.te-list li:first-child{border-top:0;padding-top:0}
+.te-en{display:block;font-weight:700;margin:2px 0;overflow-wrap:break-word}
+.te-copy{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;margin-top:6px;border:1.5px solid var(--ink-mute,#666);border-radius:12px;background:transparent;color:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.te-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.te-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.te-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.te-opt:focus-visible,.te-btn:focus-visible,.te-copy:focus-visible,.te-links a:focus-visible,.te-share a:focus-visible,.te-mid:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.te-faq p{font-size:15px;line-height:1.55;margin:0 0 10px}
+@media (prefers-reduced-motion:no-preference){.te-opt,.te-btn{transition:background-color .16s ease,color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container te-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Traducir tu experiencia a entrenamiento de IA</span>
+    </nav>
+    <h1 class="page-title">Tu experiencia ya cuenta: tradúcela a entrenamiento de IA</h1>
+    <p class="te-note">Muchas vacantes de entrenamiento de IA piden criterio, no un título en tecnología: detectar errores, seguir una rúbrica, escribir claro y justificar decisiones. Marca solo la experiencia que de verdad tienes y te damos las competencias transferibles en inglés, listas para copiar a tu perfil. Regla de oro: usa únicamente lo que puedas comprobar si te lo preguntan; inventar experiencia se nota en la primera evaluación y puede cerrar tu cuenta. Sin registro y sin guardar tus respuestas. Hoy hay {{ total_count }} vacantes abiertas en el catálogo.</p>
+    <p><a class="te-mid" href="/descubre/">Ver vacantes abiertas con referido →</a></p>
+
+    <div class="te-card" id="te-form">
+      <p class="te-q" id="te-q-exp">¿Qué experiencia real tienes? <span style="font-weight:400">(puedes marcar varias)</span></p>
+      <div class="te-opts" role="group" aria-labelledby="te-q-exp">
+        <button type="button" class="te-opt" data-v="cliente" aria-pressed="false">Atención al cliente</button>
+        <button type="button" class="te-opt" data-v="docencia" aria-pressed="false">Docencia o tutoría</button>
+        <button type="button" class="te-opt" data-v="redaccion" aria-pressed="false">Redacción o corrección</button>
+        <button type="button" class="te-opt" data-v="programacion" aria-pressed="false">Programación</button>
+        <button type="button" class="te-opt" data-v="salud" aria-pressed="false">Salud</button>
+        <button type="button" class="te-opt" data-v="finanzas" aria-pressed="false">Finanzas o contabilidad</button>
+        <button type="button" class="te-opt" data-v="ventas" aria-pressed="false">Ventas</button>
+        <button type="button" class="te-opt" data-v="traduccion" aria-pressed="false">Traducción o idiomas</button>
+        <button type="button" class="te-opt" data-v="ninguna" aria-pressed="false">Sin experiencia formal</button>
+      </div>
+      <button type="button" class="te-btn" id="te-check">Ver mis competencias en inglés</button>
+    </div>
+
+    <div class="te-card te-result" id="te-result" hidden>
+      <p class="te-note" id="te-copied" aria-live="polite"></p>
+      <p class="te-summary" id="te-summary" aria-live="polite" tabindex="-1"></p>
+      <ul class="te-list" id="te-list"></ul>
+      <p class="te-note">Adapta cada frase con tu dato real (años, tipo de clientes, herramientas) antes de pegarla: una frase genérica sin evidencia convence menos que una corta y comprobable. Esto no garantiza selección, horas ni pagos; cada plataforma decide con su propia evaluación.</p>
+    </div>
+
+    <article class="te-card te-faq">
+      <p><b>¿Necesito experiencia en tecnología?</b> Para vacantes generalistas y en español, no necesariamente: se evalúa seguir instrucciones, aplicar una rúbrica y justificar. Las vacantes de especialidad (código, salud, finanzas) sí suelen pedir formación o experiencia en esa área, y ahí tu experiencia previa es justo tu ventaja.</p>
+      <p><b>¿Puedo poner experiencia informal?</b> Sí, si es real y la describes con honestidad: atender el negocio familiar, dar tutorías, corregir textos o vender en línea también entrenan criterio. Lo que no va es inventar empleos, títulos o certificaciones que no tienes.</p>
+      <p><b>¿En qué idioma pongo mi perfil?</b> La mayoría de plataformas trabaja en inglés aunque la vacante sea en español: por eso las frases de arriba van en inglés. Si tu inglés es básico, empieza por las vacantes en español y practica las consignas más comunes antes de postularte.</p>
+    </article>
+
+    <p class="te-note">¿Listo para usarlas? Explora vacantes remotas y consulta requisitos, tarifas publicadas y países admitidos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="te-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/en-espanol/">Vacantes en español</a>
+      <a href="/entrada-sencilla/">Entrada sencilla</a>
+      <a href="/cv-ia/">Viñetas de CV honestas</a>
+    </div>
+    <p class="section-meta te-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var DATA={
+    cliente:{es:'Atención al cliente → detectar tono, intención y respuestas que no resuelven el problema.',en:'Customer support experience: evaluating tone, intent and whether a response actually solves the user\u2019s problem.'},
+    docencia:{es:'Docencia → explicar, detectar errores de razonamiento y calificar con rúbrica.',en:'Teaching experience: grading against a rubric and pinpointing where reasoning breaks down.'},
+    redaccion:{es:'Redacción → claridad, gramática y consistencia de estilo en textos largos.',en:'Writing and editing experience: clarity, grammar and style consistency in long-form text.'},
+    programacion:{es:'Programación → revisar código, detectar errores lógicos y casos borde.',en:'Software experience: reviewing code for logic errors, edge cases and instruction following.'},
+    salud:{es:'Salud → precisión terminológica y detectar afirmaciones riesgosas o sin respaldo.',en:'Healthcare background: checking medical terminology and flagging unsupported or unsafe claims.'},
+    finanzas:{es:'Finanzas → verificar cifras, consistencia numérica y afirmaciones sin fuente.',en:'Finance background: verifying figures, numerical consistency and unsourced claims.'},
+    ventas:{es:'Ventas → persuasión honesta: distinguir argumentos sólidos de promesas exageradas.',en:'Sales experience: telling solid arguments apart from exaggerated or misleading claims.'},
+    traduccion:{es:'Traducción → equivalencia de significado, registro y calcos que suenan artificiales.',en:'Translation experience: meaning equivalence, register and unnatural literal renderings in Spanish.'},
+    ninguna:{es:'Sin experiencia formal → empieza por vacantes generalistas en español y practica antes de postularte; tu ventaja es criterio y constancia, no un título inventado.',en:'Detail-oriented Spanish speaker: careful reading, following rubrics and justifying ratings with evidence.'}
+  };
+  var sel={};
+  var opts=document.querySelectorAll('.te-opt');
+  opts.forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-v');
+      var on=b.getAttribute('aria-pressed')!=='true';
+      if(on&&v==='ninguna'){opts.forEach(function(o){o.setAttribute('aria-pressed','false');});sel={};}
+      if(on&&v!=='ninguna'){opts.forEach(function(o){if(o.getAttribute('data-v')==='ninguna')o.setAttribute('aria-pressed','false');});delete sel.ninguna;}
+      b.setAttribute('aria-pressed',on?'true':'false');
+      if(on){sel[v]=true;}else{delete sel[v];}
+    });
+  });
+  var result=document.getElementById('te-result');
+  var summary=document.getElementById('te-summary');
+  var list=document.getElementById('te-list');
+  document.getElementById('te-check').addEventListener('click',function(){
+    list.innerHTML='';
+    var keys=Object.keys(sel);
+    if(!keys.length){
+      summary.textContent='Marca al menos una experiencia real y te damos las frases en inglés para tu perfil.';
+      result.hidden=false;summary.focus();return;
+    }
+    keys.forEach(function(k){
+      var li=document.createElement('li');
+      li.appendChild(document.createTextNode(DATA[k].es));
+      var en=document.createElement('span');en.className='te-en';en.textContent=DATA[k].en;
+      li.appendChild(en);
+      var cp=document.createElement('button');
+      cp.type='button';cp.className='te-copy';cp.textContent='Copiar frase en inglés';
+      cp.addEventListener('click',function(){
+        function done(){cp.textContent='✓ Copiada';document.getElementById('te-copied').textContent='Frase copiada. Adáptala con tu dato real antes de pegarla.';}
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText(DATA[k].en).then(done,function(){cp.textContent='Copia manual: mantén presionada la frase';});
+        }else{cp.textContent='Copia manual: mantén presionada la frase';}
+      });
+      li.appendChild(cp);
+      list.appendChild(li);
+    });
+    summary.textContent='Tus competencias transferibles, en inglés y listas para adaptar con tu dato real:';
+    result.hidden=false;summary.focus();result.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
