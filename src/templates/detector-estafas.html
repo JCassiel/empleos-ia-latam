@@ -5,10 +5,10 @@
 <style>
 .de-wrap{max-width:720px;margin:0 auto;padding:0 16px}
 .de-note{font-size:13px;opacity:.8;margin:4px 0 12px}
-.de-input{width:100%;min-height:132px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:inherit;font:inherit;resize:vertical}
+.de-input{width:100%;min-height:132px;font-size:16px;box-sizing:border-box;padding:12px;border-radius:14px;border:2px solid var(--ink-mute,#666);background:var(--surface,#fff);color:inherit;font:inherit;resize:vertical}
 .de-actions{display:flex;gap:8px;margin:10px 0}
 .de-btn{flex:1;min-height:48px;border-radius:14px;font-weight:700;cursor:pointer}
-.de-btn[disabled]{opacity:.45;cursor:default}
+.de-btn[disabled]{opacity:.65;cursor:default}
 .de-btn--ghost{flex:0 0 auto;padding:0 16px;background:transparent;border:1px solid var(--border,#ccc);color:inherit}
 .de-result{padding:14px 2px;border-top:1px solid var(--border,#ddd);min-height:44px}
 .de-result b{display:block}
@@ -16,6 +16,8 @@
 .de-result li{margin:4px 0}
 .de-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .de-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:600}
+.de-input::placeholder{color:var(--ink-mute,#666);opacity:1}
+.de-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 </style>
 <section class="page-header">
   <div class="container de-wrap">
@@ -32,7 +34,7 @@
       <button type="button" id="de-clear" class="de-btn de-btn--ghost" hidden>Borrar</button>
     </div>
     <div id="de-result" aria-live="polite"></div>
-    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/verificar-dominio/">Verificar un dominio</a> · <a href="/estafas/">Guía anti-estafas</a></p>
+    <p class="section-meta de-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a> · <a href="/verificar-dominio/">Verificar un dominio</a> · <a href="/estafas/">Guía anti-estafas</a></p>
     <noscript><p class="de-result">Esta revisión necesita JavaScript porque corre en tu navegador. Sin él, lee la <a href="/estafas/">guía anti-estafas</a> y compara el dominio en <a href="/verificar-dominio/">verificar dominio</a>.</p></noscript>
   </div>
 </section>
