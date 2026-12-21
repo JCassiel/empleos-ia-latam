@@ -22,3 +22,8 @@ def test_ir_al_1_tactil_44px():
     css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".page-header--compact .jump-link" in css
     assert "min-height: 44px" in css.split(".page-header--compact .jump-link")[1][:200]
+
+def test_gaps_tarjeta_compacta_min_8px():
+    css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
+    assert ".section--compact .ledger-top { margin-bottom: 0.65rem; }" in css
+    assert ".section--compact .ledger-action { margin-top: 0.5rem; }" in css

@@ -2979,3 +2979,9 @@ html.reduced-motion *::after {
   outline: 2px solid var(--copper); outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
+
+/* Gaps ≥8px en tarjetas compactas (loop 21 dic ronda 02:12;
+   AntiGravity 390: plataforma↔título 2.6px y verificación↔Aplicar
+   0.8px en /mejor-pagadas/). Solo aire entre bloques, sin cajas. */
+.section--compact .ledger-top { margin-bottom: 0.65rem; }
+.section--compact .ledger-action { margin-top: 0.5rem; }
