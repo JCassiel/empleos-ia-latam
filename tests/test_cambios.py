@@ -52,3 +52,11 @@ def test_movimientos_json_solo_referido_sin_cierres():
     assert all("utm_source=movimientos" in r["url"]
                for r in payload["roles_recientes"])
     assert "No contamos cierres" in payload["aviso"]
+
+def test_recientes_enlazan_ficha_interna_con_utm():
+    roles = [dict(r, title=f"Rol {r['id']}", platform="Mercor",
+                  pay="$20/hora") for r in ROLES]
+    html = B.cambios_recent_html(B.cambios_data(roles, BY_ID)["roles"])
+    assert 'href="/empleos/m2/?utm_source=cambios&utm_medium=recien-vista"' in html
+    assert "t1" not in html  # sin referido queda fuera
+    assert "mercor.example" not in html  # nunca referido directo

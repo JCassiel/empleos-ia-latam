@@ -2457,6 +2457,28 @@ def cambios_rows_html(days: list) -> str:
         for d, n in days)
     return f'<ul class="cambios-rows">{items}</ul>'
 
+def cambios_recent_html(roles: list, limit: int = 10) -> str:
+    """Recien vistas con referido en /cambios/ (loop 21 dic 2026):
+    convierte la visita a la bitacora en clic a ficha interna con UTM;
+    nunca enlace directo al referido ni paga inventada."""
+    recientes = sorted(
+        (r for r in roles if is_valid_date(r.get("first_seen"))),
+        key=lambda r: (r["first_seen"], r["id"]), reverse=True)[:limit]
+    if not recientes:
+        return "<p>Sin vacantes recientes registradas todavia.</p>"
+    items = ""
+    for r in recientes:
+        meta = " · ".join(x for x in [
+            html.escape(r.get("platform") or ""),
+            html.escape(r.get("pay") or ""),
+            "vista el " + format_date_short_es(r["first_seen"])] if x)
+        items += (
+            f'<li><a href="/empleos/{html.escape(r["id"])}/'
+            f'?utm_source=cambios&utm_medium=recien-vista">'
+            f'<span class="cambios-reciente-t">{html.escape(r.get("title") or r["id"])}</span>'
+            f'<span class="cambios-reciente-m">{meta}</span></a></li>')
+    return f'<ul class="cambios-recientes">{items}</ul>'
+
 def movimientos_json(cambios: dict, domain: str, updated: str | None) -> str:
     """JSON público /data/movimientos.json (loop 20 dic 2026, idea Gemini
     Helio Alto): aperturas por día y roles vistos por primera vez más
@@ -10215,6 +10237,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 if cambios["latest"] else "sin datos"),
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "day_rows_html": cambios_rows_html(cambios["days"]),
+            "recent_rows_html": cambios_recent_html(cambios["roles"]),
             "share_url": whatsapp_share_url(
                 "Cambios del tablero de empleos en IA en LATAM", "/cambios/", site["domain"]),
             "share_telegram_url": telegram_share_url(
