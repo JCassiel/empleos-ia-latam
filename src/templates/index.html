@@ -410,7 +410,7 @@ fieldset.diag-step{margin:0;padding:0;border:0;min-width:0}
 .pay-trigger{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .pay-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 .pay-num.tier-Fija{color:var(--pay-conf-fg)}
-.pay-num.tier-Rango{color:var(--pay-est-fg)}
+.pay-num.tier-Rango,.pay-num.tier-Escalonada{color:var(--pay-est-fg)}
 .pay-num.tier-Consultar{color:var(--muted);font-size:17px;line-height:1.2}
 .pay-tier-word{font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
 .pay-local-approx{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px}
@@ -1278,7 +1278,8 @@ function freshnessText(days, iso){
 }
 
 const JOBS = RAW_ROLES.map(r => {
-  const payTier = !r.hasPay ? 'Consultar' : (r.payMin === r.payMax ? 'Fija' : 'Rango');
+  const payTier = !r.hasPay ? 'Consultar' :
+    r.firstWeekSprintPayUsd != null ? 'Escalonada' : r.payMin === r.payMax ? 'Fija' : 'Rango';
   const verifiedDaysAgo = daysAgo(r.lastVerified || r.firstSeen);
   return {
     ...r,
@@ -1632,6 +1633,7 @@ const fmtMoney = (usd, cObj) => {
   return c.sym + Math.round(usd * c.rate).toLocaleString('es-MX') + ' ' + c.code;
 };
 const fmtPayShortUSD = job => {
+  if (job.firstWeekSprintPayUsd != null) return job.pay;
   if (!job.hasPay || job.payMin == null || job.payMax == null) return 'No publicada';
   if (job.payHasHasta && job.payMin === job.payMax) return 'Hasta $' + job.payMax + '/h';
   if (job.payMin === job.payMax) return '$' + job.payMin + '/h';
@@ -1640,6 +1642,11 @@ const fmtPayShortUSD = job => {
 const fmtPayFull = (job, cObj) => {
   if (!job.hasPay || job.payMin == null || job.payMax == null) return job.pay || 'No publicada';
   const c = cObj || FX_USD;
+  if (job.firstWeekSprintPayUsd != null) {
+    const first = fmtMoney(job.firstWeekSprintPayUsd, c);
+    const later = fmtMoney(job.payMax, c);
+    return 'Sprint de la primera semana: ' + first + '/h, luego ' + later + '/h';
+  }
   const lo = Math.round(job.payMin * c.rate).toLocaleString('es-MX');
   const hi = Math.round(job.payMax * c.rate).toLocaleString('es-MX');
   if (job.payHasHasta && job.payMin === job.payMax) return 'Hasta ' + c.sym + hi + ' ' + c.code + '/h';
@@ -1812,6 +1819,7 @@ function clearAllFilters(){
 const TIER_INFO = {
   Fija:'Tarifa fija por hora publicada en la convocatoria.',
   Rango:'Rango por hora publicado según evaluación o especialidad.',
+  Escalonada:'Tarifas por hora publicadas para distintas etapas del proyecto.',
   Consultar:'La plataforma no publica tarifa previa para este rol; confirma antes de aceptar.'
 };
 
@@ -2004,6 +2012,7 @@ function buildFilterDrawer(){
     grp('Tipo de tarifa', 'tiers', [
       { val:'Fija', label:'Fija', n:cnt(j=>j.payTier==='Fija') },
       { val:'Rango', label:'Rango', n:cnt(j=>j.payTier==='Rango') },
+      { val:'Escalonada', label:'Escalonada', n:cnt(j=>j.payTier==='Escalonada') },
       { val:'Consultar', label:'No publicada', n:cnt(j=>j.payTier==='Consultar') }
     ]) +
     grp('Semáforo', 'semaforos', SEM_VERDICTS.map(v => ({ val:v, label:v, n:cnt(j=>PLATFORMS[j.platformId]?.semaforo===v) }))) +
@@ -2057,7 +2066,7 @@ function openFicha(jobId){
       '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:6px">' +
         '<div>' +
           '<div class="ficha-pay-big">' + esc(fmtPayFull(job, FX_USD)) + '</div>' +
-          '<div class="mono meta-txt" style="margin-top:4px">' + esc(job.hasPay ? ('≈ ' + fmtPayFull(job, FX_MXN) + ' · ' + job.pay) : 'La plataforma no publica tarifa previa para este rol.') + '</div>' +
+          '<div class="mono meta-txt" style="margin-top:4px">' + esc(job.hasPay ? ('≈ ' + fmtPayFull(job, FX_MXN)) : 'La plataforma no publica tarifa previa para este rol.') + '</div>' +
         '</div>' +
         '<span class="badge ' + (job.hasPay?(job.payTier==='Fija'?'sem-verificado':'sem-revision'):'badge-neutral') + '">' + esc(job.payTier) + '</span>' +
       '</div>' +
@@ -2091,7 +2100,7 @@ function openFicha(jobId){
       '<span class="eyebrow" style="color:var(--pay-est-fg)">Notas y condiciones verificadas</span>' +
       '<ul style="margin:8px 0 0 18px;padding:0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:6px">' +
         '<li><strong>Pago por hora trabajada:</strong> ' + esc(job.payNote || 'Las horas no están garantizadas.') + '</li>' +
-        (job.hoursPerWeek ? '<li><strong>Horas referenciales:</strong> ' + esc(job.hoursPerWeek) + '</li>' : '') +
+        (job.publishedSchedule ? '<li><strong>Dedicación publicada:</strong> ' + esc(job.publishedSchedule) + '</li>' : '') +
         (plat.warnings && plat.warnings.length ? plat.warnings.slice(0,2).map(w => '<li>' + esc(w) + '</li>').join('') : '') +
       '</ul>' +
     '</div>' +

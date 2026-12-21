@@ -196,14 +196,14 @@ def test_calculator_role_rows_dieciseis_con_paga_y_uno_sin_paga():
 def test_calculator_role_rows_mensual_coincide_con_compute_monthly_potential():
     roles = load("roles.json")
     paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
-    tops = sorted({B.parse_pay_top(r.get("pay")) for r in roles
-                   if r["status"] == "open"} - {None}, reverse=True)
+    comparable = [r for r in roles if r["status"] == "open"
+                  and r.get("first_week_sprint_pay_usd") is None]
+    tops = sorted({B.parse_pay_top(r.get("pay")) for r in comparable} - {None}, reverse=True)
     for top in (tops[0], tops[-1]):
         monthly = B.compute_monthly_potential(top, 40)
         assert f"${monthly:,.0f} USD/mes" in paid_html
-    # Ordenados por tope descendente: la primera fila es el tope máximo.
-    first_row = paid_html.split("<tr>")[1]
-    assert f"${tops[0]:g}/hora" in first_row
+    first_monthly_row = next(row for row in paid_html.split("<tr>") if "USD/mes" in row)
+    assert f"${tops[0]:g}/hora" in first_monthly_row
 
 
 def test_calculator_role_rows_aplicar_usa_referido_del_rol():
@@ -385,6 +385,11 @@ def test_build_role_meta_description_larga_con_paga_y_dificultad():
             desc = B.build_role_meta_description(role, lang)
             summary = role["summary"] if lang == "es" else (
                 role.get("summary_en") or role["summary"])
+            if role.get("first_week_sprint_pay_usd") is not None:
+                assert B.role_pay_label(role, lang) in desc
+                assert B.role_schedule_label(role, lang) in desc
+                assert len(desc) <= 160
+                continue
             assert desc.startswith(summary), role["id"]
             assert len(desc) > len(summary), role["id"]
             assert len(desc) <= 160, f"{role['id']} {lang}: {len(desc)}"
@@ -404,7 +409,7 @@ def test_build_role_page_title_ctr_con_paga_y_elegibilidad():
         for lang in ("es", "en"):
             title = B.build_role_page_title(role, "TrabajaIA", lang)
             assert title.endswith("| TrabajaIA"), role["id"]
-            pay = B.pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+            pay = B.role_pay_label(role, lang)
             if pay:
                 assert f"({pay})" in title, (role["id"], title)
             mx = "remote from Mexico" if lang == "en" else "remoto desde México"
@@ -4067,3 +4072,42 @@ def test_direct_apply_html_secundario_y_contador_ia():
     sin = B.direct_apply_html(_card_role(), _card_platform(referral_url=None), "es", 74, 77)
     assert "Directo sin referido" not in sin
     assert "74 de 77" in sin
+
+
+def test_terac_senior_design_terms_in_es_en_and_derivatives(tmp_path):
+    B.build_site(tmp_path)
+    role_id = "senior-designers-art-directors-help-detect-ai-generated-design-terac"
+    for prefix, terms, schedule, apply in (
+        ("empleos", "Sprint de la primera semana: US$350/hora, luego US$250/hora",
+         "10–20 h/semana durante 3–5 semanas", "Aplicar en Terac"),
+        ("en/jobs", "First-week sprint: US$350/hr, then US$250/hr",
+         "10–20 h/week for 3–5 weeks", "Apply at Terac"),
+    ):
+        html = (tmp_path / prefix / role_id / "index.html").read_text()
+        data = [json.loads(block) for block in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html, re.S
+        )]
+        posting = next(item for item in data if item["@type"] == "JobPosting")
+        assert terms in posting["description"]
+        assert schedule in posting["description"]
+        assert "baseSalary" not in posting
+        assert terms in html and schedule in html
+        assert "https://terac.com/refer/24a8f6c7" in html
+        assert "https://terac.com/opportunities/qlduP6QFzFhLPZCt" in html
+        assert apply in html
+
+    home = (tmp_path / "index.html").read_text()
+    roles = load("roles.json")
+    platforms = {platform["id"]: platform for platform in load("platforms.json")}
+    role = next(role for role in roles if role["id"] == role_id)
+    [card], _, _ = B.build_home_v5_payload([role], [], platforms, {}, {})
+    assert card["payMin"] == card["payMax"] == 250
+    assert card["firstWeekSprintPayUsd"] == 350
+    assert card["publishedSchedule"] == "10–20 h/semana durante 3–5 semanas"
+    assert card["pay"] in home
+    api = json.loads((tmp_path / "api/vacantes.json").read_text())
+    entry = next(item for item in api["vacantes"] if item["id"] == role_id)
+    assert entry["paga_publicada"] == card["pay"]
+    assert entry["paga_sprint_primera_semana_usd_hora"] == 350
+    assert entry["paga_max_usd_hora"] == 250
+    assert entry["dedicacion_publicada"] == card["publishedSchedule"]

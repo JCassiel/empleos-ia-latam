@@ -21,7 +21,7 @@ This snapshot uses the 52 roles open on TrabajaIA as of **17 December 2026**, gr
 |---|---|---|---|---|
 | Easy | 8 | 7 | US$35/hr | US$8–160/hr |
 | Medium | 13 | 13 | US$40/hr | US$25–100/hr |
-| Hard | 31 | 30 | US$112.50/hr | US$45–350/hr |
+| Hard | 31 | 30 | US$112.50/hr | US$45–350/hr (US$350/hr for the first-week sprint, then US$250/hr in Terac senior design) |
 
 The easy median of US$35/hr is about MX$698.52/hr at the day's rate (MX$19.9577 per dollar). Watch the range, though: the US$160 ceiling comes from a single US$20–160 role; without it, no easy role passes US$40/hr. Medians exist so a wide range cannot sell you an illusion.
 

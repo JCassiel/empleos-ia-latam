@@ -1,7 +1,7 @@
 ---
-title: "Terac desde México: 13 roles con referido, US$32–350/hora (19 dic 2026)"
+title: "Terac desde México: 13 roles con referido, US$32–250/hora tras el sprint inicial (19 dic 2026)"
 slug: "terac-desde-mexico-cuanto-paga-2026"
-description: "Terac desde México al 19 dic 2026: 13 roles elegibles con referido, US$32–350/hora; 11 reverificados hoy. Expertos, no generalistas."
+description: "Corte del 19 de diciembre de 2026: 13 roles de Terac con referido desde México. Diseño senior: US$350/h en el sprint inicial y US$250/h después."
 date: 2026-12-19
 author: Cassiel
 platform: terac
@@ -11,13 +11,13 @@ image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sob
 image_credit: "Ilustración de TrabajaIA"
 ---
 
-Terac aparece en los directorios globales como una plataforma de expertos con pagas altísimas, pero eso no te dice qué puedes postular desde México ni con qué enlace. Aquí va el subconjunto útil: al corte del 19 de diciembre de 2026, TrabajaIA lista **13 roles de Terac elegibles desde México con enlace de referido, de US$32 a US$350/hora; 11 se reverificaron el 19 de diciembre, uno el 17 y uno el 13**. La lectura honesta: 12 de los 13 son de dificultad alta. Terac no es la puerta de entrada generalista; es la puerta del especialista con credencial.
+Terac aparece en los directorios globales como una plataforma de expertos con pagas altísimas, pero eso no te dice qué puedes postular desde México ni con qué enlace. Aquí va el subconjunto útil: al corte del 19 de diciembre de 2026, TrabajaIA lista **13 roles de Terac elegibles desde México con enlace de referido, de US$32 a US$250/hora tras el sprint inicial; 11 se reverificaron el 19 de diciembre, uno el 17 y uno el 13**. La lectura honesta: 12 de los 13 son de dificultad alta. Terac no es la puerta de entrada generalista; es la puerta del especialista con credencial.
 
 ## Los 13 roles, con fecha de verificación
 
 | Rol | Dificultad | Paga publicada | Verificado |
 |---|---|---|---|
-| [Senior Designers & Art Directors](/empleos/senior-designers-art-directors-help-detect-ai-generated-design-terac/) | Alta | US$350/hora | 19 dic 2026 |
+| [Senior Designers & Art Directors](/empleos/senior-designers-art-directors-help-detect-ai-generated-design-terac/) | Alta | US$350/hora durante el sprint de la primera semana, luego US$250/hora · 10–20 horas semanales durante 3–5 semanas | 19 dic 2026 · tarifa y dedicación verificadas 21 dic 2026 |
 | [Board-Certified Dermatologists](/empleos/board-certified-dermatologists-clinical-case-review-for-ai-evaluation-terac/) | Alta | US$200/hora | 19 dic 2026 |
 | [Legal Professionals](/empleos/legal-professionals-task-writing-for-ai-training-terac/) | Alta | US$115/hora | 19 dic 2026 |
 | [Business Professionals: Presentation Evaluation](/empleos/business-professionals-presentation-slide-deck-evaluation-for-ai-training-terac/) | Alta | US$110/hora | 13 dic 2026 |
@@ -31,7 +31,9 @@ Terac aparece en los directorios globales como una plataforma de expertos con pa
 | [Video Annotators](/empleos/video-annotators-paid-task-on-ai-training-data-terac/) | Media | US$32/hora | 17 dic 2026 |
 | [Computational Biologists (Wet Lab)](/empleos/computational-biologists-wet-lab-building-research-tasks-for-ai-training-terac/) | Alta | No publicada en la ficha | 19 dic 2026 |
 
-Equivalencias orientativas a 1 USD = 20.0627 MXN (19 dic 2026): US$32/hora ≈ MX$642/hora, US$100/hora ≈ MX$2,006/hora y US$350/hora ≈ MX$7,022/hora. Son tarifas publicadas por rol, no ingreso garantizado: dependen de superar la selección y de las horas asignadas, y ninguna plataforma asegura horas.
+**Fuente de la tarifa y la dedicación (21 dic 2026).** [Anuncio oficial de Terac](https://terac.com/opportunities/qlduP6QFzFhLPZCt)
+
+Equivalencias orientativas a 1 USD = 20.0627 MXN (19 dic 2026): US$32/hora ≈ MX$642/hora, US$100/hora ≈ MX$2,006/hora y US$250/hora ≈ MX$5,016/hora. Son tarifas publicadas por rol, no ingreso garantizado: dependen de superar la selección y de las horas asignadas, y ninguna plataforma asegura horas.
 
 ## Para quién sí y para quién no
 
@@ -45,6 +47,6 @@ Antes de postular, modela horas reales en la [calculadora](/calculadora/) y revi
 
 **¿Terac acepta trabajadores de México?** En los 13 roles de arriba, sí: cada ficha de TrabajaIA marca elegibilidad desde México con su fecha de verificación. La elegibilidad es por rol, no de la plataforma en abstracto: confirma siempre en la ficha oficial antes de postular.
 
-**¿Cuánto paga Terac en realidad?** Lo publicado hoy va de US$32 a US$350/hora según el rol, con la franja típica de especialista en US$100/hora. El rango publicado no es tu tarifa final: la fija la plataforma tras la selección, y las horas asignadas varían por proyecto.
+**¿Cuánto paga Terac en realidad?** Lo publicado hoy va de US$32 a US$250/hora tras el sprint inicial según el rol, con la franja típica de especialista en US$100/hora. El rango publicado no es tu tarifa final: la fija la plataforma tras la selección, y las horas asignadas varían por proyecto.
 
 **¿El trabajo es en inglés?** Normalmente sí: instrucciones, rúbricas y justificaciones en inglés aunque postules desde México.

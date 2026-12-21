@@ -529,6 +529,13 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
                 errors.append(
                     f"{prefix} ({rid}): 'hours_per_week' debe ser un número positivo o null."
                 )
+        hours_range = item.get("hours_per_week_range")
+        if hours_range is not None and (
+            hours is not None or not isinstance(hours_range, list) or len(hours_range) != 2
+            or any(type(bound) not in (int, float) or bound <= 0 for bound in hours_range)
+            or hours_range[0] > hours_range[1]
+        ):
+            errors.append(f"{prefix} ({rid}): el rango de horas debe tener dos límites positivos y ordenados, sin horas fijas.")
 
         pid = item.get("platform_id")
         if is_non_empty_str(pid) and pid not in platform_ids:
@@ -544,6 +551,13 @@ def validate_roles(roles: Any, platform_ids: set[str]) -> list[str]:
                     and re.search(r"/\s*hora\b", pay, re.IGNORECASE)
                     and parse_pay_range(pay) is None):
                 errors.append(f"{prefix} ({rid}): 'pay' por hora no es parseable: '{pay}'.")
+
+        first_week_pay = item.get("first_week_sprint_pay_usd")
+        if first_week_pay is not None and (
+            type(first_week_pay) not in (int, float) or first_week_pay <= 0
+            or not re.fullmatch(r"\$[\d,]+(?:\.\d+)?/hora", str(item.get("pay")))
+        ):
+            errors.append(f"{prefix} ({rid}): la tarifa inicial requiere una tarifa posterior única en USD/hora.")
 
         pay_note = item.get("pay_note")
         if pay_note is not None and not isinstance(pay_note, str):
@@ -756,6 +770,42 @@ def pay_to_en(pay: str | None) -> str | None:
     return pay.replace("/hora", "/hr")
 
 
+def role_pay_label(role: dict[str, Any], lang: str = "es") -> str:
+    pay = role.get("pay")
+    first_week_pay = role.get("first_week_sprint_pay_usd")
+    if lang == "en":
+        pay = pay_to_en(pay)
+    if first_week_pay is None:
+        return pay or ""
+    first = "US" + format_currency(first_week_pay)
+    pay = f"US{pay}"
+    if lang == "en":
+        return f"First-week sprint: {first}/hr, then {pay}"
+    return f"Sprint de la primera semana: {first}/hora, luego {pay}"
+
+
+def role_hours_label(role: dict[str, Any], lang: str = "es") -> str:
+    hours_range = role.get("hours_per_week_range")
+    hours = role.get("hours_per_week")
+    if hours_range:
+        label = "–".join(f"{bound:g}" for bound in hours_range)
+    elif hours is not None:
+        label = f"{hours:g}"
+    else:
+        return ""
+    unit = "h/week" if lang == "en" else "h/semana"
+    return f"{label} {unit}"
+
+
+def role_schedule_label(role: dict[str, Any], lang: str = "es") -> str:
+    hours = role_hours_label(role, lang)
+    duration = role.get("project_duration_en" if lang == "en" else "project_duration")
+    if hours and duration:
+        connector = "for" if lang == "en" else "durante"
+        return f"{hours} {connector} {duration}"
+    return hours or duration or ""
+
+
 def build_role_page_title(role: dict[str, Any], site_name: str,
                           lang: str = "es") -> str:
     """Título CTR de la ficha (rutina tráfico Cassiel 20 dic 2026).
@@ -767,7 +817,7 @@ def build_role_page_title(role: dict[str, Any], site_name: str,
     si el rol es larguísimo, se conserva la paga aunque Google recorte
     la cola. Sin paga publicada no se inventa ninguna.
     """
-    pay = pay_to_en(role.get("pay")) if lang == "en" else role.get("pay")
+    pay = role_pay_label(role, lang)
     mx = ("remote from Mexico" if lang == "en" else "remoto desde México") \
         if role.get("mexico_eligible") else ""
     base = f"{role['title']} — {role['platform']}"
@@ -798,18 +848,19 @@ def build_role_meta_description(role: dict[str, Any], lang: str = "es") -> str:
     elegibilidad desde los datos, con tope de 160 caracteres: las frases
     se añaden mientras quepan; el resumen siempre entra.
     """
+    pay = role_pay_label(role, lang)
     if lang == "en":
         summary = role.get("summary_en") or role["summary"]
-        pay = pay_to_en(role.get("pay"))
         difficulty = DIFFICULTY_LABELS_EN.get(role.get("difficulty"), "")
         pay_word, diff_word = "Pays", "Difficulty"
         mx_sentence = "Remote from Mexico."
     else:
         summary = role["summary"]
-        pay = role.get("pay")
         difficulty = DIFFICULTY_LABELS.get(role.get("difficulty"), "")
         pay_word, diff_word = "Paga", "Dificultad"
         mx_sentence = "Remoto desde México."
+    if role.get("first_week_sprint_pay_usd") is not None:
+        return f"{pay}. {role_schedule_label(role, lang)}. {mx_sentence}"
     sentences = [summary]
     if pay:
         sentences.append(f"{pay_word} {pay}.")
@@ -1180,7 +1231,12 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
     # pagas de un valor: Google for Jobs lo usa para mostrar la tarifa
     # y el rango es el declarado en la vacante, sin estimar nada.
     parsed = parse_pay_range(pay)
-    if parsed is not None:
+    if role.get("first_week_sprint_pay_usd") is not None:
+        payload["description"] += (
+            f" {role_pay_label(role, lang)}. {role_schedule_label(role, lang)}."
+        )
+        # baseSalary solo admite una tarifa o rango, sin fases temporales.
+    elif parsed is not None:
         low, top = parsed
         value: dict[str, Any] = {"@type": "QuantitativeValue", "unitText": "HOUR"}
         if low is not None and top is not None and low != top:
@@ -1451,13 +1507,14 @@ def build_home_v5_payload(
                 "detailUrl": f"/empleos/{role['id']}/",
                 "applyUrl": role_apply_url(role, platform),
                 "partner": has_referral(role, platform),
-                "pay": pay_str or "No publicada",
+                "pay": role_pay_label(role) or "No publicada",
+                "firstWeekSprintPayUsd": role.get("first_week_sprint_pay_usd"),
                 "payMin": pay_min,
                 "payMax": pay_max,
                 "payHasHasta": pay_has_hasta,
                 "hasPay": has_pay,
                 "payNote": role.get("pay_note") or "",
-                "hoursPerWeek": role.get("hours_per_week") or "",
+                "publishedSchedule": role_schedule_label(role),
                 "difficulty": role["difficulty"],
                 "difficultyLabel": DIFFICULTY_LABELS.get(role["difficulty"], role["difficulty"]),
                 "sinExperiencia": bool(role.get("sin_experiencia")),
@@ -2385,10 +2442,10 @@ def hero_top_role_html(open_roles: list, platform_by_id: dict) -> str:
         f'?utm_source=home&amp;utm_medium=hero-top" '
         f'aria-label="Vacante con mayor tarifa publicada: {html.escape(r["title"], quote=True)}'
         f' en {html.escape(platform.get("name", ""), quote=True)}, '
-        f'{html.escape(r.get("pay") or "", quote=True)}">'
+        f'{html.escape(role_pay_label(r), quote=True)}">'
         f'<i>MAYOR TARIFA PUBLICADA →</i>'
         f'<b>{html.escape(title)} · {html.escape(platform.get("name", ""))}</b>'
-        f'<span>{html.escape(r.get("pay") or "")}</span></a>'
+        f'<span>{html.escape(role_pay_label(r))}</span></a>'
     )
 
 
@@ -2487,7 +2544,7 @@ def cambios_recent_html(roles: list, limit: int = 10) -> str:
     for r in recientes:
         meta = " · ".join(x for x in [
             html.escape(r.get("platform") or ""),
-            html.escape(r.get("pay") or ""),
+            html.escape(role_pay_label(r)),
             "vista el " + format_date_short_es(r["first_seen"])] if x)
         items += (
             f'<li><a href="/empleos/{html.escape(r["id"])}/'
@@ -2632,7 +2689,7 @@ def movimientos_json(cambios: dict, domain: str, updated: str | None) -> str:
             "id": r["id"],
             "titulo": r["title"],
             "plataforma": r.get("platform") or "",
-            "paga_publicada": r.get("pay") or "",
+            "paga_publicada": role_pay_label(r),
             "primera_vez_vista": r.get("first_seen") or "",
             "ultima_verificacion": r.get("last_verified") or "",
             "referido_verificado": True,
@@ -3081,9 +3138,13 @@ def api_vacantes_json(open_roles: list, platform_by_id: dict,
             "titulo": r["title"],
             "plataforma": r.get("platform") or "",
             "tipo": r.get("type") or "",
-            "paga_publicada": r.get("pay") or "",
+            "paga_publicada": role_pay_label(r),
             "paga_min_usd_hora": rng[0] if rng else None,
             "paga_max_usd_hora": rng[1] if rng else None,
+            **({"paga_sprint_primera_semana_usd_hora": r["first_week_sprint_pay_usd"]}
+               if r.get("first_week_sprint_pay_usd") is not None else {}),
+            **({"dedicacion_publicada": schedule}
+               if (schedule := role_schedule_label(r)) else {}),
             "dificultad_estimada": r.get("difficulty") or "",
             "ubicacion": r.get("location") or "",
             "elegible_mexico_registrado": bool(r.get("mexico_eligible")),
@@ -3126,7 +3187,7 @@ def embed_rows_html(roles: list) -> str:
                 "&utm_medium=widget&utm_campaign=incrustar")
         fecha = r.get("last_verified") or ""
         meta = " · ".join(x for x in [
-            r.get("platform") or "", str(r.get("pay") or ""),
+            r.get("platform") or "", role_pay_label(r),
             f"verificada el {format_date_es(fecha)}" if fecha else "",
         ] if x)
         out += (
@@ -3354,7 +3415,7 @@ def cv_roles_data(open_roles: list, platform_by_id: dict, glossary: list) -> lis
         out.append({
             "title": role["title"],
             "platform": role.get("platform") or "",
-            "pay": role.get("pay") or "",
+            "pay": role_pay_label(role),
             "payTop": parse_pay_top(role.get("pay")) or 0,
             "type": role.get("type") or "",
             "verified": role.get("last_verified") or role.get("first_seen") or "",
@@ -3388,7 +3449,7 @@ def pulso_csv(roles: list, domain: str) -> str:
                      "ultima_verificacion", "ficha_url"])
     for r in sorted(roles, key=lambda r: (r["platform"], r["title"])):
         writer.writerow([
-            "CC BY 4.0", r["title"], r["platform"], r.get("pay") or "",
+            "CC BY 4.0", r["title"], r["platform"], role_pay_label(r),
             r.get("difficulty") or "", r.get("location") or "",
             r.get("first_seen") or "", r.get("last_verified") or "",
             f"https://{domain}/empleos/{r['id']}/?utm_source=pulso&utm_medium=csv",
@@ -3411,7 +3472,7 @@ def guide_roles_html(post, open_roles, platform_by_id, lang="es"):
     items = ""
     for r in cands[:3]:
         href = (f"/en/jobs/{r['id']}/?{utm}" if lang == "en" else f"/empleos/{r['id']}/?{utm}")
-        pay = r.get("pay") or ("pay not published" if lang == "en" else "paga no publicada")
+        pay = role_pay_label(r, lang) or ("pay not published" if lang == "en" else "paga no publicada")
         items += (f'<li><a href="{html.escape(href, quote=True)}">{html.escape(r["title"])}</a>'
                   f" — {html.escape(r['platform'])} · {html.escape(str(pay))}</li>")
     if lang == "en":
@@ -3495,7 +3556,7 @@ _MXN_RATE_CACHE: float | None = None
 _MXN_RATE_LOADED = False
 
 
-def role_pay_display(pay: str | None, lang: str = "es") -> tuple[str, str, bool, float | None, float | None]:
+def role_pay_display(pay: str | None, lang: str = "es", *, role: dict[str, Any] | None = None) -> tuple[str, str, bool, float | None, float | None]:
     """Texto de paga por hora de una tarjeta o ficha (ítem 1, 5 dic 2026).
 
     Rango completo si la plataforma publica mínimo y máximo, tarifa única
@@ -3509,6 +3570,8 @@ def role_pay_display(pay: str | None, lang: str = "es") -> tuple[str, str, bool,
     low = parse_pay_low(pay)
     top = parse_pay_top(pay)
     has_pay = bool(pay)
+    if role and role.get("first_week_sprint_pay_usd") is not None:
+        return role_pay_label(role, lang), "role-pay role-pay--known", True, low, top
     if has_pay and top is None:
         # Paga publicada pero no por hora (p. ej. por tarea): se muestra
         # el texto tal cual, sin inventar un rango por hora.
@@ -3550,42 +3613,25 @@ def role_hours_note_html(role: dict[str, Any], lang: str = "es") -> str:
     publicadas se cita el dato sin convertirlo en mensual ni en garantía.
     Sin paga publicada, la nota lo dice y pide preguntar la tarifa.
     """
-    hours = role.get("hours_per_week")
+    schedule = role_schedule_label(role, lang)
     if lang == "en":
         if not role.get("pay"):
-            return (
-                '<p class="role-hours-note">The platform does not publish '
-                "the pay for this role. Ask about the pay before accepting; "
-                "hours are not guaranteed.</p>"
-            )
-        if hours is not None:
-            hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-            return (
-                f'<p class="role-hours-note">The platform lists {html.escape(hours_str)} '
-                "h/week for this role; this is not a guarantee of hours or "
-                "a fixed salary.</p>"
-            )
-        return (
-            '<p class="role-hours-note">No fixed salary: pay is per hour '
-            "worked and hours are not guaranteed.</p>"
-        )
-    if not role.get("pay"):
-        return (
-            '<p class="role-hours-note">La plataforma no publica la tarifa '
-            "para este rol. Pregunta la tarifa antes de aceptar; las horas "
-            "no están garantizadas.</p>"
-        )
-    if hours is not None:
-        hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-        return (
-            f'<p class="role-hours-note">La plataforma indica {html.escape(hours_str)} '
-            "h/semana para este rol; no es una garantía de horas ni de "
-            "sueldo fijo.</p>"
-        )
-    return (
-        '<p class="role-hours-note">Sin sueldo fijo: se paga solo por hora '
-        "trabajada y las horas no están garantizadas.</p>"
-    )
+            note = ("The platform does not publish the pay for this role. "
+                    "Ask about the pay before accepting; hours are not guaranteed.")
+        elif schedule:
+            note = (f"The platform lists {schedule} for this role; "
+                    "this is not a guarantee of hours or a fixed salary.")
+        else:
+            note = "No fixed salary: pay is per hour worked and hours are not guaranteed."
+    elif not role.get("pay"):
+        note = ("La plataforma no publica la tarifa para este rol. "
+                "Pregunta la tarifa antes de aceptar; las horas no están garantizadas.")
+    elif schedule:
+        note = (f"La plataforma indica {schedule} para este rol; "
+                "no es una garantía de horas ni de sueldo fijo.")
+    else:
+        note = "Sin sueldo fijo: se paga solo por hora trabajada y las horas no están garantizadas."
+    return f'<p class="role-hours-note">{html.escape(note)}</p>'
 
 
 def role_verified_html(role: dict[str, Any], lang: str = "es") -> str:
@@ -3838,7 +3884,7 @@ def build_platform_es_legitima_page(
     if p_roles:
         role_lis = "\n".join(
             f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/"><strong>{html.escape(r["title"])}</strong></a>'
-            f" — {html.escape(r.get('pay') or r.get('pay_note') or 'Paga no publicada')}</li>"
+            f" — {html.escape(role_pay_label(r) or r.get('pay_note') or 'Paga no publicada')}</li>"
             for r in p_roles[:12]
         )
         roles_block = f"<h2>Vacantes abiertas verificadas hoy ({len(p_roles)})</h2><ul>{role_lis}</ul>"
@@ -3985,7 +4031,7 @@ def build_estafas_page(
         _items = "".join(
             f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/?utm_source=estafas&utm_medium=puente">'
             f'<b>{html.escape(r["title"])}</b>'
-            f'<span>{html.escape(r["platform"])} · {html.escape(str(r["pay"]))} publicada</span></a></li>'
+            f'<span>{html.escape(r["platform"])} · {html.escape(role_pay_label(r))} publicada</span></a></li>'
             for r in _picks
         )
         alternativas_html = (
@@ -5171,7 +5217,7 @@ def country_roles_html(role: dict, open_roles: list, platform_by_id: dict,
         f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=bloque-pais">'
         f'<span class="cta-more-main"><strong>{html.escape(r["title"])}</strong>'
         f'<span>{html.escape(r["platform"])}</span></span>'
-        f'<span class="cta-more-pay">{html.escape(str(r.get("pay") or ("pay not published" if lang == "en" else "paga no publicada")))}</span>'
+        f'<span class="cta-more-pay">{html.escape(str(role_pay_label(r, lang) or ("pay not published" if lang == "en" else "paga no publicada")))}</span>'
         '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
         for r in cands
     )
@@ -5253,7 +5299,7 @@ def cross_platform_roles_html(role: dict, open_roles: list,
         + (f' · {reviewed} {html.escape(str(r["last_verified"]))}'
            if r.get("last_verified") else "")
         + '</span></span>'
-        f'<span class="cta-more-pay">{html.escape(str(r.get("pay") or no_pay))}</span>'
+        f'<span class="cta-more-pay">{html.escape(str(role_pay_label(r, lang) or no_pay))}</span>'
         '<span class="cta-more-chevron" aria-hidden="true">›</span></a></li>'
         for r in cands
     )
@@ -5470,7 +5516,7 @@ def platform_trust_html(platform: dict[str, Any], role_count: int, lang: str = "
     )
 
 def render_role_card(template: str, role: dict[str, Any], platform: dict[str, Any] | None = None, lang: str = "es") -> str:
-    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang)
+    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang, role=role)
     pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
     if lang == "en" and not pay_note:
         pay_note = role.get("pay_note")
@@ -6666,6 +6712,11 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
         return ""
     # Ejemplo con base explícita ($100 brutos): la misma base que valida
     # la guía de pagos (US$100 por PayPal en un pago dan ~US$90,65 netos).
+    staged = role.get("first_week_sprint_pay_usd") is not None
+    pay_context = role_pay_label(role, lang) if staged else (
+        f"top pay {format_currency(pay_top)}/hr" if lang == "en"
+        else f"tope {format_currency(pay_top)}/hora"
+    )
     gross = 100
     pay_method = platform.get("pay_method") if platform else None
     pay_method_en = platform.get("pay_method_en") if platform else None
@@ -6682,7 +6733,7 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
         net_col = "Net"
         intro = (
             f"For every <strong>{format_currency(gross)} USD gross</strong> "
-            f"(top pay {format_currency(pay_top)}/hr). The net depends on "
+            f"({pay_context}). The net depends on "
             "the hours the platform actually pays you and on the payment method."
         )
         method_label = {
@@ -6725,7 +6776,7 @@ def role_net_html(role: dict[str, Any], platform: dict[str, Any] | None, lang: s
         net_col = "Neto"
         intro = (
             f"Por cada <strong>{format_currency(gross)} USD brutos</strong> "
-            f"(tope {format_currency(pay_top)}/hora). El neto depende de las "
+            f"({pay_context}). El neto depende de las "
             "horas que la plataforma realmente te pague y del medio de cobro."
         )
         method_label = {
@@ -7367,7 +7418,7 @@ def poder_adquisitivo_context(
     paid_roles.sort(key=lambda r: parse_pay_top(r.get("pay")) or 0.0, reverse=True)
     options = []
     for role in paid_roles:
-        pay = pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+        pay = role_pay_label(role, lang)
         label = f"{role['title']} — {role['platform']} ({pay})"
         selected = (
             ' selected' if default_role and role["id"] == default_role["id"] else ""
@@ -7491,7 +7542,7 @@ def req_similar_html(role: dict[str, Any], open_roles: list,
         f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=requisitos-similares">'
         f'<span class="req-similar-main"><strong>{html.escape(r["title"])}</strong>'
         f'<span>{html.escape(r["platform"])} · {html.escape(str(r.get("type") or ""))}</span></span>'
-        f'<span class="req-similar-pay">{html.escape(str(r.get("pay") or no_pay))}</span>'
+        f'<span class="req-similar-pay">{html.escape(str(role_pay_label(r, lang) or no_pay))}</span>'
         '<span aria-hidden="true">›</span></a></li>'
         for r in cands)
     return (f'<div class="req-similar" data-req-similar hidden>'
@@ -7527,7 +7578,7 @@ def segunda_postulacion_html(role: dict[str, Any], open_roles: list,
         f'href="{prefix}{html.escape(r["id"], quote=True)}/?utm_source=ficha&utm_medium=segunda-postulacion">'
         f'<span class="req-similar-main"><strong>{html.escape(r["title"])}</strong>'
         f'<span>{html.escape(r["platform"])} · {html.escape(str(r.get("location") or ""))}</span></span>'
-        f'<span class="req-similar-pay">{html.escape(str(r.get("pay") or no_pay))}</span>'
+        f'<span class="req-similar-pay">{html.escape(str(role_pay_label(r, lang) or no_pay))}</span>'
         '<span aria-hidden="true">›</span></a></li>'
         for r in cands)
     return (f'<div class="planb" aria-live="polite" data-planb="{html.escape(str(role.get("id", "")), quote=True)}" hidden>'
@@ -7549,7 +7600,7 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es",
     en = lang == "en"
     location = LOCATION_EN.get(role["location"], role["location"]) if en else role["location"]
     difficulty = (DIFFICULTY_LABELS_EN if en else DIFFICULTY_LABELS)[role["difficulty"]]
-    pay_display, _cls, has_pay, _low, _top = role_pay_display(role.get("pay"), lang)
+    pay_display, _cls, has_pay, _low, _top = role_pay_display(role.get("pay"), lang, role=role)
     items: list[str] = []
     if en:
         items.append(f"Listed location: <strong>{html.escape(location)}</strong> — confirm your country is accepted in the original posting.")
@@ -7558,10 +7609,9 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es",
             items.append(f"Published pay: <strong>{html.escape(pay_display)}</strong> — the platform confirms the final rate.")
         else:
             items.append("Pay <strong>not published</strong> in the listing — check it before investing time in tests.")
-        hours = role.get("hours_per_week")
-        if hours is not None:
-            hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-            items.append(f"Published hours: <strong>{hours_str} h/week</strong>.")
+        schedule = role_schedule_label(role, lang)
+        if schedule:
+            items.append(f"Published schedule: <strong>{html.escape(schedule)}</strong>.")
         else:
             items.append("Weekly hours <strong>not published</strong> — we don't assume a flexible schedule.")
         if role.get("last_verified"):
@@ -7577,10 +7627,9 @@ def antes_de_postular_html(role: dict[str, Any], lang: str = "es",
             items.append(f"Paga publicada: <strong>{html.escape(pay_display)}</strong> — la plataforma confirma la tarifa final.")
         else:
             items.append("Paga <strong>no publicada</strong> en la vacante — revísala antes de invertir tiempo en pruebas.")
-        hours = role.get("hours_per_week")
-        if hours is not None:
-            hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-            items.append(f"Horas publicadas: <strong>{hours_str} h/semana</strong>.")
+        schedule = role_schedule_label(role, lang)
+        if schedule:
+            items.append(f"Dedicación publicada: <strong>{html.escape(schedule)}</strong>.")
         else:
             items.append("Horas semanales <strong>no publicadas</strong> — no asumimos horario flexible.")
         if role.get("last_verified"):
@@ -7689,7 +7738,7 @@ def mx_alternative_html(role: dict[str, Any], open_roles: list,
     label = ("✓ Alternative open to applicants in Mexico, same role type (subject to screening)"
              if en else
              "✓ Alternativa que admite México, mismo tipo de rol (admisión sujeta a evaluación)")
-    pay = str(best.get("pay") or ("pay not published" if en else "paga no publicada"))
+    pay = str(role_pay_label(best, lang) or ("pay not published" if en else "paga no publicada"))
     return (
         '<p class="mx-alternative">'
         f'<a href="{prefix}{html.escape(best["id"], quote=True)}/'
@@ -7726,7 +7775,7 @@ def render_role_detail(
     preparación para la prueba vive en su propio bloque (P1-10); aquí
     no se inventa contenido de preparación.
     """
-    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang)
+    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang, role=role)
 
     pay_note_html = ""
     pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
@@ -7778,19 +7827,16 @@ def render_role_detail(
                 "confirma que sigue abierto en la publicación original antes de aplicar.</p>"
             )
 
-    hours = role.get("hours_per_week")
-    if hours is None:
-        hours_label = "Hours not published" if lang == "en" else "Horas no publicadas"
-    else:
-        hours_str = str(int(hours)) if float(hours).is_integer() else str(hours)
-        hours_label = f"{hours_str} h/week" if lang == "en" else f"{hours_str} h/semana"
+    hours_label = role_hours_label(role, lang) or (
+        "Hours not published" if lang == "en" else "Horas no publicadas"
+    )
 
     related_roles_html = ""
     if related_roles:
         if lang == "en":
             items = "".join(
                 f'<li><a href="/en/jobs/{html.escape(r["id"], quote=True)}/">{html.escape(r["title"])}</a>'
-                f" — {html.escape(r['platform'])} · {html.escape(str(pay_to_en(r.get('pay')) or 'pay not published'))}</li>"
+                f" — {html.escape(r['platform'])} · {html.escape(str(role_pay_label(r, lang) or 'pay not published'))}</li>"
                 for r in related_roles
             )
             related_roles_html = (
@@ -7802,7 +7848,7 @@ def render_role_detail(
         else:
             items = "".join(
                 f'<li><a href="/empleos/{html.escape(r["id"], quote=True)}/">{html.escape(r["title"])}</a>'
-                f" — {html.escape(r['platform'])} · {html.escape(str(r.get('pay') or 'paga no publicada'))}</li>"
+                f" — {html.escape(r['platform'])} · {html.escape(str(role_pay_label(r) or 'paga no publicada'))}</li>"
                 for r in related_roles
             )
             related_roles_html = (
@@ -8120,8 +8166,10 @@ def build_calculator_role_rows(
             else "<td>—</td>"
             for hours in (10, 20, 40)
         )
+        if role.get("first_week_sprint_pay_usd") is not None:
+            monthly_cells = "<td>—</td>" * 3
         role_url = f"/en/jobs/{role['id']}/" if lang == "en" else f"/empleos/{role['id']}/"
-        pay_cell = pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+        pay_cell = role_pay_label(role, lang)
         difficulty_cell = DIFFICULTY_LABELS_EN[role["difficulty"]] if lang == "en" else DIFFICULTY_LABELS[role["difficulty"]]
         apply_label = "Apply" if lang == "en" else "Aplicar"
         paid_rows.append(
@@ -8686,7 +8734,10 @@ def build_vacantes_json(domain: str, roles: list[dict[str, Any]],
             "id": r["id"],
             "title": r["title"],
             "platform": r["platform"],
-            "pay": r.get("pay"),
+            "pay": role_pay_label(r) or None,
+            **{field: r[field] for field in (
+                "first_week_sprint_pay_usd", "hours_per_week_range", "project_duration"
+            ) if r.get(field) is not None},
             "difficulty": r.get("difficulty"),
             "type": r.get("type"),
             "hours_per_week": r.get("hours_per_week"),
@@ -8897,7 +8948,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         faq_pay = (f"Las tarifas publicadas van de {format_currency(min(lower_bounds))} USD "
                    f"a {format_currency(max(valid_pay_tops))} USD por hora.")
         top_stat = (
-            '<div class="stat-item"><dt class="stat-label">paga máxima publicada</dt>'
+            '<div class="stat-item"><dt class="stat-label">paga máxima sin tarifa inicial</dt>'
             f'<dd class="stat-value stat-value--pay">{format_currency(max(valid_pay_tops))} USD/hora</dd></div>'
         )
     # Escapar "<" impide que los datos cierren el elemento script.
@@ -9214,7 +9265,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     ).replace("<", r"\u003c")
     noscript_roles_html = "\n".join(
         f'          <li><a href="/empleos/{html.escape(r["id"], quote=True)}/"><strong>{html.escape(r["title"])}</strong></a>'
-        f' — {html.escape(r["platform"])} · {html.escape(r.get("pay") or "Paga no publicada")}</li>'
+        f' — {html.escape(r["platform"])} · {html.escape(role_pay_label(r) or "Paga no publicada")}</li>'
         for r in open_roles
     )
     # Sin JobPosting en home: Google for Jobs solo lo quiere en la
@@ -9316,7 +9367,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     pay_header_html = (
         '<p class="ledger-total" id="ledger-total" aria-live="polite">'
         f"Hasta {format_currency(top_pay)} USD/hora · "
-        "La tarifa máxima publicada entre los roles. Sin sueldo fijo: "
+        "Tarifas por hora; los incentivos de primera semana se detallan en cada ficha. "
         "las horas no están garantizadas. "
         '<a href="/como-verificamos/">¿Cómo verificamos esta tarifa? →</a>'
         "</p>"
@@ -9898,7 +9949,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         legit = legit_by_slug.get(r["platform_id"]) or {}
         match_cards.append({
             "id": r["id"], "title": r["title"], "platform": r["platform"],
-            "pay": r.get("pay") or "Paga no publicada",
+            "pay": role_pay_label(r) or "Paga no publicada",
             "payMax": pay_top,
             "payMxn": f"${pay_top * mxn_rate:,.0f}" if pay_top and mxn_rate else "",
             "difficulty": DIFFICULTY_LABELS.get(r["difficulty"], r["difficulty"]),
@@ -11081,7 +11132,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f'?utm_source=trabajos-ia-para&amp;utm_medium={_tp["slug"]}">'
                 f'<b>{html.escape(r["title"])}</b>'
                 f'<span>{html.escape(r["platform"])} · {html.escape(r["type"])}'
-                + (f' · Paga publicada: {html.escape(r["pay"])}'
+                + (f' · Paga publicada: {html.escape(role_pay_label(r))}'
                    if r.get("pay") else " · Paga no publicada")
                 + ' · Referido verificado ›</span></a></li>'
                 for r in _tp_shown)
@@ -11276,7 +11327,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f'?utm_source=diccionario-puestos&amp;utm_medium=tarjeta">'
             f'<b lang="en">{html.escape(r["title"])}</b>'
             f'<span>{html.escape(r["platform"])} · '
-            + (f'Paga publicada: {html.escape(r["pay"])}'
+            + (f'Paga publicada: {html.escape(role_pay_label(r))}'
                if r.get("pay") else "Paga no publicada")
             + ' · Referido verificado ›</span></a>'
             for r in _dp_roles[:3])
@@ -11393,7 +11444,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f'&amp;utm_medium={_pid}">'
                 f'<b>{html.escape(r["title"])}</b>'
                 f'<span>{html.escape(r["type"])}'
-                + (f' · Paga publicada: {html.escape(r["pay"])}'
+                + (f' · Paga publicada: {html.escape(role_pay_label(r))}'
                    if r.get("pay") else " · Paga no publicada")
                 + ' · Referido verificado ›</span></a></li>'
                 for r in _ref_sorted[:3])
@@ -13196,7 +13247,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         n = len(term_roles)
         roles_items = []
         for role in term_roles:
-            pay = role.get("pay") or "Paga no publicada"
+            pay = role_pay_label(role) or "Paga no publicada"
             verified = role.get("last_verified") or ""
             verified_html = (
                 f' · verificado el {html.escape(format_date_es(verified))}'
@@ -13287,7 +13338,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         en_faq_pay = (f"Posted rates range from {format_currency(min(lower_bounds))} USD "
                       f"to {format_currency(max(valid_pay_tops))} USD per hour.")
         en_top_stat = (
-            '<div class="stat-item"><dt class="stat-label">highest posted pay</dt>'
+            '<div class="stat-item"><dt class="stat-label">highest pay excluding introductory rates</dt>'
             f'<dd class="stat-value stat-value--pay">{format_currency(max(valid_pay_tops))} USD/hr</dd></div>'
         )
 
@@ -13389,7 +13440,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_pay_header_html = (
         '<p class="ledger-total" id="ledger-total" aria-live="polite">'
         f"Up to {format_currency(en_top_pay)} USD/hr · "
-        "The highest published rate among the roles. No fixed salary: "
+        "Hourly rates; first-week rates are shown in each listing. "
         "hours are not guaranteed. "
         '<a href="/como-verificamos/">How do we verify this pay? →</a>'
         "</p>"

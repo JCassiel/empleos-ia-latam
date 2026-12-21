@@ -21,7 +21,7 @@ Este corte usa las 52 vacantes abiertas en TrabajaIA al **17 de diciembre de 202
 |---|---|---|---|---|
 | Sencilla | 8 | 7 | US$35/hora | US$8–160/hora |
 | Media | 13 | 13 | US$40/hora | US$25–100/hora |
-| Alta | 31 | 30 | US$112.50/hora | US$45–350/hora |
+| Alta | 31 | 30 | US$112.50/hora | US$45–350/hora (diseño senior de Terac: US$350/hora durante el sprint de la primera semana, luego US$250/hora) |
 
 La mediana sencilla de US$35/hora equivale a unos MX$698.52/hora al tipo de cambio del día (MX$19.9577 por dólar). Pero ojo con el rango: el techo de US$160 viene de un solo rol con rango US$20–160; sin ese caso, ningún rol sencillo pasa de US$40/hora. La mediana existe justo para que un rango ancho no te venda una ilusión.
 

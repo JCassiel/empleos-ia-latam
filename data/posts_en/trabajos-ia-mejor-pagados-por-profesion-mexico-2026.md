@@ -1,7 +1,7 @@
 ---
 title: "Best-paid AI jobs by profession from Mexico (18 Dec 2026 snapshot)"
 slug: "trabajos-ia-mejor-pagados-por-profesion-mexico-2026"
-description: "Verified 18 Dec 2026: senior design US$350/hr, dermatology US$200, quant finance and CS PhD US$150. Mexico-eligible roles only."
+description: "Senior design at Terac: US$350/hr in the first-week sprint, then US$250/hr. Dermatology: US$200/hr. Ranking for Mexico."
 date: 2026-12-18
 author: Cassiel
 platform: null
@@ -17,7 +17,7 @@ Global hubs rank pay by profession across thousands of listings worldwide. The n
 
 | Profession | Open role | Platform | Posted pay |
 |---|---|---|---|
-| Senior design / art direction | [Senior Designers & Art Directors: detect AI-generated design](/en/jobs/senior-designers-art-directors-help-detect-ai-generated-design-terac/) | Terac | US$350/hr |
+| Senior design / art direction | [Senior Designers & Art Directors: detect AI-generated design](/en/jobs/senior-designers-art-directors-help-detect-ai-generated-design-terac/) | Terac | US$350/hr for the first-week sprint, then US$250/hr · 10–20 hours per week for 3–5 weeks |
 | Medicine (dermatology) | [Board-Certified Dermatologists: clinical case review](/en/jobs/board-certified-dermatologists-clinical-case-review-for-ai-evaluation-terac/) | Terac | US$200/hr |
 | Quantitative finance | [Quant Finance Expert](/en/jobs/quant-finance-expert-anyoneai/) | AnyoneAI | US$150/hr |
 | Computer science (PhD) | [Computer Science PhD](/en/jobs/computer-science-phd-anyoneai/) | AnyoneAI | US$150/hr |
@@ -27,9 +27,11 @@ Global hubs rank pay by profession across thousands of listings worldwide. The n
 | Accounting | [Accounting Professionals: evaluate AI financial work](/en/jobs/accounting-professionals-evaluate-ai-generated-financial-work-terac/) | Terac | US$70/hr |
 | Software engineering | [Software Engineering AI Trainer](/en/jobs/software-engineering-ai-trainer-anyoneai/) | AnyoneAI | US$45–80/hr |
 
+**Source for pay and schedule (21 Dec 2026).** [Official Terac listing](https://terac.com/opportunities/qlduP6QFzFhLPZCt)
+
 ## How to read this ranking without fooling yourself
 
-**The rate is not the income.** US$350/hr with few assigned hours can pay less per month than US$40/hr with steady flow. Model real hours in the [calculator](/en/calculator/) and check [what you keep net from Mexico](/en/guides/cuanto-te-queda-neto-trabajos-ia-mexico-2026/) before counting on any figure.
+**The rate is not the income.** US$250/hr with few assigned hours can pay less per month than US$40/hr with steady flow. Model real hours in the [calculator](/en/calculator/) and check [what you keep net from Mexico](/en/guides/cuanto-te-queda-neto-trabajos-ia-mexico-2026/) before counting on any figure.
 
 **The credential is the toll.** The top three ask for senior track record, medical certification or quant/PhD specialisation. Platforms sell that judgement to AI labs and pay for scarcity. If your profession is in the table but you are junior, your lane today is the generalist role in your area, not the expert one.
 

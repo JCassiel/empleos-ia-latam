@@ -1,7 +1,7 @@
 ---
 title: "Trabajos de IA mejor pagados por profesión desde México (corte 18 dic 2026)"
 slug: "trabajos-ia-mejor-pagados-por-profesion-mexico-2026"
-description: "Ranking verificado 18 dic 2026: diseño senior US$350/hora, dermatología US$200, finanzas quant y CS PhD US$150. Solo roles elegibles desde México."
+description: "Diseño senior en Terac: US$350/h en el sprint de la primera semana y US$250/h después. Dermatología: US$200/h. Ranking para México."
 date: 2026-12-18
 author: Cassiel
 platform: null
@@ -17,7 +17,7 @@ Los hubs globales rankean la paga por profesión con miles de vacantes de todo e
 
 | Profesión | Rol abierto | Plataforma | Paga publicada |
 |---|---|---|---|
-| Diseño senior / dirección de arte | [Senior Designers & Art Directors: detectar diseño generado por IA](/empleos/senior-designers-art-directors-help-detect-ai-generated-design-terac/) | Terac | US$350/hora |
+| Diseño senior / dirección de arte | [Senior Designers & Art Directors: detectar diseño generado por IA](/empleos/senior-designers-art-directors-help-detect-ai-generated-design-terac/) | Terac | US$350/hora durante el sprint de la primera semana, luego US$250/hora · 10–20 horas semanales durante 3–5 semanas |
 | Medicina (dermatología) | [Board-Certified Dermatologists: revisión de casos clínicos](/empleos/board-certified-dermatologists-clinical-case-review-for-ai-evaluation-terac/) | Terac | US$200/hora |
 | Finanzas cuantitativas | [Quant Finance Expert](/empleos/quant-finance-expert-anyoneai/) | AnyoneAI | US$150/hora |
 | Computación (PhD) | [Computer Science PhD](/empleos/computer-science-phd-anyoneai/) | AnyoneAI | US$150/hora |
@@ -27,9 +27,11 @@ Los hubs globales rankean la paga por profesión con miles de vacantes de todo e
 | Contabilidad | [Accounting Professionals: evaluar trabajo financiero de IA](/empleos/accounting-professionals-evaluate-ai-generated-financial-work-terac/) | Terac | US$70/hora |
 | Ingeniería de software | [Software Engineering AI Trainer](/empleos/software-engineering-ai-trainer-anyoneai/) | AnyoneAI | US$45–80/hora |
 
+**Fuente de la tarifa y la dedicación (21 dic 2026).** [Anuncio oficial de Terac](https://terac.com/opportunities/qlduP6QFzFhLPZCt)
+
 ## Cómo leer este ranking sin engañarte
 
-**La tarifa no es el ingreso.** US$350/hora con pocas horas asignadas puede pagar menos al mes que US$40/hora con flujo constante. Antes de contar con una cifra, modela horas reales en la [calculadora](/calculadora/) y revisa [cuánto te queda neto desde México](/guias/cuanto-te-queda-neto-trabajos-ia-mexico-2026/).
+**La tarifa no es el ingreso.** US$250/hora con pocas horas asignadas puede pagar menos al mes que US$40/hora con flujo constante. Antes de contar con una cifra, modela horas reales en la [calculadora](/calculadora/) y revisa [cuánto te queda neto desde México](/guias/cuanto-te-queda-neto-trabajos-ia-mexico-2026/).
 
 **La credencial es el peaje.** Los tres primeros lugares piden trayectoria senior, certificación médica o especialización quant/PhD. No es discriminación: la plataforma vende ese criterio a laboratorios de IA y paga por la escasez. Si tu profesión está en la tabla pero tu nivel es junior, tu carril hoy es el rol generalista de tu área, no el experto.
 

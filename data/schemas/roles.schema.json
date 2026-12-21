@@ -36,12 +36,22 @@
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
         "type": "string"
       },
+      "first_week_sprint_pay_usd": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
       "hours_per_week": {
         "exclusiveMinimum": 0,
         "type": [
           "number",
           "null"
         ]
+      },
+      "hours_per_week_range": {
+        "type": "array",
+        "items": {"type": "number", "exclusiveMinimum": 0},
+        "minItems": 2,
+        "maxItems": 2
       },
       "id": {
         "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
