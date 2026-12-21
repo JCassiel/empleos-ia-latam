@@ -2892,6 +2892,26 @@ def empleos_listado_jsonld(roles: list, domain: str, lang: str = "es") -> str:
                        "itemListElement": items}})
 
 
+def roles_collection_jsonld(roles: list, domain: str, name: str,
+                            path: str, description: str) -> str:
+    """CollectionPage + ItemList de un ranking/landing (loop 21 dic
+    ronda 03:27): Google entiende el orden y cada ítem cae en la
+    ficha interna con referido; nunca JobPosting ni paga en schema
+    (la paga vive en la ficha con su fecha, no se promete aquí)."""
+    items = [{"@type": "ListItem", "position": i + 1,
+              "name": f"{r['title']} — {r['platform']}",
+              "url": f"https://{domain}/empleos/{r['id']}/"}
+             for i, r in enumerate(roles)]
+    return _safe_jsonld_block({
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": name, "description": description,
+        "url": f"https://{domain}{path}", "inLanguage": "es",
+        "mainEntity": {"@type": "ItemList",
+                       "itemListOrder": "https://schema.org/ItemListOrderDescending",
+                       "numberOfItems": len(items),
+                       "itemListElement": items}})
+
+
 def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     """Roles del widget /embed/ (loop 20 dic 2026): solo abiertos con
     referido verificado y rango por hora completo (un «hasta» suelto
@@ -10220,6 +10240,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             '<link rel="alternate" type="application/rss+xml" '
             'title="TrabajaIA — Top 10% mejor pagado (RSS)" '
             f'href="https://{site["domain"]}/top10.xml">'
+            + roles_collection_jsonld(
+                top_roles, site["domain"],
+                "Roles de IA mejor pagados desde México",
+                "/mejor-pagadas/",
+                "Ranking de roles remotos de entrenamiento de IA con "
+                "paga publicada y enlace de referido verificado.")
         ),
     )
     sitemap_paths.append("/mejor-pagadas/")
@@ -11826,6 +11852,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 '<link rel="alternate" type="application/rss+xml" '
                 f'title="TrabajaIA — {html.escape(landing["heading"], quote=True)} (RSS)" '
                 f'href="https://{site["domain"]}/{landing["slug"]}.xml">'
+                + roles_collection_jsonld(
+                    lroles, site["domain"], landing["heading"], lpath,
+                    landing["meta"])
             ),
         )
         if len(lroles) >= 3:
