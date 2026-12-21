@@ -8650,6 +8650,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     ejemplos_tareas_tpl = load_template(TEMPLATES_DIR / "ejemplos-tareas-entrenamiento-ia.html")
     instrucciones_ingles_tpl = load_template(
         TEMPLATES_DIR / "instrucciones-entrenamiento-ia-ingles.html")
+    justificar_ingles_tpl = load_template(
+        TEMPLATES_DIR / "justificar-respuestas-ia-ingles.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10370,6 +10372,38 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/instrucciones-entrenamiento-ia-ingles/")
+
+    # 5c-bis6h. Justificar evaluaciones en inglés (/justificar-
+    # respuestas-ia-ingles/): 21 frases originales por criterio con
+    # traducción y copiar local; intención «cómo justificar mi
+    # evaluación en inglés» (loop 20:57, idea Astra 6.3 Light 20:42).
+    jr_content = render_template(
+        justificar_ingles_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Frases en inglés para justificar evaluaciones de IA",
+                "/justificar-respuestas-ia-ingles/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Frases en inglés para justificar evaluaciones de IA",
+                "/justificar-respuestas-ia-ingles/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Frases en inglés para justificar evaluaciones de IA",
+                "/justificar-respuestas-ia-ingles/", site["domain"]),
+        },
+    )
+    pages["justificar-respuestas-ia-ingles/index.html"] = render_page(
+        page_title=(
+            "Justificar evaluaciones de IA en inglés — "
+            f"{site['site_name']}"),
+        meta_description=(
+            "21 frases en inglés para justificar tu evaluación de una "
+            "respuesta de IA por criterio, con traducción al español "
+            "y botón para copiar."),
+        canonical_path="/justificar-respuestas-ia-ingles/",
+        content_html=jr_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/justificar-respuestas-ia-ingles/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

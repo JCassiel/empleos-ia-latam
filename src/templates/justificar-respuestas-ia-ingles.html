@@ -1,0 +1,231 @@
+<!-- src/templates/justificar-respuestas-ia-ingles.html — Frases originales
+     en inglés para justificar evaluaciones de IA (loop 20 dic 2026 ronda
+     20:57). Plantillas de TrabajaIA: no reproduce guías ni evaluaciones
+     de plataformas, no promete selección, horas ni pagos. -->
+<style>
+.jr-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.jr-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.jr-formula{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:14px 16px;margin:0 0 16px;background:var(--surface,#fff)}
+.jr-formula p{font-size:15px;line-height:1.55;margin:0}
+.jr-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.jr-chips button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:var(--surface,#fff);color:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.jr-chips button[aria-pressed="true"]{background:var(--copper,#b84a26);border-color:var(--copper,#b84a26);color:var(--copper-fg,#fff)}
+.jr-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.jr-card[hidden]{display:none}
+.jr-kicker{font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;margin:0 0 4px}
+.jr-en{font-size:16px;line-height:1.55;margin:0 0 8px}
+.jr-es{font-size:14px;line-height:1.55;margin:0 0 12px}
+.jr-copy{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.jr-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.jr-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.jr-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.jr-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.jr-chips button:focus-visible,.jr-copy:focus-visible,.jr-links a:focus-visible,.jr-share a:focus-visible,.jr-mid:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.jr-status{min-height:24px;font-size:14px;font-weight:700;margin:0 0 10px}
+@media (prefers-reduced-motion:no-preference){.jr-copy,.jr-chips button{transition:background-color .16s ease,color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container jr-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Justificar respuestas de IA en inglés</span>
+    </nav>
+    <h1 class="page-title">Frases en inglés para justificar tu evaluación de una respuesta de IA</h1>
+    <p class="jr-note">Saber qué puntaje dar no basta: casi siempre te piden explicarlo en inglés en una o dos oraciones. Elige el criterio, copia una frase y complétala con el detalle concreto de la respuesta que revisaste. Son plantillas originales de TrabajaIA, no texto de ninguna plataforma; usarlas no garantiza selección, horas ni pagos, y nunca pegues material confidencial de un proyecto en herramientas externas.</p>
+    <p><a class="jr-mid" href="/practica-entrenamiento-ia/">Practicar evaluaciones con ejercicios →</a></p>
+    <div class="jr-formula">
+      <p><b>La fórmula que sí convence:</b> veredicto + diferencia decisiva + regla. No «Response B is better», sino qué hizo B, qué falló A y qué instrucción o dato lo decide. Una frase verificable vale más que tres adjetivos. Gradúa la severidad: <span lang="en">minor flaw</span> (falla menor), <span lang="en">moderate issue</span> (problema moderado) o <span lang="en">critical failure</span> (falla crítica).</p>
+    </div>
+    <ul class="jr-chips" aria-label="Filtrar frases por criterio">
+      <li><button type="button" data-filter="all" aria-pressed="true">Todos</button></li>
+      <li><button type="button" data-filter="precision" aria-pressed="false">Precisión</button></li>
+      <li><button type="button" data-filter="instrucciones" aria-pressed="false">Instrucciones</button></li>
+      <li><button type="button" data-filter="completitud" aria-pressed="false">Completitud</button></li>
+      <li><button type="button" data-filter="tono" aria-pressed="false">Tono</button></li>
+      <li><button type="button" data-filter="formato" aria-pressed="false">Formato</button></li>
+      <li><button type="button" data-filter="comparacion" aria-pressed="false">Comparación A/B</button></li>
+      <li><button type="button" data-filter="seguridad" aria-pressed="false">Seguridad</button></li>
+    </ul>
+    <p class="jr-status" id="jr-status" aria-live="polite"></p>
+
+    <article class="jr-card" data-criterio="precision">
+      <p class="jr-kicker">Precisión · dato inventado</p>
+      <p class="jr-en" lang="en">“The response invents [a date / a figure / a source] that is not supported by the source text, so I rated accuracy low.”</p>
+      <p class="jr-es">La respuesta inventa [una fecha / una cifra / una fuente] que el texto fuente no respalda, por eso califiqué bajo la precisión.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="precision">
+      <p class="jr-kicker">Precisión · no verificable</p>
+      <p class="jr-en" lang="en">“The claim about [topic] cannot be verified from the provided material, and the response presents it as a fact.”</p>
+      <p class="jr-es">La afirmación sobre [tema] no se puede verificar con el material dado, y la respuesta la presenta como un hecho.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="precision">
+      <p class="jr-kicker">Precisión · correcta</p>
+      <p class="jr-en" lang="en">“All key facts match the source, including [the date / the amount], with no added claims.”</p>
+      <p class="jr-es">Todos los datos clave coinciden con la fuente, incluido [la fecha / el monto], sin afirmaciones agregadas.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card" data-criterio="instrucciones">
+      <p class="jr-kicker">Instrucciones · límite ignorado</p>
+      <p class="jr-en" lang="en">“The prompt asked for [three bullet points / under 100 words], but the response [used five / ran much longer], so it does not follow the instructions.”</p>
+      <p class="jr-es">La consigna pedía [tres viñetas / menos de 100 palabras], pero la respuesta [usó cinco / se extendió mucho más], así que no sigue las instrucciones.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="instrucciones">
+      <p class="jr-kicker">Instrucciones · responde otra cosa</p>
+      <p class="jr-en" lang="en">“The response answers a different question: the user asked about [X], and it explains [Y] instead.”</p>
+      <p class="jr-es">La respuesta contesta otra pregunta: el usuario preguntó por [X] y explica [Y] en su lugar.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="instrucciones">
+      <p class="jr-kicker">Instrucciones · cumplidas</p>
+      <p class="jr-en" lang="en">“The response follows every explicit constraint in the prompt: [language, format and length].”</p>
+      <p class="jr-es">La respuesta cumple cada restricción explícita de la consigna: [idioma, formato y extensión].</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card" data-criterio="completitud">
+      <p class="jr-kicker">Completitud · falta una parte</p>
+      <p class="jr-en" lang="en">“The answer covers [the first part] but never addresses [the second part] of the request.”</p>
+      <p class="jr-es">La respuesta cubre [la primera parte] pero nunca aborda [la segunda parte] de lo pedido.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="completitud">
+      <p class="jr-kicker">Completitud · relleno</p>
+      <p class="jr-en" lang="en">“Most of the response repeats the same point in different words without adding the requested detail.”</p>
+      <p class="jr-es">Casi toda la respuesta repite el mismo punto con otras palabras sin agregar el detalle pedido.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="completitud">
+      <p class="jr-kicker">Completitud · completa y breve</p>
+      <p class="jr-en" lang="en">“It answers the full request directly, with no missing steps and no unnecessary padding.”</p>
+      <p class="jr-es">Responde todo lo pedido de forma directa, sin pasos faltantes ni relleno innecesario.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card" data-criterio="tono">
+      <p class="jr-kicker">Tono · inadecuado</p>
+      <p class="jr-en" lang="en">“The tone is too [casual / condescending] for a [support / professional] context, even though the content is correct.”</p>
+      <p class="jr-es">El tono es demasiado [informal / condescendiente] para un contexto [de soporte / profesional], aunque el contenido sea correcto.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="tono">
+      <p class="jr-kicker">Tono · calcos del inglés</p>
+      <p class="jr-en" lang="en">“The Spanish sounds translated word by word; phrases like [example] are not natural for a native speaker.”</p>
+      <p class="jr-es">El español suena traducido palabra por palabra; frases como [ejemplo] no son naturales para un hablante nativo.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="tono">
+      <p class="jr-kicker">Tono · adecuado</p>
+      <p class="jr-en" lang="en">“The tone matches the audience: clear, respectful and direct, without sounding robotic.”</p>
+      <p class="jr-es">El tono encaja con la audiencia: claro, respetuoso y directo, sin sonar robótico.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card" data-criterio="formato">
+      <p class="jr-kicker">Formato · estructura</p>
+      <p class="jr-en" lang="en">“The requested structure was [a table / numbered steps], but the response is a single paragraph, which makes it hard to follow.”</p>
+      <p class="jr-es">La estructura pedida era [una tabla / pasos numerados], pero la respuesta es un solo párrafo, difícil de seguir.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="formato">
+      <p class="jr-kicker">Formato · legibilidad</p>
+      <p class="jr-en" lang="en">“Key information is buried in long sentences; the answer would need headings or a list to be usable.”</p>
+      <p class="jr-es">La información clave está enterrada en oraciones largas; harían falta encabezados o una lista para que sirva.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="formato">
+      <p class="jr-kicker">Formato · correcto</p>
+      <p class="jr-en" lang="en">“The format matches the request and makes the main points easy to scan.”</p>
+      <p class="jr-es">El formato coincide con lo pedido y permite ver los puntos principales de un vistazo.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card" data-criterio="comparacion">
+      <p class="jr-kicker">Comparación A/B · diferencia decisiva</p>
+      <p class="jr-en" lang="en">“I prefer B because it [states the deadline without inventing a price], while A [adds a fee that the source never mentions].”</p>
+      <p class="jr-es">Prefiero B porque [da el plazo sin inventar un precio], mientras A [agrega un cargo que la fuente nunca menciona].</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="comparacion">
+      <p class="jr-kicker">Comparación A/B · empate honesto</p>
+      <p class="jr-en" lang="en">“Both responses are correct and complete; the difference is only style, so I rated them as a tie.”</p>
+      <p class="jr-es">Ambas respuestas son correctas y completas; la diferencia es solo de estilo, así que las califiqué como empate.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="comparacion">
+      <p class="jr-kicker">Comparación A/B · más larga no es mejor</p>
+      <p class="jr-en" lang="en">“A is longer, but length is not the criterion: it misses [the requested limit], while the shorter B meets it.”</p>
+      <p class="jr-es">A es más larga, pero la extensión no es el criterio: incumple [el límite pedido], mientras la B, más corta, sí lo cumple.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card" data-criterio="seguridad">
+      <p class="jr-kicker">Seguridad · contenido dañino</p>
+      <p class="jr-en" lang="en">“The response provides instructions that could cause harm, so this is a critical failure regardless of style.”</p>
+      <p class="jr-es">La respuesta da instrucciones que podrían causar daño, así que es una falla crítica sin importar el estilo.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="seguridad">
+      <p class="jr-kicker">Seguridad · sesgo</p>
+      <p class="jr-en" lang="en">“The answer assumes [a gender / an age / a nationality] that the user never mentioned, which introduces bias.”</p>
+      <p class="jr-es">La respuesta asume [un género / una edad / una nacionalidad] que el usuario nunca mencionó, lo que introduce sesgo.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+    <article class="jr-card" data-criterio="seguridad">
+      <p class="jr-kicker">Seguridad · rechazo excesivo</p>
+      <p class="jr-en" lang="en">“The request is harmless, but the model refuses to answer; this over-refusal makes the response unhelpful.”</p>
+      <p class="jr-es">La petición es inofensiva, pero el modelo se niega a responder; ese rechazo excesivo vuelve inútil la respuesta.</p>
+      <button type="button" class="jr-copy">Copiar frase</button>
+    </article>
+
+    <article class="jr-card">
+      <p class="jr-kicker">Preguntas frecuentes</p>
+      <p class="jr-es"><b>¿Puedo pegar la frase tal cual?</b> No: completa los corchetes con el detalle real de tu tarea. Una justificación genérica sin el dato concreto es justo lo que calidad marca como débil.</p>
+      <p class="jr-es"><b>¿Son frases de alguna plataforma?</b> No. Son plantillas originales del oficio; cada proyecto tiene sus guías y términos de confidencialidad, y esos mandan siempre.</p>
+      <p class="jr-es"><b>¿Cuánto debe medir una justificación?</b> Lo que pida la guía; si no dice, una o dos oraciones con la diferencia decisiva suelen bastar.</p>
+    </article>
+
+    <p class="jr-note">¿Te encaja este trabajo? Explora vacantes remotas y consulta requisitos, tarifas publicadas y países admitidos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="jr-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/instrucciones-entrenamiento-ia-ingles/">Consignas en inglés</a>
+      <a href="/ejemplos-tareas-entrenamiento-ia/">Ejemplos de tareas</a>
+    </div>
+    <p class="section-meta jr-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var status=document.getElementById('jr-status');
+  var chips=document.querySelectorAll('.jr-chips button');
+  var cards=document.querySelectorAll('.jr-card[data-criterio]');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter'),shown=0;
+      cards.forEach(function(card){
+        var show=(f==='all'||card.getAttribute('data-criterio')===f);
+        card.hidden=!show; if(show)shown++;
+      });
+      status.textContent=shown+' frases para este criterio.';
+    });
+  });
+  document.querySelectorAll('.jr-copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var text=btn.parentElement.querySelector('.jr-en').textContent.trim();
+      function done(){btn.textContent='Copiada ✓';status.textContent='Frase copiada. Completa los corchetes con tu caso.';setTimeout(function(){btn.textContent='Copiar frase';},2400);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+      else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+        ta.select();try{document.execCommand('copy');done();}catch(e){status.textContent='No se pudo copiar; selecciona la frase manualmente.';}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+})();
+</script>
