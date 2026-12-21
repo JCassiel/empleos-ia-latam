@@ -8662,6 +8662,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "que-significa-esta-vacante.html")
     trabajos_para_tpl = load_template(
         TEMPLATES_DIR / "trabajos-ia-para.html")
+    alternativas_tpl = load_template(
+        TEMPLATES_DIR / "alternativas.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10757,6 +10759,137 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/trabajos-ia-para/")
 
+    # 5c-bis6n. Alternativas a <plataforma> (/alternativas/<slug>/):
+    # intención «alternativas a Mercor/Outlier…» en español; solo datos
+    # del catálogo (vacantes abiertas con referido, tipos compartidos,
+    # tarifa publicada), indexable solo con >=3 alternativas distintas
+    # (loop 22:57, Gemini Helio Alto + Astra 6.3 Light: explicar cada
+    # recomendación, nunca prometer pagos ni equivalencia).
+    _al_by_platform: dict[str, list] = {}
+    for _r in open_roles:
+        _al_by_platform.setdefault(_r["platform_id"], []).append(_r)
+    _al_cutoff = max(
+        (r.get("last_verified") or "" for r in open_roles), default="")
+    # Mercor y Outlier ya tienen página editorial en
+    # data/alternativas/ (/alternativas/mercor/, /outlier/): no
+    # canibalizarlas; programáticas solo para el resto.
+    _al_editorial = {"mercor", "outlier"}
+    _al_targets = [
+        pid for pid, rs in _al_by_platform.items() if rs]
+    _al_hub_links = []
+    for _pid in sorted(_al_targets,
+                       key=lambda x: -len(_al_by_platform[x])):
+        _plat = platform_by_id.get(_pid, {"id": _pid, "name": _pid})
+        _own = _al_by_platform[_pid]
+        _own_types = {r["type"] for r in _own}
+        _alts = []
+        for _oid, _ors in _al_by_platform.items():
+            if _oid == _pid:
+                continue
+            _ref = [r for r in _ors if has_referral(
+                r, platform_by_id.get(_oid))]
+            if not _ref:
+                continue
+            _shared = sorted(_own_types & {r["type"] for r in _ref})
+            _alts.append((_oid, _ref, _shared))
+        _alts.sort(key=lambda a: (-len(a[2]), -len(a[1])))
+        _alts = _alts[:4]
+        _path = f"/alternativas/{_pid}/"
+        _total_ref = sum(len(a[1]) for a in _alts)
+        _al_hub_links.append((_plat["name"], _path, _total_ref))
+        if _pid in _al_editorial:
+            continue
+        _cards = []
+        for _oid, _ref, _shared in _alts:
+            _oplat = platform_by_id.get(_oid, {"name": _oid})
+            _ref_sorted = sorted(
+                _ref, key=lambda r: parse_pay_top(r.get("pay")) or 0,
+                reverse=True)
+            _lows = [parse_pay_low(r.get("pay")) for r in _ref]
+            _tops = [parse_pay_top(r.get("pay")) for r in _ref]
+            _lows = [x for x in _lows if x]
+            _tops = [x for x in _tops if x]
+            _pay_label = (
+                f"Tarifas publicadas en sus vacantes abiertas: "
+                f"US${min(_lows):g}–{max(_tops):g}/hora (publicada, "
+                f"no garantizada). " if _lows and _tops else
+                "Tarifa no publicada en la mayoría de sus vacantes. ")
+            _why = (
+                f"Comparte con {_plat['name']}: "
+                f"{', '.join(_shared)}. " if _shared else
+                f"Otro tipo de rol que {_plat['name']}, útil si "
+                f"quieres ampliar tu búsqueda. ")
+            _jobs = "".join(
+                f'<li><a class="al-job" href="/empleos/'
+                f'{html.escape(r["id"])}/?utm_source=alternativas'
+                f'&amp;utm_medium={_pid}">'
+                f'<b>{html.escape(r["title"])}</b>'
+                f'<span>{html.escape(r["type"])}'
+                + (f' · Paga publicada: {html.escape(r["pay"])}'
+                   if r.get("pay") else " · Paga no publicada")
+                + ' · Referido verificado ›</span></a></li>'
+                for r in _ref_sorted[:3])
+            _cards.append(
+                f'<div class="al-card"><h2>'
+                f'<a href="/plataformas/{_oid}/">'
+                f'{html.escape(_oplat["name"])}</a>: '
+                f'{len(_ref)} vacantes abiertas con referido</h2>'
+                f'<p class="al-note">{html.escape(_why)}'
+                f'{html.escape(_pay_label)}</p>'
+                f'<ul class="al-jobs">{_jobs}</ul></div>')
+        _own_ref = sum(1 for r in _own if has_referral(r, _plat))
+        _intro = (
+            f"Hoy {_plat['name']} tiene {len(_own)} vacantes abiertas "
+            f"en nuestro catálogo"
+            + (f", {_own_ref} con enlace de referido verificado"
+               if _own_ref else
+               ", ninguna con enlace de referido verificado")
+            + f". Si no te aceptaron, no hay tareas de tu perfil o "
+              f"quieres comparar, estas plataformas tienen vacantes "
+              f"abiertas parecidas con referido verificado: "
+              f"{_total_ref} en total, ordenadas por tipo de rol "
+              f"compartido.")
+        _others = " · ".join(
+            f'<a href="/alternativas/{o}/">Alternativas a '
+            f'{html.escape(platform_by_id.get(o, {}).get("name", o))}</a>'
+            for o in _al_targets if o != _pid)
+        _content = render_template(alternativas_tpl, {
+            "platform_name": _plat["name"],
+            "platform_slug": _pid,
+            "heading": f"Alternativas a {_plat['name']}: vacantes de "
+                       f"IA parecidas abiertas hoy",
+            "intro": _intro,
+            "cta_label": f"Ver {_total_ref} vacantes en alternativas ↓",
+            "alternatives_html": "".join(_cards),
+            "cutoff_label": _al_cutoff,
+            "other_links_html": _others,
+            "share_url": whatsapp_share_url(
+                f"Alternativas a {_plat['name']}", _path,
+                site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                f"Alternativas a {_plat['name']}", _path,
+                site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                f"Alternativas a {_plat['name']}", _path,
+                site["domain"]),
+        })
+        pages[f"alternativas/{_pid}/index.html"] = render_page(
+            page_title=(f"Alternativas a {_plat['name']}: vacantes "
+                        f"de IA en LATAM — {site['site_name']}"),
+            meta_description=(
+                f"Vacantes activas de entrenamiento de IA desde "
+                f"México y LATAM en plataformas alternativas a "
+                f"{_plat['name']}, con referido verificado."),
+            canonical_path=_path,
+            content_html=_content,
+            active_nav="",
+            extra_head_html=(
+                "" if len(_alts) >= 3 else
+                '<meta name="robots" content="noindex, follow">'),
+        )
+        if len(_alts) >= 3:
+            sitemap_paths.append(_path)
+
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN
     # sin experiencia inventada (Astra 6.3 Light 20 dic), copiar local.
@@ -11854,6 +11987,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "</li>"
             for item in section_items
         )
+        if section_slug == "alternativas":
+            # Programáticas /alternativas/<plataforma>/ (loop 22:57)
+            # enlazadas desde el hub junto a las editoriales.
+            _editorial_slugs = {item["slug"] for item in section_items}
+            section_list_html += "\n".join(
+                "<li>"
+                f'<a href="{path}">Alternativas a {html.escape(name)}</a>'
+                f" — {n} vacantes abiertas con referido verificado en "
+                f"plataformas parecidas.</li>"
+                for name, path, n in _al_hub_links
+                if path.strip("/").split("/")[-1]
+                not in _editorial_slugs
+            )
         section_content = (
             '<section class="page-header"><div class="container">'
             f'<h1 class="page-title">{html.escape(section_title)}</h1>'

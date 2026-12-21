@@ -1,0 +1,45 @@
+<!-- src/templates/alternativas.html — Alternativas a <plataforma>
+     (loop 20 dic 2026 ronda 22:57). Solo datos del catálogo: vacantes
+     abiertas con referido verificado, tipos de rol compartidos y
+     tarifas publicadas; nunca promete pagos, aprobación ni equivalencia. -->
+<style>
+.al-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.al-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.al-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.al-card h2{font-size:19px;margin:0 0 8px}
+.al-jobs{list-style:none;margin:0;padding:0}
+.al-job{display:block;padding:12px 0;border-top:1px solid var(--border,#ccc);text-decoration:none;color:inherit}
+.al-job:first-child{border-top:0}
+.al-job b{display:block;font-size:16px;line-height:1.35}
+.al-job span{display:block;font-size:14px;line-height:1.5;margin-top:2px}
+.al-cta{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:14px;background:var(--copper,#b84a26);color:var(--copper-fg,#fff);font-weight:700;text-decoration:none}
+.al-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.al-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.al-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.al-job:focus-visible,.al-cta:focus-visible,.al-links a:focus-visible,.al-share a:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+</style>
+<section class="page-header">
+  <div class="container al-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <a href="/alternativas/">Alternativas</a><span aria-hidden="true">/</span>
+      <span aria-current="page">{{ platform_name }}</span>
+    </nav>
+    <h1 class="page-title">{{ heading }}</h1>
+    <p class="al-note">{{ intro }}</p>
+    <p><a class="al-cta" href="#alternativas">{{ cta_label }}</a></p>
+
+    <div id="alternativas">{{{ alternatives_html }}}</div>
+
+    <div class="al-card">
+      <h2>Cómo elegimos estas alternativas</h2>
+      <p class="al-note">Ordenamos por tipos de rol compartidos con {{ platform_name }} y por vacantes abiertas con enlace de referido verificado en nuestro catálogo, con corte al {{ cutoff_label }}. Las tarifas son las publicadas en cada vacante, no una promesa de pago, de horas ni de aprobación: cada plataforma decide con su propia evaluación y confirma país e idioma en la ficha. Si postulas por un enlace de referido podemos recibir una comisión, sin costo para ti. Ninguna plataforma legítima te pide dinero por WhatsApp para postularte; si te llegó una oferta rara, <a href="/que-significa-esta-vacante/">pégala en el interpretador</a>.</p>
+      <div class="al-links">
+        <a href="/descubre/?utm_source=alternativas&amp;utm_medium={{ platform_slug }}">Haz match con vacantes</a>
+        <a href="/plataformas/">Ver todas las plataformas</a>
+      </div>
+      <p class="al-note">Otras alternativas: {{{ other_links_html }}}</p>
+      <p class="al-share">Compartir: <a href="{{ share_url }}" rel="noopener" target="_blank">WhatsApp</a> · <a href="{{ share_telegram_url }}" rel="noopener" target="_blank">Telegram</a> · <a href="{{ share_linkedin_url }}" rel="noopener" target="_blank">LinkedIn</a></p>
+    </div>
+  </div>
+</section>
