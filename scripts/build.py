@@ -2279,6 +2279,34 @@ def top_decile_threshold(open_roles: list, platform_by_id: dict):
     return tops[math.ceil(0.9 * len(tops)) - 1], len(tops)
 
 
+def write_og_top_image(dest, threshold, n_roles, date_label):
+    """Tarjeta OG 1200x630 generada en build (loop 20 dic 23:27):
+    compartir /mejor-pagadas/ o /descubre/ en WhatsApp/X/LinkedIn con
+    el dato vivo (umbral top 10% por punto medio, conteo y fecha de
+    revisión), nunca el techo outlier ni promesa de pago. Si PIL o la
+    fuente faltan, devuelve False y la página usa la OG de marca."""
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        bold = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+        regular = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+        img = Image.new("RGB", (1200, 630), (14, 18, 22))
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, 1200, 14], fill=(184, 74, 38))
+        d.text((72, 64), "TrabajaIA", font=ImageFont.truetype(bold, 54), fill=(246, 243, 236))
+        d.text((72, 150), "Vacantes de entrenamiento de IA", font=ImageFont.truetype(bold, 54), fill=(246, 243, 236))
+        d.text((72, 222), "remotas desde México y LATAM", font=ImageFont.truetype(bold, 54), fill=(246, 243, 236))
+        if threshold is not None:
+            d.text((72, 348), f"Top 10% mejor pagado: desde US${threshold:.0f}/h",
+                   font=ImageFont.truetype(bold, 46), fill=(232, 163, 124))
+        d.text((72, 440), f"{n_roles} vacantes abiertas con referido verificado",
+               font=ImageFont.truetype(regular, 40), fill=(200, 205, 212))
+        d.text((72, 512), f"Tablero revisado el {date_label} · trabajaia.com",
+               font=ImageFont.truetype(regular, 36), fill=(160, 168, 178))
+        img.save(dest, "PNG", optimize=True)
+        return True
+    except Exception:
+        return False
+
 def top_decile_roles(open_roles: list, platform_by_id: dict) -> list:
     """Roles del RSS /top10.xml (loop 20 dic 2026): solo abiertos con
     referido verificado cuyo punto medio publicado supera el umbral
@@ -9548,6 +9576,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         max(r.get("last_verified") or r["first_seen"] for r in open_roles)
         if open_roles else None
     )
+    _og_threshold, _og_n = top_decile_threshold(open_roles, platform_by_id)
+    og_top_name = f"og-top-{(last_updated or 'sin-fecha').replace('-', '')}.png"
+    og_top_path = "/" + og_top_name
     if newest_seen:
         cutoff = (date.fromisoformat(newest_seen) - timedelta(days=7)).isoformat()
         new_roles = [r for r in open_roles if r["first_seen"] >= cutoff]
@@ -9646,6 +9677,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "Guarda tus matches y aplica en un clic."
         ),
         canonical_path="/descubre/",
+        og_image=og_top_path,
+        og_image_alt="TrabajaIA: vacantes de entrenamiento de IA remotas desde México y LATAM, con referido verificado",
         content_html=descubre_content,
         active_nav="empleos",
         extra_head_html=descubre_jsonld(match_cards, site["domain"]),
@@ -10033,6 +10066,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "verificación y enlace de referido."
         ),
         canonical_path="/mejor-pagadas/",
+        og_image=og_top_path,
+        og_image_alt="TrabajaIA: roles de IA mejor pagados desde México, top 10% por paga publicada",
         content_html=mejor_pagadas_content,
         active_nav="empleos",
     )
@@ -13598,6 +13633,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         if OG_IMAGE_FILE.is_file():
             shutil.copy2(OG_IMAGE_FILE, tmp_dir / "og-image.jpg")
+        # OG dinámica fechada: si no se puede generar, se sirve la de
+        # marca con ese nombre para no dejar un og:image roto.
+        if not write_og_top_image(
+            tmp_dir / og_top_name, _og_threshold,
+            sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
+            format_date_es(last_updated) if last_updated else "sin datos",
+        ) and OG_IMAGE_FILE.is_file():
+            shutil.copy2(OG_IMAGE_FILE, tmp_dir / og_top_name)
 
         if LOGOS_DIR.is_dir():
             dest_logos = tmp_dir / "logos"
