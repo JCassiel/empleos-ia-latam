@@ -10117,6 +10117,25 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "</div>"
         )
         top_roles_rest_html = ""
+    # Loop 21 dic ronda 02:27 (Astra 6.3): chips por tarifa mínima
+    # publicada con conteo vivo; enlazan a landings /desde-<n>-usd/
+    # (mismo criterio honesto que /desde-100-usd/: mínimo del rango,
+    # un «hasta» no cuenta, solo referido verificado). Van tras el
+    # ranking para no empujar la primera vacante fuera del fold 390px.
+    def _pay_min_pub(r):
+        pr = parse_pay_range(r.get("pay"))
+        return pr[0] if pr else None
+    _chips = []
+    for _umbral in (15, 30, 50, 100):
+        _n = sum(1 for r in open_roles
+                 if (_pay_min_pub(r) or 0) >= _umbral
+                 and has_referral(r, platform_by_id.get(r["platform_id"])))
+        if _n:
+            _chips.append(
+                f'<a href="/desde-{_umbral}-usd/">Desde US${_umbral}/h · {_n}</a>')
+    pay_threshold_chips = (
+        '<p class="landing-actions"><span>Por tarifa mínima publicada:</span> '
+        + " ".join(_chips) + "</p>" if _chips else "")
     decile_threshold, decile_n = top_decile_threshold(
         open_roles, platform_by_id)
     decile_line = (
@@ -10167,6 +10186,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "top_roles_first_html": top_roles_first_html,
             "top_roles_rest_html": top_roles_rest_html,
+            "pay_threshold_chips": pay_threshold_chips,
             "share_url": whatsapp_share_url(
                 share_title,
                 "/mejor-pagadas/", site["domain"],
@@ -11679,6 +11699,26 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
     ]
+    # Loop 21 dic ronda 02:27: mismos umbrales que los chips de
+    # /mejor-pagadas/ como landings indexables (búsquedas «desde
+    # US$30/h» no las captura el ranking top 10). Mismo criterio
+    # honesto y RSS/recordatorio automáticos del bucle de landings.
+    for _umbral in (15, 30, 50):
+        chip_landings.append({
+            "slug": f"desde-{_umbral}-usd",
+            "breadcrumb": f"Desde US${_umbral}/h",
+            "heading": f"Vacantes de IA desde US${_umbral} por hora",
+            "criterion": f"paga mínima publicada de US${_umbral}/h o más",
+            "email_label": f"Recibe vacantes desde US${_umbral}/h nuevas por correo, gratis y sin spam",
+            "list_title": f"Roles desde US${_umbral}/h abiertos hoy",
+            "honesty_short": f"Solo roles con mínimo publicado ≥US${_umbral}/h; no garantiza horas. Enlaces de referido.",
+            "honesty": f"Solo entran roles cuyo mínimo publicado es US${_umbral}/h o más; un rango «hasta» no cuenta. La paga publicada no garantiza horas ni aceptación: revisa requisitos y dificultad en la ficha.",
+            "share_title": f"Vacantes de entrenamiento de IA desde US${_umbral}/h, remotas desde México y LATAM",
+            "meta": f"Roles remotos de entrenamiento de IA con paga mínima publicada desde US${_umbral}/h, elegibles desde México y LATAM, con fecha de revisión y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if (_pay_min_real(r) or 0) >= _umbral
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        })
     landing_feeds = {}
     landing_reminders = {}
     for landing in chip_landings:
