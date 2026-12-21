@@ -2231,6 +2231,15 @@ input[type="search"] {
   text-decoration: none;
 }
 
+/* Táctiles del pie ≥44px (auditoría 390px 21 dic: contacto 18px) */
+.footer-nav a,
+.footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 0.35rem;
+}
+
 .footer-nav a:hover,
 .site-footer a:hover {
   color: var(--copper);
