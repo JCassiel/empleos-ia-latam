@@ -1,0 +1,45 @@
+<!-- src/templates/cambios.html — Bitácora /cambios/ (loop 20 dic 2026):
+     aperturas día a día adaptado de aitrainers.jobs, solo con fechas
+     reales first_seen/last_verified del tablero; nunca cierres inventados. -->
+<style>
+.cambios-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.cambios-stat b{display:block;font-size:26px;line-height:1.1}
+.cambios-stat span{font-size:13px;opacity:.75}
+.cambios-rows{list-style:none;margin:0 0 24px;padding:0}
+.cambios-rows li{border-top:1px solid var(--border,#ddd)}
+.cambios-rows a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 2px;text-decoration:none;color:inherit}
+.cambios-rows .cambios-bar{flex:1;height:6px;border-radius:99px;background:var(--subtle);overflow:hidden}
+.cambios-rows .cambios-bar i{display:block;height:100%;background:var(--copper)}
+.cambios-rows .cambios-n{font-weight:700;min-width:3ch;text-align:right}
+.cambios-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
+</style>
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Cambios del tablero</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ reference_label }} · Fuente: tablero de TrabajaIA</p>
+    <h1 class="page-title">Cambios del tablero, día a día</h1>
+    <p class="page-subtitle">Cuántas vacantes de IA vimos por primera vez cada día y cuántas reverificamos. Solo roles abiertos con enlace de referido verificado; salir del tablero no significa que la empresa cerró la vacante, por eso aquí no inventamos cierres.</p>
+    <div class="cambios-stats">
+      <div class="cambios-stat"><b>{{ total_count }}</b><span>vacantes activas con referido</span></div>
+      <div class="cambios-stat"><b>+{{ new_7d }}</b><span>vistas por primera vez en 7 días</span></div>
+      <div class="cambios-stat"><b>{{ verified_7d }}</b><span>reverificadas en 7 días</span></div>
+      <div class="cambios-stat"><b>{{ latest_label }}</b><span>día con más aperturas recientes</span></div>
+    </div>
+    <p><a class="btn btn--primary cambios-cta" href="/descubre/?utm_source=cambios&utm_medium=cta">Haz match con las vacantes activas</a></p>
+    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<section class="section" aria-labelledby="titulo-cambios-dia">
+  <div class="container">
+    <h2 class="section-title" id="titulo-cambios-dia">Aperturas por día (primera vez vistas)</h2>
+    {{{ day_rows_html }}}
+    <p><a class="btn" href="/novedades/?utm_source=cambios&utm_medium=novedades">Novedades de la semana</a> · <a href="/pulso/?utm_source=cambios&utm_medium=pulso">Pulso semanal</a> · <a href="/feed.xml">Seguir por RSS</a> · <a href="/datos-abiertos/?utm_source=cambios&utm_medium=datos">Datos abiertos</a></p>
+    <details>
+      <summary>Cómo leemos estas fechas</summary>
+      <p>«Primera vez vista» es el día en que el rol entró a nuestro tablero, no necesariamente el día en que la plataforma lo publicó. «Reverificada» es la última fecha en que comprobamos que el rol seguía abierto con su enlace de referido. No contamos cierres porque no tenemos evidencia de cierre en la empresa para cada salida del tablero.</p>
+    </details>
+  </div>
+</section>

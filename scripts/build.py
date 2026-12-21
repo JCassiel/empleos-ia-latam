@@ -2417,6 +2417,46 @@ def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
         "platforms": platforms,
     }
 
+def cambios_data(open_roles: list, platform_by_id: dict) -> dict:
+    """Bitácora /cambios/ (loop 20 dic 2026): aperturas día a día desde
+    first_seen y reverificaciones desde last_verified, solo roles
+    abiertos CON referido verificado. Nunca cierres inventados: salir
+    del tablero no prueba cierre en la empresa."""
+    roles = [r for r in open_roles
+             if has_referral(r, platform_by_id.get(r["platform_id"]))]
+    by_day: dict[str, int] = {}
+    for r in roles:
+        d = r.get("first_seen")
+        if is_valid_date(d):
+            by_day[d] = by_day.get(d, 0) + 1
+    days = sorted(by_day.items(), reverse=True)[:14]
+    latest = days[0][0] if days else None
+    new_7d = verified_7d = 0
+    if latest:
+        cutoff = (date.fromisoformat(latest) - timedelta(days=6)).isoformat()
+        new_7d = sum(n for d, n in by_day.items() if d >= cutoff)
+        verified_7d = sum(
+            1 for r in roles
+            if is_valid_date(r.get("last_verified"))
+            and r["last_verified"] >= cutoff)
+    return {"roles": roles, "total": len(roles), "days": days,
+            "new_7d": new_7d, "verified_7d": verified_7d,
+            "latest": latest}
+
+
+def cambios_rows_html(days: list) -> str:
+    if not days:
+        return "<p>Sin aperturas registradas todavía.</p>"
+    top = max(n for _, n in days)
+    items = "".join(
+        f'<li><a href="/novedades/?utm_source=cambios&utm_medium=dia">'
+        f'<span>{html.escape(format_date_es(d))}</span>'
+        f'<span class="cambios-bar" aria-hidden="true">'
+        f'<i style="width:{round(n / top * 100)}%"></i></span>'
+        f'<span class="cambios-n">+{n}</span></a></li>'
+        for d, n in days)
+    return f'<ul class="cambios-rows">{items}</ul>'
+
 def datos_abiertos_rows(open_roles: list, platform_by_id: dict) -> list:
     """Tarifas por tipo para /datos-abiertos/ (loop 20 dic 2026): solo
     roles abiertos CON referido verificado y tipos con >=3 vacantes.
@@ -8667,6 +8707,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     mejor_pagadas_tpl = load_template(TEMPLATES_DIR / "mejor-pagadas.html")
     sin_experiencia_tpl = load_template(TEMPLATES_DIR / "sin-experiencia.html")
     pulso_tpl = load_template(TEMPLATES_DIR / "pulso.html")
+    cambios_tpl = load_template(TEMPLATES_DIR / "cambios.html")
     busca_cv_tpl = load_template(TEMPLATES_DIR / "busca-cv.html")
     datos_abiertos_tpl = load_template(TEMPLATES_DIR / "datos-abiertos.html")
     privacidad_tpl = load_template(TEMPLATES_DIR / "privacidad.html")
@@ -10110,6 +10151,40 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     pages["pulso/vacantes.csv"] = pulso_csv(pulso["roles"], site["domain"])
     sitemap_paths.append("/pulso/")
+    # 5c-bis2b. Bitácora /cambios/ (loop 20 dic 2026): aperturas día a
+    # día (patrón aitrainers.jobs) solo con fechas reales del tablero.
+    cambios = cambios_data(open_roles, platform_by_id)
+    cambios_content = render_template(
+        cambios_tpl,
+        {
+            "total_count": str(cambios["total"]),
+            "new_7d": str(cambios["new_7d"]),
+            "verified_7d": str(cambios["verified_7d"]),
+            "latest_label": (
+                format_date_es(cambios["latest"])
+                if cambios["latest"] else "sin datos"),
+            "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "day_rows_html": cambios_rows_html(cambios["days"]),
+            "share_url": whatsapp_share_url(
+                "Cambios del tablero de empleos en IA en LATAM", "/cambios/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Cambios del tablero de empleos en IA en LATAM", "/cambios/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Cambios del tablero de empleos en IA en LATAM", "/cambios/", site["domain"]),
+        },
+    )
+    pages["cambios/index.html"] = render_page(
+        page_title=f"Cambios del tablero de empleos en IA, día a día — {site['site_name']}",
+        meta_description=(
+            "Aperturas y reverificaciones diarias de vacantes de "
+            "entrenamiento de IA en Latinoamérica, con fechas reales."
+        ),
+        canonical_path="/cambios/",
+        content_html=cambios_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/cambios/")
+
 
     # 5c-bis3. Buscador por CV 100% local (/busca-con-tu-cv/): hueco de
     # competencia (aitrainers/Humans Wanted exigen cuenta/entrevista;
