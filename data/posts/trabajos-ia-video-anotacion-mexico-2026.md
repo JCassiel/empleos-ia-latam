@@ -1,8 +1,9 @@
 ---
 title: "Trabajos de IA anotando video desde México: qué hay hoy (2026)"
 slug: "trabajos-ia-video-anotacion-mexico-2026"
-description: "Corte 17 dic 2026: 1 rol puro de anotación de video abierto desde México, US$32/hora en Terac, y los vecinos visuales que pagan US$35/hora."
+description: "Terac cerró su vacante de anotación de video. La guía conserva el corte del 17 de diciembre de 2026 y explica en qué consiste el trabajo."
 date: 2026-12-17
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["video", "anotación", "guía"]
@@ -11,15 +12,17 @@ image_alt: "Dos profesionales en una entrevista de trabajo virtual por videollam
 image_credit: "Kampus Production / Pexels"
 ---
 
+**Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.
+
 Los hubs globales de anotación de video presumen cientos de vacantes y pagas de US$35–40/hora. El filtro que no aplican es el que decide si puedes postular: **país elegible y referido funcionando**. Esta guía aplica ese filtro completo al corte de hoy y el resultado honesto es chico, concreto y accionable.
 
-## El corte de hoy, 17 de diciembre de 2026
+## El corte del 17 de diciembre de 2026
 
 De las 52 vacantes abiertas en TrabajaIA, **solo una es de anotación de video pura**, re-verificada hoy:
 
 | Rol | Plataforma | Paga publicada | Dificultad |
 |---|---|---|---|
-| [Video Annotators: Paid Task on AI Training Data](/empleos/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hora | Media |
+| [Video Annotators: Paid Task on AI Training Data](/empleos/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hora | Media · Cerrada por Terac |
 
 Anotar video es revisar clips cortos contra una guía detallada: qué pasa en la escena, si el movimiento es plausible, si la descripción coincide con lo que se ve. No pide carrera técnica; pide ojo, constancia y seguir la rúbrica al pie de la letra, clip tras clip, sin improvisar criterio propio.
 
@@ -31,7 +34,7 @@ Si tu fuerte es mirar y juzgar contenido visual, el rol vecino abierto en el cor
 |---|---|---|---|
 | [Generalist for Queries Testing (Vision)](/empleos/generalist-for-queries-testing-vision-mercor/) | Mercor | US$35/hora | Sencilla |
 
-La lectura: **el carril visual desde México hoy vale US$32–35/hora**. Está por encima de grabar audio en español (US$10–20/hora, ver la [guía de voz y audio](/guias/trabajos-ia-voz-audio-espanol-mexico-2026/)) y por debajo de los roles de especialidad, porque la barrera es criterio visual, no un título.
+La lectura: **en el corte del 17 dic, el carril visual desde México publicaba US$32–35/hora**. Está por encima de grabar audio en español (US$10–20/hora, ver la [guía de voz y audio](/guias/trabajos-ia-voz-audio-espanol-mexico-2026/)) y por debajo de los roles de especialidad, porque la barrera es criterio visual, no un título.
 
 ## Antes de postular a anotar video
 
@@ -43,7 +46,7 @@ La lectura: **el carril visual desde México hoy vale US$32–35/hora**. Está p
 
 ## Preguntas frecuentes
 
-**¿Necesito experiencia en edición de video?** Para el rol abierto hoy, no consta ese requisito: es anotar y evaluar clips contra una guía, no producir video.
+**¿Necesito experiencia en edición de video?** Para el rol histórico de Terac, no consta ese requisito: es anotar y evaluar clips contra una guía, no producir video.
 
 **¿Cuánto gano al mes?** Depende de las horas que el proyecto asigne. Modela el escenario conservador en la [calculadora](/calculadora/) antes de contar con ese ingreso.
 

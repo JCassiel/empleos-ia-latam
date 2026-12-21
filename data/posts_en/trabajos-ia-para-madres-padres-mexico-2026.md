@@ -3,6 +3,7 @@ title: "AI jobs for parents from Mexico: tasks you can actually pause (2026)"
 slug: "trabajos-ia-para-madres-padres-mexico-2026"
 description: "18 Dec 2026 snapshot: which AI tasks fit around caring for kids from Mexico, which demand silence or continuity, and the honest math at 5 and 10 hrs/week."
 date: 2026-12-18
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["parents", "work from home", "guide"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-para-madres-padres-mexico-2026.jpg"
 image_alt: "Person working at night on a computer at home"
 image_credit: "Mark Cruz / Unsplash"
 ---
+
+**Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.
 
 Global hubs segment by country, experience and task type, but none answers the question that decides whether a role works in a home with kids: **can the task pause when someone needs you, or does an interruption ruin it?** In TrabajaIA's 18 December 2026 snapshot there are 52 open roles eligible from Mexico. This guide sorts them by that question, not by headline pay.
 

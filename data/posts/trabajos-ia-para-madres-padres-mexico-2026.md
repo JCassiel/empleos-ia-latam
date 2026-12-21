@@ -3,6 +3,7 @@ title: "Trabajos de IA para madres y padres desde México: tareas que sí se pue
 slug: "trabajos-ia-para-madres-padres-mexico-2026"
 description: "Corte 18 dic 2026: qué tareas de IA encajan con cuidar hijos desde México, cuáles exigen silencio o continuidad, y la cuenta honesta a 5 y 10 h/semana."
 date: 2026-12-18
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["madres y padres", "desde casa", "guía"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-para-madres-padres-mexico-2026.jpg"
 image_alt: "Persona trabajando de noche frente a una computadora en casa"
 image_credit: "Mark Cruz / Unsplash"
 ---
+
+**Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.
 
 Los hubs globales segmentan por país, experiencia y tipo de tarea, pero ninguno responde la pregunta que decide si un rol sirve en una casa con hijos: **¿la tarea se puede pausar cuando alguien te necesita, o se arruina si te interrumpen?** En el corte de TrabajaIA del 18 de diciembre de 2026 hay 52 vacantes abiertas elegibles desde México. Esta guía las ordena por esa pregunta, no por la paga del titular.
 

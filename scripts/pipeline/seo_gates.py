@@ -129,6 +129,9 @@ def run_seo_gates(site_dir: Path = DEFAULT_SITE_DIR, domain: str = DEFAULT_DOMAI
         elif rel in ("empleos/index.html", "en/jobs/index.html"):
             if "JobPosting" in jsonld_types:
                 errors.append(f"{rel}: JobPosting solo va en la ficha, no en listados")
+        elif rel.startswith(("empleos/", "en/jobs/")) and 'data-job-status="closed"' in text:
+            if "JobPosting" in jsonld_types:
+                errors.append(f"{rel}: una ficha histórica no puede emitir JobPosting")
         elif rel.startswith("empleos/") and rel != "empleos/index.html":
             if "JobPosting" in jsonld_types:
                 job_posting_pages += 1

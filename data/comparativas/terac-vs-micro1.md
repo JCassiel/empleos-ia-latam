@@ -1,6 +1,6 @@
 ---
 title: "Terac vs micro1: cuál conviene desde México en diciembre 2026"
-description: "Terac: 13 roles desde México, puerta de video $32 USD/h y hasta $250 USD/h tras el sprint inicial. micro1: 2 roles en español, $10–30 USD/h. Corte 18 dic 2026."
+description: "Terac: 13 roles desde México, video ya cerrado y hasta $250 USD/h tras el sprint inicial. micro1: 2 roles en español, $10–30 USD/h. Corte 18 dic 2026."
 slug: "terac-vs-micro1"
 author: "TrabajaIA"
 date: "2026-12-18"
@@ -8,6 +8,8 @@ type: "comparativa"
 platforms: ["terac", "micro1"]
 faq: [["¿Cuál paga más, Terac o micro1?", "Terac en los roles listados: franja típica de especialista $70–115 USD/h y techo $350 USD/h en el sprint de la primera semana, luego $250 USD/h en diseño senior, frente a $10–30 USD/h de los dos roles de micro1 elegibles desde México. Corte 18 de diciembre de 2026."], ["¿Terac y micro1 aceptan trabajadores de México?", "Sí: al corte del 18 de diciembre de 2026 el directorio de TrabajaIA lista 13 roles abiertos de Terac y 2 de micro1 elegibles desde México, cada uno con su fecha de verificación."], ["¿Cuál es más fácil para empezar sin credencial?", "micro1: su rol de grabación de audio en español es de dificultad sencilla y paga $10–20 USD/h. En Terac la única puerta no alta es anotación de video a $32 USD/h, de dificultad media; los otros 12 roles son de dificultad alta."], ["¿Conviene postular a las dos?", "Sí: son procesos independientes y ninguna cobra por postular. Empieza por la ficha que encaje con tu perfil hoy; si alguien te cobra por activar tu cuenta, es estafa."]]
 ---
+
+**Cierre verificado el 21 de diciembre de 2026.** Terac cerró [Video Annotators](/empleos/video-annotators-paid-task-on-ai-training-data-terac/). Los conteos de esta comparativa corresponden al corte del 18 de diciembre.
 # Terac vs micro1: cuál conviene desde México en diciembre 2026
 
 ## Veredicto
@@ -22,7 +24,7 @@ Transparencia: ambos enlaces en TrabajaIA son de referido. Eso no cambia la comp
 |---|---|---|
 | Roles abiertos elegibles desde México | 13 | 2 |
 | Dificultad | 1 media, 12 alta | 1 sencilla, 1 media |
-| Puerta de entrada | Anotación de video: $32 USD/h (verificado 17 dic 2026) | Audio en español: $10–20 USD/h (verificado 3 dic 2026) |
+| Puerta de entrada | Anotación de video: $32 USD/h (cierre verificado 21 dic 2026) | Audio en español: $10–20 USD/h (verificado 3 dic 2026) |
 | Franja de especialista | Contabilidad $70, finanzas/derecho/políticas $100–115 USD/h | Bilingüe español: $30 USD/h (verificado 25 nov 2026) |
 | Techo publicado | $350 USD/h en el sprint de la primera semana, luego $250 USD/h (diseño senior); $200 USD/h dermatología | $30 USD/h |
 | Postulación | Por rol, con evaluación del área profesional | Cuenta + videoentrevista con Zara (20–40 min, práctica gratuita de ~18 min que no cuenta como intento) |

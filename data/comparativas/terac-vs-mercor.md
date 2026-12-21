@@ -1,6 +1,6 @@
 ---
 title: "Terac vs Mercor: cuál conviene desde México en diciembre 2026"
-description: "Terac: 13 roles desde México, experto $70–250 USD/h y uno medio a $32. Mercor: 16 roles, español $25–50 USD/h. Corte 18 dic 2026."
+description: "Terac: 13 roles desde México, experto $70–250 USD/h y un rol medio ya cerrado. Mercor: 16 roles, español $25–50 USD/h. Corte 18 dic 2026."
 slug: "terac-vs-mercor"
 author: "TrabajaIA"
 date: "2026-12-18"
@@ -8,6 +8,8 @@ type: "comparativa"
 platforms: ["terac", "mercor"]
 faq: [["¿Cuál paga más, Terac o Mercor?", "En techo, Terac: su rol de diseñadores senior publica $350 USD/h en el sprint de la primera semana, luego $250 USD/h y varios roles de experto pagan $100–200 USD/h. Mercor publica techo de $200 USD/h, pero su puerta en español mexicano paga $25–50 USD/h. Corte 18 de diciembre de 2026."], ["¿Terac y Mercor aceptan trabajadores de México?", "Sí: al corte del 18 de diciembre de 2026 el directorio de TrabajaIA lista 13 roles abiertos de Terac y 16 de Mercor elegibles desde México, cada uno con su fecha de verificación."], ["¿Cuál es más fácil para empezar sin ser experto?", "Mercor: tiene 4 roles de dificultad sencilla y 3 medios, varios en español. En Terac solo 1 de 13 roles es de dificultad media (anotación de video, $32 USD/h); los otros 12 son de dificultad alta y piden credencial profesional."], ["¿Conviene postular a las dos?", "Sí: son procesos independientes y ninguna cobra por postular. Empieza por la ficha que encaje con tu perfil hoy; si alguien te cobra por activar tu cuenta, es estafa."]]
 ---
+
+**Cierre verificado el 21 de diciembre de 2026.** Terac cerró [Video Annotators](/empleos/video-annotators-paid-task-on-ai-training-data-terac/). Los conteos de esta comparativa corresponden al corte del 18 de diciembre.
 # Terac vs Mercor: cuál conviene desde México en diciembre 2026
 
 ## Veredicto
@@ -22,7 +24,7 @@ Son dos puertas distintas. **Mercor gana para empezar**: 16 roles elegibles desd
 |---|---|---|
 | Roles abiertos elegibles desde México | 13 | 16 |
 | Dificultad | 12 alta, 1 media | 4 sencilla, 3 media, 9 alta |
-| Puerta de entrada | Anotación de video: $32 USD/h (media, verificado 17 dic 2026) | Español mexicano: $25–50 USD/h |
+| Puerta de entrada | Anotación de video: $32 USD/h (media, cierre verificado 21 dic 2026) | Español mexicano: $25–50 USD/h |
 | Franja de experto | $70–250 USD/h después del sprint inicial | $45–200 USD/h |
 | Techo publicado | $350 USD/h en el sprint de la primera semana, luego $250 USD/h (diseñadores senior) | $200 USD/h (estrategia de negocio) |
 | Pago | Revisa el método en la ficha del rol antes de postular | Stripe, semanal (según ficha de plataforma) |

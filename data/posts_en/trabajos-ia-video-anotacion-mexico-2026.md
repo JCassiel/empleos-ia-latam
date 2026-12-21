@@ -1,8 +1,9 @@
 ---
 title: "Video annotation AI jobs from Mexico: what's open today (2026)"
 slug: "trabajos-ia-video-anotacion-mexico-2026"
-description: "17 Dec 2026 snapshot: 1 pure video annotation role open from Mexico at US$32/hr on Terac, and the visual neighbours paying US$35/hr."
+description: "Terac closed its video annotation listing. The guide keeps the December 17, 2026 snapshot and explains the work."
 date: 2026-12-17
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["video", "annotation", "guide"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-video-anotacion-mexico-2026.jpg"
 image_alt: "Two professionals in a virtual job interview over a laptop video call"
 image_credit: "Kampus Production / Pexels"
 ---
+
+**Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.
 
 Global video-annotation hubs boast hundreds of listings paying US$35–40/hr. The filter they don't apply is the one that decides whether you can apply: **eligible country and a working referral**. This guide applies that full filter to today's snapshot, and the honest result is small, concrete and actionable.
 
@@ -19,7 +22,7 @@ Of the 52 roles open on TrabajaIA, **only one is pure video annotation**, re-ver
 
 | Role | Platform | Posted pay | Difficulty |
 |---|---|---|---|
-| [Video Annotators: Paid Task on AI Training Data](/en/jobs/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hr | Medium |
+| [Video Annotators: Paid Task on AI Training Data](/en/jobs/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hr | Medium · Closed by Terac |
 
 Annotating video means reviewing short clips against a detailed guideline: what happens in the scene, whether the movement is plausible, whether the description matches what you see. It does not ask for a technical degree; it asks for an eye, consistency, and following the rubric to the letter, clip after clip, without improvising your own criteria.
 
@@ -43,7 +46,7 @@ The reading: **the visual lane from Mexico is worth US$32–35/hr today**. That 
 
 ## FAQ
 
-**Do I need video-editing experience?** For the role open today, that requirement is not listed: it is annotating and evaluating clips against a guideline, not producing video.
+**Do I need video-editing experience?** For the historical Terac listing, that requirement is not listed: it is annotating and evaluating clips against a guideline, not producing video.
 
 **How much would I earn a month?** It depends on the hours the project assigns. Model the conservative scenario in the [calculator](/en/calculator/) before counting on that income.
 

@@ -17,6 +17,10 @@
           "null"
         ]
       },
+      "closed_reason_en": {
+        "minLength": 1,
+        "type": "string"
+      },
       "closes": {
         "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
         "type": [

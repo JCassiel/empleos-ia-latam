@@ -3,6 +3,7 @@ title: "Trabajos de IA de medio tiempo desde México: segundo ingreso sin renunc
 slug: "trabajos-ia-medio-tiempo-mexico-2026"
 description: "Corte 18 dic 2026: qué roles de IA encajan como segundo ingreso desde México, las horas que sí declaran las fichas y la cuenta a 10 y 20 h/semana."
 date: 2026-12-18
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["medio tiempo", "segundo ingreso", "guía"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-medio-tiempo-mexico-2026.jpg"
 image_alt: "Persona trabajando de noche frente a una computadora en casa"
 image_credit: "Mark Cruz / Unsplash"
 ---
+
+**Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.
 
 Los hubs globales venden el entrenamiento de IA como «medio tiempo» casi por defecto: uno de ellos reporta que el 92% de los contratos que declaran horas arrancan por debajo de 30 horas por semana. El problema es el otro dato, el que nadie pone en el titular: **la mayoría de las fichas no declara horas**. En el corte de TrabajaIA del 18 de diciembre de 2026, de 52 vacantes abiertas elegibles desde México, solo 3 declaran horas por semana; las otras 49 no dicen cuántas horas te van a asignar. Esta guía parte de ahí.
 
@@ -25,7 +28,7 @@ La lección no es la tabla, es lo que falta: un rol sin horas declaradas no es �
 
 ## Qué carril encaja junto a un empleo
 
-Para quien ya trabaja, el carril realista es el de dificultad sencilla y media en español: tareas asíncronas, sin reuniones, que se hacen en bloques de noche o fin de semana. En el corte de hoy la mediana publicada es **US$35/hora en roles sencillos** y **US$40/hora en roles medios**. Ejemplos abiertos: [Mexican Spanish Linguistic Expert](/empleos/mexican-spanish-linguistic-expert-mercor/) (Mercor, US$40/hora), [Video Annotators](/empleos/video-annotators-paid-task-on-ai-training-data-terac/) (Terac, US$32/hora) y [Spanish Bilingual Expert (Mexico)](/empleos/spanish-bilingual-expert-mexico-micro1/) (micro1, US$30/hora). La puerta ancha de respaldo paga menos: roles tipo [Quality Assurance Rater en español](/empleos/quality-assurance-rater-spanish-speakers-in-mexico-telus/) rondan US$9–10/hora.
+Para quien ya trabaja, el carril realista es el de dificultad sencilla y media en español: tareas asíncronas, sin reuniones, que se hacen en bloques de noche o fin de semana. En el corte de hoy la mediana publicada es **US$35/hora en roles sencillos** y **US$40/hora en roles medios**. Ejemplos abiertos: [Mexican Spanish Linguistic Expert](/empleos/mexican-spanish-linguistic-expert-mercor/) (Mercor, US$40/hora) y [Spanish Bilingual Expert (Mexico)](/empleos/spanish-bilingual-expert-mexico-micro1/) (micro1, US$30/hora). La puerta ancha de respaldo paga menos: roles tipo [Quality Assurance Rater en español](/empleos/quality-assurance-rater-spanish-speakers-in-mexico-telus/) rondan US$9–10/hora.
 
 ## La cuenta honesta a 10 y 20 horas
 

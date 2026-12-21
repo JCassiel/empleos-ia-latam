@@ -1,13 +1,15 @@
 ---
 title: "Terac vs AnyoneAI: cuál conviene desde México en diciembre 2026"
-description: "Terac: 13 roles, video medio $32 USD/h, expertos $70–250. AnyoneAI: 15 roles $30–150. Corte 18 dic 2026, elegibles desde México."
+description: "Terac: 13 roles, video ya cerrado, expertos $70–250. AnyoneAI: 15 roles $30–150. Corte 18 dic 2026, elegibles desde México."
 slug: "terac-vs-anyoneai"
 author: "TrabajaIA"
 date: "2026-12-18"
 type: "comparativa"
 platforms: ["terac", "anyoneai"]
-faq: [["¿Cuál paga más, Terac o AnyoneAI?", "En el techo gana Terac: su rol de diseñadores senior publica $350 USD/h en el sprint de la primera semana, luego $250 USD/h frente a $150 USD/h de AnyoneAI (quant y PhD en computación). Pero ambos techos son roles de dificultad alta; en roles medios AnyoneAI tiene más opciones ($30–80 USD/h) que Terac (solo video a $32 USD/h). Corte 18 de diciembre de 2026."], ["¿Terac y AnyoneAI aceptan trabajadores de México?", "Sí: al corte del 18 de diciembre de 2026 el directorio de TrabajaIA lista 13 roles abiertos de Terac y 15 de AnyoneAI elegibles desde México, cada uno con su fecha de verificación."], ["¿Cuál es más fácil para postular?", "AnyoneAI: formulario por rol con tu CV, sin crear cuenta. Terac pide registro con verificación por SMS, conectar LinkedIn e identidad con Stripe Identity antes de postular."], ["¿Cuál conviene sin experiencia en entrenamiento de IA?", "Ninguna es de entrada generalista: casi todo es dificultad alta. La puerta más baja hoy es el rol medio de anotación de video de Terac ($32 USD/h, verificado 17 dic 2026) o los roles medios de AnyoneAI en biología/física ($40 USD/h)."]]
+faq: [["¿Cuál paga más, Terac o AnyoneAI?", "En el techo gana Terac: su rol de diseñadores senior publica $350 USD/h en el sprint de la primera semana, luego $250 USD/h frente a $150 USD/h de AnyoneAI (quant y PhD en computación). Pero ambos techos son roles de dificultad alta; en roles medios AnyoneAI tiene más opciones ($30–80 USD/h) que Terac (solo video a $32 USD/h). Corte 18 de diciembre de 2026."], ["¿Terac y AnyoneAI aceptan trabajadores de México?", "Sí: al corte del 18 de diciembre de 2026 el directorio de TrabajaIA lista 13 roles abiertos de Terac y 15 de AnyoneAI elegibles desde México, cada uno con su fecha de verificación."], ["¿Cuál es más fácil para postular?", "AnyoneAI: formulario por rol con tu CV, sin crear cuenta. Terac pide registro con verificación por SMS, conectar LinkedIn e identidad con Stripe Identity antes de postular."], ["¿Cuál conviene sin experiencia en entrenamiento de IA?", "Ninguna es de entrada generalista: casi todo es dificultad alta. La puerta más baja hoy es el rol medio de anotación de video de Terac ($32 USD/h, cierre verificado 21 dic 2026) o los roles medios de AnyoneAI en biología/física ($40 USD/h)."]]
 ---
+
+**Cierre verificado el 21 de diciembre de 2026.** Terac cerró [Video Annotators](/empleos/video-annotators-paid-task-on-ai-training-data-terac/). Los conteos de esta comparativa corresponden al corte del 18 de diciembre.
 # Terac vs AnyoneAI: cuál conviene desde México en diciembre 2026
 
 ## Veredicto
@@ -21,7 +23,7 @@ Son las dos plataformas con más roles abiertos elegibles desde México en el di
 | Criterio | Terac | AnyoneAI |
 |---|---|---|
 | Roles abiertos elegibles desde México | 13 | 15 |
-| Rol medio más accesible | Video Annotators: $32 USD/h (verificado 17 dic 2026) | Biology/Physics Expert: $40 USD/h; Corporate Accountant y Biology Expert: $30–80 USD/h (verificados 18 dic 2026) |
+| Rol medio más accesible | Video Annotators: $32 USD/h (cierre verificado 21 dic 2026) | Biology/Physics Expert: $40 USD/h; Corporate Accountant y Biology Expert: $30–80 USD/h (verificados 18 dic 2026) |
 | Techo publicado | $350 USD/h en el sprint de la primera semana, luego $250 USD/h (diseñadores senior, verificado 18 dic 2026) | $150 USD/h (quant y PhD en computación, verificados 18 dic 2026) |
 | Núcleo de roles | Expertos por oficio: finanzas, compliance, legal, economía, seguros, dermatología ($70–115 USD/h) | Finanzas y contabilidad ($30–150 USD/h) más ciencias y software ($40–150 USD/h) |
 | Postulación | Registro con SMS obligatorio, LinkedIn e identidad (Stripe Identity); elegibilidad por oportunidad | Formulario por rol con CV, sin cuenta; entrevista técnica en inglés para finalistas |
@@ -41,7 +43,7 @@ Terac te hace verificar identidad antes de ver si calificas: SMS obligatorio, Li
 
 ## Para quién es cada una
 
-Elige **Terac** si tu valor es un oficio senior concreto y quieres el techo más alto, o si buscas el rol medio de video ($32 USD/h) como primera experiencia. Elige **AnyoneAI** si vienes de finanzas, contabilidad, ciencias o software y prefieres postular rápido a varias fichas con rangos claros.
+Elige **Terac** si tu valor es un oficio senior concreto y quieres el techo más alto, y revisa las vacantes activas en su ficha. Elige **AnyoneAI** si vienes de finanzas, contabilidad, ciencias o software y prefieres postular rápido a varias fichas con rangos claros.
 
 Y la opción que casi nadie hace y más conviene: postula a las dos. Son procesos independientes y ninguna cobra por postular. Regla del sitio: ninguna plataforma legítima te pide dinero para trabajar; si alguien te cobra por «activar» tu cuenta en Terac o AnyoneAI, es estafa.
 

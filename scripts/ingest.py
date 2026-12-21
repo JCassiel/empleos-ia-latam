@@ -153,6 +153,7 @@ def merge_roles(
                 # Reapertura: se limpian los campos de cierre.
                 updated["closed_on"] = None
                 updated["closed_reason"] = None
+                updated.pop("closed_reason_en", None)
                 stats["reopened"] += 1
             elif updated != role:
                 stats["updated"] += 1

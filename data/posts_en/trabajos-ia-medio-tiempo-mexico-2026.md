@@ -3,6 +3,7 @@ title: "Part-time AI jobs from Mexico: a second income without quitting (2026)"
 slug: "trabajos-ia-medio-tiempo-mexico-2026"
 description: "18 Dec 2026 snapshot: which AI roles fit as a second income from Mexico, the hours listings actually state, and the math at 10 and 20 hrs/week."
 date: 2026-12-18
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["part time", "second income", "guide"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-medio-tiempo-mexico-2026.jpg"
 image_alt: "Person working at night on a computer at home"
 image_credit: "Mark Cruz / Unsplash"
 ---
+
+**Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.
 
 Global hubs sell AI training as "part-time" almost by default: one of them reports that 92% of contracts that state hours start below 30 hours per week. The problem is the other number, the one nobody puts in the headline: **most listings don't state hours at all**. In TrabajaIA's 18 December 2026 snapshot, of 52 open roles eligible from Mexico, only 3 state hours per week; the other 49 don't say how many hours you'll be assigned. This guide starts there.
 
@@ -25,7 +28,7 @@ The lesson isn't the table, it's what's missing: a role with no stated hours isn
 
 ## Which lane fits alongside a job
 
-For someone already employed, the realistic lane is easy- and medium-difficulty Spanish roles: asynchronous tasks, no meetings, done in evening or weekend blocks. In today's snapshot the posted median is **US$35/hr on easy roles** and **US$40/hr on medium roles**. Open examples: [Mexican Spanish Linguistic Expert](/en/jobs/mexican-spanish-linguistic-expert-mercor/) (Mercor, US$40/hr), [Video Annotators](/en/jobs/video-annotators-paid-task-on-ai-training-data-terac/) (Terac, US$32/hr) and [Spanish Bilingual Expert (Mexico)](/en/jobs/spanish-bilingual-expert-mexico-micro1/) (micro1, US$30/hr). The wide-door backup pays less: roles like [Quality Assurance Rater, Spanish speakers in Mexico](/en/jobs/quality-assurance-rater-spanish-speakers-in-mexico-telus/) run US$9–10/hr.
+For someone already employed, the realistic lane is easy- and medium-difficulty Spanish roles: asynchronous tasks, no meetings, done in evening or weekend blocks. In today's snapshot the posted median is **US$35/hr on easy roles** and **US$40/hr on medium roles**. Open examples: [Mexican Spanish Linguistic Expert](/en/jobs/mexican-spanish-linguistic-expert-mercor/) (Mercor, US$40/hr) and [Spanish Bilingual Expert (Mexico)](/en/jobs/spanish-bilingual-expert-mexico-micro1/) (micro1, US$30/hr). The wide-door backup pays less: roles like [Quality Assurance Rater, Spanish speakers in Mexico](/en/jobs/quality-assurance-rater-spanish-speakers-in-mexico-telus/) run US$9–10/hr.
 
 ## The honest math at 10 and 20 hours
 

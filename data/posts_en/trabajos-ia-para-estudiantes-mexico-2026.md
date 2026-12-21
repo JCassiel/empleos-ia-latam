@@ -3,6 +3,7 @@ title: "AI jobs for students from Mexico: the honest math (2026)"
 slug: "trabajos-ia-para-estudiantes-mexico-2026"
 description: "17 Dec 2026 snapshot: class-friendly AI roles from Mexico, US$35/hr median on easy ones, and the honest hours-per-week math."
 date: 2026-12-18
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["students", "part time", "guide"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-para-estudiantes-mexico-2026.jpg"
 image_alt: "University student working on a laptop next to books in a library"
 image_credit: "Yan Krukau / Pexels"
 ---
+
+**Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.
 
 Global hubs advertise hundreds of "student" listings at typical pay of US$60/hr. What they don't filter is what decides whether a student in Mexico can actually take them: **country eligibility, real hours per week, and whether the role demands a full-time schedule**. This guide applies that filter to the 17 December 2026 snapshot.
 
@@ -21,7 +24,7 @@ Of the 52 roles open on TrabajaIA, easy- and medium-difficulty Spanish roles are
 |---|---|---|---|
 | [Mexican Spanish Linguistic Expert](/en/jobs/mexican-spanish-linguistic-expert-mercor/) | Mercor | US$40/hr | easy |
 | [Spanish Linguistic Expert](/en/jobs/spanish-linguistic-expert-mercor/) | Mercor | US$40/hr | easy |
-| [Video Annotators: Paid Task on AI Training Data](/en/jobs/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hr | medium |
+| [Video Annotators: Paid Task on AI Training Data](/en/jobs/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hr | medium · Closed by Terac |
 | [AI Chat Generalist (AI Interaction Specialist)](/en/jobs/ai-chat-generalist-ai-interaction-specialist-evaluator-mercor/) | Mercor | US$30/hr | medium |
 | [Spanish Bilingual Expert (Mexico)](/en/jobs/spanish-bilingual-expert-mexico-micro1/) | micro1 | US$30/hr | medium |
 | [Spanish Audio Recording Expert (Mexico)](/en/jobs/spanish-audio-recording-expert-mexico-micro1/) | micro1 | US$10–20/hr | easy |

@@ -4111,3 +4111,38 @@ def test_terac_senior_design_terms_in_es_en_and_derivatives(tmp_path):
     assert entry["paga_sprint_primera_semana_usd_hora"] == 350
     assert entry["paga_max_usd_hora"] == 250
     assert entry["dedicacion_publicada"] == card["publishedSchedule"]
+
+
+def test_terac_video_closed_history_keeps_urls_out_of_active_catalog(tmp_path):
+    import xml.etree.ElementTree as ET
+
+    B.build_site(tmp_path)
+    role_id = "video-annotators-paid-task-on-ai-training-data-terac"
+    role = next(item for item in load("roles.json") if item["id"] == role_id)
+    assert B.build_job_posting_jsonld(role) == ""
+
+    xml_ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap = ET.parse(tmp_path / "sitemap.xml")
+    dates = {
+        item.findtext("s:loc", namespaces=xml_ns): item.findtext("s:lastmod", namespaces=xml_ns)
+        for item in sitemap.findall("s:url", xml_ns)
+    }
+    for prefix, status, verified in (
+        ("empleos", "Cerrada por Terac", "Cierre verificado el"),
+        ("en/jobs", "Closed by Terac", "Closure verified on"),
+    ):
+        path = f"{prefix}/{role_id}/"
+        page = (tmp_path / path / "index.html").read_text()
+        assert status in page
+        assert verified in page
+        assert '<time datetime="2026-12-21">' in page
+        assert role["url"] in page
+        assert "terac.com/refer/" not in page
+        assert "sticky-apply" not in page
+        assert "JobPosting" not in page
+        assert f'<link rel="canonical" href="https://trabajaia.com/{path}">' in page
+        assert dates[f"https://trabajaia.com/{path}"] == "2026-12-21"
+
+    for path in ("index.html", "en/index.html", "empleos/index.html", "en/jobs/index.html",
+                 "vacantes.json", "api/vacantes.json", "descubre/index.html", "feed.xml"):
+        assert role_id not in (tmp_path / path).read_text(), path

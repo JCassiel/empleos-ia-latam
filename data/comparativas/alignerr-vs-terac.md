@@ -8,6 +8,8 @@ type: "comparativa"
 platforms: ["alignerr", "terac"]
 faq: [["¿Cuál paga más, Alignerr o Terac?", "En techo, Terac: publica $350 USD/h en el sprint de la primera semana, luego $250 USD/h para diseñadores senior y $200 USD/h en dermatología, con la mayoría de sus roles de especialista entre $70 y $115 USD/h. Alignerr publica techo de $100 USD/h en su rol técnico. Corte 18 de diciembre de 2026."], ["¿Alignerr y Terac aceptan trabajadores de México?", "Sí: al corte del 18 de diciembre de 2026 el directorio de TrabajaIA lista 3 roles abiertos de Alignerr y 13 de Terac elegibles desde México, cada uno con su fecha de verificación."], ["¿Cuál es más fácil para empezar sin credencial?", "Alignerr: tiene 1 rol de dificultad sencilla y su puerta en español paga $25–35 USD/h. En Terac la única puerta no alta es anotación de video a $32 USD/h, de dificultad media; los otros 12 roles son de dificultad alta."], ["¿Conviene postular a las dos?", "Sí: son procesos independientes y ninguna cobra por postular. Empieza por la ficha que encaje con tu perfil hoy; si alguien te cobra por activar tu cuenta, es estafa."]]
 ---
+
+**Cierre verificado el 21 de diciembre de 2026.** Terac cerró [Video Annotators](/empleos/video-annotators-paid-task-on-ai-training-data-terac/). Los conteos de esta comparativa corresponden al corte del 18 de diciembre.
 # Alignerr vs Terac: cuál conviene desde México en diciembre 2026
 
 ## Veredicto
@@ -22,7 +24,7 @@ Transparencia: las fichas de TrabajaIA enlazan con referido cuando la plataforma
 |---|---|---|
 | Roles abiertos elegibles desde México | 3 | 13 |
 | Dificultad | 1 sencilla, 2 media | 1 media, 12 alta |
-| Puerta de entrada | Español, calidad de búsqueda: $25–35 USD/h (verificado 11 dic 2026) | Anotación de video: $32 USD/h (verificado 17 dic 2026) |
+| Puerta de entrada | Español, calidad de búsqueda: $25–35 USD/h (verificado 11 dic 2026) | Anotación de video: $32 USD/h (cierre verificado 21 dic 2026) |
 | Franja de especialista | Técnico con IA: $60–100 USD/h (verificado 18 dic 2026) | Contabilidad $70, finanzas/derecho/políticas $100–115 USD/h |
 | Techo publicado | $100 USD/h | $350 USD/h en el sprint de la primera semana, luego $250 USD/h (diseño senior); $200 USD/h dermatología |
 | Postulación | Cuenta + entrevista corta con IA en español + verificación de identidad | Por rol, con evaluación del área profesional |

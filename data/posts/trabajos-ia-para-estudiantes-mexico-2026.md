@@ -3,6 +3,7 @@ title: "Trabajos de IA para estudiantes desde México: la cuenta honesta (2026)"
 slug: "trabajos-ia-para-estudiantes-mexico-2026"
 description: "Corte 17 dic 2026: roles de IA compatibles con clases desde México, mediana US$35/hora en los sencillos y la cuenta honesta de horas por semana."
 date: 2026-12-18
+updated: 2026-12-21
 author: Cassiel
 platform: null
 tags: ["estudiantes", "medio tiempo", "guía"]
@@ -10,6 +11,8 @@ image: "trabajos-ia-para-estudiantes-mexico-2026.jpg"
 image_alt: "Estudiante universitaria trabajando en una laptop junto a libros en una biblioteca"
 image_credit: "Yan Krukau / Pexels"
 ---
+
+**Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.
 
 Los hubs globales anuncian cientos de vacantes «para estudiantes» con pagas típicas de US$60/hora. Lo que no filtran es lo que decide si un estudiante en México puede tomarlas: **elegibilidad por país, horas reales por semana y si el rol exige jornada completa**. Esta guía aplica ese filtro al corte del 17 de diciembre de 2026.
 
@@ -21,7 +24,7 @@ De las 52 vacantes abiertas en TrabajaIA, los roles de dificultad sencilla y med
 |---|---|---|---|
 | [Mexican Spanish Linguistic Expert](/empleos/mexican-spanish-linguistic-expert-mercor/) | Mercor | US$40/hora | sencilla |
 | [Spanish Linguistic Expert](/empleos/spanish-linguistic-expert-mercor/) | Mercor | US$40/hora | sencilla |
-| [Video Annotators: Paid Task on AI Training Data](/empleos/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hora | media |
+| [Video Annotators: Paid Task on AI Training Data](/empleos/video-annotators-paid-task-on-ai-training-data-terac/) | Terac | US$32/hora | media · Cerrada por Terac |
 | [AI Chat Generalist (AI Interaction Specialist)](/empleos/ai-chat-generalist-ai-interaction-specialist-evaluator-mercor/) | Mercor | US$30/hora | media |
 | [Spanish Bilingual Expert (Mexico)](/empleos/spanish-bilingual-expert-mexico-micro1/) | micro1 | US$30/hora | media |
 | [Spanish Audio Recording Expert (Mexico)](/empleos/spanish-audio-recording-expert-mexico-micro1/) | micro1 | US$10–20/hora | sencilla |

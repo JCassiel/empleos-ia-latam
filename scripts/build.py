@@ -1190,7 +1190,7 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
     nunca un agregador competidor ni el referido directo.
     """
     pay = role.get("pay")
-    if not pay or not role.get("id"):
+    if role.get("status") == "closed" or not pay or not role.get("id"):
         return ""
     ficha_path = f"/en/jobs/{role['id']}/" if lang == "en" else f"/empleos/{role['id']}/"
 
@@ -8152,6 +8152,7 @@ def build_calculator_role_rows(
     convierte a por hora: un rol con paga por tarea no tiene rango por hora
     y cae en la lista sin paga.
     """
+    roles = [role for role in roles if role.get("status") != "closed"]
     paid_rows: list[str] = []
     unpaid_rows: list[str] = []
     paid = [r for r in roles if parse_pay_range(r.get("pay")) is not None]
@@ -14023,17 +14024,53 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         extra_head_html='<meta name="robots" content="noindex, follow">',
     )
 
-    # lastmod global honesto: la verificación más reciente entre roles
-    # abiertos (antes: first_seen del primer rol, arbitrario y atrasado).
+    # Las fichas históricas permanecen accesibles sin marcado JobPosting
+    # ni enlaces de postulación. Los listados se construyen con open_roles.
+    closed_roles = [role for role in roles if role["status"] == "closed"]
+    for role in closed_roles:
+        es_path = f"/empleos/{role['id']}/"
+        en_path = f"/en/jobs/{role['id']}/"
+        has_en = is_en_ready_role(role)
+        for lang, path in ([("es", es_path), ("en", en_path)] if has_en else [("es", es_path)]):
+            en = lang == "en"
+            status = "Closed listing" if en else "Vacante cerrada"
+            reason = (role.get("closed_reason_en") or role["closed_reason"]) if en else role["closed_reason"]
+            summary = (role.get("summary_en") or role["summary"]) if en else role["summary"]
+            date_iso = role["closed_on"] or role["last_verified"]
+            date_label = format_date_en(date_iso) if en else format_date_es(date_iso)
+            verified = "Closure verified on" if en else "Cierre verificado el"
+            source_label = "View original listing" if en else "Ver el anuncio original"
+            content = (
+                '<section class="page-header" data-job-status="closed"><div class="container">'
+                f'<h1 class="page-title">{html.escape(role["title"])}</h1>'
+                f'<p class="page-subtitle"><strong>{html.escape(reason)}</strong></p>'
+                f'<p>{verified} <time datetime="{date_iso}">{html.escape(date_label)}</time>.</p>'
+                f'<p>{html.escape(summary)}</p>'
+                f'<p><a href="{html.escape(role["url"], quote=True)}" rel="noopener">'
+                f'{source_label}</a></p></div></section>'
+            )
+            pages[f"{path.strip('/')}/index.html"] = render_page(
+                page_title=f"{status} · {role['title']} | {site['site_name']}",
+                meta_description=f"{status}. {reason} {verified} {date_label}.",
+                canonical_path=path,
+                content_html=content,
+                active_nav="empleos",
+                lang=lang,
+                hreflang=hreflang_html(es_path, en_path, site["domain"]) if has_en else "",
+                lang_switch_url=(es_path if en else en_path) if has_en else None,
+            )
+            sitemap_paths.append(path)
+
+    # lastmod global: la última verificación o modificación del catálogo.
     _role_dates = [
-        d for r in open_roles
-        for d in (r.get("last_verified"), r.get("first_seen"))
+        d for r in open_roles + closed_roles
+        for d in (r.get("last_verified"), r.get("first_seen"), r.get("closed_on"))
         if is_valid_date(d)
     ]
     lastmod = max(_role_dates) if _role_dates else hoy_mexico().isoformat()
     per_path_lastmod: dict[str, str] = dict(legit_lastmod)
-    for role in open_roles:
-        role_date = role.get("last_verified") or role["first_seen"]
+    for role in open_roles + closed_roles:
+        role_date = max(role.get("closed_on") or "", role.get("last_verified") or role["first_seen"])
         if is_valid_date(role_date):
             per_path_lastmod[f"/empleos/{role['id']}/"] = role_date
             per_path_lastmod[f"/en/jobs/{role['id']}/"] = role_date
