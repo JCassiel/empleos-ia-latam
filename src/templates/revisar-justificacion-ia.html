@@ -15,9 +15,11 @@
 .rj-btn-primary{background:var(--copper,#b84a26);border-color:var(--copper,#b84a26);color:var(--copper-fg,#fff)}
 .rj-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
 .rj-result[hidden]{display:none}
+.rj-result{scroll-margin-top:72px}
+.breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
 .rj-summary{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px}
 .rj-list{list-style:none;margin:0;padding:0}
-.rj-list li{border-top:1px solid var(--border,#ccc);padding:10px 0;font-size:15px;line-height:1.55}
+.rj-list li{border-top:1px solid var(--ink-mute,#666);padding:10px 0;font-size:15px;line-height:1.55}
 .rj-list li:first-child{border-top:0;padding-top:0}
 .rj-tag{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:8px}
 .rj-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -25,6 +27,7 @@
 .rj-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .rj-btn:focus-visible,.rj-links a:focus-visible,.rj-share a:focus-visible,.rj-mid:focus-visible,.rj-text:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
 .rj-faq p{font-size:15px;line-height:1.55;margin:0 0 10px}
+@media (max-width:640px){.rj-note{font-size:14px;line-height:1.45;margin:2px 0 8px}.rj-card{padding:12px;margin-bottom:10px}.rj-text{min-height:104px}.rj-actions{gap:6px;margin-top:8px}.rj-btn{min-height:48px;padding:0 14px}.rj-btn-primary{flex:1 1 100%}.rj-mid{min-height:44px}}
 @media (prefers-reduced-motion:no-preference){.rj-btn{transition:background-color .16s ease,color .16s ease}}
 </style>
 <section class="page-header">
@@ -34,7 +37,7 @@
       <span aria-current="page">Revisar tu justificación de evaluación</span>
     </nav>
     <h1 class="page-title">Revisa tu justificación de evaluación de IA antes de entregarla</h1>
-    <p class="rj-note">Pega tu borrador (en inglés o español) y recibe sugerencias de claridad, evidencia y especificidad. TrabajaIA procesa el texto en tu navegador y no lo envía a sus servidores; aun así, extensiones o funciones de tu navegador podrían leer el campo. Es una revisión por reglas simples de TrabajaIA, no una calificación oficial de ninguna plataforma, y no garantiza selección, horas ni pagos. No pegues material confidencial de un proyecto real: practica con texto tuyo o de ejemplo.</p>
+    <p class="rj-note">Pega tu borrador y recibe sugerencias de claridad y evidencia. Se procesa en tu navegador, sin enviarse a TrabajaIA; no es calificación oficial ni garantiza selección o pagos. No pegues material confidencial.</p>
     <p><a class="rj-mid" href="/justificar-respuestas-ia-ingles/">Frases en inglés para justificar por criterio →</a></p>
 
     <div class="rj-card">
@@ -124,7 +127,7 @@
     list.innerHTML='';
     if(!s){
       summary.textContent='Pega primero tu borrador: sin texto no hay nada que revisar.';
-      result.hidden=false;return;
+      result.hidden=false;result.scrollIntoView({block:'nearest'});summary.focus();return;
     }
     var present=0;
     var ordered=RULES.slice().sort(function(a,b){
@@ -139,11 +142,11 @@
       list.appendChild(li);
     });
     summary.textContent='Sugerencias de revisión: '+present+' de '+RULES.length+' señales presentes en tu borrador ('+words(s)+' palabras).';
-    result.hidden=false;summary.focus();
+    result.hidden=false;result.scrollIntoView({block:'nearest'});summary.focus();
   });
   document.getElementById('rj-example').addEventListener('click',function(){
     text.value='B is a very good response and A is bad. I prefer B.';
-    updateCount();text.focus();
+    updateCount();result.hidden=true;list.innerHTML='';summary.textContent='';text.focus();
   });
   document.getElementById('rj-clear').addEventListener('click',function(){
     text.value='';updateCount();result.hidden=true;text.focus();

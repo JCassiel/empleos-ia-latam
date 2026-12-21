@@ -36,13 +36,20 @@ def test_nueve_reglas_locales_sin_red():
 
 
 def test_honestidad_y_enlazado_interno():
-    assert "no lo envía a sus servidores" in TPL
+    assert "sin enviarse a TrabajaIA" in TPL
     assert 'autocomplete="off"' in TPL
-    assert "no una calificación oficial" in TPL
-    assert "no garantiza selección" in TPL
+    assert "no es calificación oficial" in TPL
+    assert "ni garantiza selección" in TPL
     assert "material confidencial" in TPL
     assert 'href="/justificar-respuestas-ia-ingles/"' in TPL
     assert 'href="/practica-entrenamiento-ia/"' in TPL
     assert 'href="/descubre/"' in TPL
     assert 'href="/revisar-justificacion-ia/"' in HOME
     assert 'href="/revisar-justificacion-ia/"' in JUSTIFICAR
+
+def test_movil_390_cta_y_resultado():
+    # Ronda 21:42: CTA en fold, resultado visible, ejemplo limpia error.
+    assert "@media (max-width:640px)" in TPL
+    assert ".rj-btn-primary{flex:1 1 100%}" in TPL
+    assert TPL.count("scrollIntoView") == 2
+    assert "result.hidden=true;list.innerHTML=''" in TPL
