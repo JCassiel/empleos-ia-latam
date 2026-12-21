@@ -10213,6 +10213,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         og_image_alt="TrabajaIA: roles de IA mejor pagados desde México, top 10% por paga publicada",
         content_html=mejor_pagadas_content,
         active_nav="empleos",
+        # Loop 21 dic ronda 03:12: autodiscovery del RSS top 10% en el
+        # head (lectores/bots lo detectan sin buscar el enlace en la
+        # página); distribución automática solo referido verificado.
+        extra_head_html=(
+            '<link rel="alternate" type="application/rss+xml" '
+            'title="TrabajaIA — Top 10% mejor pagado (RSS)" '
+            f'href="https://{site["domain"]}/top10.xml">'
+        ),
     )
     sitemap_paths.append("/mejor-pagadas/")
 
@@ -11812,6 +11820,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=lpath,
             content_html=lcontent,
             active_nav="empleos",
+            # Loop 21 dic ronda 03:12: autodiscovery del RSS propio de
+            # la landing (criterio exacto) en el head.
+            extra_head_html=(
+                '<link rel="alternate" type="application/rss+xml" '
+                f'title="TrabajaIA — {html.escape(landing["heading"], quote=True)} (RSS)" '
+                f'href="https://{site["domain"]}/{landing["slug"]}.xml">'
+            ),
         )
         if len(lroles) >= 3:
             sitemap_paths.append(lpath)
