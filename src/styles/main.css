@@ -3058,3 +3058,11 @@ input[type="number"], textarea, select,
 .post-content figure, .post-content img { margin-block: 2em; }
 .key-points { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent, var(--ink)); border-radius: var(--radius); padding: 1.1em 1.25em; margin: 1.6em 0; font-family: var(--font-sans); font-size: 1.02rem; line-height: 1.6; }
 @media (max-width: 640px) { .post-content { font-size: 1.125rem; line-height: 1.68; } }
+
+/* --- Tipografía sistema tipo Xataka, subtítulos grandes (21 dic 2026) --- */
+.post-content { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1.1875rem; line-height: 1.72; letter-spacing: -0.003em; }
+.post-content p { margin: 0 0 1.5em; }
+.post-content h2 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.8rem, 6vw, 2.25rem); font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; margin: 2em 0 .7em; }
+.post-content h3 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: clamp(1.4rem, 4.5vw, 1.65rem); font-weight: 800; line-height: 1.22; margin: 1.8em 0 .6em; }
+.post-content img { width: 100%; height: auto; display: block; border-radius: 12px; margin: 2em 0; }
+@media (max-width: 640px) { .post-content { font-size: 1.125rem; line-height: 1.72; } }
