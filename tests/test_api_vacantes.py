@@ -66,3 +66,10 @@ def test_datos_abiertos_enlaza_api_y_compartir_44px():
            / "datos-abiertos.html").read_text(encoding="utf-8")
     assert 'href="/api/vacantes.json"' in tpl
     assert "datos-share" in tpl and "min-height:44px" in tpl
+    # Distribución (21 dic): movimientos/cambios enlazados + copiar
+    # cita y fórmula Sheets, sin enlaces directos al referido.
+    assert 'href="/data/movimientos.json"' in tpl
+    assert 'href="/cambios/?utm_source=datos-abiertos' in tpl
+    assert "copiar-cita-datos" in tpl and "copiar-sheets-datos" in tpl
+    assert "IMPORTDATA" in tpl and "pulso/vacantes.csv" in tpl
+    assert "via=" not in tpl
