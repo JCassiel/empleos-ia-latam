@@ -42,3 +42,13 @@ def test_filas_enlazan_interno_con_utm_sin_cierres():
     assert 'href="/empleos/m1/?utm_source=contratando' in html
     assert "mercor.example" not in html
     assert "cerr" not in html.lower()
+
+
+def test_captacion_email_y_enlace_home():
+    tpl = (Path(__file__).resolve().parents[1]
+           / "src/templates/contratando.html").read_text(encoding="utf-8")
+    assert "buttondown.com/api/emails/embed-subscribe/trabajaia" in tpl
+    assert "trabajaia-contratando-es" in tpl
+    index = (Path(__file__).resolve().parents[1]
+             / "src/templates/index.html").read_text(encoding="utf-8")
+    assert '/contratando/?utm_source=home&utm_medium=footer' in index
