@@ -106,11 +106,14 @@ def test_barra_inferior_sin_confianza_y_hubs_colapsados():
     # Cassiel 19 dic 23:11: fuera Confianza de la barra inferior, botones
     # más grandes; Centro de Confianza sigue discreto en el pie.
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
-    nav = home.split('class="bottom-nav"', 1)[1].split("</nav>", 1)[0]
+    from build import home_bottom_nav
+
+    nav = home_bottom_nav()
+    css = (REPO / "src/styles/home-bottom-nav.css").read_text(encoding="utf-8")
     assert "Confianza" not in nav
     assert nav.count("bnav-btn") == 4
-    assert "grid-template-columns:repeat(4,1fr)" in home
-    assert "min-height:64px" in home
+    assert "grid-template-columns: repeat(4," in css
+    assert "min-height: 64px" in css
     assert 'data-open="trust"' in home  # pie
     # Hubs /empleos-latam/ colapsados: primera vacante en primer pantallazo,
     # enlaces siguen en el DOM para SEO.
