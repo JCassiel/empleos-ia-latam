@@ -8647,6 +8647,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     scam_detector_en_tpl = load_template(TEMPLATES_DIR / "en" / "scam-detector.html")
     practica_ia_tpl = load_template(TEMPLATES_DIR / "practica-entrenamiento-ia.html")
     errores_anotacion_tpl = load_template(TEMPLATES_DIR / "errores-anotacion-ia.html")
+    ejemplos_tareas_tpl = load_template(TEMPLATES_DIR / "ejemplos-tareas-entrenamiento-ia.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10304,6 +10305,37 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/errores-anotacion-ia/")
+
+    # 5c-bis6f. Banco de tareas de muestra (/ejemplos-tareas-
+    # entrenamiento-ia/): 5 muestras originales consigna/entrega/calidad,
+    # enlazado a práctica y vacantes con referido; intención «ejemplos
+    # de tareas de AI trainer» (loop 20:27, Gemini+Astra).
+    et_content = render_template(
+        ejemplos_tareas_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Ejemplos de tareas de AI trainer en español",
+                "/ejemplos-tareas-entrenamiento-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Ejemplos de tareas de AI trainer en español",
+                "/ejemplos-tareas-entrenamiento-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Ejemplos de tareas de AI trainer en español",
+                "/ejemplos-tareas-entrenamiento-ia/", site["domain"]),
+        },
+    )
+    pages["ejemplos-tareas-entrenamiento-ia/index.html"] = render_page(
+        page_title=f"Ejemplos de tareas de AI trainer — {site['site_name']}",
+        meta_description=(
+            "5 ejemplos originales de tareas de entrenamiento de IA: "
+            "clasificación, rúbrica, comparación, tono en español y "
+            "verificación, con entrega y criterio de calidad."
+        ),
+        canonical_path="/ejemplos-tareas-entrenamiento-ia/",
+        content_html=et_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/ejemplos-tareas-entrenamiento-ia/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

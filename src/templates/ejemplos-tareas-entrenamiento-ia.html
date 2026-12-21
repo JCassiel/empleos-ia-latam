@@ -1,0 +1,103 @@
+<!-- src/templates/ejemplos-tareas-entrenamiento-ia.html — Banco de tareas
+     de muestra originales (loop 20 dic 2026 ronda 20:27; Gemini Helio Alto
+     tareas, Astra 6.3 Light diseño). No reproduce evaluaciones privadas
+     de ninguna plataforma ni promete contratación. -->
+<style>
+.et-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.et-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.et-card{border:1px solid var(--border,#ddd);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.et-kicker{font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;margin:0 0 4px}
+.et-card h2{font-size:19px;line-height:1.35;margin:0 0 8px}
+.et-card p{font-size:15px;line-height:1.55;margin:0 0 10px}
+.et-consigna{background:var(--subtle,#f3f3f3);border-radius:12px;padding:10px 12px}
+.et-card details{margin-top:4px}
+.et-card summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;font-size:15px}
+.et-card summary:focus-visible,.et-links a:focus-visible,.et-share a:focus-visible,.et-mid:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.et-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.et-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.et-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.et-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+@media (prefers-reduced-motion:no-preference){.et-card summary{transition:color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container et-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Ejemplos de tareas de entrenamiento de IA</span>
+    </nav>
+    <h1 class="page-title">Ejemplos de tareas de AI trainer en español</h1>
+    <p class="et-note">Cinco muestras originales para ver cómo es el trabajo real antes de postular: qué te piden, qué entregas y qué mira un revisor de calidad. Son ejemplos públicos de TrabajaIA: no son preguntas de ninguna plataforma, no reproducen material bajo NDA y leerlos no garantiza selección, horas ni pagos.</p>
+
+    <article class="et-card" id="clasificacion-intencion">
+      <p class="et-kicker">01 / 05 · Clasificación de intención</p>
+      <h2>Etiquetar un mensaje de cliente</h2>
+      <p class="et-consigna"><b>Consigna:</b> etiqueta el mensaje «Me cobraron doble ayer en la tarjeta y no veo el reembolso en la app» entre Consulta, Soporte transaccional, Fraude o Cancelación, e indica si requiere escalamiento humano.</p>
+      <details open>
+        <summary>Ver entrega esperada</summary>
+        <p><b>Qué se entrega:</b> una categoría principal, indicador «Escalar: Sí/No» y justificación de una línea. Aquí: Soporte transaccional, sin escalamiento inmediato, porque describe un cobro duplicado sin señales de suplantación.</p>
+        <p><b>Qué mira calidad:</b> que no se confunda cobro duplicado con fraude sin evidencia, respeto estricto a la taxonomía y una nota concreta sin relleno.</p>
+      </details>
+    </article>
+
+    <article class="et-card" id="evaluacion-rubrica">
+      <p class="et-kicker">02 / 05 · Evaluación con rúbrica</p>
+      <h2>Puntuar una respuesta que se contradice</h2>
+      <p class="et-consigna"><b>Consigna:</b> el usuario pide chilaquiles bajos en sodio y el modelo recomienda una cucharada de salsa de soya comercial y caldo en cubo. Evalúa precisión, seguimiento de instrucciones y utilidad del 1 al 5.</p>
+      <details>
+        <summary>Ver entrega esperada</summary>
+        <p><b>Qué se entrega:</b> tres puntajes, marca de «Falla crítica: Sí/No» y comentario breve con la contradicción exacta: la soya y el cubo aportan mucho sodio, justo lo que se pidió evitar.</p>
+        <p><b>Qué mira calidad:</b> detección del sodio oculto en procesados, coherencia entre puntaje y comentario, y objetividad sin agregar restricciones que nadie pidió.</p>
+      </details>
+    </article>
+
+    <p><a class="et-mid" href="/practica-entrenamiento-ia/">Practica con ejercicios interactivos →</a></p>
+
+    <article class="et-card" id="comparacion-pares">
+      <p class="et-kicker">03 / 05 · Comparación por pares</p>
+      <h2>Elegir entre dos respuestas (A vs. B)</h2>
+      <p class="et-consigna"><b>Consigna:</b> ante «Explica la inflación en 3 líneas con un ejemplo cotidiano», la opción A usa una compra de supermercado y cumple las 3 líneas; la B da una definición técnica correcta en dos párrafos. Elige ganadora y nivel de preferencia: leve, moderada o fuerte.</p>
+      <details>
+        <summary>Ver entrega esperada</summary>
+        <p><b>Qué se entrega:</b> selección A o B, grado de preferencia y dos razones ligadas a criterios explícitos. Aquí gana A con preferencia moderada: cumple formato y ejemplo; B acierta el contenido pero incumple la extensión.</p>
+        <p><b>Qué mira calidad:</b> penalización real al incumplir el formato, intensidad proporcional a la diferencia y nada de sesgo por la respuesta más larga.</p>
+      </details>
+    </article>
+
+    <article class="et-card" id="tono-espanol">
+      <p class="et-kicker">04 / 05 · Corrección de tono en español</p>
+      <h2>Quitar los calcos del inglés</h2>
+      <p class="et-consigna"><b>Consigna:</b> reescribe «Lo sentimos por la inconveniencia ocasionada, su ticket será direccionado al departamento pertinente en un marco de tiempo de 48 horas» para que suene cercana y natural en español de México/LATAM.</p>
+      <details>
+        <summary>Ver entrega esperada</summary>
+        <p><b>Qué se entrega:</b> versión corregida en máximo dos oraciones y dos cambios puntuales. Por ejemplo: «Perdón por la molestia. Ya pasamos tu caso al área correspondiente y te respondemos en un máximo de 48 horas».</p>
+        <p><b>Qué mira calidad:</b> eliminación de calcos («inconveniencia», «marco de tiempo»), registro amable sin informalidad excesiva y conservación exacta del plazo de 48 horas.</p>
+      </details>
+    </article>
+
+    <article class="et-card" id="verificacion-datos">
+      <p class="et-kicker">05 / 05 · Verificación de datos</p>
+      <h2>Separar afirmaciones y verificar cada una</h2>
+      <p class="et-consigna"><b>Consigna:</b> separa en afirmaciones individuales el texto «El río Amazonas es el más largo de Sudamérica y desemboca en el océano Pacífico, en Brasil». Marca cada una como correcta, incorrecta o no verificable.</p>
+      <details>
+        <summary>Ver entrega esperada</summary>
+        <p><b>Qué se entrega:</b> lista de afirmaciones atómicas con veredicto y corrección breve de la falsa: desemboca en el Atlántico, no en el Pacífico, con respaldo en una fuente confiable.</p>
+        <p><b>Qué mira calidad:</b> desglose por dato en vez de juzgar el párrafo en bloque, error geográfico identificado con precisión y fuentes oficiales o académicas, no blogs ni foros.</p>
+      </details>
+    </article>
+
+    <article class="et-card">
+      <h2>Preguntas frecuentes</h2>
+      <p><b>¿Así son las tareas reales?</b> Parecidas en tipo, no idénticas: cada proyecto tiene sus guías, herramientas y términos de confidencialidad. Estas muestras solo muestran el tipo de juicio que se pide.</p>
+      <p><b>¿Ver ejemplos garantiza que me contraten?</b> No. Ayuda a llegar con mejor criterio; cada plataforma decide según su registro, calificación y términos.</p>
+      <p><b>¿Qué sigue si me encaja este trabajo?</b> Haz la práctica con corrección inmediata y revisa vacantes reales elegibles desde México/LATAM.</p>
+    </article>
+
+    <p class="et-note">¿Te gustaría trabajar entrenando IA? Explora vacantes remotas y consulta sus requisitos, tarifas publicadas y países admitidos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="et-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/en-espanol/">Vacantes en español</a>
+      <a href="/errores-anotacion-ia/">Errores frecuentes al anotar</a>
+    </div>
+    <p class="section-meta et-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
