@@ -2279,6 +2279,23 @@ def top_decile_threshold(open_roles: list, platform_by_id: dict):
     return tops[math.ceil(0.9 * len(tops)) - 1], len(tops)
 
 
+def pay_median_midpoint(open_roles: list, platform_by_id: dict):
+    """Mediana del punto medio publicado (loop 21 dic ronda 03:42,
+    adaptación «respuesta rápida» aitrainers.jobs): solo abiertos con
+    referido verificado y rango completo; muestra <10 devuelve
+    (None, n) y ninguna superficie afirma mediana sin muestra."""
+    mids = sorted(
+        (rng[0] + rng[1]) / 2 for r in open_roles
+        if has_referral(r, platform_by_id.get(r["platform_id"]))
+        for rng in [parse_pay_range(r.get("pay"))]
+        if rng and rng[0] is not None and rng[1] is not None
+    )
+    if len(mids) < 10:
+        return None, len(mids)
+    n = len(mids)
+    return (mids[n // 2] if n % 2 else (mids[n // 2 - 1] + mids[n // 2]) / 2), n
+
+
 def write_og_top_image(dest, threshold, n_roles, date_label):
     """Tarjeta OG 1200x630 generada en build (loop 20 dic 23:27):
     compartir /mejor-pagadas/ o /descubre/ en WhatsApp/X/LinkedIn con
@@ -10224,9 +10241,20 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     pages["mejor-pagadas/index.html"] = render_page(
         page_title=f"Roles de IA mejor pagados desde México — {site['site_name']}",
         meta_description=(
-            "Top de roles remotos de entrenamiento de IA mejor pagados, "
-            "elegibles desde México, con paga publicada, fecha de "
-            "verificación y enlace de referido."
+            # Loop 21 dic ronda 03:42: respuesta rápida con cifras
+            # vivas en el snippet (mediana punto medio + top 10% +
+            # muestra), solo referido verificado; sin muestra, texto
+            # genérico honesto.
+            f"Roles remotos de IA desde México: mediana publicada "
+            f"US${_med:.0f}/h y top 10% desde US${decile_threshold:.0f}/h "
+            f"({_med_n} con paga y referido verificado). Ranking con "
+            "fecha de verificación y enlace de referido."
+            if (_med := pay_median_midpoint(open_roles, platform_by_id)[0])
+            is not None and decile_threshold is not None
+            and (_med_n := pay_median_midpoint(open_roles, platform_by_id)[1])
+            else "Top de roles remotos de entrenamiento de IA mejor "
+            "pagados, elegibles desde México, con paga publicada, "
+            "fecha de verificación y enlace de referido."
         ),
         canonical_path="/mejor-pagadas/",
         og_image=og_top_path,
