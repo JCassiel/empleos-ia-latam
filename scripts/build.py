@@ -2571,6 +2571,37 @@ def contratando_rows_html(rows: list) -> str:
     return f'<ul class="contratando-rows">{items}</ul>'
 
 
+def contratando_faq_jsonld(data: dict) -> str:
+    """FAQPage de /contratando/ (loop 21 dic 2026, respuesta rápida
+    tipo aitrainers.jobs): mismas cifras visibles en la página, solo
+    actividad del tablero con referido verificado; nunca garantía
+    de contratación ni cierres inventados."""
+    top = data["rows"][0]["name"] if data["rows"] else "ninguna plataforma"
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question",
+             "name": "¿Qué plataformas de IA están contratando desde México?",
+             "acceptedAnswer": {"@type": "Answer", "text": (
+                 f"En el tablero de TrabajaIA hay {data['total']} vacantes "
+                 f"activas con referido verificado en {len(data['rows'])} "
+                 f"plataformas, y {data['active_platforms']} con aperturas "
+                 "vistas por primera vez en los últimos 7 días. Es "
+                 "actividad observada, no garantía de contratación.")}},
+            {"@type": "Question",
+             "name": "¿Cuál plataforma muestra más actividad reciente?",
+             "acceptedAnswer": {"@type": "Answer", "text": (
+                 f"Por aperturas vistas en 7 días y vacantes activas con "
+                 f"referido, la primera del tablero es {top}. Revisa su "
+                 "ficha y la fecha de última reverificación antes de "
+                 "aplicar; la paga publicada no garantiza horas.")}},
+        ],
+    }
+    return ('<script type="application/ld+json">'
+            + json.dumps(payload, ensure_ascii=False) + "</script>")
+
+
 def movimientos_json(cambios: dict, domain: str, updated: str | None) -> str:
     """JSON público /data/movimientos.json (loop 20 dic 2026, idea Gemini
     Helio Alto): aperturas por día y roles vistos por primera vez más
@@ -10462,6 +10493,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/contratando/",
         content_html=contratando_content,
         active_nav="empleos",
+        extra_head_html=contratando_faq_jsonld(contratando),
     )
     sitemap_paths.append("/contratando/")
 

@@ -52,3 +52,18 @@ def test_captacion_email_y_enlace_home():
     index = (Path(__file__).resolve().parents[1]
              / "src/templates/index.html").read_text(encoding="utf-8")
     assert '/contratando/?utm_source=home&utm_medium=footer' in index
+
+
+
+def test_faq_jsonld_cifras_vivas_sin_garantias():
+    import json as _json
+    data = B.contratando_data(ROLES, BY_ID)
+    html = B.contratando_faq_jsonld(data)
+    payload = _json.loads(html.split(">", 1)[1].rsplit("<", 1)[0])
+    assert payload["@type"] == "FAQPage"
+    text = payload["mainEntity"][0]["acceptedAnswer"]["text"]
+    assert "2 vacantes activas" in text and "Mercor" in html
+    assert "garantía de contratación" in text
+    tpl = (Path(__file__).resolve().parents[1]
+           / "src/templates/contratando.html").read_text(encoding="utf-8")
+    assert "Respuesta rápida" in tpl
