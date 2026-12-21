@@ -31,7 +31,7 @@ def test_pagina_muestra_umbral_y_muestra(tmp_path):
     assert "Top 10% desde US$" in page
     assert "percentil 90 del punto medio" in page
     assert "roles con paga y referido" in page
-    assert "top 10% mejor pagado nuevo por correo" in page
+    assert "Alerta del top 10% por correo, gratis" in page
 
 def test_rss_top10_solo_referido_sobre_umbral(tmp_path):
     roles = [role(f"r{i}", f"${i * 10}–${i * 10}/hora") for i in range(1, 21)]
