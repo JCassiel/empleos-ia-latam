@@ -8648,6 +8648,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     practica_ia_tpl = load_template(TEMPLATES_DIR / "practica-entrenamiento-ia.html")
     errores_anotacion_tpl = load_template(TEMPLATES_DIR / "errores-anotacion-ia.html")
     ejemplos_tareas_tpl = load_template(TEMPLATES_DIR / "ejemplos-tareas-entrenamiento-ia.html")
+    instrucciones_ingles_tpl = load_template(
+        TEMPLATES_DIR / "instrucciones-entrenamiento-ia-ingles.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10336,6 +10338,38 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/ejemplos-tareas-entrenamiento-ia/")
+
+    # 5c-bis6g. Consignas en inglés (/instrucciones-entrenamiento-ia-
+    # ingles/): 8 frases laborales originales con traducción contextual
+    # y entrega esperada; intención «qué significa rate the response»
+    # (loop 20:42, idea Astra 6.3 Light 20:27).
+    ii_content = render_template(
+        instrucciones_ingles_tpl,
+        {
+            "share_url": whatsapp_share_url(
+                "Consignas en inglés al entrenar IA, explicadas",
+                "/instrucciones-entrenamiento-ia-ingles/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "Consignas en inglés al entrenar IA, explicadas",
+                "/instrucciones-entrenamiento-ia-ingles/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "Consignas en inglés al entrenar IA, explicadas",
+                "/instrucciones-entrenamiento-ia-ingles/", site["domain"]),
+        },
+    )
+    pages["instrucciones-entrenamiento-ia-ingles/index.html"] = render_page(
+        page_title=(
+            "Consignas en inglés al entrenar IA — "
+            f"{site['site_name']}"),
+        meta_description=(
+            "Qué significa rate the response, follow the rubric, flag "
+            "hallucinations y golden response: 8 consignas en inglés "
+            "del entrenamiento de IA, explicadas en español."),
+        canonical_path="/instrucciones-entrenamiento-ia-ingles/",
+        content_html=ii_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/instrucciones-entrenamiento-ia-ingles/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN

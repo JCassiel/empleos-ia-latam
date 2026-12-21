@@ -1,0 +1,157 @@
+<!-- src/templates/instrucciones-entrenamiento-ia-ingles.html — Consignas
+     laborales originales en inglés con traducción contextual (loop 20 dic
+     2026 ronda 20:42). No reproduce evaluaciones privadas ni promete
+     contratación, horas o pagos. -->
+<style>
+.ii-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.ii-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.ii-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}
+.ii-index a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:700;font-size:14px}
+.ii-card{border:1px solid var(--border,#ddd);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.ii-kicker{font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;margin:0 0 4px}
+.ii-card h2{font-size:19px;line-height:1.35;margin:0 0 8px}
+.ii-card p{font-size:15px;line-height:1.55;margin:0 0 10px}
+.ii-en{background:var(--subtle,#f3f3f3);border-radius:12px;padding:10px 12px}
+.ii-card details{margin-top:4px}
+.ii-card summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;font-size:15px}
+.ii-card summary:focus-visible,.ii-links a:focus-visible,.ii-index a:focus-visible,.ii-share a:focus-visible,.ii-mid:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.ii-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.ii-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ii-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1px solid var(--border,#ddd);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.ii-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+@media (prefers-reduced-motion:no-preference){.ii-card summary{transition:color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container ii-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Instrucciones en inglés del entrenamiento de IA</span>
+    </nav>
+    <h1 class="page-title">Qué significa «rate the response» y otras consignas en inglés al entrenar IA</h1>
+    <p class="ii-note">Las guías de casi todas las plataformas están en inglés, aunque el rol sea en español. Aquí tienes las ocho consignas que más se repiten, con traducción contextual —no literal— y qué se espera que entregues en cada caso. Son ejemplos originales de TrabajaIA: no son preguntas de ninguna plataforma, no reproducen material bajo NDA y entenderlas no garantiza selección, horas ni pagos.</p>
+    <ul class="ii-index">
+      <li><a href="#rate-the-response">Rate the response</a></li>
+      <li><a href="#follow-the-rubric">Follow the rubric</a></li>
+      <li><a href="#flag-hallucinations">Flag hallucinations</a></li>
+      <li><a href="#golden-response">Golden response</a></li>
+      <li><a href="#justify-your-rating">Justify your rating</a></li>
+      <li><a href="#do-not-add">Do not add…</a></li>
+      <li><a href="#edge-cases">Edge cases</a></li>
+      <li><a href="#submit-for-review">Submit for review</a></li>
+    </ul>
+    <p><a class="ii-mid" href="/practica-entrenamiento-ia/">Practicar estas consignas ahora →</a></p>
+
+    <article class="ii-card" id="rate-the-response">
+      <p class="ii-kicker">01 / 08 · Calificar</p>
+      <h2>«Rate the response»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Rate the response on accuracy, instruction following and tone.”</p>
+      <details open>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> puntúa la respuesta del modelo en cada criterio por separado (precisión, seguimiento de instrucciones, tono), no una nota general de «me gustó».</p>
+        <p><b>Qué se entrega:</b> un puntaje por criterio en la escala indicada y, casi siempre, un comentario breve que respalde el puntaje más bajo.</p>
+        <p><b>Error típico:</b> dar el mismo número en todo. Si la respuesta es precisa pero ignora el formato pedido, precisión alta e instrucciones baja: eso es justo lo que quieren ver.</p>
+      </details>
+    </article>
+
+    <article class="ii-card" id="follow-the-rubric">
+      <p class="ii-kicker">02 / 08 · Rúbrica</p>
+      <h2>«Follow the rubric»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Follow the rubric exactly; do not use your personal judgment.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> aplica la tabla de criterios tal como está escrita, aunque tu criterio personal diga otra cosa. La rúbrica manda sobre tu gusto.</p>
+        <p><b>Qué se entrega:</b> calificaciones trazables a renglones concretos de la rúbrica («formato: 2, porque excede el límite de líneas indicado»).</p>
+        <p><b>Error típico:</b> «corregir» la rúbrica cuando parece injusta. Si algo es ambiguo, se anota la duda; no se improvisa una regla nueva.</p>
+      </details>
+    </article>
+
+    <article class="ii-card" id="flag-hallucinations">
+      <p class="ii-kicker">03 / 08 · Datos inventados</p>
+      <h2>«Flag hallucinations»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Flag any hallucinations, including invented sources or dates.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> marca («flag» = señalar con una bandera, no «bandera» literal) cualquier dato inventado: cifras, fechas, citas o fuentes que no existen o no respaldan lo afirmado.</p>
+        <p><b>Qué se entrega:</b> la afirmación exacta señalada y por qué es falsa o no verificable; si puedes, el dato correcto con fuente confiable.</p>
+        <p><b>Error típico:</b> marcar como alucinación algo solo porque suena raro. Sin verificar, es «no verificable», no «falso».</p>
+      </details>
+    </article>
+
+    <article class="ii-card" id="golden-response">
+      <p class="ii-kicker">04 / 08 · Respuesta modelo</p>
+      <h2>«Write a golden response»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Rewrite the answer as a golden response.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> escribe la respuesta ideal de referencia: la que el modelo debería haber dado, cumpliendo todas las instrucciones del usuario y de la guía.</p>
+        <p><b>Qué se entrega:</b> solo la respuesta modelo, en el idioma y formato pedidos, sin explicar qué cambiaste salvo que lo pidan aparte.</p>
+        <p><b>Error típico:</b> pulir la respuesta original en vez de reescribirla; si el original trae un dato falso, la «golden» no debe heredarlo.</p>
+      </details>
+    </article>
+
+    <p><a class="ii-mid" href="/practica-entrenamiento-ia/">Practica estas consignas con ejercicios →</a></p>
+
+    <article class="ii-card" id="justify-your-rating">
+      <p class="ii-kicker">05 / 08 · Justificación</p>
+      <h2>«Justify your rating»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Justify your rating in 1–2 sentences, citing the response.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> explica tu puntaje en una o dos oraciones, citando la parte concreta de la respuesta que lo motivó.</p>
+        <p><b>Qué se entrega:</b> justificación corta y específica: qué hizo bien o mal, dónde, y qué criterio afecta. Nada de «está mal en general».</p>
+        <p><b>Error típico:</b> justificar con el puntaje mismo («le di 2 porque es mala») o escribir un ensayo cuando pidieron dos oraciones.</p>
+      </details>
+    </article>
+
+    <article class="ii-card" id="do-not-add">
+      <p class="ii-kicker">06 / 08 · Límites</p>
+      <h2>«Do not add information not present in the source»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Do not add information that is not present in the source text.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> no agregues datos que no estén en el texto fuente, aunque los sepas y sean correctos. Tu trabajo es sobre ese texto, no sobre el tema.</p>
+        <p><b>Qué se entrega:</b> una salida que solo usa lo que la fuente dice; si falta un dato, se marca como faltante en vez de completarlo de memoria.</p>
+        <p><b>Error típico:</b> «ayudar» completando fechas o nombres. En anotación, completar de memoria cuenta como inventar.</p>
+      </details>
+    </article>
+
+    <article class="ii-card" id="edge-cases">
+      <p class="ii-kicker">07 / 08 · Casos límite</p>
+      <h2>«Escalate edge cases»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “When in doubt, escalate edge cases instead of guessing.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> si el caso no encaja claramente en ninguna categoría («edge case» = caso límite o fronterizo), mándalo a revisión de un nivel superior en vez de adivinar.</p>
+        <p><b>Qué se entrega:</b> la marca de escalamiento con la duda concreta: entre qué dos categorías dudas y por qué.</p>
+        <p><b>Error típico:</b> escalar todo por inseguridad o no escalar nunca por miedo a parecer lento. Se escala lo ambiguo, se resuelve lo claro.</p>
+      </details>
+    </article>
+
+    <article class="ii-card" id="submit-for-review">
+      <p class="ii-kicker">08 / 08 · Entrega</p>
+      <h2>«Submit for review»</h2>
+      <p class="ii-en" lang="en"><b>En la guía:</b> “Review your work before you submit it for review.”</p>
+      <details>
+        <summary>Qué significa y qué entregas</summary>
+        <p><b>Significa:</b> enviar tu tarea a revisión de calidad. Antes de enviar, revisa tú mismo («review your work») que puntajes, comentarios y formato coincidan.</p>
+        <p><b>Qué se entrega:</b> la tarea completa y consistente; en muchas plataformas, una vez enviada ya no se puede editar.</p>
+        <p><b>Error típico:</b> enviar con prisa y dejar un comentario que contradice el puntaje. Esa incoherencia es lo primero que mira calidad.</p>
+      </details>
+    </article>
+
+    <article class="ii-card">
+      <h2>Preguntas frecuentes</h2>
+      <p><b>¿Necesito inglés perfecto para estos roles?</b> No perfecto, pero sí leer guías en inglés con soltura: la tarea puede ser en español y las instrucciones, casi siempre, en inglés. Cada vacante declara su requisito.</p>
+      <p><b>¿Estas son las consignas exactas de una plataforma?</b> No. Son frases comunes del oficio explicadas con ejemplos originales; cada proyecto tiene sus guías y términos de confidencialidad.</p>
+      <p><b>¿Qué sigue?</b> Practica con ejercicios de corrección inmediata, mira ejemplos completos de tareas y revisa vacantes reales elegibles desde México/LATAM.</p>
+    </article>
+
+    <p class="ii-note">¿Te encaja este trabajo? Explora vacantes remotas y consulta requisitos, tarifas publicadas y países admitidos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="ii-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/ejemplos-tareas-entrenamiento-ia/">Ejemplos de tareas</a>
+      <a href="/errores-anotacion-ia/">Errores frecuentes al anotar</a>
+    </div>
+    <p class="section-meta ii-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
