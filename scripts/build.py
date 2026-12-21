@@ -2457,6 +2457,56 @@ def cambios_rows_html(days: list) -> str:
         for d, n in days)
     return f'<ul class="cambios-rows">{items}</ul>'
 
+def movimientos_json(cambios: dict, domain: str, updated: str | None) -> str:
+    """JSON público /data/movimientos.json (loop 20 dic 2026, idea Gemini
+    Helio Alto): aperturas por día y roles vistos por primera vez más
+    recientes, solo abiertos CON referido verificado y fechas reales
+    first_seen/last_verified. Nunca cierres inventados ni cambios de
+    tarifa sin snapshot previo almacenado. Enlaza a la ficha interna
+    con UTM, nunca directo al referido. CC BY 4.0 con atribución."""
+    recientes = sorted(
+        (r for r in cambios["roles"] if is_valid_date(r.get("first_seen"))),
+        key=lambda r: (r["first_seen"], r["id"]), reverse=True)[:50]
+    payload = {
+        "version_esquema": "1.0",
+        "fuente": "TrabajaIA",
+        "descripcion": (
+            "Movimientos del tablero de vacantes de entrenamiento de IA "
+            "elegibles desde México/LATAM, solo con enlace de referido "
+            "verificado. Es el tablero revisado de TrabajaIA, no todo "
+            "el mercado."),
+        "actualizado": updated or "",
+        "ttl_segundos": 3600,
+        "total_activas_con_referido": cambios["total"],
+        "vistas_por_primera_vez_7_dias": cambios["new_7d"],
+        "reverificadas_7_dias": cambios["verified_7d"],
+        "aperturas_por_dia": [
+            {"fecha": d, "vistas_por_primera_vez": n}
+            for d, n in cambios["days"]],
+        "roles_recientes": [{
+            "id": r["id"],
+            "titulo": r["title"],
+            "plataforma": r.get("platform") or "",
+            "paga_publicada": r.get("pay") or "",
+            "primera_vez_vista": r.get("first_seen") or "",
+            "ultima_verificacion": r.get("last_verified") or "",
+            "referido_verificado": True,
+            "url": (f"https://{domain}/empleos/{r['id']}/"
+                    "?utm_source=movimientos&utm_medium=json"),
+        } for r in recientes],
+        "licencia": "CC BY 4.0",
+        "atribucion_obligatoria": (
+            "Datos: TrabajaIA (https://trabajaia.com/cambios/). "
+            "Enlaza cada vacante a su url de este archivo."),
+        "aviso": (
+            "Primera vez vista es cuando el rol entró a este tablero, "
+            "no necesariamente cuando la plataforma lo publicó. No "
+            "contamos cierres: salir del tablero no prueba cierre en "
+            "la empresa. Paga publicada no garantiza horas ni ingresos."),
+        "documentacion": f"https://{domain}/cambios/",
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+
 def datos_abiertos_rows(open_roles: list, platform_by_id: dict) -> list:
     """Tarifas por tipo para /datos-abiertos/ (loop 20 dic 2026): solo
     roles abiertos CON referido verificado y tipos con >=3 vacantes.
@@ -10161,7 +10211,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "new_7d": str(cambios["new_7d"]),
             "verified_7d": str(cambios["verified_7d"]),
             "latest_label": (
-                format_date_es(cambios["latest"])
+                format_date_short_es(cambios["latest"])
                 if cambios["latest"] else "sin datos"),
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "day_rows_html": cambios_rows_html(cambios["days"]),
@@ -10184,6 +10234,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/cambios/")
+    pages["data/movimientos.json"] = movimientos_json(
+        cambios, site["domain"], last_updated)
 
 
     # 5c-bis3. Buscador por CV 100% local (/busca-con-tu-cv/): hueco de

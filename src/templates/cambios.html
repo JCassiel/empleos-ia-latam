@@ -11,9 +11,11 @@
 .cambios-rows .cambios-bar{flex:1;height:6px;border-radius:99px;background:var(--subtle);overflow:hidden}
 .cambios-rows .cambios-bar i{display:block;height:100%;background:var(--copper)}
 .cambios-rows .cambios-n{font-weight:700;min-width:3ch;text-align:right}
+.cambios-share a,.cambios-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.cambios-page summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 .cambios-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
 </style>
-<section class="page-header">
+<section class="page-header cambios-page">
   <div class="container">
     <nav class="breadcrumb" aria-label="Ruta de navegación">
       <a href="/">Inicio</a><span aria-hidden="true">/</span>
@@ -29,14 +31,23 @@
       <div class="cambios-stat"><b>{{ latest_label }}</b><span>día con más aperturas recientes</span></div>
     </div>
     <p><a class="btn btn--primary cambios-cta" href="/descubre/?utm_source=cambios&utm_medium=cta">Haz match con las vacantes activas</a></p>
-    <p class="section-meta">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+    <p><button type="button" class="btn" id="copiar-resumen-cambios" style="min-height:44px">Copiar resumen de hoy</button> <span id="copiar-resumen-estado" role="status" aria-live="polite"></span></p>
+    <script>
+    document.getElementById('copiar-resumen-cambios').addEventListener('click',function(){
+      var texto='TrabajaIA hoy: {{ total_count }} vacantes activas con referido verificado, +{{ new_7d }} vistas por primera vez en 7 días y {{ verified_7d }} reverificadas. Cambios día a día: https://trabajaia.com/cambios/?utm_source=copiar&utm_medium=resumen';
+      var estado=document.getElementById('copiar-resumen-estado');
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(function(){estado.textContent='Copiado.';},function(){estado.textContent=texto;});}
+      else{estado.textContent=texto;}
+    });
+    </script>
+    <p class="section-meta cambios-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
   </div>
 </section>
-<section class="section" aria-labelledby="titulo-cambios-dia">
+<section class="section cambios-page" aria-labelledby="titulo-cambios-dia">
   <div class="container">
     <h2 class="section-title" id="titulo-cambios-dia">Aperturas por día (primera vez vistas)</h2>
     {{{ day_rows_html }}}
-    <p><a class="btn" href="/novedades/?utm_source=cambios&utm_medium=novedades">Novedades de la semana</a> · <a href="/pulso/?utm_source=cambios&utm_medium=pulso">Pulso semanal</a> · <a href="/feed.xml">Seguir por RSS</a> · <a href="/datos-abiertos/?utm_source=cambios&utm_medium=datos">Datos abiertos</a></p>
+    <p class="cambios-links"><a class="btn" href="/novedades/?utm_source=cambios&utm_medium=novedades">Novedades de la semana</a> · <a href="/pulso/?utm_source=cambios&utm_medium=pulso">Pulso semanal</a> · <a href="/feed.xml">Seguir por RSS</a> · <a href="/datos-abiertos/?utm_source=cambios&utm_medium=datos">Datos abiertos</a> · <a href="/data/movimientos.json">Movimientos en JSON</a></p>
     <details>
       <summary>Cómo leemos estas fechas</summary>
       <p>«Primera vez vista» es el día en que el rol entró a nuestro tablero, no necesariamente el día en que la plataforma lo publicó. «Reverificada» es la última fecha en que comprobamos que el rol seguía abierto con su enlace de referido. No contamos cierres porque no tenemos evidencia de cierre en la empresa para cada salida del tablero.</p>

@@ -36,3 +36,19 @@ def test_filas_enlazan_interno_sin_cierres():
     assert 'href="/novedades/?utm_source=cambios' in html
     assert "+2" in html
     assert "cerr" not in html.lower()
+
+
+def test_movimientos_json_solo_referido_sin_cierres():
+    import json
+    roles = [dict(r, title=f"Rol {r['id']}", platform="Mercor",
+                  pay="$20/hora") for r in ROLES]
+    payload = json.loads(B.movimientos_json(
+        B.cambios_data(roles, BY_ID), "trabajaia.com", "2026-12-20"))
+    assert payload["total_activas_con_referido"] == 3
+    assert payload["aperturas_por_dia"][0] == {
+        "fecha": "2026-12-19", "vistas_por_primera_vez": 2}
+    ids = [r["id"] for r in payload["roles_recientes"]]
+    assert ids == ["m2", "m1", "m3"]  # t1 sin referido queda fuera
+    assert all("utm_source=movimientos" in r["url"]
+               for r in payload["roles_recientes"])
+    assert "No contamos cierres" in payload["aviso"]
