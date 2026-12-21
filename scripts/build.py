@@ -4579,6 +4579,7 @@ def build_pay_index_data(
             if p.get("id") and pname:
                 platform_name_by_id[str(p["id"])] = str(pname)
 
+    roles = [role for role in roles if role.get("status") != "closed"]
     parsed_roles: list[dict[str, Any]] = []
     for idx, role in enumerate(roles, start=1):
         platform_slug = str(_get_field(role, "platform_id", "platform", "plataforma", default="Desconocida"))
@@ -4597,7 +4598,8 @@ def build_pay_index_data(
                 "indice": idx,
                 "plataforma": platform,
                 "titulo": title,
-                "paga_texto": pay_raw if pay_raw is not None else "No publicada",
+                "paga_texto": (role_pay_label(role) if role.get("first_week_sprint_pay_usd") is not None
+                               else pay_raw if pay_raw is not None else "No publicada"),
                 "min_usd": parsed["min_usd"] if parsed else None,
                 "max_usd": parsed["max_usd"] if parsed else None,
                 "punto_medio_usd": midpoint_usd,
