@@ -10201,7 +10201,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         ),
         canonical_path="/detector-estafas/",
         content_html=de_content,
-        active_nav="empleos",
+        active_nav="",
     )
     sitemap_paths.append("/detector-estafas/")
 

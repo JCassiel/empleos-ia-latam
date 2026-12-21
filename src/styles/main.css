@@ -425,7 +425,7 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
 
 .menu-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 12px;font-size:14px;font-weight:500}
 .seg{display:flex;background:var(--subtle,var(--surface));border:1px solid var(--border);border-radius:999px;padding:2px}
-.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;box-sizing:border-box;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .seg .seg-on{background:var(--surface);box-shadow:var(--shadow-sm)}
 .site-nav--menu .lang-capsule {
   align-self: flex-start;
@@ -533,7 +533,12 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
 }
 
 .site-nav--menu a.nav-link {
-  padding: 0.7rem 12px;
+  /* Sin el margin-block:-8px de la fila del header: en el panel
+     vertical solapaba el área táctil 16px con el enlace siguiente
+     (AntiGravity 390 en vivo 20 dic ronda 18:57). 44px reales. */
+  margin-block: 0;
+  min-height: 44px;
+  padding: 0.55rem 12px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -594,7 +599,7 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
 
   html:not(.js) .menu-pref{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 12px;font-size:14px;font-weight:500}
 .seg{display:flex;background:var(--subtle,var(--surface));border:1px solid var(--border);border-radius:999px;padding:2px}
-.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.seg a,.seg .seg-on{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;box-sizing:border-box;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
 .seg .seg-on{background:var(--surface);box-shadow:var(--shadow-sm)}
 .site-nav--menu .lang-capsule {
     margin: 0;
@@ -818,8 +823,22 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
 }
 
 .breadcrumb a {
+  /* Táctil 44px sin mover layout (mismo patrón que footer/como-
+     verificamos; AntiGravity 390: breadcrumb 21.81px). */
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -11px;
+  padding-inline: 0.25rem;
+  margin-inline: -0.25rem;
   color: var(--ink-blue);
   text-decoration: none;
+}
+
+.breadcrumb a:focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 .breadcrumb a:hover {
@@ -2932,7 +2951,7 @@ html.reduced-motion *::after {
    en línea de contacto/disclaimer. Área expandida ::after sin
    mover el párrafo; foco visible igual que el resto. */
 .site-footer p a { position: relative; }
-.site-footer p a::after { content: ""; position: absolute; inset: -11px 0; }
+.site-footer p a::after { content: ""; position: absolute; inset: -13px 0; }
 .site-footer p a:focus-visible {
   outline: 2px solid var(--copper);
   outline-offset: 3px;

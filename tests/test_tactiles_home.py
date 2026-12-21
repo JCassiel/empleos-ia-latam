@@ -36,5 +36,5 @@ def test_descubre_sin_solape_ver_ficha_aplicar():
 
 def test_footer_enlaces_en_linea_44px():
     assert ".site-footer p a::after" in CSS
-    assert "inset: -11px 0" in CSS
+    assert "inset: -13px 0" in CSS
     assert ".site-footer p a:focus-visible" in CSS
