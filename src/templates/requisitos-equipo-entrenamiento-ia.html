@@ -1,0 +1,140 @@
+<!-- src/templates/requisitos-equipo-entrenamiento-ia.html — Selector
+     local de equipo (loop 20 dic 2026 ronda 21:27, idea Astra 6.3 Light
+     21:12). El catálogo no tiene requisitos de equipo estructurados por
+     vacante: solo se clasifica por tipo de rol publicado (voz/video) y
+     lo demás se declara desconocido. Sin cuenta, sin servidor, no
+     promete compatibilidad, selección, horas ni pagos. -->
+<style>
+.re-wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.re-note{font-size:15px;line-height:1.55;margin:4px 0 12px}
+.re-card{border:1.5px solid var(--ink-mute,#666);border-radius:16px;padding:16px;margin:0 0 14px;background:var(--surface,#fff)}
+.re-q{font-weight:700;font-size:15px;margin:0 0 8px}
+.re-opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.re-opts:last-child{margin-bottom:0}
+.re-opt{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;background:transparent;color:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.re-opt[aria-pressed="true"]{background:var(--copper,#b84a26);border-color:var(--copper,#b84a26);color:var(--copper-fg,#fff)}
+.re-btn{display:inline-flex;align-items:center;min-height:52px;padding:0 18px;border:1.5px solid var(--copper,#b84a26);border-radius:14px;background:var(--copper,#b84a26);color:var(--copper-fg,#fff);font-weight:700;font-size:15px;cursor:pointer}
+.re-mid{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:inherit}
+.re-result[hidden]{display:none}
+.re-summary{font-size:16px;font-weight:700;line-height:1.5;margin:0 0 12px}
+.re-list{list-style:none;margin:0;padding:0}
+.re-list li{border-top:1px solid var(--border,#ccc);padding:10px 0;font-size:15px;line-height:1.55}
+.re-list li:first-child{border-top:0;padding-top:0}
+.re-tag{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-right:8px}
+.re-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.re-links a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid var(--ink-mute,#666);border-radius:14px;text-decoration:none;color:inherit;font-weight:700}
+.re-share a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+.re-opt:focus-visible,.re-btn:focus-visible,.re-links a:focus-visible,.re-share a:focus-visible,.re-mid:focus-visible{outline:3px solid var(--copper,#b84a26);outline-offset:2px}
+.re-faq p{font-size:15px;line-height:1.55;margin:0 0 10px}
+@media (prefers-reduced-motion:no-preference){.re-opt,.re-btn{transition:background-color .16s ease,color .16s ease}}
+</style>
+<section class="page-header">
+  <div class="container re-wrap">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Requisitos de equipo para entrenar IA</span>
+    </nav>
+    <h1 class="page-title">¿Tu equipo alcanza para trabajar entrenando IA?</h1>
+    <p class="re-note">Marca lo que tienes hoy y te decimos qué tipos de vacante puedes intentar y cuáles conviene evitar por ahora. Hoy hay {{ total_count }} vacantes abiertas en el catálogo; de ellas, {{ voice_count }} son de voz/audio y {{ video_count }} de anotación de video según su título y tipo publicados. Ojo honesto: las plataformas casi nunca publican requisitos de equipo por vacante, así que donde no hay dato lo decimos como desconocido y manda la ficha oficial, no esta página. Sin cuenta y sin guardar tus respuestas.</p>
+    <p><a class="re-mid" href="/descubre/">Ver vacantes abiertas con referido →</a></p>
+
+    <div class="re-card" id="re-form">
+      <p class="re-q" id="re-q-equipo">1. ¿Con qué trabajas?</p>
+      <div class="re-opts" role="group" aria-labelledby="re-q-equipo">
+        <button type="button" class="re-opt" data-q="equipo" data-v="compu" aria-pressed="false">Computadora</button>
+        <button type="button" class="re-opt" data-q="equipo" data-v="celular" aria-pressed="false">Solo celular</button>
+      </div>
+      <p class="re-q" id="re-q-mic">2. ¿Tienes micrófono que se escuche claro? <span style="font-weight:400">(el integrado cuenta)</span></p>
+      <div class="re-opts" role="group" aria-labelledby="re-q-mic">
+        <button type="button" class="re-opt" data-q="mic" data-v="si" aria-pressed="false">Sí</button>
+        <button type="button" class="re-opt" data-q="mic" data-v="no" aria-pressed="false">No</button>
+      </div>
+      <p class="re-q" id="re-q-cam">3. ¿Tienes cámara web? <span style="font-weight:400">(la integrada cuenta)</span></p>
+      <div class="re-opts" role="group" aria-labelledby="re-q-cam">
+        <button type="button" class="re-opt" data-q="cam" data-v="si" aria-pressed="false">Sí</button>
+        <button type="button" class="re-opt" data-q="cam" data-v="no" aria-pressed="false">No</button>
+      </div>
+      <p class="re-q" id="re-q-net">4. ¿Tu conexión aguanta sin cortes 15–30 minutos?</p>
+      <div class="re-opts" role="group" aria-labelledby="re-q-net">
+        <button type="button" class="re-opt" data-q="net" data-v="si" aria-pressed="false">Sí</button>
+        <button type="button" class="re-opt" data-q="net" data-v="no" aria-pressed="false">No siempre</button>
+      </div>
+      <button type="button" class="re-btn" id="re-check">Ver qué puedo intentar</button>
+    </div>
+
+    <div class="re-card re-result" id="re-result" hidden>
+      <p class="re-summary" id="re-summary" aria-live="polite" tabindex="-1"></p>
+      <ul class="re-list" id="re-list"></ul>
+      <p class="re-note">Esto clasifica por tipo de rol publicado, no por requisitos oficiales: antes de postularte, confirma equipo, país e idioma en la ficha de cada vacante. Ningún resultado aquí garantiza selección, horas ni pagos.</p>
+    </div>
+
+    <article class="re-card re-faq">
+      <p><b>¿Debo comprar equipo antes de postularme?</b> No. Una vacante legítima no te cobra por capacitación, certificación, software ni equipo para empezar: si te piden pagar o comprar algo «para activar tu cuenta», trátalo como señal de estafa y revisa el mensaje en nuestro <a href="/detector-estafas/">detector de estafas</a>.</p>
+      <p><b>¿Necesito una computadora potente?</b> Para evaluar texto y rúbricas, el cuello de botella suele ser leer con calma y escribir justificaciones claras, no la potencia. Donde sí importa el equipo es en voz (micrófono limpio y cuarto silencioso) y en video (pantalla y conexión para cargar archivos).</p>
+      <p><b>¿Puedo trabajar solo con el celular?</b> Algunas plataformas permiten postularte desde el celular, pero las tareas de evaluación suelen estar diseñadas para computadora: textos largos, rúbricas y temporizadores. Si hoy solo tienes celular, úsalo para crear tu perfil y practicar, y confirma en la ficha si la tarea admite móvil antes de aceptar un proyecto.</p>
+      <p><b>¿La cámara es obligatoria?</b> No para todas las vacantes, pero algunos procesos piden entrevista en video o verificación de identidad. Si una ficha lo exige y no tienes cámara, esa vacante concreta no es para ti hoy; las demás no quedan descartadas por eso.</p>
+    </article>
+
+    <p class="re-note">¿Te encaja este trabajo? Explora vacantes remotas y consulta requisitos, tarifas publicadas y países admitidos. Las vacantes enlazadas llevan referido verificado según nuestros criterios publicados; TrabajaIA puede recibir una comisión sin costo adicional para ti.</p>
+    <div class="re-links">
+      <a href="/descubre/">Haz match con vacantes</a>
+      <a href="/en-espanol/">Vacantes en español</a>
+      <a href="/entrada-sencilla/">Entrada sencilla</a>
+    </div>
+    <p class="section-meta re-share">Compartir: <a href="{{ share_url }}" target="_blank" rel="noopener">WhatsApp</a> · <a href="{{ share_telegram_url }}" target="_blank" rel="noopener">Telegram</a> · <a href="{{ share_linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</section>
+<script>
+(function(){
+  var sel={};
+  var opts=document.querySelectorAll('.re-opt');
+  opts.forEach(function(b){
+    b.addEventListener('click',function(){
+      sel[b.getAttribute('data-q')]=b.getAttribute('data-v');
+      opts.forEach(function(o){
+        if(o.getAttribute('data-q')===b.getAttribute('data-q')){
+          o.setAttribute('aria-pressed',o===b?'true':'false');
+        }
+      });
+    });
+  });
+  var result=document.getElementById('re-result');
+  var summary=document.getElementById('re-summary');
+  var list=document.getElementById('re-list');
+  function row(tag,text){
+    var li=document.createElement('li');
+    var t=document.createElement('span');t.className='re-tag';t.textContent=tag;
+    li.appendChild(t);li.appendChild(document.createTextNode(text));
+    list.appendChild(li);
+  }
+  document.getElementById('re-check').addEventListener('click',function(){
+    list.innerHTML='';
+    if(!sel.equipo||!sel.mic||!sel.cam||!sel.net){
+      summary.textContent='Marca las 4 respuestas y te decimos qué tipos de vacante encajan con tu equipo de hoy.';
+      result.hidden=false;summary.focus();return;
+    }
+    if(sel.equipo==='celular'){
+      row('△ Revisar','Solo celular: la mayoría de tareas de evaluación y rúbricas están pensadas para computadora. Usa el celular para crear tu perfil y practicar, y confirma en cada ficha si admite móvil antes de aceptar un proyecto.');
+    }else{
+      row('✓ Puedes intentar','Con computadora puedes intentar las vacantes de evaluación de texto, rúbricas y especialidades: ahí manda tu criterio, no la potencia del equipo.');
+    }
+    if(sel.mic==='si'){
+      row('✓ Puedes intentar','Con micrófono claro también entran las vacantes de voz/audio del catálogo ({{ voice_count }} hoy): graba en un cuarto silencioso y escúchate antes de entregar.');
+    }else{
+      row('✕ Evita por ahora','Sin micrófono, evita las vacantes de voz/audio ({{ voice_count }} hoy): la calidad de grabación suele ser el filtro. Las de texto no dependen de eso.');
+    }
+    if(sel.cam==='si'){
+      row('✓ Puedes intentar','Con cámara no te frena un proceso que pida entrevista en video o verificación de identidad.');
+    }else{
+      row('△ Revisar','Sin cámara: algunas fichas piden entrevista en video o verificación de identidad. Descarta solo esas vacantes concretas, no todo el catálogo: anotar video ya grabado no necesita tu cámara.');
+    }
+    if(sel.net==='si'){
+      row('✓ Puedes intentar','Conexión estable: también puedes considerar anotación de video ({{ video_count }} hoy), que carga archivos pesados.');
+    }else{
+      row('△ Revisar','Conexión inestable: cuidado con tareas con temporizador y con anotación de video ({{ video_count }} hoy). Prefiere evaluación de texto y guarda tu avance seguido.');
+    }
+    summary.textContent='Con tu equipo de hoy, esto es lo que encaja y lo que conviene evitar:';
+    result.hidden=false;summary.focus();result.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>

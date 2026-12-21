@@ -8654,6 +8654,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         TEMPLATES_DIR / "justificar-respuestas-ia-ingles.html")
     revisar_justificacion_tpl = load_template(
         TEMPLATES_DIR / "revisar-justificacion-ia.html")
+    requisitos_equipo_tpl = load_template(
+        TEMPLATES_DIR / "requisitos-equipo-entrenamiento-ia.html")
     cv_ia_tpl = load_template(TEMPLATES_DIR / "cv-ia.html")
     por_pago_tpl = load_template(TEMPLATES_DIR / "por-pago.html")
     por_pago_metodo_tpl = load_template(TEMPLATES_DIR / "por-pago-metodo.html")
@@ -10439,6 +10441,48 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/revisar-justificacion-ia/")
+
+    # 5c-bis6j. Requisitos de equipo (/requisitos-equipo-entrenamiento-ia/):
+    # selector local computadora/celular/micrófono/cámara/conexión; el
+    # catálogo no publica requisitos por vacante, solo se clasifica por
+    # tipo de rol (voz/video) y lo demás se declara desconocido (loop
+    # 21:27, idea Astra 6.3 Light 21:12).
+    def _es_voz(r):
+        t = (r.get("title", "") + " " + r.get("type", "")).lower()
+        return any(k in t for k in ("voice", "audio", "voz", "speech"))
+    def _es_video(r):
+        t = (r.get("title", "") + " " + r.get("type", "")).lower()
+        return "video" in t
+    re_content = render_template(
+        requisitos_equipo_tpl,
+        {
+            "total_count": str(len(open_roles)),
+            "voice_count": str(sum(1 for r in open_roles if _es_voz(r))),
+            "video_count": str(sum(1 for r in open_roles if _es_video(r))),
+            "share_url": whatsapp_share_url(
+                "¿Tu equipo alcanza para trabajar entrenando IA?",
+                "/requisitos-equipo-entrenamiento-ia/", site["domain"]),
+            "share_telegram_url": telegram_share_url(
+                "¿Tu equipo alcanza para trabajar entrenando IA?",
+                "/requisitos-equipo-entrenamiento-ia/", site["domain"]),
+            "share_linkedin_url": linkedin_share_url(
+                "¿Tu equipo alcanza para trabajar entrenando IA?",
+                "/requisitos-equipo-entrenamiento-ia/", site["domain"]),
+        },
+    )
+    pages["requisitos-equipo-entrenamiento-ia/index.html"] = render_page(
+        page_title=(
+            "Requisitos de equipo para entrenar IA — "
+            f"{site['site_name']}"),
+        meta_description=(
+            "Marca tu equipo (computadora o celular, micrófono, cámara "
+            "y conexión) y mira qué vacantes de entrenamiento de IA "
+            "puedes intentar hoy."),
+        canonical_path="/requisitos-equipo-entrenamiento-ia/",
+        content_html=re_content,
+        active_nav="",
+    )
+    sitemap_paths.append("/requisitos-equipo-entrenamiento-ia/")
 
     # 5c-bis7. Viñetas de CV honestas (/cv-ia/): intención de búsqueda
     # «qué poner en mi CV para entrenar IA» en español; ejemplos ES/EN
