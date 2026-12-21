@@ -439,13 +439,13 @@
     "test_prep": [
       "Se postula con un formulario (Ashby) con tu CV, sin crear cuenta ni verificar identidad para postular.",
       "El formulario trae tres preguntas opcionales: idioma de la entrevista, experiencia en el dominio y tarifa por hora esperada.",
-      "Pide una tarifa dentro del rango publicado ($30–60 USD/hora): por debajo no te hace más atractivo y por encima te deja fuera.",
+      "Pide una tarifa dentro del rango publicado de esta vacante: por debajo no te hace más atractivo y por encima te deja fuera.",
       "Los finalistas pasan una entrevista técnica en inglés: te preguntan de finanzas y contabilidad y esperan que respondas en inglés con soltura."
     ],
     "test_prep_en": [
       "Apply with a form (Ashby) with your CV, without creating an account or verifying your identity to apply.",
       "The form has three optional questions: interview language, domain experience, and expected hourly rate.",
-      "Ask for a rate within the published range ($30–60 USD/hr): below it does not make you more attractive, and above it rules you out.",
+      "Ask for a rate within the published range for this role: below it does not make you more attractive, and above it rules you out.",
       "Finalists go through a technical interview in English: they ask about finance and accounting and expect you to answer in English fluently."
     ],
     "eligible_countries": [
@@ -453,12 +453,12 @@
     ],
     "apply_steps": [
       "Postúlate con el formulario (Ashby) y tu CV: no necesitas crear cuenta.",
-      "En el formulario, indica tu tarifa por hora esperada dentro del rango publicado ($30–60 USD/hora).",
+      "En el formulario, indica tu tarifa por hora esperada dentro del rango publicado de esta vacante.",
       "Si eres finalista, pasa la entrevista técnica en inglés."
     ],
     "apply_steps_en": [
       "Apply with the form (Ashby) and your CV: you do not need to create an account.",
-      "In the form, state your expected hourly rate within the published range ($30–60 USD/hr).",
+      "In the form, state your expected hourly rate within the published range for this role.",
       "If you are a finalist, pass the technical interview in English."
     ],
     "apply_warnings": [

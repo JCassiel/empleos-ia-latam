@@ -756,6 +756,40 @@ def pay_to_en(pay: str | None) -> str | None:
     return pay.replace("/hora", "/hr")
 
 
+def build_role_page_title(role: dict[str, Any], site_name: str,
+                          lang: str = "es") -> str:
+    """Título CTR de la ficha (rutina tráfico Cassiel 20 dic 2026).
+
+    Antes: «{rol} — {plataforma} — TrabajaIA», sin la paga que decide el
+    clic (CTR ~1% pos 19.6 en Search Console). Ahora la tarifa publicada
+    va junto al rol y «desde México» solo si mexico_eligible consta;
+    se elige el candidato más completo que quepa en ~70 caracteres y,
+    si el rol es larguísimo, se conserva la paga aunque Google recorte
+    la cola. Sin paga publicada no se inventa ninguna.
+    """
+    pay = pay_to_en(role.get("pay")) if lang == "en" else role.get("pay")
+    mx = ("remote from Mexico" if lang == "en" else "remoto desde México") \
+        if role.get("mexico_eligible") else ""
+    base = f"{role['title']} — {role['platform']}"
+    candidates = []
+    if pay and mx:
+        candidates.append(f"{role['title']} ({pay}) {mx} — "
+                          f"{role['platform']} | {site_name}")
+    if pay:
+        candidates.append(f"{role['title']} ({pay}) — "
+                          f"{role['platform']} | {site_name}")
+    if not pay and mx:
+        candidates.append(f"{base} {mx} | {site_name}")
+    if not pay:
+        candidates.append(f"{base} | {site_name}")
+    # Con paga publicada nunca se sacrifica por caber: es lo que decide
+    # el clic aunque Google recorte la cola del título.
+    for candidate in candidates:
+        if len(candidate) <= 70:
+            return candidate
+    return candidates[0]
+
+
 def build_role_meta_description(role: dict[str, Any], lang: str = "es") -> str:
     """Meta description del detalle de un rol (SEO 2 dic 2026).
 
@@ -9038,7 +9072,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
-            page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
+            page_title=build_role_page_title(role, site['site_name']),
             meta_description=build_role_meta_description(role),
             canonical_path=f"/empleos/{role['id']}/",
             content_html=role_content,
@@ -12085,7 +12119,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             platform_by_id=platform_by_id,
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(
-            page_title=f"{role['title']} — {role['platform']} — {site['site_name']}",
+            page_title=build_role_page_title(role, site['site_name'], "en"),
             meta_description=build_role_meta_description(role, "en"),
             canonical_path=f"/en/jobs/{role['id']}/",
             content_html=role_content,

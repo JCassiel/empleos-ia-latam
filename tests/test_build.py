@@ -396,6 +396,22 @@ def test_build_role_meta_description_larga_con_paga_y_dificultad():
                 assert pay in desc, role["id"]
 
 
+def test_build_role_page_title_ctr_con_paga_y_elegibilidad():
+    # Rutina CTR 20 dic 2026: la paga publicada decide el clic y va en
+    # el título; «desde México» solo si consta mexico_eligible; sin
+    # paga no se inventa ninguna.
+    for role in load("roles.json"):
+        for lang in ("es", "en"):
+            title = B.build_role_page_title(role, "TrabajaIA", lang)
+            assert title.endswith("| TrabajaIA"), role["id"]
+            pay = B.pay_to_en(role["pay"]) if lang == "en" else role["pay"]
+            if pay:
+                assert f"({pay})" in title, (role["id"], title)
+            mx = "remote from Mexico" if lang == "en" else "remoto desde México"
+            if not role.get("mexico_eligible"):
+                assert mx not in title, (role["id"], title)
+
+
 def test_build_platform_meta_description_larga_con_roles_y_elegibilidad():
     # SEO 2 dic 2026: antes era solo "{nombre}: {pay_range}. {focus}."
     # (79 caracteres en Mercor). Ahora suma roles abiertos y elegibilidad.
@@ -1212,7 +1228,7 @@ def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
-    assert "<title>Rubrics Expert – Generalist — Mercor — TrabajaIA</title>" in page
+    assert "<title>Rubrics Expert – Generalist ($85–110/hora) — Mercor | TrabajaIA</title>" in page
     assert 'rel="canonical" href="https://trabajaia.com/empleos/rubrics-expert-generalist-mercor/"' in page
     # JobPosting solo en la ficha, con url canónica interna; el
     # referido va en el botón Aplicar (abajo), no en el JSON-LD.
