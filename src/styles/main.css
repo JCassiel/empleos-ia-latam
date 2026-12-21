@@ -3017,3 +3017,30 @@ input[type="number"], textarea, select,
 .btn--ghost, .landing-actions a {
   border-color: var(--border-strong);
 }
+
+/* --- Lectura editorial guías (21 dic 2026): cuerpo legible estilo revista --- */
+.post { max-width: 680px; }
+.post-title { font-size: clamp(1.85rem, 5.5vw, 2.6rem); line-height: 1.12; text-wrap: balance; }
+.post-content {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.78;
+  color: var(--ink);
+}
+.post-content p { margin: 0 0 1.15em; text-wrap: pretty; }
+.post-content > p:first-of-type { font-size: 1.22rem; line-height: 1.65; }
+.post-content h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.2em 0 0.65em; }
+.post-content h3 { font-size: 1.18rem; line-height: 1.3; margin: 1.8em 0 0.5em; }
+.post-content ul, .post-content ol { margin: 0 0 1.15em; padding-left: 1.35em; }
+.post-content li { margin-bottom: 0.5em; }
+.post-content a { text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.post-content blockquote { margin: 1.6em 0; padding: 0.2em 0 0.2em 1em; border-left: 3px solid var(--accent, var(--ink)); font-size: 1.15rem; }
+.post-content img { border-radius: var(--radius); margin: 1.4em 0; }
+@media (max-width: 640px) {
+  .post-content { font-size: 1.075rem; line-height: 1.75; }
+  .post-content > p:first-of-type { font-size: 1.16rem; }
+}
+.post-content strong { color: var(--ink); font-weight: 750; }
+.post-content a { font-weight: 600; }
+.post-content figure { margin: 1.6em 0; }
+.post-content figcaption { font-size: 0.85rem; color: var(--ink-mute); margin-top: 0.5em; line-height: 1.5; }
