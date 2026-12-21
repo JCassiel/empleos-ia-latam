@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-20T11:39:27Z",
-  "run_date": "2026-12-20",
+  "generated_at_utc": "2026-12-21T11:39:25Z",
+  "run_date": "2026-12-21",
   "count": 274,
   "items": [
     {
@@ -1696,6 +1696,24 @@
       "candidate_id": "member-of-technical-staff-fraud-engineering-mercor"
     },
     {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "505df33d-4051-41b7-baa1-82723f3c1229",
+      "title": "Member of Technical Staff, Enterprise Evals Platform",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/505df33d-4051-41b7-baa1-82723f3c1229",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "member-of-technical-staff-enterprise-evals-platform-mercor"
+    },
+    {
       "source_id": "appen-greenhouse",
       "platform_id": "appen",
       "ats": "greenhouse",
@@ -3225,22 +3243,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "Ac4wILhTEPxbMus1",
-      "title": "Fitness Club Members: Survey on Exercise and Membership Decisions",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/Ac4wILhTEPxbMus1",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "fitness-club-members-survey-on-exercise-and-membership-decisions-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "aP7kaY04KeislL82",
       "title": "Facility Managers and Buyers: Interview on Maintenance Supply Purchasing",
       "location": "Sin ubicación",
@@ -4288,6 +4290,23 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "af83f2d9-d62d-4e6d-be06-e91d73f03781",
+      "title": "Paid Photo Contributor Opportunity",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/af83f2d9-d62d-4e6d-be06-e91d73f03781",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "paid-photo-contributor-opportunity-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "cec30419-8f39-44f6-acce-c77a418b9d5b",
       "title": "Lead Solutions Architect",
       "location": "Sin ubicación pública en SSR",
@@ -4436,23 +4455,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "recruiter-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "f4f3539d-94f1-4610-bcde-49569eeabe06",
-      "title": "Cybersecurity Challenge Expert (TryHackMe)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/f4f3539d-94f1-4610-bcde-49569eeabe06",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "cybersecurity-challenge-expert-tryhackme-micro1"
     }
   ]
 }
