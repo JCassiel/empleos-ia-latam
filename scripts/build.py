@@ -13570,8 +13570,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_platform_card_tpl = load_template(TEMPLATES_DIR / "en" / "platform_card.html")
 
     # 9a. Home en inglés (/en/).
+    # La leyenda EN promete "eligible from Mexico": los destacados se
+    # filtran a mexico_eligible (checklist #3, 22 dic); los roles solo
+    # EC/CO/AR/PE viven en /en/jobs/ y en su página de país, no aquí.
     en_featured_roles = sorted(
-        en_roles,
+        [r for r in en_roles if r.get("mexico_eligible") is True],
         key=lambda r: (parse_pay_top(r.get("pay")) or 0.0, r["first_seen"]),
         reverse=True,
     )[:6]
