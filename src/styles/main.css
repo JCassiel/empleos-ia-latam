@@ -3191,3 +3191,5 @@ input[type="number"], textarea, select,
   .sticky-apply-pay { overflow-wrap: anywhere; }
   html:has(.sticky-apply) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
 }
+/* Header alineado una fila móvil 22 dic */
+@media (max-width:720px){.header-inner{flex-wrap:nowrap;gap:.4rem}.brand{font-size:1.15rem}.site-nav--primary{flex:0 1 auto}.header-actions{gap:4px}.header-actions .btn,.header-actions button{min-width:40px;min-height:40px;padding:.35rem}}
