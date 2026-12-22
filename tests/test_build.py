@@ -3452,7 +3452,7 @@ def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
     rate = B.mxn_rate()
     assert rate is not None
     mxn = B.format_currency(int(round(110.0 * rate)))
-    assert f'<p class="platform-detail-pay">$85–$110 USD/hr (up to ≈ {mxn} MXN/hr)</p>' in page
+    assert f'<span class="job-pay role-pay role-pay--known">$85–$110 USD/hr (up to ≈ {mxn} MXN/hr)</span>' in page
     # Ítem 1 (5 dic 2026): la ficha ya no publica ningún mensual; el neto
     # se calcula por cada $100 USD brutos.
     assert "USD/mo" not in page
