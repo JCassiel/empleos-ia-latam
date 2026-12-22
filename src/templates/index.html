@@ -727,7 +727,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   <section class="hero" id="top">
     <div class="container hero-inner">
       <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
-      <p class="hero-sub">Trabajo remoto entrenando IA, elegible desde México y LATAM. Paga clara, enlace directo.</p>
+      <p class="hero-sub">Trabajo remoto entrenando IA. Consulta los países elegibles y la paga en cada ficha.</p>
       <p class="trust-line"><span>{{ referral_roles_count }} de {{ roles_count }} vacantes IA con enlace de referido · Tablero revisado el {{ reviewed_label }}</span><a href="/mejor-pagadas/?utm_source=home&amp;utm_medium=hero">Top mejor pagadas</a></p>
       <nav class="mode-toggle" aria-label="Tipo de empleo">
         <a href="/" aria-current="page">Entrenamiento IA</a>
@@ -845,7 +845,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
     </section>
 
     <div class="feed-meta">
-      <span id="results-summary">{{ roles_count }} roles abiertos elegibles desde México</span>
+      <span><span id="results-summary">{{ roles_count }} vacantes abiertas</span> · {{ mx_roles_count }} de {{ roles_count }} vacantes abiertas en el catálogo figuran como elegibles desde México</span>
       <span id="fx-note">Tarifas publicadas en USD · Activa moneda local arriba</span>
     </div>
 
@@ -1076,7 +1076,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
           </details>
           <details class="faq-item">
             <summary>¿Son remotos?</summary>
-            <p>Casi todos son remotos y en tu propio horario. Todos los roles de este sitio son elegibles desde México.</p>
+            <p>Consulta la ubicación y el horario en cada ficha. La elegibilidad depende del país indicado para cada vacante.</p>
           </details>
           <details class="faq-item">
             <summary>¿Cómo aplico?</summary>
@@ -1927,7 +1927,7 @@ function renderFeed(withSkeleton = false){
   syncFilterUrl();
   updateDiagCta();
   document.getElementById('results-summary').innerHTML =
-    '<strong>' + filtered.length + '</strong> de ' + JOBS.length + ' vacantes abiertas · <strong>México (MX)</strong> · Pág. <span class="mono">' + state.page + '/' + totalPages + '</span>';
+    '<strong>' + filtered.length + '</strong> de ' + JOBS.length + ' vacantes abiertas · Pág. <span class="mono">' + state.page + '/' + totalPages + '</span>';
 
   const paint = () => {
     if (!slice.length){

@@ -1186,7 +1186,7 @@ def test_build_v5_radar_completo(tmp_path):
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
-    assert "roles abiertos elegibles desde México" in home
+    assert "vacantes abiertas en el catálogo figuran como elegibles desde México" in home
     assert "USD/hora" in home
     assert "application/ld+json" in home
 
@@ -2225,8 +2225,19 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     assert '<div id="roles-sorted" class="ledger" hidden></div>' in page
     # Contador de resultados (ya existía: se actualiza con los filtros).
     assert 'id="roles-counter"' in page
-    n = len(open_roles())
+    roles = open_roles()
+    n = len(roles)
+    mx = sum(1 for r in roles if r["mexico_eligible"] is True)
     assert f"Mostrando {n} de {n} roles" in page
+    assert f"{mx} de {n} vacantes abiertas en este listado figuran como elegibles desde México" in page
+
+    en_platform_ids = {p["id"] for p in load("platforms.json") if B.is_en_ready_platform(p)}
+    en_roles = [r for r in roles if r["platform_id"] in en_platform_ids and B.is_en_ready_role(r)]
+    en_total = len(en_roles)
+    en_mx = sum(1 for r in en_roles if r["mexico_eligible"] is True)
+    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
+    assert f"Showing {en_total} of {en_total} roles" in en_page
+    assert f"{en_mx} of {en_total} open roles on this page are listed as eligible from Mexico" in en_page
 
 
 def test_build_empleos_tiene_filtros_colapsables(tmp_path):

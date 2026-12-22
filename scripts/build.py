@@ -1376,8 +1376,8 @@ FAQ_ITEMS: list[tuple[str, str]] = [
      "Sí. Varios roles piden leer con atención y escribir con claridad. "
      "Casi todas las plataformas ponen una evaluación antes del trabajo pagado."),
     ("¿Son remotos?",
-     "Casi todos son remotos y en tu propio horario. Todos los roles de este "
-     "sitio son elegibles desde México."),
+     "Consulta la ubicación y el horario en cada ficha. La elegibilidad depende "
+     "del país indicado para cada vacante."),
     ("¿Cómo aplico?",
      "Cada rol enlaza a la página de su plataforma, donde te postulas y donde "
      "te pagan. Postularse es gratis."),
@@ -1400,8 +1400,8 @@ FAQ_ITEMS_EN: list[tuple[str, str]] = [
      "Yes. Several roles ask you to read carefully and write clearly. "
      "Almost every platform puts an assessment before paid work."),
     ("Are they remote?",
-     "Almost all are remote and on your own schedule. Every role on this "
-     "site is eligible from Mexico."),
+     "Check each listing for location and schedule. Eligibility depends on the "
+     "country listed for each role."),
     ("How do I apply?",
      "Each role links to its platform's page, where you apply and where "
      "you get paid. Applying is free."),
@@ -8916,7 +8916,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if r["status"] == "open" and r["platform_id"] in active_ids
         and (r["mexico_eligible"] or str(r.get("location", "")).startswith("Remoto · "))
     ]
-    mx_roles_count = sum(1 for r in open_roles if r["mexico_eligible"])
+    mx_roles_count = sum(1 for r in open_roles if r["mexico_eligible"] is True)
     # Conteo Empleos LATAM vivas para el toggle segmentado del hero
     # (estilo Humans Wanted, 19 dic): misma regla de expiración que la
     # sección, sin duplicar la recolección.
@@ -9408,6 +9408,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         empleos_tpl,
         {
             "roles_count": str(len(open_roles)),
+            "mx_roles_count": str(mx_roles_count),
             "platforms_count": str(len(active_platforms)),
             "category_chips_html": build_category_chips(categories),
             "platform_buttons_html": build_filter_buttons([("", "Todas")] + [(p, p) for p in role_platforms]),
@@ -9432,7 +9433,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         page_title=f"Empleos abiertos — {site['site_name']}",
         meta_description=(
             f"{len(open_roles)} roles abiertos de entrenamiento de IA en "
-            f"{len(platforms_with_roles)} plataformas con vacantes elegibles desde México."
+            f"{len(platforms_with_roles)} plataformas. {mx_roles_count} de {len(open_roles)} "
+            "figuran como elegibles desde México."
         ),
         canonical_path="/empleos/",
         content_html=empleos_content,
@@ -13419,7 +13421,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "top_stat_html": en_top_stat,
             "faq_pay": en_faq_pay,
             "hero_title": "AI training jobs for Latin America",
-            "hero_subtitle": "Remote AI training and evaluation roles, verified as eligible from Mexico and Latin America, with transparent pay.",
+            "hero_subtitle": "Remote AI training and evaluation roles. Check eligible countries and pay in each listing.",
             "home_bottom_nav_html": home_bottom_nav("en"),
             "home_bottom_nav_css": home_bottom_nav_css,
             "saved_roles_json": en_saved_roles_json,
@@ -13432,7 +13434,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_index_content += "\n" + build_faq_jsonld(en_faq_pay, "en")
     pages["en/index.html"] = render_page(
         page_title=f"AI training jobs for Latin America — {site['site_name']}",
-        meta_description="Remote AI training and evaluation roles, verified as eligible from Mexico and Latin America, with transparent pay.",
+        meta_description="Remote AI training and evaluation roles. Check eligible countries and pay in each listing.",
         canonical_path="/en/",
         content_html=en_index_content,
         active_nav="inicio",
@@ -13474,6 +13476,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # 9b. Listado de empleos en inglés (/en/jobs/).
     en_grouped_sections: list[str] = []
     en_platforms_with_roles = [p for p in en_platforms if en_roles_by_platform.get(p["id"])]
+    en_listed_roles = [
+        role for platform in en_platforms_with_roles for role in en_roles_by_platform[platform["id"]]
+    ]
+    en_mx_roles_count = sum(1 for r in en_listed_roles if r["mexico_eligible"] is True)
     for platform in en_platforms_with_roles:
         p_roles = sorted(
             en_roles_by_platform[platform["id"]],
@@ -13501,13 +13507,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             f"  </div>\n"
             f"</section>"
         )
-    en_role_platforms = sorted({r["platform"] for r in en_roles}, key=str.casefold)
+    en_role_platforms = sorted({r["platform"] for r in en_listed_roles}, key=str.casefold)
     en_role_types = sorted(
-        {(r.get("type_en") or r["type"], r["type"]) for r in en_roles},
+        {(r.get("type_en") or r["type"], r["type"]) for r in en_listed_roles},
         key=lambda item: item[0].casefold(),
     )
     en_top_pay = max(
-        (parse_pay_top(r.get("pay")) or 0.0 for r in en_roles),
+        (parse_pay_top(r.get("pay")) or 0.0 for r in en_listed_roles),
         default=0.0,
     )
     en_pay_header_html = (
@@ -13521,7 +13527,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_empleos_content = render_template(
         en_empleos_tpl,
         {
-            "roles_count": str(len(en_roles)),
+            "roles_count": str(len(en_listed_roles)),
+            "mx_roles_count": str(en_mx_roles_count),
             "platforms_count": str(len(en_platforms)),
             "category_chips_html": build_category_chips_en(en_categories),
             "platform_buttons_html": build_filter_buttons([("", "All")] + [(p, p) for p in en_role_platforms]),
@@ -13545,8 +13552,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     pages["en/jobs/index.html"] = render_page(
         page_title=f"Open jobs — {site['site_name']}",
         meta_description=(
-            f"{len(en_roles)} open AI training roles in {len(en_platforms_with_roles)} "
-            "platforms with vacancies eligible from Mexico."
+            f"{len(en_listed_roles)} open AI training roles in {len(en_platforms_with_roles)} "
+            f"platforms. {en_mx_roles_count} of {len(en_listed_roles)} are listed as eligible from Mexico."
         ),
         canonical_path="/en/jobs/",
         content_html=en_empleos_content,
@@ -13554,7 +13561,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang="en",
         hreflang=hreflang_html("/empleos/", "/en/jobs/", site["domain"]),
         lang_switch_url="/empleos/",
-        extra_head_html=empleos_listado_jsonld(en_roles, site["domain"], "en"),
+        extra_head_html=empleos_listado_jsonld(en_listed_roles, site["domain"], "en"),
     )
     sitemap_paths.append("/en/jobs/")
 
