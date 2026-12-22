@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-21T11:39:25Z",
-  "run_date": "2026-12-21",
-  "count": 274,
+  "generated_at_utc": "2026-12-22T11:40:03Z",
+  "run_date": "2026-12-22",
+  "count": 268,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -381,25 +381,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "member-of-technical-staff-fraud-engineering-mercor"
-    },
-    {
-      "source_id": "mercor-ashby",
-      "platform_id": "mercor",
-      "ats": "ashby",
-      "external_id": "3e6e588a-c615-4653-96ce-b1236030271c",
-      "title": "Technical Recruiter",
-      "location": "San Francisco",
-      "is_remote": false,
-      "url": "https://jobs.ashbyhq.com/mercor/3e6e588a-c615-4653-96ce-b1236030271c",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_excluded",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "technical-recruiter-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -1151,24 +1132,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "technical-recruiter-mercor"
-    },
-    {
-      "source_id": "mercor-ashby",
-      "platform_id": "mercor",
-      "ats": "ashby",
-      "external_id": "58d4f15f-1351-49b9-a771-c2d3b9bf70b5",
-      "title": "ProcOps Specialist",
-      "location": "Mercor HQ, 181 Fremont Street",
-      "is_remote": false,
-      "url": "https://jobs.ashbyhq.com/mercor/58d4f15f-1351-49b9-a771-c2d3b9bf70b5",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "procops-specialist-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -3114,6 +3077,36 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "jp5pI3H8RlX0-vQv",
+      "title": "Telecom Industry Expert Call",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/jp5pI3H8RlX0-vQv",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "telecom-industry-expert-call-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "EgBMf-ldK1B1tUWi",
+      "title": "Network Engineers: Usability Test on Technical Documentation",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/EgBMf-ldK1B1tUWi",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "network-engineers-usability-test-on-technical-documentation-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "yFlYV8D8TI9KCigH",
       "title": "Medical Billing Professionals: Interview on Payment Posting Workflows",
       "location": "Sin ubicación",
@@ -3141,54 +3134,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "professional-researchers-interview-on-evolving-project-responsibilities-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "h6u6Y_KHeZqzrS72",
-      "title": "Outbound Sales Specialists: Interview on Pipeline Building",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/h6u6Y_KHeZqzrS72",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "outbound-sales-specialists-interview-on-pipeline-building-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "BxWe4uSQYxGm3Nec",
-      "title": "LLM and Data Engineers: Interview on AI-Native Development",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/BxWe4uSQYxGm3Nec",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "llm-and-data-engineers-interview-on-ai-native-development-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "Bk0n0IpB40UmAGw4",
-      "title": "Business Decision Makers: Survey on B2B Payment Solutions",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/Bk0n0IpB40UmAGw4",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "business-decision-makers-survey-on-b2b-payment-solutions-terac"
     },
     {
       "source_id": "terac-board",
@@ -3243,39 +3188,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "aP7kaY04KeislL82",
-      "title": "Facility Managers and Buyers: Interview on Maintenance Supply Purchasing",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/aP7kaY04KeislL82",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "facility-managers-and-buyers-interview-on-maintenance-supply-purchasing-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "XpJaDaw48gsLgEnt",
-      "title": "US Small Business Owners: Interview on Business Growth",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/XpJaDaw48gsLgEnt",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_excluded",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "us-small-business-owners-interview-on-business-growth-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "IKlT94RivS5EQwt-",
       "title": "Strategic Projects Lead @ Terac",
       "location": "Sin ubicación",
@@ -3286,20 +3198,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "strategic-projects-lead-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "DAk-N3Ta5toET7mh",
-      "title": "US-Based CPAs: Paid AI Training for Accounting Tasks",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://terac.com/opportunities/DAk-N3Ta5toET7mh",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "us-based-cpas-paid-ai-training-for-accounting-tasks-terac"
     },
     {
       "source_id": "terac-board",
@@ -4290,6 +4188,89 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "bf94217f-7da3-4c51-bce9-1c6609c96f2c",
+      "title": "Professional Photographer – Sony A1 II or a7R VI (Remote, Project-Based)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": true,
+      "url": "https://jobs.micro1.ai/post/bf94217f-7da3-4c51-bce9-1c6609c96f2c",
+      "reasons": [
+        "not_ai_training_role",
+        "referral_not_verified"
+      ],
+      "candidate_id": "professional-photographer-sony-a1-ii-or-a7r-vi-remote-project-based-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "de5a5600-34ed-4d8b-bb23-730ae39b2a6c",
+      "title": "Military Operations Expert – Ukrainian Speaking",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/de5a5600-34ed-4d8b-bb23-730ae39b2a6c",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "military-operations-expert-ukrainian-speaking-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "b9988089-beea-4a4f-b6b8-9b3d849cc52e",
+      "title": "Military Intelligence Expert – Ukranian Speaking",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/b9988089-beea-4a4f-b6b8-9b3d849cc52e",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "military-intelligence-expert-ukranian-speaking-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "b9ad4c82-e190-4c56-bc9b-d4d978b455e1",
+      "title": "Internal Medicine Physician",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/b9ad4c82-e190-4c56-bc9b-d4d978b455e1",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "internal-medicine-physician-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "2859665c-c149-4ef1-bfad-96b38c1be6c6",
+      "title": "Family Physician",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/2859665c-c149-4ef1-bfad-96b38c1be6c6",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "family-physician-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "af83f2d9-d62d-4e6d-be06-e91d73f03781",
       "title": "Paid Photo Contributor Opportunity",
       "location": "Sin ubicación pública en SSR",
@@ -4369,92 +4350,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "senior-physician-adjudicator-internal-family-medicine-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "3da41454-921e-482b-81ee-ddefdbbcfe88",
-      "title": "Nurse Practitioner/Physician Assistant",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/3da41454-921e-482b-81ee-ddefdbbcfe88",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "nurse-practitioner-physician-assistant-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "d2e8dad0-8338-4b10-9d7b-4edf2bdbada3",
-      "title": "Family Medicine Physician",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/d2e8dad0-8338-4b10-9d7b-4edf2bdbada3",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "family-medicine-physician-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "39819799-58d7-4fa3-a791-a44bfb2072f1",
-      "title": "Internal Medicine Physician",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/39819799-58d7-4fa3-a791-a44bfb2072f1",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "internal-medicine-physician-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "dd2262d7-33af-410c-843e-1ab0045530a9",
-      "title": "Cleared Recruiter",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/dd2262d7-33af-410c-843e-1ab0045530a9",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "cleared-recruiter-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "73f52141-bcaf-44bb-91fc-8279638ff095",
-      "title": "Recruiter",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": true,
-      "url": "https://jobs.micro1.ai/post/73f52141-bcaf-44bb-91fc-8279638ff095",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_ai_training_role",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "recruiter-micro1"
     }
   ]
 }
