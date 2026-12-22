@@ -389,7 +389,7 @@ fieldset.diag-step{margin:0;padding:0;border:0;min-width:0}
 .job-card.stagger{animation:cardIn .24s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .plat-quiet{display:flex;align-items:center;gap:9px;min-width:0;padding-top:2px}
 .monogram{
   width:32px;height:32px;border-radius:8px;flex:none;
@@ -411,7 +411,7 @@ fieldset.diag-step{margin:0;padding:0;border:0;min-width:0}
 .sem-dot-warn{background:var(--ochre)}
 .micro-socio{font-size:11px;font-weight:600;color:var(--muted)}
 
-.pay-block{position:relative;text-align:right;flex:none}
+.pay-block{position:relative;text-align:right;flex:none;max-width:45%}
 .pay-trigger{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .pay-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--text)}
 .pay-num.tier-Fija{color:var(--pay-conf-fg)}
@@ -1833,7 +1833,7 @@ function renderJobCard(job, idx, qInfo){
         '<button type="button" class="pay-trigger" data-paypop="' + esc(job.id) + '" aria-expanded="false" aria-label="Tarifa ' + esc(fmtPayShortUSD(job)) + ' ' + esc(job.payTier) + '">' +
           '<span class="pay-num tier-' + esc(job.payTier) + '">' + esc(fmtPayShortUSD(job)) + '</span>' +
           '<span class="pay-tier-word">' + esc(job.payStatus === 'published' ? 'Publicada · ' + job.payTier : job.payTier) + ' <span aria-hidden="true">ⓘ</span></span>' +
-          (state.showLocal && job.hasPay && RATES_INFO.date ? '<span class="pay-local-approx">≈ ' + esc(fmtPayFull(job, FX_MXN)) + '<br>' + esc(fxBasis()) + '</span>' : '') +
+          (state.showLocal && job.hasPay && RATES_INFO.date ? '<span class="pay-local-approx">≈ ' + esc(fmtPayFull(job, FX_MXN)) + '</span>' : '') +
         '</button>' +
         '<div class="pay-pop" id="pop-' + esc(job.id) + '" role="note">' +
           '<strong>Tarifa ' + esc(job.payTier) + '</strong>' +
