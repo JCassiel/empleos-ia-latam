@@ -9359,7 +9359,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_novedades_label": "Email alerts" if lang == "en" else "Alertas por correo",
                 "nav_cuenta_href": "/en/#mesa" if lang == "en" else "/#mesa",
                 "nav_cuenta_label": "👤 My account" if lang == "en" else "👤 Mi cuenta",
-                "nav_comunidad_href": "/en/empleos/#comunidad" if lang == "en" else "/empleos/#comunidad",
+                # Comunidad solo en español por ahora (mismo precedente que
+                # Novedades/Academia): en inglés enlaza a /empleos/#comunidad.
+                "nav_comunidad_href": "/empleos/#comunidad",
                 "nav_comunidad_label": "🏆 Community" if lang == "en" else "🏆 Comunidad",
                 # Academia: solo en español por ahora (fase aparte);
                 # en inglés enlaza a /academia/ con etiqueta «Academy».
