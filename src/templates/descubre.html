@@ -23,8 +23,8 @@
 .deck-chip[aria-pressed="true"]{background:var(--grad-copper);color:var(--copper-fg);border-color:transparent}
 .deck-chip[aria-pressed="true"] b{color:inherit}
 .deck-chip:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
-.deck{position:relative;height:min(700px,84vh);min-height:560px}
-.swipe-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;overflow:hidden}
+.deck{position:relative;height:min(760px,88vh);min-height:600px}
+.swipe-card{position:absolute;inset:0;overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;overflow:hidden}
 .swipe-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--grad-copper)}
 .swipe-card.behind{transform:scale(.96) translateY(14px);opacity:.75;pointer-events:none}
 .swipe-card .plat{font-family:var(--font-mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper);font-weight:700}
