@@ -26,8 +26,8 @@
         <a class="{{ nav_guias_class }}"{{{ guias_current }}} href="{{ nav_guias_href }}">{{ nav_guias_label }}</a>
         <a class="{{ nav_calculadora_class }}"{{{ calculadora_current }}} href="{{ nav_calculadora_href }}">{{ nav_calculadora_label }}</a>
         <a class="nav-link" href="{{ nav_novedades_href }}">{{ nav_novedades_label }}</a>
-        <a class="nav-link" href="/#mesa">👤 Mi cuenta</a>
-        <a class="nav-link" href="/empleos/#comunidad">🏆 Comunidad</a>
+        <a class="nav-link" href="{{ nav_cuenta_href }}">{{ nav_cuenta_label }}</a>
+        <a class="nav-link" href="{{ nav_comunidad_href }}">{{ nav_comunidad_label }}</a>
       </span>
     </nav>
     <div class="header-actions">
@@ -38,6 +38,7 @@
         </svg>
         <span class="theme-toggle-label">{{ theme_toggle_label }}</span>
       </button>
+      <a class="btn btn--ghost" href="{{ nav_cuenta_href }}" aria-label="{{ nav_cuenta_label }}" style="display:grid;place-items:center;text-decoration:none;font-size:20px">👤</a>
       <button type="button" class="btn btn--ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="{{ menu_toggle_aria_open }}">
         <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>

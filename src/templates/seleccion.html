@@ -1,4 +1,4 @@
-<!-- src/templates/seleccion.html — Selección compartida desde Mi Mesa
+<!-- src/templates/seleccion.html — Selección compartida desde Mi cuenta
      (loop 20 dic 2026): enlace /seleccion/?ids=... con hasta 5 vacantes
      con referido verificado; noindex, fuera del sitemap. Lee el feed
      público /vacantes.json (solo referido verificado): un id que ya no
@@ -21,7 +21,7 @@
       <a href="/">Inicio</a><span aria-hidden="true">/</span>
       <span aria-current="page">Selección compartida</span>
     </nav>
-    <p class="section-meta">Compartida desde Mi Mesa · Sin cuenta · Se revisa contra el tablero de hoy</p>
+    <p class="section-meta">Compartida desde Mi cuenta · Sin cuenta · Se revisa contra el tablero de hoy</p>
     <h1 class="page-title">Vacantes que te compartieron</h1>
     <p class="page-subtitle" id="sel-subtitle">Alguien guardó estas vacantes de entrenamiento de IA y te las mandó. Cada una enlaza a su ficha en TrabajaIA, donde está el enlace de referido verificado; la paga es la publicada y no garantiza horas, ingresos ni que la plataforma acepte tu perfil o tu país.</p>
   </div>
@@ -43,7 +43,7 @@
   function empty(msg){
     body.innerHTML='<div class="sel-empty"><h2 class="section-title" style="margin-top:0">Nada que mostrar aquí</h2><p class="section-meta">'+esc(msg)+'</p><a class="btn btn--primary" style="min-height:48px;display:inline-flex;align-items:center" href="/descubre/?utm_source=seleccion&utm_medium=vacia">♥ Haz match con vacantes</a></div>';
   }
-  if(!clean.length){ empty('Este enlace no trae vacantes. Pide que te lo compartan otra vez desde Mi Mesa, o descubre las abiertas hoy.'); return; }
+  if(!clean.length){ empty('Este enlace no trae vacantes. Pide que te lo compartan otra vez desde Mi cuenta, o descubre las abiertas hoy.'); return; }
   fetch('/vacantes.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(data){
     var byId={}; (data.roles||[]).forEach(function(r){ byId[r.id]=r; });
     var open=clean.filter(function(id){return byId[id];});
@@ -57,7 +57,7 @@
     }).join('');
     body.innerHTML='<ul class="sel-rows">'+rows+'</ul>'+
       (closed?'<p class="section-meta" style="margin-top:10px">Aviso: '+closed+' de '+clean.length+(closed===1?' vacante de esta selección cerró':' vacantes de esta selección cerraron')+' o ya no tiene referido verificado en la última revisión; no se muestra como vigente.</p>':'')+
-      '<button class="btn btn--primary sel-save" id="sel-save" type="button">★ Guardar estas '+open.length+' en Mi Mesa</button>'+
+      '<button class="btn btn--primary sel-save" id="sel-save" type="button">★ Guardar estas '+open.length+' en Mi cuenta</button>'+
       '<p class="section-meta" id="sel-save-status" aria-live="polite"></p>';
     var btn=document.getElementById('sel-save'), st=document.getElementById('sel-save-status');
     btn.addEventListener('click',function(){
@@ -66,7 +66,7 @@
         var added=0;
         open.forEach(function(id){ if(!mesa[id]){ mesa[id]={status:'Guardada',updated:'',notes:''}; added++; } });
         localStorage.setItem('trabajaia:mesa',JSON.stringify(mesa));
-        st.textContent=added?('Guardadas en Mi Mesa en este navegador. Ábrela desde el inicio para darles seguimiento y postularte.'):('Ya estaban en tu Mi Mesa.');
+        st.textContent=added?('Guardadas en Mi cuenta en este navegador. Ábrela desde el inicio para darles seguimiento y postularte.'):('Ya estaban en tu Mi cuenta.');
         btn.disabled=true;
       }catch(e){ st.textContent='Tu navegador no dejó guardar localmente; abre cada ficha y guárdala desde ahí.'; }
     });

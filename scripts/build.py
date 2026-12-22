@@ -1478,7 +1478,7 @@ def home_bottom_nav(lang: str = "es") -> str:
         ),
         "filters_close": "</a>" if en else "</button>",
         "filters_label": "Filters" if en else "Filtros",
-        "saved_label": "Saved" if en else "Mi Mesa",
+        "saved_label": "Saved" if en else "Mi cuenta",
         "saved_dialog": "en-mesa" if en else "mesa-overlay",
         "rates_url": "/en/best-paying/" if en else "/mejor-pagadas/",
         "rates_label": "Rates" if en else "Tarifas",
@@ -9244,6 +9244,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 # /novedades/ (mismo precedente que Academia → /academia/).
                 "nav_novedades_href": "/novedades/",
                 "nav_novedades_label": "Email alerts" if lang == "en" else "Alertas por correo",
+                "nav_cuenta_href": "/en/#mesa" if lang == "en" else "/#mesa",
+                "nav_cuenta_label": "👤 My account" if lang == "en" else "👤 Mi cuenta",
+                "nav_comunidad_href": "/en/empleos/#comunidad" if lang == "en" else "/empleos/#comunidad",
+                "nav_comunidad_label": "🏆 Community" if lang == "en" else "🏆 Comunidad",
                 # Academia: solo en español por ahora (fase aparte);
                 # en inglés enlaza a /academia/ con etiqueta «Academy».
                 "nav_academia_href": "/academia/",
@@ -10023,7 +10027,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sitemap_paths.append("/novedades/")
 
     # Haz match (/descubre/): mazo swipe insignia, solo vacantes con
-    # referido verificado; favoritas en Mi Mesa (localStorage).
+    # referido verificado; favoritas en Mi cuenta (localStorage).
     mxn_rate = (rates.get("rates") or {}).get("MXN") or 0
     match_cards = []
     for r in sorted(
@@ -11843,7 +11847,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     sitemap_paths.append("/incrustar/")
 
     # 5c-bis11. Selección compartida (/seleccion/?ids=...): enlace que
-    # Mi Mesa genera con hasta 5 vacantes guardadas con referido
+    # Mi cuenta genera con hasta 5 vacantes guardadas con referido
     # verificado; noindex y fuera del sitemap (contenido por enlace,
     # no indexable). La plantilla lee /vacantes.json en el navegador:
     # un id fuera del feed se avisa como cerrada (loop 20 dic 2026).
@@ -11851,7 +11855,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         page_title=f"Vacantes que te compartieron — {site['site_name']}",
         meta_description=(
             "Selección de vacantes de entrenamiento de IA compartida "
-            "desde Mi Mesa, solo con referido verificado y revisada "
+            "desde Mi cuenta, solo con referido verificado y revisada "
             "contra el tablero de hoy."
         ),
         canonical_path="/seleccion/",

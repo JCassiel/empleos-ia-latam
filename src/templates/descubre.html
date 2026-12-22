@@ -108,9 +108,9 @@
   <div class="match-head">
     <div class="match-top"><p class="eyebrow">HAZ MATCH · REFERIDO VERIFICADO</p></div>
     <h1 id="match-title">Desliza. Guarda. <span class="hero-grad">Aplica.</span></h1>
-    <p>Derecha si te interesa (se guarda en Mi Mesa), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
+    <p>Derecha si te interesa (se guarda en Mi cuenta), izquierda si pasas. Sin cuenta: todo queda en tu navegador.</p>
   </div>
-  <div class="deck-chips" role="group" aria-label="Elige tu mazo"><a class="mesa-pill" id="mesa-pill" href="/#mesa" aria-label="Abrir Mi Mesa: 0 vacantes guardadas">★ Mi Mesa <b id="mesa-pill-count" aria-live="polite">0</b></a>
+  <div class="deck-chips" role="group" aria-label="Elige tu mazo"><a class="mesa-pill" id="mesa-pill" href="/#mesa" aria-label="Abrir Mi cuenta: 0 vacantes guardadas">★ Mi cuenta <b id="mesa-pill-count" aria-live="polite">0</b></a>
     <button type="button" class="deck-chip" data-deck="hoy" aria-pressed="false" aria-label="Top 10 de hoy por tarifa publicada">★ Top 10 de hoy <b data-count></b></button>
     <button type="button" class="deck-chip" data-deck="todas" aria-pressed="true">Todas <b data-count></b></button>
     <button type="button" class="deck-chip" data-deck="espanol" aria-pressed="false">En español <b data-count></b></button>
@@ -123,7 +123,7 @@
   <div class="match-actions">
     <button type="button" class="match-btn pass" id="btn-pass" aria-label="Paso, siguiente vacante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
     <button type="button" class="match-btn undo" id="btn-undo" aria-label="Deshacer último deslizamiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 0 1 0 14h-3"/></svg></button>
-    <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi Mesa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+    <button type="button" class="match-btn like" id="btn-like" aria-label="Me interesa, guardar en Mi cuenta"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
   </div>
   <div class="share-slot" id="share-slot" aria-live="polite"><span class="saved" id="share-saved"></span><a class="share-match" id="share-match" href="#" target="_blank" rel="noopener">Comparte tu match ↗</a></div>
   <form class="match-email" id="match-email" hidden action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" aria-label="Alertas de vacantes parecidas por correo">
@@ -155,7 +155,7 @@ var mesa={};try{mesa=JSON.parse(localStorage.getItem('trabajaia:mesa')||'{}')}ca
 var preSaved={};Object.keys(mesa).forEach(function(k){preSaved[k]=mesa[k]});
 var activeIds={};CARDS.forEach(function(c){activeIds[c.id]=1});
 function mesaCount(){return Object.keys(mesa).filter(function(k){return activeIds[k]}).length}
-function updateMesaPill(){var n=mesaCount(),el=document.getElementById('mesa-pill-count'),pill=document.getElementById('mesa-pill');if(el)el.textContent=n;if(pill)pill.setAttribute('aria-label','Abrir Mi Mesa: '+n+' vacantes guardadas')}
+function updateMesaPill(){var n=mesaCount(),el=document.getElementById('mesa-pill-count'),pill=document.getElementById('mesa-pill');if(el)el.textContent=n;if(pill)pill.setAttribute('aria-label','Abrir Mi cuenta: '+n+' vacantes guardadas')}
 // «hoy»: 10 de mayor tarifa publicada (CARDS ordenado por tope en build),
 // máx. 3 por plataforma para que rote; tarifa publicada ≠ ganancia garantizada.
 var hoyIds={},hoyPorPlat={};CARDS.forEach(function(c){if(Object.keys(hoyIds).length<10&&(hoyPorPlat[c.platform]||0)<3){hoyIds[c.id]=1;hoyPorPlat[c.platform]=(hoyPorPlat[c.platform]||0)+1}});
@@ -211,10 +211,10 @@ function showEnd(){
       +' <a href="'+esc(c.applyUrl)+'" target="_blank" rel="noopener sponsored">Aplicar →</a>'
       +' · <a href="'+esc(shareUrl(c))+'" target="_blank" rel="noopener">Compartir ↗</a></li>'}).join('');
   endBox.innerHTML='<div class="match-summary match-anim"><h2>'+(liked.length?'Tus matches ('+liked.length+')':'Sin matches esta vez')+'</h2>'
-    +(liked.length?'<ol>'+items+'</ol><p>Ya están guardados en Mi Mesa. Aplica en un clic desde aquí.</p>'
-      :(mesaCount()?'<p>No guardaste nuevas vacantes en esta sesión. Tienes '+mesaCount()+' vacantes guardadas en Mi Mesa.</p>'
+    +(liked.length?'<ol>'+items+'</ol><p>Ya están guardados en Mi cuenta. Aplica en un clic desde aquí.</p>'
+      :(mesaCount()?'<p>No guardaste nuevas vacantes en esta sesión. Tienes '+mesaCount()+' vacantes guardadas en Mi cuenta.</p>'
                    :'<p>Pasaste todo el mazo. Vuelve mañana: el pipeline revisa vacantes a diario.</p>'))
-    +(mesaCount()?'<a class="mesa-cta" href="/#mesa">Ver Mi Mesa ('+mesaCount()+') y aplicar →</a><p class="match-note">Guardar no confirma elegibilidad ni tareas; revisa requisitos en cada sitio.</p>':'')
+    +(mesaCount()?'<a class="mesa-cta" href="/#mesa">Ver Mi cuenta ('+mesaCount()+') y aplicar →</a><p class="match-note">Guardar no confirma elegibilidad ni tareas; revisa requisitos en cada sitio.</p>':'')
     +'<p><a href="/novedades/">Alertas por correo de vacantes parecidas</a> · <a href="/empleos/">Ver todas las vacantes</a></p>'
     +(deckName!=='todas'?'<button type="button" class="btn" id="btn-all-deck">Ver todas las vacantes</button> ':'')
     +'<button type="button" class="btn" id="btn-share">Compartir Haz match</button></div>';
@@ -237,7 +237,7 @@ function shareUrl(c){
 }
 function showShare(c){
   var slot=document.getElementById('share-slot'),a=document.getElementById('share-match');
-  document.getElementById('share-saved').textContent='✓ Guardada en Mi Mesa';
+  document.getElementById('share-saved').textContent='✓ Guardada en Mi cuenta';
   a.href=shareUrl(c);a.setAttribute('aria-label','Comparte tu match por WhatsApp: '+c.title);
   slot.classList.add('on');
   clearTimeout(shareTimer);shareTimer=setTimeout(hideShare,6000);
@@ -318,7 +318,7 @@ function showPending(){
   var n=countPending();if(!n)return;
   var a=document.getElementById('pending-link');
   a.textContent=n+(n===1?' por revisar →':' por revisar →');
-  a.setAttribute('aria-label','Tienes '+n+(n===1?' vacante guardada':' vacantes guardadas')+' hace más de un día sin postular. Ver en Mi Mesa');
+  a.setAttribute('aria-label','Tienes '+n+(n===1?' vacante guardada':' vacantes guardadas')+' hace más de un día sin postular. Ver en Mi cuenta');
   wrap.hidden=false;wrap.parentElement.classList.add('has-pending');
   try{localStorage.setItem('trabajaia:descubre-pendientes',today)}catch(e){}
 }

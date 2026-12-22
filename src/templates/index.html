@@ -697,8 +697,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
           <g class="icon-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></g>
         </svg>
       </button>
-      <button type="button" id="mesa-header-btn" class="btn sm" data-open="mesa" aria-label="Abrir Mi Mesa, vacantes guardadas">
-        <span class="hide-xs">Mi Mesa</span><span class="badge-count" id="mesa-count-top">0</span><span class="sr-only"> guardadas en Mi Mesa</span>
+      <button type="button" id="mesa-header-btn" class="btn sm" data-open="mesa" aria-label="Abrir Mi cuenta, vacantes guardadas">
+        <span class="hide-xs">Mi cuenta</span><span class="badge-count" id="mesa-count-top">0</span><span class="sr-only"> guardadas en Mi cuenta</span>
       </button>
       <button type="button" class="icon-btn" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="Abrir menú">
         <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -855,7 +855,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       <div class="jobs-grid" id="job-list">
         <noscript>
           <div class="panel" style="grid-column:1/-1">
-            <p><strong>Catálogo verificado ({{ roles_count }} vacantes abiertas):</strong> activa JavaScript para usar búsqueda, filtros, Mi Mesa y comparador, o explora cada vacante directamente:</p>
+            <p><strong>Catálogo verificado ({{ roles_count }} vacantes abiertas):</strong> activa JavaScript para usar búsqueda, filtros, Mi cuenta y comparador, o explora cada vacante directamente:</p>
             <ul style="margin:10px 0 0 18px">
 {{{ noscript_roles_html }}}
             </ul>
@@ -1100,7 +1100,7 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       </div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600">
         <button type="button" data-open="trust" style="color:var(--ink)">Centro de Confianza</button>
-        <button type="button" data-open="mesa" style="color:var(--ink)">Mi Mesa</button>
+        <button type="button" data-open="mesa" style="color:var(--ink)">Mi cuenta</button>
       </div>
     </div>
     <nav class="footer-links" aria-label="Enlaces del pie">
@@ -1176,8 +1176,8 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
 <div class="overlay side-drawer" id="mesa-overlay" role="dialog" aria-modal="true" aria-labelledby="mesa-title">
   <div class="slideover">
     <div class="ov-head">
-      <div><span class="eyebrow">Guardado local · localStorage</span><h2 id="mesa-title" style="font-size:24px">Mi Mesa</h2></div>
-      <button type="button" class="close-btn" data-close="mesa-overlay" aria-label="Cerrar Mi Mesa">✕</button>
+      <div><span class="eyebrow">Guardado local · localStorage</span><h2 id="mesa-title" style="font-size:24px">Mi cuenta</h2></div>
+      <button type="button" class="close-btn" data-close="mesa-overlay" aria-label="Cerrar Mi cuenta">✕</button>
     </div>
     <div class="ov-body" id="mesa-body"></div>
   </div>
@@ -1850,7 +1850,7 @@ function renderJobCard(job, idx, qInfo){
     '<div class="card-foot">' +
       '<span class="payout-hint">' + esc(payoutHint) + '</span>' +
       '<div class="card-actions">' +
-        '<button type="button" class="card-icon-act ' + (saved?'active':'') + '" data-save="' + esc(job.id) + '" aria-pressed="' + saved + '" aria-label="' + (saved?'Quitar de Mi Mesa':'Guardar en Mi Mesa') + '" title="' + (saved?'En Mi Mesa':'Guardar') + '">' + (saved?'★':'☆') + '</button>' +
+        '<button type="button" class="card-icon-act ' + (saved?'active':'') + '" data-save="' + esc(job.id) + '" aria-pressed="' + saved + '" aria-label="' + (saved?'Quitar de Mi cuenta':'Guardar en Mi cuenta') + '" title="' + (saved?'En Mi cuenta':'Guardar') + '">' + (saved?'★':'☆') + '</button>' +
         '<button type="button" class="card-icon-act ' + (compared?'active':'') + '" data-cmp="' + esc(job.id) + '" aria-pressed="' + compared + '" aria-label="' + (compared?'Quitar de comparación':'Comparar vacante') + '" title="' + (compared?'Comparando':'Comparar') + '">' + (compared?'✓':'⇄') + '</button>' +
         '<button type="button" class="ficha-link" data-open-ficha="' + esc(job.id) + '">Ver ficha →</button>' +
       '</div>' +
@@ -2099,7 +2099,7 @@ function openFicha(jobId){
   document.getElementById('ficha-foot').innerHTML =
     '<a class="btn primary" id="ficha-apply-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener noreferrer">Postularme en ' + esc(plat.name) + ' ↗</a>' +
     '<div class="ficha-actions">' +
-      '<button type="button" class="btn sm" data-save="' + esc(job.id) + '">' + (saved?'★ En Mi Mesa':'☆ Guardar') + '</button>' +
+      '<button type="button" class="btn sm" data-save="' + esc(job.id) + '">' + (saved?'★ En Mi cuenta':'☆ Guardar') + '</button>' +
       '<button type="button" class="btn sm" data-cmp="' + esc(job.id) + '">' + (compared?'✓ Comparando':'⇄ Comparar') + '</button>' +
       '<button type="button" class="btn sm" data-share="' + esc(job.id) + '">↗ Compartir</button>' +
     '</div>' +
@@ -2114,7 +2114,7 @@ function openFicha(jobId){
       state.mesa[job.id] = { status:'Postulado', updated:todayLabel(), notes:prev.notes||'' };
       persistMesa(); renderFeed();
     }
-    showToast('Abriendo ' + plat.name + ' · marcada como «Postulado» en Mi Mesa.');
+    showToast('Abriendo ' + plat.name + ' · marcada como «Postulado» en Mi cuenta.');
   });
   openOverlay('ficha-overlay');
 }
@@ -2145,7 +2145,7 @@ function openHandoff(jobId){
     body.innerHTML =
       '<div style="display:flex;align-items:center;gap:14px">' +
         '<svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg>' +
-        '<div><h3>¿Marcar como Postulado en Mi Mesa?</h3><p class="meta-txt" style="margin-top:4px">Se guarda localmente en este navegador (localStorage).</p></div>' +
+        '<div><h3>¿Marcar como Postulado en Mi cuenta?</h3><p class="meta-txt" style="margin-top:4px">Se guarda localmente en este navegador (localStorage).</p></div>' +
       '</div>';
     foot.innerHTML =
       '<button type="button" class="btn sm" data-close="handoff-overlay">Ahora no</button>' +
@@ -2155,7 +2155,7 @@ function openHandoff(jobId){
       state.mesa[job.id] = { status:'Postulado', updated:todayLabel(), notes:prev.notes||'' };
       persistMesa(); closeOverlay('handoff-overlay'); renderFeed();
       if (state.activeFicha === job.id) openFicha(job.id);
-      showToast('Marcada como «Postulado» en Mi Mesa.');
+      showToast('Marcada como «Postulado» en Mi cuenta.');
     };
   });
   openOverlay('handoff-overlay');
@@ -2171,8 +2171,8 @@ function updateMesaBadges(){
   document.getElementById('mesa-count-bot').textContent = n;
 }
 function toggleSaveJob(jobId){
-  if (state.mesa[jobId]){ delete state.mesa[jobId]; showToast('Quitada de Mi Mesa.'); }
-  else { state.mesa[jobId] = { status:'Guardada', updated:todayLabel(), notes:'' }; showToast('Guardada en Mi Mesa.'); }
+  if (state.mesa[jobId]){ delete state.mesa[jobId]; showToast('Quitada de Mi cuenta.'); }
+  else { state.mesa[jobId] = { status:'Guardada', updated:todayLabel(), notes:'' }; showToast('Guardada en Mi cuenta.'); }
   persistMesa(); renderFeed();
   if (document.getElementById('ficha-overlay').classList.contains('open') && state.activeFicha === jobId) openFicha(jobId);
   if (document.getElementById('mesa-overlay').classList.contains('open')) renderMesa();
@@ -2202,7 +2202,7 @@ function renderMesa(){
   const summary = '<div style="display:flex;flex-direction:column;gap:8px">' +
     (pendingRef ? '<p style="font-size:13px"><strong>En tu mesa: te falta postular a ' + pendingRef + (pendingRef === 1 ? ' guardada' : ' guardadas') + ' con referido verificado.</strong> Según tu registro local; postular es gratis y la plataforma confirma tu elegibilidad.</p>' : '') +
     (closedCount ? '<p style="font-size:13px;color:var(--muted)">' + closedCount + (closedCount === 1 ? ' guardada ya no está vigente' : ' guardadas ya no están vigentes') + ' (no se cuentan arriba).</p>' : '') +
-    '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px" role="group" aria-label="Filtrar Mi Mesa por estado">' + chips + '</div>' +
+    '<div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px" role="group" aria-label="Filtrar Mi cuenta por estado">' + chips + '</div>' +
     '<a href="/descubre/?utm_source=mi-mesa&utm_medium=seguir" style="font-size:13px;font-weight:700;color:var(--copper);min-height:44px;display:inline-flex;align-items:center">♥ Seguir en Haz match</a>' +
     (pendingRef ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-checklist>Copiar checklist de postulación (' + pendingRef + ')</button>' : '') +
     (shareIds.length ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-share>Compartir selección (' + shareIds.length + (shareIds.length === 1 ? ' vacante' : ' vacantes') + ')</button>' +
@@ -2872,7 +2872,7 @@ document.querySelectorAll('[data-diag] .seg-btn').forEach(btn => {
   };
 });
 applyTheme(); applyMotion(); applyCurrencyUI(); updateRadar(); updateDiagUI();
-/* Puente swipe -> Mi Mesa: /#mesa abre el overlay directo (loop 20 dic). */
+/* Puente swipe -> Mi cuenta: /#mesa abre el overlay directo (loop 20 dic). */
 const openMesaFromHash = () => { if (location.hash === '#mesa'){ renderMesa(); openOverlay('mesa-overlay'); } };
 window.addEventListener('hashchange', openMesaFromHash);
 updateMesaBadges(); renderFeed(); renderIndiceTarifas(); updateCalc();
