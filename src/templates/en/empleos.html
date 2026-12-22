@@ -19,6 +19,10 @@
     <form class="filters" id="roles-filters" aria-label="Filter roles" hidden>
       <div class="catalog-primary">
         <div class="filter-group">
+          <label for="filter-search">Search by keyword</label>
+          <input id="filter-search" name="q" type="search" placeholder="Title, platform, or skill" autocomplete="off">
+        </div>
+        <div class="filter-group">
           <label for="catalog-idioma">Role language</label>
           <select id="catalog-idioma" name="idioma" data-catalog-select>{{{ language_options }}}</select>
         </div>
@@ -41,10 +45,6 @@
       </div>
       <div id="catalog-more-filters" hidden>
         <div class="filter-toolbar">
-          <div class="filter-group">
-            <label for="filter-search">Search by keyword</label>
-            <input id="filter-search" name="q" type="search" placeholder="Title, platform, or skill" autocomplete="off">
-          </div>
           <div class="filter-group">
             <label for="sort-roles">Sort by</label>
             <select id="sort-roles" name="orden">

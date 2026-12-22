@@ -13728,6 +13728,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_role_card_tpl = load_template(TEMPLATES_DIR / "en" / "role_card.html")
     en_platform_card_tpl = load_template(TEMPLATES_DIR / "en" / "platform_card.html")
 
+    en_platforms_with_roles = [p for p in en_platforms if en_roles_by_platform.get(p["id"])]
+    en_listed_roles = [
+        role for platform in en_platforms_with_roles for role in en_roles_by_platform[platform["id"]]
+    ]
+
     # 9a. Home en inglés (/en/).
     # La leyenda EN promete "eligible from Mexico": los destacados se
     # filtran a mexico_eligible (checklist #3, 22 dic); los roles solo
@@ -13749,7 +13754,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     en_index_content = render_template(
         en_index_tpl,
         {
-            "roles_count": str(len(en_roles)),
+            "roles_count": str(len(en_listed_roles)),
+            "reviewed_label": (
+                format_date_en(max(r.get("last_verified") or r["first_seen"] for r in en_listed_roles))
+                if en_listed_roles else "no date available"
+            ),
             "platforms_count": str(len(en_platforms)),
             "top_stat_html": en_top_stat,
             "faq_pay": en_faq_pay,
@@ -13808,10 +13817,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     # 9b. Listado de empleos en inglés (/en/jobs/).
     en_grouped_sections: list[str] = []
-    en_platforms_with_roles = [p for p in en_platforms if en_roles_by_platform.get(p["id"])]
-    en_listed_roles = [
-        role for platform in en_platforms_with_roles for role in en_roles_by_platform[platform["id"]]
-    ]
     en_mx_roles_count = sum(1 for r in en_listed_roles if r["mexico_eligible"] is True)
     for platform in en_platforms_with_roles:
         p_roles = sorted(en_roles_by_platform[platform["id"]], key=lambda r: r["first_seen"], reverse=True)
