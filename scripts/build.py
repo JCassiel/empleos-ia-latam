@@ -10032,10 +10032,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             # Etiqueta honesta swipe (Gemini+Astra 20 dic): el mazo solo
             # trae referido verificado; se dice enlace verificado con su
             # fecha real, sin prometer «sin comisión» ni empresa verificada.
-            "referralLabel": (
-                "✓ Referido · enlace verif. "
-                + format_date_short_es(r.get("last_verified") or r["first_seen"])
-            ),
+            "referralLabel": "",
             "applyUrl": role_apply_url(r, platform_by_id.get(r["platform_id"])),
             "detailUrl": f"/empleos/{r['id']}/",
         })
