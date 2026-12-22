@@ -1050,6 +1050,10 @@ button.chip {
   margin-bottom: 2rem;
 }
 
+/* Botón «Filtros» (mobile-first, 3 dic 2026): en móvil el panel arranca
+   colapsado para que lo primero que se vea sean los roles; en escritorio
+   el panel está siempre visible y el botón solo lo pliega a voluntad.
+   El badge cuenta los filtros activos; el chevron gira con el estado. */
 .filters-toggle {
   gap: 0.5rem;
   margin-bottom: 1rem;
@@ -1079,6 +1083,12 @@ button.chip {
 
 .filters-toggle[aria-expanded="true"] .filters-toggle-chevron {
   transform: rotate(180deg);
+}
+
+@media (max-width: 767px) {
+  .filters.filters--collapsed {
+    display: none;
+  }
 }
 
 .filter-toolbar {
@@ -3180,77 +3190,4 @@ input[type="number"], textarea, select,
   }
   .sticky-apply-pay { overflow-wrap: anywhere; }
   html:has(.sticky-apply) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
-}
-
-.catalog-guide {
-  margin-top: 0.75rem;
-}
-
-.catalog-primary {
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-}
-
-.catalog-primary .filter-group {
-  min-width: 0;
-}
-
-.catalog-primary select {
-  width: 100%;
-  min-width: 0;
-  min-height: 44px;
-}
-
-.catalog-filter-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.catalog-filter-actions .btn,
-#roles-empty .btn,
-.role-card .ledger-action .btn,
-.role-card .track-btn {
-  min-height: 44px;
-}
-
-.catalog-filter-actions .filters-toggle {
-  margin: 0;
-}
-
-.catalog-pay-status {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-[data-pay-status="estimated"] .role-pay {
-  color: var(--text);
-}
-
-.catalog-variants {
-  min-width: 0;
-  border-bottom: 1px dashed var(--line);
-}
-
-.catalog-variants summary {
-  display: list-item;
-  padding: 1rem 1.25rem;
-  cursor: pointer;
-  overflow-wrap: anywhere;
-}
-
-.catalog-variants summary > span {
-  display: block;
-}
-
-.catalog-variant-count {
-  margin-top: 0.375rem;
-  color: var(--ink);
-  text-decoration: underline;
-}
-
-.role-card .card-title a,
-.role-card .card-tags {
-  overflow-wrap: anywhere;
 }

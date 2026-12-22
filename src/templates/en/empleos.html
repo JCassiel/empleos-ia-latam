@@ -3,7 +3,6 @@
   <div class="container">
     <h1 class="page-title">Paid AI training projects</h1>
     <p class="page-subtitle">{{ mx_roles_count }} of {{ roles_count }} open roles on this page are listed as eligible from Mexico. Each vacancy includes the requirements and the link to apply.</p>
-    <p class="catalog-guide"><a href="/en/mexico/">Guide to working from Mexico</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="titulo-listado-roles">
@@ -16,58 +15,46 @@
         <p class="filter-note" id="noexp-note" hidden></p>
       </div>
     </div>
+    <button type="button" class="btn btn--accent filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="roles-filters">
+      <span class="filters-toggle-label">Filters</span>
+      <span class="filters-count" id="filters-count" hidden>0</span>
+      <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
+    </button>
     <form class="filters" id="roles-filters" aria-label="Filter roles" hidden>
-      <div class="catalog-primary">
+      <div class="filter-toolbar">
         <div class="filter-group">
           <label for="filter-search">Search by keyword</label>
           <input id="filter-search" name="q" type="search" placeholder="Title, platform, or skill" autocomplete="off">
         </div>
         <div class="filter-group">
-          <label for="catalog-idioma">Role language</label>
-          <select id="catalog-idioma" name="idioma" data-catalog-select>{{{ language_options }}}</select>
+          <label for="sort-roles">Sort by</label>
+          <select id="sort-roles" name="orden">
+            <option value="">By platform</option>
+            <option value="paga">Highest pay</option>
+            <option value="recientes">Most recent</option>
+            <option value="faciles">Easiest</option>
+          </select>
         </div>
-        <div class="filter-group">
-          <label for="catalog-tipo">Specialty</label>
-          <select id="catalog-tipo" name="tipo" data-catalog-select>{{{ specialty_options }}}</select>
-        </div>
-        <div class="filter-group">
-          <label for="catalog-piso">Minimum posted pay (USD/hr)</label>
-          <select id="catalog-piso" name="piso" data-catalog-select><option value="">Any</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="30">$30</option><option value="40">$40</option></select>
-        </div>
-      </div>
-      <div class="catalog-filter-actions">
-        <button type="button" class="btn btn--secondary filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="catalog-more-filters">
-          <span class="filters-toggle-label">More filters</span>
-          <span class="filters-count" id="filters-count" hidden>0</span>
-          <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
-        </button>
         <button type="button" id="filter-reset" class="btn btn--secondary">Clear filters</button>
       </div>
-      <div id="catalog-more-filters" hidden>
-        <div class="filter-toolbar">
-          <div class="filter-group">
-            <label for="sort-roles">Sort by</label>
-            <select id="sort-roles" name="orden">
-              <option value="">By platform</option>
-              <option value="paga">Highest posted hourly rate (USD)</option>
-              <option value="recientes">Most recent</option>
-              <option value="faciles">Easiest</option>
-            </select>
-          </div>
-        </div>
-        <fieldset class="choice-group" data-filter="plataforma">
-          <legend>Platform</legend><div class="chips-list">{{{ platform_buttons_html }}}</div>
-        </fieldset>
-        <fieldset class="choice-group" data-filter="dificultad">
-          <legend>Difficulty</legend><div class="chips-list">{{{ difficulty_buttons_html }}}</div>
-        </fieldset>
-        <fieldset class="choice-group" data-filter="paga">
-          <legend>Pay</legend><div class="chips-list">{{{ pay_buttons_html }}}</div>
-        </fieldset>
-        <fieldset class="choice-group" data-filter="sin_experiencia">
-          <legend>No experience</legend><div class="chips-list">{{{ noexp_buttons_html }}}</div>
-        </fieldset>
-      </div>
+      <fieldset class="choice-group" data-filter="plataforma">
+        <legend>Platform</legend><div class="chips-list">{{{ platform_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="dificultad">
+        <legend>Difficulty</legend><div class="chips-list">{{{ difficulty_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="tipo">
+        <legend>Type of work</legend><div class="chips-list">{{{ type_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="paga">
+        <legend>Pay</legend><div class="chips-list">{{{ pay_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="minimo">
+        <legend>Minimum pay per hour</legend><div class="chips-list">{{{ minpay_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="sin_experiencia">
+        <legend>No experience</legend><div class="chips-list">{{{ noexp_buttons_html }}}</div>
+      </fieldset>
       <fieldset class="choice-group" id="profile-filters" hidden>
         <legend>Recommender preferences</legend>
         <div class="chips-list" id="profile-chips"></div>
@@ -83,9 +70,7 @@
       {{{ grouped_roles_html }}}
     </div>
     <div id="roles-sorted" class="ledger" hidden></div>
-    <div class="empty-state" id="roles-empty" hidden>
-      <p>No roles match these filters. Clear them or try a different language, specialty or rate.</p>
-      <button type="button" class="btn btn--secondary" id="filter-reset-empty">Clear filters</button>
-    </div>
+    {{{ pay_header_html }}}
+    <p class="empty-state" id="roles-empty" hidden>No role matches your filters. Change an option or use “Clear filters” to see all vacancies.</p>
   </div>
 </section>

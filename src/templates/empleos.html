@@ -3,7 +3,6 @@
   <div class="container">
     <h1 class="page-title">Proyectos pagados de entrenamiento de IA</h1>
     <p class="page-subtitle">{{ mx_roles_count }} de {{ roles_count }} vacantes abiertas en este listado figuran como elegibles desde México. Cada vacante incluye los requisitos y el enlace para postularte.</p>
-    <p class="catalog-guide"><a href="/mexico/#que-esperar">Guía para trabajar desde México</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="titulo-listado-roles">
@@ -16,58 +15,46 @@
         <p class="filter-note" id="noexp-note" hidden></p>
       </div>
     </div>
+    <button type="button" class="btn btn--accent filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="roles-filters">
+      <span class="filters-toggle-label">Filtros</span>
+      <span class="filters-count" id="filters-count" hidden>0</span>
+      <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
+    </button>
     <form class="filters" id="roles-filters" aria-label="Filtrar roles" hidden>
-      <div class="catalog-primary">
+      <div class="filter-toolbar">
         <div class="filter-group">
           <label for="filter-search">Buscar por palabra</label>
           <input id="filter-search" name="q" type="search" placeholder="Título, plataforma o habilidad" autocomplete="off">
         </div>
         <div class="filter-group">
-          <label for="catalog-idioma">Idioma del rol</label>
-          <select id="catalog-idioma" name="idioma" data-catalog-select>{{{ language_options }}}</select>
+          <label for="sort-roles">Ordenar por</label>
+          <select id="sort-roles" name="orden">
+            <option value="">Por plataforma</option>
+            <option value="paga">Mayor paga</option>
+            <option value="recientes">Más recientes</option>
+            <option value="faciles">Más fáciles</option>
+          </select>
         </div>
-        <div class="filter-group">
-          <label for="catalog-tipo">Especialidad</label>
-          <select id="catalog-tipo" name="tipo" data-catalog-select>{{{ specialty_options }}}</select>
-        </div>
-        <div class="filter-group">
-          <label for="catalog-piso">Paga mínima publicada (USD/hora)</label>
-          <select id="catalog-piso" name="piso" data-catalog-select><option value="">Cualquiera</option><option value="10">$10</option><option value="15">$15</option><option value="20">$20</option><option value="30">$30</option><option value="40">$40</option></select>
-        </div>
-      </div>
-      <div class="catalog-filter-actions">
-        <button type="button" class="btn btn--secondary filters-toggle" id="filters-toggle" aria-expanded="false" aria-controls="catalog-more-filters">
-          <span class="filters-toggle-label">Más filtros</span>
-          <span class="filters-count" id="filters-count" hidden>0</span>
-          <span class="filters-toggle-chevron" aria-hidden="true">▾</span>
-        </button>
         <button type="button" id="filter-reset" class="btn btn--secondary">Limpiar filtros</button>
       </div>
-      <div id="catalog-more-filters" hidden>
-        <div class="filter-toolbar">
-          <div class="filter-group">
-            <label for="sort-roles">Ordenar por</label>
-            <select id="sort-roles" name="orden">
-              <option value="">Por plataforma</option>
-              <option value="paga">Tarifa máxima publicada (USD/hora)</option>
-              <option value="recientes">Más recientes</option>
-              <option value="faciles">Más fáciles</option>
-            </select>
-          </div>
-        </div>
-        <fieldset class="choice-group" data-filter="plataforma">
-          <legend>Plataforma</legend><div class="chips-list">{{{ platform_buttons_html }}}</div>
-        </fieldset>
-        <fieldset class="choice-group" data-filter="dificultad">
-          <legend>Dificultad</legend><div class="chips-list">{{{ difficulty_buttons_html }}}</div>
-        </fieldset>
-        <fieldset class="choice-group" data-filter="paga">
-          <legend>Paga</legend><div class="chips-list">{{{ pay_buttons_html }}}</div>
-        </fieldset>
-        <fieldset class="choice-group" data-filter="sin_experiencia">
-          <legend>Sin experiencia</legend><div class="chips-list">{{{ noexp_buttons_html }}}</div>
-        </fieldset>
-      </div>
+      <fieldset class="choice-group" data-filter="plataforma">
+        <legend>Plataforma</legend><div class="chips-list">{{{ platform_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="dificultad">
+        <legend>Dificultad</legend><div class="chips-list">{{{ difficulty_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="tipo">
+        <legend>Tipo de trabajo</legend><div class="chips-list">{{{ type_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="paga">
+        <legend>Paga</legend><div class="chips-list">{{{ pay_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="minimo">
+        <legend>Paga mínima por hora</legend><div class="chips-list">{{{ minpay_buttons_html }}}</div>
+      </fieldset>
+      <fieldset class="choice-group" data-filter="sin_experiencia">
+        <legend>Sin experiencia</legend><div class="chips-list">{{{ noexp_buttons_html }}}</div>
+      </fieldset>
       <fieldset class="choice-group" id="profile-filters" hidden>
         <legend>Preferencias del recomendador</legend>
         <div class="chips-list" id="profile-chips"></div>
@@ -83,10 +70,8 @@
       {{{ grouped_roles_html }}}
     </div>
     <div id="roles-sorted" class="ledger" hidden></div>
-    <div class="empty-state" id="roles-empty" hidden>
-      <p>Ningún rol coincide. Limpia los filtros o prueba otro idioma, especialidad o tarifa.</p>
-      <button type="button" class="btn btn--secondary" id="filter-reset-empty">Limpiar filtros</button>
-    </div>
+    {{{ pay_header_html }}}
+    <p class="empty-state" id="roles-empty" hidden>Ningún rol coincide con tus filtros. Cambia una opción o usa «Limpiar filtros» para ver todas las vacantes.</p>
   </div>
 </section>
 {{{ comunidad_html }}}

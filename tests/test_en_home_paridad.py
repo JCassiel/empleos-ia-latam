@@ -9,10 +9,9 @@ def test_en_home_paridad_es():
     # Título primero, sin kicker de radar
     assert "AI JOBS" not in t
     assert t.index("<h1") < t.index('class="mode-toggle"')
-    mode_toggle = t.split('class="mode-toggle"', 1)[1].split("</nav>", 1)[0]
-    assert ">AI Training</a>" in mode_toggle and ">LATAM Jobs</a>" in mode_toggle
-    assert "roles_count" not in mode_toggle and "platforms_count" not in mode_toggle
-    assert t.index("{{ roles_count }} open roles · Latest review on {{ reviewed_label }}") < t.index('class="mode-toggle"')
+    # Cápsula sin números
+    assert ">AI Training</a>" in t and ">LATAM Jobs</a>" in t
+    assert "roles_count" not in t and "platforms_count" not in t
     # Match grande + buscador sin selector MX + filtros tras botón
     assert "Match with roles" in t and "hero-match-btn" in t
     assert "country-select" not in t and ">Filters</a>" in t

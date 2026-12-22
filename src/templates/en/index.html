@@ -50,24 +50,26 @@ html:has(#en-mesa[open]){overflow:hidden}
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-content">
-      <h1 class="hero-title">Train <span class="hero-grad">AI from Mexico</span></h1>
-      <p class="hero-subtitle">Explore remote roles and check pay, eligible countries, and language before you apply.</p>
-      <p class="section-meta">{{ roles_count }} open roles · Latest review on {{ reviewed_label }}</p>
-      <div class="hero-match">
-        <a class="hero-match-btn" href="/en/jobs/">Browse roles</a>
-        <a class="btn btn--secondary" href="/en/mexico/">Mexico guide</a>
-      </div>
+      <h1 class="hero-title">Train <span class="hero-grad">artificial intelligence</span> from Mexico, with clear rules and rates.</h1>
+      <p class="hero-subtitle">Remote AI training work, eligible from Mexico and LATAM. Clear pay, direct link. Eligibility, review and pay depend on each platform.</p>
       <nav class="mode-toggle" aria-label="Job type">
         <a href="/en/" aria-current="page">AI Training</a>
         <a href="/empleos-latam/?utm_source=home-en&amp;utm_medium=mode-toggle">LATAM Jobs</a>
       </nav>
+      <div class="hero-match">
+        <a class="hero-match-btn" href="/descubre/?utm_source=home-en&amp;utm_medium=hero">♥ Match with roles</a>
+        <div class="hero-match-card" aria-hidden="true">
+          <strong>Swipe to decide</strong>
+          <span>→ save it · ← skip it</span>
+          <span>Apply without leaving the deck</span>
+        </div>
+      </div>
       <form class="en-search" action="/en/jobs/" method="get" role="search">
         <label class="sr-only" for="en-home-search">Search roles in English or Spanish</label>
-        <input id="en-home-search" name="q" type="search" autocomplete="off" placeholder="Spanish, code…">
+        <input id="en-home-search" name="q" type="search" autocomplete="off" placeholder="Spanish, code, voice…">
         <a class="btn btn--secondary" href="/en/jobs/#filters-toggle" aria-label="Open filters on the roles board">Filters</a>
         <button class="btn btn--primary" type="submit">Search</button>
       </form>
-      <p><a href="/descubre/?utm_source=home-en&amp;utm_medium=hero">♥ Match with roles</a></p>
     </div>
   </div>
 </section>
@@ -119,7 +121,7 @@ html:has(#en-mesa[open]){overflow:hidden}
     <div class="section-header">
       <div>
         <h2 id="titulo-destacados" class="section-title">Featured roles</h2>
-        <p class="section-meta">Roles listed as eligible from Mexico. Posted hourly rates appear first.</p>
+        <p class="section-meta">Highest posted rates first, eligible from Mexico. Posted pay is not guaranteed income.</p>
       </div>
       <div class="en-featured-actions">
         <button class="btn btn--secondary en-saved-desktop" type="button" data-open="mesa" aria-haspopup="dialog" aria-controls="en-mesa">Saved jobs</button>

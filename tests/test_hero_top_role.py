@@ -30,6 +30,5 @@ def test_home_sin_paga_inventada(tmp_path):
     B.build_site(out)
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "AI Trainer · Remoto" not in home
-    assert '<a class="hero-match-btn" href="/empleos/">Explorar vacantes</a>' in home
-    assert '<a class="mini-card" href="/empleos/' not in home
-    assert "MAYOR TARIFA PUBLICADA" not in home
+    assert '<a class="mini-card" href="/empleos/' in home
+    assert "MAYOR TARIFA PUBLICADA" in home and "&lt;a class" not in home

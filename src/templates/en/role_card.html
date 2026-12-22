@@ -1,14 +1,16 @@
+<!-- src/templates/en/role_card.html — v5.2 (5 Dec 2026, item 1):
+     simplified list card: title | platform + difficulty | hourly pay
+     (full range, single rate or "Pay not published") + honest hours
+     note + verification date + link to /como-verificamos/. No monthly
+     (item 1: the hourly rate is the only pay fact; no fixed salary,
+     no guaranteed hours). Keeps .role-card, the filter data-* attrs,
+     the JSON-LD and the .btn button fixed by tests and main.js. -->
 <article
   class="card role-card"
   id="rol-{{ id }}"
   data-platform="{{ platform }}"
   data-difficulty="{{ difficulty }}"
-  data-type="{{ type_filter }}"
-  data-language="{{ catalog_language }}"
-  data-pay-status="{{ pay_status }}"
-  data-pay-floor="{{ pay_floor }}"
-  data-eligibility="{{ eligibility_label }}"
-  data-language-label="{{ language_label }}"
+  data-type="{{ type }}"
   data-has-pay="{{ has_pay }}"
   data-pay-top="{{ pay_top }}"
   data-sin-experiencia="{{ sin_experiencia }}"
@@ -28,19 +30,15 @@
 
       <h3 class="card-title"><a href="/en/jobs/{{ id }}/">{{ title }}</a></h3>
 
-      <p class="{{ pay_class }}">{{ pay_display }}</p>
-      <p class="catalog-pay-status">{{ pay_status_label }}</p>
       <ul class="card-tags" aria-label="Role details">
-        <li class="tag">{{ eligibility_label }}</li>
-        <li class="tag">Language: {{ language_label }}</li>
-        <li class="tag">{{ type }}</li>
-        <li class="tag">{{ requirements_label }}</li>
+        <li class="tag">{{ location }}</li>
       </ul>
       {{{ semaforo_badge_html }}}
     </div>
 
     <div class="ledger-pay">
       <div class="role-pay-block">
+        <p class="{{ pay_class }}">{{ pay_display }}</p>
         {{{ hours_note_html }}}
         {{{ verified_html }}}
         {{{ como_verificamos_html }}}
