@@ -1732,6 +1732,33 @@ def render_post_markdown(md_text: str) -> str:
     return markdown.markdown(md_text, extensions=["tables"])
 
 
+def post_deck_key_points_html(post: dict[str, Any], lang: str = "es") -> tuple[str, str]:
+    """Bajada (deck) y caja «En corto» desde frontmatter opcional.
+
+    `deck:` una frase que añade información (no repite el título) y
+    `key_points:` lista JSON de 3 puntos. Sin esos campos devuelve
+    ("", "") y la guía se renderiza como antes.
+    """
+    deck = post.get("deck")
+    deck_html = ""
+    if isinstance(deck, str) and deck.strip():
+        deck_html = f'<p class="post-deck">{html.escape(deck.strip())}</p>'
+    points = post.get("key_points")
+    key_points_html = ""
+    if (
+        isinstance(points, list)
+        and len(points) == 3
+        and all(isinstance(p, str) and p.strip() for p in points)
+    ):
+        label = "In short" if lang == "en" else "En corto"
+        items = "".join(f"<li>{html.escape(p.strip())}</li>" for p in points)
+        key_points_html = (
+            f'<aside class="key-points" aria-label="{label}">'
+            f"<strong>{label}</strong><ul>{items}</ul></aside>"
+        )
+    return deck_html, key_points_html
+
+
 def load_country_extra(slug: str) -> str:
     """Contenido profundo opcional de una página de país (T-MX).
 
@@ -1813,6 +1840,16 @@ def validate_post_file(
                     file_errors.append(
                         "la fecha de actualización es anterior a la de publicación"
                     )
+    deck = frontmatter.get("deck")
+    if deck is not None and (not isinstance(deck, str) or not deck.strip() or len(deck) > 220):
+        file_errors.append("'deck' debe ser una frase de hasta 220 caracteres")
+    key_points = frontmatter.get("key_points")
+    if key_points is not None and (
+        not isinstance(key_points, list)
+        or len(key_points) != 3
+        or not all(isinstance(p, str) and p.strip() and len(p) <= 180 for p in key_points)
+    ):
+        file_errors.append("'key_points' debe ser una lista de 3 puntos de hasta 180 caracteres")
     platform = frontmatter.get("platform")
     if platform is not None and platform not in platforms_by_id:
         file_errors.append(f"plataforma desconocida: {platform!r}")
@@ -12350,6 +12387,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "date_label": post["date_label"],
                 "updated_html": updated_html,
                 "platform_html": platform_html,
+                "deck_html": post_deck_key_points_html(post)[0],
+                "key_points_html": post_deck_key_points_html(post)[1],
                 "body_html": post["body_html"],
                 "image_html": image_html,
                 "share_url": whatsapp_share_url(
@@ -12480,6 +12519,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "date_label": post["date_label"],
                 "updated_html": en_updated_html,
                 "platform_html": en_platform_html,
+                "deck_html": post_deck_key_points_html(post, "en")[0],
+                "key_points_html": post_deck_key_points_html(post, "en")[1],
                 "body_html": post["body_html"],
                 "image_html": en_image_html,
                 "share_url": whatsapp_share_url(

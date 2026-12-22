@@ -9,6 +9,8 @@ tags: ["anyoneai", "plataformas", "guía"]
 image: "anyoneai-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "No es para generalistas: casi todo es finanzas, contabilidad, ciencia o tecnología, y la credencial pesa más que la velocidad."
+key_points: ["14 roles elegibles desde México con referido al 19 dic 2026, de US$30 a US$150/hora publicados.", "9 de los 14 son de dificultad alta; 8 son de finanzas y contabilidad.", "Tarifa publicada no es ingreso asegurado: depende de pasar la selección y de las horas asignadas."]
 ---
 
 AnyoneAI aparece en los directorios globales con cifras enormes —aitrainers.jobs lista hoy 157 vacantes abiertas en todo el mundo, solo 2 en español, con mediana de US$55/hora— pero eso no te dice qué puedes postular desde México. Aquí va el subconjunto útil: al corte del 19 de diciembre de 2026, TrabajaIA lista **14 roles de AnyoneAI elegibles desde México con enlace de referido, de US$30 a US$150/hora; 13 se reverificaron el 19 de diciembre y uno el 17**. No es una plataforma generalista: 9 roles son de dificultad alta y casi todo es finanzas, contabilidad, ciencia o tecnología.
