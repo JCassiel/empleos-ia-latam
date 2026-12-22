@@ -1,0 +1,74 @@
+.comunidad {
+  max-width: 72rem;
+  margin: 2rem auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--copper);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.comunidad [hidden] { display: none; }
+.comunidad-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+}
+.comunidad h2 { font: 700 clamp(1.65rem, 4vw, 2.3rem) var(--font-serif, Georgia, serif); }
+.comunidad h3 { margin-block: 1rem .5rem; }
+.comunidad p { margin-block: .35rem .65rem; }
+.comunidad a { color: var(--ink-blue); text-decoration: underline; }
+.comunidad-alias {
+  padding: .4rem .75rem;
+  border-radius: 999px;
+  background: var(--subtle);
+  color: var(--ink-blue);
+  font-weight: 700;
+}
+.comunidad-form {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+  padding-block: .75rem 1rem;
+}
+.comunidad-form > div { min-width: 0; max-width: 100%; }
+.comunidad-form label { display: block; font-weight: 700; }
+.comunidad :is(input, select) {
+  width: 100%;
+  max-width: 34rem;
+  min-height: 44px;
+  padding: .5rem .7rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.comunidad-views, .comunidad-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.comunidad-btn {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.comunidad :is(.comunidad-primary, [aria-pressed="true"]) {
+  border-color: var(--copper);
+  background: var(--copper);
+  color: var(--copper-fg);
+}
+.comunidad-btn:disabled { cursor: default; opacity: .7; }
+.comunidad-btn:focus-visible { outline: 2px solid var(--ink-blue); outline-offset: 2px; }
+.comunidad-list { display: grid; gap: .65rem; padding-inline-start: 1.4rem; margin-block: .75rem; }
+.comunidad-list li {
+  padding: .65rem .85rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.comunidad-list time { color: var(--muted); }

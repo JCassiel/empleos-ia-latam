@@ -7832,6 +7832,7 @@ def render_role_detail(
     total_ai_count: int | None = None,
     eligibility_open_roles: list | None = None,
     platform_by_id: dict | None = None,
+    comunidad_html: str = "",
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -8040,6 +8041,7 @@ def render_role_detail(
             "related_roles_html": related_roles_html,
             "related_posts_html": related_posts_html,
             "jsonld_html": jsonld_html,
+            "comunidad_html": comunidad_html,
         },
     )
 
@@ -9189,6 +9191,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     css_version = asset_version(STYLES_FILE)
     js_version = asset_version(JS_FILE)
+    comunidad_tpl = load_template(TEMPLATES_DIR / "comunidad.html")
+    comunidad_assets = {
+        "css_version": asset_version(SRC_DIR / "styles" / "comunidad.css"),
+        "js_version": asset_version(TEMPLATES_DIR / "comunidad.js"),
+    }
+    comunidad_html = render_template(comunidad_tpl, {**comunidad_assets, "job_id": ""})
 
     def render_page(
         page_title: str,
@@ -9338,13 +9346,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     faq_jsonld_html = build_faq_jsonld(faq_pay)
     paid_roles_count = sum(1 for r in v5_roles_payload if r["hasPay"])
     home_page_title = f"{site['h1']} — {site['site_name']}"
-    pages: dict[str, str] = {}
+    pages: dict[str, str] = {
+        "data/comunidad-vacantes.json": json.dumps(
+            [{"id": role["id"], "titulo": role["title"]} for role in open_roles],
+            ensure_ascii=False,
+        ) + "\n",
+    }
     home_bottom_nav_css = load_template(ROOT_DIR / "src" / "styles" / "home-bottom-nav.css")
     pages["index.html"] = render_template(
         index_tpl,
         {
             "home_bottom_nav_html": home_bottom_nav(),
             "home_bottom_nav_css": home_bottom_nav_css,
+            "comunidad_html": comunidad_html,
             "language": site["language"],
             "og_locale": "es_MX",
             "site_name": site["site_name"],
@@ -9444,6 +9458,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     empleos_content = render_template(
         empleos_tpl,
         {
+            "comunidad_html": comunidad_html,
             "roles_count": str(len(open_roles)),
             "mx_roles_count": str(mx_roles_count),
             "platforms_count": str(len(active_platforms)),
@@ -9539,6 +9554,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             total_ai_count=len(open_roles),
             eligibility_open_roles=open_roles,
             platform_by_id=platform_by_id,
+            comunidad_html=render_template(comunidad_tpl, {**comunidad_assets, "job_id": role["id"]}),
         )
         rel_path = f"empleos/{role['id']}/index.html"
         pages[rel_path] = render_page(
@@ -14248,6 +14264,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
         shutil.copy2(STYLES_FILE, tmp_dir / "main.css")
         shutil.copy2(JS_FILE, tmp_dir / "main.js")
+        shutil.copy2(SRC_DIR / "styles" / "comunidad.css", tmp_dir / "comunidad.css")
+        shutil.copy2(TEMPLATES_DIR / "comunidad.js", tmp_dir / "comunidad.js")
         if FAVICON_FILE.is_file():
             shutil.copy2(FAVICON_FILE, tmp_dir / "favicon.svg")
 

@@ -27,6 +27,8 @@ pip install --break-system-packages markdown
 
 Los tests usan además `pytest` y `jsonschema` (`pip install pytest jsonschema`).
 
+La configuración y operación de la comunidad está en [Comunidad TrabajaIA](COMUNIDAD.md).
+
 ## Actualización diaria (automática, conectada 1 dic 2026)
 
 1. Corre la revisión diaria de vacantes (cron `ai-training-vacancies-daily-check`,

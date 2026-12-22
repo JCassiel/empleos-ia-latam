@@ -16,6 +16,10 @@ const SECURITY_HEADERS = {
 
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === COMUNIDAD || url.pathname.startsWith(COMUNIDAD + "/")) {
+      return comunidad(request, env, url);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
@@ -23,7 +27,7 @@ export default {
     }
     // Solo el widget /embed/ puede incrustarse en sitios ajenos
     // (blogs/Notion/Discord); el resto sigue DENY anti-clickjacking.
-    const path = new URL(request.url).pathname;
+    const path = url.pathname;
     if (path === "/embed" || path.startsWith("/embed/")) {
       headers.delete("X-Frame-Options");
       headers.set("Content-Security-Policy", "frame-ancestors *");
@@ -42,3 +46,318 @@ export default {
     });
   },
 };
+
+const COMUNIDAD = "/api/comunidad";
+const PREFIX = "comunidad:v1:";
+const RETENTION = 30 * 86400;
+const JOB_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const COMMENT_ID = /^[a-f0-9]{64}$/;
+const CURSOR = /^\d{13}\.[a-f0-9]{64}$/;
+const POST_FIELDS = new Map([
+  ["comentario", ["jobId", "texto"]],
+  ["voto", ["tipo", "id"]],
+  ["reporte", ["id"]],
+]);
+const RATE = { comentario: 4, voto: 15, reporte: 5 };
+const PROFANITY = /^(?:put[oa]s?|mierdas?|pendej[oa]s?|ching(?:a|ar|ad[oa]s?)|cabr[oó]n(?:es)?|gilipol{1,2}as?|imbecil(?:es)?|vergas?|cojon(?:es)?|culer[oa]s?|joder)$/u;
+const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", "@": "a", "$": "s", "!": "i" };
+
+class ApiError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function invalid(message) {
+  throw new ApiError(400, message);
+}
+
+function json(data, status = 200, extraHeaders = {}) {
+  return Response.json(data, {
+    status,
+    headers: {
+      ...SECURITY_HEADERS,
+      "Cache-Control": "no-store",
+      "X-Robots-Tag": "noindex",
+      ...extraHeaders,
+    },
+  });
+}
+
+function normalizeComment(value) {
+  const normalized = value.normalize("NFKC");
+  if (/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(normalized)) {
+    invalid("El comentario contiene caracteres de control o invisibles.");
+  }
+  const text = normalized.trim();
+  const length = [...text].length;
+  if (length < 3 || length > 180) invalid("Escribe entre 3 y 180 caracteres.");
+  const folded = text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  if (/[<>]|&(?:lt|gt|#x?\w+);?|\bon[a-z]+\s*=|\b(?:javascript|vbscript|data)\s*:/.test(folded)) {
+    invalid("No se permiten etiquetas, eventos HTML ni enlaces de código.");
+  }
+  if (/\{\{|\}\}|\$\{|<%|\[\[|\.\.[/\\]|%(?:00|25|2e|2f|3c|3e|5c)|\\(?:x[\da-f]{2}|u[\da-f]{4})|\$\s*(?:ne|eq|gt|gte|lt|lte|or|and|regex|where|in|exists)\b|\b(?:union\s+(?:all\s+)?select|select\b.+\bfrom|drop\s+(?:table|database)|insert\s+into|delete\s+from|update\b.+\bset|(?:or|and)\s+['"]?\d+['"]?\s*=|eval\s*\(|document\s*\.|window\s*\.)/u.test(folded)) {
+    invalid("El comentario contiene un patrón de código o inyección.");
+  }
+  const plainWords = folded.match(/[a-z]+/g) ?? [];
+  const leetWords = folded.replace(/[0134578@$]|!(?=[a-z])/g, char => LEET[char]).match(/[a-z]+/g) ?? [];
+  const words = [...plainWords, ...leetWords];
+  if (words.some(word => PROFANITY.test(word) || PROFANITY.test(word.replace(/([a-z])\1+/g, "$1")))) {
+    invalid("Cuéntanos tu experiencia sin insultos ni groserías.");
+  }
+  return text;
+}
+
+async function readBody(request, fields) {
+  if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get("Content-Type") ?? "")) {
+    invalid("Envía los datos como application/json en UTF-8.");
+  }
+  if (!request.body) invalid("Faltan los datos JSON.");
+  const reader = request.body.getReader();
+  const bytes = new Uint8Array(4096);
+  let length = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (length + value.length > bytes.length) {
+      await reader.cancel();
+      invalid("El cuerpo JSON supera 4096 bytes.");
+    }
+    bytes.set(value, length);
+    length += value.length;
+  }
+  let raw;
+  try {
+    raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, length));
+    JSON.parse(raw);
+  } catch {
+    invalid("El cuerpo debe ser JSON válido en UTF-8.");
+  }
+  // The write schema is a flat object of strings. Read pairs separately so
+  // JSON.parse cannot silently overwrite repeated keys.
+  const quoted = String.raw`"(?:[^"\\]|\\.)*"`;
+  const pair = new RegExp(`(${quoted})\\s*:\\s*(${quoted})`, "g");
+  const shape = new RegExp(`^\\s*\\{\\s*(?:${pair.source})(?:\\s*,\\s*(?:${pair.source}))*\\s*\\}\\s*$`);
+  if (!shape.test(raw)) invalid("Envía únicamente los campos de texto requeridos.");
+  const body = Object.create(null);
+  for (const [, name, value] of raw.matchAll(pair)) {
+    const key = JSON.parse(name);
+    if (!fields.includes(key) || Object.hasOwn(body, key)) invalid("Hay un campo desconocido o repetido.");
+    body[key] = JSON.parse(value);
+  }
+  if (Object.keys(body).length !== fields.length) invalid("Faltan campos requeridos.");
+  return body;
+}
+
+function readQuery(url, action) {
+  const options = new Map();
+  for (const [key, value] of url.searchParams) {
+    if (action !== "feed" || !["limit", "cursor", "jobId"].includes(key) || options.has(key)) {
+      invalid("Hay un parámetro desconocido o repetido.");
+    }
+    options.set(key, value);
+  }
+  const limit = options.get("limit") ?? "10";
+  const cursor = options.get("cursor");
+  if (!["5", "10", "20"].includes(limit)) invalid("El límite debe ser 5, 10 o 20.");
+  if (cursor !== undefined && !CURSOR.test(cursor)) invalid("El cursor no es válido.");
+  return { limit: Number(limit), cursor, jobId: options.get("jobId") };
+}
+
+async function getCatalog(request, env) {
+  const response = await env.ASSETS.fetch(new URL("/data/comunidad-vacantes.json", request.url));
+  if (!response.ok) throw new Error("Catálogo de comunidad no disponible");
+  return new Map((await response.json()).map(job => [job.id, job]));
+}
+
+function checkJob(id, catalog) {
+  if (id.length > 160 || !JOB_ID.test(id) || !catalog.has(id)) invalid("La vacante no pertenece al catálogo abierto.");
+}
+
+const encode = value => new TextEncoder().encode(value);
+const hex = buffer => Array.from(new Uint8Array(buffer), byte => byte.toString(16).padStart(2, "0")).join("");
+
+async function guestId(request, secret) {
+  const key = await crypto.subtle.importKey("raw", encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const signals = [
+    request.headers.get("CF-Connecting-IP") ?? "",
+    (request.headers.get("User-Agent") ?? "").slice(0, 512),
+  ];
+  return hex(await crypto.subtle.sign("HMAC", key, encode(JSON.stringify(signals))));
+}
+
+function alias(guest) {
+  const adjectives = ["Ágil", "Curioso", "Audaz", "Tenaz", "Veloz", "Solar"];
+  const animals = ["Ajolote", "Colibrí", "Carpincho", "Jaguar", "Quetzal", "Tucán"];
+  return adjectives[parseInt(guest.slice(0, 4), 16) % adjectives.length] + " "
+    + animals[parseInt(guest.slice(4, 8), 16) % animals.length] + " "
+    + (100 + parseInt(guest.slice(8, 12), 16) % 900);
+}
+
+async function listAll(kv, suffix) {
+  const keys = [];
+  let cursor;
+  for (let page = 0; page < 8; page++) {
+    const result = await kv.list({ prefix: PREFIX + suffix, limit: 1000, cursor });
+    keys.push(...result.keys);
+    if (result.list_complete) return keys;
+    cursor = result.cursor;
+  }
+  throw new ApiError(503, "La comunidad tiene mucha actividad. Intenta de nuevo más tarde.");
+}
+
+async function rateLimit(kv, action, guest, now) {
+  const minute = Math.floor(now / 60000);
+  const prefix = PREFIX + `limite:${action}:${guest}:${minute}:`;
+  const entries = await kv.list({ prefix, limit: RATE[action] });
+  if (entries.keys.length >= RATE[action] || !entries.list_complete) {
+    throw new ApiError(429, "Vas muy rápido. Prueba de nuevo en un minuto.");
+  }
+  await kv.put(prefix + crypto.randomUUID(), "", { expirationTtl: 120 });
+}
+
+async function writeCommunity(kv, action, body, catalog, guest, now) {
+  let text;
+  if (action === "comentario") {
+    checkJob(body.jobId, catalog);
+    text = normalizeComment(body.texto);
+  } else if (action === "voto" && body.tipo === "vacante") {
+    checkJob(body.id, catalog);
+  } else {
+    if ((action === "voto" && body.tipo !== "comentario") || !COMMENT_ID.test(body.id)) {
+      invalid("El tipo o ID del comentario no es válido.");
+    }
+  }
+  await rateLimit(kv, action, guest, now);
+  let retention = { expirationTtl: RETENTION };
+  if (action === "comentario") {
+    const id = hex(await crypto.subtle.digest("SHA-256", encode(JSON.stringify([guest, body.jobId, text]))));
+    const key = PREFIX + "comentario:" + id;
+    if (await kv.get(key) !== null) throw new ApiError(409, "Ya publicaste ese comentario en esta vacante.");
+    const comment = { id, jobId: body.jobId, texto: text, alias: alias(guest), fecha: now };
+    await kv.put(key, JSON.stringify({ jobId: comment.jobId, fecha: now }), {
+      expiration: Math.floor(now / 1000) + RETENTION,
+      metadata: comment,
+    });
+    return json({ comentario: comment }, 201);
+  }
+  if (action === "reporte" || body.tipo === "comentario") {
+    const comment = await kv.get(PREFIX + "comentario:" + body.id, "json");
+    const expiration = comment ? Math.floor(comment.fecha / 1000) + RETENTION : 0;
+    if (!comment || !catalog.has(comment.jobId) || expiration - Math.ceil(now / 1000) < 60) {
+      invalid("El comentario no está disponible.");
+    }
+    retention = { expiration };
+  }
+  if (action === "reporte") {
+    const prefix = PREFIX + "reporte:" + body.id + ":";
+    const key = prefix + guest;
+    if (await kv.get(key) === null) await kv.put(key, "", retention);
+    const reports = await kv.list({ prefix, limit: 3 });
+    const distinct = new Set(reports.keys.map(entry => entry.name));
+    distinct.add(key);
+    return json({ reportado: true, oculto: distinct.size >= 3 });
+  }
+  if (body.tipo === "comentario") {
+    const reports = await kv.list({ prefix: PREFIX + "reporte:" + body.id + ":", limit: 3 });
+    if (reports.keys.length >= 3) invalid("El comentario no está disponible.");
+  }
+  const key = PREFIX + `voto:${body.tipo}:${body.id}:${guest}`;
+  if (await kv.get(key) === null) await kv.put(key, "", { ...retention, metadata: { fecha: now } });
+  return json({ votado: true });
+}
+
+const commentCursor = comment => `${comment.fecha}.${comment.id}`;
+
+async function readCommunity(kv, action, query, catalog, guest, now) {
+  const [commentKeys, voteKeys, reportKeys] = await Promise.all([
+    listAll(kv, "comentario:"), listAll(kv, "voto:"), listAll(kv, "reporte:"),
+  ]);
+  const reports = new Map();
+  for (const { name } of reportKeys) {
+    const [, id] = name.slice(PREFIX.length).split(":");
+    reports.set(id, (reports.get(id) ?? 0) + 1);
+  }
+  const votes = new Map();
+  const decay = (date, days) => 2 ** (-Math.max(0, now - date) / (days * 86400000));
+  for (const { name, metadata } of voteKeys) {
+    const [, type, id, voter] = name.slice(PREFIX.length).split(":");
+    const key = type + ":" + id;
+    const tally = votes.get(key) ?? { votos: 0, votado: false, score: 0 };
+    tally.votos++;
+    tally.votado ||= voter === guest;
+    tally.score += decay(metadata.fecha, 7);
+    votes.set(key, tally);
+  }
+  const tally = (type, id) => votes.get(type + ":" + id) ?? { votos: 0, votado: false, score: 0 };
+  function publicVotes(type, id) {
+    const { votos, votado } = tally(type, id);
+    return { votos, votado };
+  }
+  const comments = commentKeys.map(({ metadata }) => metadata)
+    .filter(comment => catalog.has(comment.jobId) && (reports.get(comment.id) ?? 0) < 3);
+  const guestAlias = alias(guest);
+  const commentRow = comment => ({
+    ...comment, titulo: catalog.get(comment.jobId).titulo,
+    ...publicVotes("comentario", comment.id),
+  });
+  const jobRow = job => ({ ...job, ...publicVotes("vacante", job.id) });
+  if (action === "feed") {
+    const page = comments.filter(comment => (!query.jobId || comment.jobId === query.jobId)
+      && (!query.cursor || commentCursor(comment) < query.cursor))
+      .sort((a, b) => commentCursor(b).localeCompare(commentCursor(a)))
+      .slice(0, query.limit + 1);
+    const hasMore = page.length > query.limit;
+    if (hasMore) page.pop();
+    return json({
+      alias: guestAlias,
+      comentarios: page.map(commentRow),
+      cursor: hasMore ? commentCursor(page.at(-1)) : null,
+      vacantes: query.jobId ? [jobRow(catalog.get(query.jobId))] : [...catalog.values()].map(jobRow),
+    });
+  }
+  const activity = new Map();
+  for (const comment of comments) {
+    const score = decay(comment.fecha, 3) + tally("comentario", comment.id).score;
+    activity.set(comment.jobId, (activity.get(comment.jobId) ?? 0) + score);
+  }
+  const rank = (a, b) => b.score - a.score || a.item.id.localeCompare(b.item.id);
+  const limit = action === "podio" ? 3 : 10;
+  const jobs = [...catalog.values()].map(job => ({
+    item: jobRow(job),
+    score: tally("vacante", job.id).score + (activity.get(job.id) ?? 0),
+  })).filter(row => row.score > 0).sort(rank).slice(0, limit).map(row => row.item);
+  if (action === "podio") return json({ alias: guestAlias, vacantes: jobs });
+  const popular = comments.map(comment => ({
+    item: commentRow(comment),
+    score: decay(comment.fecha, 3) + tally("comentario", comment.id).score,
+  })).sort(rank).slice(0, limit).map(row => row.item);
+  return json({ alias: guestAlias, vacantes: jobs, comentarios: popular });
+}
+
+async function comunidad(request, env, url) {
+  try {
+    const action = url.pathname.slice(COMUNIDAD.length + 1);
+    const read = ["feed", "populares", "podio"].includes(action);
+    if (!read && !POST_FIELDS.has(action)) throw new ApiError(404, "Ruta de comunidad desconocida.");
+    const method = read ? "GET" : "POST";
+    if (request.method !== method) return json({ error: `Usa el método ${method}.` }, 405, { Allow: method });
+    const query = readQuery(url, action);
+    if (!env.COMUNIDAD_KV) throw new ApiError(503, "La comunidad aún no tiene almacenamiento habilitado.");
+    if (typeof env.COMUNIDAD_IDENTIDAD !== "string" || env.COMUNIDAD_IDENTIDAD.length < 32) {
+      throw new ApiError(503, "La identidad de invitados aún no está habilitada.");
+    }
+    const origin = request.headers.get("Origin");
+    if (!read && origin && origin !== url.origin) invalid("El origen de la solicitud no está permitido.");
+    const body = read ? null : await readBody(request, POST_FIELDS.get(action));
+    const [catalog, guest] = await Promise.all([getCatalog(request, env), guestId(request, env.COMUNIDAD_IDENTIDAD)]);
+    if (query.jobId !== undefined) checkJob(query.jobId, catalog);
+    const now = Date.now();
+    if (read) return await readCommunity(env.COMUNIDAD_KV, action, query, catalog, guest, now);
+    return await writeCommunity(env.COMUNIDAD_KV, action, body, catalog, guest, now);
+  } catch (error) {
+    if (error instanceof ApiError) return json({ error: error.message }, error.status);
+    return json({ error: "La comunidad no está disponible en este momento." }, 503);
+  }
+}

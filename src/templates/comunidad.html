@@ -1,0 +1,34 @@
+<link rel="stylesheet" href="/comunidad.css?v={{ css_version }}">
+<section class="comunidad" id="comunidad" data-comunidad data-job-id="{{ job_id }}" aria-labelledby="comunidad-titulo">
+  <header class="comunidad-header">
+    <div>
+      <h2 id="comunidad-titulo">La ronda de Tino</h2>
+      <p>¿Vale la pena postularte? Pasa el dato a la comunidad TrabajaIA.</p>
+    </div>
+    <p class="comunidad-alias" id="comunidad-alias" hidden></p>
+  </header>
+  <noscript><p>Activa JavaScript para participar en la comunidad.</p></noscript>
+  <p id="comunidad-estado" role="status" aria-live="polite"></p>
+  <button type="button" class="comunidad-btn" data-comunidad-retry hidden>Reintentar</button>
+  <div data-comunidad-controls hidden>
+    <form class="comunidad-form">
+      <div data-comunidad-job>
+        <label for="comunidad-vacante">Vacante</label>
+        <select id="comunidad-vacante" required></select>
+      </div>
+      <div data-comunidad-vote></div>
+      <label for="comunidad-texto">Tu comentario</label>
+      <input id="comunidad-texto" type="text" required aria-describedby="comunidad-ayuda" placeholder="¿Cómo te fue con esta vacante?">
+      <p id="comunidad-ayuda">De 3 a 180 caracteres. Evita compartir datos personales. <a href="/privacidad/">Privacidad</a></p>
+      <button type="submit" class="comunidad-btn comunidad-primary">Publicar</button>
+    </form>
+    <div class="comunidad-views" role="group" aria-label="Vistas de la comunidad">
+      <button type="button" class="comunidad-btn" data-view="feed" aria-pressed="true">Lo último</button>
+      <button type="button" class="comunidad-btn" data-view="populares" aria-pressed="false">Populares</button>
+      <button type="button" class="comunidad-btn" data-view="podio" aria-pressed="false">Podio de vacantes</button>
+    </div>
+    <div data-comunidad-results></div>
+    <button type="button" class="comunidad-btn" data-comunidad-more hidden>Ver más comentarios</button>
+  </div>
+</section>
+<script src="/comunidad.js?v={{ js_version }}" defer></script>

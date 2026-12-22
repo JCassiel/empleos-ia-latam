@@ -1,0 +1,262 @@
+(() => {
+  const root = document.querySelector("[data-comunidad]");
+  if (!root) return;
+
+  const api = "/api/comunidad/";
+  const jobId = root.dataset.jobId;
+  const status = root.querySelector("#comunidad-estado");
+  const alias = root.querySelector("#comunidad-alias");
+  const form = root.querySelector("form");
+  const choice = root.querySelector("select");
+  const input = root.querySelector("#comunidad-texto");
+  const voteSlot = root.querySelector("[data-comunidad-vote]");
+  const results = root.querySelector("[data-comunidad-results]");
+  const controls = root.querySelector("[data-comunidad-controls]");
+  const more = root.querySelector("[data-comunidad-more]");
+  const retry = root.querySelector("[data-comunidad-retry]");
+  const views = [...root.querySelectorAll("[data-view]")];
+  const dateFormat = new Intl.DateTimeFormat("es", { dateStyle: "medium" });
+  const reported = new Set();
+  const hiddenComments = new Set();
+  const confirmedVotes = new Map();
+  let jobs = [];
+  let view = "feed";
+  let cursor = null;
+  let readVersion = 0;
+  let writing = false;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function makeButton(text, handler) {
+    const button = element("button", text, "comunidad-btn");
+    button.type = "button";
+    button.addEventListener("click", handler);
+    return button;
+  }
+
+  async function request(path, body) {
+    const options = body ? {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    } : {};
+    let response;
+    let data;
+    try {
+      response = await fetch(api + path, options);
+      data = await response.json();
+    } catch {
+      throw new Error("No pudimos conectar con la comunidad. Intenta de nuevo.");
+    }
+    if (!response.ok) throw new Error(data.error || "La comunidad no está disponible.");
+    return data;
+  }
+
+  async function write(button, action, body, onSuccess) {
+    if (writing) return;
+    writing = true;
+    button.disabled = true;
+    retry.hidden = true;
+    status.textContent = "Enviando…";
+    try {
+      const data = await request(action, body);
+      onSuccess(data);
+    } catch (error) {
+      button.disabled = false;
+      status.textContent = error.message || "No pudimos guardar tu actividad.";
+    } finally {
+      writing = false;
+    }
+  }
+
+  function voteButton(type, item) {
+    const key = type + ":" + item.id;
+    function update(button) {
+      const count = Math.max(item.votos, confirmedVotes.get(key) ?? 0);
+      const voted = item.votado || confirmedVotes.has(key);
+      button.textContent = "Vale la pena · " + count;
+      button.setAttribute("aria-pressed", String(voted));
+      button.setAttribute("aria-label", "Vale la pena para " + (item.titulo || "este comentario") + " · " + count + " votos");
+      button.disabled = voted;
+    }
+    const button = makeButton("", () => {
+      if (confirmedVotes.has(key)) {
+        update(button);
+        return;
+      }
+      void write(button, "voto", { tipo: type, id: item.id }, () => {
+        confirmedVotes.set(key, item.votos + 1);
+        update(button);
+        const selectedJob = jobs.find(job => job.id === choice.value);
+        if (type === "vacante" && selectedJob && selectedJob.id === item.id && !voteSlot.contains(button)) {
+          voteSlot.replaceChildren(voteButton(type, selectedJob));
+        }
+        status.textContent = "¡Voto registrado!";
+      });
+    });
+    update(button);
+    return button;
+  }
+
+  function jobLink(id, title) {
+    const link = element("a", title);
+    link.href = "/empleos/" + encodeURIComponent(id) + "/";
+    return link;
+  }
+
+  function commentItem(item) {
+    const row = element("li");
+    const date = new Date(item.fecha);
+    const time = element("time", dateFormat.format(date));
+    time.dateTime = date.toISOString();
+    const author = element("p");
+    author.append(element("strong", item.alias), " · ", time);
+    const actions = element("div", undefined, "comunidad-actions");
+    const report = makeButton("Reportar", () => {
+      void write(report, "reporte", { id: item.id }, data => {
+        reported.add(item.id);
+        if (data.oculto) {
+          hiddenComments.add(item.id);
+          row.remove();
+          void load({ message: "Gracias. El comentario se ocultó tras tres reportes." });
+          return;
+        }
+        report.textContent = "Reportado";
+        status.textContent = "Gracias. Recibimos tu reporte.";
+      });
+    });
+    report.setAttribute("aria-label", "Reportar el comentario de " + item.alias);
+    if (reported.has(item.id)) {
+      report.disabled = true;
+      report.textContent = "Reportado";
+    }
+    actions.append(voteButton("comentario", item), report);
+    row.append(author, jobLink(item.jobId, item.titulo), element("p", item.texto), actions);
+    return row;
+  }
+
+  function jobItem(item) {
+    const row = element("li");
+    const actions = element("div", undefined, "comunidad-actions");
+    actions.append(voteButton("vacante", item));
+    row.append(jobLink(item.id, item.titulo), actions);
+    return row;
+  }
+
+  function appendList(label, items, makeItem, empty, ordered = false) {
+    const list = element(ordered ? "ol" : "ul", undefined, "comunidad-list");
+    list.append(...items.map(makeItem));
+    results.append(element("h3", label), list);
+    if (items.length === 0) {
+      list.hidden = true;
+      results.append(element("p", empty, "comunidad-empty"));
+    }
+  }
+
+  function updateJobs(nextJobs) {
+    const selected = choice.value;
+    jobs = nextJobs;
+    choice.replaceChildren(...jobs.map(job => {
+      const option = element("option", job.titulo);
+      option.value = job.id;
+      return option;
+    }));
+    if (jobs.some(job => job.id === selected)) choice.value = selected;
+    form.hidden = jobs.length === 0;
+    root.querySelector("[data-comunidad-job]").hidden = Boolean(jobId);
+    updateJobVote();
+  }
+
+  function updateJobVote() {
+    const current = jobs.find(job => job.id === choice.value);
+    voteSlot.replaceChildren(...(current ? [voteButton("vacante", current)] : []));
+  }
+
+  async function load({ append = false, message = "" } = {}) {
+    const version = ++readVersion;
+    status.textContent = "Cargando comunidad…";
+    retry.hidden = true;
+    more.disabled = true;
+    results.setAttribute("aria-busy", "true");
+    const query = new URLSearchParams();
+    if (view === "feed" && jobId) query.set("jobId", jobId);
+    if (append && cursor) query.set("cursor", cursor);
+    const params = query.toString();
+    try {
+      const data = await request(view + (params ? "?" + params : ""));
+      if (version !== readVersion) return;
+      status.textContent = message;
+      alias.textContent = "Tu alias · " + data.alias;
+      alias.hidden = false;
+      controls.hidden = false;
+      cursor = data.cursor ?? null;
+      more.hidden = !cursor;
+      const comments = data.comentarios?.filter(comment => !hiddenComments.has(comment.id)) ?? [];
+      if (append) {
+        if (comments.length) {
+          const list = results.querySelector("ul");
+          list.append(...comments.map(commentItem));
+          list.hidden = false;
+          results.querySelector(".comunidad-empty")?.remove();
+        }
+        status.textContent = comments.length
+          ? "Comentarios anteriores cargados." : "No quedan más comentarios.";
+        return;
+      }
+      results.replaceChildren();
+      if (view === "feed") {
+        updateJobs(data.vacantes);
+        appendList("Comentarios recientes", comments, commentItem, "La ronda está tranquila. ¿Te animas a romper el hielo?");
+      } else {
+        const podium = view === "podio";
+        appendList(podium ? "Las tres vacantes del podio" : "Vacantes populares",
+          data.vacantes, jobItem, "Todavía no hay vacantes con actividad.", podium);
+        if (!podium) appendList("Comentarios populares", comments, commentItem, "Todavía no hay comentarios.");
+      }
+    } catch (error) {
+      if (version !== readVersion) return;
+      status.textContent = error.message || "No pudimos cargar la comunidad.";
+      retry.hidden = false;
+      more.hidden = true;
+    } finally {
+      if (version === readVersion) {
+        results.removeAttribute("aria-busy");
+        more.disabled = false;
+      }
+    }
+  }
+
+  views.forEach(button => button.addEventListener("click", () => {
+    if (writing) return;
+    view = button.dataset.view;
+    views.forEach(tab => tab.setAttribute("aria-pressed", String(tab === button)));
+    void load();
+  }));
+  retry.addEventListener("click", () => void load());
+  more.addEventListener("click", () => void load({ append: true }));
+  choice.addEventListener("change", updateJobVote);
+  input.addEventListener("input", () => input.setCustomValidity(""));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const length = [...input.value.normalize("NFKC").trim()].length;
+    if (length < 3 || length > 180) {
+      input.setCustomValidity("Escribe entre 3 y 180 caracteres.");
+      input.reportValidity();
+      return;
+    }
+    const submit = form.querySelector('[type="submit"]');
+    void write(submit, "comentario", { jobId: choice.value, texto: input.value }, () => {
+      submit.disabled = false;
+      input.value = "";
+      view = "feed";
+      views.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.view === view)));
+      void load({ message: "¡Comentario publicado! Puede tardar un momento en aparecer." });
+    });
+  });
+  void load();
+})();
