@@ -23,7 +23,7 @@
 .deck-chip[aria-pressed="true"]{background:var(--grad-copper);color:var(--copper-fg);border-color:transparent}
 .deck-chip[aria-pressed="true"] b{color:inherit}
 .deck-chip:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
-.deck{position:relative;height:min(560px,72vh);min-height:440px}
+.deck{position:relative;height:min(700px,84vh);min-height:560px}
 .swipe-card{position:absolute;inset:0;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform;overflow:hidden}
 .swipe-card::before{content:"";position:absolute;inset:0 0 auto;height:8px;background:var(--grad-copper)}
 .swipe-card.behind{transform:scale(.96) translateY(14px);opacity:.75;pointer-events:none}
@@ -102,6 +102,7 @@
 .match-btn.undo{width:48px;height:48px}
 }
 @media (prefers-reduced-motion:reduce){.swipe-card,.match-btn,.match-progress i,.share-slot .saved{transition:none!important}.match-anim{animation:none}}
+@media(max-width:640px){.swipe-card{padding:20px;gap:9px}.swipe-card h2{font-size:24px}.swipe-card .pay{font-size:34px}}
 </style>
 <section class="match-wrap" aria-labelledby="match-title">
   <div class="match-head">
