@@ -2092,7 +2092,7 @@ function openFicha(jobId){
     '<div>' +
       '<span class="eyebrow" style="margin-bottom:10px">Vacantes relacionadas</span>' +
       '<div style="display:flex;flex-direction:column;gap:8px">' +
-        similar.map(s => '<button type="button" class="btn sm" style="justify-content:space-between;width:100%" data-open-ficha="' + esc(s.id) + '"><span style="text-align:left">' + esc(s.title) + '</span><span class="mono">' + esc(fmtPayShortUSD(s)) + '</span></button>').join('') +
+        similar.map(s => '<button type="button" class="btn sm" style="justify-content:space-between;width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere" data-open-ficha="' + esc(s.id) + '"><span style="text-align:left;min-width:0;overflow-wrap:anywhere">' + esc(s.title) + '</span><span class="mono">' + esc(fmtPayShortUSD(s)) + '</span></button>').join('') +
       '</div>' +
     '</div>';
 
@@ -2388,7 +2388,7 @@ function openPlatformDrawer(platId){
     '<div>' +
       '<span class="eyebrow" style="margin-bottom:10px">Vacantes abiertas (' + pJobs.length + ')</span>' +
       '<div style="display:flex;flex-direction:column;gap:8px">' +
-        pJobs.map(j => '<button type="button" class="btn sm" style="justify-content:space-between;width:100%" data-open-ficha="' + esc(j.id) + '"><span style="text-align:left">' + esc(j.title) + '</span><span class="mono">' + esc(fmtPayShortUSD(j)) + '</span></button>').join('') +
+        pJobs.map(j => '<button type="button" class="btn sm" style="justify-content:space-between;width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere" data-open-ficha="' + esc(j.id) + '"><span style="text-align:left;min-width:0;overflow-wrap:anywhere">' + esc(j.title) + '</span><span class="mono">' + esc(fmtPayShortUSD(j)) + '</span></button>').join('') +
       '</div>' +
     '</div>';
   openOverlay('platform-overlay');
