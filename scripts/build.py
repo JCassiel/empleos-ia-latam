@@ -9247,6 +9247,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     footer_nav_es = "\n".join(
         f'        <a href="{href}">{label}</a>'
         for href, label in [
+            ("https://t.me/trabajaia", "✈️ Únete en Telegram"),
             ("/descubre/", "Haz match"), ("/empleos/", "Vacantes IA"),
             ("/plataformas/", "Plataformas"), ("/guias/", "Guías"),
             ("/empleos-latam/", "Empleos LATAM"), ("/novedades/", "Novedades"),
@@ -9257,6 +9258,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     footer_nav_en = "\n".join(
         f'        <a href="{href}">{label}</a>'
         for href, label in [
+            ("https://t.me/trabajaia", "✈️ Join on Telegram"),
             ("/en/jobs/", "AI jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/empleos-latam/", "LATAM jobs"),
             ("/novedades/", "Newsletter"), ("/como-verificamos/", "How we verify"),
