@@ -245,6 +245,11 @@ html.js .reveal.is-visible{opacity:1;transform:none}
 }
 .hero h1{font-size:36px;line-height:1.08;letter-spacing:-.028em;font-weight:700;max-width:20ch}
 .hero-grad{background:var(--grad-copper);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-variants{min-width:0;overflow-wrap:anywhere}
+.home-variants summary{display:list-item;min-height:44px;cursor:pointer;color:var(--text)}
+.home-variants summary>span{display:block;color:var(--muted);font-size:14px}
+.home-variants summary .home-variant-count{color:var(--ink);text-decoration:underline;margin-top:6px}
+.home-variants[open]>article{margin-top:12px}
 .hero-sub{color:var(--muted);font-size:17px;line-height:1.48;max-width:58ch}
 .trust-line{display:flex;align-items:center;gap:0 12px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding-top:2px}
 .trust-line button,.trust-line a{color:var(--ink);font-weight:600;text-decoration:underline;min-height:44px;min-width:44px;display:inline-flex;align-items:center}
@@ -726,17 +731,16 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="container hero-inner">
-      <h1>Entrena <span class="hero-grad">inteligencia artificial</span> desde México, con reglas y tarifas claras.</h1>
-      <p class="hero-sub">Trabajo remoto entrenando IA. Consulta los países elegibles y la paga en cada ficha.</p>
-      <p class="trust-line"><span>{{ referral_roles_count }} de {{ roles_count }} vacantes IA con enlace de referido · Tablero revisado el {{ reviewed_label }}</span><a href="/mejor-pagadas/?utm_source=home&amp;utm_medium=hero">Top mejor pagadas</a></p>
+      <h1>Entrenamiento de <span class="hero-grad">IA desde México</span></h1>
+      <p class="hero-sub">Explora vacantes remotas y revisa la paga, los países elegibles y el idioma antes de postularte.</p>
+      <div class="hero-match">
+        <a class="hero-match-btn" href="/empleos/">Explorar vacantes</a>
+        <a class="btn" href="/mexico/#que-esperar">Guía para México</a>
+      </div>
       <nav class="mode-toggle" aria-label="Tipo de empleo">
         <a href="/" aria-current="page">Entrenamiento IA</a>
         <a href="/empleos-latam/?utm_source=home&utm_medium=mode-toggle">Empleos LATAM</a>
       </nav>
-      <div class="hero-match">
-        <a class="hero-match-btn" href="/descubre/?utm_source=home&utm_medium=hero">♥ Haz match con vacantes</a>
-        {{{ hero_top_role_html }}}
-      </div>
     </div>
   </section>
 
@@ -848,6 +852,11 @@ footer.site-footer{background:var(--surface);border-top:1px solid var(--border);
       <span><span id="results-summary">{{ roles_count }} vacantes abiertas</span> · {{ mx_roles_count }} de {{ roles_count }} vacantes abiertas en el catálogo figuran como elegibles desde México</span>
       <span id="fx-note">Tarifas publicadas en USD · Activa moneda local arriba</span>
     </div>
+
+    <p class="trust-line">
+      <span>{{ referral_roles_count }} de {{ roles_count }} vacantes IA con enlace de referido · Tablero revisado el {{ reviewed_label }}</span>
+      <a href="/descubre/?utm_source=home&amp;utm_medium=hero">♥ Haz match con vacantes</a>
+    </p>
 
     <!-- JOB FEED -->
     <section aria-labelledby="titulo-vacantes-feed">
@@ -1257,8 +1266,11 @@ function freshnessText(days, iso){
 }
 
 const JOBS = RAW_ROLES.map(r => {
-  const payTier = !r.hasPay ? 'Consultar' :
-    r.firstWeekSprintPayUsd != null ? 'Escalonada' : r.payMin === r.payMax ? 'Fija' : 'Rango';
+  const payTier = r.payStatus === 'unknown' ? 'Consultar' :
+    r.payStatus === 'estimated' ? 'Estimada' :
+    r.firstWeekSprintPayUsd != null ? 'Escalonada' :
+    r.payHasHasta ? 'Tope' : !r.hasPay ? 'Publicada' :
+    r.payMin === r.payMax ? 'Fija' : 'Rango';
   const verifiedDaysAgo = daysAgo(r.lastVerified || r.firstSeen);
   return {
     ...r,
@@ -1268,7 +1280,7 @@ const JOBS = RAW_ROLES.map(r => {
     shortDateLabel: shortDate(r.lastVerified || r.firstSeen),
     difficultyLabel: DIFF_LABELS[r.difficulty] || r.difficulty || 'Media',
     expKey: r.sinExperiencia ? 'entry' : 'spec',
-    expLabel: r.sinExperiencia ? 'Sin experiencia' : 'Con experiencia / área'
+    expLabel: r.sinExperiencia ? 'Sin experiencia' : 'Experiencia sin especificar'
   };
 });
 
@@ -1532,7 +1544,7 @@ const NUEVOS_VISITA = (() => {
   } else {
     const prevP = loadJSON(LS_VISTO, null);
     if (prevP && prevP.pay && typeof prevP.pay === 'object') {
-      AHORA_PAGA = new Set(partnerJobs.filter(j => prevP.pay[j.id] === false && j.hasPay).map(j => j.id));
+      AHORA_PAGA = new Set(partnerJobs.filter(j => prevP.pay[j.id] === false && j.payStatus === 'published').map(j => j.id));
     }
     try { sessionStorage.setItem(SS_PAGA, JSON.stringify([...AHORA_PAGA])); } catch {}
   }
@@ -1552,7 +1564,7 @@ const NUEVOS_VISITA = (() => {
     }
     try { sessionStorage.setItem(SS_PAIS, JSON.stringify([...AHORA_PAIS])); } catch {}
   }
-  const payMap = {}; partnerJobs.forEach(j => { payMap[j.id] = !!j.hasPay; });
+  const payMap = {}; partnerJobs.forEach(j => { payMap[j.id] = j.payStatus === 'published'; });
   const mxMap = {}; partnerJobs.forEach(j => { mxMap[j.id] = !!j.mexicoEligible; });
   saveJSON(LS_VISTO, { ids: currentIds, pay: payMap, mx: mxMap, at: new Date().toISOString() });
   return new Set(nuevos);
@@ -1611,26 +1623,17 @@ const fmtMoney = (usd, cObj) => {
   const c = cObj || activeCurr();
   return c.sym + Math.round(usd * c.rate).toLocaleString('es-MX') + ' ' + c.code;
 };
-const fmtPayShortUSD = job => {
-  if (job.firstWeekSprintPayUsd != null) return job.pay;
-  if (!job.hasPay || job.payMin == null || job.payMax == null) return 'No publicada';
-  if (job.payHasHasta && job.payMin === job.payMax) return 'Hasta $' + job.payMax + '/h';
-  if (job.payMin === job.payMax) return '$' + job.payMin + '/h';
-  return '$' + job.payMin + '–$' + job.payMax + '/h';
-};
+const fxBasis = () => '1 USD ≈ ' + MXN_RATE.toLocaleString('es-MX', {maximumFractionDigits: 4}) +
+  ' MXN · ' + shortDate(RATES_INFO.date) + ' · ' + RATES_INFO.source + ' · antes de comisiones';
+const fmtPayShortUSD = job => job.pay;
 const fmtPayFull = (job, cObj) => {
-  if (!job.hasPay || job.payMin == null || job.payMax == null) return job.pay || 'No publicada';
-  const c = cObj || FX_USD;
-  if (job.firstWeekSprintPayUsd != null) {
-    const first = fmtMoney(job.firstWeekSprintPayUsd, c);
-    const later = fmtMoney(job.payMax, c);
-    return 'Sprint de la primera semana: ' + first + '/h, luego ' + later + '/h';
-  }
-  const lo = Math.round(job.payMin * c.rate).toLocaleString('es-MX');
-  const hi = Math.round(job.payMax * c.rate).toLocaleString('es-MX');
-  if (job.payHasHasta && job.payMin === job.payMax) return 'Hasta ' + c.sym + hi + ' ' + c.code + '/h';
-  if (job.payMin === job.payMax) return c.sym + lo + ' ' + c.code + '/h';
-  return c.sym + lo + '–$' + hi + ' ' + c.code + '/h';
+  const currency = RATES_INFO.date && cObj ? cObj : FX_USD;
+  if (!job.hasPay || currency.code === 'USD') return job.pay;
+  const high = fmtMoney(job.payMax, currency);
+  if (job.payHasHasta) return 'Hasta ' + high + '/h';
+  if (job.payMin === job.payMax) return high + '/h';
+  const low = fmtMoney(job.payMin, currency);
+  return low + '–' + high + '/h';
 };
 
 function evalFit(job){
@@ -1678,7 +1681,7 @@ function getFilteredJobs(opts = {}){
     if (state.quick.solidas && (!plat || (plat.semaforoNivel !== 'senales_solidas' && plat.semaforoNivel !== 'verificada'))) return false;
     if (state.quick.sencilla && job.difficulty !== 'sencilla') return false;
     if (state.quick.matchOnly && !evalFit(job).strongMatch) return false;
-    if (state.quick.withPay && !job.hasPay) return false;
+    if (state.quick.withPay && job.payStatus !== 'published') return false;
     if (state.quick.freshWeek && !(job.verifiedDaysAgo !== null && job.verifiedDaysAgo <= 7)) return false;
     if (state.quick.nuevosVisita && !NUEVOS_VISITA.has(job.id)) return false;
     if (state.quick.ahoraPaga && !AHORA_PAGA.has(job.id)) return false;
@@ -1711,7 +1714,7 @@ function sortJobs(list){
 }
 
 function updateRadar(){
-  const withPay = JOBS.filter(j => j.hasPay).length;
+  const withPay = JOBS.filter(j => j.payStatus === 'published').length;
   const platCount = Object.keys(PLATFORMS).length;
   const _rl=document.getElementById('radar-line'); if(_rl) _rl.innerHTML =
     '<span class="pulse-dot" aria-hidden="true"></span><span><strong>El Radar</strong> · <span class="mono">' + JOBS.length + '</span> roles abiertos · <span class="mono">' + withPay + '</span> con tarifa publicada · <span class="mono">' + platCount + '</span> plataformas con vacantes</span>';
@@ -1798,6 +1801,9 @@ function clearAllFilters(){
 const TIER_INFO = {
   Fija:'Tarifa fija por hora publicada en la convocatoria.',
   Rango:'Rango por hora publicado según evaluación o especialidad.',
+  Publicada:'Importe publicado en la convocatoria. Confirma la unidad y las condiciones.',
+  Tope:'Tope de la tarifa publicada por hora. El mínimo no está especificado.',
+  Estimada:'Estimación. Confirma la tarifa con la plataforma.',
   Escalonada:'Tarifas por hora publicadas para distintas etapas del proyecto.',
   Consultar:'La plataforma no publica tarifa previa para este rol; confirma antes de aceptar.'
 };
@@ -1825,8 +1831,8 @@ function renderJobCard(job, idx, qInfo){
       '<div class="pay-block">' +
         '<button type="button" class="pay-trigger" data-paypop="' + esc(job.id) + '" aria-expanded="false" aria-label="Tarifa ' + esc(fmtPayShortUSD(job)) + ' ' + esc(job.payTier) + '">' +
           '<span class="pay-num tier-' + esc(job.payTier) + '">' + esc(fmtPayShortUSD(job)) + '</span>' +
-          '<span class="pay-tier-word">' + esc(job.payTier) + ' <span aria-hidden="true">ⓘ</span></span>' +
-          (state.showLocal && job.hasPay ? '<span class="pay-local-approx">≈ ' + esc(fmtPayFull(job, FX_MXN)) + '</span>' : '') +
+          '<span class="pay-tier-word">' + esc(job.payStatus === 'published' ? 'Publicada · ' + job.payTier : job.payTier) + ' <span aria-hidden="true">ⓘ</span></span>' +
+          (state.showLocal && job.hasPay && RATES_INFO.date ? '<span class="pay-local-approx">≈ ' + esc(fmtPayFull(job, FX_MXN)) + '<br>' + esc(fxBasis()) + '</span>' : '') +
         '</button>' +
         '<div class="pay-pop" id="pop-' + esc(job.id) + '" role="note">' +
           '<strong>Tarifa ' + esc(job.payTier) + '</strong>' +
@@ -1839,8 +1845,10 @@ function renderJobCard(job, idx, qInfo){
     '<h3 class="job-title-heading"><button type="button" class="job-title" data-open-ficha="' + esc(job.id) + '">' + highlightText(job.title, qInfo.highlightTerms) + '</button></h3>' +
 
     '<div class="card-meta-line">' + esc(job.type) + ' · Dif. ' + esc(job.difficultyLabel) + ' · ' + esc(job.expLabel) + '</div>' +
-    '<p class="card-meta-line">' + esc(job.mexicoEligible ? 'Remoto desde México' : job.location) +
+    '<p class="card-meta-line">' + esc(job.eligibility) +
       (job.publishedSchedule ? ' · ' + esc(job.publishedSchedule) : '') + '</p>' +
+
+    '<p class="card-meta-line">Idioma: ' + esc(job.language) + '</p>' +
 
     '<div class="card-signal-row">' +
       '<span class="single-badge ' + badge.cls + '">' + esc(badge.label) + '</span>' +
@@ -1897,6 +1905,21 @@ function countWithoutQuick(key){
   return n;
 }
 
+function renderJobGroup(jobs, index, query) {
+  if (jobs.length === 1) return renderJobCard(jobs[0], index, query);
+  const first = jobs[0];
+  const places = [...new Set(jobs.map(job => job.eligibility))].join(' · ');
+  const languages = [...new Set(jobs.map(job => job.language))].join(', ');
+  return '<details class="job-card home-variants">' +
+    '<summary><strong>' + esc(first.title) + '</strong>' +
+    '<span>' + esc(first.platform) + ' · ' + esc(first.pay) + ' · ' + esc(first.payStatus === 'published' ? 'Publicada' : 'Estimada') + '</span>' +
+    '<span>' + esc(first.type) + '</span>' +
+    '<span>' + esc(places) + '</span><span>Idioma: ' + esc(languages) + '</span>' +
+    '<span class="home-variant-count">' + jobs.length + ' variantes</span></summary>' +
+    jobs.map((job, i) => renderJobCard(job, i, query)).join('') +
+    '</details>';
+}
+
 function renderFeed(withSkeleton = false){
   const listEl = document.getElementById('job-list');
   const qInfo = expandQuery(state.query);
@@ -1922,9 +1945,17 @@ function renderFeed(withSkeleton = false){
   renderAhoraPais();
 
   const filtered = sortJobs(getFilteredJobs());
-  const totalPages = Math.max(1, Math.ceil(filtered.length / state.perPage));
+  const groups = new Map();
+  for (const job of filtered) {
+    const key = JSON.stringify(job.groupKey);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(job);
+  }
+  const totalPages = Math.max(1, Math.ceil(groups.size / state.perPage));
   if (state.page > totalPages) state.page = totalPages;
-  const slice = filtered.slice((state.page - 1) * state.perPage, state.page * state.perPage);
+  const slice = [...groups.values()].slice((state.page - 1) * state.perPage, state.page * state.perPage);
+  const opened = new Set([...listEl.querySelectorAll('.home-variants[open]')].map(group => group.querySelector('.job-card').dataset.cardFicha));
+
 
   syncFilterUrl();
   updateDiagCta();
@@ -1953,7 +1984,10 @@ function renderFeed(withSkeleton = false){
       });
       document.getElementById('empty-reset-btn').onclick = clearAllFilters;
     } else {
-      listEl.innerHTML = slice.map((j,i) => renderJobCard(j,i,qInfo)).join('');
+      listEl.innerHTML = slice.map((jobs, i) => renderJobGroup(jobs, i, qInfo)).join('');
+      for (const group of listEl.querySelectorAll('.home-variants')) {
+        group.open = opened.has(group.querySelector('.job-card').dataset.cardFicha);
+      }
     }
     renderPagination(totalPages);
   };
@@ -2047,7 +2081,7 @@ function openFicha(jobId){
       '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:6px">' +
         '<div>' +
           '<div class="ficha-pay-big">' + esc(fmtPayFull(job, FX_USD)) + '</div>' +
-          '<div class="mono meta-txt" style="margin-top:4px">' + esc(job.hasPay ? ('≈ ' + fmtPayFull(job, FX_MXN)) : 'La plataforma no publica tarifa previa para este rol.') + '</div>' +
+          '<div class="mono meta-txt" style="margin-top:4px">' + esc(job.hasPay && RATES_INFO.date ? ('≈ ' + fmtPayFull(job, FX_MXN) + ' · ' + fxBasis()) : TIER_INFO[job.payTier]) + '</div>' +
         '</div>' +
         '<span class="badge ' + (job.hasPay?(job.payTier==='Fija'?'sem-verificado':'sem-revision'):'badge-neutral') + '">' + esc(job.payTier) + '</span>' +
       '</div>' +
@@ -2318,21 +2352,21 @@ function updateCompareTray(){
 function openCompareModal(){
   if (state.compare.length < 2){ showToast('Selecciona al menos 2 vacantes para comparar.'); return; }
   const jobs = state.compare.map(id => JOBS.find(j => j.id === id)).filter(Boolean);
-  const paidNums = jobs.filter(j => j.hasPay).map(j => j.payMax);
+  const paidNums = jobs.filter(j => j.payMin != null).map(j => j.payMax);
   const bestPay = paidNums.length ? Math.max(...paidNums) : -1;
   const bestSem = Math.max(...jobs.map(j => SEM_LEVEL_RANK[PLATFORMS[j.platformId]?.semaforoNivel] || 0));
   const easiestDiff = Math.min(...jobs.map(j => DIFF_RANK[j.difficulty] || 2));
   const cell = (c, best) => '<td class="' + (best?'best-cell':'') + '">' + c + (best?' ★':'') + '</td>';
 
   document.getElementById('compare-body').innerHTML =
-    '<p class="meta-txt">★ Destaca la opción más favorable por fila. Desliza horizontalmente en móvil.</p>' +
+    '<p class="meta-txt">★ Destaca la opción más favorable por fila. Desliza horizontalmente en móvil.' + (state.showLocal && RATES_INFO.date ? ' ' + esc(fxBasis()) : '') + '</p>' +
     '<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th>Criterio</th>' +
     jobs.map(j => {
       const p = PLATFORMS[j.platformId] || { name:j.platform };
       return '<th><button type="button" class="plat-btn" data-open-ficha="' + esc(j.id) + '">' + esc(j.title) + '</button><div class="meta-txt" style="font-size:12px">' + esc(p.name) + '</div></th>';
     }).join('') +
     '</tr></thead><tbody>' +
-    '<tr><td>Tarifa</td>' + jobs.map(j => cell('<span class="mono">' + esc(fmtPayFull(j, activeCurr())) + '</span><br><span style="font-size:12px">' + esc(j.payTier) + '</span>', j.hasPay && j.payMax === bestPay)).join('') + '</tr>' +
+    '<tr><td>Tarifa</td>' + jobs.map(j => cell('<span class="mono">' + esc(fmtPayFull(j, activeCurr())) + '</span><br><span style="font-size:12px">' + esc(j.payTier) + '</span>', j.payMin != null && j.payMax === bestPay)).join('') + '</tr>' +
     '<tr><td>Semáforo</td>' + jobs.map(j => { const p = PLATFORMS[j.platformId] || { semaforo:'Datos insuficientes', semaforoNivel:'datos_insuficientes' }; return cell('<span class="badge ' + semBadgeClass(p) + '">' + esc(p.semaforo) + '</span>', (SEM_LEVEL_RANK[p.semaforoNivel]||0) === bestSem); }).join('') + '</tr>' +
     '<tr><td>Área</td>' + jobs.map(j => cell(esc(j.type), false)).join('') + '</tr>' +
     '<tr><td>Dificultad</td>' + jobs.map(j => cell(esc(j.difficultyLabel), (DIFF_RANK[j.difficulty]||2) === easiestDiff)).join('') + '</tr>' +
@@ -2397,7 +2431,7 @@ function openPlatformDrawer(platId){
 function renderPlatformCards(){
   document.getElementById('platforms-grid').innerHTML = Object.values(PLATFORMS).map(p => {
     const pJobs = JOBS.filter(j => j.platformId === p.id);
-    const paid = pJobs.filter(j => j.hasPay);
+    const paid = pJobs.filter(j => j.payMin != null);
     const rangeTxt = paid.length ? '$' + Math.min(...paid.map(j=>j.payMin)) + '–$' + Math.max(...paid.map(j=>j.payMax)) + ' USD/h' : p.payRange;
     return '<article class="plat-card" data-plat="' + esc(p.id) + '" style="--plat-accent:' + esc(p.accent) + '">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
@@ -2442,7 +2476,7 @@ function renderIndiceTarifas(){
   document.getElementById('idx-curr-label').textContent = '· ' + curr.code + '/h' + (state.showLocal ? ' (aprox.)' : '');
 
   const poolAll = JOBS.filter(j => (pVal === 'ALL' || j.platformId === pVal) && (dVal === 'ALL' || j.difficulty === dVal));
-  const pool = poolAll.filter(j => j.hasPay);
+  const pool = poolAll.filter(j => j.payMin != null);
   const unpubCount = poolAll.length - pool.length;
   const globalMax = Math.max(50, ...(pool.length ? pool.map(j => j.payMax) : [50]));
 
@@ -2601,8 +2635,8 @@ function applyCurrencyUI(){
   const cu=document.getElementById('curr-usd'), cm=document.getElementById('curr-mxn');
   if(cu) cu.setAttribute('aria-pressed', String(!state.showLocal));
   if(cm) cm.setAttribute('aria-pressed', String(state.showLocal));
-  document.getElementById('fx-note').textContent = state.showLocal
-    ? 'Mostrando USD + aprox. MXN (1 USD ≈ ' + MXN_RATE + ' MXN)'
+  document.getElementById('fx-note').textContent = state.showLocal && RATES_INFO.date
+    ? 'Equivalente aproximado · ' + fxBasis()
     : 'Tarifas publicadas en USD · Activa moneda local arriba';
 }
 function updateDiagUI(){

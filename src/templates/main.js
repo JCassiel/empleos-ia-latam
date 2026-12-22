@@ -13,6 +13,9 @@
       monthsShort: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
       rolesCounter: (count, total) => "Mostrando " + count + " de " + total + " roles",
       fromPay: value => "Desde $" + value + " USD/hora",
+      floorNote: "Se compara el mínimo publicado en USD por hora. Se excluyen topes sin mínimo, tarifas escalonadas, estimadas y pagos por tarea o proyecto.",
+      variantLanguage: "Idioma",
+      variants: count => count === 1 ? "variante" : "variantes",
       minPayNote: value => "Solo se muestran roles con paga publicada que puede llegar al menos a $" + value + " USD/hora. Los roles sin paga publicada no aparecen con este filtro.",
       noexpNote: () => "Solo se muestran roles documentados como que no piden título ni experiencia previa. Los roles que no documentan sus requisitos no aparecen con este filtro. <a href=\"/guias/como-postularse-sin-experiencia\">Cómo postularse sin experiencia</a>.",
       removeFilter: label => "Quitar filtro: " + label,
@@ -70,6 +73,9 @@
       monthsShort: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
       rolesCounter: (count, total) => "Showing " + count + " of " + total + " roles",
       fromPay: value => "From $" + value + " USD/hr",
+      floorNote: "Compares posted minimums in USD per hour. Rates with only a cap, stepped or estimated rates, and pay per task or project are excluded.",
+      variantLanguage: "Language",
+      variants: count => count === 1 ? "variant" : "variants",
       minPayNote: value => "Only roles with posted pay that can reach at least $" + value + " USD/hr are shown. Roles without posted pay do not appear with this filter.",
       noexpNote: () => "Only roles documented as not requiring a degree or previous experience are shown. Roles that do not document their requirements do not appear with this filter. <a href=\"/en/guides/como-postularse-sin-experiencia\">How to apply with no experience</a>.",
       removeFilter: label => "Remove filter: " + label,
@@ -470,7 +476,7 @@
     let convertedCount = 0;
 
     // 1. Tarjetas de rol: tarifa por hora y potencial mensual.
-    for (const card of document.querySelectorAll(".role-card")) {
+    for (const card of document.querySelectorAll(".role-card:not([data-pay-status])")) {
       if (card.dataset.fxApplied === "true") continue;
       const payTop = Number(card.dataset.payTop);
       if (card.dataset.payTop && Number.isFinite(payTop) && payTop > 0) {
@@ -555,6 +561,9 @@
       const values = params.getAll(key);
       if (values.length && !values.includes(role[field])) return false;
     }
+    const language = params.get("idioma");
+    if (language && !role.language?.split(" ").includes(language)) return false;
+    if (!meetsMinPay(role.payFloor, Number(params.get("piso")))) return false;
     const minimum = Number(params.get("minimo"));
     if (!meetsMinPay(role.payTop, minimum)) return false;
     return matchesArea(role, params.get("area")) &&
@@ -576,11 +585,11 @@
     const profile = form.querySelector("#profile-filters");
     const profileChips = form.querySelector("#profile-chips");
     const controls = Array.from(form.querySelectorAll("[data-filter]"));
-    // Ordenación del listado (P1-11): el select vive en el formulario.
+    const selects = Array.from(form.querySelectorAll("[data-catalog-select]"));
+    const moreFilters = form.querySelector("#catalog-more-filters");
+    const primaryKeys = selects.map(select => select.name);
     const sortSelect = form.querySelector("#sort-roles");
     const sortedList = document.querySelector("#roles-sorted");
-    // Filtros colapsables (mobile-first, 3 dic 2026): el botón vive fuera
-    // del formulario para seguir visible con el panel plegado.
     const filtersToggle = document.querySelector("#filters-toggle");
     const filtersCount = document.querySelector("#filters-count");
     let filtersInitDone = false;
@@ -588,7 +597,7 @@
     function countActiveFilters() {
       let count = 0;
       for (const key of Object.keys(filterFields)) count += params.getAll(key).length;
-      if (params.get("area")) count++;
+      for (const key of ["idioma", "piso", "area"]) if (params.get(key)) count++;
       if (params.get("minimo")) count++;
       if (params.get("q")) count++;
       return count;
@@ -602,15 +611,15 @@
     }
 
     function setFiltersCollapsed(collapsed) {
-      form.classList.toggle("filters--collapsed", collapsed);
+      moreFilters.hidden = collapsed;
       if (filtersToggle) filtersToggle.setAttribute("aria-expanded", String(!collapsed));
     }
     const SORTS = ["", "paga", "recientes", "faciles"];
     const difficultyRank = {sencilla: 0, media: 1, alta: 2};
-    // Grupo original de cada tarjeta, para restaurar el listado
-    // agrupado al quitar el orden: reinsertar en el orden inicial
-    // dentro de cada grupo devuelve el orden original.
-    const homeParent = new Map(cards.map(card => [card, card.parentNode]));
+    const variants = [...list.querySelectorAll(".catalog-variants")];
+    const variantCards = new Map(variants.map(group => [group, [...group.querySelectorAll(".role-card")]]));
+    const units = [...list.querySelectorAll(".ledger > .role-card, .ledger > .catalog-variants")];
+    const homeParent = new Map(units.map(unit => [unit, unit.parentNode]));
 
     function compareCards(a, b, sort) {
       if (sort === "paga") {
@@ -638,6 +647,11 @@
         params.delete(key);
         selected.forEach(value => params.append(key, value));
       }
+      for (const select of selects) {
+        if (![...select.options].some(option => option.value && option.value === params.get(select.name))) {
+          params.delete(select.name);
+        }
+      }
       if (!Object.hasOwn(areaLabels, params.get("area"))) params.delete("area");
       if (!MINPAY_OPTIONS.includes(params.get("minimo"))) params.delete("minimo");
       if (!SORTS.includes(params.get("orden") || "")) params.delete("orden");
@@ -652,14 +666,29 @@
         card.hidden = !matchesRole(card.dataset, params);
         if (!card.hidden) count++;
       }
-      for (const group of groups) group.hidden = !group.querySelector(".role-card:not([hidden])");
+      const matchingUnits = [];
+      for (const unit of units) {
+        const members = variantCards.get(unit);
+        const visible = members ? members.filter(card => !card.hidden) : [unit].filter(card => !card.hidden);
+        unit.hidden = !visible.length;
+        if (!visible.length) continue;
+        matchingUnits.push({ unit, visible });
+        if (members) {
+          unit.querySelector("[data-variant-count]").textContent = String(visible.length);
+          unit.querySelector("[data-variant-label]").textContent = T.variants(visible.length);
+          unit.querySelector("[data-variant-eligibility]").textContent = [...new Set(visible.map(card => card.dataset.eligibility))].join(" · ");
+          const languages = [...new Set(visible.map(card => card.dataset.languageLabel))].join(", ");
+          unit.querySelector("[data-variant-language]").textContent = T.variantLanguage + ": " + languages;
+        }
+      }
       counter.textContent = T.rolesCounter(count, cards.length);
       // Nota honesta del filtro de paga mínima: con el filtro activo
       // los roles sin paga publicada no aparecen; la nota lo dice.
       if (minPayNote) {
         const min = params.get("minimo");
-        minPayNote.hidden = !min;
-        if (min) minPayNote.textContent = T.minPayNote(min);
+        const floor = params.get("piso");
+        minPayNote.hidden = !min && !floor;
+        minPayNote.textContent = [floor ? T.floorNote : "", min ? T.minPayNote(min) : ""].filter(Boolean).join(" ");
       }
       // Nota honesta del filtro sin experiencia: con el filtro activo
       // solo aparecen los roles documentados como que no piden título
@@ -671,23 +700,21 @@
       }
       empty.hidden = count > 0;
       updateFilterCount();
-      // Ordenación (P1-11): con un orden elegido, las tarjetas visibles
-      // se mueven a la lista plana ordenada y se ocultan los grupos; sin
-      // orden, cada tarjeta vuelve a su grupo original.
       const sort = params.get("orden") || "";
-      if (sortSelect) sortSelect.value = SORTS.includes(sort) ? sort : "";
+      if (sortSelect) sortSelect.value = sort;
       if (sort && sortedList) {
-        const visible = cards
-          .filter(card => !card.hidden)
-          .sort((a, b) => compareCards(a, b, sort));
-        sortedList.replaceChildren(...visible);
-        list.hidden = true;
-        sortedList.hidden = false;
-      } else {
-        for (const card of cards) homeParent.get(card).appendChild(card);
-        list.hidden = false;
-        if (sortedList) sortedList.hidden = true;
+        const ranked = matchingUnits.map(({ unit, visible }) => ({
+          unit, first: visible.sort((a, b) => compareCards(a, b, sort))[0]
+        }));
+        ranked.sort((a, b) => compareCards(a.first, b.first, sort));
+        sortedList.replaceChildren(...ranked.map(({ unit }) => unit));
+      } else if (list.hidden) {
+        for (const unit of units) homeParent.get(unit).appendChild(unit);
       }
+      list.hidden = Boolean(sort);
+      if (sortedList) sortedList.hidden = !sort;
+      for (const group of groups) group.hidden = !group.querySelector(".role-card:not([hidden])");
+      for (const select of selects) select.value = params.get(select.name) || "";
       for (const group of controls) {
         const selected = params.getAll(group.dataset.filter);
         for (const button of group.querySelectorAll("button")) {
@@ -727,13 +754,25 @@
       render();
     }
 
+    function resetFilters() {
+      for (const key of [...Object.keys(filterFields), ...primaryKeys, "area", "minimo", "orden", "q"]) {
+        params.delete(key);
+      }
+      search.value = "";
+      update();
+    }
+
+    empty.querySelector("#filter-reset-empty").addEventListener("click", () => {
+      resetFilters();
+      selects[0].focus();
+    });
     form.addEventListener("submit", event => event.preventDefault());
     form.addEventListener("click", event => {
       const button = event.target.closest("button");
-      if (!button) return;
+      if (!button || button === filtersToggle) return;
       if (button.id === "filter-reset") {
-        for (const key of [...Object.keys(filterFields), "area", "minimo", "orden", "q"]) params.delete(key);
-        search.value = "";
+        resetFilters();
+        return;
       } else if (button.dataset.remove) {
         params.delete(button.dataset.remove);
       } else {
@@ -748,6 +787,13 @@
       }
       update();
     });
+    for (const select of selects) {
+      select.addEventListener("change", () => {
+        if (select.value) params.set(select.name, select.value);
+        else params.delete(select.name);
+        update();
+      });
+    }
     search.addEventListener("input", () => {
       if (search.value.trim()) params.set("q", search.value);
       else params.delete("q");
@@ -776,14 +822,14 @@
       filtersInitDone = true;
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
       const filtersRequested = location.hash === "#filters-toggle";
-      setFiltersCollapsed(isMobile && !filtersRequested && countActiveFilters() === 0);
+      setFiltersCollapsed(isMobile && !filtersRequested && countActiveFilters() === 0 && !params.get("orden"));
       if (filtersRequested && search) {
         const focusSearch = () => requestAnimationFrame(() => search.focus({ preventScroll: true }));
         if (document.readyState === "complete") focusSearch();
         else window.addEventListener("load", focusSearch, { once: true });
       }
       filtersToggle.addEventListener("click", () => {
-        setFiltersCollapsed(!form.classList.contains("filters--collapsed"));
+        setFiltersCollapsed(!moreFilters.hidden);
       });
     }
     form.hidden = false;

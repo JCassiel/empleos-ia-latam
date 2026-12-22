@@ -79,6 +79,20 @@ Las tarjetas de rol llevan logo de la plataforma (archivo en
 `src/assets/logos/<id>.png`, o iniciales como fallback cuando no hay
 logo) y badge de dificultad (`sencilla` / `media` / `alta`).
 
+### Catálogo bilingüe y guías por país
+
+El catálogo muestra primero la tarifa, la elegibilidad y el idioma declarado
+en el título o tipo del rol. Las vacantes con el mismo título, plataforma y
+tarifa equivalente se agrupan con `details`. Cada variante conserva su
+identificador y sus enlaces. El filtro `piso` compara el límite inferior
+publicado en USD por hora. Los enlaces existentes con `minimo` siguen usando
+el límite superior publicado.
+
+El contenido de las guías vive en `data/countries/<slug>.md` para español y
+`data/countries/<slug>.en.md` para inglés. Si existe la versión en inglés,
+el build genera `/en/<slug>/` y enlaza ambas páginas con el selector de idioma.
+Las tarjetas en inglés siguen requiriendo los campos traducidos del catálogo.
+
 ## 5. Alojamiento: Cloudflare Pages
 
 Mismo patrón que el portafolio (portfolio.cassielrom.com): despliegue por

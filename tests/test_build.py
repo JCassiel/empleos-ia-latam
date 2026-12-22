@@ -1121,8 +1121,7 @@ def test_render_role_card_sin_mensual_con_nota_y_verificado():
     assert 'class="card-summary"' not in html_out
     assert "wa.me" not in html_out
     assert "Compartir por WhatsApp" not in html_out
-    # Tarifa por hora completa del fixture ($16–$45/hora), con su
-    # equivalente en MXN.
+    # Tarifa del fixture ($16–$45/hora) en su moneda de origen.
     assert "$16–$45 USD/hora" in html_out
     # Nota de horas (20 h/semana publicadas) + fecha + enlace.
     assert 'class="role-hours-note"' in html_out
@@ -1136,7 +1135,9 @@ def test_render_role_card_sin_mensual_con_nota_y_verificado():
     assert "Spanish Bilingual Expert (Mexico)" in html_out
     assert "micro1" in html_out
     assert "sencilla" in html_out
-    assert "Remoto" in html_out
+    assert "Países elegibles sin especificar" in html_out
+    assert "Idioma: Español" in html_out
+    assert html_out.index("$16–$45 USD/hora") < html_out.index('<li class="tag">Países elegibles sin especificar')
 
 
 def test_render_role_card_sin_horas_no_proyecta_mensual():
@@ -1191,7 +1192,6 @@ def test_build_v5_radar_completo(tmp_path):
     assert "application/ld+json" in home
 
     empleos = (out / "empleos" / "index.html").read_text(encoding="utf-8")
-    roles = load("roles.json")
     # Ítem 1 (5 dic 2026): las tarjetas de lista ya no llevan barra de
     # paga ni mensual; llevan la tarifa por hora, la nota de horas, su
     # fecha de verificación y el enlace a /como-verificamos/.
@@ -1206,10 +1206,8 @@ def test_build_v5_radar_completo(tmp_path):
     assert "application/ld+json" in empleos
     assert '"@type":"CollectionPage"' in empleos
     assert 'JobPosting' not in empleos
-    # Encabezado honesto de paga: la tarifa máxima publicada, sin total
-    # mensual inventado.
-    top_pay = max(B.parse_pay_top(r.get("pay")) or 0 for r in roles if r["status"] == "open")
-    assert f"Hasta ${top_pay:g} USD/hora" in empleos
+    assert 'id="ledger-total"' not in empleos
+    assert "Paga publicada" in empleos
     assert "Sin sueldo fijo" in empleos
     assert "TOTAL ESTIMADO" not in empleos
 
@@ -2114,52 +2112,25 @@ def test_build_paginas_por_pais(tmp_path):
 
 
 def test_mexico_profunda_que_esperar(tmp_path):
-    """T-MX: /paises/mexico/ es la página profunda (qué esperar, cobro,
-    impuestos, español mexicano, FAQ) y los demás países no llevan extra."""
     out = tmp_path / "site"
     B.build_site(out)
     mexico = (out / "mexico" / "index.html").read_text(encoding="utf-8")
-    assert "Qué esperar trabajando desde México" in mexico
-    assert "no asesoría fiscal" in mexico
-    assert "consulta a un contador" in mexico
-    # Cobro: tabla con medios y frecuencias documentadas, sin cifras.
-    assert "guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos" in mexico
-    assert "outlier.ai/faq" in mexico
-    for row in ("Mercor", "Outlier", "Babel Audio", "Prolific"):
-        assert row in mexico
-    assert "cada martes" in mexico
-    # Español mexicano: los 5 roles que lo piden explícitamente.
-    for rid in (
-        "mexican-spanish-linguistic-expert-mercor",
-        "spanish-audio-recording-expert-mexico-micro1",
-        "spanish-bilingual-expert-mexico-micro1",
-        "android-ai-evaluator-spanish-mexico-outlier",
-        "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+    english = (out / "en" / "mexico" / "index.html").read_text(encoding="utf-8")
+    assert 'hreflang="en" href="https://trabajaia.com/en/mexico/"' in mexico
+    assert 'hreflang="es" href="https://trabajaia.com/mexico/"' in english
+    for page, headings in (
+        (mexico, ("Qué esperar trabajando desde México", "Idioma y especialidad",
+                  "Paga y cobro", "Cómo empezar", "no asesoría fiscal")),
+        (english, ("What to expect when working from Mexico", "Language and specialty",
+                   "Pay and payouts", "How to get started", "tax advice")),
     ):
-        assert f"/empleos/{rid}/" in mexico
-    # FAQ propia de la página.
-    for q in (
-        "¿Puedo trabajar entrenando IA desde México?",
-        "¿Cómo me pagan?",
-        "¿Necesito RFC para empezar?",
-        "¿Piden español de México o sirve el español neutro?",
-        "¿Cuánto se gana?",
-    ):
-        assert q in mexico
-    # Meta descripción enriquecida (≤160 caracteres).
-    meta = mexico.split('name="description" content="', 1)[1].split('"', 1)[0]
-    assert "SAT/RESICO" in meta
-    assert len(meta) <= 160
-    # Colombia SÍ lleva contenido extra desde el 5 dic 2026 (ítem 6):
-    # "Qué esperar trabajando desde Colombia", sin cifras de paga
-    # (la ausencia de "$" se verifica a nivel de archivo en
-    # test_mexico_profunda_sin_cifras_de_paga).
+        for heading in headings:
+            assert heading in page
+        assert 'href="https://www.sat.gob.mx/"' in page
+        assert 'id="que-esperar"' in page
     colombia = (out / "colombia" / "index.html").read_text(encoding="utf-8")
     assert "Qué esperar trabajando desde Colombia" in colombia
-    # Meta descripción genérica para Colombia (SAT/RESICO es solo México).
-    colombia_meta = colombia.split('name="description" content="', 1)[1].split('"', 1)[0]
-    assert "SAT/RESICO" not in colombia_meta
-    assert len(colombia_meta) <= 160
+    assert not (out / "en" / "colombia" / "index.html").is_file()
 
 
 def test_mexico_profunda_sin_cifras_de_paga(tmp_path):
@@ -2216,7 +2187,7 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
     page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
     # Selector de orden con las tres opciones (P1-11).
     assert '<select id="sort-roles" name="orden">' in page
-    assert '<option value="paga">Mayor paga</option>' in page
+    assert '<option value="paga">Tarifa máxima publicada (USD/hora)</option>' in page
     assert '<option value="recientes">Más recientes</option>' in page
     assert '<option value="faciles">Más fáciles</option>' in page
     # Lista plana donde el JS coloca las tarjetas ordenadas.
@@ -2239,72 +2210,70 @@ def test_build_empleos_tiene_orden_y_contador(tmp_path):
 
 
 def test_build_empleos_tiene_filtros_colapsables(tmp_path):
-    # Mobile-first 3 dic 2026: botón «Filtros» de marca con contador de
-    # filtros activos y panel desplegable (colapsado en móvil, abierto
-    # en escritorio). El formulario y sus hooks no cambian.
     out = tmp_path / "site"
     B.build_site(out)
-    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
-    assert 'id="filters-toggle"' in page
-    assert 'aria-controls="roles-filters"' in page
-    assert 'aria-expanded=' in page
-    assert 'id="filters-count"' in page
-    assert 'class="btn btn--accent filters-toggle"' in page
-    assert 'id="roles-filters"' in page
-    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
-    assert 'id="filters-toggle"' in en_page
-    assert 'aria-controls="roles-filters"' in en_page
-    assert 'id="filters-count"' in en_page
-    assert ">Filters<" in en_page
-    # El CSS solo colapsa el panel en móvil (<768 px): en escritorio
-    # sigue visible aunque lleve la clase.
-    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
-    assert ".filters.filters--collapsed" in css
-    assert "@media (max-width: 767px)" in css
-    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
-    assert "filters--collapsed" in js
-    assert "filters-count" in js
+    for path, label in (("empleos", "Más filtros"), ("en/jobs", "More filters")):
+        page = (out / path / "index.html").read_text(encoding="utf-8")
+        assert 'id="filters-toggle" aria-expanded="false" aria-controls="catalog-more-filters"' in page
+        assert 'id="catalog-more-filters" hidden' in page
+        assert 'id="filters-count"' in page
+        assert label in page
+        assert 'id="roles-filters"' in page
+        assert 'for="catalog-idioma"' in page
+        assert 'for="catalog-tipo"' in page
+        assert 'id="filter-reset-empty"' in page
 
 
 def test_filtro_paga_minima_en_empleos(tmp_path):
-    # T-FILT 3 dic 2026: grupo "Paga mínima" visible en /empleos/ y
-    # /en/jobs/, con las mismas opciones y la nota honesta que avisa
-    # que los roles sin paga publicada no aparecen con el filtro activo.
     out = tmp_path / "site"
     B.build_site(out)
-    page = (out / "empleos" / "index.html").read_text(encoding="utf-8")
-    assert 'data-filter="minimo"' in page
-    assert "<legend>Paga mínima por hora</legend>" in page
-    for value in ("10", "15", "20", "30"):
-        assert f'value="{value}"' in page
-    assert "Desde $10/hora" in page
-    assert "Desde $30/hora" in page
-    assert 'id="minpay-note"' in page
-    en_page = (out / "en" / "jobs" / "index.html").read_text(encoding="utf-8")
-    assert 'data-filter="minimo"' in en_page
-    assert "<legend>Minimum pay per hour</legend>" in en_page
-    assert "From $10/hr" in en_page
-    assert "From $30/hr" in en_page
-    assert 'id="minpay-note"' in en_page
-    # El JS acepta las 4 opciones visibles + el 40 del recomendador, y
-    # la nota honesta existe en ambos idiomas.
-    js = (REPO / "src" / "templates" / "main.js").read_text(encoding="utf-8")
-    assert 'MINPAY_OPTIONS = ["10", "15", "20", "30", "40"]' in js
-    assert "meetsMinPay(role.payTop, minimum)" in js
-    assert "minPayNote:" in js
-    assert "Los roles sin paga publicada no aparecen con este filtro." in js
-    assert "Roles without posted pay do not appear with this filter." in js
-    assert "minpay-note" in js
-    # El CSS de la nota existe (mismo tratamiento que las demás notas).
-    css = (REPO / "src" / "styles" / "main.css").read_text(encoding="utf-8")
-    assert ".filter-note {" in css
-    # Conteos derivados del catálogo con la semántica del filtro
-    # (tope del rango >= mínimo; sin paga publicada no aparece).
-    tops = [B.parse_pay_top(r.get("pay")) for r in open_roles()]
-    paid_tops = [t for t in tops if t is not None]
-    assert 0 < len(paid_tops) <= len(tops)
-    counts = {m: sum(1 for t in paid_tops if t >= m) for m in (10, 15, 20, 30, 40)}
-    assert counts[10] >= counts[15] >= counts[20] >= counts[30] >= counts[40] > 0
+    for path, label in (
+        ("empleos", "Paga mínima publicada (USD/hora)"),
+        ("en/jobs", "Minimum posted pay (USD/hr)"),
+    ):
+        page = (out / path / "index.html").read_text(encoding="utf-8")
+        assert 'id="catalog-piso" name="piso" data-catalog-select' in page
+        assert label in page
+        for value in (10, 15, 20, 30, 40):
+            assert f'<option value="{value}">${value}</option>' in page
+        assert 'id="minpay-note"' in page
+        assert 'data-pay-floor=' in page
+
+
+def test_catalog_pay_excludes_noncomparable_rates():
+    assert B.catalog_pay({"pay": "$30–$80/hora"}) == ("published", 30, 80)
+    cap = {"pay": "$40/hora", "pay_note": "Up to"}
+    assert B.catalog_pay(cap) == ("published", None, 40)
+    assert B.catalog_pay_text(cap, "en") == "Up to $40 USD/hr"
+    task = {"pay": None, "pay_note": "Earn $500 per task"}
+    assert B.catalog_pay(task) == ("published", None, None)
+    assert B.catalog_pay_text(task) == "$500 por tarea · Moneda sin especificar"
+    assert B.catalog_pay_text(task, "en") == "$500 per task · Currency unspecified"
+    assert "Confirma cómo se calcula la paga" in B.role_hours_note_html(task)
+    assert B.catalog_pay({"pay": "Estimado $30/hora"}) == ("estimated", None, None)
+    assert B.catalog_pay({"pay": "$30 MXN/hora"}) == ("published", None, None)
+    assert B.catalog_pay({"pay": "$30/hora", "first_week_sprint_pay_usd": 80}) == ("published", None, None)
+    assert B.catalog_pay({"pay": None}) == ("unknown", None, None)
+
+
+def test_catalog_role_variants_keep_each_link():
+    original = {**_card_role(), "mexico_eligible": True, "pay": "$40/hora"}
+    variant = {**original, "id": "qa-variant", "mexico_eligible": False,
+               "location": "Remoto · Colombia", "pay": "$40 USD/hora"}
+    capped = {**variant, "id": "qa-capped", "pay_note": "Up to"}
+    platform = _card_platform()
+    result = B.render_catalog_roles(ROLE_CARD_TPL, [original, variant, capped], {platform["id"]: platform})
+    assert result.count('class="catalog-variants"') == 1
+    summary = result.split("</summary>", 1)[0]
+    assert "Remoto desde México" in summary and "Remoto desde Colombia" in summary
+    assert 'data-variant-count>2</span>' in summary
+    for role in (original, variant, capped):
+        assert f'href="/empleos/{role["id"]}/"' in result
+
+    english_role = {**original, "type_en": "Spanish evaluation"}
+    english_card = B.render_role_card(B.load_template(B.TEMPLATES_DIR / "en" / "role_card.html"), english_role, platform, "en")
+    assert f'data-type="{original["type"]}"' in english_card
+    assert '<li class="tag">Spanish evaluation</li>' in english_card
 
 
 def test_filtro_paga_minima_nodo(tmp_path):
@@ -4110,7 +4079,9 @@ def test_terac_senior_design_terms_in_es_en_and_derivatives(tmp_path):
     platforms = {platform["id"]: platform for platform in load("platforms.json")}
     role = next(role for role in roles if role["id"] == role_id)
     [card], _, _ = B.build_home_v5_payload([role], [], platforms, {}, {})
-    assert card["payMin"] == card["payMax"] == 250
+    assert card["payMin"] is None and card["payMax"] is None
+    assert card["payStatus"] == "published"
+    assert card["hasPay"] is False
     assert card["firstWeekSprintPayUsd"] == 350
     assert card["publishedSchedule"] == "10–20 h/semana durante 3–5 semanas"
     assert card["pay"] in home
