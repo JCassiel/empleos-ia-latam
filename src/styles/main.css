@@ -3193,3 +3193,5 @@ input[type="number"], textarea, select,
 }
 /* Header alineado una fila móvil 22 dic */
 @media (max-width:720px){.header-inner{flex-wrap:nowrap;gap:.4rem}.brand{font-size:1.15rem}.site-nav--primary{flex:0 1 auto}.header-actions{gap:4px}.header-actions .btn,.header-actions button{min-width:40px;min-height:40px;padding:.35rem}}
+/* Header minimalista 22 dic */
+.header-actions .btn,.header-actions button{border:none;background:transparent;box-shadow:none}
