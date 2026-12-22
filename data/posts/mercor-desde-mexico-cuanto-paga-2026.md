@@ -9,6 +9,8 @@ tags: ["mercor", "plataformas", "guía"]
 image: "mercor-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "La mediana global de US$90/hora no es tu mercado: desde México el rango real publicado va de US$20 a US$200, y la fecha de cada rol manda."
+key_points: ["19 roles abiertos elegibles desde México al 19 dic 2026; solo 3 verificados ese día (US$70–80/hora).", "El resto lleva fecha de última verificación entre el 25 nov y el 14 dic: confirma que siga abierto antes de postular.", "Tarifa publicada no es ingreso asegurado: depende de selección y horas asignadas."]
 ---
 
 Los directorios globales dicen que Mercor paga una mediana cercana a US$90/hora, pero eso mezcla países, profesiones y roles a los que no puedes postular desde México. Aquí va el subconjunto útil: al corte del 19 de diciembre de 2026, TrabajaIA lista **19 roles de Mercor abiertos y elegibles desde México, con pagas publicadas de US$20 a US$200/hora**. Honestidad con las fechas: **solo 3 se verificaron el 19 de diciembre** (los tres nuevos de evaluación de agentes, US$70–80/hora); el resto lleva su fecha de última verificación en la tabla, entre el 25 de noviembre y el 14 de diciembre. Si una fecha ya tiene semanas, confirma que el rol siga abierto en la ficha oficial antes de invertir tiempo en la postulación.

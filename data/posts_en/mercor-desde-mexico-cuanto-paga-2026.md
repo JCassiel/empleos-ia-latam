@@ -9,6 +9,8 @@ tags: ["mercor", "platforms", "guide"]
 image: "mercor-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "The global US$90/hr median is not your market: from Mexico the real published range is US$20–200, and each role date matters."
+key_points: ["19 open roles eligible from Mexico on 19 Dec 2026; only 3 verified that day (US$70–80/hr).", "The rest carry last-verification dates from 25 Nov to 14 Dec: confirm they are still open before applying.", "Published pay is not guaranteed income: it depends on selection and assigned hours."]
 ---
 
 Global directories say Mercor pays a median near US$90/hr, but that mixes countries, professions and roles you cannot apply to from Mexico. Here is the useful subset: as of 19 December 2026, TrabajaIA lists **19 open Mercor roles eligible from Mexico, with published pay from US$20 to US$200/hr**. Honesty about dates: **only 3 were verified on 19 December** (the three new agent-evaluation roles, US$70–80/hr); the rest carry their last verification date in the table, between 25 November and 14 December. If a date is weeks old, confirm the role is still open on the official listing before investing time in applying.

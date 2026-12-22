@@ -9,6 +9,8 @@ tags: ["micro1", "platforms", "guide"]
 image: "micro1-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "A narrow but real door: your asset here is Mexican Spanish, not the global US$90/hr median other guides brag about."
+key_points: ["Only 2 open roles eligible from Mexico on 19 Dec 2026, US$10–30/hr published.", "Both referral links checked live on 19 Dec; pay dated per role in the table.", "The gate is the Zara video interview; a free practice run does not count as an attempt."]
 ---
 
 Global guides claim micro1 pays US$50–180/hr with a US$90 median, but they mix every country and profession. The subset you can actually apply to from Mexico with a referral link is much smaller and more honest: as of 19 December 2026, TrabajaIA lists **2 open micro1 roles eligible from Mexico**, at US$10–30/hr. Today, 19 December, we confirmed that **both referral links are still live** (one now shows as "Spanish Language Expert (Mexico)" on the official page); the published pay is from each listing's last full verification, dated in the table.

@@ -9,6 +9,8 @@ tags: ["micro1", "plataformas", "guía"]
 image: "micro1-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Puerta estrecha pero real: tu activo aquí es el español mexicano, no la mediana global de US$90/hora que presumen las guías."
+key_points: ["Solo 2 roles abiertos elegibles desde México al 19 dic 2026, US$10–30/hora publicados.", "Ambos enlaces de referido comprobados vivos el 19 dic; paga con fecha por rol en la tabla.", "La puerta es la videoentrevista con Zara; hay práctica gratuita que no cuenta como intento."]
 ---
 
 Las guías globales presumen que micro1 paga US$50–180/hora con mediana de US$90, pero mezclan todos los países y profesiones. El subconjunto que sí puedes postular desde México con enlace de referido es mucho más chico y más honesto: al corte del 19 de diciembre de 2026, TrabajaIA lista **2 roles de micro1 abiertos y elegibles desde México**, de US$10 a US$30/hora. Hoy, 19 de diciembre, comprobamos que **ambos enlaces de referido siguen vivos** (uno de ellos ahora se titula «Spanish Language Expert (Mexico)» en la página oficial); la paga publicada es la de la última verificación completa de cada ficha, con su fecha en la tabla.
