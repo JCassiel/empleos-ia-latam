@@ -335,3 +335,4 @@ window.addEventListener('storage',function(e){
 updateMesaPill();showPending();loadDeck(deckName);
 })();
 </script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[rel~=sponsored]');if(!a)return;try{var payload=JSON.stringify({page:location.pathname,host:new URL(a.href).hostname});if(navigator.sendBeacon)navigator.sendBeacon('/api/clicks',new Blob([payload],{type:'application/json'}));}catch(_){}});</script>

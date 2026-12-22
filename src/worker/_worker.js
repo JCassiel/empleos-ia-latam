@@ -15,10 +15,14 @@ const SECURITY_HEADERS = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === COMUNIDAD || url.pathname.startsWith(COMUNIDAD + "/")) {
       return comunidad(request, env, url);
+    }
+
+    if (url.pathname === "/api/clicks") {
+      return clicks(request, env, ctx, url);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
@@ -360,4 +364,51 @@ async function comunidad(request, env, url) {
     if (error instanceof ApiError) return json({ error: error.message }, error.status);
     return json({ error: "La comunidad no está disponible en este momento." }, 503);
   }
+}
+
+// Clics de referido (checklist GPT-6.3 #4, 22 dic 2026): conteo
+// agregado por página origen y host destino en el KV de comunidad.
+// Sin cookies, sin IP, sin datos personales. KV no incrementa
+// atómicamente: conteos aproximados a este volumen. Si el binding
+// falta, el beacon sigue devolviendo 204.
+const CLICK_PAGE = /^\/[a-z0-9\/_-]{0,160}$/;
+const CLICK_HOST = /^[a-z0-9.-]{1,80}$/;
+async function kvIncrClick(kv, key) {
+  const cur = await kv.get(key);
+  await kv.put(key, String((cur === null ? 0 : parseInt(cur, 10) || 0) + 1));
+}
+async function clicks(request, env, ctx, url) {
+  if (request.method === "POST") {
+    try {
+      const body = await request.json();
+      const page = typeof body?.page === "string" ? body.page : "";
+      const host = typeof body?.host === "string" ? body.host : "";
+      if (!CLICK_PAGE.test(page) || !CLICK_HOST.test(host)) {
+        return new Response(null, { status: 400 });
+      }
+      if (env.COMUNIDAD_KV && ctx?.waitUntil) {
+        const day = new Date().toISOString().slice(0, 10);
+        ctx.waitUntil(Promise.all([
+          kvIncrClick(env.COMUNIDAD_KV, `clics:total:${page}`),
+          kvIncrClick(env.COMUNIDAD_KV, `clics:total:${page}:${host}`),
+          kvIncrClick(env.COMUNIDAD_KV, `clics:${day}:${page}:${host}`),
+        ]).catch(() => {}));
+      }
+      return new Response(null, { status: 204 });
+    } catch (e) {
+      return new Response(null, { status: 400 });
+    }
+  }
+  if (request.method === "GET") {
+    const page = url.searchParams.get("page") || "";
+    if (!CLICK_PAGE.test(page)) return new Response(null, { status: 400 });
+    let total = 0;
+    if (env.COMUNIDAD_KV) {
+      const raw = await env.COMUNIDAD_KV.get(`clics:total:${page}`);
+      total = raw === null ? 0 : parseInt(raw, 10) || 0;
+    }
+    return Response.json({ page, total },
+      { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+  }
+  return new Response(null, { status: 405 });
 }

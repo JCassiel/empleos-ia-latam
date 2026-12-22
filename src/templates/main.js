@@ -1785,6 +1785,27 @@
   initLocalCurrency();
   initGlossary();
 
+  // Medición de clics de referido (checklist GPT-6.3 #4, 22 dic 2026):
+  // beacon sin cookies ni datos personales a /api/clicks al tocar un
+  // enlace rel=sponsored; nunca bloquea la navegación.
+  function initClickTracking() {
+    document.addEventListener("click", event => {
+      const link = event.target.closest && event.target.closest("a[rel~=sponsored]");
+      if (!link) return;
+      let host = "";
+      try { host = new URL(link.href).hostname; } catch (e) { return; }
+      const payload = JSON.stringify({ page: location.pathname, host });
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon("/api/clicks", new Blob([payload], { type: "application/json" }));
+        } else {
+          fetch("/api/clicks", { method: "POST", keepalive: true,
+            headers: { "Content-Type": "application/json" }, body: payload }).catch(() => {});
+        }
+      } catch (e) { /* la medición nunca debe romper la postulación */ }
+    });
+  }
+
   const calculator = document.querySelector("#calculator");
   if (calculator) initCalculator();
 
@@ -1795,6 +1816,7 @@
   initTracking();
   initReqChecklist();
   initStickyApply();
+  initClickTracking();
   initCopyLink();
   const recommender = document.querySelector("#recommender");
   if (recommender) initRecommender(recommender);

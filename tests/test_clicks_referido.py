@@ -1,0 +1,24 @@
+"""Medición de clics de referido (checklist GPT-6.3 #4, 22 dic 2026)."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_beacon_en_main_y_descubre():
+    main = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
+    descubre = (ROOT / "src/templates/descubre.html").read_text(encoding="utf-8")
+    for src in (main, descubre):
+        assert "/api/clicks" in src
+        assert "sponsored" in src
+        assert "sendBeacon" in src
+
+
+def test_worker_cuenta_por_pagina_sin_datos_personales():
+    worker = (ROOT / "src/worker/_worker.js").read_text(encoding="utf-8")
+    assert '"/api/clicks"' in worker
+    assert "clics:total:${page}" in worker
+    assert "COMUNIDAD_KV" in worker
+    # El payload solo lleva página y host: nada de IP/cookies en el conteo.
+    clicks = worker.split("async function clicks", 1)[1]
+    assert "cf-connecting-ip" not in clicks
+    assert "cookie" not in clicks.lower()
