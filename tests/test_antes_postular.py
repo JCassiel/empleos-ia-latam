@@ -47,9 +47,8 @@ def test_en():
 
 
 def test_plantillas_lo_incluyen_antes_del_boton():
-    for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
-        text = (ROOT / tpl).read_text(encoding="utf-8")
-        assert text.index("antes_postular_html") < text.index('class="btn btn--accent" href="{{ apply_url }}"', text.index("antes_postular_html"))
+    text = (ROOT / "src/templates/empleo.html").read_text(encoding="utf-8")
+    assert text.index("antes_postular_html") < text.index('class="btn btn--accent" href="{{ apply_url }}"', text.index("antes_postular_html"))
 
 
 def test_checklist_local_marcable_sin_bloquear():
@@ -123,5 +122,4 @@ def test_segunda_postulacion_plan_b_sin_duplicar_similares():
     assert "data-planb-row" in js and "planb.hidden = !shown" in js
     css = (ROOT / "src/styles/main.css").read_text(encoding="utf-8")
     assert ".planb[hidden] { display: none; }" in css
-    for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
-        assert "segunda_postulacion_html" in (ROOT / tpl).read_text(encoding="utf-8")
+    assert "segunda_postulacion_html" in (ROOT / "src/templates/empleo.html").read_text(encoding="utf-8")

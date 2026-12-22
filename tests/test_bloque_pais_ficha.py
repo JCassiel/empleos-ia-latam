@@ -35,7 +35,6 @@ def test_sin_candidatas_se_oculta():
     assert B.country_roles_html(base, [base], PLATS) == ""
 
 def test_bloque_bajo_cta_en_plantillas():
-    for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
-        s = (ROOT / tpl).read_text(encoding="utf-8")
-        assert s.index("{{{ country_roles_html }}}") > s.index("Cómo aplicar") if "Cómo" in s else True
-        assert "{{{ country_roles_html }}}" in s
+    s = (ROOT / "src/templates/empleo.html").read_text(encoding="utf-8")
+    assert s.index("{{{ country_roles_html }}}") > s.index("job-apply")
+    assert "{{{ country_roles_html }}}" in s

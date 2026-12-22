@@ -7815,6 +7815,54 @@ def mx_alternative_html(role: dict[str, Any], open_roles: list,
     )
 
 
+def published_hourly_floor(role: dict[str, Any]) -> float | None:
+    pay = role.get("pay")
+    if not isinstance(pay, str) or not re.search(r"\b(?:hora|hr|h)\s*$", pay, re.IGNORECASE):
+        return None
+    rate = parse_pay_usd(pay)
+    return rate["min_usd"] if rate else None
+
+
+def role_recommendation(
+    role: dict[str, Any], open_roles: list[dict[str, Any]], lang: str
+) -> tuple[str, str]:
+    """Compare published USD/hour floors, excluding the role being reviewed."""
+    en = lang == "en"
+    floor = published_hourly_floor(role)
+    peers = [
+        peer_floor
+        for other in open_roles
+        if other["id"] != role["id"] and other.get("status") == "open"
+        and other.get("type") == role.get("type")
+        and (peer_floor := published_hourly_floor(other)) is not None
+    ]
+    if floor is None or len(peers) < PAY_STATS_MIN_SAMPLE:
+        label = "Compare on fit." if en else "Compara según tu perfil."
+        basis = (
+            "There isn’t enough comparable hourly pay data for this category."
+            if en else
+            "Faltan tarifas por hora comparables para valorar esta vacante en su categoría."
+        )
+    else:
+        median = statistics.median(peers)
+        if floor > median:
+            label = "Worth prioritizing for pay." if en else "Priorízala por la paga."
+        elif floor < median:
+            label = "Compare higher-paying options first." if en else "Compara primero opciones con mejor paga."
+        else:
+            label = "On par for pay." if en else "Paga en línea con otras opciones."
+        basis = (
+            f"Published minimum of US${floor:g}/h vs. US${median:g}/h, the median minimum "
+            f"across {len(peers)} other open roles in this category."
+            if en else
+            f"Mínimo publicado de US${floor:g}/h frente a US${median:g}/h, la mediana de los mínimos "
+            f"de otras {len(peers)} vacantes abiertas de esta categoría."
+        )
+    if not (role.get("last_verified") or role.get("first_seen")) or is_stale(role):
+        label = "Confirm it’s still open first." if en else "Confirma primero que sigue abierta."
+    return label, basis
+
+
 def render_role_detail(
     template: str,
     role: dict[str, Any],
@@ -7833,6 +7881,7 @@ def render_role_detail(
     eligibility_open_roles: list | None = None,
     platform_by_id: dict | None = None,
     comunidad_html: str = "",
+    comparison_roles: list[dict[str, Any]] | None = None,
 ) -> str:
     """Página de detalle de un rol (/empleos/<slug>/, P1-1).
 
@@ -7840,27 +7889,30 @@ def render_role_detail(
     preparación para la prueba vive en su propio bloque (P1-10); aquí
     no se inventa contenido de preparación.
     """
-    pay_display, pay_class, has_pay, pay_low, pay_top = role_pay_display(role.get("pay"), lang, role=role)
+    en = lang == "en"
+    pay_display, pay_class, has_pay, _, _ = role_pay_display(role.get("pay"), lang, role=role)
 
     pay_note_html = ""
-    pay_note = role.get("pay_note_en") if lang == "en" else role.get("pay_note")
-    if lang == "en" and not pay_note:
+    pay_note = role.get("pay_note_en") if en else role.get("pay_note")
+    pay_note_lang = ""
+    if en and not pay_note:
         pay_note = role.get("pay_note")
+        pay_note_lang = ' lang="es"'
     if not has_pay and pay_note:
-        pay_note_html = f'<p class="role-pay-note">{html.escape(pay_note)}</p>'
+        pay_note_html = f'<p class="role-pay-note"{pay_note_lang}>{html.escape(pay_note)}</p>'
 
     difficulty = role["difficulty"]
-    if lang == "en":
-        if role.get("published"):
-            date_label = f"Published on {format_date_en(role['published'])}"
-            date_iso = role["published"]
-        else:
-            date_iso, date_label = freshness_label(role, lang="en")
-    elif role.get("published"):
-        date_label = f"Publicado el {format_date_es(role['published'])}"
-        date_iso = role["published"]
-    else:
-        date_iso, date_label = freshness_label(role)
+    date_iso, date_label = "", "Verification date unavailable" if en else "Fecha de verificación no disponible"
+    if role.get("last_verified") or role.get("first_seen"):
+        date_iso, date_label = freshness_label({**role, "published": None}, lang=lang)
+    verification_date_html = html.escape(date_label)
+    if date_iso:
+        verification_date_html = f'<time datetime="{html.escape(date_iso, quote=True)}">{verification_date_html}</time>'
+    published_html = ""
+    if published := role.get("published"):
+        publication_date = format_date_en(published) if en else format_date_es(published)
+        prefix = "Published on" if en else "Publicado el"
+        published_html = f'<p>{prefix} <time datetime="{html.escape(published, quote=True)}">{html.escape(publication_date)}</time></p>'
     closes_html = ""
     if role.get("closes"):
         if lang == "en":
@@ -7892,9 +7944,11 @@ def render_role_detail(
                 "confirma que sigue abierto en la publicación original antes de aplicar.</p>"
             )
 
-    hours_label = role_hours_label(role, lang) or (
-        "Hours not published" if lang == "en" else "Horas no publicadas"
-    )
+    schedule = role_schedule_label(role, lang)
+    hours_missing = "Hours not published" if en else "Horas no publicadas"
+    hours_label = schedule or hours_missing
+    if schedule and not role_hours_label(role, lang):
+        hours_label = f"{schedule} · {hours_missing}"
 
     related_roles_html = ""
     if related_roles:
@@ -7970,14 +8024,68 @@ def render_role_detail(
         type_url = f"/categorias/{slugify(role['type'])}"
         platform_url = f"/plataformas/{role['platform_id']}"
     jsonld_html = (
-        build_job_posting_jsonld(role, platform, lang)
+        build_job_posting_jsonld(role, platform, lang, domain)
         + "\n"
         + build_breadcrumb_jsonld(breadcrumb_items, domain)
     )
 
+    verdict_label, verdict_basis = role_recommendation(role, comparison_roles or [], lang)
+    if role.get("sin_experiencia") is True:
+        experience_note = "Listed as open to applicants without experience." if en else "Registrada como apta para personas sin experiencia."
+    else:
+        experience_note = "Check the posting for specific experience and qualifications." if en else "Consulta la publicación para conocer la experiencia y las cualificaciones requeridas."
+    copy_url = f"https://{domain}{share_path}?utm_source=copy_link&utm_medium=share&utm_campaign=ficha"
+
     return render_template(
         template,
         {
+            "lang": lang,
+            "home_url": "/en/" if en else "/",
+            "jobs_url": "/en/jobs/" if en else "/empleos/",
+            "home_label": "Home" if en else "Inicio",
+            "jobs_label": "Jobs" if en else "Empleos",
+            "breadcrumb_label": "Breadcrumb" if en else "Ruta de navegación",
+            "apply_label": f"Apply at {platform_name}" if en else f"Aplicar en {platform_name}",
+            "sticky_label": "Apply" if en else "Aplicar",
+            "sticky_pay": role_pay_label(role, lang) or ("Pay not published" if en else "Paga no publicada"),
+            "share_label": "Share this job" if en else "Compartir esta vacante",
+            "whatsapp_label": "Share on WhatsApp" if en else "Compartir por WhatsApp",
+            "telegram_label": "Share on Telegram" if en else "Compartir por Telegram",
+            "linkedin_label": "Share on LinkedIn" if en else "Compartir en LinkedIn",
+            "copy_label": "Copy link" if en else "Copiar enlace",
+            "copy_url": copy_url,
+            "verdict_title": "Is it worth applying?" if en else "¿Vale la pena postular?",
+            "verdict_label": verdict_label,
+            "verdict_basis": verdict_basis,
+            "facts_label": "Job at a glance" if en else "La vacante de un vistazo",
+            "pay_label": "Published pay" if en else "Paga publicada",
+            "location_label": "Work location" if en else "Modalidad y ubicación",
+            "schedule_label": "Time commitment" if en else "Dedicación",
+            "category_label": "Type of work" if en else "Tipo de trabajo",
+            "fit_label": "Who it’s for" if en else "Para quién es",
+            "experience_note": experience_note,
+            "checklist_label": "Application checklist" if en else "Lista para revisar antes de postular",
+            "how_to_apply_label": "How to apply" if en else "Cómo aplicar",
+            "apply_note": f"Apply for free on {platform_name}’s site." if en else f"Postúlate gratis en el sitio de {platform_name}.",
+            "track_off": "I applied to this role" if en else "Me postulé a este rol",
+            "track_on": "✓ Applied" if en else "✓ Ya me postulé",
+            "verification_label": "Verification and payment details" if en else "Verificación y detalles de pago",
+            "published_html": published_html,
+            "report_subject": quote(("Job report: " if en else "Reporte de vacante: ") + role["id"]),
+            "report_label": "Report a closed job, country block or lack of tasks" if en else "Reportar cierre, bloqueo por país o falta de tareas",
+            "alternatives_label": "Compare your options" if en else "Compara tus opciones",
+            "resources_label": "More jobs and guides" if en else "Más vacantes y guías",
+            "newsletter_label": "Job alerts by email" if en else "Alertas de vacantes por correo",
+            "newsletter_id": "newsletter-email-job" if en else "newsletter-email-ficha",
+            "newsletter_origin": "trabajaia-job-en" if en else "trabajaia-ficha-es",
+            "newsletter_prompt": "Get new jobs by email" if en else "Recibe nuevas vacantes por correo",
+            "newsletter_placeholder": "you@email.com" if en else "tu@correo.com",
+            "newsletter_button": "Alert me free" if en else "Avísame gratis",
+            "newsletter_note": (
+                "Weekly digest of verified roles with referral links. Unsubscribe anytime."
+                if en else "Resumen semanal con roles verificados y enlace de referido. Date de baja cuando quieras."
+            ),
+            "newsletter_extra_html": "" if en else '<a href="/novedades/">Novedades de esta semana</a>.',
             "id": role["id"],
             "title": role["title"],
             "platform": platform_name,
@@ -7998,8 +8106,7 @@ def render_role_detail(
             "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
             "difficulty_class": DIFFICULTY_CLASSES[difficulty],
             "summary": role.get("summary_en") or role["summary"] if lang == "en" else role["summary"],
-            "date_iso": date_iso,
-            "date_label": date_label,
+            "verification_date_html": verification_date_html,
             "closes_html": closes_html,
             "stale_html": stale_html,
             "apply_url": role_apply_url(role, platform),
@@ -8007,7 +8114,12 @@ def render_role_detail(
             "antes_postular_html": antes_de_postular_html(role, lang, eligibility_open_roles, platform_by_id),
             "eligibility_html": eligibility_html(role, lang, eligibility_open_roles, platform_by_id),
             "segunda_postulacion_html": segunda_postulacion_html(role, eligibility_open_roles or [], platform_by_id or {}, lang),
-            "test_prep_html": test_prep_html,
+            "preparation_html": (
+                '<details class="job-disclosure"><summary>'
+                + ("Assessment preparation" if en else "Preparación para la prueba")
+                + f"</summary>{test_prep_html}</details>"
+                if test_prep_html else ""
+            ),
             "apply_steps_html": apply_steps_html_text,
             "share_url": whatsapp_share_url(
                 f"{role['title']} — {platform_name}"
@@ -9557,6 +9669,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             referral_count=sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
             total_ai_count=len(open_roles),
             eligibility_open_roles=open_roles,
+            comparison_roles=open_roles,
             platform_by_id=platform_by_id,
             comunidad_html=render_template(comunidad_tpl, {**comunidad_assets, "job_id": role["id"]}),
         )
@@ -13447,7 +13560,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     en_index_tpl = load_template(TEMPLATES_DIR / "en" / "index.html")
     en_empleos_tpl = load_template(TEMPLATES_DIR / "en" / "empleos.html")
-    en_empleo_tpl = load_template(TEMPLATES_DIR / "en" / "empleo.html")
     en_plataformas_tpl = load_template(TEMPLATES_DIR / "en" / "plataformas.html")
     en_plataforma_tpl = load_template(TEMPLATES_DIR / "en" / "plataforma.html")
     en_trabajar_tpl = load_template(TEMPLATES_DIR / "en" / "trabajar.html")
@@ -13663,7 +13775,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "</section>"
             )
         role_content = render_role_detail(
-            en_empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
+            empleo_tpl, role, platform, related_roles, related_posts, site["domain"],
             test_prep_html, apply_steps_html(platform, "en"), "en",
             country_roles_html_text=country_roles_html(
                 role, en_roles, platform_by_id, "en"),
@@ -13674,6 +13786,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             referral_count=sum(1 for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))),
             total_ai_count=len(open_roles),
             eligibility_open_roles=en_roles,
+            comparison_roles=open_roles,
             platform_by_id=platform_by_id,
         )
         pages[f"en/jobs/{role['id']}/index.html"] = render_page(

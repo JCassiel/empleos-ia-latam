@@ -34,10 +34,9 @@ def test_en():
     assert "this one isn&#x27;t for you" in html
 
 
-def test_plantillas_bajo_subtitulo():
-    for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
-        text = (ROOT / tpl).read_text(encoding="utf-8")
-        assert text.index("page-subtitle") < text.index("eligibility_html")
+def test_eligibilidad_junto_a_los_datos_clave():
+    text = (ROOT / "src/templates/empleo.html").read_text(encoding="utf-8")
+    assert text.index("job-facts") < text.index("eligibility_html") < text.index("job-apply")
 
 
 # Alternativa MX en hero (ronda 08:42): mismo tipo + referido, materia primero.

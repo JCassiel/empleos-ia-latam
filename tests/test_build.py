@@ -2191,19 +2191,17 @@ def test_build_pagina_de_rol_y_guia_llevan_compartir(tmp_path):
     page = (out / "empleos" / "rubrics-expert-generalist-mercor" / "index.html").read_text(encoding="utf-8")
     # Loop 20 dic: compartir compacto en una línea, no tres botones
     # grandes antes del detalle; Aplicar sigue protagonista.
-    assert 'class="share-line">Compartir:' in page
+    assert 'class="job-share" role="group" aria-label="Compartir esta vacante"' in page
     assert "Compartir por WhatsApp</a>" not in page
-    assert page.index("Aplicar en") < page.index('class="share-line"') < page.index("Sobre este rol")
+    assert page.index("Aplicar en") < page.index('class="job-share"') < page.index("La vacante de un vistazo")
     assert "wa.me/?text=" in page
-    assert "t.me/share/url?url=" in page
     assert "t.me/share/url?url=" in page
     assert "trabajaia.com%2Fempleos%2Frubrics-expert-generalist-mercor%2F" in page
     # Loop 20 dic 15:57: copiar enlace interno con UTM propio, 44px.
     assert 'data-copy-link' in page and 'Copiar enlace' in page
     css = (out / "main.css").read_text(encoding="utf-8")
-    assert ".share-copy" in css and "min-height: 44px" in css.split(".share-copy")[1][:200]
-    js = (out / "main.js").read_text(encoding="utf-8")
-    assert "utm_source=copy_link" in js
+    assert "height: 44px" in css.split(".job-share-control {")[1][:200]
+    assert 'data-copy-link="https://trabajaia.com/empleos/rubrics-expert-generalist-mercor/?utm_source=copy_link' in page
     first_post = sorted(B.POSTS_DIR.glob("*.md"))[0]
     slug = first_post.name.removesuffix(".md")
     guide = (out / "guias" / f"{slug}.html").read_text(encoding="utf-8")

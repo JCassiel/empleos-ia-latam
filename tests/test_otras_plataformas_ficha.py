@@ -52,6 +52,5 @@ def test_sin_candidatas_se_oculta_sin_rellenar():
 
 
 def test_bloque_en_plantillas_es_en():
-    for tpl in ("src/templates/empleo.html", "src/templates/en/empleo.html"):
-        s = (ROOT / tpl).read_text(encoding="utf-8")
-        assert "{{{ cross_platform_html }}}" in s
+    s = (ROOT / "src/templates/empleo.html").read_text(encoding="utf-8")
+    assert "{{{ cross_platform_html }}}" in s

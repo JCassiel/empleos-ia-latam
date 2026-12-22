@@ -1700,25 +1700,34 @@
   }
 
 
-  // CTA fijo de ficha solo tras salir el Aplicar del hero de pantalla
-  // (loop 20 dic, Gemini Helio Alto + Astra 6.3): sin duplicar la
-  // acción en el primer pantallazo; sin JS queda visible como antes.
-  // Copiar enlace de ficha (loop 20 dic 15:57): distribución sin salir
-  // a otra app; UTM propio, nunca el enlace de referido.
   function initCopyLink() {
     document.querySelectorAll("[data-copy-link]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var url = location.origin + location.pathname +
-          "?utm_source=copy_link&utm_medium=share&utm_campaign=ficha";
-        var en = document.documentElement.lang === "en";
-        function done(ok) {
-          btn.textContent = ok ? (en ? "Link copied ✓" : "Enlace copiado ✓")
-                               : (en ? "Copy: " + url : "Copia: " + url);
-          setTimeout(function () { btn.textContent = btn.dataset.labelOff; }, 4000);
+      const status = btn.closest(".job-header").querySelector(".job-share-status");
+      const en = document.documentElement.lang === "en";
+      let timer;
+      btn.addEventListener("click", async function () {
+        const url = btn.dataset.copyLink;
+        clearTimeout(timer);
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.classList.add("job-share-control--copied");
+          status.textContent = en ? "Link copied ✓" : "Enlace copiado ✓";
+          timer = setTimeout(function () {
+            btn.classList.remove("job-share-control--copied");
+            status.textContent = "";
+          }, 4000);
+        } catch {
+          btn.classList.remove("job-share-control--copied");
+          status.textContent = en ? "Copy this link manually:" : "Copia este enlace manualmente:";
+          const input = document.createElement("input");
+          input.type = "url";
+          input.readOnly = true;
+          input.value = url;
+          input.setAttribute("aria-label", en ? "Job link" : "Enlace de la vacante");
+          status.appendChild(input);
+          input.focus();
+          input.select();
         }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(function(){done(true);},function(){done(false);});
-        } else { done(false); }
       });
     });
   }
