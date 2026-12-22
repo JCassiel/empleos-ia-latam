@@ -9,6 +9,8 @@ tags: ["choosing", "first platform", "guide"]
 image: "como-elegir-tu-primera-plataforma.jpg"
 image_alt: "Man working focused on his laptop at home, on a couch"
 image_credit: "Tima Miroshnichenko / Pexels"
+deck: "Do not start with the highest-paying platform: start with the one that will actually accept the profile you have today."
+key_points: ["With no experience, simple roles pay little but are the way in.", "A US$120/hr role is no use if it asks for experience you do not have yet.", "The guide ranks platforms by profile —no experience, Spanish, finance or technical— and the order to apply in."]
 ---
 
 The question I get asked most is where to start. The answer depends on your profile, not on the "best-paying" platform: the $120 USD an hour role is no use to you if it asks for 5 years of experience you do not have, and the $6 USD an hour role is useful if it is your way in. This guide ranks the platforms by profile, with each one's published pay.

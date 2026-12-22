@@ -9,6 +9,8 @@ tags: ["elegir", "primera plataforma", "guía"]
 image: "como-elegir-tu-primera-plataforma.jpg"
 image_alt: "Hombre trabajando concentrado en su laptop en casa, en un sillón"
 image_credit: "Tima Miroshnichenko / Pexels"
+deck: "No empieces por la plataforma que más paga: empieza por la que sí te va a aceptar con el perfil que tienes hoy."
+key_points: ["Sin experiencia, los roles sencillos pagan poco pero son la puerta de entrada.", "Un rol de US$120/hora no sirve si pide experiencia que aún no tienes.", "La guía ordena plataformas por perfil —sin experiencia, español, finanzas o técnico— y en qué orden postular."]
 ---
 
 La pregunta que más me hacen es por dónde empezar. La respuesta depende de tu perfil, no de la plataforma "mejor pagada": el rol de $120 USD por hora no te sirve si pide 5 años de experiencia que no tienes, y el de $6 USD por hora sí te sirve si es tu puerta de entrada. Esta guía ordena las plataformas por perfil, con la paga publicada de cada una.

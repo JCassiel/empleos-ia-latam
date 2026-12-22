@@ -9,6 +9,8 @@ tags: ["alignerr", "platforms", "guide"]
 image: "alignerr-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "The real subset from Mexico is small: Spanish voice and technical profiles, not the global catalog comparisons brag about."
+key_points: ["4 open roles eligible from Mexico as of 19 Dec 2026; 2 verified that day.", "Mexican Spanish voice US$40–80/hr and technical project builder US$60–100/hr published.", "Weekly Friday pay via Stripe or PayPal per the guide; published rate is not guaranteed income."]
 ---
 
 Global comparisons put Alignerr at US$40–120/hr, but they mix countries and roles. The subset you can actually apply to from Mexico is smaller and more honest: as of 19 December 2026, TrabajaIA lists **4 open Alignerr roles eligible from Mexico**. Of those, **2 were verified today, 19 December** (Mexican Spanish voice talent at US$40–80/hr and a technical project builder at US$60–100/hr); one was verified on 11 December and one, with no published pay, on 4 December. If a date is weeks old, confirm on the official listing before investing time.

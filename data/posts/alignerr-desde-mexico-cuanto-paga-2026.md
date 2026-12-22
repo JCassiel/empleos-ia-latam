@@ -9,6 +9,8 @@ tags: ["alignerr", "plataformas", "guía"]
 image: "alignerr-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "El subconjunto real desde México es chico: voz en español y perfiles técnicos, no el catálogo global que presumen las comparativas."
+key_points: ["4 roles abiertos elegibles desde México al 19 dic 2026; 2 verificados ese día.", "Voz en español de México US$40–80/hora y constructor técnico US$60–100/hora publicados.", "Pago semanal los viernes vía Stripe o PayPal, según la guía; tarifa publicada no es ingreso asegurado."]
 ---
 
 Las comparativas globales ponen a Alignerr entre US$40 y US$120/hora, pero mezclan países y roles. El subconjunto que sí puedes postular desde México es más chico y más honesto: al corte del 19 de diciembre de 2026, TrabajaIA lista **4 roles de Alignerr abiertos y elegibles desde México**. De ellos, **2 se verificaron hoy, 19 de diciembre** (voz en español de México a US$40–80/hora y constructor técnico a US$60–100/hora); uno se verificó el 11 de diciembre y uno, sin paga publicada, el 4 de diciembre. Si una fecha ya tiene semanas, confirma en la ficha oficial antes de invertir tiempo.
