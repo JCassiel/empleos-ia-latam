@@ -2049,12 +2049,6 @@ function openFicha(jobId){
         '</div>' +
         '<span class="badge ' + (job.hasPay?(job.payTier==='Fija'?'sem-verificado':'sem-revision'):'badge-neutral') + '">' + esc(job.payTier) + '</span>' +
       '</div>' +
-      '<div class="grid-2" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);gap:6px;font-size:14px">' +
-        '<div><strong>Métodos de cobro:</strong> ' + esc(job.payoutMethod) + '</div>' +
-        '<div><strong>Frecuencia:</strong> ' + esc(job.payoutFreq) + '</div>' +
-        '<div><strong>Área:</strong> ' + esc(job.type) + '</div>' +
-        '<div><strong>Dificultad:</strong> ' + esc(job.difficultyLabel) + '</div>' +
-      '</div>' +
     '</div>' +
 
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
@@ -2224,12 +2218,6 @@ function renderMesa(){
         '<button type="button" style="color:var(--danger);font-weight:700;font-size:13px;padding:4px" data-mesa-rm="' + esc(id) + '">Quitar</button>' +
       '</div>' +
       '<div class="stepper">' + pipe.map((st,i) => '<div class="step-node ' + (disc?'discard':(i<=stepIdx?'done':'')) + '">' + st + '</div>').join('') + '</div>' +
-      '<div class="grid-2" style="gap:10px">' +
-        '<div class="field"><label for="ms-' + esc(id) + '">Estado</label><select id="ms-' + esc(id) + '" data-mesa-status="' + esc(id) + '">' +
-          MESA_STATES.map(st => '<option value="' + st + '" ' + (rec.status===st?'selected':'') + '>' + st + '</option>').join('') +
-        '</select></div>' +
-        '<div class="field"><label for="mn-' + esc(id) + '">Notas</label><textarea id="mn-' + esc(id) + '" rows="2" data-mesa-note="' + esc(id) + '" placeholder="Notas privadas…">' + esc(rec.notes||'') + '</textarea></div>' +
-      '</div>' +
       (job.partner && rec.status === 'Guardada' ? '<button type="button" class="btn sm" style="min-height:44px" data-mesa-ics="' + esc(id) + '">Recordarme postular · mañana 10:00 a. m.</button>' : '') +
     '</div>';
   }).join('') : '<div class="empty-state"><h3>Sin vacantes en «' + esc(mesaFilter) + '»</h3><button type="button" class="btn primary" style="min-height:44px" data-mesa-filter="Todas">Ver todas</button></div>');
