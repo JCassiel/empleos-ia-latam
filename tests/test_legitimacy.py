@@ -62,12 +62,13 @@ EXPECTED_SCORES = {
     "telus": (34.1, 18.75, 0.55, "datos_insuficientes"),
     "terac": (34.1, 18.75, 0.55, "datos_insuficientes"),
     "begun": (0.0, 0.0, 0.30, "datos_insuficientes"),
+    "ypai": (0.0, 0.0, 0.30, "datos_insuficientes"),
 }
 EXPECTED_ORDER = [
     "alignerr", "handshake", "outlier", "mercor", "dataannotation", "turing",
     "claru", "prolific", "afterquery", "babel-audio", "anyoneai", "appen", "dataforce",
     "lionbridge", "meridial", "micro1", "mindrift", "oneforma", "remoexperts",
-    "telus", "terac", "begun",
+    "telus", "terac", "begun", "ypai",
 ]
 NO_PUBLICADO_TOTAL = {
     "micro1", "telus", "anyoneai", "appen", "begun", "dataforce", "lionbridge",
@@ -122,7 +123,7 @@ def _dist_html(rel_path, mensaje):
 def test_metadata_esquema_y_tipo_cambio(legitimacy_data):
     meta = legitimacy_data["metadata"]
     assert meta["version_esquema"] == "1.0.0" and meta["fecha_generacion"] == "2026-12-05"
-    assert meta["total_plataformas"] == 22 and meta["aviso_provisionalidad"]
+    assert meta["total_plataformas"] == 23 and meta["aviso_provisionalidad"]
     assert meta["tipo_cambio_referencia"]["tasa"] == 19.7626
     assert meta["tipo_cambio_referencia"]["fuente"] == "ExchangeRate-API"
 
@@ -131,7 +132,7 @@ def test_campos_obligatorios_por_plataforma(legitimacy_data):
     for p in legitimacy_data["plataformas"]:
         assert REQUIRED_KEYS <= set(p), p["slug"]
         assert set(p["desglose_componentes"]) == set(COMPONENTES), p["slug"]
-        assert p["fecha_ultima_revision"] == "2026-12-05"
+        assert p["fecha_ultima_revision"] in ("2026-12-05", "2026-12-23")
 
 
 def test_json_sin_proyecciones_mensuales(legitimacy_data):
@@ -139,10 +140,10 @@ def test_json_sin_proyecciones_mensuales(legitimacy_data):
     assert not MONTHLY_PROJ_RE.search(texto)
 
 
-def test_correspondencia_exacta_22_slugs_con_platforms_json(legitimacy_data, platforms_data):
+def test_correspondencia_exacta_23_slugs_con_platforms_json(legitimacy_data, platforms_data):
     slugs_legit = [p["slug"] for p in legitimacy_data["plataformas"]]
     slugs_plat = [p["id"] for p in platforms_data]
-    assert len(slugs_legit) == 22 and len(set(slugs_legit)) == 22
+    assert len(slugs_legit) == 23 and len(set(slugs_legit)) == 23
     assert set(slugs_legit) == set(slugs_plat)
 
 

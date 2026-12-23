@@ -228,7 +228,7 @@ def test_calculator_role_rows_paga_por_tarea_no_se_convierte():
 def test_calculator_platform_rows_dieciocho_con_rango_y_cuatro_sin_rango():
     platforms = load("platforms.json")
     ranged_html, other_html = B.build_calculator_platform_rows(platforms)
-    assert ranged_html.count("<tr>") == 18
+    assert ranged_html.count("<tr>") == 19
     assert other_html.count("<li>") == 4
     # DataForce paga por tarea: va aparte con su texto original, sin convertir.
     assert "DataForce" in other_html
@@ -1784,7 +1784,7 @@ def test_build_todas_las_fichas_llevan_como_te_pagan(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     platforms = load("platforms.json")
-    assert len(platforms) == 22
+    assert len(platforms) == 23
     for p in platforms:
         es = (out / "plataformas" / f"{p['id']}.html").read_text(encoding="utf-8")
         assert "Cómo te pagan" in es, p["id"]
@@ -3993,7 +3993,7 @@ def test_build_trabajar_paginas_es_y_en(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     platforms = load("platforms.json")
-    assert len(platforms) == 22
+    assert len(platforms) == 23
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     for platform in platforms:
         pid = platform["id"]

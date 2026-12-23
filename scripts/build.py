@@ -2344,7 +2344,7 @@ def _is_aggregator_url(url: str | None) -> bool:
 # (p. ej. la home oficial pegada por error) NO cuenta como referido: así
 # el aviso de cada ficha y la marca «Socio» nunca afirman una comisión
 # que no existe.
-REFERRAL_MARKER_RE = re.compile(r"refer|via=|ref=", re.IGNORECASE)
+REFERRAL_MARKER_RE = re.compile(r"refer|via=|ref=|/learn/r/", re.IGNORECASE)
 
 
 def _is_referral_url(url: str | None) -> bool:
