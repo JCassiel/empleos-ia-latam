@@ -9,6 +9,8 @@ tags: ["pay", "spanish", "guide"]
 image: "cuanto-pagan-trabajos-ia-en-espanol-mexico-diciembre-2026.jpg"
 image_alt: "Calculator and dollar bills with a notebook for planning a budget"
 image_credit: "kaboompics / Pexels"
+deck: "Your edge is Mexican Spanish, not the global index: in the 17 Dec snapshot the real median was US$30/hr."
+key_points: ["9 Spanish-language roles eligible from Mexico on 17 Dec 2026, published range US$8–50/hr.", "Median US$30/hr (MX$598.73 at that day exchange rate); the best paid were Mercor roles.", "Published pay is not guaranteed income: it depends on selection, project and assigned hours."]
 ---
 
 Global AI-training pay indexes mix US medicine, law and programming roles. That inflates the number and tells you nothing useful if your edge is Spanish and you live in Mexico or Latin America.

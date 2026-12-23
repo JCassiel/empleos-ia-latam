@@ -9,6 +9,8 @@ tags: ["paga", "español", "guía"]
 image: "cuanto-pagan-trabajos-ia-en-espanol-mexico-diciembre-2026.jpg"
 image_alt: "Calculadora y billetes de dólar con una libreta para planificar un presupuesto"
 image_credit: "kaboompics / Pexels"
+deck: "Tu ventaja es el español mexicano, no el índice global: en el corte del 17 dic la mediana real fue US$30/hora."
+key_points: ["9 roles en español elegibles desde México al 17 dic 2026, rango US$8–50/hora publicado.", "Mediana US$30/hora (MX$598.73 al tipo de cambio de ese día); los mejor pagados fueron de Mercor.", "Paga publicada no es ingreso asegurado: depende de selección, proyecto y horas asignadas."]
 ---
 
 Los índices globales de paga para entrenar IA mezclan roles de medicina, derecho y programación en Estados Unidos. Eso infla la cifra y no te dice lo que necesitas saber si tu ventaja es el español y vives en México o Latinoamérica.

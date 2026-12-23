@@ -9,6 +9,8 @@ tags: ["paga", "comparativa", "guía"]
 image: "comparativa-pagas-plataformas-ia-2026.jpg"
 image_alt: "Calculadora y billetes de dólar con una libreta para planificar un presupuesto"
 image_credit: "kaboompics / Pexels"
+deck: "Sí se gana bien entrenando IA desde México, pero la diferencia entre US$35 y US$120 la hora no es suerte: es dificultad y especialidad."
+key_points: ["Mercor concentra más roles y paga US$40–150/hora según el rol; micro1 US$16–45 y Alignerr US$15–35.", "La entrada más sencilla no siempre es la que más paga: compara paga, dificultad y horas antes de postular.", "Cifras de páginas oficiales y roles abiertos revisados a diario; la lista viva está en los empleos abiertos."]
 ---
 
 Si estás en México o en Latinoamérica y te topaste con esto de "entrenar IA", seguro te preguntaste: ¿de verdad se gana bien? ¿O es otro trabajo de internet que promete mucho y paga nada?

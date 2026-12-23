@@ -9,6 +9,8 @@ tags: ["pay", "comparison", "guide"]
 image: "comparativa-pagas-plataformas-ia-2026.jpg"
 image_alt: "Calculator and dollar bills with a notebook for planning a budget"
 image_credit: "kaboompics / Pexels"
+deck: "Yes, training AI from Mexico can pay well, but the gap between US$35 and US$120 an hour is not luck: it is difficulty and specialty."
+key_points: ["Mercor holds the most roles and pays US$40–150/hr by role; micro1 US$16–45 and Alignerr US$15–35.", "The easiest entry is not always the best paid: compare pay, difficulty and hours before applying.", "Figures from official pages and open roles checked daily; the live list is in the open jobs."]
 ---
 
 If you are in Mexico or Latin America and you ran into this "training AI" thing, you probably wondered: do you really earn well? Or is it another internet job that promises a lot and pays nothing?
