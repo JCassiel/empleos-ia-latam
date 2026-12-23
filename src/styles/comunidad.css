@@ -72,3 +72,19 @@
   border-radius: 8px;
 }
 .comunidad-list time { color: var(--muted); }
+
+/* Estrellas y avisos: grandes, simples, un toque (23 dic 2026). */
+.comunidad-estrellas { display: flex; align-items: center; gap: .15rem; flex-wrap: wrap; font-size: 1rem; }
+.comunidad-estrellas button {
+  border: 0; background: none; cursor: pointer; padding: .35rem;
+  font-size: 1.7rem; line-height: 1; color: #f5a623; min-width: 44px; min-height: 44px;
+}
+.comunidad-avisos { font-weight: 700; }
+.comunidad-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.comunidad-actions button {
+  border: 1px solid var(--border); background: var(--canvas); color: var(--text);
+  border-radius: 999px; padding: .55rem 1rem; font-size: .95rem; font-weight: 600;
+  cursor: pointer; min-height: 44px;
+}
+.comunidad-list li { padding: 1rem 0; border-bottom: 1px solid var(--border); list-style: none; }
+.comunidad-list { padding: 0; }
