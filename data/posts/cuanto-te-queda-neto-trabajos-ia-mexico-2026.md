@@ -9,6 +9,8 @@ tags: ["pagos", "impuestos", "guía"]
 image: "cuanto-te-queda-neto-trabajos-ia-mexico-2026.jpg"
 image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "El descuento grande no es el ISR: es la comisión por cobrar y convertir. Corte del 18 dic 2026, de US$500 a US$4,000 al mes."
+key_points: ["Wise cuesta cerca del 1% al convertir; PayPal cerca del 9%: en US$1,000 son unos US$80 de diferencia al mes.", "ISR RESICO 1–1.5% en el corte del 18 dic 2026, con tipo de cambio 19.9093 MXN por dólar.", "Antes de postular, revisa por dónde paga la plataforma: el medio de cobro cambia tu neto más que el impuesto."]
 ---
 
 Los hubs globales ya publican guías de impuestos para contratistas, pero pensadas para Estados Unidos: formulario 1099, impuesto de autoempleo de 15.3% y nadie retiene nada. Desde México la foto es otra y más simple de lo que parece: **el descuento grande no es el ISR, es la comisión por cobrar y convertir**. Corte del 18 de diciembre de 2026, tipo de cambio 19.9093 MXN por dólar (el del pipeline de TrabajaIA de hoy).

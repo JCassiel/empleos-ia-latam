@@ -10,6 +10,8 @@ tags: ["cobro", "pagos", "guía"]
 image: "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg"
 image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "La plataforma elige por dónde te paga; tú eliges cuánto pierdes al convertir. Ahí está la diferencia real entre PayPal, Wise y Stripe."
+key_points: ["PayPal es el más ofrecido y el más caro: entre recepción y conversión el costo total ronda el 9% de un pago de US$100.", "La cuenta de cobro va a tu nombre, con los mismos datos de tu perfil; ninguna plataforma legítima te pide pagar para liberar un pago.", "Impuestos: se declara lo que cobras en México; la guía explica qué tener en cuenta sin frenar tu primer pago."]
 ---
 
 Te aceptan en una plataforma, trabajas tus horas y un día llega el primer pago. La pregunta que casi nadie hace antes de postular es: ¿cómo llega ese dinero a mi cuenta en México, cuánto se pierde en el camino y qué tengo que declarar? La respuesta corta: la plataforma te paga en dólares por uno de tres medios — PayPal, Wise o Stripe —, tú lo conviertes a pesos y lo retiras a tu banco. Lo de los impuestos viene después, cuando ya estés cobrando: al final te digo qué hay que tener en cuenta, sin que te frene el primer pago. Si quieres el panorama completo de trabajar desde México — roles, cobro, impuestos y qué español piden — está en [la página de México](https://trabajaia.com/mexico/).

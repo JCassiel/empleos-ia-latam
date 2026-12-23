@@ -9,6 +9,8 @@ tags: ["payments", "taxes", "guide"]
 image: "cuanto-te-queda-neto-trabajos-ia-mexico-2026.jpg"
 image_alt: "Person with a laptop holding a card, paying online"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "The big deduction is not income tax: it is the fee to collect and convert. 18 Dec 2026 snapshot, from US$500 to US$4,000 a month."
+key_points: ["Wise costs about 1% to convert; PayPal about 9%: on US$1,000 that is roughly US$80 a month apart.", "RESICO income tax 1–1.5% in the 18 Dec 2026 snapshot, at 19.9093 MXN per dollar.", "Before applying, check how the platform pays: the payout rail changes your net more than the tax."]
 ---
 
 Global hubs already publish tax guides for contractors, but written for the United States: form 1099, 15.3% self-employment tax, nobody withholds anything. From Mexico the picture is different and simpler than it looks: **the big deduction is not income tax, it is the fee for receiving and converting the money**. Snapshot of 18 December 2026, exchange rate 19.9093 MXN per US dollar (today's TrabajaIA pipeline rate).

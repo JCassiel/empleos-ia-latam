@@ -10,6 +10,8 @@ tags: ["getting paid", "payments", "guide"]
 image: "como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos.jpg"
 image_alt: "Person with a laptop holding a card, paying online"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "The platform picks how it pays you; you pick how much you lose converting. That is the real difference between PayPal, Wise and Stripe."
+key_points: ["PayPal is the most offered and the most expensive: receiving plus conversion costs around 9% of a US$100 payment.", "The payout account must be in your name, matching your platform profile; no legitimate platform asks you to pay to release a payment.", "Taxes: you declare what you collect in Mexico; the guide explains what to watch without blocking your first payment."]
 ---
 
 You get accepted on a platform, you work your hours, and one day the first payment arrives. The question almost nobody asks before applying is: how does that money reach my account in Mexico, how much is lost on the way, and what do I have to declare? The short answer: the platform pays you in dollars through one of three channels — PayPal, Wise or Stripe —, you convert it to pesos and withdraw it to your bank. Taxes come later, once you are already getting paid: at the end I tell you what to keep in mind, without it holding up your first payment. If you want the full picture of working from Mexico — roles, getting paid, taxes and what Spanish they ask for — it is on [the Mexico page](https://trabajaia.com/mexico/).
