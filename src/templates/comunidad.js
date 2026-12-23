@@ -200,7 +200,7 @@
 
   async function load({ append = false, message = "" } = {}) {
     const version = ++readVersion;
-    status.textContent = "Cargando comunidad…";
+    status.textContent = "";
     retry.hidden = true;
     more.disabled = true;
     results.setAttribute("aria-busy", "true");
