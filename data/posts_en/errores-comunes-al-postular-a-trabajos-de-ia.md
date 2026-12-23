@@ -10,6 +10,8 @@ tags: ["mistakes", "guide", "applying"]
 image: "errores-comunes-al-postular-a-trabajos-de-ia.jpg"
 image_alt: "To-do list on a clipboard next to a laptop"
 image_credit: "RDNE Stock project / Pexels"
+deck: "Most rejections are not about talent: they come from applying blind, with a half-finished profile, to a single platform."
+key_points: ["Read the full role and check it accepts your country before investing time in the process.", "Complete profile, several applications in parallel: a single \u201cno\u201d is normal, not the end.", "No serious platform asks you for money to work; if they do, it is a scam."]
 ---
 
 I have been training AI since 2024 and I have applied for dozens of roles. I learned from mistakes, and most of them could have been avoided. These are the ones I see most — and the ones that cost the most.

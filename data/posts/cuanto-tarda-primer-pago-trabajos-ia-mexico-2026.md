@@ -9,6 +9,8 @@ tags: ["pagos", "primer pago", "guía"]
 image: "cuanto-tarda-primer-pago-trabajos-ia-mexico-2026.jpg"
 image_alt: "Reloj de arena sobre un escritorio, símbolo de la espera del primer pago"
 image_credit: "Fernando Capetillo / Pexels"
+deck: "La paga por hora no es tu primer depósito: entre postular y cobrar se suman selección, onboarding, un ciclo de pago y la retención del primer pago."
+key_points: ["Presupuesta el primer depósito a 4–8 semanas de postular, no a la primera semana.", "Con Stripe, el primer pago se retiene 7 días en Mercor y Alignerr, más el tránsito al banco.", "Postular a varias plataformas en paralelo acorta la etapa más larga: la selección."]
 ---
 
 Los hubs globales publican la paga por hora en grande y el calendario de pago en letra chica. El error de presupuesto más común al empezar es contar el dinero desde el día que postulas: **de postular a ver el primer depósito hay cuatro etapas que se suman**, y solo la última es el «pago semanal» del titular. Corte del 18 de diciembre de 2026, con las plataformas de las 52 vacantes abiertas en TrabajaIA.

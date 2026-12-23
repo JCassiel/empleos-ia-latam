@@ -9,6 +9,8 @@ tags: ["payments", "first payout", "guide"]
 image: "cuanto-tarda-primer-pago-trabajos-ia-mexico-2026.jpg"
 image_alt: "Hourglass on a desk, symbol of waiting for the first payment"
 image_credit: "Fernando Capetillo / Pexels"
+deck: "The hourly rate is not your first deposit: selection, onboarding, a full pay cycle and the first-payment hold all stack up between applying and getting paid."
+key_points: ["Budget your first deposit 4–8 weeks after applying, not in week one.", "With Stripe, the first payment is held 7 days at Mercor and Alignerr, plus bank transit.", "Applying to several platforms in parallel shortens the longest stage: selection."]
 ---
 
 Global hubs print the hourly rate big and the pay calendar small. The most common budgeting mistake when starting is counting money from the day you apply: **four stages stack up between applying and seeing the first deposit**, and only the last one is the headline "weekly pay". Snapshot of 18 December 2026, using the platforms behind TrabajaIA's 52 open listings.

@@ -10,6 +10,8 @@ tags: ["errores", "guía", "postular"]
 image: "errores-comunes-al-postular-a-trabajos-de-ia.jpg"
 image_alt: "Lista de pendientes en una tabla con sujetapapeles junto a una laptop"
 image_credit: "RDNE Stock project / Pexels"
+deck: "La mayoría de los rechazos no son por talento: son por postular a ciegas, con el perfil a medias y a una sola plataforma."
+key_points: ["Lee el rol completo y verifica que acepte tu país antes de invertir tiempo en el proceso.", "Perfil completo y varias postulaciones en paralelo: un solo \u201cno\u201d es lo normal, no el final.", "Ninguna plataforma seria te pide dinero para trabajar; si te lo piden, es estafa."]
 ---
 
 Yo llevo desde 2024 entrenando IA y me he postulado a decenas de roles. Aprendí a base de errores, y la mayoría se podían evitar. Estos son los que más veo — y los que más cuestan.
