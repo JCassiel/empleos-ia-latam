@@ -9469,7 +9469,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     home_page_title = f"{site['h1']} — {site['site_name']}"
     pages: dict[str, str] = {
         "data/comunidad-vacantes.json": json.dumps(
-            [{"id": role["id"], "titulo": role["title"]} for role in open_roles],
+            [{"id": role["id"], "titulo": role["title"]} for role in open_roles]
+            + [{"id": "empresa-" + p["id"], "titulo": p["name"]} for p in platforms],
             ensure_ascii=False,
         ) + "\n",
     }
@@ -9779,6 +9780,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             plataforma_tpl,
             {
                 "id": pid,
+                "comunidad_html": render_template(comunidad_tpl, {**comunidad_assets, "job_id": "empresa-" + pid}),
                 "name": platform["name"],
                 "logo_html": render_platform_logo(pid, platform["name"], size=56, eager=True),
                 "pay_range": platform_range_label(platform, p_roles),
