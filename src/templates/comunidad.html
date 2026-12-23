@@ -28,6 +28,18 @@
       <button type="button" class="comunidad-btn" data-view="podio" aria-pressed="false">Podio de vacantes</button>
     </div>
     <div data-comunidad-results></div>
+    <form class="comunidad-form" data-idea-form>
+      <h3>💡 ¿Viste un error o tienes una idea?</h3>
+      <p>Cuéntanos y gana <strong>+25 puntos</strong> en la comunidad. Leemos todo e implementamos lo que se pueda.</p>
+      <select data-idea-tipo aria-label="Tipo">
+        <option value="sugerencia">Sugerencia</option>
+        <option value="bug">Error en la página</option>
+        <option value="feature">Nueva función</option>
+      </select>
+      <input type="text" data-idea-texto maxlength="180" placeholder="Ej. En mi teléfono el botón se corta" aria-label="Tu idea">
+      <button type="submit" class="comunidad-btn comunidad-primary">Enviar idea (+25 pts)</button>
+      <p data-idea-estado role="status"></p>
+    </form>
     <button type="button" class="comunidad-btn" data-comunidad-more hidden>Ver más comentarios</button>
   </div>
 </section>

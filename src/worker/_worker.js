@@ -66,8 +66,9 @@ const POST_FIELDS = new Map([
   ["reporte", ["id"]],
   ["aviso", ["jobId", "tipo"]],
   ["estrellas", ["jobId", "valor"]],
+  ["idea", ["texto", "tipo"]],
 ]);
-const RATE = { comentario: 4, voto: 15, reporte: 5, aviso: 10, estrellas: 20 };
+const RATE = { comentario: 4, voto: 15, reporte: 5, aviso: 10, estrellas: 20, idea: 3 };
 const PROFANITY = /^(?:put[oa]s?|mierdas?|pendej[oa]s?|ching(?:a|ar|ad[oa]s?)|cabr[oó]n(?:es)?|gilipol{1,2}as?|imbecil(?:es)?|vergas?|cojon(?:es)?|culer[oa]s?|joder)$/u;
 const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", "@": "a", "$": "s", "!": "i" };
 
@@ -228,7 +229,10 @@ async function rateLimit(kv, action, guest, now) {
 
 async function writeCommunity(kv, action, body, catalog, guest, now) {
   let text;
-  if (action === "estrellas") {
+  if (action === "idea") {
+    if (!["bug", "sugerencia", "feature"].includes(body.tipo)) invalid("Tipo de idea no válido.");
+    text = normalizeComment(body.texto);
+  } else if (action === "estrellas") {
     checkJob(body.jobId, catalog);
     if (![1, 2, 3, 4, 5].includes(body.valor)) invalid("Valor de estrellas no válido.");
   } else if (action === "aviso") {
@@ -245,7 +249,10 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
     }
   }
   await rateLimit(kv, action, guest, now);
-  if (action === "estrellas") {
+  if (action === "idea") {
+    if (!["bug", "sugerencia", "feature"].includes(body.tipo)) invalid("Tipo de idea no válido.");
+    text = normalizeComment(body.texto);
+  } else if (action === "estrellas") {
     const key = PREFIX + `estrellas:${body.jobId}:${guest}`;
     await kv.put(key, String(body.valor), { expirationTtl: RETENTION, metadata: { valor: body.valor, fecha: now } });
     return json({ ok: true });

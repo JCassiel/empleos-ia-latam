@@ -280,4 +280,17 @@
     });
   });
   void load();
+  const ideaForm = root.querySelector("[data-idea-form]");
+  if (ideaForm) ideaForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const texto = ideaForm.querySelector("[data-idea-texto]").value.trim();
+    const tipo = ideaForm.querySelector("[data-idea-tipo]").value;
+    const estado = ideaForm.querySelector("[data-idea-estado]");
+    if (texto.length < 3) { estado.textContent = "Escribe un poco más, por favor."; return; }
+    try {
+      await request("/api/comunidad/idea", { texto, tipo });
+      estado.textContent = "¡Gracias! +25 puntos para ti. Lo revisamos en la próxima ronda.";
+      ideaForm.querySelector("[data-idea-texto]").value = "";
+    } catch { estado.textContent = "No se pudo enviar. Inténtalo otra vez."; }
+  });
 })();
