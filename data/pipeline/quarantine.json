@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-22T11:40:03Z",
-  "run_date": "2026-12-22",
-  "count": 268,
+  "generated_at_utc": "2026-12-23T11:39:29Z",
+  "run_date": "2026-12-23",
+  "count": 241,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -507,6 +507,24 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "agentic-product-engineer-studio-platform-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "63c60be0-6b52-4037-910f-dae8d21aa41d",
+      "title": "Data Partnerships Associate",
+      "location": "San Francisco",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/63c60be0-6b52-4037-910f-dae8d21aa41d",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "data-partnerships-associate-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -1677,6 +1695,42 @@
       "candidate_id": "member-of-technical-staff-enterprise-evals-platform-mercor"
     },
     {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "de35ed25-a5de-4999-81eb-64778261b99a",
+      "title": "Business Intelligence Engineer, Product",
+      "location": "New York City",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/de35ed25-a5de-4999-81eb-64778261b99a",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "business-intelligence-engineer-product-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "e2531265-c603-4b18-88eb-fd25f5437c04",
+      "title": "Data Partnerships Lead",
+      "location": "San Francisco",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/e2531265-c603-4b18-88eb-fd25f5437c04",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "data-partnerships-lead-mercor"
+    },
+    {
       "source_id": "appen-greenhouse",
       "platform_id": "appen",
       "ats": "greenhouse",
@@ -1882,7 +1936,7 @@
       "platform_id": "appen",
       "ats": "greenhouse",
       "external_id": "4009902201",
-      "title": "Strategic Project Lead - Multimodal AI (London)",
+      "title": "Strategic Project Lead - Multimodal AI",
       "location": "Remote London",
       "is_remote": true,
       "url": "https://job-boards.anz.greenhouse.io/appen/jobs/4009902201",
@@ -1891,7 +1945,7 @@
         "referral_not_verified",
         "region_excluded"
       ],
-      "candidate_id": "strategic-project-lead-multimodal-ai-london-appen"
+      "candidate_id": "strategic-project-lead-multimodal-ai-appen"
     },
     {
       "source_id": "appen-greenhouse",
@@ -3077,6 +3131,38 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "DjcaRKjTA3saKBFP",
+      "title": "School Librarians: Survey on Digital Content Management",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/DjcaRKjTA3saKBFP",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "school-librarians-survey-on-digital-content-management-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "TPRHdy0vrDx2F9LQ",
+      "title": "Compliance Professionals: Survey on Misconduct Reporting Tools",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/TPRHdy0vrDx2F9LQ",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "compliance-professionals-survey-on-misconduct-reporting-tools-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "jp5pI3H8RlX0-vQv",
       "title": "Telecom Industry Expert Call",
       "location": "Sin ubicación",
@@ -3167,22 +3253,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "home-technology-users-25-minute-survey-on-home-security-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "bmQN2YcUd7bR4bfA",
-      "title": "Consumers: 30-Minute Interview on Personal Finance Habits",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/bmQN2YcUd7bR4bfA",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "consumers-30-minute-interview-on-personal-finance-habits-terac"
     },
     {
       "source_id": "terac-board",
@@ -3657,52 +3727,10 @@
       "platform_id": "alignerr",
       "ats": "alignerr_board",
       "external_id": "16fac03f-f7fc-4ac6-9533-686a7f342db7",
-      "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review (Remote)",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "quantitative-developer-ocaml-ai-code-financial-logic-review-remote-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "cb69a97d-0974-4571-bdc0-d4931bfe92cf",
-      "title": "Quantitative Developer (OCaml) – AI Code Review Specialist",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/cb69a97d-0974-4571-bdc0-d4931bfe92cf",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "quantitative-developer-ocaml-ai-code-review-specialist-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "8618ced8-a79c-420b-ad66-68726bbf45d4",
-      "title": "Quantitative Developer (OCaml) – AI Financial Code Reviewer",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/8618ced8-a79c-420b-ad66-68726bbf45d4",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "quantitative-developer-ocaml-ai-financial-code-reviewer-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "0906efb3-4828-4236-924d-41357c6efe8f",
       "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/0906efb3-4828-4236-924d-41357c6efe8f",
+      "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
       "reasons": [
         "region_excluded"
       ],
@@ -3712,477 +3740,188 @@
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
-      "external_id": "ee0e4b0a-eab3-4c80-a74a-6e68d11fb982",
-      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Dallas)",
+      "external_id": "cd7f6540-02a7-4074-8951-435e11772626",
+      "title": "STEM Domain Expert: AI Scientific Reasoning Review",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/ee0e4b0a-eab3-4c80-a74a-6e68d11fb982",
+      "url": "https://www.alignerr.com/jobs/cd7f6540-02a7-4074-8951-435e11772626",
       "reasons": [
         "region_excluded"
       ],
-      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-dallas-alignerr"
+      "candidate_id": "stem-domain-expert-ai-scientific-reasoning-review-alignerr"
     },
     {
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
-      "external_id": "2b70eaa9-6e45-43c6-a9fb-9909fade7421",
-      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Chicago)",
+      "external_id": "4d4019a5-754b-4240-8e77-24fb99887195",
+      "title": "Quantitative Finance Expert: AI Trading and Derivatives Review",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/2b70eaa9-6e45-43c6-a9fb-9909fade7421",
+      "url": "https://www.alignerr.com/jobs/4d4019a5-754b-4240-8e77-24fb99887195",
       "reasons": [
-        "region_excluded"
+        "corporate_or_excluded_role"
       ],
-      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-chicago-alignerr"
+      "candidate_id": "quantitative-finance-expert-ai-trading-and-derivatives-review-alignerr"
     },
     {
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
-      "external_id": "cd2e32c8-8636-4bac-b1a7-c47fe7138258",
-      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (New York)",
+      "external_id": "90dba2dd-e87c-4d15-bab6-c53b77677e95",
+      "title": "Commodities Finance Expert: AI Markets and Trading Review",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/cd2e32c8-8636-4bac-b1a7-c47fe7138258",
+      "url": "https://www.alignerr.com/jobs/90dba2dd-e87c-4d15-bab6-c53b77677e95",
       "reasons": [
-        "region_excluded"
+        "corporate_or_excluded_role"
       ],
-      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-new-york-alignerr"
+      "candidate_id": "commodities-finance-expert-ai-markets-and-trading-review-alignerr"
     },
     {
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
-      "external_id": "763d64fb-8466-4132-b894-ecdcc97f3a8b",
-      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Miami)",
+      "external_id": "d1ae0750-affc-443d-9365-ba0976499ab9",
+      "title": "Quantitative Finance Forecasting Analyst",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/763d64fb-8466-4132-b894-ecdcc97f3a8b",
+      "url": "https://www.alignerr.com/jobs/d1ae0750-affc-443d-9365-ba0976499ab9",
       "reasons": [
-        "region_excluded"
+        "corporate_or_excluded_role"
       ],
-      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-miami-alignerr"
+      "candidate_id": "quantitative-finance-forecasting-analyst-alignerr"
     },
     {
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
-      "external_id": "b7877943-3d5d-4baa-9abb-600ede66c92f",
-      "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Houston)",
+      "external_id": "568ee49c-18fd-48bc-b518-1e1f7069e666",
+      "title": "Finance Expert — AI Model Reviewer",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/b7877943-3d5d-4baa-9abb-600ede66c92f",
+      "url": "https://www.alignerr.com/jobs/568ee49c-18fd-48bc-b518-1e1f7069e666",
       "reasons": [
-        "region_excluded"
+        "corporate_or_excluded_role"
       ],
-      "candidate_id": "native-spanish-speaker-healthcare-ai-voice-conversations-houston-alignerr"
+      "candidate_id": "finance-expert-ai-model-reviewer-alignerr"
     },
     {
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
-      "external_id": "0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
+      "external_id": "fa462b49-dc8d-4511-8a49-f4d5e8925ccf",
+      "title": "Legal Expert: AI Legal Reasoning Review",
       "location": "Remote",
       "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/0bff0ca7-848c-4e77-a56c-fbf1a3bd6874",
+      "url": "https://www.alignerr.com/jobs/fa462b49-dc8d-4511-8a49-f4d5e8925ccf",
       "reasons": [
+        "corporate_or_excluded_role",
         "region_excluded"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "legal-expert-ai-legal-reasoning-review-alignerr"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "f57b7470-6032-4ed7-ad54-35f92937bc42",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/f57b7470-6032-4ed7-ad54-35f92937bc42",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "7c7f7361-b824-4201-82b6-db147f9d140e",
+      "title": "Senior Accounting Expert (CPA/EA)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/7c7f7361-b824-4201-82b6-db147f9d140e",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "senior-accounting-expert-cpa-ea-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "112540e6-2da4-423f-9cae-e8eabe058c11",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/112540e6-2da4-423f-9cae-e8eabe058c11",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "face58f1-9b2b-423c-a14b-56dd6ad4d470",
+      "title": "Human Data Manager, U.S. based",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/face58f1-9b2b-423c-a14b-56dd6ad4d470",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "human-data-manager-u-s-based-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "0538ab2a-cfba-4ac1-bc06-0070fa323424",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/0538ab2a-cfba-4ac1-bc06-0070fa323424",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "56f60576-cc05-4348-8a6c-58b7f2b3f995",
+      "title": "Pediatric Clinician",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/56f60576-cc05-4348-8a6c-58b7f2b3f995",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "pediatric-clinician-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "15decdfe-35f8-4519-a271-6c81555984ae",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/15decdfe-35f8-4519-a271-6c81555984ae",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "d729cf11-665a-4baf-b905-a88b723c2e20",
+      "title": "Outpatient Coder",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/d729cf11-665a-4baf-b905-a88b723c2e20",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "outpatient-coder-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "e40c12a6-606f-464d-990a-687fcee5dbed",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/e40c12a6-606f-464d-990a-687fcee5dbed",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "c2f141bf-7cc4-4b87-ad75-45e19698c795",
+      "title": "Inpatient Coder",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/c2f141bf-7cc4-4b87-ad75-45e19698c795",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "inpatient-coder-micro1"
     },
     {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "a7a93e5d-52dd-4c0b-a666-9b4d070f7473",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/a7a93e5d-52dd-4c0b-a666-9b4d070f7473",
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "ef0ad974-0587-4f7e-95b4-c3665c59fb02",
+      "title": "Venture Capital Attorney",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/ef0ad974-0587-4f7e-95b4-c3665c59fb02",
       "reasons": [
-        "region_excluded"
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
       ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "87bff8ee-6d7d-48a0-bcb9-54f2631c5a91",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/87bff8ee-6d7d-48a0-bcb9-54f2631c5a91",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "fec74f05-7a3e-488e-952d-ea68c66fad6a",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/fec74f05-7a3e-488e-952d-ea68c66fad6a",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "0df20005-ea2c-42f8-a3ae-ab9fd0f1e68e",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/0df20005-ea2c-42f8-a3ae-ab9fd0f1e68e",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "f2e5816c-28ab-41b2-8b9e-e02958de1443",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/f2e5816c-28ab-41b2-8b9e-e02958de1443",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "52c1cc1d-5dc3-414d-8ffe-d54fd53ae247",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/52c1cc1d-5dc3-414d-8ffe-d54fd53ae247",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "831af648-3592-482d-8305-1ba8e30010ac",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/831af648-3592-482d-8305-1ba8e30010ac",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "7e485e40-8ce0-4b8b-abe3-317003a146c3",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/7e485e40-8ce0-4b8b-abe3-317003a146c3",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "d83efbb1-87d1-4890-a954-6e844cc8faed",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/d83efbb1-87d1-4890-a954-6e844cc8faed",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "6e4267a1-90f3-4bc7-90cf-c6e917e35a60",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/6e4267a1-90f3-4bc7-90cf-c6e917e35a60",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "506084e4-4c14-4c68-9f0a-14d9411630ca",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/506084e4-4c14-4c68-9f0a-14d9411630ca",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "9b426159-dbed-4399-a1f8-e00a3a4de967",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/9b426159-dbed-4399-a1f8-e00a3a4de967",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "566f79e1-845e-410e-b630-0c0d9728f00a",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/566f79e1-845e-410e-b630-0c0d9728f00a",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "893da678-d1e9-4444-8636-ac115643002f",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/893da678-d1e9-4444-8636-ac115643002f",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "29f9acd8-ce77-480c-812d-1f66f93284c7",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/29f9acd8-ce77-480c-812d-1f66f93284c7",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "fd228f34-4947-4811-8a90-ee8c33759695",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/fd228f34-4947-4811-8a90-ee8c33759695",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "d8786ffb-c2d8-4528-bc9c-c5a343c048a2",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/d8786ffb-c2d8-4528-bc9c-c5a343c048a2",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "0077dda5-4df6-4fe3-98c0-2b72338dd11d",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/0077dda5-4df6-4fe3-98c0-2b72338dd11d",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "dda18eec-e04d-4f2b-9d49-3cc68414f7c8",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/dda18eec-e04d-4f2b-9d49-3cc68414f7c8",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "f3d3c870-22ca-402a-a4d3-9e16f8b4386c",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/f3d3c870-22ca-402a-a4d3-9e16f8b4386c",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "31674315-dbe6-41dd-a4b7-9f7892e9bee7",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/31674315-dbe6-41dd-a4b7-9f7892e9bee7",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "b11e0661-547f-4859-8809-9e8a1e62aaa8",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/b11e0661-547f-4859-8809-9e8a1e62aaa8",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
-    },
-    {
-      "source_id": "alignerr-board",
-      "platform_id": "alignerr",
-      "ats": "alignerr_board",
-      "external_id": "41d2e2f7-bd6c-4122-9289-c82d7c3c7a78",
-      "title": "Customer Support & Success Expert: AI Workflow Review",
-      "location": "Remote",
-      "is_remote": true,
-      "url": "https://www.alignerr.com/jobs/41d2e2f7-bd6c-4122-9289-c82d7c3c7a78",
-      "reasons": [
-        "region_excluded"
-      ],
-      "candidate_id": "customer-support-success-expert-ai-workflow-review-alignerr"
+      "candidate_id": "venture-capital-attorney-micro1"
     },
     {
       "source_id": "micro1-sitemap",
@@ -4249,107 +3988,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "internal-medicine-physician-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "2859665c-c149-4ef1-bfad-96b38c1be6c6",
-      "title": "Family Physician",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/2859665c-c149-4ef1-bfad-96b38c1be6c6",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "family-physician-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "af83f2d9-d62d-4e6d-be06-e91d73f03781",
-      "title": "Paid Photo Contributor Opportunity",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/af83f2d9-d62d-4e6d-be06-e91d73f03781",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "paid-photo-contributor-opportunity-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "cec30419-8f39-44f6-acce-c77a418b9d5b",
-      "title": "Lead Solutions Architect",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/cec30419-8f39-44f6-acce-c77a418b9d5b",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "lead-solutions-architect-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "9b51cdb7-c74a-4d95-90f5-c299a2ac080b",
-      "title": "Medical Writer (Pharmaceutical)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/9b51cdb7-c74a-4d95-90f5-c299a2ac080b",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "medical-writer-pharmaceutical-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "b06fa280-dbd8-4239-934b-0fa567df3980",
-      "title": "Veterans Program",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": true,
-      "url": "https://jobs.micro1.ai/post/b06fa280-dbd8-4239-934b-0fa567df3980",
-      "reasons": [
-        "not_ai_training_role",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "veterans-program-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "7858b94a-d368-4502-8cc6-9a203c02002d",
-      "title": "Senior Physician Adjudicator – Internal/Family Medicine",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/7858b94a-d368-4502-8cc6-9a203c02002d",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "senior-physician-adjudicator-internal-family-medicine-micro1"
     }
   ]
 }

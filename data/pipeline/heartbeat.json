@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0",
-  "run_at_utc": "2026-12-22T11:40:03Z",
-  "run_date": "2026-12-22",
+  "run_at_utc": "2026-12-23T11:39:29Z",
+  "run_date": "2026-12-23",
   "status": "ok",
   "dry_run": false,
   "totals": {
     "sources_configured": 13,
     "sources_active": 7,
-    "fetched": 410,
-    "publishable": 0,
-    "added": 0,
-    "updated": 46,
-    "quarantined": 268,
-    "duplicates": 142,
+    "fetched": 397,
+    "publishable": 37,
+    "added": 37,
+    "updated": 44,
+    "quarantined": 241,
+    "duplicates": 119,
     "collector_errors": 0,
     "roles_changed": true,
     "fx_changed": true,
-    "catalog_roles_after": 79
+    "catalog_roles_after": 116
   },
   "sources": [
     {
@@ -25,9 +25,9 @@
       "ats": "ashby",
       "configured_mode": "quarantine_only",
       "effective_mode": "quarantine_only",
-      "fetched": 93,
+      "fetched": 96,
       "publishable": 0,
-      "quarantined": 93,
+      "quarantined": 96,
       "duplicates": 0,
       "verified_existing": 0,
       "error": null
@@ -157,9 +157,9 @@
       "effective_mode": "publish",
       "fetched": 48,
       "publishable": 0,
-      "quarantined": 37,
-      "duplicates": 11,
-      "verified_existing": 11,
+      "quarantined": 38,
+      "duplicates": 10,
+      "verified_existing": 10,
       "error": null
     },
     {
@@ -168,11 +168,11 @@
       "ats": "alignerr_board",
       "configured_mode": "publish",
       "effective_mode": "publish",
-      "fetched": 60,
-      "publishable": 0,
-      "quarantined": 38,
-      "duplicates": 22,
-      "verified_existing": 1,
+      "fetched": 44,
+      "publishable": 37,
+      "quarantined": 7,
+      "duplicates": 0,
+      "verified_existing": 0,
       "error": null
     },
     {
@@ -190,11 +190,11 @@
     }
   ],
   "freshness": {
-    "today": "2026-12-22",
+    "today": "2026-12-23",
     "aging_threshold_days": 14,
     "stale_threshold_days": 30,
-    "total_open_before": 78,
-    "fresh_count": 61,
+    "total_open_before": 115,
+    "fresh_count": 98,
     "aging_count": 17,
     "stale_count": 0,
     "expired_count": 0,
@@ -204,103 +204,103 @@
         "id": "business-strategy-decision-making-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-05",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "finance-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-05",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "senior-product-evaluation-panelist-enterprise-b2b-software-pilot-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-05",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "ai-trainer-specialist-alignerr",
         "platform_id": "alignerr",
         "last_verified": "2026-12-04",
-        "age_days": 18
+        "age_days": 19
       },
       {
         "id": "global-ai-expert-evaluator-telus",
         "platform_id": "telus",
         "last_verified": "2026-12-01",
-        "age_days": 21
+        "age_days": 22
       },
       {
         "id": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
         "platform_id": "telus",
         "last_verified": "2026-11-25",
-        "age_days": 27
+        "age_days": 28
       },
       {
         "id": "android-ai-evaluator-spanish-mexico-outlier",
         "platform_id": "outlier",
         "last_verified": "2026-11-29",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "spanish-bilingual-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-11-25",
-        "age_days": 27
+        "age_days": 28
       },
       {
         "id": "mexican-spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-25",
-        "age_days": 27
+        "age_days": 28
       },
       {
         "id": "market-research-expert-insights-ai-trainer-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-28",
-        "age_days": 24
+        "age_days": 25
       },
       {
         "id": "data-analysis-expert-evaluator-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-28",
-        "age_days": 24
+        "age_days": 25
       },
       {
         "id": "generalist-for-queries-testing-vision-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-30",
-        "age_days": 22
+        "age_days": 23
       },
       {
         "id": "rubrics-expert-generalist-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "rubrics-expert-technology-software-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "financial-analysis-accounting-expert-anyoneai",
         "platform_id": "anyoneai",
         "last_verified": "2026-11-30",
-        "age_days": 22
+        "age_days": 23
       },
       {
         "id": "spanish-audio-recording-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-12-03",
-        "age_days": 19
+        "age_days": 20
       }
     ],
     "stale_roles": []
@@ -308,8 +308,8 @@
   "fx": {
     "status": "ok",
     "provider": "ExchangeRate-API (open.er-api.com)",
-    "date": "2026-12-22",
-    "usd_mxn": 19.9682,
+    "date": "2026-12-23",
+    "usd_mxn": 19.9643,
     "age_days": 0,
     "is_stale": false,
     "changed": true,
