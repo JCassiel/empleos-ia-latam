@@ -9,6 +9,8 @@ tags: ["principiantes", "guía"]
 image: "como-postularse-sin-experiencia.jpg"
 image_alt: "Mujer trabajando con una laptop y un libro en un escritorio en casa, vista desde arriba"
 image_credit: "Vlada Karpovich / Pexels"
+deck: "Sin título ni experiencia sí hay puerta: son 5 roles documentados en español, y el orden en que postulas importa más que la prisa."
+key_points: ["Outlier US$8–10/h y TELUS US$9–10/h en español: la entrada más sencilla, para historial, no para sueldo.", "Mercor tiene roles de español de US$35–40/h sin pedir título: la mejor paga de esta lista de arranque.", "DataAnnotation paga hasta US$40/h pero su Starter Assessment es de un solo intento: empieza por otro lado y vuelve preparado."]
 ---
 
 No hace falta un título ni años de experiencia para empezar a entrenar IA. Lo que hace falta es saber dónde postular: hay roles que piden español fuerte, atención al detalle y seguir instrucciones al pie de la letra, y hay roles que piden dominio, título y exámenes. Esta guía es solo para los primeros.

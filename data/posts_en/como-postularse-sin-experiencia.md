@@ -9,6 +9,8 @@ tags: ["beginners", "guide"]
 image: "como-postularse-sin-experiencia.jpg"
 image_alt: "Woman working with a laptop and a book at a desk at home, top view"
 image_credit: "Vlada Karpovich / Pexels"
+deck: "No degree and no experience still leaves a door open: 5 documented Spanish roles, and the order you apply in matters more than speed."
+key_points: ["Outlier US$8–10/h and TELUS US$9–10/h in Spanish: the easiest entry, for track record, not a salary.", "Mercor lists Spanish roles at US$35–40/h with no degree required: the best pay on this starter list.", "DataAnnotation pays up to US$40/h but its Starter Assessment is one attempt only: start elsewhere and come back prepared."]
 ---
 
 You do not need a degree or years of experience to start training AI. What you need is to know where to apply: there are roles that ask for strong Spanish, attention to detail and following instructions to the letter, and there are roles that ask for expertise, a degree and exams. This guide is only for the first kind.

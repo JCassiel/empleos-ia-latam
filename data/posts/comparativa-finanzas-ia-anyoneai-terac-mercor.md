@@ -9,6 +9,8 @@ tags: ["finanzas", "comparativa", "guía"]
 image: "comparativa-finanzas-ia-anyoneai-terac-mercor.jpg"
 image_alt: "Calculadora y documentos con gráficas financieras sobre un escritorio de madera"
 image_credit: "RDNE Stock project / Pexels"
+deck: "Tu conocimiento de finanzas vale distinto según la puerta: AnyoneAI entra fácil, Terac paga por problema y Mercor pone el techo más alto."
+key_points: ["AnyoneAI US$30–60/h, proyecto de 2 meses y 20 h/semana, sin crear cuenta: la puerta más fácil, con entrevista técnica en inglés.", "Terac: US$40/h anotando o US$1,400 por problema de finanzas aceptado; la cuenta cambia según cuánto tardes.", "Mercor US$80–120/h en rúbricas y datos: el techo más alto y también el listón más alto."]
 ---
 
 Si estudiaste finanzas, contabilidad o administración — o llevas años

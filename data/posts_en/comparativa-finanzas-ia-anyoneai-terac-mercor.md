@@ -9,6 +9,8 @@ tags: ["finance", "comparison", "guide"]
 image: "comparativa-finanzas-ia-anyoneai-terac-mercor.jpg"
 image_alt: "Calculator and documents with financial charts on a wooden desk"
 image_credit: "RDNE Stock project / Pexels"
+deck: "Your finance knowledge is worth different amounts at each door: AnyoneAI is the easy entry, Terac pays per problem, Mercor sets the highest ceiling."
+key_points: ["AnyoneAI US$30–60/h, a 2-month project at 20 h/week, no account needed: the easiest door, with a technical interview in English.", "Terac: US$40/h annotating or US$1,400 per accepted finance problem; the math depends on how long you take.", "Mercor US$80–120/h for rubrics and data: the highest ceiling and the highest bar."]
 ---
 
 If you studied finance, accounting or administration — or you have spent years running a business's finances, like I do at Tiendas Platino — your knowledge is worth money training AI. Models need people who know how to build a financial statement, evaluate a loan or spot an error in a projection, and they pay more for that than for a generalist role.
