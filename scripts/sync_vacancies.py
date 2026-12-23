@@ -486,6 +486,9 @@ def main(argv: list[str] | None = None) -> int:
     seen_roles = seen["roles"] if isinstance(seen, dict) else seen
     platforms = json.loads((REPO_DIR / "data" / "platforms.json").read_text(encoding="utf-8"))
     platform_by_norm = {norm_name(p["name"]): p for p in platforms}
+    for p in platforms:  # alias sin paréntesis: "Your Personal AI (YPAI)" -> "your personal ai"
+        base = norm_name(p["name"].split("(")[0])
+        platform_by_norm.setdefault(base, p)
     existing = json.loads((REPO_DIR / "data" / "roles.json").read_text(encoding="utf-8"))
     existing_ids = {r["id"] for r in existing}
     existing_urls = {clean_url(r.get("url") or "") for r in existing}
