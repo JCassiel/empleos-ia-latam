@@ -9,6 +9,8 @@ tags: ["contadores", "finanzas", "guía"]
 image: "trabajos-ia-para-contadores-mexico-2026.jpg"
 image_alt: "Calculadora, documentos financieros con gráficas y carpetas sobre un escritorio de madera"
 image_credit: "RDNE Stock project / Pexels"
+deck: "Contabilidad es de las profesiones con más puertas en entrenamiento de IA: 10 roles desde México, de US$30 a US$150/hora."
+key_points: ["Al corte del 18 dic 2026 hay 10 roles de contabilidad y finanzas elegibles desde México, todos con referido.", "La puerta de entrada es dificultad media a US$30–80/hora; los especialistas llegan a US$70–150/hora.", "Los roles están en AnyoneAI y Terac: postula en paralelo para acortar la selección."]
 ---
 
 Si eres contador en México, hoy eres de los perfiles con más puertas abiertas en entrenamiento de IA: **10 roles de contabilidad y finanzas elegibles desde México, verificados el 18 de diciembre de 2026** en las fichas de TrabajaIA, todos en AnyoneAI y Terac y todos con enlace de referido. La puerta de entrada es un rol de dificultad media a US$30–80/hora; el resto son roles de especialista entre US$70 y US$150/hora.

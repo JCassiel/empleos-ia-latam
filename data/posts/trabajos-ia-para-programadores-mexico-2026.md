@@ -9,6 +9,8 @@ tags: ["programadores", "software", "código", "guía"]
 image: "trabajos-ia-para-programadores-mexico-2026.jpg"
 image_alt: "Ilustración de bloques de código en naranja, verde e índigo sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Programar paga mejor que el rol generalista: los roles de código verificados desde México van de US$45 a US$150/hora, todos con referido."
+key_points: ["Al corte del 18 dic 2026 hay 3 roles de código elegibles desde México, entre US$45 y US$150/hora.", "El rol de US$150/hora pide PhD en CS; los de US$45–100/hora son la puerta realista para programadores con experiencia.", "Cada rol enlaza con referido y fecha de verificación: aplica solo a los que sigan abiertos en su ficha."]
 ---
 
 Si programas y vives en México, no necesitas competir por el rol generalista de US$15/hora: al corte del 18 de diciembre de 2026 hay **3 roles de código elegibles desde México, con enlace de referido, entre US$45 y US$150/hora** (verificados el 17 y 18 dic). La competencia lista hubs globales de «AI trainer para developers» sin filtrar elegibilidad por país; aquí cada rol está verificado desde México y con fecha.

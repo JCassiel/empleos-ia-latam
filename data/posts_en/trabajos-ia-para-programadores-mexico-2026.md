@@ -9,6 +9,8 @@ tags: ["programmers", "software", "code", "guide"]
 image: "trabajos-ia-para-programadores-mexico-2026.jpg"
 image_alt: "Illustration of code blocks in orange, teal and indigo on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "Coding pays better than the generalist role: verified code roles from Mexico run US$45–150/hr, all with referral links."
+key_points: ["As of 18 Dec 2026 there are 3 code roles eligible from Mexico, between US$45 and US$150/hr.", "The US$150/hr role requires a CS PhD; the US$45–100/hr roles are the realistic door for experienced programmers.", "Every role links with a referral and a verification date: apply only to those still open on their listing."]
 ---
 
 If you write code and live in Mexico, you do not need to compete for the US$15/hr generalist role: as of 18 December 2026 there are **3 code roles eligible from Mexico, with referral links, between US$45 and US$150/hr** (verified 17 and 18 Dec). Competitors list global "AI trainer for developers" hubs without filtering eligibility by country; here every role is verified from Mexico, with a date.

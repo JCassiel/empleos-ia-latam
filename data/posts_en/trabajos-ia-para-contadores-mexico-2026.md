@@ -9,6 +9,8 @@ tags: ["accountants", "finance", "guide"]
 image: "trabajos-ia-para-contadores-mexico-2026.jpg"
 image_alt: "Calculator, financial documents with charts and folders on a wooden desk"
 image_credit: "RDNE Stock project / Pexels"
+deck: "Accounting is one of the professions with the most doors in AI training: 10 roles from Mexico, from US$30 to US$150/hr."
+key_points: ["As of 18 Dec 2026 there are 10 accounting and finance roles eligible from Mexico, all with referral links.", "The entry door is medium difficulty at US$30–80/hr; specialists reach US$70–150/hr.", "The roles sit on AnyoneAI and Terac: apply in parallel to shorten selection."]
 ---
 
 If you are an accountant in Mexico, you currently have some of the most open doors in AI training: **10 accounting and finance roles eligible from Mexico, verified on 18 December 2026** in TrabajaIA's listings, all on AnyoneAI and Terac and all with referral links. The entry door is a medium-difficulty role at US$30–80/hr; the rest are specialist roles between US$70 and US$150/hr.
