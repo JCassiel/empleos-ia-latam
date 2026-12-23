@@ -3195,3 +3195,11 @@ input[type="number"], textarea, select,
 @media (max-width:720px){.header-inner{flex-wrap:nowrap;gap:.4rem}.brand{font-size:1.15rem}.site-nav--primary{flex:0 1 auto}.header-actions{gap:4px}.header-actions .btn,.header-actions button{min-width:40px;min-height:40px;padding:.35rem}}
 /* Header minimalista 22 dic */
 .header-actions .btn,.header-actions button{border:none;background:transparent;box-shadow:none}
+
+/* Pie estilo Apple (23 dic 2026) */
+.site-footer{border-top:1px solid var(--linea,#ddd);margin-top:64px;padding:48px 0 40px;font-size:1rem}
+.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 28px;flex:1}
+.footer-nav a{display:block;padding:9px 0;font-size:1.05rem;text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+.footer-brand{font-size:1.4rem;font-weight:800}
+@media(max-width:640px){.footer-nav{grid-template-columns:1fr 1fr}.footer-top{flex-direction:column;gap:24px}}
