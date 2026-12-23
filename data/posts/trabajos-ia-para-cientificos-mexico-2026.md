@@ -9,6 +9,8 @@ tags: ["científicos", "biología", "química", "guía"]
 image: "trabajos-ia-para-cientificos-mexico-2026.jpg"
 image_alt: "Mano robótica tocando una red digital azul"
 image_credit: "Tara Winstead / Pexels"
+deck: "Biología, química y física tienen puerta propia desde México: 5 roles verificados, con química especialista hasta US$150/hora."
+key_points: ["Al corte del 18 dic 2026 hay 5 roles de ciencias elegibles desde México, todos con referido.","Biología y física entran en dificultad media a US$30–80/hora; química especialista paga US$80–150/hora.","El rol de biología computacional en Terac no publica paga: no lo cuentes en tu presupuesto hasta verla."]
 ---
 
 Si tu formación es científica y vives en México, hay una puerta que casi nadie está mirando: **5 roles de biología, química y física elegibles desde México, verificados el 18 de diciembre de 2026** en las fichas de TrabajaIA, todos con enlace de referido. Tres son de dificultad media (US$30–80/hora) y el rol de química especialista paga US$80–150/hora.

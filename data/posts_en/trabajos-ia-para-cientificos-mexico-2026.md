@@ -9,6 +9,8 @@ tags: ["scientists", "biology", "chemistry", "guide"]
 image: "trabajos-ia-para-cientificos-mexico-2026.jpg"
 image_alt: "Robotic hand touching a blue digital network"
 image_credit: "Tara Winstead / Pexels"
+deck: "Biology, chemistry and physics have their own door from Mexico: 5 verified roles, with chemistry specialist up to US$150/hr."
+key_points: ["As of 18 Dec 2026 there are 5 science roles eligible from Mexico, all with referral links.","Biology and physics enter at medium difficulty, US$30–80/hr; chemistry specialist pays US$80–150/hr.","Terac's computational biology role does not publish pay: do not count it in your budget until you see it."]
 ---
 
 If your background is scientific and you live in Mexico, there is a door almost nobody is watching: **5 biology, chemistry and physics roles eligible from Mexico, verified on 18 December 2026** in TrabajaIA's listings, all with referral links. Three are medium difficulty (US$30–80/hr) and the chemistry specialist role pays US$80–150/hr.

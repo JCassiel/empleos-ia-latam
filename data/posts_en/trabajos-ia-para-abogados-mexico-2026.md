@@ -9,6 +9,8 @@ tags: ["lawyers", "legal", "compliance", "guide"]
 image: "trabajos-ia-para-abogados-mexico-2026.jpg"
 image_alt: "Person with a laptop holding a card, paying online"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "Legal, compliance, insurance and public policy: 4 roles from Mexico between US$100 and US$115/hr, all with referral links."
+key_points: ["As of 18 Dec 2026 there are 4 roles eligible from Mexico at Terac, between US$100 and US$115/hr.","The general legal role is the best paid in this cut at US$115/hr; compliance, insurance and government pay US$100/hr.","All four are high difficulty: your credentials and real experience matter more than speed."]
 ---
 
 If you are a lawyer, a compliance officer or work in insurance and live in Mexico, AI training pays for exactly what a generalist cannot do: **spotting the legal error that sounds convincing**. As of 18 December 2026 there are **4 roles eligible from Mexico verified on TrabajaIA, all on Terac with referral links, between US$100 and US$115/hr**.

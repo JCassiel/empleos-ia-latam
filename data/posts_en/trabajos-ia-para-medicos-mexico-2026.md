@@ -9,6 +9,8 @@ tags: ["doctors", "health", "dermatology", "guide"]
 image: "trabajos-ia-para-medicos-mexico-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "The best-paid medical door from Mexico is narrow but real: one board-certified dermatologist role at US$200/hr."
+key_points: ["As of 19 Dec 2026 there is 1 medical role eligible from Mexico with a referral link: board-certified dermatologists at Terac, US$200/hr.","It is not telemedicine: you review clinical cases and AI errors, with no real patients.","If you are not a dermatologist, there is no other verified medical role today: wait for your specialty instead of applying blind."]
 ---
 
 If you are a doctor living in Mexico, today's best-paid door is narrow but real: as of 19 December 2026 there is **1 medical role eligible from Mexico, with a referral link and verified that same day, at US$200/hr**. Competitors publish area medians (aitraining.jobs reports a US$80/hr median today for law, medicine and finance in Colombia) without telling you which role accepts your country or giving you the application link; here the role carries platform, pay and date, plus the warning: it is a single role, not a broad market.
