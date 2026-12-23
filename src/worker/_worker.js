@@ -21,6 +21,9 @@ export default {
       return comunidad(request, env, url);
     }
 
+    if (url.pathname.startsWith("/api/cuenta")) {
+      return cuenta(request, env, url);
+    }
     if (url.pathname === "/api/clicks") {
       return clicks(request, env, ctx, url);
     }
@@ -411,4 +414,77 @@ async function clicks(request, env, ctx, url) {
       { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
   }
   return new Response(null, { status: 405 });
+}
+
+/* Cuenta con Google (23 dic 2026): GIS en el cliente, JWT verificado
+   aquí contra las claves públicas de Google, sesión propia en cookie
+   HttpOnly firmada con COMUNIDAD_IDENTIDAD, mesa guardada en KV.
+   El modo invitado/local no cambia. */
+const GOOGLE_CLIENT_ID = "379707724920-2316qf611d3uvrrtcdu86bp59ho88qjv.apps.googleusercontent.com";
+const CUENTA_COOKIE = "trabajaia_cuenta";
+function b64url(buf){return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function b64urlDecode(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function hmac(secret,data){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);return b64url(await crypto.subtle.sign("HMAC",k,new TextEncoder().encode(data)))}
+async function verifyGoogleJwt(token){
+  const parts=String(token||"").split("."); if(parts.length!==3) invalid("Token inválido.");
+  const head=JSON.parse(new TextDecoder().decode(b64urlDecode(parts[0])));
+  const payload=JSON.parse(new TextDecoder().decode(b64urlDecode(parts[1])));
+  if(payload.aud!==GOOGLE_CLIENT_ID) invalid("Token para otra app.");
+  if(!["accounts.google.com","https://accounts.google.com"].includes(payload.iss)) invalid("Emisor inválido.");
+  if(payload.exp*1000<Date.now()) invalid("Token vencido.");
+  const jwks=await (await fetch("https://www.googleapis.com/oauth2/v3/certs")).json();
+  const jwk=jwks.keys.find(k=>k.kid===head.kid); if(!jwk) invalid("Clave desconocida.");
+  const key=await crypto.subtle.importKey("jwk",jwk,{name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"},false,["verify"]);
+  const ok=await crypto.subtle.verify("RSASSA-PKCS1-v1_5",key,b64urlDecode(parts[2]),new TextEncoder().encode(parts[0]+"."+parts[1]));
+  if(!ok) invalid("Firma inválida.");
+  return payload;
+}
+async function cuentaSesion(request,env){
+  const raw=(request.headers.get("Cookie")||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(CUENTA_COOKIE+"="));
+  if(!raw||!env.COMUNIDAD_IDENTIDAD) return null;
+  const val=decodeURIComponent(raw.slice(CUENTA_COOKIE.length+1));
+  const [data,sig]=val.split("."); if(!data||!sig) return null;
+  if(await hmac(env.COMUNIDAD_IDENTIDAD,data)!==sig) return null;
+  try{const s=JSON.parse(new TextDecoder().decode(b64urlDecode(data)));return s.exp>Date.now()?s:null}catch{return null}
+}
+function cleanMesa(m){
+  const out={}; if(!m||typeof m!=="object") return out;
+  for(const [id,rec] of Object.entries(m).slice(0,300)){
+    if(!JOB_ID.test(id)||!rec||typeof rec!=="object") continue;
+    out[id]={status:String(rec.status||"Guardada").slice(0,20),updated:String(rec.updated||"").slice(0,20),notes:String(rec.notes||"").slice(0,500)};
+  } return out;
+}
+async function cuenta(request,env,url){
+  try{
+    if(!env.COMUNIDAD_KV||!env.COMUNIDAD_IDENTIDAD) throw new ApiError(503,"Cuenta aún no disponible.");
+    if(url.pathname==="/api/cuenta/google"&&request.method==="POST"){
+      const body=await request.json().catch(()=>({}));
+      const p=await verifyGoogleJwt(body.credential);
+      const sesion={sub:p.sub,nombre:String(p.given_name||p.name||"").slice(0,40),exp:Date.now()+90*86400e3};
+      const data=b64url(new TextEncoder().encode(JSON.stringify(sesion)));
+      const cookie=CUENTA_COOKIE+"="+encodeURIComponent(data+"."+await hmac(env.COMUNIDAD_IDENTIDAD,data))+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(90*86400);
+      const mesa=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:v1:"+p.sub)||"{}");
+      return json({ok:true,nombre:sesion.nombre,mesa},{"Set-Cookie":cookie});
+    }
+    const sesion=await cuentaSesion(request,env);
+    if(url.pathname==="/api/cuenta"&&request.method==="GET"){
+      if(!sesion) return json({ok:true,conectado:false});
+      const mesa=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:v1:"+sesion.sub)||"{}");
+      return json({ok:true,conectado:true,nombre:sesion.nombre,mesa});
+    }
+    if(!sesion) throw new ApiError(401,"Inicia sesión con Google.");
+    if(url.pathname==="/api/cuenta/mesa"&&request.method==="POST"){
+      const body=await request.json().catch(()=>({}));
+      const mesa=cleanMesa(body.mesa);
+      await env.COMUNIDAD_KV.put("cuenta:v1:"+sesion.sub,JSON.stringify(mesa));
+      return json({ok:true,guardadas:Object.keys(mesa).length});
+    }
+    if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
+      return json({ok:true},{"Set-Cookie":CUENTA_COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"});
+    }
+    throw new ApiError(404,"Ruta no encontrada.");
+  }catch(e){
+    if(e instanceof ApiError) return json({ok:false,error:e.message},e.status);
+    return json({ok:false,error:"Error de cuenta."},500);
+  }
 }

@@ -2179,14 +2179,49 @@ function toggleSaveJob(jobId){
   if (document.getElementById('mesa-overlay').classList.contains('open')) renderMesa();
 }
 
+const cuentaGoogle = { nombre: null };
+function syncMesaCuenta(){
+  if (!cuentaGoogle.nombre) return;
+  fetch('/api/cuenta/mesa', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({mesa: state.mesa})}).catch(()=>{});
+}
+function mergeMesa(remota){
+  let cambio = false;
+  Object.entries(remota || {}).forEach(([id, rec]) => { if (!state.mesa[id]) { state.mesa[id] = rec; cambio = true; } });
+  if (cambio) { saveJSON(LS_MESA, state.mesa); updateMesaBadges(); }
+  syncMesaCuenta();
+}
+window.onGoogleCredential = function(resp){
+  fetch('/api/cuenta/google', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({credential: resp.credential})})
+    .then(r => r.json()).then(d => { if (d.ok) { cuentaGoogle.nombre = d.nombre; mergeMesa(d.mesa); renderMesa(); showToast('Cuenta conectada. Tu mesa ya se guarda en tu cuenta.'); } })
+    .catch(()=>{});
+};
+function initGoogleBtn(){
+  const el = document.getElementById('google-btn');
+  if (!el || !window.google || el.dataset.listo) return;
+  el.dataset.listo = '1';
+  google.accounts.id.initialize({client_id: '379707724920-2316qf611d3uvrrtcdu86bp59ho88qjv.apps.googleusercontent.com', callback: window.onGoogleCredential});
+  google.accounts.id.renderButton(el, {type:'standard', shape:'pill', theme:'outline', text:'continue_with', size:'large', locale:'es'});
+}
+fetch('/api/cuenta').then(r => r.json()).then(d => { if (d.conectado) { cuentaGoogle.nombre = d.nombre; mergeMesa(d.mesa); } }).catch(()=>{});
+const _persistMesa = persistMesa;
+persistMesa = function(){ _persistMesa(); syncMesaCuenta(); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-cuenta-salir]')) {
+    fetch('/api/cuenta/salir', {method:'POST'}).finally(() => { cuentaGoogle.nombre = null; renderMesa(); });
+  }
+});
+
 let mesaFilter = 'Todas';
 function renderMesa(){
   const entries = Object.entries(state.mesa).filter(([id]) => JOBS.some(j => j.id === id));
   const body = document.getElementById('mesa-body');
-  const note = '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px"><strong>Modo local:</strong> guardado solo en este navegador (<code>localStorage</code>), sin cuentas obligatorias.</p></div>';
+  const note = cuentaGoogle.nombre
+    ? '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px"><strong>Hola, ' + cuentaGoogle.nombre + '.</strong> Tu mesa se guarda en tu cuenta y te sigue en cualquier dispositivo. <button type="button" data-cuenta-salir style="background:none;border:0;color:var(--copper);font-weight:700;cursor:pointer;padding:0">Cerrar sesión</button></p></div>'
+    : '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px;margin-bottom:10px"><strong>Guarda tu mesa en tu cuenta</strong> para verla en cualquier dispositivo. Sin cuenta, queda solo en este navegador.</p><div id="google-btn"></div></div>';
   if (!entries.length){
     mesaFilter = 'Todas';
     body.innerHTML = note + '<div class="empty-state"><svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg><h3>Tu Mesa está vacía</h3><p class="meta-txt">Guarda cualquiera de las ' + JOBS.length + ' vacantes abiertas para dar seguimiento.</p><a class="btn primary" href="/descubre/?utm_source=mi-mesa&utm_medium=vacia" style="min-height:44px;display:inline-flex;align-items:center">♥ Haz match con vacantes</a></div>';
+    initGoogleBtn();
     return;
   }
   /* Filtros de seguimiento por estado (loop 20 dic 09:57): chips con
@@ -2225,6 +2260,7 @@ function renderMesa(){
     '</div>';
   }).join('') : '<div class="empty-state"><h3>Sin vacantes en «' + esc(mesaFilter) + '»</h3><button type="button" class="btn primary" style="min-height:44px" data-mesa-filter="Todas">Ver todas</button></div>');
 
+  initGoogleBtn();
   body.querySelectorAll('[data-mesa-filter]').forEach(b => b.onclick = () => { mesaFilter = b.dataset.mesaFilter; renderMesa(); });
   body.querySelectorAll('[data-mesa-status]').forEach(s => s.onchange = () => {
     state.mesa[s.dataset.mesaStatus].status = s.value;
@@ -2880,5 +2916,6 @@ updateMesaBadges(); renderFeed(); renderIndiceTarifas(); updateCalc();
 renderTrial(); renderPlatformCards(); openMesaFromHash();
 })();
 </script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="initGoogleBtn()"></script>
 </body>
 </html>
