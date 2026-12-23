@@ -9,6 +9,8 @@ tags: ["principiantes", "comparativa", "guía"]
 image: "comparativa-roles-sencillos-outlier-dataannotation-telus.jpg"
 image_alt: "Hombre trabajando concentrado en su laptop en una oficina en casa"
 image_credit: "Ofspace LLC / Pexels"
+deck: "Empezar sin experiencia no significa empezar gratis: hay cuatro puertas sencillas y pagan muy distinto por el mismo primer paso."
+key_points: ["Outlier US$6–8/h y TELUS US$9–10/h en español: lo más fácil de entrar, pensado como extra e historial, no como sueldo.", "Alignerr US$15–35/h con entrevista corta en español: el mejor equilibrio para empezar.", "DataAnnotation hasta US$40/h, pero su Starter Assessment es de un solo intento: prepáralo antes de abrirlo."]
 ---
 
 Nadie nace sabiendo entrenar IA. Todos empezamos por un rol sencillo:

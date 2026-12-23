@@ -9,6 +9,8 @@ tags: ["español", "comparativa", "guía"]
 image: "comparativa-mercor-micro1-alignerr-espanol.jpg"
 image_alt: "Mujer sonriente con audífonos en una videollamada desde su laptop"
 image_credit: "Ketut Subiyanto / Pexels"
+deck: "Tu español vale distinto según la puerta: Mercor paga más y tarda más, Alignerr entra rápido y micro1 queda en medio con entrevista de IA."
+key_points: ["Mercor: roles en español de US$35–80/h en la guía y respuesta de unas 4 semanas; es el catálogo grande.", "micro1: rol en español de US$30/h, entrevista en video con Zara de 20–40 minutos y respuesta de hasta 30 días.", "Alignerr: US$15–35/h, dificultad sencilla y el proceso más rápido de las tres; ideal para empezar hoy."]
 ---
 
 Si hablas español de México y quieres entrenar IA, hay tres

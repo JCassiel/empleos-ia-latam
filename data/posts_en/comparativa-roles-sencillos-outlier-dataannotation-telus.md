@@ -9,6 +9,8 @@ tags: ["beginners", "comparison", "guide"]
 image: "comparativa-roles-sencillos-outlier-dataannotation-telus.jpg"
 image_alt: "Man working focused on his laptop in a home office"
 image_credit: "Ofspace LLC / Pexels"
+deck: "Starting with no experience does not mean starting for free: there are four easy doors and they pay very differently for the same first step."
+key_points: ["Outlier US$6–8/h and TELUS US$9–10/h in Spanish: easiest to enter, meant as side income and track record, not a salary.", "Alignerr US$15–35/h with a short interview in Spanish: the best balance to start.", "DataAnnotation up to US$40/h, but its Starter Assessment is one attempt only: prepare before opening it."]
 ---
 
 Nobody is born knowing how to train AI. We all start with an easy role: answering questions, evaluating answers, grading audio. They pay little, but they teach you how this works from the inside, they give you a track record and they open the door to $30, $60 or $100-an-hour roles.

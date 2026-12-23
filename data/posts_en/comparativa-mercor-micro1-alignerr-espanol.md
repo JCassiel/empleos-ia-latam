@@ -9,6 +9,8 @@ tags: ["spanish", "comparison", "guide"]
 image: "comparativa-mercor-micro1-alignerr-espanol.jpg"
 image_alt: "Smiling woman wearing headphones on a video call from her laptop"
 image_credit: "Ketut Subiyanto / Pexels"
+deck: "Your Spanish is worth different amounts at each door: Mercor pays more and takes longer, Alignerr is the fast entry, micro1 sits in between with an AI interview."
+key_points: ["Mercor: Spanish roles at US$35–80/h in the guide and replies in about 4 weeks; the biggest catalog.", "micro1: Spanish role at US$30/h, a 20–40 minute video interview with Zara and replies in up to 30 days.", "Alignerr: US$15–35/h, easy difficulty and the fastest process of the three; best to start today."]
 ---
 
 If you speak Mexican Spanish and want to train AI, there are three platforms where your language is the advantage, not just another requirement: Mercor, micro1 and Alignerr. All three accept applicants from Mexico, all three have Spanish roles open right now, and I have tried all three myself or researched them thoroughly.
