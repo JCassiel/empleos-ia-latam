@@ -58,6 +58,17 @@ AnyoneAI es el más directo: un formulario y tu CV, sin cuenta ni verificación 
 
 El rol de rúbricas técnicas pide crear las reglas con las que se evalúan respuestas de IA sobre software. Si no sabes qué es una rúbrica, primero lee [qué es una rúbrica y cómo hacerla bien](https://trabajaia.com/guias/que-es-una-rubrica-y-como-hacerla-bien).
 
+## Una plataforma nueva que vale la pena probar en paralelo: YPAI
+
+**Your Personal AI (YPAI) entró a TrabajaIA el 23 de diciembre con dos roles abiertos y paga publicada clara**, así que es buena candidata para postular en paralelo mientras las plataformas grandes tardan semanas en responder. No es la puerta de entrada sin experiencia —pide perfil—, pero si ya tienes una especialidad, entra directo:
+
+| Rol en vivo | Paga publicada |
+|---|---|
+| [Brand Strategist: AI Training Contributor](https://trabajaia.com/empleos/brand-strategist-ypai/) | $52 USD/hora |
+| [Linux Desktop User: AI Training Contributor](https://trabajaia.com/empleos/linux-desktop-user-ypai/) | $19 USD/hora |
+
+**El truco con YPAI es completar el perfil entero antes de postular**: la plataforma revisa a mano y un perfil a medias se queda esperando. Arma tu perfil una vez, postula a los roles de tu área y sigue con las demás plataformas; si YPAI responde primero, ya ganaste semanas.
+
 ## Dos advertencias antes de elegir
 
 - **Begun paga $70–150 USD/hora en finanzas, pero la elegibilidad para México aún no está confirmada.** No cuentes con ese rango hasta verificarlo.
