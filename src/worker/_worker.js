@@ -64,8 +64,9 @@ const POST_FIELDS = new Map([
   ["comentario", ["jobId", "texto"]],
   ["voto", ["tipo", "id"]],
   ["reporte", ["id"]],
+  ["aviso", ["jobId", "tipo"]],
 ]);
-const RATE = { comentario: 4, voto: 15, reporte: 5 };
+const RATE = { comentario: 4, voto: 15, reporte: 5, aviso: 10 };
 const PROFANITY = /^(?:put[oa]s?|mierdas?|pendej[oa]s?|ching(?:a|ar|ad[oa]s?)|cabr[oó]n(?:es)?|gilipol{1,2}as?|imbecil(?:es)?|vergas?|cojon(?:es)?|culer[oa]s?|joder)$/u;
 const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", "@": "a", "$": "s", "!": "i" };
 
@@ -226,7 +227,10 @@ async function rateLimit(kv, action, guest, now) {
 
 async function writeCommunity(kv, action, body, catalog, guest, now) {
   let text;
-  if (action === "comentario") {
+  if (action === "aviso") {
+    checkJob(body.jobId, catalog);
+    if (!["cerro", "cambio_paga", "enlace_roto", "me_aceptaron", "me_rechazaron"].includes(body.tipo)) invalid("Tipo de aviso no válido.");
+  } else if (action === "comentario") {
     checkJob(body.jobId, catalog);
     text = normalizeComment(body.texto);
   } else if (action === "voto" && body.tipo === "vacante") {
@@ -237,6 +241,12 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
     }
   }
   await rateLimit(kv, action, guest, now);
+  if (action === "aviso") {
+    const key = PREFIX + `aviso:${body.tipo}:${body.jobId}:${guest}`;
+    if (await kv.get(key) === null) await kv.put(key, "", { expirationTtl: RETENTION, metadata: { fecha: now } });
+    const list = await kv.list({ prefix: PREFIX + `aviso:${body.tipo}:${body.jobId}:`, limit: 100 });
+    return json({ ok: true, avisos: list.keys.length });
+  }
   let retention = { expirationTtl: RETENTION };
   if (action === "comentario") {
     const id = hex(await crypto.subtle.digest("SHA-256", encode(JSON.stringify([guest, body.jobId, text]))));
@@ -278,9 +288,16 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
 const commentCursor = comment => `${comment.fecha}.${comment.id}`;
 
 async function readCommunity(kv, action, query, catalog, guest, now) {
-  const [commentKeys, voteKeys, reportKeys] = await Promise.all([
-    listAll(kv, "comentario:"), listAll(kv, "voto:"), listAll(kv, "reporte:"),
+  const [commentKeys, voteKeys, reportKeys, avisoKeys] = await Promise.all([
+    listAll(kv, "comentario:"), listAll(kv, "voto:"), listAll(kv, "reporte:"), listAll(kv, "aviso:"),
   ]);
+  const avisos = new Map();
+  for (const { name } of avisoKeys) {
+    const [, tipo, jobId] = name.slice(PREFIX.length).split(":");
+    const m = avisos.get(jobId) ?? {};
+    m[tipo] = (m[tipo] ?? 0) + 1;
+    avisos.set(jobId, m);
+  }
   const reports = new Map();
   for (const { name } of reportKeys) {
     const [, id] = name.slice(PREFIX.length).split(":");
@@ -309,7 +326,7 @@ async function readCommunity(kv, action, query, catalog, guest, now) {
     ...comment, titulo: catalog.get(comment.jobId).titulo,
     ...publicVotes("comentario", comment.id),
   });
-  const jobRow = job => ({ ...job, ...publicVotes("vacante", job.id) });
+  const jobRow = job => ({ ...job, ...publicVotes("vacante", job.id), avisos: avisos.get(job.id) ?? {} });
   if (action === "feed") {
     const page = comments.filter(comment => (!query.jobId || comment.jobId === query.jobId)
       && (!query.cursor || commentCursor(comment) < query.cursor))

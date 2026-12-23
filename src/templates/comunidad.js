@@ -140,10 +140,20 @@
     return row;
   }
 
+  const AVISOS = [["me_aceptaron", "🎉 Me aceptaron"], ["cerro", "Cerró"], ["cambio_paga", "Cambió la paga"], ["enlace_roto", "Enlace roto"]];
   function jobItem(item) {
     const row = element("li");
     const actions = element("div", undefined, "comunidad-actions");
     actions.append(voteButton("vacante", item));
+    const avisos = item.avisos || {};
+    const resumen = AVISOS.filter(([tipo]) => avisos[tipo]).map(([tipo, label]) => label + " ×" + avisos[tipo]).join(" · ");
+    if (resumen) row.append(element("p", resumen, "comunidad-avisos"));
+    for (const [tipo, label] of AVISOS) {
+      const b = makeButton(label, () => {
+        void write(b, "aviso", { jobId: item.id, tipo }, () => { b.textContent = label + " ✓"; b.disabled = true; });
+      });
+      actions.append(b);
+    }
     row.append(jobLink(item.id, item.titulo), actions);
     return row;
   }
