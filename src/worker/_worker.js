@@ -65,8 +65,9 @@ const POST_FIELDS = new Map([
   ["voto", ["tipo", "id"]],
   ["reporte", ["id"]],
   ["aviso", ["jobId", "tipo"]],
+  ["estrellas", ["jobId", "valor"]],
 ]);
-const RATE = { comentario: 4, voto: 15, reporte: 5, aviso: 10 };
+const RATE = { comentario: 4, voto: 15, reporte: 5, aviso: 10, estrellas: 20 };
 const PROFANITY = /^(?:put[oa]s?|mierdas?|pendej[oa]s?|ching(?:a|ar|ad[oa]s?)|cabr[oó]n(?:es)?|gilipol{1,2}as?|imbecil(?:es)?|vergas?|cojon(?:es)?|culer[oa]s?|joder)$/u;
 const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", "@": "a", "$": "s", "!": "i" };
 
@@ -227,7 +228,10 @@ async function rateLimit(kv, action, guest, now) {
 
 async function writeCommunity(kv, action, body, catalog, guest, now) {
   let text;
-  if (action === "aviso") {
+  if (action === "estrellas") {
+    checkJob(body.jobId, catalog);
+    if (![1, 2, 3, 4, 5].includes(body.valor)) invalid("Valor de estrellas no válido.");
+  } else if (action === "aviso") {
     checkJob(body.jobId, catalog);
     if (!["cerro", "cambio_paga", "enlace_roto", "me_aceptaron", "me_rechazaron"].includes(body.tipo)) invalid("Tipo de aviso no válido.");
   } else if (action === "comentario") {
@@ -241,6 +245,11 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
     }
   }
   await rateLimit(kv, action, guest, now);
+  if (action === "estrellas") {
+    const key = PREFIX + `estrellas:${body.jobId}:${guest}`;
+    await kv.put(key, String(body.valor), { expirationTtl: RETENTION, metadata: { valor: body.valor, fecha: now } });
+    return json({ ok: true });
+  }
   if (action === "aviso") {
     const key = PREFIX + `aviso:${body.tipo}:${body.jobId}:${guest}`;
     if (await kv.get(key) === null) await kv.put(key, "", { expirationTtl: RETENTION, metadata: { fecha: now } });
@@ -288,9 +297,17 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
 const commentCursor = comment => `${comment.fecha}.${comment.id}`;
 
 async function readCommunity(kv, action, query, catalog, guest, now) {
-  const [commentKeys, voteKeys, reportKeys, avisoKeys] = await Promise.all([
-    listAll(kv, "comentario:"), listAll(kv, "voto:"), listAll(kv, "reporte:"), listAll(kv, "aviso:"),
+  const [commentKeys, voteKeys, reportKeys, avisoKeys, estrellaKeys] = await Promise.all([
+    listAll(kv, "comentario:"), listAll(kv, "voto:"), listAll(kv, "reporte:"), listAll(kv, "aviso:"), listAll(kv, "estrellas:"),
   ]);
+  const estrellas = new Map();
+  for (const { name, metadata } of estrellaKeys) {
+    const [, jobId, voter] = name.slice(PREFIX.length).split(":");
+    const m = estrellas.get(jobId) ?? { suma: 0, total: 0, mia: 0 };
+    m.suma += metadata?.valor ?? 0; m.total++;
+    if (voter === guest) m.mia = metadata?.valor ?? 0;
+    estrellas.set(jobId, m);
+  }
   const avisos = new Map();
   for (const { name } of avisoKeys) {
     const [, tipo, jobId] = name.slice(PREFIX.length).split(":");
@@ -326,7 +343,8 @@ async function readCommunity(kv, action, query, catalog, guest, now) {
     ...comment, titulo: catalog.get(comment.jobId).titulo,
     ...publicVotes("comentario", comment.id),
   });
-  const jobRow = job => ({ ...job, ...publicVotes("vacante", job.id), avisos: avisos.get(job.id) ?? {} });
+  const jobRow = job => ({ ...job, ...publicVotes("vacante", job.id), avisos: avisos.get(job.id) ?? {},
+    estrellas: (() => { const e = estrellas.get(job.id); return e ? { promedio: Math.round(e.suma / e.total * 10) / 10, total: e.total, mia: e.mia } : { promedio: 0, total: 0, mia: 0 }; })() });
   if (action === "feed") {
     const page = comments.filter(comment => (!query.jobId || comment.jobId === query.jobId)
       && (!query.cursor || commentCursor(comment) < query.cursor))

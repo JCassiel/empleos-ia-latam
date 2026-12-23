@@ -145,6 +145,17 @@
     const row = element("li");
     const actions = element("div", undefined, "comunidad-actions");
     actions.append(voteButton("vacante", item));
+    const est = item.estrellas || { promedio: 0, total: 0, mia: 0 };
+    const starRow = element("p", undefined, "comunidad-estrellas");
+    starRow.append(element("span", est.total ? "★ " + est.promedio + " (" + est.total + (est.total === 1 ? " voto" : " votos") + ") · ¿Vale la pena? " : "¿Vale la pena? Sé el primero: "));
+    for (let v = 1; v <= 5; v++) {
+      const sb = makeButton(v <= est.mia ? "★" : "☆", () => {
+        void write(sb, "estrellas", { jobId: item.id, valor: v }, () => { sb.textContent = "★"; });
+      });
+      sb.setAttribute("aria-label", v + " estrellas");
+      starRow.append(sb);
+    }
+    row.append(starRow);
     const avisos = item.avisos || {};
     const resumen = AVISOS.filter(([tipo]) => avisos[tipo]).map(([tipo, label]) => label + " ×" + avisos[tipo]).join(" · ");
     if (resumen) row.append(element("p", resumen, "comunidad-avisos"));
