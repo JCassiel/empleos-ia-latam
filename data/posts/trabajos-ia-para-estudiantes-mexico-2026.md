@@ -10,6 +10,8 @@ tags: ["estudiantes", "medio tiempo", "guía"]
 image: "trabajos-ia-para-estudiantes-mexico-2026.jpg"
 image_alt: "Estudiante universitaria trabajando en una laptop junto a libros en una biblioteca"
 image_credit: "Yan Krukau / Pexels"
+deck: "Para estudiantes en México el carril real es español sencillo y medio, asíncrono y por tareas: mediana de US$35/hora en los roles sencillos al corte del 17 dic."
+key_points: ["Al corte del 17 dic 2026, de 52 vacantes abiertas, los roles sencillos y medios en español son los que encajan con clases.","La mediana de los roles sencillos es US$35/hora; la cuenta honesta es horas reales por semana, no la tarifa sola.","Ojo: una vacante de Terac citada en la guía cerró el 21 dic; revisa las vacantes vivas antes de postular."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.
