@@ -9,6 +9,8 @@ tags: ["payments", "taxes", "guide"]
 image: "formulario-w8ben-trabajos-ia-mexico-2026.jpg"
 image_alt: "Person with a laptop holding a card, paying online"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "This guide walks through the form you may receive when working from Mexico for a US company."
+key_points: ["Gather your personal and tax details before starting.", "Check how to complete Part I and when Part II applies.", "Review your Mexican tax obligations separately."]
 ---
 
 Global aggregators stop at the listing and the rate; the real roadblock comes later, during onboarding, when the platform asks for a US tax form nobody explained to you. Quick answer: **the W-8BEN certifies that you are an individual who is not a US resident**, it goes to whoever pays you (it is never sent to the IRS), and from Mexico you fill it with your RFC, no SSN or ITIN needed. Snapshot of 18 December 2026.

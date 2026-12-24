@@ -9,6 +9,8 @@ tags: ["anyoneai", "finance", "guide"]
 image: "guia-anyoneai-finanzas-contabilidad.jpg"
 image_alt: "Calculator, financial documents with charts and folders on a wooden desk"
 image_credit: "RDNE Stock project / Pexels"
+deck: "The process starts with a form and tests how you explain finance or accounting decisions in English."
+key_points: ["Check the requirements before filling out the form.", "Prepare examples from your finance or accounting experience.", "Practice explaining them in a technical interview in English."]
 ---
 
 AnyoneAI is one of the most direct platforms to get into if your profile is finance or accounting: no account to create, no identity verification, and you apply with one form per role plus your resume. The featured role is Financial Analysis & Accounting Expert, a 2-month project with published pay of $30 to $60 USD an hour and 20 hours a week. This guide has what is known about the process and how to prepare.

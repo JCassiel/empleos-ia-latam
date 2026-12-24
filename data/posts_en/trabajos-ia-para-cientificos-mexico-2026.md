@@ -9,6 +9,8 @@ tags: ["scientists", "biology", "chemistry", "guide"]
 image: "trabajos-ia-para-cientificos-mexico-2026.jpg"
 image_alt: "Robotic hand touching a blue digital network"
 image_credit: "Tara Winstead / Pexels"
+deck: "Reviewing AI answers in science means applying your specialty and clearly explaining flaws in the reasoning."
+key_points: ["Compare biology, chemistry, and physics roles in the snapshot.", "Choose the level that fits your training.", "Practice explaining scientific errors using clear criteria."]
 ---
 
 If your background is scientific and you live in Mexico, there is a door almost nobody is watching: **5 biology, chemistry and physics roles eligible from Mexico, verified on 18 December 2026** in TrabajaIA's listings, all with referral links. Three are medium difficulty (US$30–80/hr) and the chemistry specialist role pays US$80–150/hr.

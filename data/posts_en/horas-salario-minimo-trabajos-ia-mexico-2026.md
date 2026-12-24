@@ -9,6 +9,8 @@ tags: ["minimum wage", "pay", "guide"]
 image: "horas-salario-minimo-trabajos-ia-mexico-2026.jpg"
 image_alt: "Calculator and banknotes next to a laptop, monthly income math"
 image_credit: "TrabajaIA archive photo"
+deck: "The comparison turns a listed rate into work hours, with assumptions to check before budgeting."
+key_points: ["Separate paid hours from prep and waiting time.", "Check the sources for the rates and minimum wage used in the snapshot.", "Consider fees and taxes when estimating take-home pay."]
 ---
 
 Global aggregators now publish citable country dossiers; this is the honest Mexico version, computed only from roles TrabajaIA verified. Quick answer: **at US$20/hr you need about 24 paid hours to match a 2026 monthly minimum wage; at US$35/hr, about 14**. This compares published figures, it is not an income promise: platforms do not guarantee hours.

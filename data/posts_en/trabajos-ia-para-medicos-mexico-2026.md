@@ -9,6 +9,8 @@ tags: ["doctors", "health", "dermatology", "guide"]
 image: "trabajos-ia-para-medicos-mexico-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "Clinical case review draws on a specific specialty, so check which one the listing requires."
+key_points: ["The role in the snapshot targets dermatologists.", "The work involves reviewing clinical cases for AI.", "If you have a different specialty, look for listings that name it."]
 ---
 
 If you are a doctor living in Mexico, today's best-paid door is narrow but real: as of 19 December 2026 there is **1 medical role eligible from Mexico, with a referral link and verified that same day, at US$200/hr**. Competitors publish area medians (aitraining.jobs reports a US$80/hr median today for law, medicine and finance in Colombia) without telling you which role accepts your country or giving you the application link; here the role carries platform, pay and date, plus the warning: it is a single role, not a broad market.

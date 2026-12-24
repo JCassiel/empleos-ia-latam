@@ -9,6 +9,8 @@ tags: ["terac", "annotation", "finance", "guide"]
 image: "guia-terac-anotacion-finanzas.jpg"
 image_alt: "People analyzing data: laptop with charts, tablet with a bar chart and a notebook with handwritten notes"
 image_credit: "Mikhail Nilov / Pexels"
+deck: "Creating an account and getting onto a project are separate stages at Terac."
+key_points: ["Check whether the listing accepts candidates in Mexico.", "Prepare for the role's screening after registering.", "Review the contract and payment terms."]
 ---
 
 Terac is an expert network for AI training and research. In early December 2026 its page showed 46 open opportunities, from data annotation to finance, law and translation. The two roles that suit Mexico best are Data Annotator, at $40 USD an hour, and Finance Experts, which pays $1,400 per accepted problem. This guide explains what signup is like, what they will ask you for and how you get paid.

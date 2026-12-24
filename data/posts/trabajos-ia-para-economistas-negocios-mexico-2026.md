@@ -9,6 +9,8 @@ tags: ["economistas", "negocios", "análisis", "guía"]
 image: "trabajos-ia-para-economistas-negocios-mexico-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Los proyectos de economía y negocio aprovechan tu capacidad de revisar supuestos y argumentar una decisión."
+key_points: ["Identifica qué roles se acercan más a tu especialidad.", "Compara tarifas junto con la fecha de verificación.", "Prepara ejemplos que muestren cómo evalúas un argumento de negocio."]
 ---
 
 Si eres economista, analista de negocio o de datos y vives en México, tu criterio vale más que una hora generalista: al corte del 18 de diciembre de 2026 hay **6 roles de economía y negocio elegibles desde México, con enlace de referido, entre US$80 y US$200/hora**. La competencia publica medianas globales por área (medicina US$95/hora, finanzas US$100/hora según aitrainers.jobs el 19 dic) sin decir qué rol acepta México; aquí cada rol lleva plataforma, paga y fecha de verificación.

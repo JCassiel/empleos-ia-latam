@@ -9,6 +9,8 @@ tags: ["product managers", "business", "economics", "guide"]
 image: "trabajos-ia-para-product-managers-mexico-2026.jpg"
 image_alt: "Illustration of product and business blocks in orange, teal and indigo on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "Product-adjacent roles draw on experience in business decisions, economics, and analysis."
+key_points: ["Compare the scope of product and business roles.", "Choose listings that match work you have done.", "Prepare an example showing how you justify a decision."]
 ---
 
 If you are a product manager, economist or business profile living in Mexico, your edge training AI is not coding: it is **spotting when a strategy sounds good but does not add up**. As of 18 December 2026 there are **5 roles eligible from Mexico verified on TrabajaIA, with referral links, between US$60 and US$110/hr** (four verified 18 Dec; the slide-deck role, 13 Dec).

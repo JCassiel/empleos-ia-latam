@@ -10,6 +10,8 @@ tags: ["terac", "platforms", "guide"]
 image: "terac-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "The listings in this snapshot show how specialties, eligibility, and payment terms vary at Terac."
+key_points: ["Check when each role was verified.", "Distinguish the initial sprint rate from the later rate where applicable.", "Open the listing to check country eligibility and requirements before applying."]
 ---
 
 **Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.

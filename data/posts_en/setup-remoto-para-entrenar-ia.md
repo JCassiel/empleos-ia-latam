@@ -10,6 +10,8 @@ tags: ["setup", "remote work", "guide"]
 image: "setup-remoto-para-entrenar-ia.jpg"
 image_alt: "Home desk with two monitors and a laptop"
 image_credit: "Tranmautritam / Pexels"
+deck: "Check the assessment and project requirements first to see what equipment you need."
+key_points: ["Check computer and internet requirements.", "Find out if the assessment requires a camera or microphone.", "Test your equipment before your first application."]
 ---
 
 AI training is done from home, on a computer, reading, writing and evaluating responses. You don't need a professional studio or expensive gear to start. But there are things that can block you if you don't have them ready: a video interview without a camera, for example, is marked as failed on some platforms.

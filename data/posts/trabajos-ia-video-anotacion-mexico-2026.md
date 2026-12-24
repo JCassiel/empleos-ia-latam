@@ -10,6 +10,8 @@ tags: ["video", "anotación", "guía"]
 image: "trabajos-ia-video-anotacion-mexico-2026.jpg"
 image_alt: "Dos profesionales en una entrevista de trabajo virtual por videollamada en una laptop"
 image_credit: "Kampus Production / Pexels"
+deck: "La anotación de video exige seguir criterios visuales con consistencia. El corte de la guía también documenta una vacante cerrada."
+key_points: ["La vacante de video de Terac citada en la guía cerró.", "Revisa roles visuales afines si buscas una alternativa.", "Confirma los requisitos y el estado de la ficha antes de postular."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.

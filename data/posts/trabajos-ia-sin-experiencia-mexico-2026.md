@@ -9,6 +9,8 @@ tags: ["sin experiencia", "principiantes", "guía"]
 image: "trabajos-ia-sin-experiencia-mexico-2026.jpg"
 image_alt: "Dos profesionales en una entrevista de trabajo virtual por videollamada en una laptop"
 image_credit: "Kampus Production / Pexels"
+deck: "Las vacantes de entrada pueden dar más peso a seguir instrucciones y pasar una prueba que a tu historial laboral."
+key_points: ["Empieza por roles de entrada sencilla.", "Revisa requisitos de país, idioma y equipo.", "Practica la prueba antes de postular."]
 ---
 
 Los hubs globales presumen cientos de vacantes «sin experiencia» y pagas típicas de US$25–31/hora. El filtro que no aplican es el que decide si puedes postular: **país elegible, dificultad real y referido funcionando**. Esta guía aplica ese filtro completo al corte del 17 de diciembre de 2026.

@@ -9,6 +9,8 @@ tags: ["perfil", "postular", "guía"]
 image: "como-armar-tu-perfil-para-que-te-seleccionen.jpg"
 image_alt: "Vista desde arriba de un escritorio con un currículum, una taza de café y una laptop"
 image_credit: "Lukas Blazek / Pexels"
+deck: "Tu perfil le da a la plataforma el contexto que usará después para entrevistarte."
+key_points: ["Describe tareas concretas de tu especialidad.", "Añade herramientas que puedas explicar en entrevista.", "Un perfil completo ayuda a mostrar tu experiencia, pero la selección depende del proceso."]
 ---
 
 Antes de cualquier entrevista, las plataformas ven tu perfil. Es tu carta de presentación: lo que escribiste ahí decide si te llega la entrevista o si tu solicitud se queda esperando. Yo tengo perfil en más de diez plataformas, y esto es lo que aprendí armándolos.

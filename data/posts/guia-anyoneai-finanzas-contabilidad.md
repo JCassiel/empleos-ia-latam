@@ -9,6 +9,8 @@ tags: ["anyoneai", "finanzas", "guía"]
 image: "guia-anyoneai-finanzas-contabilidad.jpg"
 image_alt: "Calculadora, documentos financieros con gráficas y carpetas sobre un escritorio de madera"
 image_credit: "RDNE Stock project / Pexels"
+deck: "El proceso empieza con un formulario y pone a prueba cómo explicas decisiones de finanzas o contabilidad en inglés."
+key_points: ["Revisa los requisitos del rol antes de llenar el formulario.", "Prepara ejemplos de tu experiencia en finanzas o contabilidad.", "Practica cómo explicarlos en una entrevista técnica en inglés."]
 ---
 
 AnyoneAI es de las plataformas más directas para entrar si tu perfil es de finanzas o contabilidad: no hay que crear cuenta, no hay verificación de identidad y se postula con un formulario por rol más tu CV. El rol destacado es el de Financial Analysis & Accounting Expert, un proyecto de 2 meses con paga publicada de $30 a $60 USD por hora y 20 horas por semana. En esta guía va lo que se sabe del proceso y cómo prepararte.

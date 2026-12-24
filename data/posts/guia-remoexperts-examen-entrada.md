@@ -9,6 +9,8 @@ tags: ["remoexperts", "examen", "guía"]
 image: "guia-remoexperts-examen-entrada.jpg"
 image_alt: "Joven estudiando en línea con una laptop y tomando notas en un cuaderno"
 image_credit: "Katerina Holmes / Pexels"
+deck: "Planea un bloque sin interrupciones para el examen y prepara aparte la verificación de identidad."
+key_points: ["El examen de entrada tiene un solo intento.", "El proceso incluye verificación con Persona.", "Revisa cómo se cobra y qué condiciones tiene el rol antes de aplicar."]
 ---
 
 RemoExperts (REX) es una de las plataformas nuevas que más paga por hora, y también una de las más exigentes para entrar: antes de ver un solo proyecto hay que pasar un examen de entrada de 15 a 20 minutos que solo se puede intentar una vez, y una verificación de identidad con Persona. Si repruebas el examen, no hay retake. Esta guía explica el proceso completo, cuánto pagan los roles generalistas y qué preparar antes de pulsar "empezar".

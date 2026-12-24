@@ -35,6 +35,10 @@ def test_guia_anyoneai_en_vivo_con_en_corto(tmp_path):
     assert 'class="post-deck"' in html
     assert 'class="key-points"' in html
     assert "En corto" in html
-    # Una guía sin deck/key_points no rompe ni muestra caja vacía.
-    otra = (out / "guias/setup-remoto-para-entrenar-ia.html").read_text(encoding="utf-8")
-    assert 'class="key-points"' not in otra
+    for folder, label in (("guias", "En corto"), ("en/guides", "In short")):
+        for guide in (out / folder).glob("*.html"):
+            if guide.name == "index.html":
+                continue
+            content = guide.read_text(encoding="utf-8")
+            assert 'class="post-deck"' in content, guide
+            assert f'<aside class="key-points" aria-label="{label}">' in content, guide

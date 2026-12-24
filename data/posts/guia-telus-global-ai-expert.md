@@ -9,6 +9,8 @@ tags: ["telus", "experto", "guía"]
 image: "guia-telus-global-ai-expert.jpg"
 image_alt: "Profesional revisando documentos junto a una laptop con gráficas"
 image_credit: "Kampus Production / Pexels"
+deck: "Elegir la especialidad que puedes demostrar es una decisión clave antes del examen de TELUS."
+key_points: ["Comprueba que tu experiencia corresponda a la especialidad elegida.", "El proceso incluye examen y verificación de identidad.", "Lee las condiciones del programa antes de aplicar."]
 ---
 
 TELUS Digital AI Community tiene el rol mejor pagado que ha pasado por este sitio: Global AI Expert & Evaluator, de $45 a $160 USD por hora, remoto y elegible desde México. Pero no es un rol para empezar: es un programa de expertos con examen de calificación por especialidad y verificación de identidad, y la paga alta viene con un listón alto. Esta guía explica qué es el programa, cómo entrar y la advertencia que tienes que conocer antes de postular.

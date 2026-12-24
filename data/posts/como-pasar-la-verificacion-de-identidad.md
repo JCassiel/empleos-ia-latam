@@ -9,6 +9,8 @@ tags: ["verificación", "identidad", "guía"]
 image: "como-pasar-la-verificacion-de-identidad.jpg"
 image_alt: "Huellas dactilares sobre un documento oficial"
 image_credit: "cottonbro studio / Pexels"
+deck: "Tener a mano el documento correcto y revisar tus datos evita repetir pasos a ciegas."
+key_points: ["Comprueba qué documentos acepta tu plataforma.", "Revisa que los datos de la cuenta coincidan con tu identificación.", "Si falla, consulta el motivo antes de volver a intentar."]
 ---
 
 Casi todas las plataformas de entrenamiento de IA te piden verificar quién eres antes de dejarte trabajar. No es desconfianza contigo: es como evitan cuentas duplicadas, bots y gente que cobra por trabajo que no hizo. El problema es que si la verificación falla, algunas plataformas te bloquean la cuenta y el arreglo es lento. Esta guía explica qué te van a pedir, en qué plataformas, y cómo hacerlo bien a la primera.

@@ -9,6 +9,8 @@ tags: ["pay", "no experience", "guide"]
 image: "cuanto-pagan-trabajos-ia-segun-dificultad-mexico-2026.jpg"
 image_alt: "Person climbing outdoor stairs with skyscrapers in the background"
 image_credit: "Lara Jameson / Pexels"
+deck: "Difficulty helps compare the listings in this snapshot, alongside eligibility and availability."
+key_points: ["Compare listed rates within each level.", "Check which requirements distinguish entry-level roles from specialist work.", "Base income estimates on the hours you are assigned."]
 ---
 
 "How much does AI training pay?" is the wrong question. The useful one is: **what does the level you can actually enter from Mexico today pay?** Global indexes mix law and medicine specialists with mass raters, and the resulting median describes neither.

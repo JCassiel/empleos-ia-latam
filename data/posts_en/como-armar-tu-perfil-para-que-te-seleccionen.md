@@ -9,6 +9,8 @@ tags: ["profile", "applying", "guide"]
 image: "como-armar-tu-perfil-para-que-te-seleccionen.jpg"
 image_alt: "Top view of a desk with a resume, a cup of coffee and a laptop"
 image_credit: "Lukas Blazek / Pexels"
+deck: "Your profile gives the platform context for the interview that follows."
+key_points: ["Describe specific tasks in your field.", "List tools you can discuss in an interview.", "A complete profile helps show your experience, and selection still depends on the hiring process."]
 ---
 
 Before any interview, platforms look at your profile. It is your cover letter: what you wrote there decides whether the interview comes or your application sits waiting. I have a profile on more than ten platforms, and this is what I learned building them.

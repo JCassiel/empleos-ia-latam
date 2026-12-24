@@ -9,6 +9,8 @@ tags: ["tiempos", "postular", "guía"]
 image: "cuanto-tarda-cada-plataforma-en-responder.jpg"
 image_alt: "Reloj de arena sobre un escritorio, símbolo de la espera tras postular a un trabajo"
 image_credit: "Fernando Capetillo / Pexels"
+deck: "La espera puede variar por plataforma y por etapa de selección. Puedes avanzar con otras postulaciones mientras tanto."
+key_points: ["Revisa el correo y el estado de tu cuenta.", "Considera un seguimiento si hay un canal adecuado.", "Mantén abiertas otras opciones mientras esperas."]
 ---
 
 Te postulas, te llega el correo de "recibimos tu solicitud" y después... silencio. Esa espera es lo peor del proceso, porque no sabes si te están evaluando, si te rechazaron sin avisar o si tu solicitud se perdió. Yo me he postulado a más de diez plataformas y esto es lo que sé de verdad sobre los tiempos.

@@ -10,6 +10,8 @@ tags: ["mercor", "guía", "postular"]
 image: "como-postular-a-mercor-desde-mexico.jpg"
 image_alt: "Hombre con audífonos trabajando en su laptop desde casa"
 image_credit: "SHVETS production / Pexels"
+deck: "La ficha del rol te dice qué preparar antes de enviar tu perfil y hacer la entrevista."
+key_points: ["Empieza por una vacante que encaje con tu experiencia.", "Revisa los requisitos y la paga de esa ficha.", "Prepara ejemplos técnicos para explicar tu trabajo."]
 ---
 
 Yo llevo desde 2024 entrenando IA y he trabajado con Mercor, Turing y Handshake. Mercor es la plataforma donde más he postulado: a la fecha llevo 9 postulaciones ahí. Esta guía es lo que me hubiera gustado leer antes de postular a ciegas tantas veces.

@@ -9,6 +9,8 @@ tags: ["paga", "sin experiencia", "guía"]
 image: "cuanto-pagan-trabajos-ia-segun-dificultad-mexico-2026.jpg"
 image_alt: "Persona subiendo unas escaleras al aire libre con rascacielos de fondo"
 image_credit: "Lara Jameson / Pexels"
+deck: "La dificultad sirve para comparar vacantes del corte, con la elegibilidad y la disponibilidad como filtros adicionales."
+key_points: ["Compara las tarifas publicadas dentro de cada nivel.", "Revisa qué requisitos distinguen los roles sencillos de los especializados.", "Calcula tus ingresos con las horas que te asignen."]
 ---
 
 «¿Cuánto se gana entrenando IA?» es la pregunta equivocada. La útil es: **¿cuánto paga el nivel al que hoy sí puedes entrar desde México?** Los índices globales mezclan especialistas de derecho y medicina con calificadores masivos, y la mediana resultante no describe a ninguno de los dos.

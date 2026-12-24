@@ -9,6 +9,8 @@ tags: ["voice", "audio", "Spanish", "guide"]
 image: "trabajos-ia-voz-audio-espanol-mexico-2026.jpg"
 image_alt: "Two professionals in a virtual job interview over a laptop video call"
 image_credit: "Kampus Production / Pexels"
+deck: "Voice recording and Spanish content evaluation are different routes with their own requirements."
+key_points: ["Distinguish audio roles from Spanish evaluation work.", "Check whether you need a quiet space, a microphone, or another language.", "Check the snapshot date and open the listing to see its status."]
 ---
 
 Global voice hubs boast hundreds of open listings. The problem is the filter they don't apply: **language, accent and country**. A Danish voice listing or a Vietnamese transcription role is not an opportunity for you, even if it inflates the hub's counter. This guide applies the full filter — Spanish, eligible from Mexico, open today — and the honest result is smaller and more useful.

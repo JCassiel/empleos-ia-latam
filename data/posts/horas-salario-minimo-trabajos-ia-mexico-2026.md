@@ -9,6 +9,8 @@ tags: ["salario mínimo", "cuánto pagan", "guía"]
 image: "horas-salario-minimo-trabajos-ia-mexico-2026.jpg"
 image_alt: "Calculadora y billetes junto a una laptop, cuentas de ingreso mensual"
 image_credit: "Foto de archivo de TrabajaIA"
+deck: "La comparación convierte una tarifa publicada en horas de trabajo, con supuestos que conviene revisar antes de presupuestar."
+key_points: ["Distingue las horas pagadas del tiempo de preparación y espera.", "Consulta las fuentes de las tarifas y del salario mínimo del corte.", "Considera comisiones e impuestos al estimar el ingreso que te queda."]
 ---
 
 Los agregadores globales ya publican dossiers por país con medianas citables; esta es la versión honesta para México, calculada solo con los roles que TrabajaIA verificó. Respuesta rápida: **a US$20/hora necesitas unas 24 horas pagadas para igualar un salario mínimo mensual de 2026; a US$35/hora, unas 14**. Es una comparación de cifras publicadas, no una promesa de ingreso: las plataformas no garantizan horas.

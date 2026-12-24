@@ -10,6 +10,8 @@ tags: ["mercor", "guide", "applying"]
 image: "como-postular-a-mercor-desde-mexico.jpg"
 image_alt: "Man wearing headphones working on his laptop from home"
 image_credit: "SHVETS production / Pexels"
+deck: "The job listing tells you what to prepare before submitting your profile and interviewing."
+key_points: ["Start with a role that fits your experience.", "Check the requirements and pay in that listing.", "Prepare technical examples that show how you work."]
 ---
 
 I have been training AI since 2024 and I have worked with Mercor, Turing and Handshake. Mercor is the platform I have applied to most: so far I have 9 applications there. This guide is what I wish I had read before applying blind so many times.

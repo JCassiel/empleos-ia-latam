@@ -9,6 +9,8 @@ tags: ["novedades", "comparativa", "guía"]
 image: "comparativa-plataformas-nuevas-2026-afterquery-prolific-babel-audio.jpg"
 image_alt: "Laptop mostrando una gráfica de análisis de datos en una oficina moderna"
 image_credit: "ThisIsEngineering / Pexels"
+deck: "AfterQuery, Prolific y Babel Audio ofrecen trabajos distintos y conviene comparar cómo se paga cada uno."
+key_points: ["AfterQuery se orienta a perfiles expertos.", "Prolific reúne estudios que pueden servir como complemento.", "En Babel Audio, revisa cómo se mide y paga el trabajo de voz."]
 ---
 
 El directorio tenía 24 plataformas y en diciembre de 2026 investigué

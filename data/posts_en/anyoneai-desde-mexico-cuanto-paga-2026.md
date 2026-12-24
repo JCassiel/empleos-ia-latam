@@ -9,6 +9,8 @@ tags: ["anyoneai", "platforms", "guide"]
 image: "anyoneai-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "Finance, accounting, science, and technology dominate the snapshot, so start by checking the specialty each listing asks for."
+key_points: ["Use the verification date to understand when each listing was checked.", "Compare difficulty and requirements across specialties.", "Treat advertised hourly pay and assigned hours as separate inputs."]
 ---
 
 AnyoneAI shows up in global directories with huge numbers —aitrainers.jobs lists 157 open roles worldwide today, only 2 in Spanish, with a US$55/hr median— but that does not tell you what you can apply to from Mexico. Here is the useful subset: as of 19 December 2026, TrabajaIA lists **14 AnyoneAI roles eligible from Mexico with referral links, from US$30 to US$150/hr; 13 were re-verified on 19 December and one on 17 December**. This is not a generalist platform: 9 roles are high difficulty and almost everything is finance, accounting, science or technology.

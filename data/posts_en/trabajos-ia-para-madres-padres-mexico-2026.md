@@ -10,6 +10,8 @@ tags: ["parents", "work from home", "guide"]
 image: "trabajos-ia-para-madres-padres-mexico-2026.jpg"
 image_alt: "Person working at night on a computer at home"
 image_credit: "Mark Cruz / Unsplash"
+deck: "The right task depends on whether you can pause it or set aside an uninterrupted block."
+key_points: ["Look for text tasks that can handle interruptions.", "Set aside quiet time for voice work or tasks that need continuity.", "Estimate income using hours you can work and are actually assigned."]
 ---
 
 **Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.

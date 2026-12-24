@@ -9,6 +9,8 @@ tags: ["pagos", "impuestos", "guía"]
 image: "formulario-w8ben-trabajos-ia-mexico-2026.jpg"
 image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "La guía recorre el formulario que pueden pedirte al trabajar desde México para una empresa de Estados Unidos."
+key_points: ["Reúne tus datos personales y fiscales antes de empezar.", "Revisa cómo llenar la Parte I y cuándo corresponde completar la Parte II.", "Comprueba por separado tus obligaciones fiscales en México."]
 ---
 
 Los agregadores globales se quedan en el listado y la tarifa; el bloqueo real llega después, en el onboarding, cuando la plataforma te pide un formulario fiscal estadounidense que nadie te explicó. Respuesta rápida: **el W-8BEN certifica que eres persona física no residente en EE. UU.**, se le entrega a quien te paga (nunca se envía al IRS) y desde México se llena con tu RFC, sin SSN ni ITIN. Corte del 18 de diciembre de 2026.

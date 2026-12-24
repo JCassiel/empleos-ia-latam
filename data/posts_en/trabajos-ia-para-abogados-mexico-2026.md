@@ -9,6 +9,8 @@ tags: ["lawyers", "legal", "compliance", "guide"]
 image: "trabajos-ia-para-abogados-mexico-2026.jpg"
 image_alt: "Person with a laptop holding a card, paying online"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "Legal experience can transfer to AI review work in regulation, insurance, and public policy."
+key_points: ["Look for a role in an area where you can demonstrate experience.", "Practice explaining an assessment of legal reasoning.", "Check eligibility and requirements in the listing."]
 ---
 
 If you are a lawyer, a compliance officer or work in insurance and live in Mexico, AI training pays for exactly what a generalist cannot do: **spotting the legal error that sounds convincing**. As of 18 December 2026 there are **4 roles eligible from Mexico verified on TrabajaIA, all on Terac with referral links, between US$100 and US$115/hr**.

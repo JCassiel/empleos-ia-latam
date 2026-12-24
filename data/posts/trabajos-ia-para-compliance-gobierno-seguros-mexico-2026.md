@@ -9,6 +9,8 @@ tags: ["compliance", "gobierno", "seguros", "guía"]
 image: "trabajos-ia-para-compliance-gobierno-seguros-mexico-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Tu experiencia en interpretar reglas puede servir para evaluar respuestas de IA sobre riesgos y decisiones regulatorias."
+key_points: ["Distingue los roles de compliance, seguros y políticas públicas.", "Busca el ámbito en el que puedas justificar tus decisiones.", "Revisa la fecha y los requisitos del rol antes de aplicar."]
 ---
 
 Si trabajas en compliance, políticas públicas, seguros o legal y vives en México, hay una puerta poco competida: al corte del 19 de diciembre de 2026 hay **4 roles elegibles desde México, con enlace de referido y verificados ese mismo día, entre US$100 y US$115/hora**. La competencia publica dossiers por país (OpenJob reporta hoy 421 ofertas visibles desde Colombia con mediana anunciada de US$68.75/hora) sin decirte qué rol acepta tu país ni darte el enlace de postulación; aquí cada rol lleva plataforma, paga y fecha.

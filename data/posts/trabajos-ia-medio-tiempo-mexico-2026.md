@@ -10,6 +10,8 @@ tags: ["medio tiempo", "segundo ingreso", "guía"]
 image: "trabajos-ia-medio-tiempo-mexico-2026.jpg"
 image_alt: "Persona trabajando de noche frente a una computadora en casa"
 image_credit: "Mark Cruz / Unsplash"
+deck: "Antes de sumar un proyecto a tu empleo, busca qué compromisos de horario declara la ficha."
+key_points: ["Da prioridad a los roles con dedicación compatible con tu semana.", "Usa las horas asignadas para estimar un segundo ingreso.", "Revisa las reglas de tu empleo actual antes de aceptar otro proyecto."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.

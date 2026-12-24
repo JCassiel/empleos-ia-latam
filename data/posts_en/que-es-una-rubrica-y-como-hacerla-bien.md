@@ -9,6 +9,8 @@ tags: ["rubric", "evaluation", "guide"]
 image: "que-es-una-rubrica-y-como-hacerla-bien.jpg"
 image_alt: "Checklist with circles marked with green checkmarks and a marker"
 image_credit: "Towfiqu barbhuiya / Pexels"
+deck: "A good rubric lets two reviewers assess the same answer using comparable criteria."
+key_points: ["Define separate, observable criteria.", "Describe how to tell a strong answer from a weak one.", "Try the rubric on examples before using it in an assessment."]
 ---
 
 If you have seen [Mercor's](https://trabajaia.com/en/platforms/mercor) best-paid roles, you have seen the word: Rubrics Expert Generalist pays $85 to $110 USD an hour, 25 hours a week (up to $11,908 USD a month), and Rubrics Expert Technology & Software pays $80 to $120 USD an hour. The work is creating rubrics: the rules used to evaluate an AI's answers. This guide explains what a rubric is, how to build a good one and how to practice it.

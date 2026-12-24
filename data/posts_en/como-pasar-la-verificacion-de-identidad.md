@@ -9,6 +9,8 @@ tags: ["verification", "identity", "guide"]
 image: "como-pasar-la-verificacion-de-identidad.jpg"
 image_alt: "Fingerprints over an official document"
 image_credit: "cottonbro studio / Pexels"
+deck: "Gathering the right document and checking your details saves you from retrying blindly."
+key_points: ["Check which documents your platform accepts.", "Make sure your account details match your ID.", "If verification fails, find out why before retrying."]
 ---
 
 Almost every AI training platform asks you to verify who you are before letting you work. It is not distrust of you: it is how they prevent duplicate accounts, bots and people getting paid for work they did not do. The problem is that if verification fails, some platforms lock your account and fixing it is slow. This guide explains what they will ask for, on which platforms, and how to do it right the first time.

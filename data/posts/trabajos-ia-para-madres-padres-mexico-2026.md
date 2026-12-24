@@ -10,6 +10,8 @@ tags: ["madres y padres", "desde casa", "guía"]
 image: "trabajos-ia-para-madres-padres-mexico-2026.jpg"
 image_alt: "Persona trabajando de noche frente a una computadora en casa"
 image_credit: "Mark Cruz / Unsplash"
+deck: "La elección depende de si puedes pausar la tarea o reservar un rato continuo para terminarla."
+key_points: ["Busca tareas de texto que admitan interrupciones.", "Reserva bloques tranquilos para voz o tareas continuas.", "Calcula ingresos con las horas que puedas trabajar y te asignen."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.

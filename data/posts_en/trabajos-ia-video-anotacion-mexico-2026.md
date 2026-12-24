@@ -10,6 +10,8 @@ tags: ["video", "annotation", "guide"]
 image: "trabajos-ia-video-anotacion-mexico-2026.jpg"
 image_alt: "Two professionals in a virtual job interview over a laptop video call"
 image_credit: "Kampus Production / Pexels"
+deck: "Video annotation calls for applying visual criteria consistently. The guide also documents a listing that closed."
+key_points: ["The Terac video role cited in the guide closed.", "Check related visual roles for alternatives.", "Confirm listing status and requirements before applying."]
 ---
 
 **Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.

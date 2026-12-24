@@ -9,6 +9,8 @@ tags: ["economists", "business", "analysis", "guide"]
 image: "trabajos-ia-para-economistas-negocios-mexico-2026.jpg"
 image_alt: "Illustration of chart bars in lime green, orange and blue on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "Economics and business projects draw on your ability to test assumptions and explain decisions."
+key_points: ["Identify the roles closest to your specialty.", "Compare rates alongside verification dates.", "Prepare examples that show how you assess a business argument."]
 ---
 
 If you are an economist, business analyst or data analyst living in Mexico, your judgment is worth more than a generalist hour: as of 18 December 2026 there are **6 economics and business roles eligible from Mexico, with referral links, between US$80 and US$200/hr**. Competitors publish global medians by field (medicine US$95/hr, finance US$100/hr per aitrainers.jobs on 19 Dec) without saying which role accepts Mexico; here every role carries platform, pay and verification date.

@@ -9,6 +9,8 @@ tags: ["scams", "trust", "guide"]
 image: "como-saber-si-una-plataforma-de-ia-es-confiable.jpg"
 image_alt: "Hand holding a brass padlock, symbol of checking that a platform is trustworthy"
 image_credit: "Nathan Thomas / Pexels"
+deck: "Before sharing your details, verify the company, domain, and offer separately."
+key_points: ["Look up the official domain yourself.", "Treat upfront fees as a red flag.", "Confirm the job through an official channel."]
 ---
 
 To work training AI you have to share your details: your name, your email, your resume, and at some point your ID document and your payment details. It is normal to wonder whether the platform is real or whether they will steal your data. I have received messages from scammers impersonating well-known services myself, and this is what I learned to tell the legitimate from the fake.

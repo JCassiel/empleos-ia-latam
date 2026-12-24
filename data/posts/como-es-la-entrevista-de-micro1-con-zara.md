@@ -9,6 +9,8 @@ tags: ["micro1", "entrevista", "guía"]
 image: "como-es-la-entrevista-de-micro1-con-zara.jpg"
 image_alt: "Dos profesionales en una entrevista de trabajo virtual por videollamada en una laptop"
 image_credit: "Kampus Production / Pexels"
+deck: "La entrevista automatizada es una etapa del proceso de micro1. Prepárala con ejemplos de tu área."
+key_points: ["Lee los requisitos de la vacante antes de empezar.", "Practica respuestas técnicas que puedas explicar con claridad.", "Al decidir si te conviene, revisa las condiciones del rol."]
 ---
 
 Te voy a ser directo: cuando me enteré de que para postular a micro1 hay que hacer una videoentrevista con una inteligencia artificial, mi primera reacción fue de desconfianza. ¿Una IA me va a entrevistar? ¿Esto es en serio?

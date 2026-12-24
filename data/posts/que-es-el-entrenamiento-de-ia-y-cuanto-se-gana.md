@@ -10,6 +10,8 @@ tags: ["entrenamiento de IA", "guía", "paga"]
 image: "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg"
 image_alt: "Mano robótica tocando una red digital azul"
 image_credit: "Tara Winstead / Pexels"
+deck: "El trabajo humano detrás de la IA incluye revisar respuestas, etiquetar datos y justificar decisiones."
+key_points: ["Lee ejemplos de tareas antes de elegir una especialidad.", "Compara tarifas por tipo de trabajo y por plataforma.", "Al calcular ingresos, considera las horas de trabajo disponibles."]
 ---
 
 Si llegaste aquí, probablemente viste en algún lado que hay gente ganando en dólares "entrenando IA" y te preguntaste si es real o es otro cuento de internet. Te lo digo yo, que lo hago desde 2024 y hoy es mi trabajo: es real. Pero no es lo que muchos imaginan.

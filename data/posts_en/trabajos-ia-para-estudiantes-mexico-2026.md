@@ -10,6 +10,8 @@ tags: ["students", "part time", "guide"]
 image: "trabajos-ia-para-estudiantes-mexico-2026.jpg"
 image_alt: "University student working on a laptop next to books in a library"
 image_credit: "Yan Krukau / Pexels"
+deck: "Work that fits around classes depends on task availability and the time each assignment requires."
+key_points: ["Look for tasks that fit between classes.", "Base estimates on assigned, paid hours.", "Plan applications and deadlines around your semester."]
 ---
 
 **Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.

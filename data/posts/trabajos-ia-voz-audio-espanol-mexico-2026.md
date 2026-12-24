@@ -9,6 +9,8 @@ tags: ["voz", "audio", "español", "guía"]
 image: "trabajos-ia-voz-audio-espanol-mexico-2026.jpg"
 image_alt: "Dos profesionales en una entrevista de trabajo virtual por videollamada en una laptop"
 image_credit: "Kampus Production / Pexels"
+deck: "La grabación de voz y la evaluación de contenido en español son rutas distintas con requisitos propios."
+key_points: ["Distingue roles de audio de roles de evaluación en español.", "Revisa si necesitas silencio, micrófono o un idioma adicional.", "Comprueba la fecha del corte y abre la ficha para ver su estado."]
 ---
 
 Los hubs globales de voz presumen cientos de vacantes abiertas. El problema es el filtro que no aplican: **idioma, acento y país**. Una vacante de voz en danés o de transcripción en vietnamita no es una oportunidad para ti, aunque sume en el contador del hub. Esta guía aplica el filtro completo —español, elegible desde México, abierto hoy— y el resultado honesto es más chico y más útil.

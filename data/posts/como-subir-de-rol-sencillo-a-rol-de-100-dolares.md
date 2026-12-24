@@ -10,6 +10,8 @@ tags: ["subir de nivel", "paga", "guía"]
 image: "como-subir-de-rol-sencillo-a-rol-de-100-dolares.jpg"
 image_alt: "Persona subiendo unas escaleras al aire libre con rascacielos de fondo"
 image_credit: "Lara Jameson / Pexels"
+deck: "El paso a tareas más especializadas empieza por traducir experiencia previa en ejemplos que puedas defender."
+key_points: ["Usa tareas sencillas para practicar cómo seguir instrucciones.", "Elige roles intermedios que aprovechen tu experiencia.", "Revisa qué credenciales pide cada vacante especializada."]
 ---
 
 En el entrenamiento de IA hay roles de $6 la hora y roles de $160. La diferencia no es suerte ni antigüedad: es lo que puedes demostrar. Esta guía ordena los roles que hoy están en este sitio en tres niveles, con su paga real y lo que pide cada uno, para que veas dónde estás y qué necesitas para subir. Sin promesas: subir de nivel lleva tiempo, exámenes y experiencia demostrable, y nadie te garantiza el siguiente peldaño.

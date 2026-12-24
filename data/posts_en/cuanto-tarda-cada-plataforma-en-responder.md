@@ -9,6 +9,8 @@ tags: ["timing", "applying", "guide"]
 image: "cuanto-tarda-cada-plataforma-en-responder.jpg"
 image_alt: "Hourglass on a desk, symbol of waiting after applying for a job"
 image_credit: "Fernando Capetillo / Pexels"
+deck: "Wait times vary by platform and hiring stage. You can keep other applications moving in the meantime."
+key_points: ["Check your email and account status.", "Consider following up through an appropriate channel.", "Keep other options open while you wait."]
 ---
 
 You apply, you get the "we received your application" email and then... silence. That wait is the worst part of the process, because you do not know whether they are evaluating you, whether they rejected you without telling you, or whether your application got lost. I have applied to more than ten platforms and this is what I truly know about timing.

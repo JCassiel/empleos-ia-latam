@@ -9,6 +9,8 @@ tags: ["estafas", "confianza", "guía"]
 image: "como-saber-si-una-plataforma-de-ia-es-confiable.jpg"
 image_alt: "Mano sosteniendo un candado de latón, símbolo de verificar que una plataforma es confiable"
 image_credit: "Nathan Thomas / Pexels"
+deck: "Antes de dar tus datos, comprueba por separado la empresa, el dominio y la oferta que recibiste."
+key_points: ["Busca el dominio oficial por tu cuenta.", "Desconfía de cobros por entrar.", "Verifica que la vacante exista en un canal oficial."]
 ---
 
 Para trabajar entrenando IA tienes que dar tus datos: tu nombre, tu correo, tu CV, y en algún momento tu documento de identidad y tus datos de pago. Es normal preguntarse si la plataforma es real o si te van a robar los datos. Yo mismo he recibido mensajes de estafadores haciéndose pasar por servicios conocidos, y esto es lo que aprendí para distinguir lo legítimo de lo falso.

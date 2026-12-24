@@ -9,6 +9,8 @@ tags: ["terac", "anotación", "finanzas", "guía"]
 image: "guia-terac-anotacion-finanzas.jpg"
 image_alt: "Personas analizando datos: laptop con gráficas, tablet con gráfico de barras y cuaderno con notas manuscritas"
 image_credit: "Mikhail Nilov / Pexels"
+deck: "Crear tu cuenta y acceder a un proyecto son etapas distintas del proceso de Terac."
+key_points: ["Comprueba si la vacante acepta candidatos desde México.", "Prepara el screening del rol después de registrarte.", "Revisa el contrato y las condiciones de cobro."]
 ---
 
 Terac es una red de expertos para entrenamiento de IA e investigación. A principios de diciembre de 2026 su página mostraba 46 oportunidades abiertas, desde anotación de datos hasta finanzas, derecho y traducción. Los dos roles que más convienen desde México son el de Data Annotator, a $40 USD por hora, y el de Finance Experts, que paga $1,400 por problema aceptado. Esta guía explica cómo es el registro, qué te van a pedir y cuánto se cobra.

@@ -9,6 +9,8 @@ tags: ["remoexperts", "exam", "guide"]
 image: "guia-remoexperts-examen-entrada.jpg"
 image_alt: "Young man studying online with a laptop and taking notes in a notebook"
 image_credit: "Katerina Holmes / Pexels"
+deck: "Set aside uninterrupted time for the exam and prepare separately for identity verification."
+key_points: ["The entrance exam allows one attempt.", "The process includes verification through Persona.", "Review payment and role terms before applying."]
 ---
 
 RemoExperts (REX) is one of the newer platforms that pays the most per hour, and also one of the hardest to get into: before seeing a single project you have to pass a 15 to 20 minute entry exam that can only be attempted once, and an identity verification with Persona. If you fail the exam, there is no retake. This guide explains the full process, what the generalist roles pay and what to prepare before hitting "start".

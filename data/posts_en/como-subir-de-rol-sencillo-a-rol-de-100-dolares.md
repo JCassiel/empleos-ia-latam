@@ -10,6 +10,8 @@ tags: ["leveling up", "pay", "guide"]
 image: "como-subir-de-rol-sencillo-a-rol-de-100-dolares.jpg"
 image_alt: "Person climbing outdoor stairs with skyscrapers in the background"
 image_credit: "Lara Jameson / Pexels"
+deck: "Moving into specialized work starts with turning past experience into examples you can defend."
+key_points: ["Use entry-level tasks to practice following instructions.", "Choose intermediate roles that draw on your experience.", "Review the credentials required by each specialist listing."]
 ---
 
 In AI training there are $6-an-hour roles and $160-an-hour roles. The difference is not luck or seniority: it is what you can prove. This guide ranks the roles on this site today into three levels, with their real pay and what each one asks for, so you can see where you are and what you need to move up. No promises: moving up takes time, exams and demonstrable experience, and nobody guarantees you the next rung.

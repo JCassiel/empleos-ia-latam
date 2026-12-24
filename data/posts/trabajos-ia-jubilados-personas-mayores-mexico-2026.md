@@ -9,6 +9,8 @@ tags: ["jubilados", "ingreso extra", "guía"]
 image: "trabajos-ia-jubilados-personas-mayores-mexico-2026.jpg"
 image_alt: "Lista de pendientes en una tabla con sujetapapeles junto a una laptop"
 image_credit: "RDNE Stock project / Pexels"
+deck: "La flexibilidad depende de la tarea y de las horas asignadas, así que vale la pena revisar ambas antes de contar con un ingreso."
+key_points: ["Empieza por tareas compatibles con tu disponibilidad.", "Estima el ingreso a partir de horas pagadas.", "Consulta cómo podría afectar tu situación de pensión e impuestos."]
 ---
 
 Los agregadores globales segmentan por país o experiencia, pero casi ninguno le habla a quien ya se jubiló y quiere un ingreso extra desde casa, sin jefe ni horario. Respuesta rápida: **sí hay roles de entrenamiento de IA elegibles desde México que no piden título ni juventud**, y tu ventaja es real: español nativo, criterio y décadas de experiencia en tu oficio. Corte del 18 de diciembre de 2026: de 52 roles abiertos verificados en TrabajaIA, 8 son de dificultad sencilla.

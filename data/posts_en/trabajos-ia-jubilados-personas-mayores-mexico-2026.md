@@ -9,6 +9,8 @@ tags: ["retirees", "extra income", "guide"]
 image: "trabajos-ia-jubilados-personas-mayores-mexico-2026.jpg"
 image_alt: "To-do list on a clipboard next to a laptop"
 image_credit: "RDNE Stock project / Pexels"
+deck: "Flexibility depends on the task and assigned hours, so check both before counting on income."
+key_points: ["Start with tasks that fit your availability.", "Estimate income from paid hours.", "Check how the work could affect your pension and taxes."]
 ---
 
 Global aggregators segment by country or experience, but almost none speak to someone already retired who wants extra income from home, with no boss and no fixed schedule. Quick answer: **yes, there are AI-training roles eligible from Mexico that ask for neither a degree nor youth**, and your edge is real: native Spanish, judgment and decades of experience in your trade. Snapshot of 18 December 2026: of 52 verified open roles on TrabajaIA, 8 are rated simple difficulty.

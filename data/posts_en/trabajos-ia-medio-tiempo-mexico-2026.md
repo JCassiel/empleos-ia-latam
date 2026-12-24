@@ -10,6 +10,8 @@ tags: ["part time", "second income", "guide"]
 image: "trabajos-ia-medio-tiempo-mexico-2026.jpg"
 image_alt: "Person working at night on a computer at home"
 image_credit: "Mark Cruz / Unsplash"
+deck: "Before adding a project alongside your job, check what time commitments the listing spells out."
+key_points: ["Prioritize roles whose workload fits your week.", "Estimate supplemental income using assigned hours.", "Check your current employer's rules before taking on a project."]
 ---
 
 **Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.

@@ -9,6 +9,8 @@ tags: ["product managers", "negocio", "economía", "guía"]
 image: "trabajos-ia-para-product-managers-mexico-2026.jpg"
 image_alt: "Ilustración de bloques de producto y negocio en naranja, verde e índigo sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Los roles afines a producto aprovechan experiencia en decisiones de negocio, economía y análisis."
+key_points: ["Compara el alcance de los roles de producto y negocio.", "Elige los que coincidan con tareas que ya has hecho.", "Prepara un ejemplo que muestre cómo justificas una decisión."]
 ---
 
 Si eres product manager, economista o perfil de negocio y vives en México, tu ventaja entrenando IA no es programar: es **detectar cuándo una estrategia suena bien pero no cierra**. Al corte del 18 de diciembre de 2026 hay **5 roles elegibles desde México verificados en TrabajaIA, con enlace de referido, entre US$60 y US$110/hora** (cuatro verificados el 18 dic; el de presentaciones, el 13 dic).

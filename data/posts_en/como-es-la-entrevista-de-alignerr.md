@@ -9,6 +9,8 @@ tags: ["alignerr", "interview", "guide"]
 image: "como-es-la-entrevista-de-alignerr.jpg"
 image_alt: "Woman on a video call on her laptop at home, taking notes"
 image_credit: "Anna Shvets / Pexels"
+deck: "Knowing what Zara assesses helps you prepare examples for a process with limited retakes."
+key_points: ["Review the stages around the interview.", "Practice explaining your decisions aloud.", "Check the retake rules before you start."]
 ---
 
 Alignerr pays $15 to $35 an hour for evaluating workspaces in Spanish, and Mexico is eligible. Getting in takes more than creating an account: you go through a short AI interview and an identity verification. If you already read the micro1 guide, this will sound familiar: the recruiter is the same, Zara. Here is how it works and how to prepare.

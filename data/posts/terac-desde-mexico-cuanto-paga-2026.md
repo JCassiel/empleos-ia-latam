@@ -10,6 +10,8 @@ tags: ["terac", "plataformas", "guía"]
 image: "terac-desde-mexico-cuanto-paga-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Las fichas del corte muestran diferencias de especialidad, elegibilidad y condiciones de pago en Terac."
+key_points: ["Consulta la fecha de verificación de cada rol.", "Distingue la tarifa del sprint inicial de la tarifa posterior cuando corresponda.", "Abre la ficha para comprobar país y requisitos antes de aplicar."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.

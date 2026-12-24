@@ -9,6 +9,8 @@ tags: ["abogados", "legal", "compliance", "guía"]
 image: "trabajos-ia-para-abogados-mexico-2026.jpg"
 image_alt: "Persona con una laptop sosteniendo una tarjeta, pagando en línea"
 image_credit: "Polina Tankilevitch / Pexels"
+deck: "La experiencia jurídica puede trasladarse a tareas de revisión de IA en regulación, seguros y políticas públicas."
+key_points: ["Busca un rol dentro del ámbito que puedes demostrar.", "Practica cómo justificar una evaluación de razonamiento legal.", "Comprueba la elegibilidad y los requisitos de la ficha."]
 ---
 
 Si eres abogado, oficial de cumplimiento o trabajas en seguros y vives en México, el entrenamiento de IA paga por exactamente lo que un generalista no puede hacer: **detectar el error jurídico que suena convincente**. Al corte del 18 de diciembre de 2026 hay **4 roles elegibles desde México verificados en TrabajaIA, todos en Terac y con enlace de referido, entre US$100 y US$115/hora**.

@@ -9,6 +9,8 @@ tags: ["alignerr", "entrevista", "guía"]
 image: "como-es-la-entrevista-de-alignerr.jpg"
 image_alt: "Mujer en una videollamada en su laptop en casa, tomando notas"
 image_credit: "Anna Shvets / Pexels"
+deck: "Entender qué evalúa Zara te ayuda a preparar ejemplos antes de iniciar un proceso con repeticiones limitadas."
+key_points: ["Revisa las etapas que rodean la entrevista.", "Ensaya cómo explicar tus decisiones en voz alta.", "Comprueba las reglas para repetir antes de empezar."]
 ---
 
 Alignerr paga de $15 a $35 la hora por evaluar espacios de trabajo en español, y México sí es elegible. Para entrar no basta con crear la cuenta: pasas por una entrevista corta con IA y una verificación de identidad. Si ya leíste la guía de micro1, esto te va a sonar: la reclutadora es la misma, Zara. Te cuento cómo es y cómo prepararte.

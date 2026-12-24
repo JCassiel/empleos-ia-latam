@@ -10,6 +10,8 @@ tags: ["setup", "trabajo remoto", "guía"]
 image: "setup-remoto-para-entrenar-ia.jpg"
 image_alt: "Escritorio en casa con dos monitores y una laptop"
 image_credit: "Tranmautritam / Pexels"
+deck: "Revisa primero las condiciones de tu prueba y del proyecto para saber qué equipo conviene preparar."
+key_points: ["Comprueba los requisitos de la computadora y la conexión.", "Revisa si la prueba pide cámara o micrófono.", "Prueba tu equipo antes de la primera postulación."]
 ---
 
 Entrenar IA se hace desde casa, en una computadora, leyendo, escribiendo y evaluando respuestas. No necesitas un estudio profesional ni equipo caro para empezar. Pero hay cosas que sí te pueden bloquear si no las tienes listas: una entrevista en video sin cámara, por ejemplo, se marca como fallida en algunas plataformas.

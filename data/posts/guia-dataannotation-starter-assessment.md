@@ -9,6 +9,8 @@ tags: ["dataannotation", "assessment", "guía"]
 image: "guia-dataannotation-starter-assessment.jpg"
 image_alt: "Joven concentrado estudiando en su laptop durante una clase en línea, con cuadernos en la mesa"
 image_credit: "Michael Burrows / Pexels"
+deck: "Conviene revisar los requisitos del track y la disponibilidad en tu país antes de abrir la prueba inicial."
+key_points: ["La Starter Assessment tiene un solo intento.", "Los requisitos y la paga varían según el track.", "La aceptación desde México figura como sin confirmar en la guía."]
 ---
 
 DataAnnotation es una de las plataformas grandes de entrenamiento de IA, con más de un millón de contratistas según su propia página. Su rol en español paga hasta $40 USD por hora. Pero tiene una regla que lo cambia todo: su evaluación de entrada, la Starter Assessment, solo se puede hacer **una vez**. Si la repruebas, no hay retake. Esta guía explica qué es, cuánto paga y cómo prepararte antes de tocarla.

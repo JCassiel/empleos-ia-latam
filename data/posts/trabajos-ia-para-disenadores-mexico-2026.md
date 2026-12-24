@@ -10,6 +10,8 @@ tags: ["diseñadores", "directores de arte", "visual", "guía"]
 image: "trabajos-ia-para-disenadores-mexico-2026.jpg"
 image_alt: "Ilustración de formas de diseño en naranja, verde e índigo sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "Las vacantes de diseño pueden pedir criterio visual senior o experiencia en presentaciones, según el proyecto."
+key_points: ["Separa los roles de dirección visual de los de presentaciones.", "Comprueba si la tarifa cambia después del sprint inicial.", "Revisa el estado de cada ficha antes de postular."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.

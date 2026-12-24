@@ -10,6 +10,8 @@ tags: ["AI training", "guide", "pay"]
 image: "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana.jpg"
 image_alt: "Robot hand touching a blue digital network"
 image_credit: "Tara Winstead / Pexels"
+deck: "Human work behind AI includes reviewing answers, labeling data, and explaining decisions."
+key_points: ["Read task examples before choosing a specialty.", "Compare rates by work type and platform.", "Factor available work hours into your income estimates."]
 ---
 
 If you arrived here, you probably saw somewhere that there are people earning dollars "training AI" and wondered if it is real or another internet story. I will tell you, since I do it since 2024 and today it is my job: it is real. But it is not what many imagine.

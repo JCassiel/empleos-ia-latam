@@ -10,6 +10,8 @@ tags: ["estudiantes", "medio tiempo", "guía"]
 image: "trabajos-ia-para-estudiantes-mexico-2026.jpg"
 image_alt: "Estudiante universitaria trabajando en una laptop junto a libros en una biblioteca"
 image_credit: "Yan Krukau / Pexels"
+deck: "Las tareas compatibles con clases dependen de cuándo hay trabajo y cuánto tiempo seguido exige cada entrega."
+key_points: ["Busca tareas que encajen entre clases.", "Calcula con horas asignadas y pagadas.", "Organiza tus postulaciones y tus entregas alrededor del semestre."]
 ---
 
 **Cerrada por Terac.** Cierre verificado el 21 de diciembre de 2026. Las cifras de abajo corresponden al corte original de esta guía.

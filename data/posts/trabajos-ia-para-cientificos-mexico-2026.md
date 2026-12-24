@@ -9,6 +9,8 @@ tags: ["científicos", "biología", "química", "guía"]
 image: "trabajos-ia-para-cientificos-mexico-2026.jpg"
 image_alt: "Mano robótica tocando una red digital azul"
 image_credit: "Tara Winstead / Pexels"
+deck: "Revisar respuestas de IA en ciencias implica aplicar tu especialidad y explicar con claridad dónde falla el razonamiento."
+key_points: ["Compara los roles de biología, química y física del corte.", "Elige el nivel que corresponda a tu formación.", "Practica cómo explicar errores científicos con criterios claros."]
 ---
 
 Si tu formación es científica y vives en México, hay una puerta que casi nadie está mirando: **5 roles de biología, química y física elegibles desde México, verificados el 18 de diciembre de 2026** en las fichas de TrabajaIA, todos con enlace de referido. Tres son de dificultad media (US$30–80/hora) y el rol de química especialista paga US$80–150/hora.

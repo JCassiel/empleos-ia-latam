@@ -10,6 +10,8 @@ tags: ["designers", "art directors", "visual", "guide"]
 image: "trabajos-ia-para-disenadores-mexico-2026.jpg"
 image_alt: "Illustration of design shapes in orange, teal and indigo on a dark background"
 image_credit: "TrabajaIA illustration"
+deck: "Design listings can call for senior visual judgment or presentation experience, depending on the project."
+key_points: ["Distinguish visual direction roles from presentation work.", "Check whether the rate changes after the initial sprint.", "Check the status of each listing before applying."]
 ---
 
 **Closed by Terac.** Closure verified on December 21, 2026. The figures below come from the guide’s original snapshot.

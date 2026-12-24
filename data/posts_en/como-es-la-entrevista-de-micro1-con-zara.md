@@ -9,6 +9,8 @@ tags: ["micro1", "interview", "guide"]
 image: "como-es-la-entrevista-de-micro1-con-zara.jpg"
 image_alt: "Two professionals in a virtual job interview by video call on a laptop"
 image_credit: "Kampus Production / Pexels"
+deck: "The automated interview is one stage of micro1's process. Prepare with examples from your field."
+key_points: ["Read the job requirements before you start.", "Practice giving clear technical answers.", "Review the role's terms before deciding whether to apply."]
 ---
 
 I will be direct with you: when I found out that applying to micro1 means doing a video interview with an artificial intelligence, my first reaction was distrust. An AI is going to interview me? Is this for real?

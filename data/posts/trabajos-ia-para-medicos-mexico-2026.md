@@ -9,6 +9,8 @@ tags: ["médicos", "salud", "dermatología", "guía"]
 image: "trabajos-ia-para-medicos-mexico-2026.jpg"
 image_alt: "Ilustración de barras de gráfica en verde lima, naranja y azul sobre fondo oscuro"
 image_credit: "Ilustración de TrabajaIA"
+deck: "La revisión de casos clínicos aprovecha la experiencia de una especialidad concreta, que conviene confirmar en la ficha."
+key_points: ["El rol del corte se dirige a dermatólogos.", "El trabajo consiste en revisar casos clínicos para IA.", "Si tu especialidad es otra, busca fichas que la mencionen."]
 ---
 
 Si eres médico y vives en México, la puerta mejor pagada hoy es estrecha pero real: al corte del 19 de diciembre de 2026 hay **1 rol médico elegible desde México, con enlace de referido y verificado ese mismo día, a US$200/hora**. La competencia publica medianas por área (aitraining.jobs reporta hoy US$80/hora de mediana para derecho, medicina y finanzas en Colombia) sin decirte qué rol acepta tu país ni darte el enlace de postulación; aquí el rol lleva plataforma, paga y fecha, y también la advertencia: es un solo rol, no un mercado amplio.

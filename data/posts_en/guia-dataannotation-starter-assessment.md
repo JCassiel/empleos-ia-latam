@@ -9,6 +9,8 @@ tags: ["dataannotation", "assessment", "guide"]
 image: "guia-dataannotation-starter-assessment.jpg"
 image_alt: "Young man focused studying on his laptop during an online class, with notebooks on the table"
 image_credit: "Michael Burrows / Pexels"
+deck: "Check track requirements and country availability before opening the initial test."
+key_points: ["The Starter Assessment allows one attempt.", "Requirements and pay vary by track.", "The guide lists eligibility from Mexico as unconfirmed."]
 ---
 
 DataAnnotation is one of the big AI training platforms, with more than a million contractors according to its own page. Its Spanish role pays up to $40 USD an hour. But it has one rule that changes everything: its entry assessment, the Starter Assessment, can only be taken **once**. If you fail it, there is no retake. This guide explains what it is, what it pays and how to prepare before touching it.
