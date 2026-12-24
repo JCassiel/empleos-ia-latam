@@ -18,7 +18,9 @@
   const dateFormat = new Intl.DateTimeFormat("es", { dateStyle: "medium" });
   const reported = new Set();
   const hiddenComments = new Set();
-  const confirmedVotes = new Map();
+  const voteState = new Map();
+  const voteGroups = new Map();
+  const pendingVotes = new Set();
   let jobs = [];
   let view = "feed";
   let cursor = null;
@@ -32,11 +34,66 @@
     return node;
   }
 
-  function makeButton(text, handler) {
-    const button = element("button", text, "comunidad-btn");
+  function makeButton(text, handler, className = "comunidad-btn") {
+    const button = element("button", text, className);
     button.type = "button";
     button.addEventListener("click", handler);
     return button;
+  }
+
+  function normalizeVoteState(item) {
+    const miVoto = item.miVoto === "vale" || item.miVoto === "no_vale"
+      ? item.miVoto
+      : (item.votado ? "vale" : null);
+    return {
+      votos: Number(item.votos ?? 0),
+      votosNo: Number(item.votosNo ?? 0),
+      miVoto,
+    };
+  }
+
+  function getVoteState(key, item) {
+    if (!voteState.has(key) && item) {
+      voteState.set(key, normalizeVoteState(item));
+    }
+    return voteState.get(key) ?? { votos: 0, votosNo: 0, miVoto: null };
+  }
+
+  function applyOptimisticVote(prev, targetValor) {
+    const next = { ...prev };
+    if (prev.miVoto === targetValor) {
+      if (targetValor === "vale") next.votos = Math.max(0, next.votos - 1);
+      else next.votosNo = Math.max(0, next.votosNo - 1);
+      next.miVoto = null;
+    } else {
+      if (prev.miVoto === "vale") next.votos = Math.max(0, next.votos - 1);
+      if (prev.miVoto === "no_vale") next.votosNo = Math.max(0, next.votosNo - 1);
+      if (targetValor === "vale") next.votos += 1;
+      else next.votosNo += 1;
+      next.miVoto = targetValor;
+    }
+    return next;
+  }
+
+  function registerVoteGroup(key, groupApi) {
+    let set = voteGroups.get(key);
+    if (!set) {
+      set = new Set();
+      voteGroups.set(key, set);
+    }
+    set.add(groupApi);
+  }
+
+  function syncVoteGroups(key, poppedValor = null) {
+    const set = voteGroups.get(key);
+    if (!set) return;
+    for (const groupApi of set) {
+      if (groupApi.node.isConnected === false) {
+        set.delete(groupApi);
+        continue;
+      }
+      groupApi.update(poppedValor);
+    }
   }
 
   async function request(path, body) {
@@ -74,33 +131,85 @@
     }
   }
 
-  function voteButton(type, item) {
+  function voteGroup(type, item) {
     const key = type + ":" + item.id;
-    function update(button) {
-      const count = Math.max(item.votos, confirmedVotes.get(key) ?? 0);
-      const voted = item.votado || confirmedVotes.has(key);
-      button.textContent = "👍 Vale la pena · " + count;
-      button.setAttribute("aria-pressed", String(voted));
-      button.setAttribute("aria-label", "Vale la pena para " + (item.titulo || "este comentario") + " · " + count + " votos");
-      button.disabled = false;
+    const labelTarget = item.titulo || "este comentario";
+    if (!pendingVotes.has(key)) {
+      voteState.set(key, normalizeVoteState(item));
     }
-    const button = makeButton("", () => {
-      if (confirmedVotes.has(key)) {
-        update(button);
-        return;
+
+    const group = element("div", undefined, "comunidad-vote-group");
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", "Votar para " + labelTarget);
+
+    const valeCount = element("span", "0", "comunidad-vote-count");
+    const noValeCount = element("span", "0", "comunidad-vote-count");
+
+    const valeBtn = makeButton("", () => handleVote("vale"), "comunidad-btn comunidad-vote-btn");
+    valeBtn.dataset.vote = "vale";
+    valeBtn.append(element("span", "👍 Vale la pena", "comunidad-vote-text"), valeCount);
+
+    const noValeBtn = makeButton("", () => handleVote("no_vale"), "comunidad-btn comunidad-vote-btn");
+    noValeBtn.dataset.vote = "no_vale";
+    noValeBtn.append(element("span", "👎 No vale la pena", "comunidad-vote-text"), noValeCount);
+
+    function triggerPop(span) {
+      span.classList.remove("is-popping");
+      void span.offsetWidth;
+      span.classList.add("is-popping");
+    }
+
+    function update(poppedValor = null) {
+      const state = getVoteState(key, item);
+      const isPending = pendingVotes.has(key);
+      const valePressed = state.miVoto === "vale";
+      const noValePressed = state.miVoto === "no_vale";
+
+      valeCount.textContent = String(state.votos);
+      noValeCount.textContent = String(state.votosNo);
+
+      valeBtn.setAttribute("aria-pressed", String(valePressed));
+      valeBtn.setAttribute("aria-label", "Vale la pena para " + labelTarget + " · " + state.votos + (state.votos === 1 ? " voto" : " votos"));
+      valeBtn.disabled = isPending;
+
+      noValeBtn.setAttribute("aria-pressed", String(noValePressed));
+      noValeBtn.setAttribute("aria-label", "No vale la pena para " + labelTarget + " · " + state.votosNo + (state.votosNo === 1 ? " voto" : " votos"));
+      noValeBtn.disabled = isPending;
+
+      if (poppedValor === "vale") triggerPop(valeCount);
+      if (poppedValor === "no_vale") triggerPop(noValeCount);
+    }
+
+    async function handleVote(targetValor) {
+      if (pendingVotes.has(key)) return;
+      const prev = { ...getVoteState(key, item) };
+      const nextValor = prev.miVoto === targetValor ? "ninguno" : targetValor;
+      const optimistic = applyOptimisticVote(prev, targetValor);
+
+      pendingVotes.add(key);
+      voteState.set(key, optimistic);
+      retry.hidden = true;
+      status.textContent = "Guardando voto…";
+      syncVoteGroups(key, targetValor);
+
+      try {
+        const data = await request("voto", { tipo: type, id: item.id, valor: nextValor });
+        voteState.set(key, normalizeVoteState(data));
+        status.textContent = data.miVoto === null ? "Voto retirado." : "¡Voto registrado!";
+      } catch (error) {
+        voteState.set(key, prev);
+        status.textContent = error.message || "No pudimos guardar tu voto.";
+      } finally {
+        pendingVotes.delete(key);
+        syncVoteGroups(key);
       }
-      void write(button, "voto", { tipo: type, id: item.id }, () => {
-        confirmedVotes.set(key, item.votos + 1);
-        update(button);
-        const selectedJob = jobs.find(job => job.id === choice.value);
-        if (type === "vacante" && selectedJob && selectedJob.id === item.id && !voteSlot.contains(button)) {
-          voteSlot.replaceChildren(voteButton(type, selectedJob));
-        }
-        status.textContent = "¡Voto registrado!";
-      });
-    });
-    update(button);
-    return button;
+    }
+
+    group.append(valeBtn, noValeBtn);
+    const groupApi = { node: group, update };
+    registerVoteGroup(key, groupApi);
+    update();
+    return group;
   }
 
   function jobLink(id, title) {
@@ -135,7 +244,7 @@
       report.disabled = true;
       report.textContent = "Reportado";
     }
-    actions.append(voteButton("comentario", item), report);
+    actions.append(voteGroup("comentario", item), report);
     row.append(author, jobLink(item.jobId, item.titulo), element("p", item.texto), actions);
     return row;
   }
@@ -144,7 +253,7 @@
   function jobItem(item) {
     const row = element("li");
     const actions = element("div", undefined, "comunidad-actions");
-    actions.append(voteButton("vacante", item));
+    actions.append(voteGroup("vacante", item));
     const est = item.estrellas || { promedio: 0, total: 0, mia: 0 };
     const starRow = element("p", undefined, "comunidad-estrellas");
     starRow.append(element("span", est.total ? "★ " + est.promedio + " (" + est.total + (est.total === 1 ? " voto" : " votos") + ") · ¿Vale la pena? " : "¿Vale la pena? Sé el primero: "));
@@ -181,7 +290,7 @@
 
   function updateJobs(nextJobs) {
     const selected = choice.value;
-    jobs = [...nextJobs].sort((a,b)=>String(a.titulo||a.id).localeCompare(String(b.titulo||b.id),'es'));
+    jobs = [...nextJobs].sort((a, b) => String(a.titulo || a.id).localeCompare(String(b.titulo || b.id), "es"));
     choice.replaceChildren(...jobs.map(job => {
       const option = element("option", job.titulo);
       option.value = job.id;
@@ -195,12 +304,12 @@
 
   function updateJobVote() {
     const current = jobs.find(job => job.id === choice.value);
-    voteSlot.replaceChildren(...(current ? [voteButton("vacante", current)] : []));
+    voteSlot.replaceChildren(...(current ? [voteGroup("vacante", current)] : []));
   }
 
   async function load({ append = false, message = "" } = {}) {
     const version = ++readVersion;
-    status.textContent = "";
+    status.textContent = append ? "Cargando más comentarios…" : "Cargando comunidad…";
     retry.hidden = true;
     more.disabled = true;
     results.setAttribute("aria-busy", "true");
@@ -288,7 +397,7 @@
     const estado = ideaForm.querySelector("[data-idea-estado]");
     if (texto.length < 3) { estado.textContent = "Escribe un poco más, por favor."; return; }
     try {
-      await request("/api/comunidad/idea", { texto, tipo });
+      await request("idea", { texto, tipo });
       estado.textContent = "¡Gracias! +25 puntos para ti. Lo revisamos en la próxima ronda.";
       ideaForm.querySelector("[data-idea-texto]").value = "";
     } catch { estado.textContent = "No se pudo enviar. Inténtalo otra vez."; }

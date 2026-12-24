@@ -1,25 +1,35 @@
 <link rel="stylesheet" href="/comunidad.css?v={{ css_version }}">
 <section class="comunidad" id="comunidad" data-comunidad data-job-id="{{ job_id }}" aria-labelledby="comunidad-titulo">
   <header class="comunidad-header">
-    <div>
+    <div class="comunidad-heading">
       <h2 id="comunidad-titulo">⭐ La comunidad opina</h2>
-      <p>¿Vale la pena postularte? Mira lo que dice la gente que ya lo intentó y deja tu voto.</p>
+      <p class="comunidad-subtitle">¿Vale la pena postularte? Vota y comparte cómo te fue con esta vacante.</p>
     </div>
-    <p class="comunidad-alias" id="comunidad-alias" hidden></p><p class="comunidad-login-hint"><a href="/#mi-cuenta">Inicia sesión con Google</a> para guardar tu alias, puntos y progreso en cualquier dispositivo.</p>
+    <div class="comunidad-meta">
+      <p class="comunidad-alias" id="comunidad-alias" hidden></p>
+      <p class="comunidad-login-hint"><a href="/#mi-cuenta">Inicia sesión con Google</a> para guardar tu alias, puntos y progreso en cualquier dispositivo.</p>
+    </div>
   </header>
   <noscript><p>Activa JavaScript para participar en la comunidad.</p></noscript>
-  <p id="comunidad-estado" role="status" aria-live="polite"></p>
-  <button type="button" class="comunidad-btn" data-comunidad-retry hidden>Reintentar</button>
+  <div class="comunidad-feedback">
+    <p id="comunidad-estado" role="status" aria-live="polite"></p>
+    <button type="button" class="comunidad-btn" data-comunidad-retry hidden>Reintentar</button>
+  </div>
   <div data-comunidad-controls hidden>
     <form class="comunidad-form">
-      <div data-comunidad-job>
+      <div class="comunidad-field" data-comunidad-job>
         <label for="comunidad-vacante">Vacante</label>
         <select id="comunidad-vacante" required></select>
       </div>
-      <div data-comunidad-vote></div>
-      <label for="comunidad-texto">Tu comentario</label>
-      <input id="comunidad-texto" type="text" required aria-describedby="comunidad-ayuda" placeholder="¿Cómo te fue con esta vacante?">
-      <p id="comunidad-ayuda">De 3 a 180 caracteres. Evita compartir datos personales. <a href="/privacidad/">Privacidad</a></p>
+      <div class="comunidad-vote-panel">
+        <span class="comunidad-vote-label">Tu voto</span>
+        <div data-comunidad-vote></div>
+      </div>
+      <div class="comunidad-field">
+        <label for="comunidad-texto">Tu comentario</label>
+        <input id="comunidad-texto" type="text" required aria-describedby="comunidad-ayuda" placeholder="¿Cómo te fue con esta vacante?">
+        <p id="comunidad-ayuda" class="comunidad-help">De 3 a 180 caracteres. Evita compartir datos personales. <a href="/privacidad/">Privacidad</a></p>
+      </div>
       <button type="submit" class="comunidad-btn comunidad-primary">Publicar</button>
     </form>
     <div class="comunidad-views" role="group" aria-label="Vistas de la comunidad">
@@ -28,9 +38,10 @@
       <button type="button" class="comunidad-btn" data-view="podio" aria-pressed="false">Podio de vacantes</button>
     </div>
     <div data-comunidad-results></div>
-    <form class="comunidad-form" data-idea-form>
+    <button type="button" class="comunidad-btn comunidad-more" data-comunidad-more hidden>Ver más comentarios</button>
+    <form class="comunidad-form comunidad-idea-form" data-idea-form>
       <h3>💡 ¿Viste un error o tienes una idea?</h3>
-      <p>Cuéntanos y gana <strong>+25 puntos</strong> en la comunidad. Leemos todo e implementamos lo que se pueda.</p>
+      <p class="comunidad-help">Cuéntanos y gana <strong>+25 puntos</strong> en la comunidad. Leemos todo e implementamos lo que se pueda.</p>
       <select data-idea-tipo aria-label="Tipo">
         <option value="sugerencia">Sugerencia</option>
         <option value="bug">Error en la página</option>
@@ -40,7 +51,6 @@
       <button type="submit" class="comunidad-btn comunidad-primary">Enviar idea (+25 pts)</button>
       <p data-idea-estado role="status"></p>
     </form>
-    <button type="button" class="comunidad-btn" data-comunidad-more hidden>Ver más comentarios</button>
   </div>
 </section>
 <script src="/comunidad.js?v={{ js_version }}" defer></script>

@@ -24,6 +24,10 @@ class MockKV {
     this.entries.set(key, { value, ...options });
   }
 
+  async delete(key) {
+    this.entries.delete(key);
+  }
+
   async list({ prefix, limit, cursor }) {
     const matches = [...this.entries.keys()].filter(key => key.startsWith(prefix)).sort();
     const start = Number(cursor ?? 0);
@@ -85,8 +89,10 @@ test("valida el esquema de consulta, origen, tipo de contenido, campos, enums e 
     { jobId: "editor-ia", texto: 123 },
     { jobId: "editor-ia" },
   ]) assert.equal((await post("comentario", body)).status, 400);
-  assert.equal((await post("voto", { tipo: "perfil", id: "editor-ia" })).status, 400);
-  assert.equal((await post("voto", { tipo: "comentario", id: "a".repeat(64) })).status, 400);
+  assert.equal((await post("voto", { tipo: "perfil", id: "editor-ia", valor: "vale" })).status, 400);
+  assert.equal((await post("voto", { tipo: "comentario", id: "a".repeat(64), valor: "vale" })).status, 400);
+  assert.equal((await post("voto", { tipo: "vacante", id: "editor-ia", valor: "talvez" })).status, 400);
+  assert.equal((await post("voto", { tipo: "vacante", id: "editor-ia" })).status, 400);
   assert.equal((await call("/api/comunidad/comentario", {
     raw: '{"jobId":"editor-ia","jobId":"editor-ia","texto":"Sí, buena"}',
   })).status, 400);
@@ -156,16 +162,66 @@ test("el feed pagina con cursor estable, aplica filtro de vacante y no cachea el
 test("un voto por visitante y destino incluso con reintentos concurrentes", async () => {
   const { read, post } = harness();
   const { data } = await post("comentario", { jobId: "editor-ia", texto: "Me respondieron" });
-  for (const target of [{ tipo: "vacante", id: "editor-ia" }, { tipo: "comentario", id: data.comentario.id }]) {
+  for (const target of [{ tipo: "vacante", id: "editor-ia", valor: "vale" }, { tipo: "comentario", id: data.comentario.id, valor: "vale" }]) {
     const results = await Promise.all([post("voto", target), post("voto", target)]);
     assert.ok(results.every(result => result.status === 200));
     assert.equal((await post("voto", target, 2)).status, 200);
   }
   const feed = (await read("feed")).data;
   assert.equal(feed.vacantes[0].votos, 2);
+  assert.equal(feed.vacantes[0].votosNo, 0);
+  assert.equal(feed.vacantes[0].miVoto, "vale");
   assert.equal(feed.comentarios[0].votos, 2);
   assert.equal(feed.comentarios[0].votado, true);
+  assert.equal(feed.comentarios[0].miVoto, "vale");
   assert.equal((await read("feed", 3)).data.comentarios[0].votado, false);
+  assert.equal((await read("feed", 3)).data.comentarios[0].miVoto, null);
+});
+
+test("permite votar vale, no_vale, cambiar en ambos sentidos y deseleccionar sin doble conteo", async () => {
+  const { read, post, env } = harness();
+  const { data: { comentario } } = await post("comentario", { jobId: "editor-ia", texto: "Buena paga" });
+  const targets = [
+    { tipo: "vacante", id: "editor-ia" },
+    { tipo: "comentario", id: comentario.id },
+  ];
+  for (const target of targets) {
+    // Initial vale vote
+    let res = await post("voto", { ...target, valor: "vale" }, 1);
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.data, { votado: true, miVoto: "vale", votos: 1, votosNo: 0 });
+
+    // Second voter votes no_vale
+    res = await post("voto", { ...target, valor: "no_vale" }, 2);
+    assert.deepEqual(res.data, { votado: false, miVoto: "no_vale", votos: 1, votosNo: 1 });
+
+    // Guest 1 switches vale -> no_vale
+    res = await post("voto", { ...target, valor: "no_vale" }, 1);
+    assert.deepEqual(res.data, { votado: false, miVoto: "no_vale", votos: 0, votosNo: 2 });
+
+    // Guest 1 switches no_vale -> vale
+    res = await post("voto", { ...target, valor: "vale" }, 1);
+    assert.deepEqual(res.data, { votado: true, miVoto: "vale", votos: 1, votosNo: 1 });
+
+    // Guest 1 deselects vale
+    res = await post("voto", { ...target, valor: "ninguno" }, 1);
+    assert.deepEqual(res.data, { votado: false, miVoto: null, votos: 0, votosNo: 1 });
+
+    // Guest 2 deselects no_vale
+    res = await post("voto", { ...target, valor: "ninguno" }, 2);
+    assert.deepEqual(res.data, { votado: false, miVoto: null, votos: 0, votosNo: 0 });
+  }
+
+  // Legacy KV entry without metadata.valor is treated as vale
+  await env.COMUNIDAD_KV.put("comunidad:v1:voto:vacante:editor-ia:legacyvoter", "", {
+    expirationTtl: 3600,
+    metadata: { fecha: Date.now() },
+  });
+  const feed = (await read("feed")).data;
+  const job = feed.vacantes.find(v => v.id === "editor-ia");
+  assert.equal(job.votos, 1);
+  assert.equal(job.votosNo, 0);
+  assert.equal(job.miVoto, null);
 });
 
 test("tres reportes distintos ocultan el comentario de todas las vistas y quitan su actividad del podio", async () => {
@@ -181,21 +237,21 @@ test("tres reportes distintos ocultan el comentario de todas las vistas y quitan
   assert.equal((await read("feed")).data.comentarios.length, 0);
   assert.equal((await read("populares")).data.comentarios.length, 0);
   assert.equal((await read("podio")).data.vacantes.length, 0);
-  assert.equal((await post("voto", { tipo: "comentario", ...target })).status, 400);
+  assert.equal((await post("voto", { tipo: "comentario", ...target, valor: "vale" })).status, 400);
 });
 
 test("populares y podio combinan votos con actividad y decaimiento", async () => {
   const { read, post, env } = harness();
   const old = (await post("comentario", { jobId: "editor-ia", texto: "Comentario anterior" })).data.comentario;
-  await post("voto", { tipo: "vacante", id: "editor-ia" });
-  await post("voto", { tipo: "vacante", id: "editor-ia" }, 2);
+  await post("voto", { tipo: "vacante", id: "editor-ia", valor: "vale" });
+  await post("voto", { tipo: "vacante", id: "editor-ia", valor: "vale" }, 2);
   for (const { metadata } of env.COMUNIDAD_KV.entries.values()) {
     if (metadata) metadata.fecha -= 21 * 86400000;
   }
   const recent = (await post("comentario", { jobId: "revisor-ia", texto: "Comentario reciente" })).data.comentario;
-  await post("voto", { tipo: "comentario", id: recent.id }, 2);
-  await post("voto", { tipo: "vacante", id: "locutor-ia" });
-  await post("voto", { tipo: "vacante", id: "analista-ia" });
+  await post("voto", { tipo: "comentario", id: recent.id, valor: "vale" }, 2);
+  await post("voto", { tipo: "vacante", id: "locutor-ia", valor: "vale" });
+  await post("voto", { tipo: "vacante", id: "analista-ia", valor: "vale" });
   const popular = (await read("populares")).data;
   assert.equal(popular.vacantes[0].id, "revisor-ia");
   assert.equal(popular.vacantes.at(-1).id, "editor-ia");

@@ -73,7 +73,7 @@ const COMMENT_ID = /^[a-f0-9]{64}$/;
 const CURSOR = /^\d{13}\.[a-f0-9]{64}$/;
 const POST_FIELDS = new Map([
   ["comentario", ["jobId", "texto"]],
-  ["voto", ["tipo", "id"]],
+  ["voto", ["tipo", "id", "valor"]],
   ["reporte", ["id"]],
   ["aviso", ["jobId", "tipo"]],
   ["estrellas", ["jobId", "valor"]],
@@ -252,10 +252,15 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
   } else if (action === "comentario") {
     checkJob(body.jobId, catalog);
     text = normalizeComment(body.texto);
-  } else if (action === "voto" && body.tipo === "vacante") {
-    checkJob(body.id, catalog);
+  } else if (action === "voto") {
+    if (!["vale", "no_vale", "ninguno"].includes(body.valor)) invalid("Valor de voto no válido.");
+    if (body.tipo === "vacante") {
+      checkJob(body.id, catalog);
+    } else if (body.tipo !== "comentario" || !COMMENT_ID.test(body.id)) {
+      invalid("El tipo o ID del comentario no es válido.");
+    }
   } else {
-    if ((action === "voto" && body.tipo !== "comentario") || !COMMENT_ID.test(body.id)) {
+    if (!COMMENT_ID.test(body.id)) {
       invalid("El tipo o ID del comentario no es válido.");
     }
   }
@@ -308,8 +313,31 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
     if (reports.keys.length >= 3) invalid("El comentario no está disponible.");
   }
   const key = PREFIX + `voto:${body.tipo}:${body.id}:${guest}`;
-  if (await kv.get(key) === null) await kv.put(key, "", { ...retention, metadata: { fecha: now } });
-  return json({ votado: true });
+  const miVoto = body.valor === "ninguno" ? null : body.valor;
+  if (miVoto === null) {
+    await kv.delete(key);
+  } else {
+    await kv.put(key, miVoto, { ...retention, metadata: { fecha: now, valor: miVoto } });
+  }
+  const voteEntries = await listAll(kv, `voto:${body.tipo}:${body.id}:`);
+  const voters = new Map();
+  for (const { name, metadata } of voteEntries) {
+    const voter = name.slice(PREFIX.length).split(":")[3];
+    if (!voter) continue;
+    voters.set(voter, metadata?.valor === "no_vale" ? "no_vale" : "vale");
+  }
+  if (miVoto === null) {
+    voters.delete(guest);
+  } else {
+    voters.set(guest, miVoto);
+  }
+  let votos = 0;
+  let votosNo = 0;
+  for (const valor of voters.values()) {
+    if (valor === "no_vale") votosNo++;
+    else votos++;
+  }
+  return json({ votado: miVoto === "vale", miVoto, votos, votosNo });
 }
 
 const commentCursor = comment => `${comment.fecha}.${comment.id}`;
@@ -343,16 +371,24 @@ async function readCommunity(kv, action, query, catalog, guest, now) {
   for (const { name, metadata } of voteKeys) {
     const [, type, id, voter] = name.slice(PREFIX.length).split(":");
     const key = type + ":" + id;
-    const tally = votes.get(key) ?? { votos: 0, votado: false, score: 0 };
-    tally.votos++;
-    tally.votado ||= voter === guest;
-    tally.score += decay(metadata.fecha, 7);
+    const valor = metadata?.valor === "no_vale" ? "no_vale" : "vale";
+    const tally = votes.get(key) ?? { votos: 0, votosNo: 0, miVoto: null, votado: false, score: 0 };
+    if (valor === "no_vale") {
+      tally.votosNo++;
+    } else {
+      tally.votos++;
+      tally.score += decay(metadata?.fecha ?? now, 7);
+    }
+    if (voter === guest) {
+      tally.miVoto = valor;
+      tally.votado = valor === "vale";
+    }
     votes.set(key, tally);
   }
-  const tally = (type, id) => votes.get(type + ":" + id) ?? { votos: 0, votado: false, score: 0 };
+  const tally = (type, id) => votes.get(type + ":" + id) ?? { votos: 0, votosNo: 0, miVoto: null, votado: false, score: 0 };
   function publicVotes(type, id) {
-    const { votos, votado } = tally(type, id);
-    return { votos, votado };
+    const { votos, votosNo, miVoto, votado } = tally(type, id);
+    return { votos, votosNo, miVoto, votado };
   }
   const comments = commentKeys.map(({ metadata }) => metadata)
     .filter(comment => catalog.has(comment.jobId) && (reports.get(comment.id) ?? 0) < 3);
