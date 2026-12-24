@@ -28,9 +28,13 @@
 .comunidad a:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; border-radius: 4px; }
 .comunidad-login-hint {
   font-size: 0.95rem;
-  color: var(--muted);
+  color: var(--ink-soft, var(--text));
   margin: 0.25rem 0 0;
   max-width: 42rem;
+}
+.comunidad-login-hint a {
+  color: var(--ink-blue);
+  font-weight: 600;
 }
 .comunidad-alias {
   display: inline-block;

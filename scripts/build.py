@@ -9376,7 +9376,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_cuenta_label": "👤 My account" if lang == "en" else "👤 Mi cuenta",
                 # Comunidad solo en español por ahora (mismo precedente que
                 # Novedades/Academia): en inglés enlaza a /empleos/#comunidad.
-                "nav_comunidad_href": "/empleos/#comunidad",
+                "nav_comunidad_href": "/#comunidad",
                 "nav_comunidad_label": "🏆 Community" if lang == "en" else "🏆 Comunidad",
                 # Academia: solo en español por ahora (fase aparte);
                 # en inglés enlaza a /academia/ con etiqueta «Academy».
