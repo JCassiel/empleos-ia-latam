@@ -3326,10 +3326,13 @@ section{scroll-margin-top:90px}
 @media(max-width:640px){.calc-panel{padding:24px}.calc-result strong{font-size:2rem}}
 
 /* Author bio / E-E-A-T block (24 dic 2026) */
-.author-bio{margin:1.75rem 0 0;padding:1rem 1.15rem;border:1px solid rgba(120,115,95,.24);border-radius:12px;background:rgba(248,246,240,.75);font-size:.92rem;line-height:1.5}
+.author-bio{margin:1.75rem 0 0;padding:1rem 1.15rem;border:1px solid var(--border);border-radius:12px;background:var(--subtle);color:var(--text);font-size:.92rem;line-height:1.5}
 .author-bio p{margin:0 0 .45rem}
 .author-bio p:last-child{margin-bottom:0}
-.author-bio-disclosure{font-size:.83rem;opacity:.85}
+.author-bio-disclosure{font-size:.83rem;color:var(--muted)}
+
+.q-hint{font-weight:400;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.btn.account-link{transition:none}}
 
 /* Formularios de alertas Buttondown y botón copiar resumen (sin inline styles) */
 .embeddable-buttondown-form {
