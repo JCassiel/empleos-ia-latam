@@ -1,5 +1,5 @@
 ---
-title: "How to tell if an AI training platform is trustworthy (and how to spot scams)"
+title: "How to Tell if an AI Job Offer Is Legitimate"
 slug: "como-saber-si-una-plataforma-de-ia-es-confiable"
 description: "Signs that an AI training platform is legitimate, the red flags of scams, and how to verify it before applying or sharing your details."
 date: 2026-12-01

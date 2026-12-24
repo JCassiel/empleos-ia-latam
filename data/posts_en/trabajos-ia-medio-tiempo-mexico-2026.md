@@ -1,5 +1,5 @@
 ---
-title: "Part-time AI jobs from Mexico: a second income without quitting (2026)"
+title: "Part-Time AI Jobs in Mexico: How to Choose by Hours"
 slug: "trabajos-ia-medio-tiempo-mexico-2026"
 description: "18 Dec 2026 snapshot: which AI roles fit as a second income from Mexico, the hours listings actually state, and the math at 10 and 20 hrs/week."
 date: 2026-12-18

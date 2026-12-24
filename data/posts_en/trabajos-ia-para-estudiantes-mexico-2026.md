@@ -1,5 +1,5 @@
 ---
-title: "AI jobs for students from Mexico: the honest math (2026)"
+title: "AI Jobs for Students in Mexico: What Fits Around Classes"
 slug: "trabajos-ia-para-estudiantes-mexico-2026"
 description: "17 Dec 2026 snapshot: class-friendly AI roles from Mexico, US$35/hr median on easy ones, and the honest hours-per-week math."
 date: 2026-12-18

@@ -1,5 +1,5 @@
 ---
-title: "Remote setup for AI training: what you need (and what you don't)"
+title: "What Equipment Do You Need to Train AI From Home?"
 slug: "setup-remoto-para-entrenar-ia"
 description: "What you need to work training AI from home: what platforms actually require and what only helps. Without overspending."
 date: 2026-12-03

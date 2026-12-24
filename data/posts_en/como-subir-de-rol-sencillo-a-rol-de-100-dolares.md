@@ -1,5 +1,5 @@
 ---
-title: "How to move from an easy role to a $100 USD/hr role (or more)"
+title: "How to Move From Entry-Level AI Tasks to Specialist Roles"
 slug: "como-subir-de-rol-sencillo-a-rol-de-100-dolares"
 description: "The real path in AI training: from easy Spanish roles ($6–40 USD/hr) to $100+/hr ones. What each level asks for and why it is neither quick nor easy."
 date: 2026-12-01

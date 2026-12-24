@@ -1,5 +1,5 @@
 ---
-title: "Trabajos de IA para madres y padres desde México: tareas que sí se pueden pausar (2026)"
+title: "Trabajos de IA desde casa en México para madres y padres: tareas flexibles"
 slug: "trabajos-ia-para-madres-padres-mexico-2026"
 description: "Corte 18 dic 2026: qué tareas de IA encajan con cuidar hijos desde México, cuáles exigen silencio o continuidad, y la cuenta honesta a 5 y 10 h/semana."
 date: 2026-12-18

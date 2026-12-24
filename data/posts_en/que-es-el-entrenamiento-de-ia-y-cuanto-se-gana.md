@@ -1,5 +1,5 @@
 ---
-title: "What AI training is and what you really earn"
+title: "AI Training Jobs: What You Do and How Pay Works"
 slug: "que-es-el-entrenamiento-de-ia-y-cuanto-se-gana"
 description: "What an AI trainer does day to day, what you really earn in Latin America, and who this job is for (and who it is not for)."
 date: 2026-12-01

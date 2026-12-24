@@ -1,5 +1,5 @@
 ---
-title: "How to build your profile so platforms pick you"
+title: "How to Build an AI Jobs Profile With Examples From Your Work"
 slug: "como-armar-tu-perfil-para-que-te-seleccionen"
 description: "What AI training platforms look at in your profile, how to describe what you know without making anything up, and what not to include."
 date: 2026-12-02

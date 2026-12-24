@@ -1,5 +1,5 @@
 ---
-title: "Cómo saber si una plataforma de entrenamiento de IA es confiable (y cómo detectar estafas)"
+title: "Cómo saber si una oferta de trabajo de IA es legítima"
 slug: "como-saber-si-una-plataforma-de-ia-es-confiable"
 description: "Señales de que una plataforma de entrenamiento de IA es legítima, las banderas rojas de las estafas y cómo verificarla antes de postularte o dar tus datos."
 date: 2026-12-01

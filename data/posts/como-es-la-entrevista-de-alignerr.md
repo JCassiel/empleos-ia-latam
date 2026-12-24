@@ -1,5 +1,5 @@
 ---
-title: "Cómo es la entrevista de Alignerr (y cómo prepararte)"
+title: "Entrevista de Alignerr con Zara: qué evalúa y cómo prepararte"
 slug: "como-es-la-entrevista-de-alignerr"
 description: "Qué es Alignerr, cuánto paga el rol en español y cómo es su entrevista corta con IA (Zara) y la verificación de identidad."
 date: 2026-12-01

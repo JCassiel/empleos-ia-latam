@@ -1,5 +1,5 @@
 ---
-title: "How to apply to Mercor from Mexico: a guide with what I did"
+title: "How to Apply to Mercor From Mexico: Requirements and Interview"
 slug: "como-postular-a-mercor-desde-mexico"
 description: "A practical guide to applying to Mercor from Mexico: what it pays, requirements, steps to apply, and what to expect after."
 date: 2026-12-01

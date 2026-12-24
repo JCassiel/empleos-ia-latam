@@ -1,5 +1,5 @@
 ---
-title: "AI jobs for parents from Mexico: tasks you can actually pause (2026)"
+title: "Work-From-Home AI Jobs for Parents in Mexico: Flexible Tasks"
 slug: "trabajos-ia-para-madres-padres-mexico-2026"
 description: "18 Dec 2026 snapshot: which AI tasks fit around caring for kids from Mexico, which demand silence or continuity, and the honest math at 5 and 10 hrs/week."
 date: 2026-12-18

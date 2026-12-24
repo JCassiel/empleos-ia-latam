@@ -1,5 +1,5 @@
 ---
-title: "AI jobs with no experience from Mexico: what's open today (2026)"
+title: "AI Jobs in Mexico With No Experience: Requirements and How to Start"
 slug: "trabajos-ia-sin-experiencia-mexico-2026"
 description: "17 Dec 2026 snapshot: 8 easy-difficulty roles open from Mexico, median US$35/hr; the real gate is the test, not your CV."
 date: 2026-12-18

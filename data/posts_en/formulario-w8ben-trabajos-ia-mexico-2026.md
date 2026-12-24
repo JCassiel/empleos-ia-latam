@@ -1,5 +1,5 @@
 ---
-title: "Form W-8BEN from Mexico for AI-training jobs: how to fill it without getting stuck (2026)"
+title: "How to Fill Out Form W-8BEN for Remote AI Work From Mexico"
 slug: "formulario-w8ben-trabajos-ia-mexico-2026"
 description: "What the W-8BEN is, what to put line by line from Mexico (RFC on 6a, Part II blank) and how long it lasts, 18 Dec 2026."
 date: 2026-12-18

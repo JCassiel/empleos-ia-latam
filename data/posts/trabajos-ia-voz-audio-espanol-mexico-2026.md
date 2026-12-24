@@ -1,5 +1,5 @@
 ---
-title: "Trabajos de IA de voz y audio en español desde México: qué hay hoy (2026)"
+title: "Trabajos de voz y audio para IA en español desde México"
 slug: "trabajos-ia-voz-audio-espanol-mexico-2026"
 description: "Corte 17 dic 2026: 1 rol puro de audio abierto desde México (US$10–20/hora) y los roles de español vecinos que pagan US$25–50/hora."
 date: 2026-12-17

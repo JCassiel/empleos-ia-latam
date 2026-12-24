@@ -1,5 +1,5 @@
 ---
-title: "Trabajos de IA anotando video desde México: qué hay hoy (2026)"
+title: "Anotación de video para IA desde México: tareas y alternativas"
 slug: "trabajos-ia-video-anotacion-mexico-2026"
 description: "Terac cerró su vacante de anotación de video. La guía conserva el corte del 17 de diciembre de 2026 y explica en qué consiste el trabajo."
 date: 2026-12-17

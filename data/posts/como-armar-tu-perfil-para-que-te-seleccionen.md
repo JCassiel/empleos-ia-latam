@@ -1,5 +1,5 @@
 ---
-title: "Cómo armar tu perfil para que te seleccionen"
+title: "Cómo armar tu perfil para trabajos de IA con ejemplos de tu experiencia"
 slug: "como-armar-tu-perfil-para-que-te-seleccionen"
 description: "Qué miran las plataformas de entrenamiento de IA en tu perfil, cómo describir lo que sabes sin inventar nada y qué no poner."
 date: 2026-12-02

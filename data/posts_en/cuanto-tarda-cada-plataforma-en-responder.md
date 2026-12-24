@@ -1,5 +1,5 @@
 ---
-title: "How long each platform takes to reply (and what to do while you wait)"
+title: "How Long Do AI Platforms Take to Reply After You Apply?"
 slug: "cuanto-tarda-cada-plataforma-en-responder"
 description: "The real reply times for Mercor, micro1 and Alignerr, what to do while you wait, and when to move on without waiting on a single platform."
 date: 2026-12-01

@@ -1,5 +1,5 @@
 ---
-title: "Qué es una rúbrica de evaluación de IA y cómo hacerla bien"
+title: "Cómo hacer una rúbrica para evaluar IA con un ejemplo en español"
 slug: "que-es-una-rubrica-y-como-hacerla-bien"
 description: "Qué es una rúbrica, cómo se arma criterio por criterio y por qué es la habilidad que pagan los roles de Rubrics Expert de Mercor ($80–120 USD/hora)."
 date: 2026-12-01

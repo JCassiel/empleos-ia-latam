@@ -1,5 +1,5 @@
 ---
-title: "Trabajos de IA para estudiantes desde México: la cuenta honesta (2026)"
+title: "Trabajos de IA para estudiantes en México: qué encaja con tus clases"
 slug: "trabajos-ia-para-estudiantes-mexico-2026"
 description: "Corte 17 dic 2026: roles de IA compatibles con clases desde México, mediana US$35/hora en los sencillos y la cuenta honesta de horas por semana."
 date: 2026-12-18

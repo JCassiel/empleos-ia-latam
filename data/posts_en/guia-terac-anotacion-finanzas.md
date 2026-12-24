@@ -1,5 +1,5 @@
 ---
-title: "Terac guide: annotation at $40 USD/hr and finance problems at $1,400"
+title: "How to Apply to Terac for Finance AI Annotation"
 slug: "guia-terac-anotacion-finanzas"
 description: "How to get into Terac: LinkedIn signup, SMS verification, interview and contract. Data Annotator $40 USD/hr and Finance Experts $1,400 per problem."
 date: 2026-12-01

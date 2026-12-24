@@ -1,5 +1,5 @@
 ---
-title: "DataAnnotation guide: the single-attempt Starter Assessment (up to $40 USD/hr)"
+title: "DataAnnotation Starter Assessment: What to Check Before You Start"
 slug: "guia-dataannotation-starter-assessment"
 description: "What DataAnnotation is, what its single-attempt Starter Assessment is like, what it pays per track, and what to prepare first: there is no second chance."
 date: 2026-12-01

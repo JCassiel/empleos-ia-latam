@@ -1,5 +1,5 @@
 ---
-title: "Trabajos de IA de medio tiempo desde México: segundo ingreso sin renunciar (2026)"
+title: "Trabajos de IA de medio tiempo en México: cómo elegir por horas"
 slug: "trabajos-ia-medio-tiempo-mexico-2026"
 description: "Corte 18 dic 2026: qué roles de IA encajan como segundo ingreso desde México, las horas que sí declaran las fichas y la cuenta a 10 y 20 h/semana."
 date: 2026-12-18

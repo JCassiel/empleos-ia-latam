@@ -1,5 +1,5 @@
 ---
-title: "Guía de AnyoneAI: el rol de finanzas de $30–60 USD/hora"
+title: "Cómo postular a AnyoneAI en finanzas y contabilidad"
 slug: "guia-anyoneai-finanzas-contabilidad"
 description: "Cómo postular al rol de Financial Analysis & Accounting Expert de AnyoneAI ($30–60 USD/hora, 20 h/semana): formulario, entrevista en inglés y para quién sí es."
 date: 2026-12-01

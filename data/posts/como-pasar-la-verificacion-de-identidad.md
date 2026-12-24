@@ -1,5 +1,5 @@
 ---
-title: "Cómo pasar la verificación de identidad en las plataformas de IA"
+title: "Verificación de identidad para trabajos de IA: qué tener a mano"
 slug: "como-pasar-la-verificacion-de-identidad"
 description: "Qué es la verificación de identidad (Persona, documento oficial, SMS), qué plataformas la piden y cómo prepararte para no quedarte bloqueado a medio registro."
 date: 2026-12-01

@@ -1,5 +1,5 @@
 ---
-title: "What the Alignerr interview is like (and how to prepare)"
+title: "Alignerr’s Zara Interview: What It Tests and How to Prepare"
 slug: "como-es-la-entrevista-de-alignerr"
 description: "What Alignerr is, what the Spanish role pays, and what its short AI interview (Zara) and identity verification are like."
 date: 2026-12-01

@@ -1,5 +1,5 @@
 ---
-title: "Spanish voice and audio AI jobs from Mexico: what's open today (2026)"
+title: "Spanish Voice and Audio AI Jobs From Mexico"
 slug: "trabajos-ia-voz-audio-espanol-mexico-2026"
 description: "17 Dec 2026 snapshot: 1 pure audio role open from Mexico (US$10–20/hr) and the neighbouring Spanish roles paying US$25–50/hr."
 date: 2026-12-17

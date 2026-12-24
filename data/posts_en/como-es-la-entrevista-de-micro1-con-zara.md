@@ -1,5 +1,5 @@
 ---
-title: "What the micro1 interview with Zara, its AI recruiter, is like"
+title: "micro1’s Zara Interview: How It Works and What to Prepare"
 slug: "como-es-la-entrevista-de-micro1-con-zara"
 description: "What micro1 is, how its video interview with Zara works, and how to prepare for the Spanish role ($16–45/hr)."
 date: 2026-12-01

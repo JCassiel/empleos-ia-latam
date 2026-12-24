@@ -1,5 +1,5 @@
 ---
-title: "Trabajos de IA sin experiencia desde México: qué hay hoy (2026)"
+title: "Trabajos de IA sin experiencia en México: requisitos y cómo empezar"
 slug: "trabajos-ia-sin-experiencia-mexico-2026"
 description: "Corte 17 dic 2026: 8 roles de dificultad sencilla abiertos desde México, mediana US$35/hora; la puerta real es la prueba, no el CV."
 date: 2026-12-18

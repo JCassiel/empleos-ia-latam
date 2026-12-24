@@ -1,5 +1,5 @@
 ---
-title: "Setup remoto para entrenar IA: lo que necesitas (y lo que no)"
+title: "Qué equipo necesitas para entrenar IA desde casa"
 slug: "setup-remoto-para-entrenar-ia"
 description: "Qué necesitas para trabajar entrenando IA desde casa: lo que exigen las plataformas y lo que solo ayuda. Sin comprar de más."
 date: 2026-12-03

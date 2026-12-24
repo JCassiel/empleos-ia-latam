@@ -1,5 +1,5 @@
 ---
-title: "Cuánto tarda cada plataforma en responder (y qué hacer mientras)"
+title: "¿Cuánto tardan en responder las plataformas de IA tras postular?"
 slug: "cuanto-tarda-cada-plataforma-en-responder"
 description: "Los tiempos reales de respuesta de Mercor, micro1 y Alignerr, qué hacer mientras esperas y cuándo seguir adelante sin quedarte esperando una sola plataforma."
 date: 2026-12-01

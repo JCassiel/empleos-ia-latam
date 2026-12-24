@@ -1,5 +1,5 @@
 ---
-title: "Guía de TELUS Global AI Expert & Evaluator: $45–160 USD/hora por especialidad"
+title: "TELUS Global AI Expert: cómo elegir especialidad y qué esperar del examen"
 slug: "guia-telus-global-ai-expert"
 description: "El programa de expertos de TELUS paga $45–160 USD/hora, acepta México y exige examen por especialidad más verificación de identidad. Qué es y cómo entrar."
 date: 2026-12-01

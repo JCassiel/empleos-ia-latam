@@ -1,5 +1,5 @@
 ---
-title: "Formulario W-8BEN desde México en empleos de IA: cómo llenarlo sin trabas (2026)"
+title: "Cómo llenar el W-8BEN para trabajos remotos de IA desde México"
 slug: "formulario-w8ben-trabajos-ia-mexico-2026"
 description: "Qué es el W-8BEN, qué poner línea por línea desde México (RFC en 6a, Parte II en blanco) y cuánto dura, corte 18 dic 2026."
 date: 2026-12-18

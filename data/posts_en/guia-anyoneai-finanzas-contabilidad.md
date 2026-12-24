@@ -1,5 +1,5 @@
 ---
-title: "AnyoneAI guide: the $30–60 USD/hr finance role"
+title: "How to Apply to AnyoneAI for Finance and Accounting Roles"
 slug: "guia-anyoneai-finanzas-contabilidad"
 description: "How to apply for AnyoneAI's Financial Analysis & Accounting Expert role ($30–60 USD/hr, 20 h/week): form, interview in English, and who it suits."
 date: 2026-12-01

@@ -1,5 +1,5 @@
 ---
-title: "How to pass identity verification on AI platforms"
+title: "Identity Verification for AI Jobs: What to Have Ready"
 slug: "como-pasar-la-verificacion-de-identidad"
 description: "What identity verification is (Persona, official document, SMS), which platforms ask for it, and how to prepare so you do not get stuck mid-signup."
 date: 2026-12-01

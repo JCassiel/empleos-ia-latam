@@ -1,5 +1,5 @@
 ---
-title: "What an AI evaluation rubric is and how to make a good one"
+title: "How to Write an AI Evaluation Rubric With a Spanish Example"
 slug: "que-es-una-rubrica-y-como-hacerla-bien"
 description: "What a rubric is, how to build it criterion by criterion, and why it is the skill Mercor's Rubrics Expert roles pay $80–120 USD/hr for."
 date: 2026-12-01

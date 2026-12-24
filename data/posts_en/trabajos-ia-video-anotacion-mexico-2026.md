@@ -1,5 +1,5 @@
 ---
-title: "Video annotation AI jobs from Mexico: what's open today (2026)"
+title: "AI Video Annotation From Mexico: Tasks and Alternatives"
 slug: "trabajos-ia-video-anotacion-mexico-2026"
 description: "Terac closed its video annotation listing. The guide keeps the December 17, 2026 snapshot and explains the work."
 date: 2026-12-17
