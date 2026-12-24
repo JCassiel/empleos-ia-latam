@@ -3397,9 +3397,9 @@ def test_en_paginas_existen_con_hreflang(tmp_path):
     assert (out / "en" / "guides" / "index.html").is_file()
     guides_index = (out / "en" / "guides" / "index.html").read_text(encoding="utf-8")
     assert "Guides for working training AI" in guides_index
-    assert "58 guides published" in guides_index
+    assert "59 guides published" in guides_index
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
-    assert len(es_slugs) == 58
+    assert len(es_slugs) == 59
     for slug in es_slugs:
         guide = (out / "en" / "guides" / f"{slug}.html").read_text(encoding="utf-8")
         assert f'hreflang="es" href="https://trabajaia.com/guias/{slug}"' in guide
@@ -3540,7 +3540,7 @@ def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
     en_slugs = sorted(p.stem for p in (REPO / "data" / "posts_en").glob("*.md"))
     assert es_slugs == en_slugs
-    assert len(en_slugs) == 58
+    assert len(en_slugs) == 59
     for html_file in out.rglob("*.html"):
         text = html_file.read_text(encoding="utf-8")
         assert "(in Spanish)" not in text, f"(in Spanish) en {html_file.relative_to(out)}"
@@ -3550,15 +3550,16 @@ def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
 
 def test_en_guias_enlaces_internos_son_en():
     """Fase 2 /en/: los cuerpos de las guías EN solo enlazan a /en/
-    (salvo /academia/ y /mexico/, sin versión inglesa)."""
+    (salvo /academia/, /mexico/ y /como-verificamos/, sin versión inglesa)."""
+    allowed = ("/en/", "/academia", "/mexico", "/como-verificamos")
     for path in (REPO / "data" / "posts_en").glob("*.md"):
         text = path.read_text(encoding="utf-8")
         for url in re.findall(r"https://trabajaia\.com(/[^)\s\"']*)", text):
-            assert url.startswith("/en/") or url.startswith("/academia") or url.startswith("/mexico"), (
+            assert url.startswith(allowed), (
                 f"{url} en {path.name}"
             )
         for url in re.findall(r"\]\((/[^)\s]+)\)", text):
-            assert url.startswith("/en/") or url.startswith("/academia") or url.startswith("/mexico"), (
+            assert url.startswith(allowed), (
                 f"{url} en {path.name}"
             )
 
@@ -3570,7 +3571,7 @@ def test_en_guias_descripciones_max_160():
     platforms_by_id = {p["id"]: p["name"] for p in platforms}
     posts_en, errors, _ = B.load_posts(REPO / "data" / "posts_en", platforms_by_id, lang="en")
     assert errors == []
-    assert len(posts_en) == 58
+    assert len(posts_en) == 59
     for post in posts_en:
         assert len(post["description"]) <= 160, post["slug"]
 

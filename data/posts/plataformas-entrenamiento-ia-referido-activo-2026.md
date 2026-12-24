@@ -2,6 +2,7 @@
 slug: plataformas-entrenamiento-ia-referido-activo-2026
 title: "Plataformas de entrenamiento de IA con vacantes verificadas en TrabajaIA: estado real en diciembre 2026"
 description: "Resumen verificado de las 7 plataformas con enlace de referido activo en TrabajaIA: cuántos roles abiertos hay en el catálogo y cómo elegir por dónde empezar."
+deck: "Resumen verificado de las 7 plataformas con enlace de referido activo en TrabajaIA: cuántos roles abiertos hay en el catálogo y cómo elegir por dónde empezar."
 date: 2026-12-24
 author: Cassiel
 image: como-elegir-tu-primera-plataforma.jpg

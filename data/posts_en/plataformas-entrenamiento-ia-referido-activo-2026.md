@@ -2,6 +2,7 @@
 slug: plataformas-entrenamiento-ia-referido-activo-2026
 title: "AI Training Platforms with Verified Open Roles on TrabajaIA: Real Snapshot (December 2026)"
 description: "Verified count of open roles across the 7 active referral platforms tracked in TrabajaIA and how to prioritize where to apply first."
+deck: "Verified count of open roles across the 7 active referral platforms tracked in TrabajaIA and how to prioritize where to apply first."
 date: 2026-12-24
 author: Cassiel
 image: como-elegir-tu-primera-plataforma.jpg
