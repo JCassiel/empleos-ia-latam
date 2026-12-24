@@ -133,6 +133,7 @@ def test_load_posts_reales():
         "alignerr-desde-mexico-cuanto-paga-2026",
         "telus-vs-micro1-trabajos-ia-en-espanol",
         "cuanto-pagan-trabajos-ia-para-marketing-mexico",
+        "ypai-tres-vacantes-entrenamiento-ia-mexico",
         "micro1-desde-mexico-cuanto-paga-2026",
     }
 
@@ -404,7 +405,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "55 guías" in out
+    assert "56 guías" in out
     assert "borrador" not in out
 
 
