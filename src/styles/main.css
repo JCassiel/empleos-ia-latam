@@ -391,6 +391,29 @@ html[data-theme="light"] .theme-toggle-icon .icon-moon {
   display: block;
 }
 
+.btn.account-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  text-decoration: none;
+  border-radius: var(--r-md);
+  color: var(--text);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.btn.account-link:hover {
+  background: var(--subtle);
+  color: var(--copper);
+}
+
+.account-link-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
 /* Cápsula de idioma (3 dic 2026): píldora pequeña con el idioma
    destino (EN en el sitio en español, ES en el inglés). Sin
    border-radius 999px: El Radar usa radios pequeños. La del header

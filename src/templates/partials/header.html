@@ -38,7 +38,12 @@
         </svg>
         <span class="theme-toggle-label">{{ theme_toggle_label }}</span>
       </button>
-      <a class="btn btn--ghost" href="{{ nav_cuenta_href }}" aria-label="{{ nav_cuenta_label }}" style="display:grid;place-items:center;text-decoration:none;font-size:20px">👤</a>
+      <a class="btn btn--ghost account-link" href="{{ nav_cuenta_href }}" aria-label="{{ nav_cuenta_label }}">
+        <svg class="account-link-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 21a8 8 0 0 0-16 0"/>
+          <circle cx="12" cy="8" r="4"/>
+        </svg>
+      </a>
       <button type="button" class="btn btn--ghost menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-panel" aria-label="{{ menu_toggle_aria_open }}">
         <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
