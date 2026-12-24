@@ -218,3 +218,21 @@ test("sin binding KV hay un 503 JSON y los activos existentes conservan sus cabe
   const embed = await call("/embed/");
   assert.equal(embed.headers.get("X-Frame-Options"), null);
 });
+
+test("redirige /blog y /blog/ con 301 hacia /guias/ sin afectar /guias/ ni assets /blog/*.jpg", async () => {
+  const { call } = harness();
+  for (const [from, expected] of [
+    ["/blog", "https://trabajaia.example/guias/"],
+    ["/blog/", "https://trabajaia.example/guias/"],
+    ["/blog/?utm=1", "https://trabajaia.example/guias/?utm=1"],
+  ]) {
+    const res = await call(from);
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("Location"), expected, from);
+    assert.equal(res.headers.get("X-Content-Type-Options"), "nosniff", from);
+  }
+  const guias = await call("/guias/");
+  assert.equal(guias.status, 200);
+  const img = await call("/blog/ejemplo.jpg");
+  assert.equal(img.status, 200);
+});

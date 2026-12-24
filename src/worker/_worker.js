@@ -17,6 +17,17 @@ const SECURITY_HEADERS = {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/blog" || url.pathname === "/blog/") {
+      const location = new URL("/guias/", url);
+      location.search = url.search;
+      return new Response(null, {
+        status: 301,
+        headers: {
+          ...SECURITY_HEADERS,
+          Location: location.toString(),
+        },
+      });
+    }
     if (url.pathname === COMUNIDAD || url.pathname.startsWith(COMUNIDAD + "/")) {
       return comunidad(request, env, url);
     }
