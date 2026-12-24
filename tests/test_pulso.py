@@ -23,6 +23,10 @@ def test_solo_referido_y_mediana_con_muestra():
     assert d["median_n"] == 2  # "Hasta" no entra a la mediana
     assert d["median"] == 27.5
     assert ("México", "/mexico/", 3) in d["countries"]
+    assert d["mexico_count"] == 3
+    assert d["top_platform"] == ("Plat", "/plataformas/plat", 3)
+    tpl = (ROOT / "src/templates/pulso.html").read_text()
+    assert "En corto hoy" in tpl and "{{ mexico_count }}" in tpl
 
 def test_csv_enlaza_a_ficha_con_utm():
     text = B.pulso_csv([role("a", "$10/hora")], "trabajaia.com")

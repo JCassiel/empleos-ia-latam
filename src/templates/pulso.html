@@ -11,6 +11,7 @@
 .pulso-rows .pulso-bar{flex:1;height:6px;border-radius:99px;background:var(--subtle);overflow:hidden}
 .pulso-rows .pulso-bar i{display:block;height:100%;background:var(--copper)}
 .pulso-rows .pulso-n{font-weight:700;min-width:2ch;text-align:right}
+.pulso-quick{font-size:17px;line-height:1.55;margin:16px 0 0}
 .pulso-cta{display:block;text-align:center;padding:14px;border-radius:14px;font-weight:700}
 </style>
 <section class="page-header">
@@ -22,6 +23,7 @@
     <p class="section-meta">Actualizado: {{ reference_label }} · Fuente: tablero de TrabajaIA</p>
     <h1 class="page-title">Pulso semanal de empleos en IA</h1>
     <p class="page-subtitle">Vacantes activas de entrenamiento de IA en Latinoamérica, revisadas cada semana. Solo roles abiertos con enlace de referido verificado; es nuestro tablero, no todo el mercado.</p>
+    <p class="pulso-quick"><strong>En corto hoy:</strong> hay {{ total_count }} vacantes activas con referido, {{ mexico_count }} elegibles desde México, con paga mediana publicada de {{ median_label }} por hora. La plataforma con más roles abiertos es {{ top_platform_label }}. Actualizado el {{ reference_label }}.</p>
     <div class="pulso-stats">
       <div class="pulso-stat"><b>{{ total_count }}</b><span>vacantes activas con referido</span></div>
       <div class="pulso-stat"><b>{{ median_label }}</b><span>paga mediana publicada (muestra de {{ median_n }} roles con rango)</span></div>

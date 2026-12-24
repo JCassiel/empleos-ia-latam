@@ -2546,6 +2546,9 @@ def pulso_semanal_data(open_roles: list, platform_by_id: dict) -> dict:
         "new_count": new_count,
         "countries": countries,
         "platforms": platforms,
+        "mexico_count": next((n for name, _h, n in countries
+                              if name == "México"), 0),
+        "top_platform": platforms[0] if platforms else None,
     }
 
 def cambios_data(open_roles: list, platform_by_id: dict) -> dict:
@@ -10669,6 +10672,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "median_n": str(pulso["median_n"]),
             "new_count": str(pulso["new_count"]),
             "platform_count": str(len(pulso["platforms"])),
+            "mexico_count": str(pulso["mexico_count"]),
+            "top_platform_label": (
+                f"{pulso['top_platform'][0]} ({pulso['top_platform'][2]} roles)"
+                if pulso["top_platform"] else "sin datos"),
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "country_rows_html": pulso_rows_html(pulso["countries"]),
             "platform_rows_html": pulso_rows_html(pulso["platforms"]),
