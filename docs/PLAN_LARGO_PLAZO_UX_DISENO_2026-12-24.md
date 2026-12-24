@@ -110,4 +110,8 @@ Alcance: Únicamente **TrabajaIA**. Sin cambios en `gangaka`, sin despliegues a 
 
 | Ronda | Objetivo | Commit | Estado |
 | --- | --- | --- | --- |
-| Ronda 0 | Plan de largo plazo y línea base | Pendiente | En progreso |
+| Ronda 0 | Plan de largo plazo y línea base | `53b8649` | Completada y pusheada a `master` |
+| Ronda 1 | Header limpio: ícono SVG de cuenta y clase `.account-link` sin `style` inline | `3ce5827` | Completada y pusheada a `master` |
+| Ronda 2 | Comunidad: unificación de `comunidad.css`, tokens claro/oscuro AA y `prefers-reduced-motion` | `700deb3` | Completada y pusheada a `master` |
+| Ronda 3 | Barra inferior móvil (`home-bottom-nav.css`): superficie translúcida, microinteracción y `prefers-reduced-motion` | `a8287c8` | Completada y pusheada a `master` |
+| Ronda 4 | Cierre documental y verificación final | Este commit | Completada |
