@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-23T11:39:29Z",
-  "run_date": "2026-12-23",
-  "count": 241,
+  "generated_at_utc": "2026-12-24T11:39:27Z",
+  "run_date": "2026-12-24",
+  "count": 240,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -1711,6 +1711,24 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "business-intelligence-engineer-product-mercor"
+    },
+    {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "55fc9bb6-414b-49fc-b8df-595514bd67f1",
+      "title": "Member of Technical Staff, Mercor Intelligence Index",
+      "location": "San Francisco",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/55fc9bb6-414b-49fc-b8df-595514bd67f1",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "member-of-technical-staff-mercor-intelligence-index-mercor"
     },
     {
       "source_id": "mercor-ashby",
@@ -3432,22 +3450,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "IgIwGVu5iA-B2I9z",
-      "title": "Enterprise Data Architects: Interview on Analytics Platforms",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/IgIwGVu5iA-B2I9z",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "enterprise-data-architects-interview-on-analytics-platforms-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "YxwRLXuEAM8rsLJe",
       "title": "Respiratory Health Patients: Paid Study on Daily Condition Management",
       "location": "Sin ubicación",
@@ -3557,6 +3559,21 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "OmKjpcxpXY3xlTHY",
+      "title": "Smartphone Users: Feedback on Mobile Devices and Digital Experiences",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/OmKjpcxpXY3xlTHY",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "smartphone-users-feedback-on-mobile-devices-and-digital-experiences-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "S66mR-_-VrtNeurb",
       "title": "Kinyarwanda Audio Transcription: $25 per Approved Audio Hour",
       "location": "Sin ubicación",
@@ -3660,36 +3677,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "pharmacy-shoppers-interview-on-everyday-purchases-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "2MFRHlKbmyEqddXr",
-      "title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/2MFRHlKbmyEqddXr",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "h4W-thvCRE65pcI6",
-      "title": "Brand Evaluators: Image Evaluation Task",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/h4W-thvCRE65pcI6",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "brand-evaluators-image-evaluation-task-terac"
     },
     {
       "source_id": "terac-board",
@@ -3820,6 +3807,23 @@
         "region_excluded"
       ],
       "candidate_id": "legal-expert-ai-legal-reasoning-review-alignerr"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "363c7c09-6789-45a5-b902-fa20fdad54ad",
+      "title": "Software Engineer, Mobile App",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/363c7c09-6789-45a5-b902-fa20fdad54ad",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineer-mobile-app-micro1"
     },
     {
       "source_id": "micro1-sitemap",
@@ -3971,23 +3975,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "military-intelligence-expert-ukranian-speaking-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "b9ad4c82-e190-4c56-bc9b-d4d978b455e1",
-      "title": "Internal Medicine Physician",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/b9ad4c82-e190-4c56-bc9b-d4d978b455e1",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "internal-medicine-physician-micro1"
     }
   ]
 }
