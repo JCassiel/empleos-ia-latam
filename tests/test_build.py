@@ -3464,8 +3464,9 @@ def test_en_pagina_de_rol_usa_summary_en_y_referido(tmp_path):
     assert "6b1f8df6-9521-4b9c-a742-4ca42c8847c1" in page  # referido de Mercor
     assert "What to expect in the assessment" in page
     assert "(in Spanish)" not in page
-    assert 'href="/en/guides/como-postular-a-mercor-desde-mexico"' in page
-    assert "How to apply to Mercor from Mexico" in page
+    slug = "como-postular-a-mercor-desde-mexico"
+    post, _ = B.parse_post_file(DATA / "posts_en" / f"{slug}.md")
+    assert f'<a href="/en/guides/{slug}">{post["title"]}</a>' in page
 
 
 def test_en_pagina_de_plataforma_lleva_referido_y_confianza(tmp_path):
