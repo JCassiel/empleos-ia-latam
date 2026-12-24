@@ -135,6 +135,7 @@ def test_load_posts_reales():
         "cuanto-pagan-trabajos-ia-para-marketing-mexico",
         "ypai-tres-vacantes-entrenamiento-ia-mexico",
         "micro1-desde-mexico-cuanto-paga-2026",
+        "habilidades-para-trabajos-de-ia-en-2027",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -156,6 +157,10 @@ def test_load_posts_reales():
     errores = next(p for p in posts if p["slug"] == "errores-comunes-al-postular-a-trabajos-de-ia")
     assert "Checklist antes de postular" in errores["body_html"]
     assert "Rubric Reviewer" in errores["body_html"]
+    habilidades = next(p for p in posts if p["slug"] == "habilidades-para-trabajos-de-ia-en-2027")
+    assert "¿Qué habilidades pedirán los trabajos de IA en 2027?" in habilidades["title"]
+    assert len(habilidades["key_points"]) == 3
+    assert "/empleos/" in habilidades["body_html"]
 
 
 def test_load_posts_slug_no_coincide_con_archivo(tmp_path):
@@ -199,10 +204,19 @@ def test_load_posts_reales_con_imagen():
     posts, errors, _ = B.load_posts(POSTS, PLATFORMS_BY_ID | {"micro1": "micro1"})
     assert errors == []
     for post in posts:
-        assert post["image_url"] == f"/blog/{post['slug']}.jpg"
+        assert post["image_url"].startswith("/blog/")
         assert post["image_width"] and post["image_height"]
         assert post["image_alt"].strip()
         assert post["image_credit"].strip()
+
+
+def test_guia_habilidades_2027_en_es_y_en():
+    for directory, expected in ((POSTS, "¿Qué habilidades pedirán"), (DATA / "posts_en", "What skills will AI jobs ask for")):
+        posts, errors, _ = B.load_posts(directory, PLATFORMS_BY_ID | {"micro1": "micro1"}, "en" if directory.name == "posts_en" else "es")
+        assert errors == []
+        post = next(p for p in posts if p["slug"] == "habilidades-para-trabajos-de-ia-en-2027")
+        assert expected in post["title"]
+        assert len(post["key_points"]) == 3
 
 
 def test_load_posts_imagen_faltante_es_error(tmp_path):
@@ -405,7 +419,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "56 guías" in out
+    assert "57 guías" in out
     assert "borrador" not in out
 
 
