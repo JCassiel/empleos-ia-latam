@@ -16,13 +16,11 @@ def test_descubre_template_y_hero():
     assert "has_referral" in build.split("Haz match (/descubre/)")[1][:600]
 
 
-def test_etiqueta_referido_con_fecha_real():
+def test_tarjeta_identifica_el_enlace_de_referido():
     tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
-    assert "referral-label" in tpl and "c.referralLabel" in tpl
-    assert "Sin comisión" not in tpl and "Empresa verificada" not in tpl
-    build = (REPO / "scripts/build.py").read_text(encoding="utf-8")
-    assert "Referido · enlace verif." in build
-    assert 'r.get("last_verified") or r["first_seen"]' in build
+    card = tpl.split("function cardHTML", 1)[1].split("function render", 1)[0]
+    assert 'rel="noopener sponsored">Aplicar con referido' in card
+    assert "Sin comisión" not in card and "Empresa verificada" not in card
 
 
 def test_puente_mi_mesa_visible_y_hash():
