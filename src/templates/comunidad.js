@@ -79,7 +79,7 @@
     function update(button) {
       const count = Math.max(item.votos, confirmedVotes.get(key) ?? 0);
       const voted = item.votado || confirmedVotes.has(key);
-      button.textContent = "Vale la pena · " + count;
+      button.textContent = "👍 Vale la pena · " + count;
       button.setAttribute("aria-pressed", String(voted));
       button.setAttribute("aria-label", "Vale la pena para " + (item.titulo || "este comentario") + " · " + count + " votos");
       button.disabled = voted;
@@ -232,7 +232,7 @@
       results.replaceChildren();
       if (view === "feed") {
         updateJobs(data.vacantes);
-        appendList("Comentarios recientes", comments, commentItem, "La ronda está tranquila. ¿Te animas a romper el hielo?");
+        appendList("Comentarios recientes", comments, commentItem, "Todavía nadie opina. ¿Te animas a romper el hielo? 🧊");
       } else {
         const podium = view === "podio";
         appendList(podium ? "Las tres vacantes del podio" : "Vacantes populares",
