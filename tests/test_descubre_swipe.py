@@ -28,7 +28,7 @@ def test_etiqueta_referido_con_fecha_real():
 def test_puente_mi_mesa_visible_y_hash():
     tpl = (REPO / "src/templates/descubre.html").read_text(encoding="utf-8")
     for needle in ('id="mesa-pill"', 'href="/#mesa"', "updateMesaPill",
-                   "Ver Mi Mesa (", "preSaved", "min-height:44px"):
+                   "Ver Mi cuenta (", "preSaved", "min-height:44px"):
         assert needle in tpl
     home = (REPO / "src/templates/index.html").read_text(encoding="utf-8")
     assert "openMesaFromHash" in home and "location.hash === '#mesa'" in home
