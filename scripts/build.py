@@ -8233,6 +8233,29 @@ def pay_stats_from_roles(roles: list[dict[str, Any]]) -> dict[str, Any] | None:
     }
 
 
+def platform_quick_html(platform, roles, lang="es"):
+    """Respuesta rapida fechada en ficha de plataforma (24 dic 2026).
+
+    Solo cifras del catalogo propio: roles abiertos listados, cuantos
+    declaran elegibilidad desde Mexico, mediana de tarifas publicadas
+    y ultima fecha de revision entre esos roles. Sin roles, no inventa.
+    """
+    name = html.escape(platform["name"])
+    if not roles:
+        if lang == "en":
+            return f'<p class="pulso-quick"><strong>Quick answer:</strong> no open roles at {name} are listed on TrabajaIA right now; check its official board or a similar platform below.</p>'
+        return f'<p class="pulso-quick"><strong>En corto:</strong> hoy no hay roles abiertos de {name} listados en TrabajaIA; revisa su bolsa oficial o una plataforma parecida abajo.</p>'
+    mx = sum(1 for r in roles if r.get("mexico_eligible") is True)
+    stats = pay_stats_from_roles(roles)
+    last = max((r.get("last_verified") or "" for r in roles), default="")
+    if lang == "en":
+        median = f", median posted pay US${stats['typical']:g}/hr across {stats['n']} rates" if stats else ""
+        when = f" Last role review: {html.escape(last)}." if last else ""
+        return f'<p class="pulso-quick"><strong>Quick answer:</strong> {len(roles)} open roles at {name} listed here, {mx} open to Mexico{median}.{when}</p>'
+    median = f", paga mediana publicada de US${stats['typical']:g}/hora en {stats['n']} tarifas" if stats else ""
+    when = f" Última revisión de un rol: {html.escape(last)}." if last else ""
+    return f'<p class="pulso-quick"><strong>En corto:</strong> {len(roles)} roles abiertos de {name} listados aquí, {mx} elegibles desde México{median}.{when}</p>'
+
 def pay_stats_html(
     stats: dict[str, Any] | None, lang: str = "es", *, heading: bool = True
 ) -> str:
@@ -10030,6 +10053,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "notes_html": notes_html,
                 "roles_count": str(len(p_roles)),
                 "roles_html": p_roles_html,
+                "quick_html": platform_quick_html(platform, p_roles, "es"),
                 "pay_stats_html": pay_stats_html(
                     pay_stats_from_roles(p_roles), "es", heading=True
                 ),
@@ -14309,6 +14333,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "notes_html": notes_html,
                 "roles_count": str(len(p_roles)),
                 "roles_html": p_roles_html,
+                "quick_html": platform_quick_html(platform, p_roles, "en"),
                 "pay_stats_html": pay_stats_html(
                     pay_stats_from_roles(p_roles), "en", heading=True
                 ),
