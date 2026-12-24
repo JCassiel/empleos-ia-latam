@@ -3515,16 +3515,26 @@ def pulso_csv(roles: list, domain: str) -> str:
 
 
 def guide_roles_html(post, open_roles, platform_by_id, lang="es"):
-    """Bloque de conversión al final de cada guía (loop 19 dic, idea
-    AntiGravity + Gemini): 3 vacantes abiertas CON referido (primero
-    las de la plataforma de la guía, luego mejor pagadas) enlazando a
-    su ficha con UTM, + CTA a la calculadora de ingreso neto."""
-    cands = [r for r in open_roles if has_referral(r, platform_by_id.get(r["platform_id"]))
-             and (lang != "en" or is_en_ready_role(r))]
+    """Prioriza las fichas citadas en la guía y luego su plataforma."""
+    mentioned_ids = set(re.findall(
+        r'href="/(?:empleos|en/jobs)/([a-z0-9-]+)(?=[/?#"])',
+        post.get("body_html", ""),
+    ))
+    mexico_guide = "mexico" in post["slug"].split("-")
+    cands = [
+        role for role in open_roles
+        if has_referral(role, platform_by_id.get(role["platform_id"]))
+        and (lang != "en" or is_en_ready_role(role))
+        and (not mexico_guide or role.get("mexico_eligible") is True)
+    ]
     if not cands:
         return ""
-    plat = post.get("platform")
-    cands.sort(key=lambda r: (r["platform_id"] == plat, parse_pay_top(r.get("pay")) or 0), reverse=True)
+    platform_id = post.get("platform")
+    cands.sort(key=lambda role: (
+        role["id"] in mentioned_ids,
+        role["platform_id"] == platform_id,
+        parse_pay_top(role.get("pay")) or 0,
+    ), reverse=True)
     utm = f"utm_source=trabajaia&utm_medium=internal_guide&utm_campaign=guia_{post['slug']}"
     items = ""
     for r in cands[:3]:
@@ -3533,16 +3543,16 @@ def guide_roles_html(post, open_roles, platform_by_id, lang="es"):
         items += (f'<li><a href="{html.escape(href, quote=True)}">{html.escape(r["title"])}</a>'
                   f" — {html.escape(r['platform'])} · {html.escape(str(pay))}</li>")
     if lang == "en":
-        return ('<section class="more-posts"><div class="container">'
-                "<h2>Open roles for your profile</h2>"
+        return ('<section class="guide-roles" aria-labelledby="guide-roles-title">'
+                '<h2 id="guide-roles-title">Open jobs with referral links</h2>'
                 f"<ul>{items}</ul>"
                 '<p>Not sure what you would earn? <a href="/en/calculator/?' + utm + '">'
-                "Calculate your net income</a> before applying.</p></div></section>")
-    return ('<section class="more-posts"><div class="container">'
-            "<h2>Oportunidades activas para tu perfil</h2>"
+                "Calculate your net income</a> before applying.</p></section>")
+    return ('<section class="guide-roles" aria-labelledby="guide-roles-title">'
+            '<h2 id="guide-roles-title">Vacantes abiertas con referido</h2>'
             f"<ul>{items}</ul>"
             '<p>¿No sabes cuánto ganarías? <a href="/calculadora/?' + utm + '">'
-            "Calcula tu ingreso neto</a> antes de postularte.</p></div></section>")
+            "Calcula tu ingreso neto</a> antes de postularte.</p></section>")
 
 
 def role_apply_url(role: dict[str, Any], platform: dict[str, Any] | None = None) -> str:
@@ -12543,7 +12553,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"/guias/{post['slug']}",
                     site["domain"],
                 ),
-                "more_posts_html": guide_roles_html(post, open_roles, platform_by_id) + more_posts_html,
+                "guide_roles_html": guide_roles_html(post, open_roles, platform_by_id),
+                "more_posts_html": more_posts_html,
             },
         )
         rel_path = f"guias/{post['slug']}.html"
@@ -12675,7 +12686,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"/en/guides/{post['slug']}",
                     site["domain"],
                 ),
-                "more_posts_html": guide_roles_html(post, open_roles, platform_by_id, "en") + en_more_posts_html,
+                "guide_roles_html": guide_roles_html(post, open_roles, platform_by_id, "en"),
+                "more_posts_html": en_more_posts_html,
             },
         )
         en_rel_path = f"en/guides/{post['slug']}.html"
