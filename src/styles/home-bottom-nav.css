@@ -14,7 +14,9 @@
     z-index: 50;
     min-height: calc(72px + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
     border-top: 1px solid var(--border);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -33,10 +35,14 @@
     color: var(--muted);
     font-size: 0.78125rem;
     font-weight: 600;
+    transition: color 0.16s ease, transform 0.16s ease;
+  }
+  .bnav-btn:active {
+    transform: scale(0.96);
   }
   .bnav-btn > svg {
-    width: 27px;
-    height: 27px;
+    width: 24px;
+    height: 24px;
     stroke: currentColor;
     fill: none;
     stroke-width: 1.8;
@@ -54,7 +60,7 @@
   }
   .bnav-badge {
     position: absolute;
-    top: 3px;
+    top: 6px;
     left: calc(50% + 7px);
     min-width: 18px;
     padding: 0 4px;
@@ -64,5 +70,13 @@
     font-size: 0.6875rem;
     line-height: 18px;
     text-align: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bnav-btn {
+    transition: none;
+  }
+  .bnav-btn:active {
+    transform: none;
   }
 }
