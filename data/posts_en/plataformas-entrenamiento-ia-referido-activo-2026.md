@@ -6,6 +6,7 @@ date: 2026-12-24
 author: Cassiel
 image: como-elegir-tu-primera-plataforma.jpg
 image_alt: "Overview of verified AI training platforms tracked on TrabajaIA"
+image_credit: "Tima Miroshnichenko / Pexels"
 ---
 
 If you are applying for remote AI training or evaluation work from Latin America, it helps to focus on platforms with **currently open, verified roles** rather than applying blindly.

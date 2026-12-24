@@ -137,6 +137,7 @@ def test_load_posts_reales():
         "micro1-desde-mexico-cuanto-paga-2026",
         "habilidades-para-trabajos-de-ia-en-2027",
         "trabajo-remoto-con-ia-que-esperar",
+        "plataformas-entrenamiento-ia-referido-activo-2026",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -424,7 +425,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "58 guías" in out
+    assert "59 guías" in out
     assert "borrador" not in out
 
 

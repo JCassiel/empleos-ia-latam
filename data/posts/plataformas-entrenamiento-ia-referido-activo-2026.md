@@ -6,6 +6,7 @@ date: 2026-12-24
 author: Cassiel
 image: como-elegir-tu-primera-plataforma.jpg
 image_alt: "Resumen de plataformas de entrenamiento de IA verificadas en TrabajaIA"
+image_credit: "Tima Miroshnichenko / Pexels"
 ---
 
 Si estás buscando trabajo remoto entrenando o evaluando modelos de inteligencia artificial desde Latinoamérica, conviene empezar por plataformas con **roles actualmente abiertos y datos verificados**, en lugar de postular a ciegas.
