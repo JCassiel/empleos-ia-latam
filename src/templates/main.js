@@ -1238,6 +1238,7 @@
     function save(tracked) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(tracked));
+        window.TrabajaIACuenta?.reconcileAndPersist?.();
       } catch {
         // Almacenamiento no disponible (modo privado): el botón no persiste.
       }

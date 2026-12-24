@@ -2218,9 +2218,10 @@ let mesaFilter = 'Todas';
 function renderMesa(){
   const entries = Object.entries(state.mesa).filter(([id]) => JOBS.some(j => j.id === id));
   const body = document.getElementById('mesa-body');
-  const note = cuentaGoogle.nombre
-    ? '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px"><strong>Hola, ' + cuentaGoogle.nombre + '.</strong> Tu mesa se guarda en tu cuenta y te sigue en cualquier dispositivo. <button type="button" data-cuenta-salir style="background:none;border:0;color:var(--copper);font-weight:700;cursor:pointer;padding:0">Cerrar sesión</button></p></div>'
-    : '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px;margin-bottom:10px"><strong>Guarda tu mesa en tu cuenta</strong> para verla en cualquier dispositivo. Sin cuenta, queda solo en este navegador.</p><div id="google-btn"></div></div>';
+  const note = (cuentaGoogle.nombre
+    ? '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px"><strong>Hola, ' + cuentaGoogle.nombre + '.</strong> Tu mesa se guarda en tu cuenta y te sigue en cualquier dispositivo. <button type="button" data-cuenta-salir style="background:none;border:0;color:var(--copper);font-weight:700;cursor:pointer;padding:0">Cerrar sesión</button></p>'
+    : '<div class="panel" style="background:var(--canvas);box-shadow:none;padding:12px 14px"><p style="font-size:13px;margin-bottom:10px"><strong>Guarda tu mesa en tu cuenta</strong> para verla en cualquier dispositivo. Sin cuenta, queda solo en este navegador.</p><div id="google-btn"></div>')
+    + '<p style="font-size:13px;margin-top:10px"><a href="/mi-cuenta/" style="color:var(--copper);font-weight:700;text-decoration:none">Ver mi perfil, puntos, racha e hitos →</a></p></div>';
   if (!entries.length){
     mesaFilter = 'Todas';
     body.innerHTML = note + '<div class="empty-state"><svg class="tino-lg" aria-hidden="true"><use href="#tino-svg"/></svg><h3>Tu Mesa está vacía</h3><p class="meta-txt">Guarda cualquiera de las ' + JOBS.length + ' vacantes abiertas para dar seguimiento.</p><a class="btn primary" href="/descubre/?utm_source=mi-mesa&utm_medium=vacia" style="min-height:44px;display:inline-flex;align-items:center">♥ Haz match con vacantes</a></div>';

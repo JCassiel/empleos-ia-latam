@@ -1,0 +1,127 @@
+<section class="container section-block cuenta-page" aria-labelledby="cuenta-titulo">
+  <header class="cuenta-hero">
+    <p class="cuenta-kicker">Seguimiento y progreso real</p>
+    <h1 id="cuenta-titulo">Mi cuenta</h1>
+    <p class="page-subtitle">Tus vacantes guardadas, postulaciones e hitos de búsqueda en un solo lugar.</p>
+  </header>
+
+  <div class="cuenta-grid">
+    <section class="cuenta-card cuenta-identity-card" aria-labelledby="cuenta-perfil-titulo">
+      <div class="cuenta-identity-top">
+        <div class="cuenta-avatar-stack">
+          <div class="cuenta-avatar" id="cuenta-avatar" role="img" aria-label="Avatar de perfil"></div>
+          <img class="cuenta-google-photo" id="cuenta-google-photo" alt="" hidden>
+        </div>
+        <div class="cuenta-identity-meta">
+          <h2 id="cuenta-perfil-titulo" class="cuenta-alias" data-cuenta-alias>Tu perfil</h2>
+          <p class="cuenta-level-pill" id="cuenta-nivel-pill">Nivel 1 · Explorador inicial</p>
+          <p class="cuenta-since" id="cuenta-desde" hidden></p>
+        </div>
+      </div>
+
+      <div class="cuenta-alias-actions">
+        <button type="button" class="btn btn--ghost cuenta-btn" id="cuenta-alias-reroll">Otro alias</button>
+        <button type="button" class="btn btn--ghost cuenta-btn" id="cuenta-alias-edit-toggle" aria-expanded="false" aria-controls="cuenta-alias-form">Editar alias</button>
+      </div>
+
+      <form class="cuenta-alias-form" id="cuenta-alias-form" hidden>
+        <label for="cuenta-alias-input">Elige tu alias amigable</label>
+        <div class="cuenta-alias-form-row">
+          <input id="cuenta-alias-input" type="text" maxlength="30" autocomplete="off" placeholder="Ej. LagartijaTrabajadora21">
+          <button type="submit" class="btn btn--primary cuenta-btn">Guardar</button>
+        </div>
+        <p class="cuenta-form-feedback" id="cuenta-alias-error" role="alert" hidden></p>
+      </form>
+
+      <div class="cuenta-sync-box" id="cuenta-sync-box">
+        <p id="cuenta-sync-copy"><strong>Modo local:</strong> tu progreso y vacantes se guardan solo en este navegador. Conecta Google para respaldar y llevar tu cuenta a otros dispositivos.</p>
+        <div id="google-btn" class="cuenta-google-btn"></div>
+        <button type="button" class="btn btn--ghost cuenta-btn" id="cuenta-salir-btn" hidden>Cerrar sesión</button>
+      </div>
+    </section>
+
+    <section class="cuenta-card cuenta-progress-card" aria-labelledby="cuenta-progreso-titulo">
+      <h2 id="cuenta-progreso-titulo">Tu avance</h2>
+      <dl class="cuenta-stats-grid">
+        <div class="cuenta-stat">
+          <dt>Puntos</dt>
+          <dd id="cuenta-puntos">0</dd>
+        </div>
+        <div class="cuenta-stat">
+          <dt>Racha actual</dt>
+          <dd><span id="cuenta-racha">0</span> <small id="cuenta-racha-unit">días</small></dd>
+        </div>
+        <div class="cuenta-stat">
+          <dt>Guardadas</dt>
+          <dd id="cuenta-guardadas-count">0</dd>
+        </div>
+        <div class="cuenta-stat">
+          <dt>Aplicadas</dt>
+          <dd id="cuenta-aplicadas-count">0</dd>
+        </div>
+      </dl>
+
+      <div class="cuenta-level-bar-wrap">
+        <div class="cuenta-level-bar-head">
+          <span id="cuenta-progreso-label">Progreso al siguiente nivel</span>
+          <strong id="cuenta-progreso-pct">0%</strong>
+        </div>
+        <div
+          class="cuenta-progress-track"
+          id="cuenta-progress-track"
+          role="progressbar"
+          aria-label="Progreso hacia el siguiente nivel"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="cuenta-progress-fill" id="cuenta-progress-fill"></div>
+        </div>
+        <p class="cuenta-muted" id="cuenta-progreso-texto">Guarda o postula a una vacante real para sumar tus primeros puntos.</p>
+        <p class="cuenta-muted cuenta-best-streak" id="cuenta-mejor-racha" hidden></p>
+      </div>
+
+      <div class="cuenta-next-milestone" id="cuenta-next-milestone">
+        <p class="cuenta-next-kicker">Próximo hito</p>
+        <h3 id="cuenta-next-title">Guarda tu primera vacante</h3>
+        <p id="cuenta-next-detail">Explora vacantes activas y guarda una para ganar +10 pts.</p>
+        <a class="btn btn--primary cuenta-btn" id="cuenta-next-cta" href="/empleos/">Explorar vacantes</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="cuenta-card cuenta-badges-card" aria-labelledby="cuenta-hitos-titulo">
+    <div class="cuenta-section-head">
+      <div>
+        <h2 id="cuenta-hitos-titulo">Hitos e insignias</h2>
+        <p class="cuenta-muted" id="cuenta-insignias-resumen">0 de 8 desbloqueadas</p>
+      </div>
+    </div>
+    <ul class="cuenta-badges-list" id="cuenta-badges-list"></ul>
+    <details class="cuenta-levels-details">
+      <summary>Ver todos los niveles</summary>
+      <ol class="cuenta-levels-list" id="cuenta-levels-list"></ol>
+    </details>
+  </section>
+
+  <section class="cuenta-card cuenta-jobs-card" id="sec-guardadas" aria-labelledby="cuenta-guardadas-titulo">
+    <div class="cuenta-section-head">
+      <h2 id="cuenta-guardadas-titulo">Vacantes guardadas</h2>
+      <a class="cuenta-inline-link" href="/descubre/">Descubrir vacantes →</a>
+    </div>
+    <div id="cuenta-guardadas-list" class="cuenta-jobs-list"></div>
+  </section>
+
+  <section class="cuenta-card cuenta-jobs-card" id="sec-aplicadas" aria-labelledby="cuenta-aplicadas-titulo">
+    <div class="cuenta-section-head">
+      <h2 id="cuenta-aplicadas-titulo">Vacantes aplicadas</h2>
+      <a class="cuenta-inline-link" href="/empleos/">Ver vacantes abiertas →</a>
+    </div>
+    <div id="cuenta-aplicadas-list" class="cuenta-jobs-list"></div>
+  </section>
+
+  <p class="cuenta-status-toast" id="cuenta-status" role="status" aria-live="polite" hidden></p>
+</section>
+<link rel="stylesheet" href="/mi-cuenta.css?v={{ css_version }}">
+<script type="application/json" id="cuenta-jobs-data">{{{ jobs_json }}}</script>
+<script src="/mi-cuenta.js?v={{ js_version }}" defer></script>

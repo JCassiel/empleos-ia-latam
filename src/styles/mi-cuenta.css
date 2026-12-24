@@ -1,0 +1,553 @@
+/* src/styles/mi-cuenta.css — Estilos de Mi cuenta (Editorial Mineral, claro/oscuro, móvil 390px). */
+.cuenta-page {
+  display: grid;
+  gap: 1.25rem;
+  padding-bottom: 3rem;
+}
+
+.cuenta-hero {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.cuenta-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--copper);
+  font-weight: 600;
+}
+
+.cuenta-hero h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.cuenta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 820px) {
+  .cuenta-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+}
+
+.cuenta-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.cuenta-card h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.cuenta-identity-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.cuenta-avatar-stack {
+  position: relative;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 68px;
+}
+
+.cuenta-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--subtle);
+}
+
+.cuenta-avatar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cuenta-google-photo {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid var(--surface);
+  background: var(--subtle);
+}
+
+.cuenta-identity-meta {
+  min-width: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.cuenta-card .cuenta-alias {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 3vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.cuenta-level-pill {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-blue);
+}
+
+.cuenta-since {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.cuenta-alias-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.cuenta-btn {
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.cuenta-alias-form {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.cuenta-alias-form label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cuenta-alias-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cuenta-alias-form-row input {
+  flex: 1 1 180px;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.cuenta-form-feedback {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--danger);
+}
+
+.cuenta-sync-box {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.cuenta-sync-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.cuenta-google-btn {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.cuenta-stats-grid {
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (min-width: 560px) {
+  .cuenta-stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cuenta-stat {
+  padding: 0.75rem;
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+}
+
+.cuenta-stat dt {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.cuenta-stat dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cuenta-stat dd small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cuenta-level-bar-wrap {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.cuenta-level-bar-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.cuenta-progress-track {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.cuenta-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--grad-copper);
+  transition: width 220ms ease;
+}
+
+.cuenta-muted {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.cuenta-next-milestone {
+  margin-top: 1rem;
+  padding: 0.95rem;
+  border-radius: var(--r-md);
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cuenta-next-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--copper);
+  font-weight: 700;
+}
+
+.cuenta-next-milestone h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.cuenta-next-milestone p {
+  margin: 0 0 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cuenta-next-milestone .cuenta-btn {
+  width: fit-content;
+}
+
+.cuenta-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.cuenta-section-head h2 {
+  margin: 0;
+}
+
+.cuenta-inline-link {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--copper);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cuenta-inline-link:hover {
+  text-decoration: underline;
+}
+
+.cuenta-badges-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 600px) {
+  .cuenta-badges-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .cuenta-badges-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cuenta-badge-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.8rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+}
+
+.cuenta-badge-item.is-unlocked {
+  background: var(--pay-conf-bg);
+  border-color: var(--pay-conf-fg);
+}
+
+.cuenta-badge-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.cuenta-badge-body {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.cuenta-badge-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cuenta-badge-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.cuenta-badge-state {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cuenta-badge-item.is-unlocked .cuenta-badge-state {
+  color: var(--pay-conf-fg);
+}
+
+.cuenta-levels-details {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.cuenta-levels-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink-blue);
+}
+
+.cuenta-levels-list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.cuenta-jobs-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cuenta-job-row {
+  padding: 0.9rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--canvas);
+  display: grid;
+  gap: 0.65rem;
+}
+
+.cuenta-job-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.cuenta-job-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cuenta-job-title:hover {
+  text-decoration: underline;
+}
+
+.cuenta-job-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.cuenta-job-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cuenta-job-controls select,
+.cuenta-job-notes {
+  min-height: 44px;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+}
+
+.cuenta-job-notes {
+  width: 100%;
+  resize: vertical;
+  font-family: var(--font-sans);
+}
+
+.cuenta-empty {
+  padding: 1rem;
+  border-radius: var(--r-md);
+  border: 1px dashed var(--border);
+  background: var(--canvas);
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.cuenta-empty p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.cuenta-status-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  background: var(--text);
+  color: var(--canvas);
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  max-width: calc(100vw - 2rem);
+  text-align: center;
+}
+
+.cuenta-page :focus-visible {
+  outline: 2px solid var(--ink-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuenta-progress-fill {
+    transition: none;
+  }
+}

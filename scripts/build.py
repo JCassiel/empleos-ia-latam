@@ -9592,7 +9592,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 # /novedades/ (mismo precedente que Academia → /academia/).
                 "nav_novedades_href": "/novedades/",
                 "nav_novedades_label": "Email alerts" if lang == "en" else "Alertas por correo",
-                "nav_cuenta_href": "/en/#mesa" if lang == "en" else "/#mesa",
+                "nav_cuenta_href": "/en/#mesa" if lang == "en" else "/mi-cuenta/",
                 "nav_cuenta_label": "👤 My account" if lang == "en" else "👤 Mi cuenta",
                 # Comunidad solo en español por ahora (mismo precedente que
                 # Novedades/Academia): en inglés enlaza a /empleos/#comunidad.
@@ -10383,6 +10383,36 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="",
     )
     sitemap_paths.append("/novedades/")
+
+    # Mi cuenta (/mi-cuenta/): seguimiento real de vacantes guardadas/aplicadas e hitos locales o con Google.
+    cuenta_jobs_map = {
+        r["id"]: {
+            "title": r.get("title", r["id"]),
+            "platform": (platform_by_id.get(r["platform_id"]) or {}).get("name", r["platform_id"]),
+            "pay": r.get("pay") or "",
+        }
+        for r in open_roles
+    }
+    mi_cuenta_tpl = load_template(TEMPLATES_DIR / "mi-cuenta.html")
+    mi_cuenta_content = render_template(
+        mi_cuenta_tpl,
+        {
+            "css_version": asset_version(SRC_DIR / "styles" / "mi-cuenta.css"),
+            "core_js_version": asset_version(TEMPLATES_DIR / "cuenta-core.js"),
+            "js_version": asset_version(TEMPLATES_DIR / "mi-cuenta.js"),
+            "jobs_json": json.dumps(cuenta_jobs_map, ensure_ascii=False).replace("</", "<\\/"),
+        },
+    )
+    pages["mi-cuenta/index.html"] = render_page(
+        page_title=f"Mi cuenta — {site['site_name']}",
+        meta_description=(
+            "Revisa tus vacantes guardadas, postulaciones, puntos, nivel e hitos reales en TrabajaIA."
+        ),
+        canonical_path="/mi-cuenta/",
+        content_html=mi_cuenta_content,
+        active_nav="",
+        extra_head_html='<script src="https://accounts.google.com/gsi/client" async defer></script>',
+    )
 
     # Haz match (/descubre/): mazo swipe insignia, solo vacantes con
     # referido verificado; favoritas en Mi cuenta (localStorage).
@@ -14774,6 +14804,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         shutil.copy2(JS_FILE, tmp_dir / "main.js")
         shutil.copy2(SRC_DIR / "styles" / "comunidad.css", tmp_dir / "comunidad.css")
         shutil.copy2(TEMPLATES_DIR / "comunidad.js", tmp_dir / "comunidad.js")
+        shutil.copy2(SRC_DIR / "styles" / "mi-cuenta.css", tmp_dir / "mi-cuenta.css")
+        shutil.copy2(TEMPLATES_DIR / "cuenta-core.js", tmp_dir / "cuenta-core.js")
+        shutil.copy2(TEMPLATES_DIR / "mi-cuenta.js", tmp_dir / "mi-cuenta.js")
         if FAVICON_FILE.is_file():
             shutil.copy2(FAVICON_FILE, tmp_dir / "favicon.svg")
 

@@ -543,23 +543,74 @@ function cleanMesa(m){
     out[id]={status:String(rec.status||"Guardada").slice(0,20),updated:String(rec.updated||"").slice(0,20),notes:String(rec.notes||"").slice(0,500)};
   } return out;
 }
+function cleanPicture(raw){
+  const url=String(raw||"").trim();
+  return url.startsWith("https://")?url.slice(0,300):"";
+}
+function cleanEvents(raw){
+  const out={}; if(!raw||typeof raw!=="object"||Array.isArray(raw)) return out;
+  const isoRe=/^\d{4}-\d{2}-\d{2}$/;
+  const idRe=/^[A-Za-z0-9:_-]{1,100}$/;
+  const typeRe=/^(save|apply|eval|offer|note)$/;
+  for(const [id,ev] of Object.entries(raw).slice(0,500)){
+    if(!idRe.test(id)||!ev||typeof ev!=="object") continue;
+    const type=String(ev.type||"");
+    if(!typeRe.test(type)) continue;
+    const pts=Number(ev.pts);
+    if(!Number.isFinite(pts)||pts<0||pts>50) continue;
+    const date=String(ev.date||"").slice(0,10);
+    if(!isoRe.test(date)) continue;
+    out[id]={type,jobId:String(ev.jobId||"").slice(0,80),pts:Math.round(pts),date};
+  }
+  return out;
+}
+function cleanPerfil(body,existing){
+  const base=existing&&typeof existing==="object"?existing:{};
+  const aliasRe=/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9_-]{3,30}$/;
+  const rawAlias=String(body?.alias||"").trim();
+  const alias=aliasRe.test(rawAlias)?rawAlias:(aliasRe.test(String(base.alias||""))?base.alias:"");
+  const nonceNum=Number(body?.nonce);
+  const nonce=Number.isFinite(nonceNum)?Math.max(0,Math.min(9999,Math.floor(nonceNum))):(Number(base.nonce)||0);
+  const mergedEvents={...cleanEvents(base.events),...cleanEvents(body?.events)};
+  const firstConnectedAt=/^\d{4}-\d{2}-\d{2}$/.test(String(base.firstConnectedAt||""))
+    ? base.firstConnectedAt
+    : new Date().toISOString().slice(0,10);
+  return {
+    alias,
+    customAlias:Boolean(body?.customAlias&&aliasRe.test(rawAlias)),
+    nonce,
+    firstConnectedAt,
+    events:mergedEvents,
+  };
+}
+async function loadOrInitPerfil(env,sub){
+  const key="cuenta:perfil:v1:"+sub;
+  const raw=JSON.parse(await env.COMUNIDAD_KV.get(key)||"null");
+  if(raw&&typeof raw==="object") return raw;
+  const created={firstConnectedAt:new Date().toISOString().slice(0,10),events:{}};
+  await env.COMUNIDAD_KV.put(key,JSON.stringify(created));
+  return created;
+}
 async function cuenta(request,env,url){
   try{
     if(!env.COMUNIDAD_KV||!env.COMUNIDAD_IDENTIDAD) throw new ApiError(503,"Cuenta aún no disponible.");
     if(url.pathname==="/api/cuenta/google"&&request.method==="POST"){
       const body=await request.json().catch(()=>({}));
       const p=await verifyGoogleJwt(body.credential);
-      const sesion={sub:p.sub,nombre:String(p.given_name||p.name||"").slice(0,40),exp:Date.now()+90*86400e3};
+      const picture=cleanPicture(p.picture);
+      const sesion={sub:p.sub,nombre:String(p.given_name||p.name||"").slice(0,40),picture,exp:Date.now()+90*86400e3};
       const data=b64url(new TextEncoder().encode(JSON.stringify(sesion)));
       const cookie=CUENTA_COOKIE+"="+encodeURIComponent(data+"."+await hmac(env.COMUNIDAD_IDENTIDAD,data))+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(90*86400);
       const mesa=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:v1:"+p.sub)||"{}");
-      return json({ok:true,nombre:sesion.nombre,mesa},{"Set-Cookie":cookie});
+      const perfil=await loadOrInitPerfil(env,p.sub);
+      return json({ok:true,nombre:sesion.nombre,picture,mesa,perfil},{"Set-Cookie":cookie});
     }
     const sesion=await cuentaSesion(request,env);
     if(url.pathname==="/api/cuenta"&&request.method==="GET"){
       if(!sesion) return json({ok:true,conectado:false});
       const mesa=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:v1:"+sesion.sub)||"{}");
-      return json({ok:true,conectado:true,nombre:sesion.nombre,mesa});
+      const perfil=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:perfil:v1:"+sesion.sub)||"null");
+      return json({ok:true,conectado:true,nombre:sesion.nombre,picture:cleanPicture(sesion.picture),mesa,perfil});
     }
     if(!sesion) throw new ApiError(401,"Inicia sesión con Google.");
     if(url.pathname==="/api/cuenta/mesa"&&request.method==="POST"){
@@ -567,6 +618,13 @@ async function cuenta(request,env,url){
       const mesa=cleanMesa(body.mesa);
       await env.COMUNIDAD_KV.put("cuenta:v1:"+sesion.sub,JSON.stringify(mesa));
       return json({ok:true,guardadas:Object.keys(mesa).length});
+    }
+    if(url.pathname==="/api/cuenta/perfil"&&request.method==="POST"){
+      const body=await request.json().catch(()=>({}));
+      const existing=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:perfil:v1:"+sesion.sub)||"null");
+      const perfil=cleanPerfil(body?.perfil||body,existing);
+      await env.COMUNIDAD_KV.put("cuenta:perfil:v1:"+sesion.sub,JSON.stringify(perfil));
+      return json({ok:true,perfil});
     }
     if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
       return json({ok:true},{"Set-Cookie":CUENTA_COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"});
