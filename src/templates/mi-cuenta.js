@@ -2,6 +2,7 @@
 (function () {
   "use strict";
 
+  function boot() {
   const core = window.TrabajaIACuenta;
   if (!core) return;
 
@@ -468,4 +469,8 @@
       else initGoogleBtn();
     })
     .catch(() => initGoogleBtn());
+  }
+
+  if (window.TrabajaIACuenta) boot();
+  else document.addEventListener("DOMContentLoaded", boot, { once: true });
 })();
