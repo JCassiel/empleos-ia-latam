@@ -114,4 +114,9 @@ Alcance: Únicamente **TrabajaIA**. Sin cambios en `gangaka`, sin despliegues a 
 | Ronda 1 | Header limpio: ícono SVG de cuenta y clase `.account-link` sin `style` inline | `3ce5827` | Completada y pusheada a `master` |
 | Ronda 2 | Comunidad: unificación de `comunidad.css`, tokens claro/oscuro AA y `prefers-reduced-motion` | `700deb3` | Completada y pusheada a `master` |
 | Ronda 3 | Barra inferior móvil (`home-bottom-nav.css`): superficie translúcida, microinteracción y `prefers-reduced-motion` | `a8287c8` | Completada y pusheada a `master` |
-| Ronda 4 | Cierre documental y verificación final | Este commit | Completada |
+| Ronda 4 | Cierre documental y verificación final (lote inicial) | `07d18c8` | Completada y pusheada a `master` |
+| Ronda 5 | Verificación visual real 390 px / PC claro-oscuro + fix `hero-match`/`.mini-card` en 390 px, contraste `.comunidad-login-hint` oscuro y enlace `/#comunidad` | `0bdfd8a` | Completada |
+| Ronda 6 | Fallos preexistentes `pytest`: conteo `58→59`, `/como-verificamos` permitido en guías EN y `deck` en guía referido | `333e777` | Completada |
+| Ronda 7 | Extracción de estilos inline de formularios Buttondown (8 plantillas) y botón copiar en `cambios.html` | `c0c6997` | Completada |
+| Ronda 8 | Accesibilidad: tokens claro/oscuro en `.author-bio`, clase `.q-hint` y `prefers-reduced-motion` en `.btn.account-link` | `bbbdd76` | Completada |
+| Ronda 9 | Bitácora final y sincronización/push a `origin/master` | Este commit | Completada |
