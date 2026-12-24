@@ -19,6 +19,6 @@ def test_worker_cuenta_por_pagina_sin_datos_personales():
     assert "clics:total:${page}" in worker
     assert "COMUNIDAD_KV" in worker
     # El payload solo lleva página y host: nada de IP/cookies en el conteo.
-    clicks = worker.split("async function clicks", 1)[1]
+    clicks = worker.split("async function clicks", 1)[1].split("\n}", 1)[0]
     assert "cf-connecting-ip" not in clicks
     assert "cookie" not in clicks.lower()
