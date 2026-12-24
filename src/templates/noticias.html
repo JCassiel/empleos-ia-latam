@@ -1,0 +1,23 @@
+<!-- src/templates/noticias.html -->
+<section class="page-header noticias-header">
+  <div class="container">
+    <h1 class="page-title">Noticias y blog</h1>
+    <p class="page-subtitle">Novedades útiles sobre trabajo, inteligencia artificial, carreras del futuro, educación y cómo hacer más fácil tu búsqueda de empleo. Todo verificado antes de publicarse.</p>
+    <nav class="noticias-cats" aria-label="Temas de Noticias y blog">
+{{{ categories_html }}}
+    </nav>
+  </div>
+</section>
+<section class="section" aria-labelledby="titulo-noticias">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 id="titulo-noticias" class="section-title">Publicaciones recientes</h2>
+        <p class="section-meta">{{ noticias_count_label }}</p>
+      </div>
+      <a class="noticias-rss-link" href="/noticias/feed.xml">RSS</a>
+    </div>
+{{{ noticias_list_html }}}
+    <p class="section-meta noticias-related-links">Mientras tanto, explora <a href="/empleos/">vacantes abiertas</a>, <a href="/guias/">guías prácticas</a> y <a href="/plataformas/">plataformas verificadas</a>.</p>
+  </div>
+</section>

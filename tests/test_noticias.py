@@ -1,0 +1,124 @@
+"""Pruebas para la sección Noticias y blog y su flujo editorial seguro."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import sys
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import build as build_mod  # noqa: E402
+import new_noticia_draft as draft_mod  # noqa: E402
+
+
+def test_drafts_and_unapproved_noticias_are_excluded(tmp_path: Path) -> None:
+    noticias_dir = tmp_path / "noticias"
+    drafts_dir = noticias_dir / "drafts"
+    drafts_dir.mkdir(parents=True)
+
+    # In drafts/ folder — always ignored
+    (drafts_dir / "borrador.md").write_text(
+        '---\ntitle: "Borrador"\nslug: "borrador"\ndate: "2026-12-24"\nstatus: "published"\napproved_by: "Manolo"\napproved_at: "2026-12-24"\n---\nTexto',
+        encoding="utf-8",
+    )
+    # status: draft
+    (noticias_dir / "sin-publicar.md").write_text(
+        '---\ntitle: "Sin publicar"\nslug: "sin-publicar"\ndate: "2026-12-24"\nstatus: "draft"\napproved_by: "Manolo"\napproved_at: "2026-12-24"\n---\nTexto',
+        encoding="utf-8",
+    )
+    # Missing approved_by
+    (noticias_dir / "sin-aprobacion.md").write_text(
+        '---\ntitle: "Sin aprobación"\nslug: "sin-aprobacion"\ndate: "2026-12-24"\nstatus: "published"\napproved_by: ""\napproved_at: "2026-12-24"\n---\nTexto',
+        encoding="utf-8",
+    )
+    # Properly approved and published
+    (noticias_dir / "nota-aprobada.md").write_text(
+        """---
+title: "Nota aprobada de prueba"
+slug: "nota-aprobada"
+description: "Descripción verificable."
+category: "herramientas-ia"
+date: "2026-12-24"
+updated: "2026-12-24"
+status: "published"
+drafted_by: "Gemini"
+approved_by: "Manolo"
+approved_at: "2026-12-24"
+en_corto:
+  - "Primer punto verificado."
+  - "Segundo punto útil."
+sources:
+  - title: "Fuente oficial"
+    url: "https://example.org/informe"
+    date: "2026-12-24"
+---
+
+Contenido principal verificado.
+""",
+        encoding="utf-8",
+    )
+
+    loaded = build_mod.load_noticias(noticias_dir)
+    assert [n["slug"] for n in loaded] == ["nota-aprobada"]
+    assert loaded[0]["en_corto"] == ["Primer punto verificado.", "Segundo punto útil."]
+    assert loaded[0]["approved_by"] == "Manolo"
+    assert loaded[0]["reading_minutes"] == 1
+
+
+def test_referral_block_is_safe_by_default() -> None:
+    cfg = {
+        "inactivo": {"enabled": False, "url": "https://example.org/ref", "label": "Inactivo"},
+        "sin-url": {"enabled": True, "url": "", "label": "Sin URL"},
+        "http-inseguro": {"enabled": True, "url": "http://example.org/ref", "label": "HTTP"},
+        "activo": {
+            "enabled": True,
+            "url": "https://example.org/recurso",
+            "label": "Recurso verificado",
+            "description": "Herramienta útil.",
+            "cta": "Ver recurso",
+        },
+    }
+    assert build_mod.render_noticia_referral("", cfg) == ""
+    assert build_mod.render_noticia_referral("no-existe", cfg) == ""
+    assert build_mod.render_noticia_referral("inactivo", cfg) == ""
+    assert build_mod.render_noticia_referral("sin-url", cfg) == ""
+    assert build_mod.render_noticia_referral("http-inseguro", cfg) == ""
+
+    rendered = build_mod.render_noticia_referral("activo", cfg)
+    assert 'rel="sponsored nofollow noopener"' in rendered
+    assert 'target="_blank"' in rendered
+    assert "comisión" in rendered.lower()
+    assert "https://example.org/recurso" in rendered
+
+
+def test_default_repo_referrals_are_disabled() -> None:
+    data = json.loads((REPO_ROOT / "data" / "noticias_referrals.json").read_text(encoding="utf-8"))
+    for entry in data.get("referrals", {}).values():
+        assert entry.get("enabled") is False
+        assert entry.get("url") == ""
+
+
+def test_draft_template_generator_creates_draft_only() -> None:
+    content = draft_mod.build_draft_content("prueba-tema", "Titular de prueba", "educacion", "2026-12-24")
+    assert 'status: "draft"' in content
+    assert 'approved_by: ""' in content
+    assert 'approved_at: ""' in content
+    assert "en_corto:" in content
+    assert "CHECKLIST DE VERIFICACIÓN PARA MANOLO" in content
+
+
+def test_header_home_and_noticias_empty_state_in_templates() -> None:
+    header = (REPO_ROOT / "src" / "templates" / "partials" / "header.html").read_text(encoding="utf-8")
+    index = (REPO_ROOT / "src" / "templates" / "index.html").read_text(encoding="utf-8")
+    noticias_tpl = (REPO_ROOT / "src" / "templates" / "noticias.html").read_text(encoding="utf-8")
+    noticia_tpl = (REPO_ROOT / "src" / "templates" / "noticia.html").read_text(encoding="utf-8")
+
+    assert "nav_noticias_href" in header
+    assert "noticias_home_html" in index
+    assert "/noticias/feed.xml" in noticias_tpl
+    assert "{{{ en_corto_html }}}" in noticia_tpl
+    assert "{{{ cover_html }}}" in noticia_tpl
+    assert "{{{ referral_html }}}" in noticia_tpl
+    assert "{{{ sources_html }}}" in noticia_tpl
+    assert "Aún no hay noticias publicadas." in build_mod.render_noticias_cards([])

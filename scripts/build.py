@@ -55,6 +55,17 @@ HERO_FILE = ASSETS_DIR / "hero.webp"
 OG_IMAGE_FILE = ASSETS_DIR / "og-image.jpg"
 BLOG_IMAGES_DIR = ASSETS_DIR / "blog"
 BLOG_IMAGE_EXTENSIONS = {".jpg", ".jpeg"}
+NOTICIAS_DIR = DATA_DIR / "noticias"
+NOTICIAS_REFERRALS_FILE = DATA_DIR / "noticias_referrals.json"
+NOTICIAS_CATEGORIES = (
+    ("trabajo-y-empleo", "Trabajo y empleo"),
+    ("mejorar-en-el-trabajo", "Mejorar en el trabajo"),
+    ("herramientas-ia", "Herramientas e IA"),
+    ("carreras-del-futuro", "Carreras del futuro"),
+    ("educacion", "Educación"),
+    ("busqueda-de-empleo", "Búsqueda de empleo"),
+)
+NOTICIAS_CATEGORY_LABELS = dict(NOTICIAS_CATEGORIES)
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SLUG_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -8992,6 +9003,210 @@ def check_required_assets() -> list[str]:
     return missing
 
 
+def load_noticias_referrals(path: Path = NOTICIAS_REFERRALS_FILE) -> dict[str, dict[str, Any]]:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    referrals = data.get("referrals")
+    return referrals if isinstance(referrals, dict) else {}
+
+
+def _parse_noticia_frontmatter(raw: str) -> tuple[dict[str, Any], str]:
+    text = raw.lstrip("\ufeff")
+    if not text.startswith("---"):
+        return {}, text
+    lines = text.splitlines()
+    end_idx = None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            end_idx = i
+            break
+    if end_idx is None:
+        return {}, text
+    fm_lines = lines[1:end_idx]
+    body = "\n".join(lines[end_idx + 1 :]).strip()
+    meta: dict[str, Any] = {}
+    i = 0
+    while i < len(fm_lines):
+        line = fm_lines[i]
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            i += 1
+            continue
+        if ":" not in line or line.startswith((" ", "\t")):
+            i += 1
+            continue
+        key, val = line.split(":", 1)
+        key = key.strip()
+        val = val.strip()
+        if val == "":
+            items: list[Any] = []
+            j = i + 1
+            while j < len(fm_lines):
+                sub = fm_lines[j]
+                if not sub.strip():
+                    j += 1
+                    continue
+                if not sub.startswith((" ", "\t", "-")):
+                    break
+                s = sub.strip()
+                if s.startswith("- "):
+                    item_text = s[2:].strip()
+                    if ":" in item_text and not (item_text.startswith('"') or item_text.startswith("'")):
+                        k2, v2 = item_text.split(":", 1)
+                        obj: dict[str, str] = {k2.strip(): v2.strip().strip('"\'')}
+                        k_idx = j + 1
+                        while k_idx < len(fm_lines):
+                            sub2 = fm_lines[k_idx]
+                            s2 = sub2.strip()
+                            if not s2:
+                                k_idx += 1
+                                continue
+                            if sub2.startswith("    ") and not s2.startswith("- ") and ":" in s2:
+                                k3, v3 = s2.split(":", 1)
+                                obj[k3.strip()] = v3.strip().strip('"\'')
+                                k_idx += 1
+                                continue
+                            break
+                        items.append(obj)
+                        j = k_idx
+                        continue
+                    items.append(item_text.strip('"\''))
+                j += 1
+            meta[key] = items
+            i = j
+            continue
+        meta[key] = val.strip('"\'')
+        i += 1
+    return meta, body
+
+
+def load_noticias(noticias_dir: Path = NOTICIAS_DIR) -> list[dict[str, Any]]:
+    """Carga únicamente noticias aprobadas y publicadas.
+
+    Excluye siempre drafts/ y cualquier archivo sin status == "published",
+    approved_by no vacío y approved_at en formato YYYY-MM-DD.
+    """
+    if not noticias_dir.exists():
+        return []
+    items: list[dict[str, Any]] = []
+    for path in sorted(noticias_dir.glob("*.md")):
+        if not path.is_file():
+            continue
+        meta, body = _parse_noticia_frontmatter(path.read_text(encoding="utf-8"))
+        status = str(meta.get("status", "")).strip().lower()
+        approved_by = str(meta.get("approved_by", "")).strip()
+        approved_at = str(meta.get("approved_at", "")).strip()
+        if status != "published" or not approved_by or not DATE_RE.match(approved_at):
+            continue
+        slug = str(meta.get("slug") or path.stem).strip()
+        if not SLUG_ID_RE.match(slug):
+            continue
+        title = str(meta.get("title", "")).strip()
+        date_str = str(meta.get("date", "")).strip()
+        if not title or not DATE_RE.match(date_str):
+            continue
+        updated_str = str(meta.get("updated", "")).strip()
+        if not DATE_RE.match(updated_str):
+            updated_str = date_str
+        category = str(meta.get("category", "trabajo-y-empleo")).strip()
+        if category not in NOTICIAS_CATEGORY_LABELS:
+            category = "trabajo-y-empleo"
+        en_corto = meta.get("en_corto") if isinstance(meta.get("en_corto"), list) else []
+        sources = meta.get("sources") if isinstance(meta.get("sources"), list) else []
+        words = len(re.findall(r"\S+", body))
+        reading_minutes = max(1, round(words / 200))
+        items.append({
+            "slug": slug,
+            "title": title,
+            "description": str(meta.get("description", "")).strip(),
+            "category": category,
+            "category_label": NOTICIAS_CATEGORY_LABELS[category],
+            "date": date_str,
+            "updated": updated_str,
+            "drafted_by": str(meta.get("drafted_by", "Gemini")).strip() or "Gemini",
+            "approved_by": approved_by,
+            "approved_at": approved_at,
+            "cover_image": str(meta.get("cover_image", "")).strip(),
+            "cover_alt": str(meta.get("cover_alt", "")).strip(),
+            "cover_caption": str(meta.get("cover_caption", "")).strip(),
+            "cover_credit": str(meta.get("cover_credit", "")).strip(),
+            "referral_id": str(meta.get("referral_id", "")).strip(),
+            "en_corto": [str(x).strip() for x in en_corto if str(x).strip()],
+            "sources": [s for s in sources if isinstance(s, dict) and str(s.get("title", "")).strip()],
+            "body_md": body,
+            "reading_minutes": reading_minutes,
+        })
+    items.sort(key=lambda x: (x["date"], x["slug"]), reverse=True)
+    return items
+
+
+def render_noticia_referral(referral_id: str, referrals_cfg: dict[str, dict[str, Any]]) -> str:
+    if not referral_id:
+        return ""
+    entry = referrals_cfg.get(referral_id)
+    if not isinstance(entry, dict) or entry.get("enabled") is not True:
+        return ""
+    url = str(entry.get("url", "")).strip()
+    if not url.startswith("https://"):
+        return ""
+    label = html.escape(str(entry.get("label", "Recurso recomendado")).strip())
+    desc = html.escape(str(entry.get("description", "")).strip())
+    cta = html.escape(str(entry.get("cta", "Visitar sitio")).strip())
+    desc_html = f"<p>{desc}</p>" if desc else ""
+    return (
+        '<aside class="noticia-referral" aria-label="Recomendación con enlace de referido">'
+        f'<p class="noticia-referral-title">{label}</p>'
+        f"{desc_html}"
+        f'<p><a class="btn btn--primary" href="{html.escape(url, quote=True)}" target="_blank" rel="sponsored nofollow noopener">{cta}</a></p>'
+        '<p class="noticia-referral-disclosure">Divulgación: este enlace es de referido/afiliado. Si te registras o compras a través de él, TrabajaIA puede recibir una comisión sin costo extra para ti.</p>'
+        "</aside>"
+    )
+
+
+def render_noticias_cards(noticias: list[dict[str, Any]]) -> str:
+    if not noticias:
+        return (
+            '<div class="noticias-empty">'
+            "<p><strong>Aún no hay noticias publicadas.</strong></p>"
+            "<p>Nuestro equipo redacta borradores diarios con fuentes primarias y Manolo verifica cada dato antes de publicarlo. Nada sale al aire sin revisión humana.</p>"
+            "</div>"
+        )
+    cards = []
+    for item in noticias:
+        cards.append(
+            '<article class="noticia-card">'
+            f'<span class="noticia-kicker">{html.escape(item["category_label"])}</span>'
+            f'<h3><a href="/noticias/{html.escape(item["slug"], quote=True)}/">{html.escape(item["title"])}</a></h3>'
+            f'<p class="noticia-card-desc">{html.escape(item["description"])}</p>'
+            f'<p class="noticia-card-meta"><time datetime="{html.escape(item["date"], quote=True)}">{html.escape(item["date"])}</time> · {item["reading_minutes"]} min de lectura</p>'
+            "</article>"
+        )
+    return '<div class="noticias-grid">' + "\n".join(cards) + "</div>"
+
+
+def render_noticias_home(noticias: list[dict[str, Any]]) -> str:
+    latest = noticias[:3]
+    subtitle = (
+        "Guías y novedades verificadas sobre trabajo, IA, educación y búsqueda de empleo."
+        if latest
+        else "Preparamos notas útiles sobre trabajo, IA, carreras del futuro y educación. Todo se verifica antes de publicarse."
+    )
+    return (
+        '<section class="noticias-home" id="noticias" aria-labelledby="titulo-noticias-home">'
+        '<div class="noticias-home-header">'
+        '<h2 id="titulo-noticias-home">Noticias y blog</h2>'
+        '<a class="noticias-home-link" href="/noticias/">Ver sección →</a>'
+        "</div>"
+        f'<p class="noticias-home-subtitle">{subtitle}</p>'
+        f"{render_noticias_cards(latest)}"
+        "</section>"
+    )
+
+
 def build_site(out_dir: Path, check_only: bool = False) -> None:
     site = load_json(DATA_DIR / "site.json")
     platforms = load_json(DATA_DIR / "platforms.json")
@@ -9325,6 +9540,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         "js_version": asset_version(TEMPLATES_DIR / "comunidad.js"),
     }
     comunidad_html = render_template(comunidad_tpl, {**comunidad_assets, "job_id": ""})
+    noticias_tpl = load_template(TEMPLATES_DIR / "noticias.html")
+    noticia_tpl = load_template(TEMPLATES_DIR / "noticia.html")
+    noticias_referrals = load_noticias_referrals()
+    published_noticias = load_noticias()
+    noticias_home_html = render_noticias_home(published_noticias)
 
     def render_page(
         page_title: str,
@@ -9394,6 +9614,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "nav_es_legitima_class": "nav-link is-active" if active_nav == "es_legitima" else "nav-link",
                 "nav_indice_ia_class": "nav-link is-active" if active_nav == "indice_ia" else "nav-link",
                 "nav_guias_class": "nav-link is-active" if active_nav == "guias" else "nav-link",
+                "nav_noticias_href": "/noticias/",
+                "nav_noticias_label": "News & blog" if lang == "en" else "Noticias y blog",
+                "nav_noticias_class": "nav-link is-active" if active_nav == "noticias" else "nav-link",
+                "noticias_current": ' aria-current="page"' if canonical_path == "/noticias/" else (' aria-current="location"' if active_nav == "noticias" else ""),
 
                 "nav_calculadora_class": "nav-link is-active" if active_nav == "calculadora" else "nav-link",
                 "nav_glosario_class": "nav-link is-active" if active_nav == "glosario" else "nav-link",
@@ -9494,6 +9718,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "home_bottom_nav_html": home_bottom_nav(),
             "home_bottom_nav_css": home_bottom_nav_css,
             "comunidad_html": comunidad_html,
+            "noticias_home_html": noticias_home_html,
             "language": site["language"],
             "og_locale": "es_MX",
             "site_name": site["site_name"],
@@ -10487,6 +10712,140 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         reverse=True,
     )
     feed_xml = build_feed(site["domain"], feed_items)
+
+    # Noticias y blog (/noticias/): solo publica artículos con status=published,
+    # approved_by no vacío y approved_at en formato YYYY-MM-DD.
+    categories_html = "\n".join(
+        f'      <span class="noticias-cat-pill">{html.escape(label)}</span>'
+        for _, label in NOTICIAS_CATEGORIES
+    )
+    noticias_count_label = (
+        f"{len(published_noticias)} {'publicación verificada' if len(published_noticias) == 1 else 'publicaciones verificadas'}"
+        if published_noticias
+        else "0 publicaciones todavía — flujo editorial listo"
+    )
+    noticias_index_content = render_template(
+        noticias_tpl,
+        {
+            "categories_html": categories_html,
+            "noticias_count_label": noticias_count_label,
+            "noticias_list_html": render_noticias_cards(published_noticias),
+        },
+    )
+    pages["noticias/index.html"] = render_page(
+        page_title=f"Noticias y blog — {site['site_name']}",
+        meta_description="Novedades verificadas sobre trabajo, inteligencia artificial, carreras del futuro, educación y búsqueda de empleo en Latinoamérica.",
+        canonical_path="/noticias/",
+        content_html=noticias_index_content,
+        active_nav="noticias",
+    )
+    sitemap_paths.append("/noticias/")
+
+    noticias_feed_items = [
+        {
+            "title": n["title"],
+            "path": f"/noticias/{n['slug']}/",
+            "description": n["description"],
+            "pub_date": n["date"],
+        }
+        for n in published_noticias
+    ]
+    noticias_feed_xml = build_feed(site["domain"], noticias_feed_items)
+
+    for n in published_noticias:
+        canonical = f"/noticias/{n['slug']}/"
+        en_corto_html = ""
+        if n["en_corto"]:
+            bullets = "".join(f"<li>{html.escape(b)}</li>" for b in n["en_corto"])
+            en_corto_html = (
+                '<aside class="en-corto" aria-label="Resumen en corto">'
+                '<p class="en-corto-title">En corto</p>'
+                f"<ul>{bullets}</ul>"
+                "</aside>"
+            )
+        cover_html = ""
+        og_image = ""
+        if n["cover_image"]:
+            src = n["cover_image"]
+            og_image = src if src.startswith("https://") else f"https://{site['domain']}{src if src.startswith('/') else '/' + src}"
+            alt = html.escape(n["cover_alt"] or n["title"], quote=True)
+            cap_parts = [html.escape(p) for p in (n["cover_caption"], n["cover_credit"]) if p]
+            figcaption = f"<figcaption>{' · '.join(cap_parts)}</figcaption>" if cap_parts else ""
+            cover_html = (
+                '<figure class="noticia-cover">'
+                f'<img src="{html.escape(src, quote=True)}" alt="{alt}" width="1600" height="900" loading="eager" decoding="async">'
+                f"{figcaption}</figure>"
+            )
+        sources_html = ""
+        if n["sources"]:
+            src_items = []
+            for s in n["sources"]:
+                stitle = html.escape(str(s.get("title", "")).strip())
+                surl = str(s.get("url", "")).strip()
+                sdate = str(s.get("date", "")).strip()
+                date_suffix = f' <span class="noticia-source-date">({html.escape(sdate)})</span>' if sdate else ""
+                if surl.startswith("https://"):
+                    src_items.append(f'<li><a href="{html.escape(surl, quote=True)}" target="_blank" rel="noopener">{stitle}</a>{date_suffix}</li>')
+                else:
+                    src_items.append(f"<li>{stitle}{date_suffix}</li>")
+            sources_html = (
+                '<section class="noticia-sources" aria-labelledby="titulo-fuentes">'
+                '<h2 id="titulo-fuentes">Fuentes verificadas</h2>'
+                f"<ul>{''.join(src_items)}</ul></section>"
+            )
+        updated_html = (
+            f' · Actualizado: <time datetime="{html.escape(n["updated"], quote=True)}">{html.escape(n["updated"])}</time>'
+            if n["updated"] != n["date"]
+            else ""
+        )
+        jsonld_obj: dict[str, Any] = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": n["title"],
+            "description": n["description"],
+            "datePublished": n["date"],
+            "dateModified": n["updated"],
+            "author": {"@type": "Organization", "name": site["site_name"]},
+            "editor": {"@type": "Person", "name": n["approved_by"]},
+            "mainEntityOfPage": f"https://{site['domain']}{canonical}",
+            "articleSection": n["category_label"],
+        }
+        if og_image:
+            jsonld_obj["image"] = og_image
+        jsonld_html = f'<script type="application/ld+json">{json.dumps(jsonld_obj, ensure_ascii=False)}</script>'
+        try:
+            import markdown as _md
+            body_html = _md.markdown(n["body_md"], extensions=["extra"])
+        except ImportError:
+            body_html = "".join(f"<p>{html.escape(p)}</p>" for p in n["body_md"].split("\n\n") if p.strip())
+        article_html = render_template(
+            noticia_tpl,
+            {
+                "jsonld_html": jsonld_html,
+                "category_label": n["category_label"],
+                "title": n["title"],
+                "drafted_by": n["drafted_by"],
+                "approved_by": n["approved_by"],
+                "date_iso": n["date"],
+                "date_label": n["date"],
+                "updated_html": updated_html,
+                "reading_time_label": f"{n['reading_minutes']} min de lectura",
+                "en_corto_html": en_corto_html,
+                "cover_html": cover_html,
+                "body_html": body_html,
+                "referral_html": render_noticia_referral(n["referral_id"], noticias_referrals),
+                "sources_html": sources_html,
+            },
+        )
+        pages[f"noticias/{n['slug']}/index.html"] = render_page(
+            page_title=f"{n['title']} — {site['site_name']}",
+            meta_description=n["description"] or n["title"],
+            canonical_path=canonical,
+            content_html=article_html,
+            active_nav="noticias",
+            og_image=og_image or None,
+        )
+        sitemap_paths.append(canonical)
 
     # 5c-bis. Mejor pagadas (/mejor-pagadas/): ranking automático y
     # compartible (adaptación del «top mejor pagado» que la competencia
@@ -14385,6 +14744,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if WORKER_FILE.is_file():
             shutil.copy2(WORKER_FILE, tmp_dir / "_worker.js")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
+        noticias_feed_path = tmp_dir / "noticias" / "feed.xml"
+        noticias_feed_path.parent.mkdir(parents=True, exist_ok=True)
+        noticias_feed_path.write_text(noticias_feed_xml, encoding="utf-8")
         (tmp_dir / "top10.xml").write_text(top10_feed_xml, encoding="utf-8")
         (tmp_dir / "vacantes.json").write_text(
             build_vacantes_json(site["domain"], open_roles, platform_by_id),

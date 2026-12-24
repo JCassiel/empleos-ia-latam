@@ -1,0 +1,12 @@
+{
+  "_comment": "Configuracion segura por defecto para enlaces de referido/afiliado en Noticias y blog. Nada se muestra publicamente mientras enabled sea false o url este vacia.",
+  "referrals": {
+    "ejemplo-herramienta": {
+      "enabled": false,
+      "label": "Recomendacion editorial (pendiente de enlace real)",
+      "description": "Manolo debe reemplazar esta entrada con una descripcion real y aprobada antes de activar.",
+      "cta": "Ver sitio oficial",
+      "url": ""
+    }
+  }
+}

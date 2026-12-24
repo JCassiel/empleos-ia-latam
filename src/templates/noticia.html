@@ -1,0 +1,28 @@
+<!-- src/templates/noticia.html -->
+{{{ jsonld_html }}}
+<article class="post noticia-post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/noticias/">Noticias y blog</a>
+    </nav>
+    <p class="noticia-kicker">{{ category_label }}</p>
+    <h1 class="post-title">{{ title }}</h1>
+    <p class="post-meta">Borrador: {{ drafted_by }} · Verificado por {{ approved_by }} · <time datetime="{{ date_iso }}">{{ date_label }}</time>{{{ updated_html }}} · {{ reading_time_label }}</p>
+  </header>
+  {{{ en_corto_html }}}
+  {{{ cover_html }}}
+  <div class="post-content">
+{{{ body_html }}}
+  </div>
+  {{{ referral_html }}}
+  {{{ sources_html }}}
+  <aside class="author-bio" aria-label="Flujo editorial">
+    <p class="author-bio-title"><strong>Verificación editorial</strong> · TrabajaIA</p>
+    <p class="author-bio-text">Cada nota se redacta como borrador con Gemini y solo se publica tras la revisión y aprobación de {{ approved_by }} con fuentes primarias verificadas.</p>
+  </aside>
+  <footer class="post-footer">
+    <p>¿Buscas tu siguiente oportunidad? Explora <a href="/empleos/">vacantes abiertas</a>, <a href="/guias/">guías para postular</a> o vuelve a <a href="/noticias/">Noticias y blog</a>.</p>
+  </footer>
+</article>
