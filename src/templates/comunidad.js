@@ -79,10 +79,10 @@
     function update(button) {
       const count = Math.max(item.votos, confirmedVotes.get(key) ?? 0);
       const voted = item.votado || confirmedVotes.has(key);
-      button.textContent = "Vale la pena · " + count;
+      button.textContent = "👍 Vale la pena · " + count;
       button.setAttribute("aria-pressed", String(voted));
       button.setAttribute("aria-label", "Vale la pena para " + (item.titulo || "este comentario") + " · " + count + " votos");
-      button.disabled = voted;
+      button.disabled = false;
     }
     const button = makeButton("", () => {
       if (confirmedVotes.has(key)) {
@@ -181,7 +181,7 @@
 
   function updateJobs(nextJobs) {
     const selected = choice.value;
-    jobs = nextJobs;
+    jobs = [...nextJobs].sort((a,b)=>String(a.titulo||a.id).localeCompare(String(b.titulo||b.id),'es'));
     choice.replaceChildren(...jobs.map(job => {
       const option = element("option", job.titulo);
       option.value = job.id;
@@ -200,7 +200,7 @@
 
   async function load({ append = false, message = "" } = {}) {
     const version = ++readVersion;
-    status.textContent = "Cargando comunidad…";
+    status.textContent = "";
     retry.hidden = true;
     more.disabled = true;
     results.setAttribute("aria-busy", "true");
@@ -232,7 +232,7 @@
       results.replaceChildren();
       if (view === "feed") {
         updateJobs(data.vacantes);
-        appendList("Comentarios recientes", comments, commentItem, "La ronda está tranquila. ¿Te animas a romper el hielo?");
+        appendList("Comentarios recientes", comments, commentItem, "Todavía nadie opina. ¿Te animas a romper el hielo? 🧊");
       } else {
         const podium = view === "podio";
         appendList(podium ? "Las tres vacantes del podio" : "Vacantes populares",

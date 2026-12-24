@@ -4,11 +4,11 @@
      Agrupado por método, sin tabla (Astra 6.3 Light, 390px). -->
 <style>
 .pago-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
-.pago-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:inherit;font-weight:600;font-size:14px}
-.pago-grupo{margin:0 0 24px;scroll-margin-top:84px}
+.pago-chips a{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;font-size:16px;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:inherit;font-weight:600;font-size:14px}
+.pago-grupo{margin:0 0 40px;border:1px solid rgba(120,115,95,.22);border-radius:24px;padding:28px;scroll-margin-top:84px}
 .pago-rows{list-style:none;margin:0;padding:0}
 .pago-rows li{border-top:1px solid var(--border)}
-.pago-row{display:block;padding:12px 2px;text-decoration:none;color:inherit}
+.pago-row{display:block;padding:18px 4px;text-decoration:none;color:inherit}
 .pago-row b{font-size:16px}
 .pago-row span{display:block;font-size:14px;opacity:.78;margin-top:2px}
 .pago-row .pago-cta{display:flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;opacity:1;color:var(--copper)}
@@ -22,7 +22,7 @@
       <span aria-current="page">Cómo te pagan</span>
     </nav>
     <p class="section-meta">Actualizado: {{ reference_label }} · {{ con_metodo_count }} de {{ total_count }} plataformas publican su método de cobro · abajo hay {{ apariciones_count }} menciones por método porque varias aceptan más de uno</p>
-    <h1 class="page-title">¿Cómo te pagan?</h1>
+    <h1 class="page-title">💸 ¿Cómo te pagan?</h1>
     <p class="page-subtitle">Método y frecuencia de pago, solo cuando la plataforma lo publica. Confirma disponibilidad y comisiones en la plataforma antes de postularte.</p>
     {{{ chips_html }}}
     <p class="section-meta"><a href="/acepta-mexico/?utm_source=por-pago&amp;utm_medium=cross">¿Cuáles aceptan México? Ver directorio →</a></p>

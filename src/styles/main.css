@@ -3264,3 +3264,40 @@ input[type="number"], textarea, select,
 @media (max-width:720px){.header-inner{flex-wrap:nowrap;gap:.4rem}.brand{font-size:1.15rem}.site-nav--primary{flex:0 1 auto}.header-actions{gap:4px}.header-actions .btn,.header-actions button{min-width:40px;min-height:40px;padding:.35rem}}
 /* Header minimalista 22 dic */
 .header-actions .btn,.header-actions button{border:none;background:transparent;box-shadow:none}
+
+/* Pie estilo Apple (23 dic 2026) */
+.site-footer{border-top:1px solid var(--linea,#ddd);margin-top:64px;padding:48px 0 40px;font-size:1rem}
+.footer-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 28px;flex:1}
+.footer-nav a{display:block;padding:9px 0;font-size:1.05rem;text-decoration:none}
+.footer-nav a:hover{text-decoration:underline}
+.footer-brand{font-size:1.4rem;font-weight:800}
+@media(max-width:640px){.footer-nav{grid-template-columns:1fr 1fr}.footer-top{flex-direction:column;gap:24px}}
+
+/* Cápsulas y movimiento suave estilo Humans Wanted (Cassiel, 23 dic 2026) */
+button,.btn,a[class*="btn"],.chip,.badge,.meta-chip,.radar-badge,.filter-chip,.comunidad-btn{border-radius:999px !important}
+button,.btn,a[class*="btn"]{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:hover,.btn:hover,a[class*="btn"]:hover{transform:translateY(-2px)}
+button:active,.btn:active{transform:scale(.97)}
+.card,.blog-card,.product-card{border-radius:24px;transition:transform .2s ease,box-shadow .2s ease}
+.card:hover,.blog-card:hover,.product-card:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+
+/* Sistema Humans Wanted adaptado (23 dic 2026): marfil, hairlines, cápsulas */
+:root{--hw-line:rgba(120,115,95,.22)}
+.card,.blog-card,.product-card{border:1px solid var(--hw-line);box-shadow:none}
+.card:hover,.blog-card:hover,.product-card:hover{border-color:rgba(120,115,95,.45)}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;opacity:.7}
+input,select,textarea{border-radius:14px}
+section{scroll-margin-top:90px}
+
+/* Calculadora pulida (23 dic 2026) */
+.calc-panel{border:1px solid rgba(120,115,95,.22);border-radius:28px;padding:36px;max-width:820px;margin:0 auto;background:#fff}
+.calc-field label{font-size:1.15rem;font-weight:800;display:block;margin-bottom:10px}
+.calc-panel input[type=range]{width:100%;height:10px;accent-color:#b23a1d;cursor:pointer}
+.calc-panel select{width:100%;padding:16px 18px;font-size:1.1rem;border-radius:14px}
+.calc-result{font-size:1.3rem;margin:28px 0;text-align:center}
+.calc-result strong{font-size:2.6rem;display:block;line-height:1.1}
+.calc-shortcuts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.calc-shortcuts .chip{border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;transition:transform .18s ease}
+.calc-shortcuts .chip:hover{transform:translateY(-2px)}
+@media(max-width:640px){.calc-panel{padding:24px}.calc-result strong{font-size:2rem}}
