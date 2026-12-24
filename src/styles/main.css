@@ -3089,6 +3089,7 @@ input[type="number"], textarea, select,
 .guide-post .breadcrumb { margin-bottom: 0.5rem; }
 .guide-post .post-title {
   margin: 0;
+  font-family: var(--guide-font);
   font-size: clamp(2rem, 1.35rem + 3vw, 3.35rem);
   line-height: 1.06;
   letter-spacing: -0.04em;
@@ -3129,6 +3130,7 @@ input[type="number"], textarea, select,
 
 .guide-roles h2 {
   margin: 0;
+  font-family: var(--guide-font);
   font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.625rem);
   line-height: 1.25;
   letter-spacing: -0.02em;
