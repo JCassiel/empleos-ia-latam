@@ -44,4 +44,8 @@ Compare offers by **estimated net**, not headline pay: a US$35/hour role paying 
 
 This is not tax advice. It is the pocket math for deciding where to apply; filing is done with an accountant under current SAT rules.
 
+## Next step: apply where roles are open
+
+With this clear, check [open AI-training roles eligible from Mexico and LATAM](/en/jobs/) and compare pay, eligibility and difficulty on each listing before you apply.
+
 Snapshot with RESICO rates from article 113-E and estimated fees as of 18 December 2026; always confirm in your account and with your accountant.

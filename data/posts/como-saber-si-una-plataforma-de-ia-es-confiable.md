@@ -43,3 +43,7 @@ Para trabajar entrenando IA tienes que dar tus datos: tu nombre, tu correo, tu C
 ## La regla de oro
 
 Ninguna plataforma legítima te pide dinero para trabajar. Si te lo piden — para postular, para un curso, para activar nada — es una estafa, sin importar lo profesional que se vea el mensaje. Ante la duda, verifica por tu cuenta y no des ni un peso ni un código hasta estar seguro.
+
+## Siguiente paso: postula donde ya hay vacantes
+
+Con esto claro, revisa [quién está contratando hoy](/contratando/) y compáralo con [las vacantes mejor pagadas](/mejor-pagadas/) antes de postular: paga, elegibilidad desde México y dificultad están en cada ficha.

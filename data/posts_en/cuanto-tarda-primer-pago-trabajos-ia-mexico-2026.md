@@ -54,4 +54,8 @@ Two levers shorten the wait: applying to several platforms in parallel (selectio
 
 **What if the project ends before pay day?** Approved work from the cycle is paid on its date; what is not paid is unapproved work. That is why the per-cycle record matters.
 
+## Next step: apply where roles are open
+
+With this clear, check [open AI-training roles eligible from Mexico and LATAM](/en/jobs/) and compare pay, eligibility and difficulty on each listing before you apply.
+
 Snapshot from each platform's published calendars and TrabajaIA listings as of 18 December 2026; terms can change without notice, so always confirm in your account before budgeting.

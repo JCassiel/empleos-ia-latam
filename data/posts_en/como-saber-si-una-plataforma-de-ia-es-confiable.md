@@ -43,3 +43,7 @@ To work training AI you have to share your details: your name, your email, your 
 ## The golden rule
 
 No legitimate platform asks you for money to work. If they ask you — to apply, for a course, to activate anything — it is a scam, no matter how professional the message looks. When in doubt, verify it yourself and do not hand over a single peso or a single code until you are sure.
+
+## Next step: apply where roles are open
+
+With this clear, check [open AI-training roles eligible from Mexico and LATAM](/en/jobs/) and compare pay, eligibility and difficulty on each listing before you apply.

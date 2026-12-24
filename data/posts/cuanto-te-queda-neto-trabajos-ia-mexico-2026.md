@@ -44,4 +44,8 @@ Compara ofertas por **neto estimado**, no por paga titular: un rol de US$35/hora
 
 Esto no es asesoría fiscal. Es la cuenta de bolsillo para decidir dónde postular; la declaración se hace con contador y con las reglas vigentes del SAT.
 
+## Siguiente paso: postula donde ya hay vacantes
+
+Con esto claro, revisa [quién está contratando hoy](/contratando/) y compáralo con [las vacantes mejor pagadas](/mejor-pagadas/) antes de postular: paga, elegibilidad desde México y dificultad están en cada ficha.
+
 Corte con tasas RESICO del art. 113-E LISR y comisiones estimadas al 18 de diciembre de 2026; confirma siempre en tu cuenta y con tu contador.

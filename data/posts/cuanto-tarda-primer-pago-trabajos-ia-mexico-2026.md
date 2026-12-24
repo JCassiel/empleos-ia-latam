@@ -54,4 +54,8 @@ Dos palancas acortan la espera: postular a varias plataformas en paralelo (la se
 
 **¿Qué pasa si el proyecto termina antes del día de pago?** El trabajo aprobado del ciclo se paga en su fecha; lo que no se paga es lo no aprobado. Por eso el registro por ciclo importa.
 
+## Siguiente paso: postula donde ya hay vacantes
+
+Con esto claro, revisa [quién está contratando hoy](/contratando/) y compáralo con [las vacantes mejor pagadas](/mejor-pagadas/) antes de postular: paga, elegibilidad desde México y dificultad están en cada ficha.
+
 Corte con calendarios publicados por cada plataforma y fichas de TrabajaIA al 18 de diciembre de 2026; los términos pueden cambiar sin aviso, así que confirma siempre en tu cuenta antes de presupuestar.
