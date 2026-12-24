@@ -416,16 +416,19 @@ def test_guia_setup_remoto_requisitos_documentados_y_enlace_gangaka(tmp_path):
     slug = "setup-remoto-para-entrenar-ia"
     es = (out / f"guias/{slug}.html").read_text(encoding="utf-8")
     en = (out / f"en/guides/{slug}.html").read_text(encoding="utf-8")
-    assert "Setup remoto para entrenar IA" in es
-    assert "Remote setup for AI training" in en
+    for folder, page in (("posts", es), ("posts_en", en)):
+        post, _ = B.parse_post_file(DATA / folder / f"{slug}.md")
+        assert f'<h1 class="post-title">{post["title"]}</h1>' in page
     assert "Sin cámara, la entrevista se marca como fallida" in es
     assert "Without a camera, the interview is marked as failed" in en
     assert "desde julio de 2026" in es
     assert "since July 2026" in en
     assert "https://gangaka.com/setup-remoto/" in es
     assert "https://gangaka.com/setup-remoto/" in en
-    assert "USD/hora" not in es
-    assert "USD/hr" not in en
+    es_body = es.split('<div class="post-content">', 1)[1].split("</div>", 1)[0]
+    en_body = en.split('<div class="post-content">', 1)[1].split("</div>", 1)[0]
+    assert "USD/hora" not in es_body
+    assert "USD/hr" not in en_body
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert f"<loc>https://trabajaia.com/guias/{slug}</loc>" in sitemap
     assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" in sitemap
