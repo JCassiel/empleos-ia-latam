@@ -82,7 +82,7 @@
       button.textContent = "👍 Vale la pena · " + count;
       button.setAttribute("aria-pressed", String(voted));
       button.setAttribute("aria-label", "Vale la pena para " + (item.titulo || "este comentario") + " · " + count + " votos");
-      button.disabled = voted;
+      button.disabled = false;
     }
     const button = makeButton("", () => {
       if (confirmedVotes.has(key)) {
@@ -181,7 +181,7 @@
 
   function updateJobs(nextJobs) {
     const selected = choice.value;
-    jobs = nextJobs;
+    jobs = [...nextJobs].sort((a,b)=>String(a.titulo||a.id).localeCompare(String(b.titulo||b.id),'es'));
     choice.replaceChildren(...jobs.map(job => {
       const option = element("option", job.titulo);
       option.value = job.id;
