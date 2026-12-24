@@ -3330,3 +3330,23 @@ section{scroll-margin-top:90px}
 .author-bio p{margin:0 0 .45rem}
 .author-bio p:last-child{margin-bottom:0}
 .author-bio-disclosure{font-size:.83rem;opacity:.85}
+
+/* Formularios de alertas Buttondown y botón copiar resumen (sin inline styles) */
+.embeddable-buttondown-form {
+  margin-top: 16px;
+  max-width: 520px;
+}
+.embeddable-buttondown-form--compact {
+  margin-top: 8px;
+}
+.embeddable-buttondown-form--spaced {
+  margin-top: 22px;
+}
+.btn--copy-summary {
+  min-height: 44px;
+  background: var(--surface, transparent);
+  color: inherit;
+  border: 1px solid var(--border, #ddd);
+  border-radius: 12px;
+  padding: 0 14px;
+}

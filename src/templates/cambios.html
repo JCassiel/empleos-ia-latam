@@ -36,7 +36,7 @@
       <div class="cambios-stat"><b>{{ latest_label }}</b><span>día con más aperturas recientes</span></div>
     </div>
     <p><a class="btn btn--primary cambios-cta" href="/descubre/?utm_source=cambios&utm_medium=cta">Haz match con las vacantes activas</a></p>
-    <p><button type="button" class="btn" id="copiar-resumen-cambios" style="min-height:44px;background:var(--surface,transparent);color:inherit;border:1px solid var(--border,#ddd);border-radius:12px;padding:0 14px">Copiar resumen de hoy</button> <span id="copiar-resumen-estado" role="status" aria-live="polite"></span></p>
+    <p><button type="button" class="btn btn--copy-summary" id="copiar-resumen-cambios">Copiar resumen de hoy</button> <span id="copiar-resumen-estado" role="status" aria-live="polite"></span></p>
     <script>
     document.getElementById('copiar-resumen-cambios').addEventListener('click',function(){
       var texto='TrabajaIA hoy: {{ total_count }} vacantes activas con referido verificado, +{{ new_7d }} vistas por primera vez en 7 días y {{ verified_7d }} reverificadas. Cambios día a día: https://trabajaia.com/cambios/?utm_source=copiar&utm_medium=resumen';
