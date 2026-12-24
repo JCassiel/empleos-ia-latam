@@ -136,6 +136,7 @@ def test_load_posts_reales():
         "ypai-tres-vacantes-entrenamiento-ia-mexico",
         "micro1-desde-mexico-cuanto-paga-2026",
         "habilidades-para-trabajos-de-ia-en-2027",
+        "trabajo-remoto-con-ia-que-esperar",
     }
 
     # El post 7 (perfil) ya está publicado.
@@ -161,6 +162,10 @@ def test_load_posts_reales():
     assert "¿Qué habilidades pedirán los trabajos de IA en 2027?" in habilidades["title"]
     assert len(habilidades["key_points"]) == 3
     assert "/empleos/" in habilidades["body_html"]
+    remoto = next(p for p in posts if p["slug"] == "trabajo-remoto-con-ia-que-esperar")
+    assert "Trabajo remoto con IA" in remoto["title"]
+    assert len(remoto["key_points"]) == 3
+    assert "/empleos/" in remoto["body_html"]
 
 
 def test_load_posts_slug_no_coincide_con_archivo(tmp_path):
@@ -419,7 +424,7 @@ def test_build_site_check_only_cuenta_guias(capsys):
     B.build_site(out_dir=Path("/tmp/no-se-escribe"), check_only=True)
     out = capsys.readouterr().out
 
-    assert "57 guías" in out
+    assert "58 guías" in out
     assert "borrador" not in out
 
 
