@@ -265,3 +265,37 @@
 8. Definir el primer experimento A/B de copy/ubicación de CTA en las 3 comparativas principales de cada marca.
 9. Activar o confirmar la cadencia semanal del digest de Telegram y newsletter Buttondown.
 10. Programar una revisión semanal fija (lunes, 20 min) usando la tabla de KPIs y reglas de decisión de la sección 6.
+
+---
+
+## 8. Seguimiento de ejecución — Fase 0–30 días (2026-12-24)
+
+### 8.1 Rondas completadas (commit + push a `master`, sin deploy)
+
+| Ronda | Repo | Cambio | Commit | Verificación |
+| --- | --- | --- | --- | --- |
+| **1** | `JCassiel/gangaka` | E-E-A-T: `author` en JSON-LD (`BlogPosting`/`NewsArticle`) cambiado de `@type: Organization` a `@type: Person` (`Cassiel`, URL `/como-verificamos/`) + bloque visible `.author-bio` con divulgación de afiliados en `src/templates/blog_post.html` y `src/styles/main.css` + `tests/test_eeat_discover.py`. | `53d0366` | `python3 scripts/build.py` (579 páginas), `pytest tests/test_eeat_discover.py` (2 passed) |
+| **2** | `JCassiel/empleos-ia-latam` | E-E-A-T: bloque visible `.author-bio` con enlace a `/como-verificamos/` y divulgación de referidos en `src/templates/guia.html` (ES) y `src/templates/en/guia.html` (EN) + `src/styles/main.css` + `tests/test_eeat_discover.py` (incluye verificación de enlace `https://gangaka.com/setup-remoto/` en `setup-remoto-para-entrenar-ia.html`). | `6a1c918` | `python3 scripts/build.py` (604 páginas), `pytest tests/test_eeat_discover.py` (3 passed), `tests/test_blog.py` (25 passed) |
+| **3** | `JCassiel/gangaka` | Contenido Discover: nueva guía `data/posts/guia-audifonos-anc-trabajo-remoto-mexico-2026.md` (`/blog/guia-audifonos-anc-trabajo-remoto-mexico-2026/`) con precios verificados de `data/products.json` (Baseus EP10 Pro ANC, Anker Soundcore Space One, Baseus Bowie MH1, Sony WH-1000XM5) e imagen `>=1200px`. | `2b48922` | `python3 scripts/build.py` (580 páginas, 262 posts), `pytest tests/test_eeat_discover.py` (2 passed) |
+| **4** | `JCassiel/empleos-ia-latam` | Contenido Discover (paridad ES/EN): nueva guía `data/posts/plataformas-entrenamiento-ia-referido-activo-2026.md` y `data/posts_en/plataformas-entrenamiento-ia-referido-activo-2026.md` (`/guias/plataformas-entrenamiento-ia-referido-activo-2026.html` y `/en/guides/plataformas-entrenamiento-ia-referido-activo-2026.html`) con conteo real de vacantes abiertas de las 7 plataformas con referido activo (`alignerr: 42`, `anyoneai: 36`, `mercor: 21`, `terac: 12`, `ypai: 9`, `micro1: 2`, `begun: 0`) e imagen `>=1200px`. | `ff8042e` | Build + tests en curso (`task-115`) |
+
+### 8.2 Auditoría real de imágenes (`src/assets/blog/`)
+
+| Repo | Total imágenes | `>= 1200px` ancho | `< 1200px` ancho | Acción recomendada |
+| --- | ---: | ---: | ---: | --- |
+| `JCassiel/gangaka` | 119 | 119 | 0 | Cumple requisito de ancho Discover en `src/assets/blog/`. |
+| `JCassiel/empleos-ia-latam` | 56 | 23 | 33 | Regenerar/reescalar en fase 0–30 o 31–90 las 33 portadas `<1200px` (priorizando las de mayor tráfico en GSC). |
+
+### 8.3 Pendientes bloqueados (requieren credenciales, paneles externos o acción de Manolo)
+
+1. **Baselines de GSC (Search + Discover):** acceso a Google Search Console de `gangaka.com` y `trabajaia.com` → exportar últimos 28 días.
+2. **Baselines de analítica / Worker KV (`/api/clicks`, `/api/vitals`):** exportación desde Cloudflare/GA4/KV en producción.
+3. **Amazon Associates MX (`gangaka-20`):** revisar en el panel oficial el contador y fecha límite de las **3 ventas calificadas**.
+4. **Verificación en vivo del redirect 301 `/blog` → `/guias/`** en `trabajaia.com` tras deploy.
+5. **Envíos de Telegram / newsletter Buttondown y despliegue a producción:** no se ejecutan desde este entorno; Manolo despliega.
+
+### 8.4 Qué queda para fases 31–90 y 91–180
+
+- **31–90 días:** escalar cadencia de comparativas/guías evergreen, reescalar las 33 imágenes `<1200px` en TrabajaIA, ejecutar experimentos A/B de CTAs (`/api/clicks`), activar ritmo fijo de Buttondown, evaluar `amazon-us` (W-8BEN).
+- **91–180 días:** activar `eneba` si el tráfico gaming lo justifica, ampliar `/en/` selectivo, explorar afiliados complementarios verificados y publicar informes propios trimestrales.
+
