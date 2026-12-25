@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-24T11:39:27Z",
-  "run_date": "2026-12-24",
-  "count": 240,
+  "generated_at_utc": "2026-12-25T11:39:25Z",
+  "run_date": "2026-12-25",
+  "count": 238,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -3323,22 +3323,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "vH5I13s8ECzvFB1G",
-      "title": "Software Engineers: Interview on Product Development Workflows",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/vH5I13s8ECzvFB1G",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "software-engineers-interview-on-product-development-workflows-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "ZgDVmvSpkyls0geI",
       "title": "Voice Contributors: Short Audio Collection via Phone",
       "location": "Sin ubicación",
@@ -3413,22 +3397,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "game-developers-30-minute-interview-on-platform-selection-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "IoWCkyr6WfGbRHhg",
-      "title": "Game Developers: Paid Interview on Cross-Platform Porting Workflows",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/IoWCkyr6WfGbRHhg",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "game-developers-paid-interview-on-cross-platform-porting-workflows-terac"
     },
     {
       "source_id": "terac-board",
