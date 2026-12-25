@@ -88,12 +88,12 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 24 | Publicado (`2026-12-25`) | `carreras-del-futuro` | Reconversión laboral después de los 40 años: habilidades transferibles con demanda (`reconversion-laboral-despues-40-2027`) | Inclusión / carrera |
 | 25 | Publicado (`2026-12-25`) | `educacion` | Estadística básica para tomar decisiones con datos (promedio vs. mediana y sesgos) (`estadistica-basica-decisiones-datos-2027`) | Aprendizaje |
 | 26 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Cómo negociar salario en México con rangos de mercado y sin decir una cifra primero (`negociar-salario-mexico-2027`) | Acción / salario |
-| 27 | Baja | `busqueda-de-empleo` | LinkedIn en 2027: ajustes concretos para aparecer en búsquedas de reclutadores | Acción / perfil |
-| 28 | Baja | `carreras-del-futuro` | Industria de semiconductores y manufactura avanzada en México: perfiles buscados | Sector / MX |
-| 29 | Baja | `herramientas-ia` | Automatización sin código para operaciones y atención a clientes: casos realistas | Práctica |
-| 30 | Baja | `trabajo-y-empleo` | Trabajo remoto desde ciudades medianas de México (Querétaro, Mérida, Puebla): pros y retos | Regional / MX |
-| 31 | Baja | `educacion` | Inglés técnico para leer documentación y seguir rúbricas de evaluación de IA | Aprendizaje |
-| 32 | Baja | `busqueda-de-empleo` | Qué revisar en un contrato remoto internacional antes de firmar (pagos, IP y cancelación) | Prevención |
+| 27 | Publicado (`2026-12-25`) | `busqueda-de-empleo` | LinkedIn en 2027: ajustes concretos para aparecer en búsquedas de reclutadores (`linkedin-2027-ajustes-reclutadores`) | Acción / perfil |
+| 28 | Publicado (`2026-12-25`) | `carreras-del-futuro` | Industria de semiconductores y manufactura avanzada en México: perfiles buscados (`semiconductores-manufactura-avanzada-mexico-2027`) | Sector / MX |
+| 29 | Publicado (`2026-12-25`) | `herramientas-ia` | Automatización sin código para operaciones y atención a clientes: casos realistas (`automatizacion-sin-codigo-operaciones-2027`) | Práctica |
+| 30 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Trabajo remoto desde ciudades medianas de México (Querétaro, Mérida, Puebla): pros y retos (`trabajo-remoto-ciudades-medianas-mexico-2027`) | Regional / MX |
+| 31 | Publicado (`2026-12-25`) | `educacion` | Inglés técnico para leer documentación y seguir rúbricas de evaluación de IA (`ingles-tecnico-rubricas-ia-2027`) | Aprendizaje |
+| 32 | Publicado (`2026-12-25`) | `busqueda-de-empleo` | Qué revisar en un contrato remoto internacional antes de firmar (pagos, IP y cancelación) (`revisar-contrato-remoto-internacional-2027`) | Prevención |
 
 ---
 
@@ -126,9 +126,15 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 2026-12-25 | Qué son las entrevistas asíncronas y cómo grabar respuestas claras en video (2027) | `entrevistas-asincronas-video-2027` | Huntr (2026), WEF (2027) | `1600x900` `.webp` propio | build, SEO, pytest | `b518f4a` |
 | 2026-12-25 | Carreras de salud y tecnología médica en 2027: perfiles con mayor proyección | `carreras-salud-tecnologia-medica-2027` | WEF (2025), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | `b518f4a` |
 | 2026-12-25 | Git y control de versiones en 2027: explicado fácil para no programadores | `git-control-versiones-no-programadores-2027` | Git docs, GitHub Octoverse (2025) | `1600x900` `.webp` propio | build, SEO, pytest | `b518f4a` |
-| 2026-12-25 | Nómina vs. honorarios vs. contratista internacional en México 2027: diferencias clave | `nomina-honorarios-contratista-internacional-mexico-2027` | CONASAMI (dic 2026), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 7 |
-| 2026-12-25 | Agentes de IA en oficina en 2027: qué tareas sí automatizan y cuáles requieren supervisión | `agentes-ia-oficina-supervision-2027` | WEF (2027), Stack Overflow (2025) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 7 |
-| 2026-12-25 | Señales de una entrevista laboral desorganizada o de alto riesgo de rotación (2027) | `senales-entrevista-laboral-riesgo-2027` | FTC (2025), Huntr (2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 7 |
-| 2026-12-25 | Reconversión laboral después de los 40 años en 2027: habilidades transferibles con demanda | `reconversion-laboral-despues-40-2027` | WEF (2025), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 7 |
-| 2026-12-25 | Estadística básica para tomar mejores decisiones con datos en 2027 (sin fórmulas raras) | `estadistica-basica-decisiones-datos-2027` | BLS OOH (2026), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 7 |
-| 2026-12-25 | Cómo negociar salario en México en 2027 con rangos reales y sin regalarte | `negociar-salario-mexico-2027` | CONASAMI (dic 2026), IMCO (2026), STPS (2T 2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 7 |
+| 2026-12-25 | Nómina vs. honorarios vs. contratista internacional en México 2027: diferencias clave | `nomina-honorarios-contratista-internacional-mexico-2027` | CONASAMI (dic 2026), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | `6408cd6` |
+| 2026-12-25 | Agentes de IA en oficina en 2027: qué tareas sí automatizan y cuáles requieren supervisión | `agentes-ia-oficina-supervision-2027` | WEF (2027), Stack Overflow (2025) | `1600x900` `.webp` propio | build, SEO, pytest | `6408cd6` |
+| 2026-12-25 | Señales de una entrevista laboral desorganizada o de alto riesgo de rotación (2027) | `senales-entrevista-laboral-riesgo-2027` | FTC (2025), Huntr (2026) | `1600x900` `.webp` propio | build, SEO, pytest | `6408cd6` |
+| 2026-12-25 | Reconversión laboral después de los 40 años en 2027: habilidades transferibles con demanda | `reconversion-laboral-despues-40-2027` | WEF (2025), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | `6408cd6` |
+| 2026-12-25 | Estadística básica para tomar mejores decisiones con datos en 2027 (sin fórmulas raras) | `estadistica-basica-decisiones-datos-2027` | BLS OOH (2026), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | `6408cd6` |
+| 2026-12-25 | Cómo negociar salario en México en 2027 con rangos reales y sin regalarte | `negociar-salario-mexico-2027` | CONASAMI (dic 2026), IMCO (2026), STPS (2T 2026) | `1600x900` `.webp` propio | build, SEO, pytest | `6408cd6` |
+| 2026-12-25 | LinkedIn en 2027: ajustes concretos para aparecer en búsquedas de reclutadores | `linkedin-2027-ajustes-reclutadores` | SSi People (2026), Huntr (2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 8 |
+| 2026-12-25 | Semiconductores y manufactura avanzada en México hacia 2027: perfiles buscados | `semiconductores-manufactura-avanzada-mexico-2027` | WEF (2027), IMCO (2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 8 |
+| 2026-12-25 | Automatización sin código para operaciones y atención a clientes en 2027 | `automatizacion-sin-codigo-operaciones-2027` | WEF (2027), Stack Overflow (2025) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 8 |
+| 2026-12-25 | Trabajo remoto desde ciudades medianas de México en 2027: ventajas y retos reales | `trabajo-remoto-ciudades-medianas-mexico-2027` | INEGI ENOE (mayo 2026), CONASAMI (dic 2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 8 |
+| 2026-12-25 | Inglés técnico para leer documentación y seguir rúbricas de evaluación de IA (2027) | `ingles-tecnico-rubricas-ia-2027` | docs Python, WEF (2027) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 8 |
+| 2026-12-25 | Qué revisar en un contrato remoto internacional antes de firmar (2027) | `revisar-contrato-remoto-internacional-2027` | FTC (2025), CONASAMI (dic 2026) | `1600x900` `.webp` propio | build, SEO, pytest | Lote 8 |
