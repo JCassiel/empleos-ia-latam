@@ -62,9 +62,9 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 
 | # | Prioridad | Categoría | Tema propuesto | Intención |
 | --- | --- | --- | --- | --- |
-| 1 | Alta | `carreras-del-futuro` | Empleos verdes y de transición energética con demanda en México hacia 2027 | Descubrimiento / carrera |
-| 2 | Alta | `trabajo-y-empleo` | Salario mínimo vs. costo de vida en México 2027: cómo calcular tu ingreso real | Informativa / MXN |
-| 3 | Alta | `busqueda-de-empleo` | Cómo adaptar tu currículum a filtros ATS en 2027 sin exagerar habilidades | Acción / CV |
+| 1 | Publicado (`2026-12-25`) | `carreras-del-futuro` | Empleos verdes y de transición energética con demanda en México hacia 2027 (`empleos-verdes-mexico-2027`) | Descubrimiento / carrera |
+| 2 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Salario mínimo vs. costo de vida en México 2027: cómo calcular tu ingreso real (`salario-minimo-mexico-2027`) | Informativa / MXN |
+| 3 | Publicado (`2026-12-25`) | `busqueda-de-empleo` | Cómo adaptar tu currículum a filtros ATS en 2027 sin exagerar habilidades (`curriculum-filtros-ats-2027`) | Acción / CV |
 | 4 | Alta | `educacion` | SQL para no programadores: qué aprender en 30 días para análisis de negocio | Aprendizaje |
 | 5 | Alta | `herramientas-ia` | Cómo usar IA para preparar entrevistas laborales sin sonar robótico | Acción / entrevista |
 | 6 | Alta | `trabajo-y-empleo` | Trabajo híbrido vs. remoto vs. presencial en México: qué comparar en una oferta | Comparativa |
@@ -106,3 +106,6 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 2026-12-25 | Tecnologías que conviene aprender en 2027 (sin perder tiempo en modas) | `tecnologias-aprender-2027` | Stack Overflow (2025/2026), GitHub Octoverse (2025), docs Python/TS | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
 | 2026-12-25 | Habilidades de IA que pedirán las empresas en 2027 (más allá de saber chatear) | `habilidades-ia-empresas-2027` | WEF (2025/2027), Stack Overflow (2025) | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
 | 2026-12-25 | Cómo conseguir empleo remoto o híbrido en 2027 sin caer en vacantes falsas | `empleo-remoto-hibrido-2027-sin-estafas` | FTC Consumer Advice & Job Scams (2024–2025) | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
+| 2026-12-25 | Empleos verdes en México hacia 2027: qué áreas crecen con la transición energética | `empleos-verdes-mexico-2027` | OIT/IRENA (2026), IRENA WETO (2026), WEF (2027) | `1600x900` `.webp` | build, SEO, pytest | Lote 2 |
+| 2026-12-25 | Salario mínimo en México 2027: montos oficiales de CONASAMI y cómo calcular tu ingreso | `salario-minimo-mexico-2027` | CONASAMI (gob.mx, dic 2026) | `1600x900` `.webp` | build, SEO, pytest | Lote 2 |
+| 2026-12-25 | Cómo adaptar tu currículum a filtros ATS en 2027 sin exagerar habilidades | `curriculum-filtros-ats-2027` | Huntr (2026), SSi People (2026) | `1600x900` `.webp` | build, SEO, pytest | Lote 2 |
