@@ -10801,7 +10801,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # Noticias y blog (/noticias/): solo publica artículos con status=published,
     # approved_by no vacío y approved_at en formato YYYY-MM-DD.
     categories_html = "\n".join(
-        f'      <span class="noticias-cat-pill">{html.escape(label)}</span>'
+        f'      <li class="noticias-cat-pill">{html.escape(label)}</li>'
         for _, label in NOTICIAS_CATEGORIES
     )
     noticias_count_label = (
@@ -10836,6 +10836,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         for n in published_noticias
     ]
     noticias_feed_xml = build_feed(site["domain"], noticias_feed_items)
+
+    noticias_by_category = defaultdict(list)
+    for noticia in published_noticias:
+        noticias_by_category[noticia["category"]].append(noticia)
 
     for n in published_noticias:
         canonical = f"/noticias/{n['slug']}/"
@@ -10923,6 +10927,22 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 )
         except ImportError:
             body_html = "".join(f"<p>{html.escape(p)}</p>" for p in n["body_md"].split("\n\n") if p.strip())
+        related = [
+            item for item in noticias_by_category[n["category"]]
+            if item["slug"] != n["slug"]
+        ][:3]
+        related_html = ""
+        if related:
+            related_items = "".join(
+                f'<li><a href="/noticias/{html.escape(item["slug"], quote=True)}/">'
+                f'{html.escape(item["title"])}</a></li>'
+                for item in related
+            )
+            related_html = (
+                '<section class="noticia-related" aria-labelledby="titulo-noticias-relacionadas">'
+                '<h2 id="titulo-noticias-relacionadas">Más sobre este tema</h2>'
+                f"<ul>{related_items}</ul></section>"
+            )
         article_html = render_template(
             noticia_tpl,
             {
@@ -10941,6 +10961,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "body_html": body_html,
                 "referral_html": render_noticia_referral(n["referral_id"], noticias_referrals),
                 "sources_html": sources_html,
+                "related_html": related_html,
             },
         )
         pages[f"noticias/{n['slug']}/index.html"] = render_page(

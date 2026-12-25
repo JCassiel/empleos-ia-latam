@@ -184,15 +184,16 @@ def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):
     assert '<meta property="og:image" content="https://trabajaia.com/og-image.jpg">' in index
 
 
-def test_long_noticia_links_to_unique_section_headings(tmp_path, monkeypatch):
+def test_noticia_links_to_sections_and_related_articles(tmp_path, monkeypatch):
     noticias = tmp_path / "noticias"
     noticias.mkdir()
-    for slug, body in (
-        ("larga", "## Acción & datos\n\n### Detalle\n\n## Acción & datos\n\n## Paso tres\n\n## Paso cuatro"),
-        ("breve", "## Sección única"),
+    for slug, category, body in (
+        ("larga", "educacion", "## Acción & datos\n\n### Detalle\n\n## Acción & datos\n\n## Paso tres\n\n## Paso cuatro"),
+        ("breve", "educacion", "## Sección única"),
+        ("otro-tema", "herramientas-ia", "Contenido de otro tema"),
     ):
         (noticias / f"{slug}.md").write_text(
-            f'---\ntitle: "{slug}"\ndate: "2026-12-20"\n'
+            f'---\ntitle: "{slug}"\ncategory: "{category}"\ndate: "2026-12-20"\n'
             'status: "published"\napproved_by: "Manolo"\napproved_at: "2026-12-20"\n'
             f'---\n{body}',
             encoding="utf-8",
@@ -210,3 +211,9 @@ def test_long_noticia_links_to_unique_section_headings(tmp_path, monkeypatch):
     assert 'href="#detalle"' not in toc
     brief = (out / "noticias/breve/index.html").read_text(encoding="utf-8")
     assert 'class="noticia-toc"' not in brief
+    related = article.split('<h2 id="titulo-noticias-relacionadas">', 1)[1].split("</section>", 1)[0]
+    assert '<a href="/noticias/breve/">breve</a>' in related
+    assert '/noticias/larga/' not in related
+    assert '/noticias/otro-tema/' not in related
+    other = (out / "noticias/otro-tema/index.html").read_text(encoding="utf-8")
+    assert 'id="titulo-noticias-relacionadas"' not in other

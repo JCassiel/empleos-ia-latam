@@ -3392,7 +3392,9 @@ section{scroll-margin-top:90px}
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 .noticias-cat-pill {
   display: inline-flex;
