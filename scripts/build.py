@@ -10570,7 +10570,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             chips.append(job["level"])
         if job.get("salary"):
             chips.append(job["salary"])
-        chips.append(f"Vence {job['expires']}")
+        if job["source"] == "Jobicy":
+            chips.append(f"Vence {job['expires']}")
         chips_html = "".join(f"<span>{html.escape(c)}</span>" for c in chips)
         return (
             f'<article class="latam-card" data-geo="{_latam_geo_keys(job["geo"])}">'
@@ -10746,8 +10747,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "@type": "JobPosting",
             "title": job["title"],
             "description": job.get("excerpt") or job["title"],
-            "datePosted": job["published"],
-            "validThrough": job["expires"],
+            "datePosted": job.get("published"),
             "hiringOrganization": {"@type": "Organization", "name": job["company"]},
             "jobLocationType": "TELECOMMUTE",
             "directApply": False,
@@ -10771,6 +10771,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 eligibility[0] if len(eligibility) == 1 else eligibility
             )
 
+        published = job.get("published")
+        has_published_date = is_valid_date(published)
+        dates_html = (
+            f'Publicada <time datetime="{published}">{published}</time>. '
+            if has_published_date else ""
+        )
+        # El catálogo de Remote OK se depura por antigüedad. Solo Jobicy
+        # proporciona un vencimiento que podemos atribuir a la fuente.
+        if job["source"] == "Jobicy":
+            expires = job["expires"]
+            jobposting["validThrough"] = expires
+            dates_html += f'Vence según Jobicy el <time datetime="{expires}">{expires}</time>. '
+
         ficha = (
             '<section class="latam-wrap"><div class="latam-head">'
             '<p class="eyebrow">EMPLEOS LATAM · SIN REFERIDO</p>'
@@ -10780,19 +10793,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             + (f" · {html.escape(job['type'])}" if job.get("type") else "")
             + (f" · {html.escape(job['salary'])}" if job.get("salary") else "")
             + f"</p><p>{html.escape(job.get('excerpt', ''))}</p>"
-            f"<p>Publicada {html.escape(job['published'])} · vence {html.escape(job['expires'])}. "
+            f"<p>{dates_html}"
             "Esta vacante no tiene enlace de referido: aplicas directo en la "
             f"fuente, <a href=\"{html.escape(job['source_url'], quote=True)}\">{html.escape(job['source'])}</a>.</p>"
             f'<p><a class="latam-apply" href="{html.escape(job["apply_url"], quote=True)}" rel="noopener">Aplicar en {html.escape(job["source"])} →</a></p>'
             '<p><a href="/empleos-latam/">← Todos los empleos LATAM</a> · '
             '<a href="/empleos/">Vacantes de IA con referido verificado</a></p>'
             "</div></section>"
-            + _safe_jsonld_block(jobposting)
+            + (_safe_jsonld_block(jobposting) if has_published_date else "")
         )
         pages[f"empleos-latam/{job['slug']}/index.html"] = render_page(
             page_title=f"{job['title']} — {job['company']} (remoto {job['geo']})",
             meta_description=(
-                f"Remoto elegible desde {job['geo'][:40]} · vence {job['expires']} · "
+                f"Remoto elegible desde {job['geo'][:40]} · "
                 f"aplica en {job['source']} (sin referido)."
             )[:160],
             canonical_path=canonical,

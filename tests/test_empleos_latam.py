@@ -133,7 +133,7 @@ def test_excerpt_decodifica_entidades_html():
     assert "&hellip;" not in job["excerpt"]
 
 
-def test_jobposting_latam_uses_source_employment_and_geography(tmp_path, monkeypatch):
+def test_jobposting_latam_uses_source_employment_geography_and_dates(tmp_path, monkeypatch):
     import json
     import re
     import build as B
@@ -153,7 +153,16 @@ def test_jobposting_latam_uses_source_employment_and_geography(tmp_path, monkeyp
             "expiryDate": "2027-01-18T23:59:59+00:00",
         })
         jobs.append(job)
+    remoteok = normalize_remoteok({
+        "id": "7", "position": "Remota", "company": "Empresa",
+        "location": "Latin America", "date": "2026-12-19",
+        "url": "https://remoteok.com/remote-jobs/7",
+    })
+    jobs.append(remoteok)
+    unknown_date = {**jobs[0], "slug": "sin-fecha", "published": "", "title": "Sin fecha"}
+    jobs.append(unknown_date)
     load_json = B.load_json
+
     def load_fixture(path):
         return {"jobs": jobs} if path.name == "empleos_latam.json" else load_json(path)
 
@@ -161,12 +170,16 @@ def test_jobposting_latam_uses_source_employment_and_geography(tmp_path, monkeyp
     monkeypatch.setattr(B, "hoy_mexico", lambda: date(2026, 12, 25))
     out = tmp_path / "site"
     B.build_site(out)
+    articles = {}
     postings = {}
     for job in jobs:
         article = (out / "empleos-latam" / job["slug"] / "index.html").read_text()
+        articles[job["title"]] = article
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', article, flags=re.S)
         payloads = [json.loads(block) for block in blocks]
-        postings[job["title"]] = next(payload for payload in payloads if payload.get("@type") == "JobPosting")
+        postings[job["title"]] = next(
+            (payload for payload in payloads if payload.get("@type") == "JobPosting"), None
+        )
 
     assert postings["contrato"]["employmentType"] == ["CONTRACTOR", "PART_TIME"]
     assert postings["contrato"]["applicantLocationRequirements"] == [
@@ -177,3 +190,11 @@ def test_jobposting_latam_uses_source_employment_and_geography(tmp_path, monkeyp
     assert "applicantLocationRequirements" not in postings["global"]
     assert postings["pais"]["employmentType"] == "FULL_TIME"
     assert postings["pais"]["applicantLocationRequirements"] == {"@type": "Country", "name": "Brazil"}
+    assert postings["contrato"]["validThrough"] == "2027-01-18"
+    assert '<time datetime="2027-01-18">2027-01-18</time>' in articles["contrato"]
+    assert postings["Remota"]["datePosted"] == "2026-12-19"
+    assert "validThrough" not in postings["Remota"]
+    assert remoteok["expires"] not in articles["Remota"]
+    index = (out / "empleos-latam" / "index.html").read_text()
+    assert remoteok["expires"] not in index
+    assert postings["Sin fecha"] is None
