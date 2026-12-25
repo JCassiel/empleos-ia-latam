@@ -2,7 +2,12 @@
 
 Guía operativa breve y accionable para publicar piezas diarias enfocadas en **tráfico orgánico** y **Google Discover** dentro de `/noticias/` en TrabajaIA.
 
-> **Estado real de automatización:** **NO hay un cron ni publicación automática programada en este repositorio.** La generación de borradores (`scripts/new_noticia_draft.py`), la verificación de fuentes/cifras, la generación de portada 1600×900, el build (`scripts/build.py`) y el `commit`/`push` se ejecutan de forma **manual o bajo demanda**. Nada se despliega desde este flujo.
+> **Estado de automatización:** **ACTIVA** en **AntiGravity Automations**.
+> - **Nombre:** `TrabajaIA · Loop editorial diario Discover`
+> - **Proyecto:** Gangaka + TrabajaIA (cloud), enfocado exclusivamente en TrabajaIA (`empleos-ia-latam`).
+> - **Horario:** corrida diaria a las **9:00 a. m. GMT-6** (próxima ejecución reportada: **25 dic 2026, 9:00 a. m. GMT-6**).
+> - **Alcance por corrida:** publicar **1 pieza** siguiendo este documento (`docs/LOOP_EDITORIAL_DIARIO.md`), con los mismos criterios SEO/Discover, imagen `≥1600×900` sin texto, fuentes verificadas, enlaces internos a vacantes/referidos, validación, actualización del registro diario y del backlog, `commit`/`push` con hash y **sin despliegue**.
+> - **Cómo pausarla o editarla:** abre **AntiGravity Automations**, selecciona **«TrabajaIA · Loop editorial diario Discover»** y desde ahí puedes pausarla, reanudarla, cambiar el horario o editar sus instrucciones.
 
 ---
 
@@ -96,8 +101,8 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 
 | Fecha | Tema / Título | Slug | Fuentes principales | Imagen (dim.) | Validaciones | Commit |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-25 | Mejores empleos para 2027: qué perfiles crecen y por dónde empezar | `mejores-empleos-2027` | WEF (2025/2027), BLS (2026), IMCO/ENOE (2026) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
-| 2026-12-25 | Puestos mejor pagados hacia 2027: diferencias entre México (MXN) y EE. UU. (USD) | `puestos-mejor-pagados-2027` | BLS (mayo 2025), IMCO (2026), STPS/ENOE (2026) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
-| 2026-12-25 | Tecnologías que conviene aprender en 2027 (sin perder tiempo en modas) | `tecnologias-aprender-2027` | Stack Overflow (2025/2026), GitHub Octoverse (2025), docs Python/TS | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
-| 2026-12-25 | Habilidades de IA que pedirán las empresas en 2027 (más allá de saber chatear) | `habilidades-ia-empresas-2027` | WEF (2025/2027), Stack Overflow (2025) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
-| 2026-12-25 | Cómo conseguir empleo remoto o híbrido en 2027 sin caer en vacantes falsas | `empleo-remoto-hibrido-2027-sin-estafas` | FTC Consumer Advice & Job Scams (2024–2025) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
+| 2026-12-25 | Mejores empleos para 2027: qué perfiles crecen y por dónde empezar | `mejores-empleos-2027` | WEF (2025/2027), BLS (2026), IMCO/ENOE (2026) | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
+| 2026-12-25 | Puestos mejor pagados hacia 2027: diferencias entre México (MXN) y EE. UU. (USD) | `puestos-mejor-pagados-2027` | BLS (mayo 2025), IMCO (2026), STPS/ENOE (2026) | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
+| 2026-12-25 | Tecnologías que conviene aprender en 2027 (sin perder tiempo en modas) | `tecnologias-aprender-2027` | Stack Overflow (2025/2026), GitHub Octoverse (2025), docs Python/TS | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
+| 2026-12-25 | Habilidades de IA que pedirán las empresas en 2027 (más allá de saber chatear) | `habilidades-ia-empresas-2027` | WEF (2025/2027), Stack Overflow (2025) | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
+| 2026-12-25 | Cómo conseguir empleo remoto o híbrido en 2027 sin caer en vacantes falsas | `empleo-remoto-hibrido-2027-sin-estafas` | FTC Consumer Advice & Job Scams (2024–2025) | `1600x900` `.webp` | build, SEO, pytest | `63ca519` |
