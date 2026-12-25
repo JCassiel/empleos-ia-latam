@@ -1,12 +1,6 @@
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "site"
-
-
-def test_mi_cuenta_page_generated_and_accessible():
-    page = DIST / "mi-cuenta" / "index.html"
-    assert page.is_file(), "dist/mi-cuenta/index.html debe generarse en el build"
+def test_mi_cuenta_page_generated_and_accessible(generated_site):
+    page = generated_site / "mi-cuenta" / "index.html"
+    assert page.is_file(), "site/mi-cuenta/index.html debe generarse en el build"
     html = page.read_text(encoding="utf-8")
 
     assert "<h1 id=\"cuenta-titulo\">Mi cuenta</h1>" in html
@@ -21,13 +15,13 @@ def test_mi_cuenta_page_generated_and_accessible():
     assert "/mi-cuenta.css" in html
 
 
-def test_header_links_to_mi_cuenta():
-    home = (DIST / "index.html").read_text(encoding="utf-8")
+def test_header_links_to_mi_cuenta(generated_site):
+    home = (generated_site / "index.html").read_text(encoding="utf-8")
     assert 'href="/mi-cuenta/"' in home
 
 
-def test_mi_cuenta_css_supports_reduced_motion():
-    css = (DIST / "mi-cuenta.css").read_text(encoding="utf-8")
+def test_mi_cuenta_css_supports_reduced_motion(generated_site):
+    css = (generated_site / "mi-cuenta.css").read_text(encoding="utf-8")
     assert "prefers-reduced-motion: reduce" in css
     assert "var(--canvas)" in css
     assert "var(--surface)" in css
