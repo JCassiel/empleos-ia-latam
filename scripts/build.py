@@ -1166,6 +1166,24 @@ def is_en_ready_role(role: dict[str, Any]) -> bool:
     return bool(role.get("summary_en") and role.get("type_en"))
 
 
+def localize_guide_job_links(body_html: str, english_role_ids: set[str], domain: str) -> str:
+    """Enlaza la ficha inglesa cuando existe y marca la alternativa en español."""
+    pattern = re.compile(
+        rf'<a href="(?:https://{re.escape(domain)})?/empleos/(?P<role>[a-z0-9-]+)/?'
+        r'(?P<suffix>[?#][^"]*)?"(?P<attrs>[^<>]*)>'
+    )
+
+    def replace_link(match: re.Match[str]) -> str:
+        role_id = match["role"]
+        suffix = match["suffix"] or ""
+        attrs = re.sub(r"""\s+hreflang=(?:"[^"]*"|'[^']*')""", "", match["attrs"], flags=re.I)
+        if role_id in english_role_ids:
+            return f'<a href="/en/jobs/{role_id}/{suffix}"{attrs}>'
+        return f'<a href="/empleos/{role_id}/{suffix}" hreflang="es"{attrs}>'
+
+    return pattern.sub(replace_link, body_html)
+
+
 def is_en_ready_platform(platform: dict[str, Any]) -> bool:
     """True si una plataforma tiene sus campos _en para publicarse en /en/.
 
@@ -9347,6 +9365,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         if r["status"] == "open" and r["platform_id"] in active_ids
         and (r["mexico_eligible"] or str(r.get("location", "")).startswith("Remoto · "))
     ]
+    closed_roles = [role for role in roles if role["status"] == "closed"]
     mx_roles_count = sum(1 for r in open_roles if r["mexico_eligible"] is True)
     # Conteo Empleos LATAM vivas para el toggle segmentado del hero
     # (estilo Humans Wanted, 19 dic): misma regla de expiración que la
@@ -13178,6 +13197,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         lang_switch_url="/guias/",
     )
     sitemap_paths.append("/en/guides/")
+    english_role_ids = {role["id"] for role in open_roles + closed_roles if is_en_ready_role(role)}
     for post in posts_en:
         others = [p for p in posts_en if p["slug"] != post["slug"]][:3]
         en_more_posts_html = ""
@@ -13236,7 +13256,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "platform_html": en_platform_html,
                 "deck_html": post_deck_key_points_html(post, "en")[0],
                 "key_points_html": post_deck_key_points_html(post, "en")[1],
-                "body_html": post["body_html"],
+                "body_html": localize_guide_job_links(post["body_html"], english_role_ids, site["domain"]),
                 "image_html": en_image_html,
                 "share_url": whatsapp_share_url(
                     f"{post['title']} — TrabajaIA",
@@ -14866,7 +14886,6 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
 
     # Las fichas históricas permanecen accesibles sin marcado JobPosting
     # ni enlaces de postulación. Los listados se construyen con open_roles.
-    closed_roles = [role for role in roles if role["status"] == "closed"]
     for role in closed_roles:
         es_path = f"/empleos/{role['id']}/"
         en_path = f"/en/jobs/{role['id']}/"

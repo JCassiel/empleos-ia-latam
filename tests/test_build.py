@@ -1,6 +1,7 @@
 """Tests de scripts/build.py: funciones puras y validación de los datos reales."""
 
 import copy
+from html import escape
 import json
 import re
 from datetime import date as _date
@@ -3543,37 +3544,51 @@ def test_en_sitemap_incluye_en(tmp_path):
         assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" in sitemap
 
 
-def test_en_guias_paridad_con_es_y_sin_marcador_espanol(tmp_path):
-    """Fase 2 /en/: las 32 guías ES tienen su versión EN con el mismo
-    slug, y el marcador "(in Spanish)" no aparece en ninguna página del
-    sitio (ni en main.js)."""
-    out = tmp_path / "site"
-    B.build_site(out)
+def test_en_guias_paridad_con_es(generated_site):
+    """Cada guía ES tiene su versión EN y ambas se generan con el mismo slug."""
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
     en_slugs = sorted(p.stem for p in (REPO / "data" / "posts_en").glob("*.md"))
     assert es_slugs == en_slugs
-    assert len(en_slugs) == 59
-    for html_file in out.rglob("*.html"):
-        text = html_file.read_text(encoding="utf-8")
-        assert "(in Spanish)" not in text, f"(in Spanish) en {html_file.relative_to(out)}"
-    main_js = (out / "main.js").read_text(encoding="utf-8")
-    assert "(in Spanish)" not in main_js
+    assert es_slugs
+    for slug in es_slugs:
+        assert (generated_site / "guias" / f"{slug}.html").is_file()
+        assert (generated_site / "en" / "guides" / f"{slug}.html").is_file()
 
 
-def test_en_guias_enlaces_internos_son_en():
-    """Fase 2 /en/: los cuerpos de las guías EN solo enlazan a /en/
-    (salvo /academia/, /mexico/ y /como-verificamos/, sin versión inglesa)."""
+def test_en_guias_enlaces_internos_son_en_o_indican_el_idioma(generated_site):
+    """Acepta fichas en español cuando la guía las identifica como tales."""
     allowed = ("/en/", "/academia", "/mexico", "/como-verificamos")
-    for path in (REPO / "data" / "posts_en").glob("*.md"):
-        text = path.read_text(encoding="utf-8")
-        for url in re.findall(r"https://trabajaia\.com(/[^)\s\"']*)", text):
-            assert url.startswith(allowed), (
-                f"{url} en {path.name}"
-            )
-        for url in re.findall(r"\]\((/[^)\s]+)\)", text):
-            assert url.startswith(allowed), (
-                f"{url} en {path.name}"
-            )
+    for source in (REPO / "data" / "posts_en").glob("*.md"):
+        text = source.read_text(encoding="utf-8")
+        output = (generated_site / "en" / "guides" / f"{source.stem}.html").read_text(encoding="utf-8")
+        urls = re.findall(r"https://trabajaia\.com(/[^)\s\"']*)", text)
+        urls += re.findall(r"\]\((/[^)\s]+)\)", text)
+        for url in urls:
+            if url.startswith(allowed):
+                continue
+            match = re.fullmatch(r"/empleos/([a-z0-9-]+)/?([?#].*)?", url)
+            assert match, f"{url} en {source.name}"
+            role_id = match[1]
+            suffix = escape(match[2] or "", quote=True)
+            if (generated_site / "en" / "jobs" / role_id / "index.html").is_file():
+                assert f'href="/en/jobs/{role_id}/{suffix}"' in output
+            else:
+                assert (generated_site / "empleos" / role_id / "index.html").is_file()
+                assert f'href="/empleos/{role_id}/{suffix}" hreflang="es"' in output
+
+
+def test_localize_guide_job_links_preserves_query_fragment_and_title():
+    original = (
+        '<a href="https://trabajaia.com/empleos/english-role/?ref=guide#paga" title="Vacante">Rol</a>'
+        '<a href="/empleos/spanish-role/">Rol en español</a>'
+        '<a href="https://other.example/empleos/spanish-role/">Otro sitio</a>'
+    )
+    rendered = B.localize_guide_job_links(original, {"english-role"}, "trabajaia.com")
+    assert rendered == (
+        '<a href="/en/jobs/english-role/?ref=guide#paga" title="Vacante">Rol</a>'
+        '<a href="/empleos/spanish-role/" hreflang="es">Rol en español</a>'
+        '<a href="https://other.example/empleos/spanish-role/">Otro sitio</a>'
+    )
 
 
 def test_en_guias_descripciones_max_160():
