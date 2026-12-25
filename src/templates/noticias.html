@@ -19,5 +19,17 @@
     </div>
 {{{ noticias_list_html }}}
     <p class="section-meta noticias-related-links">Mientras tanto, explora <a href="/empleos/">vacantes abiertas</a>, <a href="/guias/">guías prácticas</a> y <a href="/plataformas/">plataformas verificadas</a>.</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form job-newsletter" aria-label="Recibir novedades y vacantes por correo">
+      <label for="noticias-email">Recibe cada semana las vacantes nuevas que sí aceptan desde México y LATAM, sin spam.</label>
+      <div class="email-row">
+        <input type="email" id="noticias-email" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <input type="hidden" value="1" name="embed">
+        <input type="hidden" value="es" name="tag">
+        <input type="hidden" value="es" name="metadata__idioma">
+        <input type="hidden" value="noticias" name="metadata__origen">
+        <button class="btn btn--primary" type="submit">Quiero recibirlas</button>
+      </div>
+      <p class="form-note" role="status">Al enviar se abre Buttondown para completar el alta; revisa tu correo para confirmar. ¿Prefieres avisos al momento? <a href="https://t.me/trabajaia" target="_blank" rel="noopener">Únete en Telegram</a>.</p>
+    </form>
   </div>
 </section>
