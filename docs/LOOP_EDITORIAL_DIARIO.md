@@ -310,3 +310,17 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 2026-12-25 | Qué es un tablero Kanban y cómo usarlo en tu trabajo diario en 2027 | `que-es-kanban-tablero-tareas-oficina-2027` | WEF (2027), Huntr (2026) | `1600x900` `.webp` (Pexels ID 36123565) | build, SEO, pytest | Lote 51 |
 | 2026-12-25 | Cómo destacar en una entrevista sin experiencia previa en 2027 | `como-destacar-entrevista-sin-experiencia-previa-2027` | Huntr (2026), INEGI ENOE | `1600x900` `.webp` (Pexels ID 8134161) | build, SEO, pytest | Lote 51 |
 | 2026-12-25 | Automatización de procesos (RPA) e IA en 2027: perfiles con mayor demanda | `empleos-automatizacion-procesos-rpa-ia-2027` | WEF (2027), IMCO (2026) | `1600x900` `.webp` (Pexels ID 40127197) | build, SEO, pytest | Lote 51 |
+| 2026-12-25 | Jornada laboral de 40 horas en México: qué cambia desde el 1 de enero de 2027 | `jornada-laboral-40-horas-mexico-2027-calendario` | STPS FAQ & Boletín 136/2026, DOF (16 dic 2026), Segundo Informe Gob. MX | `1600x900` `.webp` (ilustración propia TrabajaIA, 129.5 KB) | `test_noticias.py`, validación de esquema/metadatos/enlaces/imagen | Pendiente de push (HTTP 403) |
+
+---
+
+## 7. Backlog adicional de alta intención (México 2027, tras agotarse los 32 temas iniciales)
+
+| # | Prioridad | Categoría | Tema propuesto | Intención |
+| --- | --- | --- | --- | --- |
+| 33 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Jornada laboral de 40 horas en México: qué cambia desde el 1 de enero de 2027 (`jornada-laboral-40-horas-mexico-2027-calendario`) | Reforma LFT / Discover MX |
+| 34 | Pendiente | `trabajo-y-empleo` | Ley Silla en México en 2027: descansos obligatorios y derechos en trabajos de pie (`ley-silla-mexico-2027-descansos-obligatorios`) | Derechos laborales MX |
+| 35 | Pendiente | `trabajo-y-empleo` | NOM-037 de Teletrabajo en México en 2027: apoyos de luz, internet y desconexión digital (`nom-037-teletrabajo-mexico-2027-derechos`) | Home office / MX |
+| 36 | Pendiente | `trabajo-y-empleo` | IMSS para trabajadores independientes y remotos en México en 2027: cómo cotizar (`imss-trabajadores-independientes-mexico-2027`) | Seguridad social / freelance |
+| 37 | Pendiente | `trabajo-y-empleo` | RESICO en México para freelancers que cobran en USD en 2027: reglas clave del SAT (`resico-freelancers-dolares-mexico-2027`) | Fiscal / remoto USD |
+
