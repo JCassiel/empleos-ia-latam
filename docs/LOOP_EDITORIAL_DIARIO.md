@@ -1,0 +1,103 @@
+# Loop editorial diario — TrabajaIA (`/noticias/`)
+
+Guía operativa breve y accionable para publicar piezas diarias enfocadas en **tráfico orgánico** y **Google Discover** dentro de `/noticias/` en TrabajaIA.
+
+> **Estado real de automatización:** **NO hay un cron ni publicación automática programada en este repositorio.** La generación de borradores (`scripts/new_noticia_draft.py`), la verificación de fuentes/cifras, la generación de portada 1600×900, el build (`scripts/build.py`) y el `commit`/`push` se ejecutan de forma **manual o bajo demanda**. Nada se despliega desde este flujo.
+
+---
+
+## 1. Objetivo editorial y ruta elegida
+
+- **Objetivo:** captar tráfico orgánico y Google Discover en español de México con piezas claras, útiles, honestas y verificables sobre empleo, salarios, tecnología, inteligencia artificial y trabajo remoto/híbrido.
+- **Ruta editorial:** `/noticias/` (`data/noticias/*.md`, plantilla `src/templates/noticia.html`, RSS `/noticias/feed.xml`, sitemap automático y JSON-LD `BlogPosting`).
+- **Por qué `/noticias/` y no `/guias/` (`data/posts/`):** `/noticias/` fue diseñada en el repo específicamente para Discover (portada 1600×900, bloque «En corto», sección de fuentes verificadas, JSON-LD `BlogPosting` y feed dedicado). `/guias/` conserva las guías evergreen de plataformas y entrenamiento de IA; ambas secciones se enlazan internamente.
+- **Referidos:** `data/noticias_referrals.json` permanece deshabilitado por defecto (`enabled: false`, `url: ""`). Las piezas enlazan internamente a `/empleos/`, `/mejor-pagadas/`, `/con-vacantes-hoy/`, `/plataformas/` y `/plataforma/<id>/`, donde ya operan los referidos activos de `data/platforms.json` (`mercor`, `alignerr`, `micro1`, `terac`, `begun`, `anyoneai`, `ypai`).
+
+---
+
+## 2. Criterios de selección y anti-duplicación
+
+Antes de elegir el tema del día:
+
+1. Revisa el inventario existente en `data/noticias/` y `data/posts/` (`ls data/noticias data/posts`).
+2. Verifica que el ángulo no repita un slug o intención ya cubierta. Si existe una guía evergreen relacionada, **enlazala** en lugar de duplicarla.
+3. Prioriza temas con intención clara de búsqueda (¿qué?, ¿cuánto?, ¿cómo?, ¿cuáles?), utilidad inmediata y respaldo en fuentes primarias.
+
+---
+
+## 3. Plantilla editorial estándar (formato Discover / escaneable)
+
+Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de incluir:
+
+1. **Titular claro y honesto** (gancho real, cero clickbait, sin promesas de empleo o ingresos).
+2. **Introducción con gancho + dolor real del lector** en las primeras 2–3 líneas.
+3. **Bloque «En corto»** (`en_corto:` en frontmatter, 3 viñetas verificables).
+4. **Desarrollo escaneable** con subtítulos `##`, párrafos cortos, listas y al menos **una tabla comparativa o checklist** cuando aporte.
+5. **Separación explícita:** dato observado vs. estimación/proyección vs. recomendación editorial (indicando año, país/mercado, moneda y metodología).
+6. **Sección «Veredicto editorial»** accionable en 3 pasos.
+7. **Preguntas frecuentes (FAQ)** útiles y directas (2–3 preguntas).
+8. **CTA natural + enlaces internos** hacia vacantes, herramientas de TrabajaIA y otras notas relacionadas.
+9. **Nota de fuentes** y lista `sources:` con URL exacta y fecha.
+
+---
+
+## 4. Checklist diario (fuentes, imagen, SEO, QA y git)
+
+- [ ] **Anti-duplicación:** revisado `data/noticias/` y `data/posts/`.
+- [ ] **Fuentes y cifras:** fuentes primarias o reconocidas con URL exacta y fecha; cero cifras, salarios, rankings o citas inventadas.
+- [ ] **Imagen principal 1600×900:** formato `.webp` en `src/assets/noticias/<slug>.webp`, dimensiones exactas **1600×900 px**, peso razonable (< 250 KB), **sin texto, sin letras, sin números, sin logos ni marcas de agua**, relevante y alegre, con `cover_alt` descriptivo.
+- [ ] **SEO / Discover:** `slug` corto en kebab-case, `title` y `description` únicos (<= 155 caracteres), `category` válida, `date`/`updated`, `BlogPosting` JSON-LD automático, inclusión en `/noticias/`, `/noticias/feed.xml` y `/sitemap.xml`.
+- [ ] **Enlaces internos/referidos:** enlaces limpios a vacantes/plataformas/herramientas de TrabajaIA y cruce entre notas relacionadas; sin afiliados inventados.
+- [ ] **QA técnico:** ejecutar `python3 scripts/build.py` y `pytest -q`; revisar que no existan títulos/descripciones duplicados ni enlaces internos rotos.
+- [ ] **Git (sin despliegue):** verificar `git status` para no incluir cambios ajenos ni secretos, hacer `commit` claro y `push origin master`. **NO desplegar.**
+
+---
+
+## 5. Backlog inicial priorizado (32 temas)
+
+| # | Prioridad | Categoría | Tema propuesto | Intención |
+| --- | --- | --- | --- | --- |
+| 1 | Alta | `carreras-del-futuro` | Empleos verdes y de transición energética con demanda en México hacia 2027 | Descubrimiento / carrera |
+| 2 | Alta | `trabajo-y-empleo` | Salario mínimo vs. costo de vida en México 2027: cómo calcular tu ingreso real | Informativa / MXN |
+| 3 | Alta | `busqueda-de-empleo` | Cómo adaptar tu currículum a filtros ATS en 2027 sin exagerar habilidades | Acción / CV |
+| 4 | Alta | `educacion` | SQL para no programadores: qué aprender en 30 días para análisis de negocio | Aprendizaje |
+| 5 | Alta | `herramientas-ia` | Cómo usar IA para preparar entrevistas laborales sin sonar robótico | Acción / entrevista |
+| 6 | Alta | `trabajo-y-empleo` | Trabajo híbrido vs. remoto vs. presencial en México: qué comparar en una oferta | Comparativa |
+| 7 | Alta | `carreras-del-futuro` | Perfiles de ciberseguridad junior: qué piden las vacantes reales en 2027 | Carrera / tech |
+| 8 | Alta | `busqueda-de-empleo` | Preguntas clave que conviene hacer al reclutador antes de aceptar un empleo remoto | Acción / entrevista |
+| 9 | Media | `trabajo-y-empleo` | Sueldo bruto vs. neto en México: impuestos, prestaciones y qué revisar en tu contrato | Financiera / MX |
+| 10 | Media | `educacion` | Python o Excel avanzado: qué conviene aprender primero según tu profesión | Comparativa |
+| 11 | Media | `herramientas-ia` | Privacidad de datos al usar IA en el trabajo: qué nunca debes pegar en un chat | Seguridad / riesgo |
+| 12 | Media | `carreras-del-futuro` | Empleos de logística y nearshoring en el norte de México (Monterrey, Saltillo, Tijuana) | Regional / MX |
+| 13 | Media | `trabajo-y-empleo` | Inglés laboral para empleos remotos en USD: nivel real que piden (sin perfección) | Descubrimiento / idioma |
+| 14 | Media | `busqueda-de-empleo` | Cómo armar un portafolio sin experiencia laboral previa (3 proyectos pequeños) | Acción / portafolio |
+| 15 | Media | `educacion` | Certificaciones gratuitas y oficiales en nube y datos: cómo elegir sin acumular diplomas | Educación |
+| 16 | Media | `herramientas-ia` | Cómo detectar errores y alucinaciones cuando revisas texto o código generado por IA | Habilidad práctica |
+| 17 | Media | `trabajo-y-empleo` | Trabajos en CDMX, Guadalajara y Monterrey: qué sectores concentran vacantes formales | Regional / MX |
+| 18 | Media | `busqueda-de-empleo` | Qué son las entrevistas asíncronas y cómo grabar respuestas claras en video | Acción / entrevista |
+| 19 | Media | `carreras-del-futuro` | Carreras de salud y tecnología médica: roles con mayor proyección demográfica | Sector |
+| 20 | Media | `educacion` | Git y control de versiones explicado para quienes vienen de finanzas, datos o diseño | Aprendizaje |
+| 21 | Baja | `trabajo-y-empleo` | Diferencias entre contrato por nómina, honorarios y contratista internacional | Legal / fiscal MX |
+| 22 | Baja | `herramientas-ia` | Agentes de IA en oficina: qué tareas sí automatizan hoy y cuáles requieren supervisión | Tendencia |
+| 23 | Baja | `busqueda-de-empleo` | Señales de una entrevista laboral desorganizada o de alto riesgo de rotación | Prevención |
+| 24 | Baja | `carreras-del-futuro` | Reconversión laboral después de los 40 años: habilidades transferibles con demanda | Inclusión / carrera |
+| 25 | Baja | `educacion` | Estadística básica para tomar decisiones con datos (promedio vs. mediana y sesgos) | Aprendizaje |
+| 26 | Baja | `trabajo-y-empleo` | Cómo negociar salario en México con rangos de mercado y sin decir una cifra primero | Acción / salario |
+| 27 | Baja | `busqueda-de-empleo` | LinkedIn en 2027: ajustes concretos para aparecer en búsquedas de reclutadores | Acción / perfil |
+| 28 | Baja | `carreras-del-futuro` | Industria de semiconductores y manufactura avanzada en México: perfiles buscados | Sector / MX |
+| 29 | Baja | `herramientas-ia` | Automatización sin código para operaciones y atención a clientes: casos realistas | Práctica |
+| 30 | Baja | `trabajo-y-empleo` | Trabajo remoto desde ciudades medianas de México (Querétaro, Mérida, Puebla): pros y retos | Regional / MX |
+| 31 | Baja | `educacion` | Inglés técnico para leer documentación y seguir rúbricas de evaluación de IA | Aprendizaje |
+| 32 | Baja | `busqueda-de-empleo` | Qué revisar en un contrato remoto internacional antes de firmar (pagos, IP y cancelación) | Prevención |
+
+---
+
+## 6. Registro diario
+
+| Fecha | Tema / Título | Slug | Fuentes principales | Imagen (dim.) | Validaciones | Commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | Mejores empleos para 2027: qué perfiles crecen y por dónde empezar | `mejores-empleos-2027` | WEF (2025/2027), BLS (2026), IMCO/ENOE (2026) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
+| 2026-12-25 | Puestos mejor pagados hacia 2027: diferencias entre México (MXN) y EE. UU. (USD) | `puestos-mejor-pagados-2027` | BLS (mayo 2025), IMCO (2026), STPS/ENOE (2026) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
+| 2026-12-25 | Tecnologías que conviene aprender en 2027 (sin perder tiempo en modas) | `tecnologias-aprender-2027` | Stack Overflow (2025/2026), GitHub Octoverse (2025), docs Python/TS | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
+| 2026-12-25 | Habilidades de IA que pedirán las empresas en 2027 (más allá de saber chatear) | `habilidades-ia-empresas-2027` | WEF (2025/2027), Stack Overflow (2025) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |
+| 2026-12-25 | Cómo conseguir empleo remoto o híbrido en 2027 sin caer en vacantes falsas | `empleo-remoto-hibrido-2027-sin-estafas` | FTC Consumer Advice & Job Scams (2024–2025) | `1600x900` `.webp` | build, SEO, pytest | Ver `git log -1` |

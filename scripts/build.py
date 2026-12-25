@@ -10897,7 +10897,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical,
             content_html=article_html,
             active_nav="noticias",
-            og_image=og_image or None,
+            og_image=(n["cover_image"] if n["cover_image"] else None),
         )
         sitemap_paths.append(canonical)
 
@@ -14862,6 +14862,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             for image_file in BLOG_IMAGES_DIR.iterdir():
                 if image_file.is_file() and image_file.suffix.lower() in BLOG_IMAGE_EXTENSIONS:
                     shutil.copy2(image_file, dest_blog / image_file.name)
+
+        noticias_assets_dir = ASSETS_DIR / "noticias"
+        if noticias_assets_dir.is_dir():
+            dest_noticias_assets = tmp_dir / "assets" / "noticias"
+            dest_noticias_assets.mkdir(parents=True, exist_ok=True)
+            for image_file in noticias_assets_dir.iterdir():
+                if image_file.is_file() and image_file.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+                    shutil.copy2(image_file, dest_noticias_assets / image_file.name)
 
         publish_directory(tmp_dir, out_dir)
 

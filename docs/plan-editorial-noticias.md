@@ -67,3 +67,8 @@ La configuración de referidos vive en `data/noticias_referrals.json`.
 - Cuando Manolo agregue un enlace real aprobado (`"enabled": true` y `"url": "https://..."`), el bloque se renderiza con:
   - Aviso claro en español indicando que TrabajaIA puede recibir una comisión sin costo extra para el lector.
   - Atributo `rel="sponsored nofollow noopener"` y `target="_blank"`.
+
+## 4. Operación diaria, backlog y registro
+
+Consulta [LOOP_EDITORIAL_DIARIO.md](LOOP_EDITORIAL_DIARIO.md) para el checklist operativo diario, el backlog priorizado de 32 temas y la tabla de registro del lote inicial publicado el 2026-12-25.
+
