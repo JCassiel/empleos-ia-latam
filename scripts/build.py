@@ -10893,9 +10893,24 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "height": 900,
             }
         jsonld_html = _safe_jsonld_block(jsonld_obj)
+        toc_html = ""
         try:
-            import markdown as _md
-            body_html = _md.markdown(n["body_md"], extensions=["extra"])
+            from markdown import Markdown
+            from markdown.extensions.toc import TocExtension
+
+            renderer = Markdown(extensions=["extra", TocExtension(toc_depth="2-2", marker="")])
+            body_html = renderer.convert(n["body_md"])
+            if len(renderer.toc_tokens) >= 4:
+                toc_items = []
+                for section in renderer.toc_tokens:
+                    anchor = html.escape(section["id"], quote=True)
+                    label = html.escape(html.unescape(section["name"]))
+                    toc_items.append(f'<li><a href="#{anchor}">{label}</a></li>')
+                toc_html = (
+                    '<nav class="noticia-toc" aria-label="En esta nota">'
+                    '<p><strong>En esta nota</strong></p>'
+                    f'<ol>{"".join(toc_items)}</ol></nav>'
+                )
         except ImportError:
             body_html = "".join(f"<p>{html.escape(p)}</p>" for p in n["body_md"].split("\n\n") if p.strip())
         article_html = render_template(
@@ -10912,6 +10927,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "reading_time_label": f"{n['reading_minutes']} min de lectura",
                 "en_corto_html": en_corto_html,
                 "cover_html": cover_html,
+                "toc_html": toc_html,
                 "body_html": body_html,
                 "referral_html": render_noticia_referral(n["referral_id"], noticias_referrals),
                 "sources_html": sources_html,

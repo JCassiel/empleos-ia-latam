@@ -176,3 +176,31 @@ def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):
     index = (out / "noticias/index.html").read_text(encoding="utf-8")
     assert '<meta property="og:type" content="website">' in index
     assert '<meta property="og:image" content="https://trabajaia.com/og-image.jpg">' in index
+
+
+def test_long_noticia_links_to_unique_section_headings(tmp_path, monkeypatch):
+    noticias = tmp_path / "noticias"
+    noticias.mkdir()
+    for slug, body in (
+        ("larga", "## Acción & datos\n\n### Detalle\n\n## Acción & datos\n\n## Paso tres\n\n## Paso cuatro"),
+        ("breve", "## Sección única"),
+    ):
+        (noticias / f"{slug}.md").write_text(
+            f'---\ntitle: "{slug}"\ndate: "2026-12-20"\n'
+            'status: "published"\napproved_by: "Manolo"\napproved_at: "2026-12-20"\n'
+            f'---\n{body}',
+            encoding="utf-8",
+        )
+    published_noticias = build_mod.load_noticias(noticias)
+    monkeypatch.setattr(build_mod, "load_noticias", lambda: published_noticias)
+    out = tmp_path / "site"
+    build_mod.build_site(out)
+    article = (out / "noticias/larga/index.html").read_text(encoding="utf-8")
+    toc = article.split('<nav class="noticia-toc" aria-label="En esta nota">', 1)[1].split("</nav>", 1)[0]
+    assert 'href="#accion-datos">Acción &amp; datos</a>' in toc
+    assert 'href="#accion-datos_1">Acción &amp; datos</a>' in toc
+    assert '<h2 id="accion-datos">' in article
+    assert '<h2 id="accion-datos_1">' in article
+    assert 'href="#detalle"' not in toc
+    brief = (out / "noticias/breve/index.html").read_text(encoding="utf-8")
+    assert 'class="noticia-toc"' not in brief

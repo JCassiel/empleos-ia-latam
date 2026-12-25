@@ -3524,6 +3524,16 @@ section{scroll-margin-top:90px}
   color: var(--muted);
   font-size: 0.85rem;
 }
+.noticia-toc {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.noticia-toc p { margin: 0 0 0.5rem; }
+.noticia-toc ol { margin: 0; padding-inline-start: 1.35rem; }
+.noticia-toc li + li { margin-top: 0.35rem; }
+.noticia-post .post-content h2[id] { scroll-margin-top: 1rem; }
 .noticia-sources {
   margin: 1.5rem 0;
   padding: 1rem 1.25rem;
