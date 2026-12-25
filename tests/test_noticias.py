@@ -150,3 +150,29 @@ def test_sitemap_uses_editorial_dates(tmp_path, monkeypatch):
     assert entries[prefix + "corregida/"] == "2026-12-22"
     assert entries[prefix + "fecha-anterior/"] == "2026-12-21"
     assert entries[prefix + "fecha-invalida/"] == "2026-12-19"
+
+
+def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):
+    noticias = tmp_path / "noticias"
+    noticias.mkdir()
+    (noticias / "nota.md").write_text(
+        '---\ntitle: "Una nota"\ndate: "2026-12-20"\nupdated: "2026-12-22"\n'
+        'status: "published"\napproved_by: "Manolo"\napproved_at: "2026-12-20"\n'
+        'cover_image: "https://example.org/portada.webp"\ncover_alt: "Escritorio"\n'
+        '---\nTexto',
+        encoding="utf-8",
+    )
+    published_noticias = build_mod.load_noticias(noticias)
+    monkeypatch.setattr(build_mod, "load_noticias", lambda: published_noticias)
+    out = tmp_path / "site"
+    build_mod.build_site(out)
+    article = (out / "noticias/nota/index.html").read_text(encoding="utf-8")
+    assert '<meta property="og:type" content="article">' in article
+    assert '<meta property="og:image" content="https://example.org/portada.webp">' in article
+    assert '<meta name="twitter:image" content="https://example.org/portada.webp">' in article
+    assert '<meta property="og:image:alt" content="Escritorio">' in article
+    assert '<meta property="article:published_time" content="2026-12-20">' in article
+    assert '<meta property="article:modified_time" content="2026-12-22">' in article
+    index = (out / "noticias/index.html").read_text(encoding="utf-8")
+    assert '<meta property="og:type" content="website">' in index
+    assert '<meta property="og:image" content="https://trabajaia.com/og-image.jpg">' in index

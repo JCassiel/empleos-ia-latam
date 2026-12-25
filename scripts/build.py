@@ -9702,7 +9702,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "meta_description": meta_description,
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
                 "domain": site["domain"],
-                "og_image": og_image,
+                "og_image_url": (
+                    og_image if og_image.startswith("https://")
+                    else f"https://{site['domain']}/{og_image.lstrip('/')}"
+                ),
                 "og_image_width": og_image_width,
                 "og_image_height": og_image_height,
                 "og_type": og_type,
@@ -10889,7 +10892,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "width": 1600,
                 "height": 900,
             }
-        jsonld_html = f'<script type="application/ld+json">{json.dumps(jsonld_obj, ensure_ascii=False)}</script>'
+        jsonld_html = _safe_jsonld_block(jsonld_obj)
         try:
             import markdown as _md
             body_html = _md.markdown(n["body_md"], extensions=["extra"])
@@ -10920,10 +10923,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical,
             content_html=article_html,
             active_nav="noticias",
-            og_image=(n["cover_image"] if n["cover_image"] else "/og-image.jpg"),
+            og_type="article",
+            og_image=og_image or "/og-image.jpg",
             og_image_width="1600" if n["cover_image"] else "1200",
             og_image_height="900" if n["cover_image"] else "630",
             og_image_alt=(n["cover_alt"] or n["title"]) if n["cover_image"] else None,
+            extra_head_html=(
+                f'<meta property="article:published_time" content="{n["date"]}">\n  '
+                f'<meta property="article:modified_time" content="{n["updated"]}">'
+            ),
         )
         sitemap_paths.append(canonical)
 
