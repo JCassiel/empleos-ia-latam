@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 import sys
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -179,6 +180,16 @@ def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):
     assert '<meta property="og:image:alt" content="Escritorio">' in article
     assert '<meta property="article:published_time" content="2026-12-20">' in article
     assert '<meta property="article:modified_time" content="2026-12-22">' in article
+    assert '<time datetime="2026-12-20">20 de diciembre de 2026</time>' in article
+    assert '<time datetime="2026-12-22">22 de diciembre de 2026</time>' in article
+    blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', article, flags=re.S)
+    payloads = [json.loads(block) for block in blocks]
+    breadcrumb = next(payload for payload in payloads if payload.get("@type") == "BreadcrumbList")
+    assert [item["item"] for item in breadcrumb["itemListElement"]] == [
+        "https://trabajaia.com/",
+        "https://trabajaia.com/noticias/",
+        "https://trabajaia.com/noticias/nota/",
+    ]
     index = (out / "noticias/index.html").read_text(encoding="utf-8")
     assert '<meta property="og:type" content="website">' in index
     assert '<meta property="og:image" content="https://trabajaia.com/og-image.jpg">' in index

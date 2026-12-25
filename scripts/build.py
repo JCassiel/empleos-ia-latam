@@ -9233,7 +9233,7 @@ def render_noticias_cards(noticias: list[dict[str, Any]]) -> str:
             f'<span class="noticia-kicker">{html.escape(item["category_label"])}</span>'
             f'<h3><a href="/noticias/{html.escape(item["slug"], quote=True)}/">{html.escape(item["title"])}</a></h3>'
             f'<p class="noticia-card-desc">{html.escape(item["description"])}</p>'
-            f'<p class="noticia-card-meta"><time datetime="{html.escape(item["date"], quote=True)}">{html.escape(item["date"])}</time> · {item["reading_minutes"]} min de lectura</p>'
+            f'<p class="noticia-card-meta"><time datetime="{html.escape(item["date"], quote=True)}">{format_date_short_es(item["date"])}</time> · {item["reading_minutes"]} min de lectura</p>'
             "</article>"
         )
     return '<div class="noticias-grid">' + "\n".join(cards) + "</div>"
@@ -10922,7 +10922,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f"<ul>{''.join(src_items)}</ul></section>"
             )
         updated_html = (
-            f' · Actualizado: <time datetime="{html.escape(n["updated"], quote=True)}">{html.escape(n["updated"])}</time>'
+            f' · Actualizado el <time datetime="{n["updated"]}">{format_date_es(n["updated"])}</time>'
             if n["updated"] != n["date"]
             else ""
         )
@@ -10933,7 +10933,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "description": n["description"],
             "datePublished": n["date"],
             "dateModified": n["updated"],
-            "author": {"@type": "Organization", "name": site["site_name"]},
+            "author": {
+                "@type": "Organization",
+                "name": site["site_name"],
+                "url": f"https://{site['domain']}/",
+            },
+            "inLanguage": site["language"],
             "editor": {"@type": "Person", "name": n["approved_by"]},
             "mainEntityOfPage": f"https://{site['domain']}{canonical}",
             "articleSection": n["category_label"],
@@ -10945,7 +10950,11 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "width": 1600,
                 "height": 900,
             }
-        jsonld_html = _safe_jsonld_block(jsonld_obj)
+        breadcrumb_jsonld = build_breadcrumb_jsonld(
+            [("Inicio", "/"), ("Noticias y blog", "/noticias/"), (n["title"], canonical)],
+            site["domain"],
+        )
+        jsonld_html = _safe_jsonld_block(jsonld_obj) + "\n" + breadcrumb_jsonld
         toc_html = ""
         try:
             from markdown import Markdown
@@ -10991,7 +11000,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "drafted_by": n["drafted_by"],
                 "approved_by": n["approved_by"],
                 "date_iso": n["date"],
-                "date_label": n["date"],
+                "date_label": format_date_es(n["date"]),
                 "updated_html": updated_html,
                 "reading_time_label": f"{n['reading_minutes']} min de lectura",
                 "en_corto_html": en_corto_html,
