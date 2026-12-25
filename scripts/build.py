@@ -29,6 +29,7 @@ import shutil
 import statistics
 import sys
 import tempfile
+from textwrap import shorten
 from typing import Any
 from urllib.parse import quote, urlsplit
 import unicodedata
@@ -857,7 +858,8 @@ def build_role_meta_description(role: dict[str, Any], lang: str = "es") -> str:
     Antes era solo role["summary"] (62–140 caracteres; los de Mercor,
     62–74, quedaban cortos para Google). Ahora suma paga, dificultad y
     elegibilidad desde los datos, con tope de 160 caracteres: las frases
-    se añaden mientras quepan; el resumen siempre entra.
+    se añaden mientras quepan. Si falta espacio, se abrevia el resumen
+    para conservar la tarifa publicada.
     """
     pay = role_pay_label(role, lang)
     if lang == "en":
@@ -872,9 +874,17 @@ def build_role_meta_description(role: dict[str, Any], lang: str = "es") -> str:
         mx_sentence = "Remoto desde México."
     if role.get("first_week_sprint_pay_usd") is not None:
         return f"{pay}. {role_schedule_label(role, lang)}. {mx_sentence}"
-    sentences = [summary]
-    if pay:
-        sentences.append(f"{pay_word} {pay}.")
+    limit = 160
+    pay_sentence = f"{pay_word} {pay}." if pay else ""
+    if pay_sentence and len(pay_sentence) <= limit:
+        available = limit - len(pay_sentence) - 1
+        if available < 2:
+            return pay_sentence
+        if len(summary) > available:
+            summary = shorten(summary, width=available, placeholder="…")
+    elif len(summary) > limit:
+        summary = shorten(summary, width=limit, placeholder="…")
+    sentences = [summary, pay_sentence] if pay_sentence else [summary]
     if difficulty:
         sentences.append(f"{diff_word}: {difficulty.lower()}.")
     if (role.get("mexico_eligible")
@@ -882,7 +892,7 @@ def build_role_meta_description(role: dict[str, Any], lang: str = "es") -> str:
         sentences.append(mx_sentence)
     desc = sentences[0]
     for sentence in sentences[1:]:
-        if len(desc) + 1 + len(sentence) <= 160:
+        if len(desc) + 1 + len(sentence) <= limit:
             desc += " " + sentence
     return desc
 
@@ -10935,7 +10945,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         )
         pages[f"noticias/{n['slug']}/index.html"] = render_page(
             page_title=f"{n['title']} — {site['site_name']}",
-            meta_description=n["description"] or n["title"],
+            meta_description=shorten(n["description"] or n["title"], width=160, placeholder="…"),
             canonical_path=canonical,
             content_html=article_html,
             active_nav="noticias",

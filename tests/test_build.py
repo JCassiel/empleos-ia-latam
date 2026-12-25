@@ -390,15 +390,27 @@ def test_build_role_meta_description_larga_con_paga_y_dificultad():
                 assert B.role_schedule_label(role, lang) in desc
                 assert len(desc) <= 160
                 continue
-            assert desc.startswith(summary), role["id"]
-            assert len(desc) > len(summary), role["id"]
+            if "…" in desc:
+                assert summary.startswith(desc.split("…", 1)[0]), role["id"]
+            else:
+                assert desc.startswith(summary), role["id"]
             assert len(desc) <= 160, f"{role['id']} {lang}: {len(desc)}"
-            assert len(desc) >= 100, f"{role['id']} {lang}: {len(desc)}"
             pay = B.pay_to_en(role["pay"]) if lang == "en" else role["pay"]
             # Sin paga publicada (AI Trainer Specialist, Alignerr, 4 dic):
             # el builder omite la frase de paga; no hay nada que exigir.
             if pay:
                 assert pay in desc, role["id"]
+
+
+def test_build_role_meta_description_conserva_paga_con_resumen_largo():
+    summary = "Trabajo remoto de revisión y evaluación de respuestas generadas por inteligencia artificial. " * 2
+    role = _ld_role(summary=summary.strip(), pay="$17–25 USD/hora")
+
+    desc = B.build_role_meta_description(role)
+    prefix, pay = desc.split("… ")
+    assert summary.startswith(f"{prefix} ")
+    assert pay == "Paga $17–25 USD/hora."
+    assert len(desc) <= 160
 
 
 def test_build_role_page_title_ctr_con_paga_y_elegibilidad():

@@ -155,8 +155,10 @@ def test_sitemap_uses_editorial_dates(tmp_path, monkeypatch):
 def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):
     noticias = tmp_path / "noticias"
     noticias.mkdir()
+    description = "Una descripción editorial extensa con información verificable. " * 3
     (noticias / "nota.md").write_text(
         '---\ntitle: "Una nota"\ndate: "2026-12-20"\nupdated: "2026-12-22"\n'
+        f'description: "{description.strip()}"\n'
         'status: "published"\napproved_by: "Manolo"\napproved_at: "2026-12-20"\n'
         'cover_image: "https://example.org/portada.webp"\ncover_alt: "Escritorio"\n'
         '---\nTexto',
@@ -167,6 +169,10 @@ def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):
     out = tmp_path / "site"
     build_mod.build_site(out)
     article = (out / "noticias/nota/index.html").read_text(encoding="utf-8")
+    meta_description = article.split('<meta name="description" content="', 1)[1].split('"', 1)[0]
+    assert len(meta_description) <= 160
+    assert meta_description.endswith("…")
+    assert description.startswith(meta_description[:-1])
     assert '<meta property="og:type" content="article">' in article
     assert '<meta property="og:image" content="https://example.org/portada.webp">' in article
     assert '<meta name="twitter:image" content="https://example.org/portada.webp">' in article
