@@ -30,18 +30,18 @@ Antes de elegir el tema del día:
 
 ---
 
-## 3. Plantilla editorial estándar (formato Discover / escaneable)
+## 3. Plantilla editorial estándar (formato Discover / escaneable — vigente desde Lote 52)
 
-Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de incluir:
+Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de incluir (extensión objetivo: **1,200 a 1,800 palabras** sin relleno, aplicable desde el Lote 52):
 
 1. **Titular claro y honesto** (gancho real, cero clickbait, sin promesas de empleo o ingresos).
 2. **Introducción con gancho + dolor real del lector** en las primeras 2–3 líneas.
-3. **Bloque «En corto»** (`en_corto:` en frontmatter, 3 viñetas verificables).
-4. **Desarrollo escaneable** con subtítulos `##`, párrafos cortos, listas y al menos **una tabla comparativa o checklist** cuando aporte.
+3. **Bloque «En corto»** (`en_corto:` en frontmatter, 3 viñetas verificables con veredicto claro).
+4. **Desarrollo escaneable (1,200–1,800 palabras)** con subtítulos `##`, párrafos cortos, listas, **pasos accionables**, **ejemplos concretos**, **errores comunes a evitar**, **checklist práctica** y al menos **una tabla útil**.
 5. **Separación explícita:** dato observado vs. estimación/proyección vs. recomendación editorial (indicando año, país/mercado, moneda y metodología).
 6. **Sección «Veredicto editorial»** accionable en 3 pasos.
-7. **Preguntas frecuentes (FAQ)** útiles y directas (2–3 preguntas).
-8. **CTA natural + enlaces internos** hacia vacantes, herramientas de TrabajaIA y otras notas relacionadas.
+7. **Preguntas frecuentes (FAQ)** útiles y directas (2–4 preguntas).
+8. **CTA natural + enlaces internos** hacia vacantes, herramientas de TrabajaIA y otras notas relacionadas (usando solo referidos ya existentes en el repo).
 9. **Nota de fuentes** y lista `sources:` con URL exacta y fecha.
 
 ---
@@ -49,11 +49,12 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 ## 4. Checklist diario (fuentes, imagen, SEO, QA y git)
 
 - [ ] **Anti-duplicación:** revisado `data/noticias/` y `data/posts/`.
+- [ ] **Extensión y profundidad (desde Lote 52):** entre **1,200 y 1,800 palabras** en el cuerpo, sin relleno, con pasos accionables, ejemplos concretos, errores comunes, checklist práctica y tabla útil.
 - [ ] **Fuentes y cifras:** fuentes primarias o reconocidas con URL exacta y fecha; cero cifras, salarios, rankings o citas inventadas.
 - [ ] **Imagen principal 1600×900:** formato `.webp` en `src/assets/noticias/<slug>.webp`, dimensiones exactas **1600×900 px**, peso razonable (< 250 KB), **sin texto, sin letras, sin números, sin logos ni marcas de agua**, relevante y alegre, con `cover_alt` descriptivo.
 - [ ] **SEO / Discover:** `slug` corto en kebab-case, `title` y `description` únicos (<= 155 caracteres), `category` válida, `date`/`updated`, `BlogPosting` JSON-LD automático, inclusión en `/noticias/`, `/noticias/feed.xml` y `/sitemap.xml`.
 - [ ] **Enlaces internos/referidos:** enlaces limpios a vacantes/plataformas/herramientas de TrabajaIA y cruce entre notas relacionadas; sin afiliados inventados.
-- [ ] **QA técnico:** ejecutar `python3 scripts/build.py` y `pytest -q`; revisar que no existan títulos/descripciones duplicados ni enlaces internos rotos.
+- [ ] **QA técnico:** ejecutar `python3 scripts/build.py` y `pytest -q` (o documentar bloqueo de dependencias si aplica); revisar que no existan títulos/descripciones duplicados ni enlaces internos rotos.
 - [ ] **Git (sin despliegue):** verificar `git status` para no incluir cambios ajenos ni secretos, hacer `commit` claro y `push origin master`. **NO desplegar.**
 
 ---
@@ -310,7 +311,11 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 2026-12-25 | Qué es un tablero Kanban y cómo usarlo en tu trabajo diario en 2027 | `que-es-kanban-tablero-tareas-oficina-2027` | WEF (2027), Huntr (2026) | `1600x900` `.webp` (Pexels ID 36123565) | build, SEO, pytest | Lote 51 |
 | 2026-12-25 | Cómo destacar en una entrevista sin experiencia previa en 2027 | `como-destacar-entrevista-sin-experiencia-previa-2027` | Huntr (2026), INEGI ENOE | `1600x900` `.webp` (Pexels ID 8134161) | build, SEO, pytest | Lote 51 |
 | 2026-12-25 | Automatización de procesos (RPA) e IA en 2027: perfiles con mayor demanda | `empleos-automatizacion-procesos-rpa-ia-2027` | WEF (2027), IMCO (2026) | `1600x900` `.webp` (Pexels ID 40127197) | build, SEO, pytest | Lote 51 |
-| 2026-12-25 | Jornada laboral de 40 horas en México: qué cambia desde el 1 de enero de 2027 | `jornada-laboral-40-horas-mexico-2027-calendario` | STPS FAQ & Boletín 136/2026, DOF (16 dic 2026), Segundo Informe Gob. MX | `1600x900` `.webp` (ilustración propia TrabajaIA, 129.5 KB) | `test_noticias.py`, validación de esquema/metadatos/enlaces/imagen | Pendiente de push (HTTP 403) |
+| 2026-12-25 | Jornada laboral de 40 horas en México: qué cambia desde el 1 de enero de 2027 | `jornada-laboral-40-horas-mexico-2027-calendario` | STPS FAQ & Boletín 136/2026, DOF (16 dic 2026), Segundo Informe Gob. MX | `1600x900` `.webp` (ilustración propia TrabajaIA, 129.5 KB) | `test_noticias.py`, esquema/metadatos/enlaces/imagen | `a5855ea` |
+| 2026-12-25 | Ley Silla en México en 2027: descansos obligatorios y derechos si trabajas de pie | `ley-silla-mexico-2027-descansos-obligatorios` | STPS Boletín 59/25, DOF (3 dic 2026), El Economista, PROFEDET/SIQAL | `1600x900` `.webp` (ilustración propia TrabajaIA, 149.0 KB) | 1,751 pal., esquema/metadatos/enlaces/imagen | Lote 52 |
+| 2026-12-25 | NOM-037 de Teletrabajo en México en 2027: apoyos de luz, internet y desconexión digital | `nom-037-teletrabajo-mexico-2027-derechos` | DOF (NOM-037-STPS-2023), STPS PDF & comunicado | `1600x900` `.webp` (ilustración propia TrabajaIA, 120.5 KB) | 1,591 pal., esquema/metadatos/enlaces/imagen | Lote 52 |
+| 2026-12-25 | IMSS para trabajadores independientes y remotos en México en 2027: cómo cotizar | `imss-trabajadores-independientes-mexico-2027` | IMSS portal PTI, beneficios, calculadora y extranjeros | `1600x900` `.webp` (ilustración propia TrabajaIA, 130.7 KB) | 1,517 pal., esquema/metadatos/enlaces/imagen | Lote 52 |
+| 2026-12-25 | RESICO en México para freelancers que cobran en USD en 2027: reglas clave del SAT | `resico-freelancers-dolares-mexico-2027` | SAT RESICO, TrabajaIA guía pagos, TAX ID México, IMSS | `1600x900` `.webp` (ilustración propia TrabajaIA, 138.1 KB) | 1,593 pal., esquema/metadatos/enlaces/imagen | Lote 52 |
 
 ---
 
@@ -319,8 +324,12 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | # | Prioridad | Categoría | Tema propuesto | Intención |
 | --- | --- | --- | --- | --- |
 | 33 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Jornada laboral de 40 horas en México: qué cambia desde el 1 de enero de 2027 (`jornada-laboral-40-horas-mexico-2027-calendario`) | Reforma LFT / Discover MX |
-| 34 | Pendiente | `trabajo-y-empleo` | Ley Silla en México en 2027: descansos obligatorios y derechos en trabajos de pie (`ley-silla-mexico-2027-descansos-obligatorios`) | Derechos laborales MX |
-| 35 | Pendiente | `trabajo-y-empleo` | NOM-037 de Teletrabajo en México en 2027: apoyos de luz, internet y desconexión digital (`nom-037-teletrabajo-mexico-2027-derechos`) | Home office / MX |
-| 36 | Pendiente | `trabajo-y-empleo` | IMSS para trabajadores independientes y remotos en México en 2027: cómo cotizar (`imss-trabajadores-independientes-mexico-2027`) | Seguridad social / freelance |
-| 37 | Pendiente | `trabajo-y-empleo` | RESICO en México para freelancers que cobran en USD en 2027: reglas clave del SAT (`resico-freelancers-dolares-mexico-2027`) | Fiscal / remoto USD |
+| 34 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Ley Silla en México en 2027: descansos obligatorios y derechos en trabajos de pie (`ley-silla-mexico-2027-descansos-obligatorios`) | Derechos laborales MX |
+| 35 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | NOM-037 de Teletrabajo en México en 2027: apoyos de luz, internet y desconexión digital (`nom-037-teletrabajo-mexico-2027-derechos`) | Home office / MX |
+| 36 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | IMSS para trabajadores independientes y remotos en México en 2027: cómo cotizar (`imss-trabajadores-independientes-mexico-2027`) | Seguridad social / freelance |
+| 37 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | RESICO en México para freelancers que cobran en USD en 2027: reglas clave del SAT (`resico-freelancers-dolares-mexico-2027`) | Fiscal / remoto USD |
+| 38 | Pendiente (Lote 53) | `trabajo-y-empleo` | Días de descanso obligatorio y festivos en México en 2027: calendario LFT y cómo te los pagan (`dias-descanso-obligatorio-mexico-2027-calendario`) | Calendario laboral MX |
+| 39 | Pendiente (Lote 53) | `herramientas-ia` | Cómo auditar tu propio flujo de trabajo para ahorrar horas con IA en 2027 (`auditar-flujo-trabajo-ia-2027`) | Productividad / IA |
+| 40 | Pendiente (Lote 53) | `carreras-del-futuro` | Carreras y roles de evaluación de IA en español en 2027: qué habilidades pagan mejor (`roles-evaluacion-ia-espanol-2027`) | Carreras IA / Discover |
+| 41 | Pendiente (Lote 53) | `trabajo-y-empleo` | Reparto de utilidades (PTU) en México en 2027: fechas, cálculo básico y qué hacer si no te pagan (`reparto-utilidades-ptu-mexico-2027-guia`) | Prestaciones MX |
 
