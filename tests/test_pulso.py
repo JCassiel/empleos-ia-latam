@@ -27,6 +27,7 @@ def test_solo_referido_y_mediana_con_muestra():
     assert d["top_platform"] == ("Plat", "/plataformas/plat", 3)
     tpl = (ROOT / "src/templates/pulso.html").read_text()
     assert "En corto hoy" in tpl and "{{ mexico_count }}" in tpl
+    assert "Qué cambió: {{ new_count }}" in tpl
 
 def test_csv_enlaza_a_ficha_con_utm():
     text = B.pulso_csv([role("a", "$10/hora")], "trabajaia.com")
