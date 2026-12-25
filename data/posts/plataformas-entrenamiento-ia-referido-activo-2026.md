@@ -8,6 +8,7 @@ author: Cassiel
 image: como-elegir-tu-primera-plataforma.jpg
 image_alt: "Resumen de plataformas de entrenamiento de IA verificadas en TrabajaIA"
 image_credit: "Tima Miroshnichenko / Pexels"
+key_points: ["Alignerr (42), AnyoneAI (36) y Mercor (21) concentran los roles abiertos del corte del 24 de diciembre.", "Terac (12) y YPAI (9) son las opciones complementarias si tu perfil encaja.", "Revisa país elegible y tarifa en cada vacante antes de postular: el conteo cambia."]
 ---
 
 Si estás buscando trabajo remoto entrenando o evaluando modelos de inteligencia artificial desde Latinoamérica, conviene empezar por plataformas con **roles actualmente abiertos y datos verificados**, en lugar de postular a ciegas.

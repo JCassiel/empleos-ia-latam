@@ -8,6 +8,7 @@ author: Cassiel
 image: como-elegir-tu-primera-plataforma.jpg
 image_alt: "Overview of verified AI training platforms tracked on TrabajaIA"
 image_credit: "Tima Miroshnichenko / Pexels"
+key_points: ["Alignerr (42), AnyoneAI (36) and Mercor (21) hold most open roles in the December 24 snapshot.", "Terac (12) and YPAI (9) are the complementary options if your profile fits.", "Check eligible countries and pay on each role before applying: counts change."]
 ---
 
 If you are applying for remote AI training or evaluation work from Latin America, it helps to focus on platforms with **currently open, verified roles** rather than applying blindly.
