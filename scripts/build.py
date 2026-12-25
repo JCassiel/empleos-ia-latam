@@ -10993,11 +10993,14 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         + " ".join(_chips) + "</p>" if _chips else "")
     decile_threshold, decile_n = top_decile_threshold(
         open_roles, platform_by_id)
+    _med_val, _med_n_val = pay_median_midpoint(open_roles, platform_by_id)
     decile_line = (
         f'<p class="section-meta"><strong>Top 10% desde '
         f'US${decile_threshold:.0f}/h</strong> · percentil 90 del punto medio '
-        f'publicado ({decile_n} roles con paga y referido) · '
-        f'<a href="/top10.xml">RSS top 10%</a></p>'
+        f'publicado ({decile_n} roles con paga y referido)'
+        + (f' · <strong>mediana US${_med_val:.0f}/h</strong> '
+           f'(muestra de {_med_n_val} roles)' if _med_val is not None else '')
+        + ' · <a href="/top10.xml">RSS top 10%</a></p>'
         if decile_threshold is not None else ""
     )
     # RSS por umbral /top10.xml: distribución sin servidor (lectores,
