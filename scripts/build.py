@@ -9367,19 +9367,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     ]
     closed_roles = [role for role in roles if role["status"] == "closed"]
     mx_roles_count = sum(1 for r in open_roles if r["mexico_eligible"] is True)
-    # Conteo Empleos LATAM vivas para el toggle segmentado del hero
-    # (estilo Humans Wanted, 19 dic): misma regla de expiración que la
-    # sección, sin duplicar la recolección.
-    _latam_early_file = DATA_DIR / "empleos_latam.json"
-    _latam_early = load_json(_latam_early_file) if _latam_early_file.exists() else {"jobs": []}
-    _today_early = hoy_mexico()
-    latam_roles_count = 0
-    for _job in _latam_early.get("jobs", []):
-        try:
-            if date.fromisoformat(_job["expires"]) >= _today_early:
-                latam_roles_count += 1
-        except (KeyError, ValueError):
-            continue
+    # El home y las fichas comparten la misma instantánea del catálogo.
+    latam_file = DATA_DIR / "empleos_latam.json"
+    latam_data = load_json(latam_file) if latam_file.exists() else {"jobs": []}
+    today_mx = hoy_mexico()
+    today_iso = today_mx.isoformat()
+    live_latam_jobs = [
+        job for job in latam_data.get("jobs", [])
+        if is_valid_date(job.get("expires")) and job["expires"] >= today_iso
+        and is_https_url(job.get("apply_url")) and is_https_url(job.get("source_url"))
+    ]
+    latam_roles_count = len(live_latam_jobs)
     # Regla 14 dic 2026: IA con referido funcionando primero; las vacantes
     # sin referido (hoy TELUS x2 y Outlier x1) van secundarias, al final,
     # marcadas como tales en su ficha. Dentro de cada grupo, lo más nuevo.
@@ -10544,16 +10542,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     # Empleos LATAM (/empleos-latam/): sección secundaria SIN referido,
     # recolectada a diario de Jobicy/Remote OK con atribución; lo vencido
     # no se publica ni entra al sitemap aunque el colector no haya corrido.
-    latam_file = DATA_DIR / "empleos_latam.json"
-    latam_data = load_json(latam_file) if latam_file.exists() else {"jobs": []}
-    today_mx = hoy_mexico()
     latam_jobs = []
-    for job in latam_data.get("jobs", []):
-        try:
-            if date.fromisoformat(job["expires"]) < today_mx:
-                continue
-        except (KeyError, ValueError):
-            continue
+    for job in live_latam_jobs:
         # Datos ya guardados pueden traer entidades («&hellip;»): se
         # decodifican al cargar para no mostrarlas literales (19 dic).
         _exc = job.get("excerpt", "")

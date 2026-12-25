@@ -161,10 +161,15 @@ def test_jobposting_latam_uses_source_employment_geography_and_dates(tmp_path, m
     jobs.append(remoteok)
     unknown_date = {**jobs[0], "slug": "sin-fecha", "published": "", "title": "Sin fecha"}
     jobs.append(unknown_date)
+    excluded = [
+        {**jobs[0], "slug": "enlace-aplicar-inseguro", "apply_url": "http://example.org/aplicar"},
+        {**jobs[0], "slug": "enlace-fuente-incompleto", "source_url": "https://"},
+        {**jobs[0], "slug": "vacante-vencida", "expires": "2026-12-24"},
+    ]
     load_json = B.load_json
 
     def load_fixture(path):
-        return {"jobs": jobs} if path.name == "empleos_latam.json" else load_json(path)
+        return {"jobs": jobs + excluded} if path.name == "empleos_latam.json" else load_json(path)
 
     monkeypatch.setattr(B, "load_json", load_fixture)
     monkeypatch.setattr(B, "hoy_mexico", lambda: date(2026, 12, 25))
@@ -198,3 +203,9 @@ def test_jobposting_latam_uses_source_employment_geography_and_dates(tmp_path, m
     index = (out / "empleos-latam" / "index.html").read_text()
     assert remoteok["expires"] not in index
     assert postings["Sin fecha"] is None
+    sitemap = (out / "sitemap.xml").read_text()
+    for job in excluded:
+        slug = job["slug"]
+        assert not (out / "empleos-latam" / slug).exists()
+        assert f"/empleos-latam/{slug}/" not in index
+        assert f"/empleos-latam/{slug}/" not in sitemap
