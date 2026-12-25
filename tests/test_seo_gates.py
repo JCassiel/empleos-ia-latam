@@ -51,6 +51,27 @@ def test_seo_gates_catches_missing_canonical_and_broken_sitemap(tmp_path):
     assert "página inexistente" in joined
 
 
+def test_seo_gates_rejects_noindex_and_mismatched_canonical_in_sitemap(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+
+    jobs_file = out / "empleos" / "index.html"
+    jobs_html = jobs_file.read_text(encoding="utf-8")
+    jobs_file.write_text(
+        jobs_html.replace(
+            '<link rel="canonical" href="https://trabajaia.com/empleos/">',
+            '<link rel="canonical" href="https://trabajaia.com/">'
+            '<meta name="robots" content="noindex, follow">',
+        ),
+        encoding="utf-8",
+    )
+
+    report = run_seo_gates(site_dir=out, domain="trabajaia.com")
+    assert not report["ok"]
+    assert any("no coincide con la canónica" in error for error in report["errors"])
+    assert any("página con noindex" in error for error in report["errors"])
+
+
 def test_sitemap_uses_real_per_role_and_per_post_lastmod(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)

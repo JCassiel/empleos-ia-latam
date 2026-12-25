@@ -7,6 +7,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from html import unescape
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -25,6 +26,10 @@ OG_TITLE_RE = re.compile(r'<meta\s+property=["\']og:title["\']\s+content=["\'][^
 OG_DESC_RE = re.compile(r'<meta\s+property=["\']og:description["\']\s+content=["\'][^"\']+["\']', re.I)
 TWITTER_CARD_RE = re.compile(r'<meta\s+name=["\']twitter:card["\']\s+content=["\'][^"\']+["\']', re.I)
 HREFLANG_RE = re.compile(r'<link\s+rel=["\']alternate["\']\s+hreflang=["\'](es|en|x-default)["\']\s+href=["\']https://[^"\']+["\']', re.I)
+ROBOTS_META_RE = re.compile(
+    r"""<meta\s+name=["'](?:robots|googlebot)["']\s+content=["']([^"']*)["']""",
+    re.I,
+)
 JSONLD_RE = re.compile(r'<script\s+type=["\']application/ld\+json["\']\s*>(.*?)</script>', re.S | re.I)
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -49,20 +54,18 @@ def _extract_jsonld_types(html_text: str) -> tuple[list[str], list[str]]:
     return types, errors
 
 
-def _sitemap_loc_exists(site_dir: Path, domain: str, loc: str) -> bool:
+def _sitemap_page(site_dir: Path, domain: str, loc: str) -> Path | None:
     parsed = urlparse(loc)
     if parsed.scheme != "https" or parsed.netloc != domain:
-        return False
-    rel = parsed.path.lstrip("/")
+        return None
+    rel = parsed.path.strip("/")
     if not rel:
-        return (site_dir / "index.html").is_file()
-    candidate = site_dir / rel.rstrip("/")
-    if candidate.is_file():
-        return True
-    if (candidate / "index.html").is_file():
-        return True
-    html_file = site_dir / (rel.rstrip("/") + ".html")
-    return html_file.is_file()
+        return site_dir / "index.html"
+    candidate = site_dir / rel
+    for path in (candidate, candidate / "index.html", site_dir / f"{rel}.html"):
+        if path.is_file():
+            return path
+    return None
 
 
 def _is_bilingual_rel(site_dir: Path, rel_posix: str) -> bool:
@@ -91,6 +94,7 @@ def run_seo_gates(site_dir: Path = DEFAULT_SITE_DIR, domain: str = DEFAULT_DOMAI
     html_files = sorted(site_dir.rglob("*.html"))
     pages_checked = 0
     job_posting_pages = 0
+    page_metadata: dict[Path, tuple[str, bool]] = {}
     for path in html_files:
         rel = path.relative_to(site_dir).as_posix()
         if rel == "404.html":
@@ -99,6 +103,12 @@ def run_seo_gates(site_dir: Path = DEFAULT_SITE_DIR, domain: str = DEFAULT_DOMAI
         text = path.read_text(encoding="utf-8")
 
         can_match = CANONICAL_RE.search(text)
+        canonical = unescape(can_match.group(1)) if can_match else ""
+        noindex = any(
+            {"noindex", "none"}.intersection(re.split(r"[,\s]+", directives.lower()))
+            for directives in ROBOTS_META_RE.findall(text)
+        )
+        page_metadata[path] = (canonical, noindex)
         if not can_match:
             errors.append(f"{rel}: falta <link rel='canonical'>")
         elif not can_match.group(1).startswith(f"https://{domain}/"):
@@ -164,8 +174,18 @@ def run_seo_gates(site_dir: Path = DEFAULT_SITE_DIR, domain: str = DEFAULT_DOMAI
                 seen_locs.add(loc)
                 if not DATE_RE.match(lastmod):
                     errors.append(f"sitemap.xml: <lastmod> inválido '{lastmod}' en '{loc}'")
-                if loc and not _sitemap_loc_exists(site_dir, domain, loc):
-                    errors.append(f"sitemap.xml: <loc> apunta a página inexistente '{loc}'")
+                if loc:
+                    metadata = page_metadata.get(_sitemap_page(site_dir, domain, loc))
+                    if metadata is None:
+                        errors.append(f"sitemap.xml: <loc> apunta a página inexistente '{loc}'")
+                    else:
+                        canonical, noindex = metadata
+                        if canonical != loc:
+                            errors.append(
+                                f"sitemap.xml: <loc> no coincide con la canónica de su página '{loc}'"
+                            )
+                        if noindex:
+                            errors.append(f"sitemap.xml: <loc> apunta a página con noindex '{loc}'")
             if sitemap_urls == 0:
                 errors.append("sitemap.xml: no contiene URLs")
         except ET.ParseError as exc:
