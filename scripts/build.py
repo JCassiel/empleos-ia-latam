@@ -2667,6 +2667,23 @@ def contratando_data(open_roles: list, platform_by_id: dict) -> dict:
 def contratando_rows_html(rows: list) -> str:
     if not rows:
         return "<p>Sin plataformas con vacantes activas todavía.</p>"
+    # Loop 25 dic 2026 (aitrainers.jobs hiring): separar actividad
+    # reciente de plataformas sin aperturas nuevas pero con vacantes
+    # abiertas, para que el lector no confunda silencio con cierre.
+    groups = [("Con aperturas vistas en los últimos 7 días",
+               [r for r in rows if r["new_7d"]]),
+              ("Sin vacantes nuevas esta semana, pero siguen abiertas",
+               [r for r in rows if not r["new_7d"]])]
+    out = ""
+    for titulo, grows in groups:
+        if not grows:
+            continue
+        out += f'<h3 class="section-subtitle">{titulo}</h3>'
+        out += _contratando_group_html(grows)
+    return out
+
+
+def _contratando_group_html(rows: list) -> str:
     items = ""
     for row in rows:
         estado = (f'+{row["new_7d"]} vistas por primera vez en 7 días'

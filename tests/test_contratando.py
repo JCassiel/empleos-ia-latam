@@ -37,7 +37,9 @@ def test_solo_referido_y_actividad_real():
 
 
 def test_filas_enlazan_interno_con_utm_sin_cierres():
-    html = B.contratando_rows_html(B.contratando_data(ROLES, BY_ID)["rows"])
+    rows = B.contratando_data(ROLES, BY_ID)["rows"]
+    rows = rows + [dict(rows[0], id="otra", name="Otra", new_7d=0)]
+    html = B.contratando_rows_html(rows)
     assert 'href="/plataformas/mercor/?utm_source=contratando' in html
     assert 'href="/empleos/m1/?utm_source=contratando' in html
     assert "mercor.example" not in html
@@ -96,3 +98,11 @@ def test_contratando_total_nuevas_semana():
     assert "{{ new_week_count }} vacantes vistas por primera vez" in tpl
     build = (ROOT / "scripts/build.py").read_text(encoding="utf-8")
     assert '"new_week": sum(r["new_7d"] for r in rows)' in build
+
+
+def test_contratando_separa_sin_nuevas_pero_abiertas():
+    rows = B.contratando_data(ROLES, BY_ID)["rows"]
+    rows = rows + [dict(rows[0], id="otra", name="Otra", new_7d=0)]
+    html = B.contratando_rows_html(rows)
+    assert "Con aperturas vistas en los últimos 7 días" in html
+    assert "Sin vacantes nuevas esta semana, pero siguen abiertas" in html
