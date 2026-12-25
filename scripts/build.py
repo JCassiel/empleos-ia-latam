@@ -9141,17 +9141,17 @@ def load_noticias(noticias_dir: Path = NOTICIAS_DIR) -> list[dict[str, Any]]:
         status = str(meta.get("status", "")).strip().lower()
         approved_by = str(meta.get("approved_by", "")).strip()
         approved_at = str(meta.get("approved_at", "")).strip()
-        if status != "published" or not approved_by or not DATE_RE.match(approved_at):
+        if status != "published" or not approved_by or not is_valid_date(approved_at):
             continue
         slug = str(meta.get("slug") or path.stem).strip()
         if not SLUG_ID_RE.match(slug):
             continue
         title = str(meta.get("title", "")).strip()
         date_str = str(meta.get("date", "")).strip()
-        if not title or not DATE_RE.match(date_str):
+        if not title or not is_valid_date(date_str):
             continue
         updated_str = str(meta.get("updated", "")).strip()
-        if not DATE_RE.match(updated_str):
+        if not is_valid_date(updated_str) or updated_str < date_str:
             updated_str = date_str
         category = str(meta.get("category", "trabajo-y-empleo")).strip()
         if category not in NOTICIAS_CATEGORY_LABELS:
@@ -14819,6 +14819,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         pdate = str(post_en.get("updated") or post_en.get("date") or "")
         if is_valid_date(pdate):
             per_path_lastmod[f"/en/guides/{post_en['slug']}"] = pdate
+    for noticia in published_noticias:
+        per_path_lastmod[f"/noticias/{noticia['slug']}/"] = noticia["updated"]
+    if published_noticias:
+        per_path_lastmod["/noticias/"] = max(n["updated"] for n in published_noticias)
     sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod, per_path_lastmod=per_path_lastmod)
     robots_txt = build_robots(site["domain"])
 

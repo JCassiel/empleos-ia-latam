@@ -122,3 +122,31 @@ def test_header_home_and_noticias_empty_state_in_templates() -> None:
     assert "{{{ referral_html }}}" in noticia_tpl
     assert "{{{ sources_html }}}" in noticia_tpl
     assert "Aún no hay noticias publicadas." in build_mod.render_noticias_cards([])
+
+
+def test_sitemap_uses_editorial_dates(tmp_path, monkeypatch):
+    from pipeline.indexnow import parse_sitemap_entries
+
+    noticias = tmp_path / "noticias"
+    noticias.mkdir()
+    for slug, published, updated in (
+        ("corregida", "2026-12-20", "2026-12-22"),
+        ("fecha-anterior", "2026-12-21", "2026-12-19"),
+        ("fecha-invalida", "2026-12-19", "2026-12-99"),
+    ):
+        (noticias / f"{slug}.md").write_text(
+            f'---\ntitle: "{slug}"\ndate: "{published}"\nupdated: "{updated}"\n'
+            'status: "published"\napproved_by: "Manolo"\napproved_at: "2026-12-21"\n'
+            '---\nTexto',
+            encoding="utf-8",
+        )
+    published_noticias = build_mod.load_noticias(noticias)
+    monkeypatch.setattr(build_mod, "load_noticias", lambda: published_noticias)
+    out = tmp_path / "site"
+    build_mod.build_site(out)
+    entries = parse_sitemap_entries(out / "sitemap.xml")
+    prefix = "https://trabajaia.com/noticias/"
+    assert entries[prefix] == "2026-12-22"
+    assert entries[prefix + "corregida/"] == "2026-12-22"
+    assert entries[prefix + "fecha-anterior/"] == "2026-12-21"
+    assert entries[prefix + "fecha-invalida/"] == "2026-12-19"
