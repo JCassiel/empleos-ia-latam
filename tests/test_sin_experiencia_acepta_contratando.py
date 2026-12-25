@@ -15,3 +15,9 @@ def test_acepta_mexico_enlaza_contratando_y_mejor_pagadas():
     html = (TEMPLATES / "acepta-mexico.html").read_text(encoding="utf-8")
     assert 'href="/contratando/?utm_source=acepta-mexico' in html
     assert 'href="/mejor-pagadas/"' in html
+
+
+def test_sin_experiencia_nuevas_semana_honesto():
+    build = (TEMPLATES.parents[1] / "scripts" / "build.py").read_text(encoding="utf-8")
+    assert "vistos por primera vez en nuestro " in build
+    assert "sin_exp_new_week" in build

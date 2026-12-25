@@ -88,3 +88,11 @@ def test_sin_activo_fuera_de_seccion_y_chevron_summary():
         encoding="utf-8")
     assert "summary::after" in tpl
     assert "details[open] summary::after" in tpl
+
+
+def test_contratando_total_nuevas_semana():
+    ROOT = Path(__file__).resolve().parents[1]
+    tpl = (ROOT / "src/templates/contratando.html").read_text(encoding="utf-8")
+    assert "{{ new_week_count }} vacantes vistas por primera vez" in tpl
+    build = (ROOT / "scripts/build.py").read_text(encoding="utf-8")
+    assert '"new_week": sum(r["new_7d"] for r in rows)' in build

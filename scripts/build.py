@@ -2660,6 +2660,7 @@ def contratando_data(open_roles: list, platform_by_id: dict) -> dict:
     rows.sort(key=lambda r: (-r["new_7d"], -r["total"], r["name"]))
     return {"roles": roles, "total": len(roles), "rows": rows,
             "active_platforms": sum(1 for r in rows if r["new_7d"]),
+            "new_week": sum(r["new_7d"] for r in rows),
             "latest": latest}
 
 
@@ -11168,6 +11169,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "total_count": str(contratando["total"]),
             "platform_count": str(len(contratando["rows"])),
             "active_count": str(contratando["active_platforms"]),
+            "new_week_count": str(contratando["new_week"]),
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
             "rows_html": contratando_rows_html(contratando["rows"]),
             "share_url": whatsapp_share_url(
@@ -12480,6 +12482,18 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "o deja tu correo arriba y te avisamos cuando aparezca uno.</p>"
             "</div>"
         )
+    # «Nuevas esta semana» honesto (loop 25 dic, aitrainers.jobs): cuenta
+    # roles vistos por primera vez en NUESTRO tablero en los 7 días previos
+    # a la revisión más reciente de estos roles; no afirma fecha de
+    # publicación de la plataforma.
+    sin_exp_anchor = (
+        date.fromisoformat(last_updated) if last_updated else None
+    )
+    sin_exp_new_week = (
+        sum(1 for r in sin_exp_roles
+            if date.fromisoformat(r["first_seen"]) >= sin_exp_anchor - timedelta(days=6))
+        if sin_exp_anchor else 0
+    )
     sin_exp_content = render_template(
         sin_experiencia_tpl,
         {
@@ -12494,6 +12508,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     for r in sin_exp_roles))
                 + f" · {sum(1 for r in sin_exp_roles if parse_pay_top(r.get('pay')))}"
                 f" de {len(sin_exp_roles)} con paga publicada"
+                + (f" · {sin_exp_new_week} vistos por primera vez en nuestro "
+                   "tablero en los últimos 7 días" if sin_exp_new_week else "")
                 if sin_exp_roles else "Sin roles que revisar hoy"
             ),
             "count_label": (
