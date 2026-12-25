@@ -10728,6 +10728,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             active_nav="empleos",
         )
         sitemap_paths.append(f"/empleos-latam/mexico/{area_slug}/")
+    latam_employment_types = {
+        "full-time": "FULL_TIME",
+        "part-time": "PART_TIME",
+        "contract": "CONTRACTOR",
+    }
+    geographic_regions = {
+        "latam": "Latin America",
+        "latin america": "Latin America",
+        "europe": "Europe",
+        "emea": "Europe, Middle East and Africa",
+    }
     for job in latam_jobs:
         canonical = f"/empleos-latam/{job['slug']}/"
         jobposting = {
@@ -10737,12 +10748,29 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "description": job.get("excerpt") or job["title"],
             "datePosted": job["published"],
             "validThrough": job["expires"],
-            "employmentType": "FULL_TIME",
             "hiringOrganization": {"@type": "Organization", "name": job["company"]},
             "jobLocationType": "TELECOMMUTE",
-            "applicantLocationRequirements": {"@type": "Country", "name": job["geo"]},
             "directApply": False,
         }
+        type_labels = [label.strip().casefold() for label in job.get("type", "").split(",")]
+        employment_types = list(dict.fromkeys(
+            latam_employment_types[label] for label in type_labels if label in latam_employment_types
+        ))
+        if employment_types:
+            jobposting["employmentType"] = (
+                employment_types[0] if len(employment_types) == 1 else employment_types
+            )
+
+        locations = [place.strip() for place in job["geo"].split(",") if place.strip()]
+        if locations and not {"anywhere", "worldwide"}.intersection(place.casefold() for place in locations):
+            eligibility = []
+            for place in locations:
+                region = geographic_regions.get(place.casefold())
+                eligibility.append({"@type": "AdministrativeArea" if region else "Country", "name": region or place})
+            jobposting["applicantLocationRequirements"] = (
+                eligibility[0] if len(eligibility) == 1 else eligibility
+            )
+
         ficha = (
             '<section class="latam-wrap"><div class="latam-head">'
             '<p class="eyebrow">EMPLEOS LATAM · SIN REFERIDO</p>'
@@ -10759,9 +10787,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             '<p><a href="/empleos-latam/">← Todos los empleos LATAM</a> · '
             '<a href="/empleos/">Vacantes de IA con referido verificado</a></p>'
             "</div></section>"
-            '<script type="application/ld+json">'
-            + json.dumps(jobposting, ensure_ascii=False).replace("<", "\\u003c")
-            + "</script>"
+            + _safe_jsonld_block(jobposting)
         )
         pages[f"empleos-latam/{job['slug']}/index.html"] = render_page(
             page_title=f"{job['title']} — {job['company']} (remoto {job['geo']})",

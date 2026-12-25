@@ -131,3 +131,49 @@ def test_excerpt_decodifica_entidades_html():
     })
     assert job["excerpt"] == "We’re hiring… & growing"
     assert "&hellip;" not in job["excerpt"]
+
+
+def test_jobposting_latam_uses_source_employment_and_geography(tmp_path, monkeypatch):
+    import json
+    import re
+    import build as B
+
+    cases = (
+        ("contrato", ["Contract", "Part-Time"], "LATAM, Canada"),
+        ("global", [], "Worldwide"),
+        ("pais", ["Full-Time"], "Brazil"),
+    )
+    jobs = []
+    for slug, types, geo in cases:
+        job = normalize_jobicy({
+            "id": slug, "jobTitle": slug, "companyName": "Empresa de prueba",
+            "jobGeo": geo, "jobType": types, "jobExcerpt": "Texto de prueba",
+            "url": f"https://jobicy.com/jobs/{slug}",
+            "pubDate": "2026-12-19T12:00:00+00:00",
+            "expiryDate": "2027-01-18T23:59:59+00:00",
+        })
+        jobs.append(job)
+    load_json = B.load_json
+    def load_fixture(path):
+        return {"jobs": jobs} if path.name == "empleos_latam.json" else load_json(path)
+
+    monkeypatch.setattr(B, "load_json", load_fixture)
+    monkeypatch.setattr(B, "hoy_mexico", lambda: date(2026, 12, 25))
+    out = tmp_path / "site"
+    B.build_site(out)
+    postings = {}
+    for job in jobs:
+        article = (out / "empleos-latam" / job["slug"] / "index.html").read_text()
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', article, flags=re.S)
+        payloads = [json.loads(block) for block in blocks]
+        postings[job["title"]] = next(payload for payload in payloads if payload.get("@type") == "JobPosting")
+
+    assert postings["contrato"]["employmentType"] == ["CONTRACTOR", "PART_TIME"]
+    assert postings["contrato"]["applicantLocationRequirements"] == [
+        {"@type": "AdministrativeArea", "name": "Latin America"},
+        {"@type": "Country", "name": "Canada"},
+    ]
+    assert "employmentType" not in postings["global"]
+    assert "applicantLocationRequirements" not in postings["global"]
+    assert postings["pais"]["employmentType"] == "FULL_TIME"
+    assert postings["pais"]["applicantLocationRequirements"] == {"@type": "Country", "name": "Brazil"}
