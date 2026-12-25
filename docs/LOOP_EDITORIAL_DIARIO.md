@@ -68,10 +68,10 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 4 | Publicado (`2026-12-25`) | `educacion` | SQL para no programadores: qué aprender en 30 días para análisis de negocio (`sql-para-no-programadores-2027`) | Aprendizaje |
 | 5 | Publicado (`2026-12-25`) | `herramientas-ia` | Cómo usar IA para preparar entrevistas laborales sin sonar robótico (`usar-ia-preparar-entrevistas-2027`) | Acción / entrevista |
 | 6 | Publicado (`2026-12-25`) | `trabajo-y-empleo` | Trabajo híbrido vs. remoto vs. presencial en México: qué comparar en una oferta (`trabajo-hibrido-remoto-presencial-mexico-2027`) | Comparativa |
-| 7 | Alta | `carreras-del-futuro` | Perfiles de ciberseguridad junior: qué piden las vacantes reales en 2027 | Carrera / tech |
+| 7 | Publicado (`2026-12-25`) | `carreras-del-futuro` | Perfiles de ciberseguridad junior: qué piden las vacantes reales en 2027 (`ciberseguridad-junior-2027`) | Carrera / tech |
 | 8 | Alta | `busqueda-de-empleo` | Preguntas clave que conviene hacer al reclutador antes de aceptar un empleo remoto | Acción / entrevista |
 | 9 | Media | `trabajo-y-empleo` | Sueldo bruto vs. neto en México: impuestos, prestaciones y qué revisar en tu contrato | Financiera / MX |
-| 10 | Media | `educacion` | Python o Excel avanzado: qué conviene aprender primero según tu profesión | Comparativa |
+| 10 | Publicado (`2026-12-25`) | `educacion` | Python o Excel avanzado: qué conviene aprender primero según tu profesión (`python-vs-excel-avanzado-2027`) | Comparativa |
 | 11 | Media | `herramientas-ia` | Privacidad de datos al usar IA en el trabajo: qué nunca debes pegar en un chat | Seguridad / riesgo |
 | 12 | Media | `carreras-del-futuro` | Empleos de logística y nearshoring en el norte de México (Monterrey, Saltillo, Tijuana) | Regional / MX |
 | 13 | Media | `trabajo-y-empleo` | Inglés laboral para empleos remotos en USD: nivel real que piden (sin perfección) | Descubrimiento / idioma |
@@ -109,6 +109,8 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 2026-12-25 | Empleos verdes en México hacia 2027: qué áreas crecen con la transición energética | `empleos-verdes-mexico-2027` | OIT/IRENA (2026), IRENA WETO (2026), WEF (2027) | `1600x900` `.webp` | build, SEO, pytest | `83934cb` |
 | 2026-12-25 | Salario mínimo en México 2027: montos oficiales de CONASAMI y cómo calcular tu ingreso | `salario-minimo-mexico-2027` | CONASAMI (gob.mx, dic 2026) | `1600x900` `.webp` | build, SEO, pytest | `83934cb` |
 | 2026-12-25 | Cómo adaptar tu currículum a filtros ATS en 2027 sin exagerar habilidades | `curriculum-filtros-ats-2027` | Huntr (2026), SSi People (2026) | `1600x900` `.webp` | build, SEO, pytest | `83934cb` |
-| 2026-12-25 | SQL para no programadores: qué aprender en 30 días para análisis de negocio | `sql-para-no-programadores-2027` | Stack Overflow (2026), PostgreSQL docs | `1600x900` `.webp` | build, SEO, pytest | Lote 3 |
-| 2026-12-25 | Cómo usar IA para preparar entrevistas laborales en 2027 sin sonar robótico | `usar-ia-preparar-entrevistas-2027` | WEF (2027), Stack Overflow (2025) | `1600x900` `.webp` | build, SEO, pytest | Lote 3 |
-| 2026-12-25 | Trabajo híbrido vs. remoto vs. presencial en México 2027: qué comparar en una oferta | `trabajo-hibrido-remoto-presencial-mexico-2027` | CONASAMI (dic 2026), IMCO (2026), FTC (2025) | `1600x900` `.webp` | build, SEO, pytest | Lote 3 |
+| 2026-12-25 | SQL para no programadores: qué aprender en 30 días para análisis de negocio | `sql-para-no-programadores-2027` | Stack Overflow (2026), PostgreSQL docs | `1600x900` `.webp` | build, SEO, pytest | `e71fb3c` |
+| 2026-12-25 | Cómo usar IA para preparar entrevistas laborales en 2027 sin sonar robótico | `usar-ia-preparar-entrevistas-2027` | WEF (2027), Stack Overflow (2025) | `1600x900` `.webp` | build, SEO, pytest | `e71fb3c` |
+| 2026-12-25 | Trabajo híbrido vs. remoto vs. presencial en México 2027: qué comparar en una oferta | `trabajo-hibrido-remoto-presencial-mexico-2027` | CONASAMI (dic 2026), IMCO (2026), FTC (2025) | `1600x900` `.webp` | build, SEO, pytest | `e71fb3c` |
+| 2026-12-25 | Perfiles de ciberseguridad junior en 2027: qué piden las vacantes reales | `ciberseguridad-junior-2027` | BLS (nov 2026), WEF (2025) | `1600x900` `.webp` | build, SEO, pytest | Lote 4 |
+| 2026-12-25 | Python o Excel avanzado en 2027: qué conviene aprender primero según tu profesión | `python-vs-excel-avanzado-2027` | Stack Overflow (2026), docs Python | `1600x900` `.webp` | build, SEO, pytest | Lote 4 |
