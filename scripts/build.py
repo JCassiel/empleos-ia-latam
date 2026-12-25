@@ -10865,7 +10865,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "articleSection": n["category_label"],
         }
         if og_image:
-            jsonld_obj["image"] = og_image
+            jsonld_obj["image"] = {
+                "@type": "ImageObject",
+                "url": og_image,
+                "width": 1600,
+                "height": 900,
+            }
         jsonld_html = f'<script type="application/ld+json">{json.dumps(jsonld_obj, ensure_ascii=False)}</script>'
         try:
             import markdown as _md
@@ -10897,7 +10902,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical,
             content_html=article_html,
             active_nav="noticias",
-            og_image=(n["cover_image"] if n["cover_image"] else None),
+            og_image=(n["cover_image"] if n["cover_image"] else "/og-image.jpg"),
+            og_image_width="1600" if n["cover_image"] else "1200",
+            og_image_height="900" if n["cover_image"] else "630",
+            og_image_alt=(n["cover_alt"] or n["title"]) if n["cover_image"] else None,
         )
         sitemap_paths.append(canonical)
 
