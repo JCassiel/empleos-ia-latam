@@ -12725,7 +12725,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         n = len(mids)
         med = mids[n // 2] if n % 2 else (mids[n // 2 - 1] + mids[n // 2]) / 2
         med_txt = f"{med:.0f}" if med == int(med) else f"{med:.1f}"
-        return f" · mediana publicada US${med_txt}/h (n={n})"
+        label = f" · mediana publicada US${med_txt}/h (n={n})"
+        # Loop 26 dic ronda 05:53: aitrainers.jobs suma «top 10% pay»
+        # a su respuesta rapida; aqui solo con n>=10, umbral p90 por
+        # rango cercano sobre puntos medios, nunca el tope «hasta».
+        if n >= 10:
+            import math
+            p90 = mids[max(0, math.ceil(0.9 * n) - 1)]
+            p90_txt = f"{p90:.0f}" if p90 == int(p90) else f"{p90:.1f}"
+            label += f" · top 10% desde US${p90_txt}/h"
+        return label
 
     chip_landings = [
         {
