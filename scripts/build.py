@@ -12867,6 +12867,15 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f"{len(lroles)} rol abierto" if len(lroles) == 1
                     else f"{len(lroles)} roles abiertos"
                 ),
+                # Loop 26 dic ronda 03:53: respuesta rápida tipo
+                # aitrainers.jobs (vacantes en N plataformas), conteo
+                # vivo de plataformas distintas en la landing.
+                "platforms_label": (
+                    f" en {len({r['platform_id'] for r in lroles})} plataforma"
+                    if len({r["platform_id"] for r in lroles}) == 1
+                    else f" en {len({r['platform_id'] for r in lroles})} plataformas"
+                    if lroles else ""
+                ),
                 "freshness_label": (
                     "revisados el "
                     + format_date_short_es(max(
