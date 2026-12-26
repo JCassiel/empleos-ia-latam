@@ -12795,6 +12795,25 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
         {
+            # Loop 26 dic ronda 13:53: aitrainers.jobs tiene landing
+            # voz/audio en espanol (29/12 plataformas); aqui solo
+            # titulo voz/audio + espanol con referido, sitemap >=3.
+            "slug": "voz-y-audio",
+            "breadcrumb": "Voz y audio en español",
+            "heading": "Vacantes de voz y audio en español para entrenar IA",
+            "criterion": "el título pide voz/audio (voice/audio/speech) y Spanish/español",
+            "email_label": "Recibe vacantes de voz y audio en español nuevas por correo, gratis y sin spam",
+            "list_title": "Roles de voz y audio en español abiertos hoy",
+            "honesty_short": "Solo roles de voz/audio cuyo título pide español; revisa si piden equipo o cuarto silencioso. Enlaces de referido.",
+            "honesty": "Solo entran roles cuyo título indica voz/audio y Spanish/español; no inferimos del resumen. Suelen pedir micrófono o celular, cuarto silencioso y a veces ceder tu voz para entrenar modelos: lee eso en la ficha antes de postularte, sobre todo si tu voz se puede clonar.",
+            "share_title": "Vacantes de voz y audio en español para entrenar IA, remotas y con paga publicada",
+            "meta": "Roles remotos de voz y audio en español para entrenar IA, elegibles desde México y LATAM, con paga publicada, fecha de revisión y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if re.search(r"\b(voice|audio|speech|voz)\b", r["title"], re.IGNORECASE)
+                      and re.search(r"\b(spanish|español)\b", r["title"], re.IGNORECASE)
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+        {
             "slug": "desde-100-usd",
             "breadcrumb": "Desde US$100/h",
             "heading": "Vacantes de IA desde US$100 por hora",
