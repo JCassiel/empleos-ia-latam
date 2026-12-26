@@ -12814,6 +12814,25 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
         {
+            # Loop 26 dic ronda 15:53: aitrainers.jobs combina
+            # criterio+idioma (espanol sin experiencia 20/6); aqui
+            # el tipo registrado con mas inventario con referido
+            # es Evaluacion generalista (41), sin especialidad.
+            "slug": "generalista",
+            "breadcrumb": "Generalista",
+            "heading": "Vacantes generalistas para entrenar IA, sin especialidad técnica",
+            "criterion": "el tipo registrado del rol es evaluación generalista",
+            "email_label": "Recibe vacantes generalistas nuevas por correo, gratis y sin spam",
+            "list_title": "Roles generalistas abiertos hoy",
+            "honesty_short": "Tipo registrado por TrabajaIA; pueden pedir prueba e inglés. Enlaces de referido.",
+            "honesty": "Solo entran roles cuyo tipo registrado es evaluación generalista: calificar, comparar y corregir respuestas sin una especialidad técnica declarada. No significa «sin requisitos»: la plataforma puede pedir prueba, inglés o experiencia. Revisa paga, dificultad y elegibilidad en la ficha antes de postularte.",
+            "share_title": "Vacantes generalistas para entrenar IA, remotas desde México y LATAM",
+            "meta": "Roles remotos generalistas de entrenamiento de IA sin especialidad técnica declarada, elegibles desde México y LATAM, con paga publicada y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if r.get("type") == "Evaluación generalista"
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+        {
             "slug": "desde-100-usd",
             "breadcrumb": "Desde US$100/h",
             "heading": "Vacantes de IA desde US$100 por hora",
