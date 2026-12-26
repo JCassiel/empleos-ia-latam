@@ -12833,6 +12833,23 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
         {
+            # Loop 26 dic ronda 17:53: tipo registrado Especialista
+            # STEM (32) con referido; paga alta, sin duplicar guias.
+            "slug": "stem",
+            "breadcrumb": "STEM",
+            "heading": "Vacantes STEM para entrenar IA: ciencia, ingeniería y matemáticas",
+            "criterion": "el tipo registrado del rol es especialista STEM",
+            "email_label": "Recibe vacantes STEM nuevas por correo, gratis y sin spam",
+            "list_title": "Roles STEM abiertos hoy",
+            "honesty_short": "Tipo registrado por TrabajaIA; suelen pedir título o experiencia STEM e inglés. Enlaces de referido.",
+            "honesty": "Solo entran roles cuyo tipo registrado es especialista STEM: revisar y corregir respuestas de ciencia, ingeniería o matemáticas. Suelen pedir formación o experiencia en el área y prueba de ingreso. Revisa paga, dificultad y elegibilidad en la ficha antes de postularte; nunca pagues por postular.",
+            "share_title": "Vacantes STEM para entrenar IA, remotas desde México y LATAM",
+            "meta": "Roles remotos STEM de entrenamiento de IA para especialistas en ciencia, ingeniería y matemáticas, elegibles desde México y LATAM, con paga publicada y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if r.get("type") == "Especialista STEM"
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+        {
             "slug": "desde-100-usd",
             "breadcrumb": "Desde US$100/h",
             "heading": "Vacantes de IA desde US$100 por hora",
