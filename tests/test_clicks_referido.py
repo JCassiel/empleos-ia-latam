@@ -22,3 +22,11 @@ def test_worker_cuenta_por_pagina_sin_datos_personales():
     clicks = worker.split("async function clicks", 1)[1].split("\n}", 1)[0]
     assert "cf-connecting-ip" not in clicks
     assert "cookie" not in clicks.lower()
+
+
+def test_kv_comunidad_cache_isolate():
+    # KV 26 dic 2026: listados de comunidad cacheados 45 s en el
+    # isolate (la respuesta personal no va al edge).
+    from pathlib import Path
+    worker = (Path(__file__).resolve().parent.parent / "src" / "worker" / "_worker.js").read_text(encoding="utf-8")
+    assert "listCache" in worker and "45000" in worker

@@ -216,13 +216,21 @@ function alias(guest) {
     + (100 + parseInt(guest.slice(8, 12), 16) % 900);
 }
 
+// KV 26 dic: cache en el isolate (45 s) de los listados de comunidad.
+// La respuesta lleva miVoto/alias personales, asi que NO va al edge;
+// cachear las claves crudas evita 5 list por visita repetida y la
+// personalizacion se calcula igual por peticion. Se invalida al
+// escribir en este isolate; en otro, la frescura maxima es 45 s.
+const listCache = new Map();
 async function listAll(kv, suffix) {
+  const hit = listCache.get(suffix);
+  if (hit && Date.now() - hit.at < 45000) return hit.keys;
   const keys = [];
   let cursor;
   for (let page = 0; page < 8; page++) {
     const result = await kv.list({ prefix: PREFIX + suffix, limit: 1000, cursor });
     keys.push(...result.keys);
-    if (result.list_complete) return keys;
+    if (result.list_complete) { listCache.set(suffix, { at: Date.now(), keys }); return keys; }
     cursor = result.cursor;
   }
   throw new ApiError(503, "La comunidad tiene mucha actividad. Intenta de nuevo más tarde.");
@@ -239,6 +247,7 @@ async function rateLimit(kv, action, guest, now) {
 }
 
 async function writeCommunity(kv, action, body, catalog, guest, now) {
+  listCache.clear();
   let text;
   if (action === "idea") {
     if (!["bug", "sugerencia", "feature"].includes(body.tipo)) invalid("Tipo de idea no válido.");
