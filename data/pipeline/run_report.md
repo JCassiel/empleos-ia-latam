@@ -1,10 +1,10 @@
-# Reporte del Pipeline — 2026-12-25
+# Reporte del Pipeline — 2026-12-26
 
-- **Estado general:** `ok` (dry_run=False)
-- **Ejecutado (UTC):** `2026-12-25T11:39:25Z`
-- **Roles en catálogo:** 126 (+0 nuevos, 80 actualizados, 238 en cuarentena, 155 duplicados)
-- **FX USD→MXN:** `19.8813` MXN (fecha `2026-12-25`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
-- **Frescura abiertos:** 108 vigentes, 17 por revisar (> 14d), 0 obsoletos (> 30d)
+- **Estado general:** `degraded` (dry_run=False)
+- **Ejecutado (UTC):** `2026-12-26T11:39:15Z`
+- **Roles en catálogo:** 129 (+0 nuevos, 78 actualizados, 238 en cuarentena, 155 duplicados)
+- **FX USD→MXN:** `19.8725` MXN (fecha `2026-12-26`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
+- **Frescura abiertos:** 109 vigentes, 16 por revisar (> 14d), 3 obsoletos (> 30d)
 
 ## Fuentes ATS
 
@@ -23,3 +23,9 @@
 | `terac-board` | `terac_board` | `publish` | 43 | 0 | 34 | 9 | — |
 | `alignerr-board` | `alignerr_board` | `publish` | 44 | 0 | 7 | 37 | — |
 | `micro1-sitemap` | `micro1_sitemap` | `quarantine_only` | 10 | 0 | 10 | 0 | — |
+
+## Excepciones y alertas
+
+- **[WARNING]** `stale_role` (`quality-assurance-rater-spanish-speakers-in-mexico-telus`): Rol abierto con 31 días sin verificar (last_verified=2026-11-25)
+- **[WARNING]** `stale_role` (`spanish-bilingual-expert-mexico-micro1`): Rol abierto con 31 días sin verificar (last_verified=2026-11-25)
+- **[WARNING]** `stale_role` (`mexican-spanish-linguistic-expert-mercor`): Rol abierto con 31 días sin verificar (last_verified=2026-11-25)

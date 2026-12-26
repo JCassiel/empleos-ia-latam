@@ -1,6 +1,6 @@
 {
-  "generated_at_utc": "2026-12-25T11:39:25Z",
-  "run_date": "2026-12-25",
+  "generated_at_utc": "2026-12-26T11:39:15Z",
+  "run_date": "2026-12-26",
   "count": 238,
   "items": [
     {
@@ -3683,7 +3683,7 @@
       "ats": "alignerr_board",
       "external_id": "16fac03f-f7fc-4ac6-9533-686a7f342db7",
       "title": "Quantitative Developer (OCaml) – AI Code & Financial Logic Review",
-      "location": "Remote",
+      "location": "Remote, US only",
       "is_remote": true,
       "url": "https://www.alignerr.com/jobs/16fac03f-f7fc-4ac6-9533-686a7f342db7",
       "reasons": [
@@ -3697,7 +3697,7 @@
       "ats": "alignerr_board",
       "external_id": "cd7f6540-02a7-4074-8951-435e11772626",
       "title": "STEM Domain Expert: AI Scientific Reasoning Review",
-      "location": "Remote",
+      "location": "Remote, US only",
       "is_remote": true,
       "url": "https://www.alignerr.com/jobs/cd7f6540-02a7-4074-8951-435e11772626",
       "reasons": [
@@ -3711,11 +3711,12 @@
       "ats": "alignerr_board",
       "external_id": "4d4019a5-754b-4240-8e77-24fb99887195",
       "title": "Quantitative Finance Expert: AI Trading and Derivatives Review",
-      "location": "Remote",
+      "location": "Remote, US only",
       "is_remote": true,
       "url": "https://www.alignerr.com/jobs/4d4019a5-754b-4240-8e77-24fb99887195",
       "reasons": [
-        "corporate_or_excluded_role"
+        "corporate_or_excluded_role",
+        "region_excluded"
       ],
       "candidate_id": "quantitative-finance-expert-ai-trading-and-derivatives-review-alignerr"
     },
@@ -3725,11 +3726,12 @@
       "ats": "alignerr_board",
       "external_id": "90dba2dd-e87c-4d15-bab6-c53b77677e95",
       "title": "Commodities Finance Expert: AI Markets and Trading Review",
-      "location": "Remote",
+      "location": "Remote, US only",
       "is_remote": true,
       "url": "https://www.alignerr.com/jobs/90dba2dd-e87c-4d15-bab6-c53b77677e95",
       "reasons": [
-        "corporate_or_excluded_role"
+        "corporate_or_excluded_role",
+        "region_excluded"
       ],
       "candidate_id": "commodities-finance-expert-ai-markets-and-trading-review-alignerr"
     },
@@ -3767,7 +3769,7 @@
       "ats": "alignerr_board",
       "external_id": "fa462b49-dc8d-4511-8a49-f4d5e8925ccf",
       "title": "Legal Expert: AI Legal Reasoning Review",
-      "location": "Remote",
+      "location": "Remote, US only",
       "is_remote": true,
       "url": "https://www.alignerr.com/jobs/fa462b49-dc8d-4511-8a49-f4d5e8925ccf",
       "reasons": [

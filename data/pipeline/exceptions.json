@@ -1,6 +1,25 @@
 {
-  "generated_at_utc": "2026-12-25T11:39:25Z",
-  "run_date": "2026-12-25",
-  "count": 0,
-  "exceptions": []
+  "generated_at_utc": "2026-12-26T11:39:15Z",
+  "run_date": "2026-12-26",
+  "count": 3,
+  "exceptions": [
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-25)"
+    },
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "spanish-bilingual-expert-mexico-micro1",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-25)"
+    },
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "mexican-spanish-linguistic-expert-mercor",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-25)"
+    }
+  ]
 }
