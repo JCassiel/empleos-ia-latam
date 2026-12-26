@@ -21,3 +21,11 @@ def test_sin_experiencia_nuevas_semana_honesto():
     build = (TEMPLATES.parents[1] / "scripts" / "build.py").read_text(encoding="utf-8")
     assert "vistos por primera vez en nuestro " in build
     assert "sin_exp_new_week" in build
+
+
+def test_sin_experiencia_combo_espanol():
+    html = (TEMPLATES / "sin-experiencia.html").read_text(encoding="utf-8")
+    build = (TEMPLATES.parents[1] / "scripts" / "build.py").read_text(encoding="utf-8")
+    assert "{{{ spanish_combo_html }}}" in html
+    assert "sin_exp_spanish" in build
+    assert "/en-espanol/?utm_source=sin-experiencia" in build

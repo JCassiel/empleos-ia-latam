@@ -12630,9 +12630,27 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             if date.fromisoformat(r["first_seen"]) >= sin_exp_anchor - timedelta(days=6))
         if sin_exp_anchor else 0
     )
+    # Combinación sin experiencia + español (loop 26 dic, aitrainers.jobs):
+    # conteo solo sobre estos roles con referido; «piden español» = título.
+    sin_exp_spanish = [
+        r for r in sin_exp_roles
+        if re.search(r"\b(spanish|español)\b", r.get("title", ""), re.IGNORECASE)
+    ]
+    sin_exp_spanish_platforms = len({r["platform_id"] for r in sin_exp_spanish})
+    spanish_combo_html = (
+        '<p class="section-meta"><strong>En corto:</strong> '
+        f"{len(sin_exp_spanish)} de estos roles piden español en el título"
+        + (f", en {sin_exp_spanish_platforms} plataforma"
+           + ("s" if sin_exp_spanish_platforms != 1 else "")
+           if sin_exp_spanish else "")
+        + '. <a href="/en-espanol/?utm_source=sin-experiencia&amp;utm_medium=en-corto">'
+        "Ver todos los que piden español →</a></p>"
+        if sin_exp_roles else ""
+    )
     sin_exp_content = render_template(
         sin_experiencia_tpl,
         {
+            "spanish_combo_html": spanish_combo_html,
                         # Frescura honesta (loop 20 dic, aitrainers.jobs): fecha de la
             # revisión más reciente de ESTOS roles (los datos solo guardan
             # fecha, nunca se inventa una hora) + proporción con paga
