@@ -10017,6 +10017,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         {
             "platforms_count": str(len(sorted_platforms)),
             "roles_count": str(len(open_roles)),
+            "spanish_roles_count": str(sum(
+                1 for r in open_roles
+                if re.search(r"\b(spanish|español)\b", r["title"], re.IGNORECASE))),
             "platform_cards_html": all_platform_cards_html,
             "pay_terms_table_html": pay_terms_table_html(sorted_platforms, "es"),
         },
