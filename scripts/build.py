@@ -2988,6 +2988,34 @@ def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
             )
     return chips_html, sections
 
+def por_pago_resumen_html(groups: list) -> str:
+    """«En corto» de /por-pago/ (loop 26 dic 2026, adaptado de
+    aitrainers.jobs /es/pagos/mexico: métodos más mencionados con
+    conteo): ordena por plataformas que registran cada método y suma
+    vacantes con referido por método, sin duplicar el total global
+    (una plataforma multi-método aparece en cada método)."""
+    if not groups:
+        return ""
+    ranked = sorted(
+        groups,
+        key=lambda g: (-len(g["rows"]),
+                       -sum(r["referral_count"] for r in g["rows"]),
+                       g["method"]))
+    parts = []
+    for g in ranked:
+        n = len(g["rows"])
+        refs = sum(r["referral_count"] for r in g["rows"])
+        plat = "plataforma" if n == 1 else "plataformas"
+        vac = "vacante" if refs == 1 else "vacantes"
+        parts.append(
+            f'<a href="#pago-{g["method"].lower()}">{g["method"]}</a> '
+            f'({n} {plat}, {refs} {vac} con referido)')
+    return ('<p class="section-meta"><strong>En corto:</strong> los '
+            'métodos más mencionados en nuestro registro son '
+            + ", ".join(parts)
+            + '. Confirma que el método funcione en tu país antes de '
+              'postularte.</p>')
+
 def por_pago_metodo_rows_html(group: dict) -> str:
     """Filas de la landing /por-pago/<metodo>/ (loop 20 dic 2026):
     mismas filas honestas que /por-pago/, UTM propio de la landing."""
@@ -12341,6 +12369,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             # plataformas únicas (multi-método); decirlo con números.
             "apariciones_count": str(sum(len(g["rows"]) for g in pago_groups)),
             "reference_label": format_date_es(last_updated) if last_updated else "sin datos",
+            "resumen_html": por_pago_resumen_html(pago_groups),
             "chips_html": pago_chips,
             "groups_html": pago_sections,
             "share_url": whatsapp_share_url(

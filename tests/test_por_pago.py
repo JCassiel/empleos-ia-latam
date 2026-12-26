@@ -122,3 +122,15 @@ def test_no_publicado_colapsado_y_tabla_es_colapsada():
     en = B.pay_terms_table_html(
         [{"id": "x", "name": "X"}], "en")
     assert "<details" not in en and "How each platform pays" in en
+
+
+def test_resumen_en_corto_ordena_por_plataformas():
+    roles = [_role("a", "mercor"), _role("c", "alignerr")]
+    groups, _ = B.por_pago_groups(PLATS, roles, BY_ID)
+    html = B.por_pago_resumen_html(groups)
+    assert "En corto" in html
+    # Stripe y PayPal empatan a 2 plataformas; Stripe suma 2 vacantes
+    # con referido (mercor+alignerr) contra 1 de PayPal (alignerr).
+    assert html.index("Stripe") < html.index("PayPal")
+    assert "2 plataformas, 2 vacantes con referido" in html
+    assert B.por_pago_resumen_html([]) == ""
