@@ -12736,6 +12736,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             label += f" · top 10% desde US${p90_txt}/h"
         return label
 
+    def _landing_top_platform_label(roles):
+        # Loop 26 dic ronda 07:53: aitrainers.jobs concentra por
+        # plataforma (Invisible 551, 24 en espanol); aqui solo con
+        # >=3 roles, maximo unico >=2, conteo vivo de la landing.
+        if len(roles) < 3:
+            return ""
+        from collections import Counter
+        counts = Counter(r["platform"] for r in roles)
+        top_name, top_n = max(counts.items(), key=lambda kv: kv[1])
+        if top_n < 2 or list(counts.values()).count(top_n) > 1:
+            return ""
+        return f" · la que más tiene es {top_name} ({top_n})"
+
     chip_landings = [
         {
             "slug": "en-espanol",
@@ -12872,6 +12885,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "honesty_label": landing["honesty"],
                 "honesty_short": landing["honesty_short"],
                 "median_label": _landing_median_label(lroles),
+                "top_platform_label": _landing_top_platform_label(lroles),
                 "count_label": (
                     f"{len(lroles)} rol abierto" if len(lroles) == 1
                     else f"{len(lroles)} roles abiertos"
