@@ -8292,15 +8292,16 @@ def platform_quick_html(platform, roles, lang="es"):
             return f'<p class="pulso-quick"><strong>Quick answer:</strong> no open roles at {name} are listed on TrabajaIA right now; check its official board or a similar platform below.</p>'
         return f'<p class="pulso-quick"><strong>En corto:</strong> hoy no hay roles abiertos de {name} listados en TrabajaIA; revisa su bolsa oficial o una plataforma parecida abajo.</p>'
     mx = sum(1 for r in roles if r.get("mexico_eligible") is True)
+    spanish = sum(1 for r in roles if re.search(r"\b(spanish|español)\b", r.get("title",""), re.IGNORECASE))
     stats = pay_stats_from_roles(roles)
     last = max((r.get("last_verified") or "" for r in roles), default="")
     if lang == "en":
         median = f", median posted pay US${stats['typical']:g}/hr across {stats['n']} rates" if stats else ""
         when = f" Last role review: {html.escape(last)}." if last else ""
-        return f'<p class="pulso-quick"><strong>Quick answer:</strong> {len(roles)} open roles at {name} listed here, {mx} open to Mexico{median}.{when}</p>'
+        return f'<p class="pulso-quick"><strong>Quick answer:</strong> {len(roles)} open roles at {name} listed here, {mx} open to Mexico, {spanish} ask for Spanish in the title{median}.{when}</p>'
     median = f", paga mediana publicada de US${stats['typical']:g}/hora en {stats['n']} tarifas" if stats else ""
     when = f" Última revisión de un rol: {html.escape(last)}." if last else ""
-    return f'<p class="pulso-quick"><strong>En corto:</strong> {len(roles)} roles abiertos de {name} listados aquí, {mx} elegibles desde México{median}.{when}</p>'
+    return f'<p class="pulso-quick"><strong>En corto:</strong> {len(roles)} roles abiertos de {name} listados aquí, {mx} elegibles desde México y {spanish} piden español en el título{median}. <a href="/en-espanol/?utm_source=plataforma&amp;utm_medium=en-corto">Ver los que piden español →</a>{when}</p>'
 
 def pay_stats_html(
     stats: dict[str, Any] | None, lang: str = "es", *, heading: bool = True
