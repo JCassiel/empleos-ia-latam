@@ -2191,7 +2191,7 @@ function mergeMesa(remota){
   let cambio = false;
   Object.entries(remota || {}).forEach(([id, rec]) => { if (!state.mesa[id]) { state.mesa[id] = rec; cambio = true; } });
   if (cambio) { saveJSON(LS_MESA, state.mesa); updateMesaBadges(); }
-  syncMesaCuenta();
+  if (JSON.stringify(state.mesa) !== JSON.stringify(remota || {})) syncMesaCuenta();
 }
 window.onGoogleCredential = function(resp){
   fetch('/api/cuenta/google', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({credential: resp.credential})})
@@ -2205,12 +2205,16 @@ function initGoogleBtn(){
   google.accounts.id.initialize({client_id: '379707724920-2316qf611d3uvrrtcdu86bp59ho88qjv.apps.googleusercontent.com', callback: window.onGoogleCredential});
   google.accounts.id.renderButton(el, {type:'standard', shape:'pill', theme:'outline', text:'continue_with', size:'large', locale:'es'});
 }
-fetch('/api/cuenta').then(r => r.json()).then(d => { if (d.conectado) { cuentaGoogle.nombre = d.nombre; mergeMesa(d.mesa); } }).catch(()=>{});
+if (/(?:^|;\s*)__Host-trabajaia_session=1(?:;|$)/.test(document.cookie)) fetch('/api/cuenta').then(r => r.json()).then(d => { if (d.conectado) { cuentaGoogle.nombre = d.nombre; mergeMesa(d.mesa); } }).catch(()=>{});
 const _persistMesa = persistMesa;
 persistMesa = function(){ _persistMesa(); syncMesaCuenta(); };
 document.addEventListener('click', e => {
   if (e.target.closest('[data-cuenta-salir]')) {
-    fetch('/api/cuenta/salir', {method:'POST'}).finally(() => { cuentaGoogle.nombre = null; renderMesa(); });
+    fetch('/api/cuenta/salir', {method:'POST'}).then(response => {
+      if (!response.ok) throw new Error();
+      cuentaGoogle.nombre = null;
+      renderMesa();
+    }).catch(() => showToast('No se pudo cerrar la sesión. Intenta de nuevo.'));
   }
 });
 

@@ -12844,7 +12844,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "honesty_short": "Tipo registrado por TrabajaIA; suelen pedir título o experiencia STEM e inglés. Enlaces de referido.",
             "honesty": "Solo entran roles cuyo tipo registrado es especialista STEM: revisar y corregir respuestas de ciencia, ingeniería o matemáticas. Suelen pedir formación o experiencia en el área y prueba de ingreso. Revisa paga, dificultad y elegibilidad en la ficha antes de postularte; nunca pagues por postular.",
             "share_title": "Vacantes STEM para entrenar IA, remotas desde México y LATAM",
-            "meta": "Roles remotos STEM de entrenamiento de IA para especialistas en ciencia, ingeniería y matemáticas, elegibles desde México y LATAM, con paga publicada y enlace de referido.",
+            "meta": "Roles remotos STEM para entrenar IA en ciencia, ingeniería y matemáticas desde México y LATAM, con paga publicada y enlace de referido.",
             "roles": [r for r in open_roles
                       if r.get("type") == "Especialista STEM"
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],

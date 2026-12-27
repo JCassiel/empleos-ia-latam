@@ -43,6 +43,15 @@ export default {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
       headers.set(name, value);
     }
+    // Migrar sesiones HttpOnly anteriores sin consultas anónimas ni HTML personalizado.
+    if (request.method === "GET" && ["/", "/mi-cuenta", "/mi-cuenta/"].includes(url.pathname)
+        && hasCookie(request, CUENTA_COOKIE) && !hasCookie(request, SESSION_HINT)) {
+      const session = await cuentaSesion(request, env);
+      if (session) {
+        headers.append("Set-Cookie", sessionHint(Math.ceil((session.exp - Date.now()) / 1000)));
+        headers.set("Cache-Control", "private, no-store");
+      }
+    }
     // Solo el widget /embed/ puede incrustarse en sitios ajenos
     // (blogs/Notion/Discord); el resto sigue DENY anti-clickjacking.
     const path = url.pathname;
@@ -537,13 +546,31 @@ async function verifyGoogleJwt(token){
   if(!ok) invalid("Firma inválida.");
   return payload;
 }
+// Solo una pista para el cliente. La autorización sigue dependiendo de la firma.
+const SESSION_HINT = "__Host-trabajaia_session";
+function hasCookie(request, name) {
+  return (request.headers.get("Cookie") || "").split(";").some(c => c.trim().startsWith(name + "="));
+}
+function sessionHint(seconds) {
+  return SESSION_HINT + "=1; Path=/; Secure; SameSite=Lax; Max-Age=" + seconds;
+}
+function accountResponse(data, cookie, seconds) {
+  const response = json(data, 200, {"Set-Cookie": cookie});
+  response.headers.append("Set-Cookie", sessionHint(seconds));
+  return response;
+}
 async function cuentaSesion(request,env){
-  const raw=(request.headers.get("Cookie")||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(CUENTA_COOKIE+"="));
-  if(!raw||!env.COMUNIDAD_IDENTIDAD) return null;
-  const val=decodeURIComponent(raw.slice(CUENTA_COOKIE.length+1));
-  const [data,sig]=val.split("."); if(!data||!sig) return null;
-  if(await hmac(env.COMUNIDAD_IDENTIDAD,data)!==sig) return null;
-  try{const s=JSON.parse(new TextDecoder().decode(b64urlDecode(data)));return s.exp>Date.now()?s:null}catch{return null}
+  try {
+    const raw=(request.headers.get("Cookie")||"").split(";").map(s=>s.trim()).find(s=>s.startsWith(CUENTA_COOKIE+"="));
+    if(!raw||!env.COMUNIDAD_IDENTIDAD) return null;
+    const val=decodeURIComponent(raw.slice(CUENTA_COOKIE.length+1));
+    const [data,sig]=val.split("."); if(!data||!sig) return null;
+    if(await hmac(env.COMUNIDAD_IDENTIDAD,data)!==sig) return null;
+    const s=JSON.parse(new TextDecoder().decode(b64urlDecode(data)));
+    return s.exp>Date.now()?s:null;
+  } catch {
+    return null;
+  }
 }
 function cleanMesa(m){
   const out={}; if(!m||typeof m!=="object") return out;
@@ -612,11 +639,14 @@ async function cuenta(request,env,url){
       const cookie=CUENTA_COOKIE+"="+encodeURIComponent(data+"."+await hmac(env.COMUNIDAD_IDENTIDAD,data))+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age="+(90*86400);
       const mesa=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:v1:"+p.sub)||"{}");
       const perfil=await loadOrInitPerfil(env,p.sub);
-      return json({ok:true,nombre:sesion.nombre,picture,mesa,perfil},{"Set-Cookie":cookie});
+      return accountResponse({ok:true,nombre:sesion.nombre,picture,mesa,perfil}, cookie, 90*86400);
+    }
+    if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
+      return accountResponse({ok:true}, CUENTA_COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0", 0);
     }
     const sesion=await cuentaSesion(request,env);
     if(url.pathname==="/api/cuenta"&&request.method==="GET"){
-      if(!sesion) return json({ok:true,conectado:false});
+      if(!sesion) return json({ok:true,conectado:false}, 200, {"Set-Cookie": sessionHint(0)});
       const mesa=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:v1:"+sesion.sub)||"{}");
       const perfil=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:perfil:v1:"+sesion.sub)||"null");
       return json({ok:true,conectado:true,nombre:sesion.nombre,picture:cleanPicture(sesion.picture),mesa,perfil});
@@ -634,9 +664,6 @@ async function cuenta(request,env,url){
       const perfil=cleanPerfil(body?.perfil||body,existing);
       await env.COMUNIDAD_KV.put("cuenta:perfil:v1:"+sesion.sub,JSON.stringify(perfil));
       return json({ok:true,perfil});
-    }
-    if(url.pathname==="/api/cuenta/salir"&&request.method==="POST"){
-      return json({ok:true},{"Set-Cookie":CUENTA_COOKIE+"=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"});
     }
     throw new ApiError(404,"Ruta no encontrada.");
   }catch(e){

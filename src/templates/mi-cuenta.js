@@ -48,13 +48,16 @@
     document.dispatchEvent(new Event("trabajaia:mesa-tracking-updated"));
   }
 
-  function syncRemote() {
+  function syncRemote(remote) {
     if (!googleSession.conectado) return;
-    fetch("/api/cuenta/mesa", {
+    if (JSON.stringify(mesa) !== JSON.stringify(remote?.mesa)) fetch("/api/cuenta/mesa", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ mesa }),
     }).catch(() => {});
+    if (remote?.perfil && ["alias", "customAlias", "nonce", "events"].every(
+      key => JSON.stringify(account[key]) === JSON.stringify(remote.perfil[key])
+    )) return;
     fetch("/api/cuenta/perfil", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -81,7 +84,7 @@
     core.safeWriteJson(core.MESA_KEY, mesa);
     core.safeWriteJson(core.TRACKING_KEY, postulaciones);
     core.persistAccount(account);
-    syncRemote();
+    syncRemote(data);
     render();
   }
 
@@ -432,13 +435,14 @@
   });
 
   document.getElementById("cuenta-salir-btn")?.addEventListener("click", () => {
-    fetch("/api/cuenta/salir", { method: "POST" }).finally(() => {
+    fetch("/api/cuenta/salir", { method: "POST" }).then(response => {
+      if (!response.ok) throw new Error();
       googleSession = { conectado: false, nombre: "", picture: "" };
       const gbtn = document.getElementById("google-btn");
       if (gbtn) delete gbtn.dataset.listo;
       render();
       showStatus("Sesión cerrada. Tu progreso sigue guardado en este navegador.");
-    });
+    }).catch(() => showStatus("No se pudo cerrar la sesión. Intenta de nuevo."));
   });
 
   window.addEventListener("storage", (e) => {
@@ -462,13 +466,16 @@
   core.persistAccount(account);
   render();
 
-  fetch("/api/cuenta")
-    .then((r) => r.json())
-    .then((d) => {
-      if (d.conectado) applyRemoteAccount({ ...d, ok: true });
-      else initGoogleBtn();
-    })
-    .catch(() => initGoogleBtn());
+  // El SDK async puede terminar después del primer render.
+  window.addEventListener("load", initGoogleBtn, { once: true });
+  if (/(?:^|;\s*)__Host-trabajaia_session=1(?:;|$)/.test(document.cookie)) {
+    fetch("/api/cuenta")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.conectado) applyRemoteAccount({ ...d, ok: true });
+      })
+      .catch(() => {}); // El modo local ya está disponible.
+  }
   }
 
   if (window.TrabajaIACuenta) boot();
