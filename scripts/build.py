@@ -3041,8 +3041,13 @@ def por_pago_resumen_html(groups: list) -> str:
         refs = sum(r["referral_count"] for r in g["rows"])
         plat = "plataforma" if n == 1 else "plataformas"
         vac = "vacante" if refs == 1 else "vacantes"
+        # Loop 27 dic 11:53: el resumen enlaza la landing del metodo
+        # cuando existe (>=2 plataformas, misma regla que los chips),
+        # no solo el ancla, para que el clic llegue a vacantes.
+        href = (f'/por-pago/{g["method"].lower()}/' if n >= 2
+                else f'#pago-{g["method"].lower()}')
         parts.append(
-            f'<a href="#pago-{g["method"].lower()}">{g["method"]}</a> '
+            f'<a href="{href}">{g["method"]}</a> '
             f'({n} {plat}, {refs} {vac} con referido)')
     return ('<p class="section-meta"><strong>En corto:</strong> los '
             'métodos más mencionados en nuestro registro son '

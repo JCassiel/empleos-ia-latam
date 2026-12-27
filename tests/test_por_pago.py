@@ -133,6 +133,7 @@ def test_resumen_en_corto_ordena_por_plataformas():
     # con referido (mercor+alignerr) contra 1 de PayPal (alignerr).
     assert html.index("Stripe") < html.index("PayPal")
     assert "2 plataformas, 2 vacantes con referido" in html
+    assert 'href="/por-pago/stripe/"' in html
     assert B.por_pago_resumen_html([]) == ""
 
 
