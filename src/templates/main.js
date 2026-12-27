@@ -1793,6 +1793,14 @@
     document.addEventListener("click", event => {
       const link = event.target.closest && event.target.closest("a[rel~=sponsored]");
       if (!link) return;
+      // Una decisión por pestaña, también al navegar entre páginas.
+      try {
+        const key = "trabajaia:clicks:10pct";
+        if (sessionStorage.getItem(key) === null) {
+          sessionStorage.setItem(key, Math.random() < 0.1 ? "1" : "0");
+        }
+        if (sessionStorage.getItem(key) !== "1") return;
+      } catch { return; }
       let host = "";
       try { host = new URL(link.href).hostname; } catch (e) { return; }
       const payload = JSON.stringify({ page: location.pathname, host });

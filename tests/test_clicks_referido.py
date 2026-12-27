@@ -7,10 +7,12 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_beacon_en_main_y_descubre():
     main = (ROOT / "src/templates/main.js").read_text(encoding="utf-8")
     descubre = (ROOT / "src/templates/descubre.html").read_text(encoding="utf-8")
-    for src in (main, descubre):
-        assert "/api/clicks" in src
-        assert "sponsored" in src
-        assert "sendBeacon" in src
+    assert "/api/clicks" in main
+    assert "sponsored" in main
+    assert "sendBeacon" in main
+    # Descubre ya carga main.js mediante la plantilla base.
+    assert "/api/clicks" not in descubre
+    assert "/main.js?" in (ROOT / "src/templates/base.html").read_text()
 
 
 def test_worker_cuenta_por_pagina_sin_datos_personales():
