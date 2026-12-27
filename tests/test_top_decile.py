@@ -46,3 +46,16 @@ def test_rss_top10_solo_referido_sobre_umbral(tmp_path):
     assert "top10.xml" not in (out / "sitemap.xml").read_text(encoding="utf-8")
     page = (out / "mejor-pagadas" / "index.html").read_text(encoding="utf-8")
     assert 'href="/top10.xml"' in page
+
+def test_banda_p25_p75_solo_referido_y_muestra():
+    roles = [role(f"r{i}", f"${i * 10}–${i * 10}/hora") for i in range(1, 21)]
+    roles.append(role("sin-ref", "$999/hora", ref=None))
+    assert B.pay_percentile_band(roles, PLAT) == (50, 150, 20)
+    assert B.pay_percentile_band(roles[:10], PLAT) == (None, None, 10)
+
+def test_pagina_respuesta_rapida_con_banda_y_corte(tmp_path):
+    out = tmp_path / "site"
+    B.build_site(out)
+    page = (out / "mejor-pagadas" / "index.html").read_text(encoding="utf-8")
+    assert "En corto:" in page and "rango habitual US$" in page
+    assert "mitad central" in page and "corte " in page and "n=" in page

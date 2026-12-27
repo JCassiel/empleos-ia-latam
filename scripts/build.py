@@ -2449,6 +2449,23 @@ def pay_median_midpoint(open_roles: list, platform_by_id: dict):
     return (mids[n // 2] if n % 2 else (mids[n // 2 - 1] + mids[n // 2]) / 2), n
 
 
+def pay_percentile_band(open_roles: list, platform_by_id: dict):
+    """Rango habitual p25-p75 del punto medio publicado (loop 27 dic
+    2026 07:53, aitrainers.jobs pay-data: mitad central visible):
+    solo abiertos con referido y rango completo, muestra >=20 o no
+    se afirma banda. Devuelve (p25, p75, n)."""
+    mids = sorted(
+        (rng[0] + rng[1]) / 2 for r in open_roles
+        if has_referral(r, platform_by_id.get(r["platform_id"]))
+        for rng in [parse_pay_range(r.get("pay"))]
+        if rng and rng[0] is not None and rng[1] is not None
+    )
+    if len(mids) < 20:
+        return None, None, len(mids)
+    import math
+    return (mids[math.ceil(0.25 * len(mids)) - 1],
+            mids[math.ceil(0.75 * len(mids)) - 1], len(mids))
+
 def write_og_top_image(dest, threshold, n_roles, date_label):
     """Tarjeta OG 1200x630 generada en build (loop 20 dic 23:27):
     compartir /mejor-pagadas/ o /descubre/ en WhatsApp/X/LinkedIn con
@@ -11163,14 +11180,17 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     decile_threshold, decile_n = top_decile_threshold(
         open_roles, platform_by_id)
     _med_val, _med_n_val = pay_median_midpoint(open_roles, platform_by_id)
+    _p25, _p75, _band_n = pay_percentile_band(open_roles, platform_by_id)
     decile_line = (
-        f'<p class="section-meta"><strong>Top 10% desde '
-        f'US${decile_threshold:.0f}/h</strong> · percentil 90 del punto medio '
-        f'publicado ({decile_n} roles con paga y referido)'
-        + (f' · <strong>mediana US${_med_val:.0f}/h</strong> '
-           f'(muestra de {_med_n_val} roles)' if _med_val is not None else '')
+        f'<p class="section-meta"><strong>En corto:</strong> '
+        f'<strong>mediana US${_med_val:.0f}/h</strong>, '
+        f'<strong>Top 10% desde US${decile_threshold:.0f}/h</strong>'
+        + (f', rango habitual US${_p25:.0f}–{_p75:.0f}/h '
+           f'(mitad central)' if _p25 is not None else '')
+        + f' · n={decile_n} roles con paga y referido (percentil 90 del punto medio '
+          f'publicado), corte {format_date_es(last_updated) if last_updated else "sin fecha"}'
         + ' · <a href="/top10.xml">RSS top 10%</a></p>'
-        if decile_threshold is not None else ""
+        if decile_threshold is not None and _med_val is not None else ""
     )
     # RSS por umbral /top10.xml: distribución sin servidor (lectores,
     # bots y Telegram vía RSS) solo con referido verificado; cada
