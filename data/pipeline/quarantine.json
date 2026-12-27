@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-26T11:39:15Z",
-  "run_date": "2026-12-26",
-  "count": 238,
+  "generated_at_utc": "2026-12-27T11:39:26Z",
+  "run_date": "2026-12-27",
+  "count": 236,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -3402,22 +3402,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "hq8LLiguTSnsVj3y",
-      "title": "Software Engineers: Paid Interview on AI Coding Tools",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/hq8LLiguTSnsVj3y",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "software-engineers-paid-interview-on-ai-coding-tools-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "YxwRLXuEAM8rsLJe",
       "title": "Respiratory Health Patients: Paid Study on Daily Condition Management",
       "location": "Sin ubicación",
@@ -3428,21 +3412,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "respiratory-health-patients-paid-study-on-daily-condition-management-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "itojigdnM4YjIi4x",
-      "title": "Amharic Audio Transcription: $25 per Approved Audio Hour",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/itojigdnM4YjIi4x",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "amharic-audio-transcription-25-per-approved-audio-hour-terac"
     },
     {
       "source_id": "terac-board",
