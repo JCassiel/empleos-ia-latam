@@ -428,6 +428,12 @@ def test_build_role_page_title_ctr_con_paga_y_elegibilidad():
             mx = "remote from Mexico" if lang == "en" else "remoto desde México"
             if not role.get("mexico_eligible"):
                 assert mx not in title, (role["id"], title)
+                # Variantes por país: título único con el país declarado.
+                loc = str(role.get("location") or "")
+                if "·" in loc:
+                    assert loc.split("·", 1)[1].strip() in title, (role["id"], title)
+    titles = [B.build_role_page_title(r, "TrabajaIA") for r in load("roles.json")]
+    assert len(titles) == len(set(titles)), "títulos de ficha duplicados"
 
 
 def test_build_platform_meta_description_larga_con_roles_y_elegibilidad():

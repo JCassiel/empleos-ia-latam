@@ -830,14 +830,25 @@ def build_role_page_title(role: dict[str, Any], site_name: str,
     la cola. Sin paga publicada no se inventa ninguna.
     """
     pay = role_pay_label(role, lang)
-    mx = ("remote from Mexico" if lang == "en" else "remoto desde México") \
-        if role.get("mexico_eligible") else ""
+    # Loop 27 dic 2026: las variantes AnyoneAI por país (EC/CO/AR/PE)
+    # compartían título exacto y se canibalizaban en Google; el país
+    # declarado en location entra al título cuando no es México.
+    country = ""
+    location = str(role.get("location") or "")
+    if "·" in location:
+        country = location.split("·", 1)[1].strip()
+    if role.get("mexico_eligible"):
+        mx = "remote from Mexico" if lang == "en" else "remoto desde México"
+    elif country:
+        mx = f"remote in {country}" if lang == "en" else f"remoto en {country}"
+    else:
+        mx = ""
     base = f"{role['title']} — {role['platform']}"
     candidates = []
     if pay and mx:
         candidates.append(f"{role['title']} ({pay}) {mx} — "
                           f"{role['platform']} | {site_name}")
-    if pay:
+    if pay and not country:
         candidates.append(f"{role['title']} ({pay}) — "
                           f"{role['platform']} | {site_name}")
     if not pay and mx:
