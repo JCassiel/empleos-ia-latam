@@ -12850,6 +12850,24 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
         {
+            # Loop 26 dic ronda 19:53: aitrainers.jobs tiene landing
+            # coding/MX con respuesta rapida; aqui tipo registrado
+            # Evaluacion de codigo (18) solo con referido.
+            "slug": "codigo",
+            "breadcrumb": "Código",
+            "heading": "Vacantes de código para entrenar IA, remotas desde México y LATAM",
+            "criterion": "el tipo registrado del rol es evaluación de código",
+            "email_label": "Recibe vacantes de código nuevas por correo, gratis y sin spam",
+            "list_title": "Roles de código abiertos hoy",
+            "honesty_short": "Tipo registrado por TrabajaIA; suelen pedir experiencia programando e inglés. Enlaces de referido.",
+            "honesty": "Solo entran roles cuyo tipo registrado es evaluación de código: revisar, corregir o calificar código generado por IA. Suelen pedir experiencia real programando, prueba técnica e inglés; no es entrada sin experiencia. Revisa paga, dificultad y elegibilidad en la ficha antes de postularte; nunca pagues por postular.",
+            "share_title": "Vacantes de código para entrenar IA, remotas desde México y LATAM",
+            "meta": "Roles remotos de evaluación de código para entrenar IA, elegibles desde México y LATAM, con paga publicada y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if r.get("type") == "Evaluación de código"
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+        {
             "slug": "desde-100-usd",
             "breadcrumb": "Desde US$100/h",
             "heading": "Vacantes de IA desde US$100 por hora",
