@@ -13065,6 +13065,19 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "list_title": landing["list_title"],
                 "honesty_label": landing["honesty"],
                 "honesty_short": landing["honesty_short"],
+                # Loop 27 dic ronda 13:53: TrainerGigs resume por pais
+                # (Mexico 27, mediana fechada); aqui conteo vivo de
+                # elegibles desde Mexico con el campo verificado.
+                "mexico_label": (
+                    ""
+                    if not lroles else
+                    " · todos elegibles desde México"
+                    if all(r.get("mexico_eligible") is True for r in lroles) else
+                    " · ninguno elegible desde México"
+                    if not any(r.get("mexico_eligible") is True for r in lroles) else
+                    f" · {sum(1 for r in lroles if r.get('mexico_eligible') is True)}"
+                    " elegibles desde México"
+                ),
                 "median_label": _landing_median_label(lroles),
                 "top_platform_label": _landing_top_platform_label(lroles),
                 "count_label": (
