@@ -8,3 +8,5 @@ def test_ficha_plataforma_en_corto_es_en():
     build = (ROOT / "scripts/build.py").read_text(encoding="utf-8")
     assert build.count("platform_quick_html(platform, p_roles") == 2
     assert "elegibles desde México" in build
+
+    assert "mx_pct" in build and "({mx_pct}%)" in build
