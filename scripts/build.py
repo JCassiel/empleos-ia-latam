@@ -12868,6 +12868,24 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                       and has_referral(r, platform_by_id.get(r["platform_id"]))],
         },
         {
+            # Loop 26 dic ronda 21:53: aitrainers.jobs respuesta rapida
+            # por nicho; aqui tipo registrado Entrenamiento de IA solo
+            # con referido.
+            "slug": "entrenamiento-ia",
+            "breadcrumb": "Entrenamiento de IA",
+            "heading": "Vacantes de entrenamiento de IA remotas desde México y LATAM",
+            "criterion": "el tipo registrado del rol es entrenamiento de IA",
+            "email_label": "Recibe vacantes de entrenamiento de IA nuevas por correo, gratis y sin spam",
+            "list_title": "Roles de entrenamiento de IA abiertos hoy",
+            "honesty_short": "Tipo registrado por TrabajaIA; cada rol pide su especialidad. Enlaces de referido.",
+            "honesty": "Solo entran roles cuyo tipo registrado es entrenamiento de IA: crear, corregir o calificar respuestas y datos para mejorar modelos. Cada rol pide su especialidad e inglés según la plataforma; revisa paga, dificultad y elegibilidad en la ficha antes de postularte y nunca pagues por postular.",
+            "share_title": "Vacantes de entrenamiento de IA remotas desde México y LATAM",
+            "meta": "Roles remotos de entrenamiento de IA elegibles desde México y LATAM, con paga publicada y enlace de referido.",
+            "roles": [r for r in open_roles
+                      if r.get("type") == "Entrenamiento de IA"
+                      and has_referral(r, platform_by_id.get(r["platform_id"]))],
+        },
+        {
             "slug": "desde-100-usd",
             "breadcrumb": "Desde US$100/h",
             "heading": "Vacantes de IA desde US$100 por hora",
