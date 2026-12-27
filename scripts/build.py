@@ -5897,6 +5897,24 @@ def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
             (day_label, day),
         )
     )
+    # Loop 27 dic 2026: con método registrado, salida a /por-pago/
+    # agrupado y a la guía de cobro desde México (aitrainers.jobs
+    # muestra métodos por plataforma en su página de México).
+    extra_links = ""
+    if method and lang == "es":
+        extra_links = (
+            ' · <a href="/por-pago/?utm_source=plataforma'
+            '&amp;utm_medium=cobro">Plataformas agrupadas por método</a>'
+            ' · <a href="/guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos'
+            '?utm_source=plataforma&amp;utm_medium=cobro">'
+            "Cómo cobras desde México</a>"
+        )
+    elif method:
+        extra_links = (
+            ' · <a href="/en/guides/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos'
+            '?utm_source=platform&amp;utm_medium=pay">'
+            "How you get paid from Mexico</a>"
+        )
     return (
         '<section class="section detail-related" aria-labelledby="titulo-cobro">'
         '<div class="container">'
@@ -5906,7 +5924,8 @@ def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
         f'<dl class="hero-stats" aria-label="{html.escape(title, quote=True)}">'
         f"{items}"
         "</dl>"
-        f'<p class="section-note"><a href="{table_url}">{table_link}</a></p>'
+        f'<p class="section-note"><a href="{table_url}">{table_link}</a>'
+        f"{extra_links}</p>"
         "</div></section>"
     )
 
