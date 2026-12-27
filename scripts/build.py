@@ -12843,6 +12843,29 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             return ""
         return f" · la que más tiene es {top_name} ({top_n})"
 
+    def _landing_latam_label(roles):
+        # Loop 27 dic ronda 17:53: aitrainers.jobs resume por pais;
+        # aqui el pais sale solo de location declarado («Remoto ·
+        # Ecuador») en roles no elegibles desde Mexico, nunca inferido.
+        from collections import Counter
+        counts = Counter()
+        for r in roles:
+            if r.get("mexico_eligible") is True:
+                continue
+            loc = r.get("location") or ""
+            if "·" in loc:
+                country = loc.split("·", 1)[1].strip()
+                if country:
+                    counts[country] += 1
+        if not counts:
+            return ""
+        parts = [f"{name} ({n})" for name, n in
+                 sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+        joined = (parts[0] if len(parts) == 1 else
+                  ", ".join(parts[:-1]) + " y " + parts[-1])
+        total = sum(counts.values())
+        return f" · {total} también en {joined}"
+
     chip_landings = [
         {
             "slug": "en-espanol",
@@ -13082,6 +13105,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     f" · {sum(1 for r in lroles if r.get('mexico_eligible') is True)}"
                     " elegibles desde México"
                 ),
+                "latam_label": _landing_latam_label(lroles),
                 "median_label": _landing_median_label(lroles),
                 "top_platform_label": _landing_top_platform_label(lroles),
                 "count_label": (
