@@ -2936,12 +2936,18 @@ def _pago_row_html(row: dict, source: str = "por-pago") -> str:
 
 
 def por_pago_html(groups: list, unpublished: list) -> tuple[str, str]:
-    chips = "".join(
-        (f'<li><a href="/por-pago/{g["method"].lower()}/">{g["method"]} ›</a></li>'
-         if len(g["rows"]) >= 2 and any(r["referral_count"] for r in g["rows"]) else
-         f'<li><a href="#pago-{g["method"].lower()}">{g["method"]}</a></li>')
-        for g in groups
-    )
+    # Loop 27 dic 2026 05:53: aitrainers.jobs muestra conteos antes del
+    # clic; el chip dice cuantas vacantes con referido hay por metodo
+    # (suma de referral_count del grupo, sin inventar total global).
+    def _chip(g):
+        refs = sum(r["referral_count"] for r in g["rows"])
+        vac = "vacante" if refs == 1 else "vacantes"
+        label = f'{g["method"]} · {refs} {vac}' if refs else g["method"]
+        if len(g["rows"]) >= 2 and refs:
+            return (f'<li><a href="/por-pago/{g["method"].lower()}/">'
+                    f'{label} ›</a></li>')
+        return f'<li><a href="#pago-{g["method"].lower()}">{label}</a></li>'
+    chips = "".join(_chip(g) for g in groups)
     if unpublished:
         chips += '<li><a href="#pago-no-publicado">No publicado</a></li>'
     chips_html = f'<ul class="pago-chips">{chips}</ul>' if chips else ""

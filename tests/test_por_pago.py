@@ -134,3 +134,13 @@ def test_resumen_en_corto_ordena_por_plataformas():
     assert html.index("Stripe") < html.index("PayPal")
     assert "2 plataformas, 2 vacantes con referido" in html
     assert B.por_pago_resumen_html([]) == ""
+
+
+def test_chips_con_conteo_vacantes_referido():
+    roles = [_role("a", "mercor"), _role("b", "mercor"),
+             _role("c", "alignerr")]
+    groups, _ = B.por_pago_groups(PLATS, roles, BY_ID)
+    chips, _ = B.por_pago_html(groups, [])
+    assert "Stripe · 3 vacantes ›" in chips
+    assert "PayPal · 1 vacante" in chips
+    assert "Airtm ·" not in chips  # sin referido: sin conteo inventado
