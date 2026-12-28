@@ -9906,9 +9906,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "hero_top_role_html": hero_top_role_html(open_roles, platform_by_id),
             "platforms_with_roles_count": str(len(platforms_with_roles)),
             "platforms_count": str(len(active_platforms)),
+            # Loop 27 dic ronda 23:53: aitrainers presume revision
+            # horaria; aqui la fecha maxima va con su denominador
+            # honesto (cuantas se revisaron ese dia, no todas).
             "reviewed_label": (
-                format_date_es(max(r.get("last_verified") or r["first_seen"]
-                                   for r in open_roles))
+                (lambda _max: format_date_es(_max) + " · "
+                 + str(sum(1 for r in open_roles
+                           if (r.get("last_verified") or r["first_seen"]) == _max))
+                 + f" de {len(open_roles)} revisadas ese día")(
+                    max(r.get("last_verified") or r["first_seen"]
+                        for r in open_roles))
                 if open_roles else "sin datos"
             ),
             "faq_pay": faq_pay,
