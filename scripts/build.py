@@ -12866,6 +12866,28 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         total = sum(counts.values())
         return f" · {total} también en {joined}"
 
+    def _landing_fresh7_label(roles):
+        # Loop 27 dic ronda 21:53: aitraining.jobs muestra «checked»
+        # por vacante; la fecha maxima sola infla la frescura si solo
+        # un rol es reciente. Conteo honesto revisados en 7 dias
+        # contra hoy (Mexico), desde last_verified/first_seen reales.
+        if not roles:
+            return ""
+        try:
+            _h = hoy_mexico()
+            today = _h if isinstance(_h, date) else date.fromisoformat(_h)
+        except ValueError:
+            return ""
+        n = 0
+        for r in roles:
+            v = r.get("last_verified") or r.get("first_seen")
+            try:
+                if 0 <= (today - date.fromisoformat(v)).days <= 7:
+                    n += 1
+            except (TypeError, ValueError):
+                pass
+        return f" · {n} de {len(roles)} revisados en los últimos 7 días"
+
     chip_landings = [
         {
             "slug": "en-espanol",
@@ -13106,6 +13128,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     " elegibles desde México"
                 ),
                 "latam_label": _landing_latam_label(lroles),
+                "fresh7_label": _landing_fresh7_label(lroles),
                 "median_label": _landing_median_label(lroles),
                 "top_platform_label": _landing_top_platform_label(lroles),
                 "count_label": (
