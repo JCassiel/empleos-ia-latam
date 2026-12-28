@@ -70,10 +70,28 @@ def test_most_roles_platform_n3_sin_empate_ni_duplicar_paga():
     assert build.most_roles_platform_label(roles[:2]) == ""
     empate = [{"platform": "A"}] * 3 + [{"platform": "B"}] * 3
     assert build.most_roles_platform_label(empate) == ""
-    # misma plataforma que la FAQ de paga: no repetir nombre
+    # misma plataforma que la FAQ de paga: se fusiona, no se omite
     assert build.most_roles_platform_label(
-        roles, "A, con mediana publicada de US$50/h en 3 roles") == ""
+        roles, "A, con mediana publicada de US$50/h en 3 roles") == label
     visible, jsonld = build.landing_faq(
         "X", 8, "criterio", "hoy", "", "", "", label)
     assert "¿Qué plataforma tiene más vacantes en esta lista?" in visible
     assert "4 de los 8 roles" in jsonld
+
+
+def test_landing_faq_combinada_misma_plataforma_lidera_ambas():
+    visible, jsonld = build.landing_faq(
+        "X", 8, "criterio", "hoy", "", "",
+        "A, con mediana publicada de US$50/h en 3 roles",
+        "A, con 4 de los 8 roles de esta lista")
+    assert "¿Qué plataforma tiene más vacantes y paga más en esta lista?" in visible
+    assert "4 de los 8 roles" in visible and "US$50/h" in visible
+    assert "¿Qué plataforma paga más en esta lista?" not in visible
+    assert "tiene más vacantes y paga más" in jsonld
+    # distintas: dos FAQ separadas
+    v2, _ = build.landing_faq(
+        "X", 8, "criterio", "hoy", "", "",
+        "A, con mediana publicada de US$50/h en 3 roles",
+        "B, con 4 de los 8 roles de esta lista")
+    assert "¿Qué plataforma paga más en esta lista?" in v2
+    assert "¿Qué plataforma tiene más vacantes en esta lista?" in v2

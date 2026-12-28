@@ -3309,9 +3309,10 @@ def top_pay_platform_label(roles: list) -> str:
 def most_roles_platform_label(roles: list, exclude_label: str = "") -> str:
     """Plataforma con mas vacantes en una lista (loop 28 dic 2026
     15:53, competencia aitrainers.jobs: ranking por volumen).
-    Solo con >=3 roles en ESTA lista y sin empate en la cima; si
-    es la misma que ya nombra la FAQ de paga (exclude_label),
-    se omite para no repetir el mismo nombre dos veces."""
+    Solo con >=3 roles en ESTA lista y sin empate en la cima.
+    Loop 28 dic 17:53: si es la misma que lidera la paga,
+    landing_faq la fusiona en una sola FAQ combinada en vez de
+    omitir el volumen (exclude_label se conserva por compat)."""
     from collections import Counter
     counts = Counter(r["platform"] for r in roles if r.get("platform"))
     if not counts:
@@ -3319,8 +3320,6 @@ def most_roles_platform_label(roles: list, exclude_label: str = "") -> str:
     ranked = counts.most_common()
     name, n = ranked[0]
     if n < 3 or (len(ranked) > 1 and ranked[1][1] == n):
-        return ""
-    if exclude_label.strip().startswith(name + ","):
         return ""
     return f"{name}, con {n} de los {len(roles)} roles de esta lista"
 
@@ -3368,18 +3367,30 @@ def landing_faq(heading: str, count: int, criterion: str,
             f"En esta lista: {pay}. Es la paga publicada por las "
             "plataformas, no una garantía de horas ni de aceptación; "
             "revisa la ficha de cada rol antes de postular."))
-    if platform_pay_label.strip():
+    _pay_name = platform_pay_label.strip().split(",")[0]
+    _vol_name = platform_volume_label.strip().split(",")[0]
+    if platform_pay_label.strip() and platform_volume_label.strip() and _pay_name and _pay_name == _vol_name:
+        # Misma plataforma lidera paga (mediana n>=3) y volumen
+        # (n>=3, sin empate): una sola FAQ, sin repetir el nombre.
         pairs.append((
-            "¿Qué plataforma paga más en esta lista?",
-            f"Por mediana de la paga publicada: {platform_pay_label.strip()}. "
-            "La paga real depende del proyecto y de tu perfil; compara "
-            "la ficha de cada rol antes de postular."))
-    if platform_volume_label.strip():
-        pairs.append((
-            "¿Qué plataforma tiene más vacantes en esta lista?",
-            f"{platform_volume_label.strip()}. Más vacantes no "
-            "significa mejor paga ni aceptación segura; compara "
-            "la paga y los requisitos de cada rol."))
+            "¿Qué plataforma tiene más vacantes y paga más en esta lista?",
+            f"{_pay_name}: {platform_volume_label.strip().split(', ',1)[-1]} "
+            f"y lidera la paga por mediana ({platform_pay_label.strip().split(', ',1)[-1]}). "
+            "Más vacantes y mayor mediana no garantizan aceptación "
+            "ni horas; compara la ficha de cada rol antes de postular."))
+    else:
+        if platform_pay_label.strip():
+            pairs.append((
+                "¿Qué plataforma paga más en esta lista?",
+                f"Por mediana de la paga publicada: {platform_pay_label.strip()}. "
+                "La paga real depende del proyecto y de tu perfil; compara "
+                "la ficha de cada rol antes de postular."))
+        if platform_volume_label.strip():
+            pairs.append((
+                "¿Qué plataforma tiene más vacantes en esta lista?",
+                f"{platform_volume_label.strip()}. Más vacantes no "
+                "significa mejor paga ni aceptación segura; compara "
+                "la paga y los requisitos de cada rol."))
     visible = ('<section aria-labelledby="titulo-faq-landing">'
                '<h2 class="section-title" id="titulo-faq-landing">'
                'Preguntas frecuentes</h2>'
