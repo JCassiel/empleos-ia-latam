@@ -1,10 +1,10 @@
-# Reporte del Pipeline — 2026-12-27
+# Reporte del Pipeline — 2026-12-28
 
 - **Estado general:** `degraded` (dry_run=False)
-- **Ejecutado (UTC):** `2026-12-27T11:39:26Z`
+- **Ejecutado (UTC):** `2026-12-28T11:39:20Z`
 - **Roles en catálogo:** 130 (+0 nuevos, 78 actualizados, 236 en cuarentena, 155 duplicados)
-- **FX USD→MXN:** `19.8627` MXN (fecha `2026-12-27`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
-- **Frescura abiertos:** 108 vigentes, 18 por revisar (> 14d), 3 obsoletos (> 30d)
+- **FX USD→MXN:** `19.8613` MXN (fecha `2026-12-28`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
+- **Frescura abiertos:** 106 vigentes, 20 por revisar (> 14d), 3 obsoletos (> 30d)
 
 ## Fuentes ATS
 
@@ -26,6 +26,6 @@
 
 ## Excepciones y alertas
 
-- **[WARNING]** `stale_role` (`quality-assurance-rater-spanish-speakers-in-mexico-telus`): Rol abierto con 32 días sin verificar (last_verified=2026-11-25)
-- **[WARNING]** `stale_role` (`spanish-bilingual-expert-mexico-micro1`): Rol abierto con 32 días sin verificar (last_verified=2026-11-25)
-- **[WARNING]** `stale_role` (`mexican-spanish-linguistic-expert-mercor`): Rol abierto con 32 días sin verificar (last_verified=2026-11-25)
+- **[WARNING]** `stale_role` (`quality-assurance-rater-spanish-speakers-in-mexico-telus`): Rol abierto con 33 días sin verificar (last_verified=2026-11-25)
+- **[WARNING]** `stale_role` (`spanish-bilingual-expert-mexico-micro1`): Rol abierto con 33 días sin verificar (last_verified=2026-11-25)
+- **[WARNING]** `stale_role` (`mexican-spanish-linguistic-expert-mercor`): Rol abierto con 33 días sin verificar (last_verified=2026-11-25)
