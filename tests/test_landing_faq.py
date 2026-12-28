@@ -32,3 +32,15 @@ def test_landing_faq_paga_solo_con_mediana():
     assert "top 10% desde US$90/h" in d["mainEntity"][2]["acceptedAnswer"]["text"]
     visible2, _ = build.landing_faq("X", 2, "criterio", "hoy", "")
     assert "¿Cuánto pagan" not in visible2
+
+
+def test_landing_faq_nuevas_solo_con_conteo_real():
+    visible, jsonld = build.landing_faq(
+        "X", 10, "criterio", "revisados el 28 dic", "",
+        "2 vacantes se agregaron el 28 dic 2026")
+    assert "¿Hay vacantes nuevas en esta lista?" in visible
+    assert "2 vacantes se agregaron el 28 dic 2026" in visible
+    d = json.loads(re.search(r">(.+)</script>", jsonld).group(1))
+    assert any("nuevas" in q["name"] for q in d["mainEntity"])
+    visible2, _ = build.landing_faq("X", 10, "criterio", "hoy", "", "")
+    assert "¿Hay vacantes nuevas" not in visible2

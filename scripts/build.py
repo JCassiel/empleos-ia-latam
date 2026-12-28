@@ -3277,7 +3277,8 @@ def roles_collection_jsonld(roles: list, domain: str, name: str,
 
 
 def landing_faq(heading: str, count: int, criterion: str,
-                freshness: str, pay_label: str = "") -> tuple:
+                freshness: str, pay_label: str = "",
+                new_label: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3300,6 +3301,15 @@ def landing_faq(heading: str, count: int, criterion: str,
     # cuánto paga el sector (mediana y top 10% fechados); aquí la
     # misma pregunta solo con la mediana ya calculada de ESTA
     # landing (n>=3 rangos completos, punto medio, nunca «hasta»).
+    # Loop 28 dic 2026 09:53: aitrainers.jobs muestra el delta
+    # diario (+22 nuevas); aqui solo el conteo real de roles de
+    # ESTA landing agregados en la fecha de la ultima revision,
+    # nunca un delta inventado ni cierres sin snapshot.
+    if new_label.strip():
+        pairs.append((
+            "¿Hay vacantes nuevas en esta lista?",
+            f"Sí: {new_label.strip()}. Están en la lista de arriba; "
+            "postúlate pronto, algunas plataformas cierran rápido."))
     pay = pay_label.strip().lstrip("·").strip()
     if pay:
         pairs.append((
@@ -13231,9 +13241,18 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "revisados el " + format_date_short_es(max(
                 r.get("last_verified") or r["first_seen"] for r in lroles))
             if lroles else "sin roles que revisar hoy")
+        _latest_rev = max(
+            (r.get("last_verified") or r["first_seen"] for r in lroles),
+            default="")
+        _new_n = sum(1 for r in lroles
+                     if r.get("first_seen") == _latest_rev)
+        _new_label = (
+            f"{_new_n} {'vacante se agregó' if _new_n == 1 else 'vacantes se agregaron'} "
+            f"el {format_date_short_es(_latest_rev)}"
+            if _new_n and _latest_rev else "")
         _faq_html, _faq_jsonld = landing_faq(
             landing["heading"], len(lroles), landing["criterion"],
-            _fresh_txt, _landing_median_label(lroles))
+            _fresh_txt, _landing_median_label(lroles), _new_label)
         lcontent = render_template(
             landing_chip_tpl,
             {
