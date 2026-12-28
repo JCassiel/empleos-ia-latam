@@ -3302,6 +3302,57 @@ def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     return out
 
 
+def home_featured_roles(open_roles: list, platform_by_id: dict,
+                        limit: int = 10) -> list:
+    """Destacados de la home para ItemList (loop 28 dic 2026): mismo
+    criterio honesto que la mini-tarjeta del hero — referido
+    verificado, rango de paga completo y verificación dentro de los
+    14 días del máximo — ordenados por punto medio publicado. Sin
+    candidata, lista vacía y la home no declara ItemList."""
+    verified = [r.get("last_verified") for r in open_roles
+                if is_valid_date(r.get("last_verified"))]
+    cutoff = None
+    if verified:
+        cutoff = (date.fromisoformat(max(verified))
+                  - timedelta(days=14)).isoformat()
+    scored = []
+    for r in open_roles:
+        if cutoff and (r.get("last_verified") or "") < cutoff:
+            continue
+        if not has_referral(r, platform_by_id.get(r["platform_id"])):
+            continue
+        rng = parse_pay_range(r.get("pay"))
+        if not rng or rng[0] is None or rng[1] is None:
+            continue
+        scored.append(((rng[0] + rng[1]) / 2, r))
+    scored.sort(key=lambda t: (-t[0], t[1]["title"]))
+    return [r for _mid, r in scored[:limit]]
+
+
+def home_roles_jsonld(roles: list, domain: str, lang: str = "es") -> str:
+    """ItemList de destacados en la home ES/EN (loop 28 dic 2026,
+    adaptado de aitrainers.jobs: su home declara el tablero; la
+    nuestra declara solo los destacados visibles). Solo fichas
+    internas, nunca JobPosting ni paga en schema: la paga vive en
+    la ficha con su fecha de revisión."""
+    if not roles:
+        return ""
+    base = "/en/jobs/" if lang == "en" else "/empleos/"
+    items = [{"@type": "ListItem", "position": i + 1,
+              "name": f"{r['title']} — {r['platform']}",
+              "url": f"https://{domain}{base}{r['id']}/"}
+             for i, r in enumerate(roles)]
+    return _safe_jsonld_block({
+        "@context": "https://schema.org", "@type": "ItemList",
+        "name": ("Featured AI training jobs" if lang == "en"
+                 else "Vacantes destacadas de entrenamiento de IA"),
+        "url": f"https://{domain}/" + ("en/" if lang == "en" else ""),
+        "inLanguage": lang,
+        "itemListOrder": "https://schema.org/ItemListOrderDescending",
+        "numberOfItems": len(items),
+        "itemListElement": items})
+
+
 def api_vacantes_json(open_roles: list, platform_by_id: dict,
                       domain: str, updated: str | None) -> str:
     """API JSON pública /api/vacantes.json (loop 20 dic 2026, patrón
@@ -9931,6 +9982,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             "v5_rates_json": v5_rates_json,
             "faq_jsonld_html": faq_jsonld_html,
             "website_jsonld_html": build_website_jsonld(site),
+            "home_roles_jsonld_html": home_roles_jsonld(
+                home_featured_roles(open_roles, platform_by_id),
+                site["domain"]),
             "organization_jsonld_html": build_organization_jsonld(site),
         },
     )
@@ -14523,6 +14577,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         },
     )
     en_index_content += "\n" + build_faq_jsonld(en_faq_pay, "en")
+    en_index_content += "\n" + home_roles_jsonld(
+        en_featured_roles, site["domain"], "en")
     pages["en/index.html"] = render_page(
         page_title=f"AI training jobs for Latin America — {site['site_name']}",
         meta_description="Remote AI training and evaluation roles. Check eligible countries and pay in each listing.",
