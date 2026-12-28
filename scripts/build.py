@@ -12873,6 +12873,20 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         total = sum(counts.values())
         return f" · {total} también en {joined}"
 
+    def _rss_country_label(role):
+        # Loop 28 dic ronda 01:53: aitrainers.jobs separa Mexico vs
+        # cualquier pais; en RSS el suscriptor LATAM ve el pais sin
+        # abrir la ficha. Solo campo verificado o location declarado.
+        if role.get("mexico_eligible") is True:
+            return "Elegible desde México. "
+        loc = role.get("location") or ""
+        if "·" in loc:
+            country = loc.split("·", 1)[1].strip()
+            if country:
+                return (f"País declarado: {country}. "
+                        "Confirma que tu país está aceptado en la publicación original. ")
+        return ""
+
     def _landing_fresh7_label(roles):
         # Loop 27 dic ronda 21:53: aitraining.jobs muestra «checked»
         # por vacante; la fecha maxima sola infla la frescura si solo
@@ -13094,7 +13108,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "title": f"{r['title']} — {r['platform']} · {r.get('pay', '')}",
                 "path": f"/empleos/{r['id']}/?utm_source=rss&utm_medium={landing['slug']}",
                 "description": (
-                    f"{r.get('summary', '')} Paga publicada: {r.get('pay', '')}. "
+                    f"{r.get('summary', '')} {_rss_country_label(r)}"
+                    f"Paga publicada: {r.get('pay', '')}. "
                     f"Criterio: {landing['criterion']}. "
                     f"Verificado: {r.get('last_verified') or r['first_seen']}. "
                     "La ficha enlaza con referido verificado."
@@ -13104,7 +13119,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             title=f"TrabajaIA — {landing['heading']} (RSS)",
             link_path=lpath,
             description=(
-                f"Solo vacantes con referido verificado. {landing['meta']} Criterio: {landing['criterion']}."
+                f"Solo vacantes con referido verificado. {landing['meta']} "
+                f"Criterio: {landing['criterion']}.{_landing_latam_label(lroles)}"
             ),
         )
         reminder_ics, reminder_google = weekly_reminder(
