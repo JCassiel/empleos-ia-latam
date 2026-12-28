@@ -9192,6 +9192,22 @@ def rfc2822_date(iso_date: str) -> str:
     return format_datetime(dt)
 
 
+def rss_country_label(role: dict) -> str:
+    """País en RSS (loop 28 dic 13:53, aitrainers.jobs separa México
+    vs cualquier país): el suscriptor LATAM ve elegibilidad sin abrir
+    la ficha. Solo campo verificado o location declarado, nunca
+    inferido. Usado en landings, plataforma, categoría y general."""
+    if role.get("mexico_eligible") is True:
+        return "Elegible desde México. "
+    loc = role.get("location") or ""
+    if "·" in loc:
+        country = loc.split("·", 1)[1].strip()
+        if country:
+            return (f"País declarado: {country}. "
+                    "Confirma que tu país está aceptado en la publicación original. ")
+    return ""
+
+
 def build_feed(
     domain: str,
     items: list[dict[str, str]],
@@ -10385,7 +10401,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     {
                         "title": f"{r['title']} — {platform['name']}",
                         "path": f"/empleos/{r['id']}/?utm_source=rss&utm_medium=alerta-plataforma&utm_campaign={pid}",
-                        "description": r["summary"],
+                        "description": f"{r['summary']} {rss_country_label(r)}".strip(),
                         "pub_date": r["first_seen"],
                     }
                     for r in p_roles
@@ -10586,7 +10602,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     {
                         "title": f"{r['title']} — {r['platform']}",
                         "path": f"/empleos/{r['id']}/",
-                        "description": r["summary"],
+                        "description": f"{r['summary']} {rss_country_label(r)}".strip(),
                         "pub_date": r["first_seen"],
                     }
                     for r in c_roles
@@ -11076,7 +11092,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "title": f"{r['title']} — {r['platform']}",
                 "path": f"/empleos/{r['id']}/",
-                "description": r["summary"],
+                "description": f"{r['summary']} {rss_country_label(r)}".strip(),
                 "pub_date": r["first_seen"],
             }
             for r in new_roles
@@ -13022,18 +13038,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         return f" · {total} también en {joined}"
 
     def _rss_country_label(role):
-        # Loop 28 dic ronda 01:53: aitrainers.jobs separa Mexico vs
-        # cualquier pais; en RSS el suscriptor LATAM ve el pais sin
-        # abrir la ficha. Solo campo verificado o location declarado.
-        if role.get("mexico_eligible") is True:
-            return "Elegible desde México. "
-        loc = role.get("location") or ""
-        if "·" in loc:
-            country = loc.split("·", 1)[1].strip()
-            if country:
-                return (f"País declarado: {country}. "
-                        "Confirma que tu país está aceptado en la publicación original. ")
-        return ""
+        return rss_country_label(role)
 
     def _landing_fresh7_label(roles):
         # Loop 27 dic ronda 21:53: aitraining.jobs muestra «checked»
