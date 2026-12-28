@@ -19,3 +19,16 @@ def test_landing_faq_visible_y_schema_coinciden():
 def test_landing_faq_vacia_honesta():
     visible, _ = build.landing_faq("X", 0, "criterio", "sin roles")
     assert "Hoy no hay roles" in visible
+
+
+def test_landing_faq_paga_solo_con_mediana():
+    visible, jsonld = build.landing_faq(
+        "X", 10, "criterio", "revisados el 28 dic",
+        " · mediana publicada US$40/h (n=8) · top 10% desde US$90/h")
+    assert "¿Cuánto pagan estos roles?" in visible
+    assert "mediana publicada US$40/h (n=8)" in visible
+    d = json.loads(re.search(r">(.+)</script>", jsonld).group(1))
+    assert len(d["mainEntity"]) == 3
+    assert "top 10% desde US$90/h" in d["mainEntity"][2]["acceptedAnswer"]["text"]
+    visible2, _ = build.landing_faq("X", 2, "criterio", "hoy", "")
+    assert "¿Cuánto pagan" not in visible2

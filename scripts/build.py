@@ -3277,7 +3277,7 @@ def roles_collection_jsonld(roles: list, domain: str, name: str,
 
 
 def landing_faq(heading: str, count: int, criterion: str,
-                freshness: str) -> tuple:
+                freshness: str, pay_label: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3296,6 +3296,17 @@ def landing_faq(heading: str, count: int, criterion: str,
          f"Criterio: {criterion}. Solo entran roles abiertos con "
          "enlace de referido verificado; nunca pagues por postular."),
     ]
+    # Loop 28 dic 2026 07:53: aitrainers.jobs responde en su FAQ
+    # cuánto paga el sector (mediana y top 10% fechados); aquí la
+    # misma pregunta solo con la mediana ya calculada de ESTA
+    # landing (n>=3 rangos completos, punto medio, nunca «hasta»).
+    pay = pay_label.strip().lstrip("·").strip()
+    if pay:
+        pairs.append((
+            "¿Cuánto pagan estos roles?",
+            f"En esta lista: {pay}. Es la paga publicada por las "
+            "plataformas, no una garantía de horas ni de aceptación; "
+            "revisa la ficha de cada rol antes de postular."))
     visible = ('<section aria-labelledby="titulo-faq-landing">'
                '<h2 class="section-title" id="titulo-faq-landing">'
                'Preguntas frecuentes</h2>'
@@ -13222,7 +13233,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             if lroles else "sin roles que revisar hoy")
         _faq_html, _faq_jsonld = landing_faq(
             landing["heading"], len(lroles), landing["criterion"],
-            _fresh_txt)
+            _fresh_txt, _landing_median_label(lroles))
         lcontent = render_template(
             landing_chip_tpl,
             {
