@@ -2662,3 +2662,721 @@ inconsistentes por página/idioma [media]. Persisten sin cambio:
 primera vacante bajo el fold en home/empleos, HSTS/CSP ausentes,
 JobPosting incompleto y pasada móvil ~390 px sin verificar. No se
 modificó el sitio ni los datos; solo auditoría.
+
+## 21 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedad que avisar)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor, 308 desde
+  la URL con barra final → 200), categoría
+  /categorias/evaluacion-en-espanol (308 → 200), /en/, /en/jobs/,
+  /contratando/ y /descubre/ en 200 con título correcto; canonical,
+  meta description y hreflang es/en/x-default presentes en
+  /empleos/. Sitemap.xml en 200 con 531 locs y lastmod más reciente
+  2026-12-21; robots.txt en 200; 404 real verificado. Sin assets
+  rotos: /main.css, /favicon.svg, /feed.xml, /llms.txt y
+  /manifest.webmanifest en 200. De los 169 enlaces/assets internos
+  únicos de las páginas clave, ninguno roto (todos 200/308,
+  excluidos /cdn-cgi/* y plantillas JS). Cabeceras de seguridad
+  presentes (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP); persisten sin HSTS/CSP y con
+  `Access-Control-Allow-Origin: *`, ya registrados en la auditoría
+  semanal de hoy.
+- Conteo consistente tras los cambios de la tarde: 78 roles abiertos
+  en roles.json y en vivo (home y /empleos/ anuncian 78; 1 cerrado
+  hoy: Terac «Video Annotators», ficha histórica). La contradicción
+  de elegibilidad señalada en la auditoría semanal ya está aclarada
+  en vivo: «66 de 78 vacantes abiertas en este listado figuran como
+  elegibles desde México» (las 12 restantes son Perú/Ecuador/
+  Colombia/Argentina, 3 por país); /en/jobs/ anuncia 48 de 48
+  elegibles desde México. La brecha de paridad EN (48 frente a 66
+  elegibles en ES) persiste y ya quedó registrada hoy; no es
+  novedad de esta tarde.
+- Sync de hoy (sync-log-2026-12-21.md): 184 roles revisados, 2
+  nuevos Mercor agregados y desplegados (Small-Business Marketer y
+  Small-Business Bookkeeper), ya alertados a Cassiel hoy; sin roles
+  nuevos sin avisar.
+- Plataformas que el sync marcó "no está en platforms.json":
+  RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano, Grayder, uTest y
+  Your Personal AI (2), las mismas ya evaluadas esta mañana:
+  RWS/Lilt/Rise excluidas por la regla durable (sin programa de
+  referidos) y los roles de Your Personal AI ya alertados hoy.
+  Ninguna nueva que valga agregar esta tarde.
+- Frescura: 48 de los 78 roles abiertos verificados hoy
+  2026-12-21; el más antiguo, 2026-11-25 (26 días, dentro de 30).
+  Sin roles desactualizados ni enlaces rotos; huecos de SEO ya
+  conocidos (categorías sin JSON-LD, JobPosting sin
+  validThrough/employmentType) sin cambio desde la auditoría
+  semanal de hoy.
+- Sin errores en vivo y sin novedad que avisar a Cassiel. No se
+  modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 22 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 1 plataforma a evaluar)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor y categoría
+  /categorias/evaluacion-en-espanol (308 desde barra final → 200),
+  /en/ y /en/jobs/ en 200 con título correcto; sitemap.xml 200 con
+  531 locs y lastmod más reciente 2026-12-22; robots.txt, /main.css,
+  /favicon.svg, /feed.xml, /llms.txt y /manifest.webmanifest en 200;
+  404 real verificado. De 245 enlaces/assets internos únicos de las
+  páginas clave, ninguno roto (todos 200/308). Cabeceras de seguridad
+  presentes (nosniff, X-Frame-Options DENY, Referrer-Policy,
+  Permissions-Policy, COOP); persisten sin HSTS/CSP, ya registrado.
+- Conteo consistente: 78 roles abiertos en roles.json y en vivo
+  (home: «66 de 78 vacantes abiertas… elegibles desde México» y
+  «75 de 78 vacantes IA con enlace de referido», tablero revisado
+  22 dic; /en/jobs/ 48 de 48 elegibles desde México; brecha de
+  paridad EN ya registrada, sin cambio).
+- Sync de hoy (sync-log-2026-12-22.md): 192 roles revisados, 0
+  nuevos publicables, sin ingest/build/deploy. Frescura: 46 de 78
+  abiertos verificados hoy 2026-12-22; el más antiguo 2026-11-25
+  (27 días, dentro de 30). Sin roles desactualizados.
+- Plataformas que el sync marcó "no está en platforms.json":
+  Your Personal AI (7 roles), RWS TrainAI (2), Lilt, Rise Data Labs,
+  Sovrano, Grayder y uTest (1 c/u). RWS/Lilt/Rise siguen excluidas
+  por la regla durable (sin programa de referidos). **Novedad:**
+  Your Personal AI pasó de 2 roles bloqueados ayer a 7 hoy
+  (Spanish Linguist México, Social Media Marketer, Advertising
+  Professional, SEO Specialist, Marketing Manager, Marketing
+  Analyst, Accountant) bloqueados solo por no estar la plataforma
+  en platforms.json; si su cuenta YPAI tiene link de referido,
+  agregarla desbloquearía hasta 7 vacantes de una vez. Sovrano,
+  Grayder y uTest: 1 rol c/u, sin referido verificado, no ameritan
+  alta por ahora.
+- Huecos de SEO ya conocidos sin cambio (categorías sin JSON-LD,
+  JobPosting sin validThrough/employmentType). No se modificó el
+  sitio ni los datos en este monitoreo; solo se registró esta
+  entrada.
+
+## 22 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedad vs. mañana)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol, /en/ y /en/jobs/ en 200 con
+  título correcto; sitemap.xml 200 con 531 locs y lastmod más
+  reciente 2026-12-22; robots.txt, /main.css, /favicon.svg,
+  /feed.xml, /llms.txt y /manifest.webmanifest en 200; 404 real
+  verificado. De 184 enlaces/assets internos únicos de las páginas
+  clave, ninguno roto (todos 200/308, excluidos /cdn-cgi/* y
+  plantillas JS). Cabeceras de seguridad presentes (nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP);
+  persisten sin HSTS/CSP y con `Access-Control-Allow-Origin: *`,
+  ya registrados.
+- Conteo consistente con la mañana: 78 roles abiertos en
+  roles.json y en vivo (home: «66 de 78 vacantes abiertas… elegibles
+  desde México», «75 de 78 vacantes IA con enlace de referido»,
+  tablero revisado el 22 de diciembre de 2026; /en/jobs/ 48 de 48
+  elegibles desde México; brecha de paridad EN ya registrada, sin
+  cambio). Los 3 sin referido siguen siendo TELUS×2 y Outlier×1,
+  ya conocidos.
+- Sync de hoy (sync-log-2026-12-22.md, mismo de la mañana): 192
+  roles revisados, 0 nuevos publicables. Frescura: 46 de 78
+  abiertos verificados hoy 2026-12-22; el más antiguo 2026-11-25
+  (27 días, dentro de 30). Sin roles desactualizados.
+- Plataformas que el sync marcó "no está en platforms.json" (14):
+  Your Personal AI (7), RWS TrainAI (2), Lilt, Rise Data Labs,
+  Sovrano, Grayder y uTest (1 c/u) — mismas de la mañana.
+  RWS/Lilt/Rise siguen excluidas por la regla durable (sin programa
+  de referidos); la oportunidad de agregar Your Personal AI (7
+  roles bloqueados solo por el alta de la plataforma, si hay link
+  de referido) ya quedó señalada en el monitoreo de hoy ~09:30, sin
+  novedad esta tarde. Sovrano/Grayder/uTest sin referido
+  verificado, no ameritan alta por ahora.
+- Verificado de paso: la caja «En corto» (key-points) ya es
+  visible en vivo en guías ES (Mercor y comparativa de pagas, 200),
+  no solo CSS.
+- Huecos de SEO ya conocidos sin cambio (categorías sin JSON-LD,
+  JobPosting sin validThrough/employmentType). Sin errores en vivo
+  y sin novedad que avisar a Cassiel. No se modificó el sitio ni
+  los datos en este monitoreo; solo se registró esta entrada.
+
+## 23 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 2 novedades a evaluar)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-en-espanol en 200 con título correcto
+  (308 desde barra final en plataforma/categoría); /en/ y /en/jobs/
+  en 200; sitemap.xml 200 con 568 locs y lastmod más reciente
+  2026-12-23 (ayer 531); robots.txt, /main.css, /favicon.svg,
+  /feed.xml, /llms.txt y /manifest.webmanifest en 200; 404 real
+  verificado. De 222 enlaces/assets internos únicos de las páginas
+  clave, ninguno roto (todos 200/308, excluidos /cdn-cgi/* y
+  plantillas JS). Cabeceras de seguridad presentes (nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP);
+  persisten sin HSTS/CSP y con `Access-Control-Allow-Origin: *`,
+  ya registrados.
+- Conteo consistente y creció: 115 roles abiertos en roles.json y
+  en vivo (home: «103 de 115 vacantes abiertas… elegibles desde
+  México», «112 de 115 vacantes IA con enlace de referido», tablero
+  revisado el 23 de diciembre de 2026), tras el pipeline diario de
+  hoy (+37 Alignerr con referido, commit b89f9e1); ayer eran 78.
+  Frescura: 81 de 115 abiertos verificados hoy 2026-12-23; el más
+  antiguo, 2026-11-25 (28 días, dentro de 30 pero a 2 días del
+  límite: 3 roles en esa fecha — TELUS QA Rater, micro1 Spanish
+  Bilingual Expert y Mercor Mexican Spanish Linguistic Expert —
+  conviene re-verificarlos esta semana).
+- Sync de hoy (sync-log-2026-12-23.md): 199 roles revisados, 0
+  nuevos publicables para el sitio, sin ingest/build/deploy por
+  esa vía (el crecimiento vino del pipeline Alignerr).
+- Plataformas que el sync marcó "no está en platforms.json" (16):
+  Your Personal AI (9), RWS TrainAI (2), Lilt, Rise Data Labs,
+  Sovrano, Grayder y uTest (1 c/u). RWS/Lilt/Rise siguen excluidas
+  por la regla durable (sin programa de referidos). **Novedad:**
+  Your Personal AI subió de 7 roles bloqueados ayer a 9 hoy
+  (se sumaron Linux Desktop User y Brand Strategist; los otros 7:
+  Spanish Linguist México, Social Media Marketer, Advertising
+  Professional, SEO Specialist, Marketing Manager, Marketing
+  Analyst, Accountant), bloqueados solo por no estar la plataforma
+  en platforms.json; si su cuenta YPAI tiene link de referido,
+  agregarla desbloquearía hasta 9 vacantes de una vez.
+  Sovrano/Grayder/uTest sin referido verificado, no ameritan alta
+  por ahora.
+- **Brecha de paridad EN se ensanchó:** /en/jobs/ sigue anunciando
+  48 de 48 elegibles desde México frente a 103 elegibles en ES
+  (ayer 48 vs 66); el lote Alignerr de hoy no entró a EN. Ya estaba
+  registrada, pero la diferencia casi se duplicó en un día.
+- Huecos de SEO ya conocidos sin cambio (categorías sin JSON-LD,
+  JobPosting sin validThrough/employmentType; 3 de 116 fichas sin
+  JobPosting). No se modificó el sitio ni los datos en este
+  monitoreo; solo se registró esta entrada.
+
+## 23 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; YPAI ya entró)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-en-espanol en 200 con título correcto; /en/
+  y /en/jobs/ en 200; sitemap.xml 200 con 584 locs y lastmod más
+  reciente 2026-12-23 (esta mañana 568); robots.txt, /main.css,
+  /favicon.svg, /feed.xml, /llms.txt y /manifest.webmanifest en 200;
+  404 real verificado. De 246 enlaces/assets internos únicos de las
+  páginas clave, ninguno roto (todos 200/308, excluidos /cdn-cgi/* y
+  plantillas JS). Cabeceras de seguridad presentes (nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP);
+  persisten sin HSTS/CSP y con `Access-Control-Allow-Origin: *`, ya
+  registrados.
+- Conteo consistente y creció vs. la mañana: 124 roles abiertos en
+  roles.json y en vivo (home: «112 de 124 vacantes abiertas…
+  elegibles desde México», «121 de 124 vacantes IA con enlace de
+  referido», tablero revisado el 23 de diciembre de 2026); esta
+  mañana eran 115. Frescura: 83 de 124 abiertos verificados hoy
+  2026-12-23; el más antiguo sigue 2026-11-25 (28 días, dentro de 30
+  pero a 2 días del límite: TELUS QA Rater, micro1 Spanish Bilingual
+  Expert y Mercor Mexican Spanish Linguistic Expert — conviene
+  re-verificarlos esta semana, ya señalado esta mañana).
+- Sync de hoy (sync-log-2026-12-23.md, versión final del día): 199
+  roles revisados, **7 nuevos publicados** (todos Your Personal AI:
+  Spanish Linguist México, Social Media Marketer, Advertising
+  Professional, SEO Specialist, Marketing Manager, Marketing Analyst
+  y Accountant), con ingest y deploy OK según el log. Con los 2 que
+  ya entraron antes hoy (Linux Desktop User y Brand Strategist),
+  YPAI suma 9 vacantes abiertas y ya está en platforms.json: la
+  novedad de esta mañana (9 roles bloqueados por falta de alta de
+  plataforma) quedó resuelta hoy mismo.
+- Plataformas que el sync aún marcó "no está en platforms.json"
+  (7): RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano, Grayder y
+  uTest (1 c/u). RWS/Lilt/Rise siguen excluidas por la regla durable
+  (sin programa de referidos); Sovrano/Grayder/uTest sin referido
+  verificado, no ameritan alta por ahora. Sin plataformas nuevas que
+  convenga agregar esta tarde.
+- Brecha de paridad EN sin cambio desde la mañana y ya señalada:
+  /en/jobs/ anuncia 48 de 48 elegibles desde México frente a 112
+  elegibles en ES; ni el lote Alignerr ni los 9 de YPAI entraron a EN.
+- Huecos de SEO ya conocidos sin cambio (categorías sin JSON-LD,
+  JobPosting sin validThrough/employmentType). Sin errores en vivo y
+  sin novedad nueva que avisar a Cassiel (lo de YPAI ya se cargó hoy
+  con su referido). No se modificó el sitio ni los datos en este
+  monitoreo; solo se registró esta entrada.
+
+## 24 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 1 rol nuevo)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y la ficha nueva de Alignerr en
+  200 con título correcto; /en/ y /en/jobs/ en 200; sitemap.xml 200
+  con 595 locs y lastmod más reciente 2026-12-24 (ayer 584);
+  robots.txt, /main.css, /favicon.svg, /feed.xml, /llms.txt y
+  /manifest.webmanifest en 200; 404 real verificado. De 237
+  enlaces/assets internos únicos de las páginas clave, ninguno roto
+  (todos 200/3xx, excluidos /cdn-cgi/* y plantillas JS). Cabeceras
+  de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin
+  HSTS/CSP y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo consistente y creció vs. ayer: 125 roles abiertos en
+  roles.json y en vivo (home: «113 de 125 vacantes abiertas…
+  elegibles desde México», «122 de 125 vacantes IA con enlace de
+  referido», tablero revisado el 24 de diciembre de 2026); ayer
+  eran 124. Frescura: 81 de 125 abiertos verificados hoy
+  2026-12-24; el más antiguo sigue 2026-11-25, ahora a 29 días —
+  a 1 día del límite de 30 (3 roles: TELUS QA Rater, micro1
+  Spanish Bilingual Expert y Mercor Mexican Spanish Linguistic
+  Expert). Re-verificarlos hoy/mañana antes de que cumplan 30 días.
+- Sync de hoy (sync-log-2026-12-24.md): 210 roles revisados, **1
+  nuevo publicado**: Alignerr | Finance Analyst (Spanish Fluency
+  Required), $25–$80/hora, dificultad alta, elegible desde México,
+  ficha viva en /empleos/finance-analyst-spanish-fluency-required-alignerr/;
+  ingest y deploy OK según el log.
+- Plataformas que el sync marcó "no está en platforms.json" (7,
+  mismas que ayer por la tarde): RWS TrainAI (2), Lilt, Rise Data
+  Labs, Sovrano, Grayder y uTest (1 c/u). RWS/Lilt/Rise siguen
+  excluidas por la regla durable (sin programa de referidos);
+  Sovrano/Grayder/uTest sin referido verificado. Sin plataformas
+  nuevas que convenga agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 113 elegibles en ES; el rol
+  nuevo de Alignerr tampoco entró a EN.
+- Huecos de SEO ya conocidos sin cambio (categoría sin JSON-LD;
+  JobPosting de la ficha nueva sin validThrough/employmentType).
+  No se modificó el sitio ni los datos en este monitoreo; solo se
+  registró esta entrada.
+
+## 24 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedad nueva)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y la ficha de Alignerr en 200 con
+  título correcto; /en/ y /en/jobs/ en 200; sitemap.xml 200 con 598
+  locs y lastmod más reciente 2026-12-24 (esta mañana 595);
+  robots.txt, /main.css, /favicon.svg, /feed.xml, /llms.txt y
+  /manifest.webmanifest en 200; 404 real verificado. De 236
+  enlaces/assets internos únicos de las páginas clave, ninguno roto
+  (todos 2xx/3xx, excluidos /cdn-cgi/* y plantillas JS). Cabeceras
+  de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin
+  HSTS/CSP y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo consistente y sin cambio vs. la mañana: 125 roles abiertos
+  en roles.json y en vivo (home: «113 de 125 vacantes abiertas…
+  elegibles desde México», «122 de 125 vacantes IA con enlace de
+  referido», tablero revisado el 24 de diciembre de 2026).
+  Frescura: 81 de 125 abiertos verificados hoy 2026-12-24; el más
+  antiguo sigue 2026-11-25 (29 días — 3 roles: TELUS QA Rater,
+  micro1 Spanish Bilingual Expert y Mercor Mexican Spanish
+  Linguistic Expert), mañana cumplen 30 días: re-verificarlos
+  mañana a más tardar, ya señalado esta mañana.
+- Sync de hoy (sync-log-2026-12-24.md, sin cambios desde la
+  mañana): 210 roles revisados, 1 nuevo publicado (Alignerr |
+  Finance Analyst (Spanish Fluency Required), $25–$80/hora, ficha
+  viva); ingest y deploy OK según el log.
+- Plataformas que el sync marcó "no está en platforms.json" (7,
+  mismas que ayer): RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano,
+  Grayder y uTest (1 c/u). RWS/Lilt/Rise siguen excluidas por la
+  regla durable (sin programa de referidos); Sovrano/Grayder/uTest
+  sin referido verificado. Sin plataformas nuevas que convenga
+  agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 113 elegibles en ES.
+- Huecos de SEO ya conocidos sin cambio (categorías sin JSON-LD,
+  JobPosting sin validThrough/employmentType). Sin errores en vivo
+  y sin novedad nueva que avisar a Cassiel. No se modificó el sitio
+  ni los datos en este monitoreo; solo se registró esta entrada.
+
+## 25 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 3 roles nuevos; 3 roles cumplen 30 días)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor), categoría
+  /categorias/evaluacion-en-espanol y las 3 fichas nuevas de YPAI en
+  200 con título correcto; /en/ y /en/jobs/ en 200; sitemap.xml 200
+  con 810 locs y lastmod más reciente 2026-12-25 (ayer por la tarde
+  598); robots.txt, /main.css, /favicon.svg, /feed.xml, /llms.txt y
+  /manifest.webmanifest en 200; 404 real verificado. De 256
+  enlaces/assets internos únicos de las páginas clave, ninguno roto
+  (todos 2xx/3xx, excluidos /cdn-cgi/* y plantillas JS). Cabeceras
+  de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin
+  HSTS/CSP y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo consistente y creció vs. ayer: 128 roles abiertos en
+  roles.json y en vivo (home: «116 de 128 vacantes abiertas…
+  elegibles desde México», «125 de 128 vacantes IA con enlace de
+  referido», tablero revisado el 25 de diciembre de 2026); ayer
+  eran 125. Frescura: 83 de 128 abiertos verificados hoy
+  2026-12-25; **los 3 roles más antiguos (verificados 2026-11-25)
+  cumplen hoy 30 días: TELUS QA Rater, micro1 Spanish Bilingual
+  Expert y Mercor Mexican Spanish Linguistic Expert — re-verificarlos
+  hoy, ya señalado ayer**.
+- Sync de hoy (sync-log-2026-12-25.md): 216 roles revisados, **3
+  nuevos publicados**, todos Your Personal AI (YPAI): E-commerce
+  Catalog Specialist ($38–$48/hora), E-commerce Operations
+  Specialist ($38–$48/hora) y Retail Sales Advisor ($15–$42/hora),
+  elegibles desde México, fichas vivas en /empleos/…-ypai/; ingest
+  y deploy OK según el log.
+- Plataformas que el sync marcó "no está en platforms.json" (7,
+  mismas que ayer): RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano,
+  Grayder y uTest (1 c/u). RWS/Lilt/Rise siguen excluidas por la
+  regla durable (sin programa de referidos); Sovrano/Grayder/uTest
+  sin referido verificado. Sin plataformas nuevas que convenga
+  agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 116 elegibles en ES; los 3 roles
+  nuevos de YPAI tampoco entraron a EN.
+- Huecos de SEO ya conocidos sin cambio (categorías sin JSON-LD,
+  JobPosting sin validThrough/employmentType). No se modificó el
+  sitio ni los datos en este monitoreo; solo se registró esta
+  entrada.
+
+## 25 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedad nueva)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 172.67.175.31 y
+  104.21.56.5; `curl --resolve` a 172.67.175.31): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-en-espanol en 200 con título correcto;
+  /en/ y /en/jobs/ en 200; sitemap.xml 200 con 824 locs y lastmod
+  más reciente 2026-12-25 (esta mañana 810); robots.txt, /main.css,
+  /favicon.svg, /feed.xml, /llms.txt y /manifest.webmanifest en 200;
+  404 real verificado. De 256 enlaces/assets internos únicos de las
+  páginas clave, ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/* y
+  plantillas JS). Cabeceras de seguridad presentes (nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP);
+  persisten sin HSTS/CSP y con `Access-Control-Allow-Origin: *`, ya
+  registrados.
+- Conteo consistente y sin cambio vs. la mañana: 128 roles abiertos
+  en roles.json y en vivo (home: «116 de 128 vacantes abiertas…
+  elegibles desde México», «125 de 128 vacantes IA con enlace de
+  referido», tablero revisado el 25 de diciembre de 2026).
+  Frescura: 83 de 128 abiertos verificados hoy 2026-12-25; los 3 más
+  antiguos (verificados 2026-11-25) cumplen hoy 30 días y siguen sin
+  re-verificar: TELUS QA Rater, micro1 Spanish Bilingual Expert y
+  Mercor Mexican Spanish Linguistic Expert — ya señalado esta
+  mañana, sigue siendo la acción concreta pendiente.
+- Sync de hoy (sync-log-2026-12-25.md, sin cambios desde la
+  mañana): 216 roles revisados, 3 nuevos publicados, todos Your
+  Personal AI (YPAI): E-commerce Catalog Specialist ($38–$48/hora),
+  E-commerce Operations Specialist ($38–$48/hora) y Retail Sales
+  Advisor ($15–$42/hora), elegibles desde México; ingest y deploy OK
+  según el log.
+- Plataformas que el sync marcó "no está en platforms.json" (7,
+  mismas que ayer): RWS TrainAI (2), Lilt, Rise Data Labs, Sovrano,
+  Grayder y uTest (1 c/u). RWS/Lilt/Rise siguen excluidas por la
+  regla durable (sin programa de referidos); Sovrano/Grayder/uTest
+  sin referido verificado. Sin plataformas nuevas que convenga
+  agregar.
+- Brecha de paridad EN y huecos de SEO ya conocidos sin cambio
+  (categorías sin JSON-LD, JobPosting sin validThrough/
+  employmentType). Sin errores en vivo y sin novedad nueva que
+  avisar a Cassiel. No se modificó el sitio ni los datos en este
+  monitoreo; solo se registró esta entrada.
+
+## 26 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; +1 rol YPAI)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 172.67.175.31 y
+  104.21.56.5; `curl --resolve` a 172.67.175.31): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor; con slash
+  final redirige 308) y categoría /categorias/evaluacion-generalista
+  en 200 con título correcto; /en/ y /en/jobs/ en 200; sitemap.xml
+  200 con 826 locs y lastmod 2026-12-26 (ayer tarde 824); robots.txt,
+  /main.css, /comunidad.css, /comunidad.js, /favicon.svg, /feed.xml,
+  /llms.txt y /manifest.webmanifest en 200; 404 real verificado.
+  De 213 enlaces internos únicos de home/empleos/plataformas/
+  categoría, ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/*).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin HSTS/CSP
+  y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo: 129 roles abiertos en roles.json y en vivo (home: «117 de
+  129 vacantes abiertas… elegibles desde México», «126 de 129
+  vacantes IA con enlace de referido», tablero revisado el 26 de
+  diciembre de 2026); +1 vs. ayer (128). Frescura: 79 de 129
+  verificados hoy 2026-12-26; 11 abiertos con última verificación en
+  noviembre, los 3 más antiguos (2026-11-25, 31 días: TELUS QA Rater,
+  micro1 Spanish Bilingual Expert, Mercor Mexican Spanish Linguistic
+  Expert) siguen sin re-verificar — acción concreta pendiente ya
+  señalada.
+- Sync de hoy (sync-log-2026-12-26.md): 221 roles revisados, 1 nuevo
+  publicado: Your Personal AI (YPAI) Financial Analyst: AI Training
+  Contributor ($29–$81/hora, ficha viva en
+  /empleos/financial-analyst-ai-training-contributor-ypai/); ingest
+  y deploy OK según el log.
+- Plataformas que el sync marcó "no está en platforms.json" (8
+  menciones, 7 plataformas): RWS TrainAI (2), Lilt, Rise Data Labs,
+  Sovrano, Grayder, uTest y Welo Data (1 c/u; Welo Data es mención
+  nueva vs. ayer). RWS/Lilt/Rise siguen excluidas por la regla
+  durable (sin programa de referidos); Sovrano/Grayder/uTest/Welo
+  Data sin referido verificado. Sin plataformas nuevas que convenga
+  agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 117 elegibles en ES. Huecos de
+  SEO ya conocidos sin cambio (categorías sin JSON-LD, JobPosting sin
+  validThrough/employmentType). No se modificó el sitio ni los datos
+  en este monitoreo; solo se registró esta entrada.
+
+## 26 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin novedad vs. la mañana)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-generalista en 200 con título correcto;
+  /en/ y /en/jobs/ en 200; sitemap.xml 200 con 828 locs y lastmod
+  2026-12-26 (esta mañana 826); robots.txt, /main.css, /favicon.svg,
+  /feed.xml, /llms.txt y /manifest.webmanifest en 200; 404 real
+  verificado. De 238 enlaces/assets internos únicos de las páginas
+  clave, ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/*).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin HSTS/CSP
+  y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo sin cambio vs. la mañana: 129 roles abiertos en roles.json
+  y en vivo (home: «117 de 129 vacantes abiertas… elegibles desde
+  México», «126 de 129 vacantes IA con enlace de referido», tablero
+  revisado el 26 de diciembre de 2026). Frescura: 79 de 129
+  verificados hoy 2026-12-26; 11 abiertos con última verificación en
+  noviembre, los 3 más antiguos (2026-11-25, 31 días: TELUS QA Rater,
+  micro1 Spanish Bilingual Expert, Mercor Mexican Spanish Linguistic
+  Expert) siguen sin re-verificar — acción concreta ya señalada esta
+  mañana, sin cambio.
+- Sync de hoy (sync-log-2026-12-26.md, sin cambios desde la mañana):
+  221 roles revisados, 1 nuevo publicado: Your Personal AI (YPAI)
+  Financial Analyst: AI Training Contributor ($29–$81/hora, ficha
+  viva en /empleos/financial-analyst-ai-training-contributor-ypai/
+  en 200); ingest y deploy OK según el log.
+- Plataformas que el sync marcó "no está en platforms.json" (8
+  menciones, 7 plataformas, mismas que esta mañana): RWS TrainAI
+  (2), Lilt, Rise Data Labs, Sovrano, Grayder, uTest y Welo Data
+  (1 c/u). RWS/Lilt/Rise siguen excluidas por la regla durable (sin
+  programa de referidos); Sovrano/Grayder/uTest/Welo Data sin
+  referido verificado. Sin plataformas nuevas que convenga agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 117 elegibles en ES. Huecos de
+  SEO ya conocidos sin cambio (categorías sin JSON-LD, JobPosting sin
+  validThrough/employmentType). Sin errores en vivo y sin novedad
+  nueva que avisar a Cassiel. No se modificó el sitio ni los datos
+  en este monitoreo; solo se registró esta entrada.
+
+## 27 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; sin novedad)
+
+- Sitio en vivo sin errores (DoH Cloudflare/Google: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-generalista en 200 con título correcto;
+  /en/ y /en/jobs/ en 200; sitemap.xml 200 con 830 locs y lastmod
+  2026-12-27 (ayer por la tarde 828); robots.txt, /main.css,
+  /favicon.svg, /feed.xml, /llms.txt y /manifest.webmanifest en 200;
+  404 real verificado. De 245 enlaces/assets internos únicos de las
+  páginas clave, ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/*).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin HSTS/CSP
+  y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo sin cambio vs. ayer: 129 roles abiertos en roles.json y en
+  vivo (home: «117 de 129 vacantes abiertas… elegibles desde
+  México», «126 de 129 vacantes IA con enlace de referido», tablero
+  revisado el 27 de diciembre de 2026). Frescura: 78 de 129
+  verificados hoy 2026-12-27; 11 abiertos con última verificación en
+  noviembre, los 3 más antiguos (2026-11-25, 32 días: TELUS QA Rater,
+  micro1 Spanish Bilingual Expert, Mercor Mexican Spanish Linguistic
+  Expert) siguen sin re-verificar — acción concreta ya señalada,
+  sin cambio.
+- Sync de hoy (sync-log-2026-12-27.md): 225 roles revisados, 0
+  nuevos para el sitio; sin ingest, build ni deploy.
+- Plataformas que el sync marcó "no está en platforms.json" (8
+  menciones, 7 plataformas, mismas que ayer): RWS TrainAI (2), Lilt,
+  Rise Data Labs, Sovrano, Grayder, uTest y Welo Data (1 c/u).
+  RWS/Lilt/Rise siguen excluidas por la regla durable (sin programa
+  de referidos); Sovrano/Grayder/uTest/Welo Data sin referido
+  verificado. Sin plataformas nuevas que convenga agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 117 elegibles en ES. Sin errores
+  en vivo y sin novedad nueva que avisar a Cassiel. No se modificó
+  el sitio ni los datos en este monitoreo; solo se registró esta
+  entrada.
+
+## 27 dic 2026 ~17:00 — Monitoreo de la tarde (sin errores; sin novedad vs. la mañana)
+
+- Sitio en vivo sin errores (DoH Cloudflare/Google: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-generalista en 200 con título correcto;
+  /en/ y /en/jobs/ en 200; sitemap.xml 200 con 830 locs y lastmod
+  2026-12-27 (igual que esta mañana); robots.txt, /main.css,
+  /favicon.svg, /feed.xml, /llms.txt y /manifest.webmanifest en 200;
+  404 real verificado. De 248 enlaces/assets internos únicos de las
+  páginas clave, ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/*).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin HSTS/CSP
+  y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo sin cambio vs. la mañana: 129 roles abiertos en roles.json
+  y en vivo (home: «117 de 129 vacantes abiertas… elegibles desde
+  México», «126 de 129 vacantes IA con enlace de referido», tablero
+  revisado el 27 de diciembre de 2026). Frescura: 78 de 129
+  verificados hoy 2026-12-27; 11 abiertos con última verificación en
+  noviembre, los 3 más antiguos (2026-11-25, 32 días: TELUS QA Rater,
+  micro1 Spanish Bilingual Expert, Mercor Mexican Spanish Linguistic
+  Expert) siguen sin re-verificar — acción concreta ya señalada,
+  sin cambio.
+- Sync de hoy (sync-log-2026-12-27.md, sin cambios desde la mañana):
+  225 roles revisados, 0 nuevos para el sitio; sin ingest, build ni
+  deploy.
+- Plataformas que el sync marcó "no está en platforms.json" (8
+  menciones, 7 plataformas, mismas que esta mañana): RWS TrainAI
+  (2), Lilt, Rise Data Labs, Sovrano, Grayder, uTest y Welo Data
+  (1 c/u). RWS/Lilt/Rise siguen excluidas por la regla durable (sin
+  programa de referidos); Sovrano/Grayder/uTest/Welo Data sin
+  referido verificado. Sin plataformas nuevas que convenga agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 117 elegibles en ES. Sin errores
+  en vivo y sin novedad nueva que avisar a Cassiel. No se modificó
+  el sitio ni los datos en este monitoreo; solo se registró esta
+  entrada.
+
+## 28 dic 2026 ~09:30 — Monitoreo de la mañana (sin errores; 2 roles nuevos ya publicados)
+
+- Sitio en vivo sin errores (DoH Cloudflare/Google: 104.21.56.5 y
+  172.67.175.31; `curl --resolve` a 104.21.56.5): home, /empleos/,
+  /plataformas/, plataforma Mercor (/plataformas/mercor) y categoría
+  /categorias/evaluacion-generalista en 200 con título correcto;
+  /en/ y /en/jobs/ en 200; sitemap.xml 200 con 832 locs y lastmod
+  2026-12-28 (ayer 830); robots.txt, /main.css, /favicon.svg,
+  /feed.xml, /llms.txt y /manifest.webmanifest en 200; 404 real
+  verificado. De 329 enlaces/assets internos únicos de las páginas
+  clave, ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/*).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin HSTS/CSP
+  y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Conteo: 131 roles abiertos en roles.json y en vivo (home: «119 de
+  131 vacantes abiertas… elegibles desde México», «128 de 131
+  vacantes IA con enlace de referido», tablero revisado el 28 de
+  diciembre de 2026). Frescura: 80 de 131 verificados hoy
+  2026-12-28; 11 abiertos con última verificación en noviembre, los
+  3 más antiguos (2026-11-25, 33 días: TELUS QA Rater, micro1
+  Spanish Bilingual Expert, Mercor Mexican Spanish Linguistic
+  Expert) siguen sin re-verificar — acción concreta ya señalada,
+  sin cambio.
+- Sync de hoy (sync-log-2026-12-28.md): 232 roles revisados, 2
+  nuevos publicados, ambos Your Personal AI (YPAI) y ya en vivo en
+  200: Personal Shopper: AI Training Contributor ($19–$42/hora,
+  /empleos/personal-shopper-ai-training-contributor-ypai/) y
+  Category Manager or Buyer: AI Training Contributor
+  ($15–$42/hora,
+  /empleos/category-manager-or-buyer-ai-training-contributor-ypai/);
+  ingest y deploy OK según el log (commit fedfc1f).
+- Plataformas que el sync marcó "no está en platforms.json" (8
+  menciones, 7 plataformas, mismas que ayer): RWS TrainAI (2), Lilt,
+  Rise Data Labs, Sovrano, Grayder, uTest y Welo Data (1 c/u).
+  RWS/Lilt/Rise siguen excluidas por la regla durable (sin programa
+  de referidos); Sovrano/Grayder/uTest/Welo Data sin referido
+  verificado. Sin plataformas nuevas que convenga agregar.
+- Brecha de paridad EN sin resolver: /en/jobs/ anuncia 48 de 48
+  elegibles desde México frente a 119 elegibles en ES. Sin errores
+  en vivo; los 2 roles nuevos ya fueron alertados en la revisión
+  diaria, sin aviso adicional a Cassiel. No se modificó el sitio ni
+  los datos en este monitoreo; solo se registró esta entrada.
+
+## 28 dic 2026 — Auditoría semanal (sin errores que rompan; 1 hallazgo alta de UX)
+
+Alcance: empleos.cassielrom.com redirige 301 a trabajaia.com, así que
+la auditoría es sobre trabajaia.com en vivo. Visual en navegador cloud
+solo en escritorio (1920×959); el ancho móvil ~390 px y los errores de
+consola NO se pudieron verificar con la herramienta (sin cambio de
+viewport ni consola visible) — pendiente, no se afirma nada sobre
+móvil. Técnico/seguridad/SEO/EN por curl el mismo día.
+
+### Visual / UX escritorio
+- [alta] /empleos/ y /en/jobs/: el panel de filtros viene expandido
+  por defecto y ocupa más de una pantalla completa antes de la
+  primera vacante; el contenido principal queda enterrado. Mejora
+  concreta: filtros colapsados por defecto (o barra compacta) para
+  que la primera vacante entre en la primera pantalla, como ya pasa
+  en /categorias/evaluacion-en-espanol (la página mejor resuelta:
+  breadcrumb, stats de paga y primera vacante visible sin scroll).
+- [media] Home / y /en/: el hero (titular ~3 líneas + buscador +
+  estadísticas) ocupa toda la primera pantalla; ninguna vacante se
+  ve sin scroll. Bien: buscador grande, tarjetas en 2 columnas sin
+  desbordes, barra de búsqueda fija al bajar.
+- [media] /plataformas/mercor: ninguna vacante sin scroll y quedan
+  lejos tras un bloque grande de comunidad (Discord/Telegram) con
+  mucho espacio vacío, más ficha y FAQ. [baja] Paga inconsistente en
+  la misma página: encabezado US$20–200/hora vs. FAQ «$40–$150
+  USD/hora».
+- [media] Botón «Filtros»/«Filters» con carácter tofu (□) antes del
+  texto, como glifo de icono faltante, en ES y EN.
+- [media] Menú hamburguesa en escritorio redundante con la navegación
+  visible; al abrirlo despliega un panel de ancho completo que empuja
+  el contenido, con filas muy altas y el selector de idioma pegado al
+  extremo derecho. Funciona, pero se ve desproporcionado.
+- [baja] /plataformas/: primera plataforma visible sin scroll (bien);
+  flecha «→» huérfana en línea propia en varios «Ver roles abiertos»;
+  Your Personal AI (YPAI) sin logo, solo texto. Dos logos (Mercor,
+  Alignerr) tardaron en cargar (cuadros blancos en la primera
+  captura) pero cargaron; ninguna imagen rota confirmada.
+- [baja] Chips casi duplicados («Generalista/evaluación general»;
+  EN «Generalist Evaluation» + «Generalist evaluation»). Encabezado
+  inconsistente entre plantillas: en home el tema es solo icono y
+  «Mi cuenta» lleva texto; en internas aparece «Tema» pegado al icono
+  y «Mi cuenta» solo como icono. Tema claro/oscuro funciona, persiste
+  y ambos se leen bien; sin desbordes horizontales ni texto cortado
+  salvo lo señalado.
+
+### Técnico
+- [ok] 200 en home, /empleos/, /plataformas/, /plataformas/mercor,
+  /categorias/evaluacion-generalista, /en/, /en/jobs/, /en/platforms/,
+  /noticias/ y /mejor-pagadas/; 404 real en URL inexistente.
+  sitemap.xml 200 con 832 locs, 0 URLs .html, lastmod máx.
+  2026-12-28; robots.txt 200 (Allow: / + Sitemap). Assets 200:
+  /main.css (92 KB), /main.js (78 KB), /hero.webp (145 KB),
+  /favicon.svg, /feed.xml, /llms.txt, /manifest.webmanifest.
+- [ok] 344 enlaces/assets internos únicos de las páginas clave,
+  ninguno roto (todos 2xx/3xx, excluidos /cdn-cgi/*); 0 enlaces
+  internos .html.
+- [media] Peso HTML alto: home 349 KB y /empleos/ 449 KB sin
+  comprimir (todas las tarjetas en el HTML inicial). En móvil con
+  datos lentos eso retrasa la primera vacante; valorar paginación o
+  render diferido de tarjetas fuera de pantalla.
+
+### Seguridad
+- [ok] HTTPS en todo; cabeceras presentes: nosniff,
+  X-Frame-Options DENY, Referrer-Policy, Permissions-Policy, COOP
+  same-origin. Sin patrones de secreto (API keys, tokens, claves
+  privadas) en el HTML de las páginas clave ni en /main.js.
+- [baja, ya registrado] Sin HSTS ni CSP; `Access-Control-Allow-
+  Origin: *` en HTML. Enlaces externos con rel="noopener" salvo el
+  enlace a Telegram (t.me/trabajaia, sin target, riesgo mínimo).
+
+### SEO y descubrimiento
+- [ok] Título, meta description (86–120 caracteres), Open Graph
+  completo, canonical y hreflang es/en/x-default correctos en home,
+  /empleos/, /plataformas/, plataforma Mercor y equivalentes EN.
+  JSON-LD válido: Organization/FAQPage/WebSite/ItemList en home,
+  CollectionPage en listados, ItemList+BreadcrumbList en plataformas.
+- [media, ya registrado] Categorías sin JSON-LD ni hreflang
+  (/categorias/evaluacion-generalista: ninguno de los dos).
+  JobPosting de rol válido pero sin validThrough ni employmentType
+  (claves presentes: title, description, datePosted, baseSalary,
+  hiringOrganization, jobLocationType, applicantLocationRequirements,
+  directApply, url) — Google puede degradar esos resultados.
+
+### Versión en inglés /en/
+- [ok] /en/, /en/jobs/, /en/platforms/ y rol de muestra
+  (/en/jobs/accountant-anyoneai/) en 200 con contenido en inglés,
+  lang="en", hreflang es/en/x-default correcto y recíproco con su
+  equivalente ES. El botón de aplicar en inglés lleva el mismo link
+  de referido que en español (AnyoneAI: jobs.anyoneai.com/?via=
+  jesus-cassiel en ambas). Sin texto de interfaz en español mezclado
+  (solo «Privacy (ES)», el correo de contacto y títulos con
+  «Spanish», intencionales); sin frases truncadas evidentes.
+- [media, ya registrado] Brecha de paridad: /en/jobs/ anuncia 48 de
+  48 elegibles desde México frente a 119 de 131 en ES; la versión
+  inglesa cubre ~40% del catálogo elegible. [baja] Pie EN con
+  «Privacy» y «Privacy (ES)» sin explicar la diferencia.
+
+### Tracción y retención (competencia)
+- Humans Wanted (humanswanted.io, 200 hoy) lidera con gancho de paga
+  («$50–$120+/hora»), volumen (12,040 proyectos / 90,571 roles,
+  actualizado cada pocas horas), «Just listed» con antigüedad
+  («listed 1 hour ago»), matches ordenados por paga tras un chat de
+  3 minutos, prep sheet + quiz por rol y alertas por correo/SMS 2
+  veces por semana, con prueba social (10,000+ personas, 25,000+
+  aplicaciones). TrabajaIA no compite en volumen global; su ventaja
+  es elegibilidad LATAM/México verificada y español.
+- Mejoras concretas propuestas (por impacto/esfuerzo): 1) franja
+  «Recién publicadas» con antigüedad («hace 2 h») en home y
+  /empleos/ — la frescura ya se mide (80 de 131 verificados hoy) y
+  hoy no se luce; 2) captura de alerta (Telegram/correo) visible en
+  la primera pantalla de /empleos/, no tras los filtros; 3) guía de
+  preparación enlazada desde cada ficha de rol (qué piden, errores
+  comunes) reutilizando /noticias/; 4) colapsar filtros por defecto
+  (hallazgo alta de arriba) para que postularse sea lo primero que
+  se ve. Nada de esto se implementó: solo auditoría, sin tocar
+  data/, sin redesplegar ni modificar el sitio.
