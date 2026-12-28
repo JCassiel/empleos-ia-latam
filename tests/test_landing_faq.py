@@ -44,3 +44,19 @@ def test_landing_faq_nuevas_solo_con_conteo_real():
     assert any("nuevas" in q["name"] for q in d["mainEntity"])
     visible2, _ = build.landing_faq("X", 10, "criterio", "hoy", "", "")
     assert "¿Hay vacantes nuevas" not in visible2
+
+
+def test_top_pay_platform_solo_mediana_n3_sin_empate():
+    roles = ([{"platform": "A", "pay": "$40-60/hora"}] * 3
+             + [{"platform": "B", "pay": "$10-20/hora"}] * 3
+             + [{"platform": "C", "pay": "Hasta $200/hora"}] * 5)
+    label = build.top_pay_platform_label(roles)
+    assert label.startswith("A, con mediana publicada de US$50/h en 3 roles")
+    assert build.top_pay_platform_label(roles[:2]) == ""
+    empate = ([{"platform": "A", "pay": "$50/hora"}] * 3
+              + [{"platform": "B", "pay": "$50/hora"}] * 3)
+    assert build.top_pay_platform_label(empate) == ""
+    visible, jsonld = build.landing_faq(
+        "X", 6, "criterio", "hoy", "", "", label)
+    assert "¿Qué plataforma paga más en esta lista?" in visible
+    assert "mediana publicada de US$50/h" in jsonld

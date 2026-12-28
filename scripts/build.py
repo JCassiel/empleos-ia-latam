@@ -3276,9 +3276,40 @@ def roles_collection_jsonld(roles: list, domain: str, name: str,
                        "itemListElement": items}})
 
 
+def top_pay_platform_label(roles: list) -> str:
+    """Plataforma con mayor mediana en una lista (loop 28 dic 2026
+    11:53, competencia aitrainers.jobs: ranking de plataformas por
+    mediana). Solo plataformas con >=3 rangos completos en ESTA
+    lista, punto medio, nunca «hasta»; empate en la cima = sin
+    afirmacion. Devuelve texto listo para FAQ o ''."""
+    from collections import defaultdict
+    by_platform = defaultdict(list)
+    for r in roles:
+        pr = parse_pay_range(r.get("pay"))
+        if pr and pr[0] is not None and pr[1] is not None and r.get("platform"):
+            by_platform[r["platform"]].append((pr[0] + pr[1]) / 2)
+    ranked = []
+    for name, mids in by_platform.items():
+        if len(mids) < 3:
+            continue
+        mids.sort()
+        n = len(mids)
+        med = mids[n // 2] if n % 2 else (mids[n // 2 - 1] + mids[n // 2]) / 2
+        ranked.append((med, name, n))
+    if not ranked:
+        return ""
+    ranked.sort(reverse=True)
+    if len(ranked) > 1 and ranked[0][0] == ranked[1][0]:
+        return ""
+    med, name, n = ranked[0]
+    med_txt = f"{med:.0f}" if med == int(med) else f"{med:.1f}"
+    return f"{name}, con mediana publicada de US${med_txt}/h en {n} roles de esta lista"
+
+
 def landing_faq(heading: str, count: int, criterion: str,
                 freshness: str, pay_label: str = "",
-                new_label: str = "") -> tuple:
+                new_label: str = "",
+                platform_pay_label: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3317,6 +3348,12 @@ def landing_faq(heading: str, count: int, criterion: str,
             f"En esta lista: {pay}. Es la paga publicada por las "
             "plataformas, no una garantía de horas ni de aceptación; "
             "revisa la ficha de cada rol antes de postular."))
+    if platform_pay_label.strip():
+        pairs.append((
+            "¿Qué plataforma paga más en esta lista?",
+            f"Por mediana de la paga publicada: {platform_pay_label.strip()}. "
+            "La paga real depende del proyecto y de tu perfil; compara "
+            "la ficha de cada rol antes de postular."))
     visible = ('<section aria-labelledby="titulo-faq-landing">'
                '<h2 class="section-title" id="titulo-faq-landing">'
                'Preguntas frecuentes</h2>'
@@ -13252,7 +13289,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             if _new_n and _latest_rev else "")
         _faq_html, _faq_jsonld = landing_faq(
             landing["heading"], len(lroles), landing["criterion"],
-            _fresh_txt, _landing_median_label(lroles), _new_label)
+            _fresh_txt, _landing_median_label(lroles), _new_label,
+            top_pay_platform_label(lroles))
         lcontent = render_template(
             landing_chip_tpl,
             {
