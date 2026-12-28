@@ -3306,10 +3306,30 @@ def top_pay_platform_label(roles: list) -> str:
     return f"{name}, con mediana publicada de US${med_txt}/h en {n} roles de esta lista"
 
 
+def most_roles_platform_label(roles: list, exclude_label: str = "") -> str:
+    """Plataforma con mas vacantes en una lista (loop 28 dic 2026
+    15:53, competencia aitrainers.jobs: ranking por volumen).
+    Solo con >=3 roles en ESTA lista y sin empate en la cima; si
+    es la misma que ya nombra la FAQ de paga (exclude_label),
+    se omite para no repetir el mismo nombre dos veces."""
+    from collections import Counter
+    counts = Counter(r["platform"] for r in roles if r.get("platform"))
+    if not counts:
+        return ""
+    ranked = counts.most_common()
+    name, n = ranked[0]
+    if n < 3 or (len(ranked) > 1 and ranked[1][1] == n):
+        return ""
+    if exclude_label.strip().startswith(name + ","):
+        return ""
+    return f"{name}, con {n} de los {len(roles)} roles de esta lista"
+
+
 def landing_faq(heading: str, count: int, criterion: str,
                 freshness: str, pay_label: str = "",
                 new_label: str = "",
-                platform_pay_label: str = "") -> tuple:
+                platform_pay_label: str = "",
+                platform_volume_label: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3354,6 +3374,12 @@ def landing_faq(heading: str, count: int, criterion: str,
             f"Por mediana de la paga publicada: {platform_pay_label.strip()}. "
             "La paga real depende del proyecto y de tu perfil; compara "
             "la ficha de cada rol antes de postular."))
+    if platform_volume_label.strip():
+        pairs.append((
+            "¿Qué plataforma tiene más vacantes en esta lista?",
+            f"{platform_volume_label.strip()}. Más vacantes no "
+            "significa mejor paga ni aceptación segura; compara "
+            "la paga y los requisitos de cada rol."))
     visible = ('<section aria-labelledby="titulo-faq-landing">'
                '<h2 class="section-title" id="titulo-faq-landing">'
                'Preguntas frecuentes</h2>'
@@ -13295,7 +13321,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         _faq_html, _faq_jsonld = landing_faq(
             landing["heading"], len(lroles), landing["criterion"],
             _fresh_txt, _landing_median_label(lroles), _new_label,
-            top_pay_platform_label(lroles))
+            top_pay_platform_label(lroles),
+            most_roles_platform_label(
+                lroles, top_pay_platform_label(lroles)))
         lcontent = render_template(
             landing_chip_tpl,
             {

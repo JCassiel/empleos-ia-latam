@@ -60,3 +60,20 @@ def test_top_pay_platform_solo_mediana_n3_sin_empate():
         "X", 6, "criterio", "hoy", "", "", label)
     assert "¿Qué plataforma paga más en esta lista?" in visible
     assert "mediana publicada de US$50/h" in jsonld
+
+
+def test_most_roles_platform_n3_sin_empate_ni_duplicar_paga():
+    roles = ([{"platform": "A"}] * 4 + [{"platform": "B"}] * 3
+             + [{"platform": "C"}] * 1)
+    label = build.most_roles_platform_label(roles)
+    assert label == "A, con 4 de los 8 roles de esta lista"
+    assert build.most_roles_platform_label(roles[:2]) == ""
+    empate = [{"platform": "A"}] * 3 + [{"platform": "B"}] * 3
+    assert build.most_roles_platform_label(empate) == ""
+    # misma plataforma que la FAQ de paga: no repetir nombre
+    assert build.most_roles_platform_label(
+        roles, "A, con mediana publicada de US$50/h en 3 roles") == ""
+    visible, jsonld = build.landing_faq(
+        "X", 8, "criterio", "hoy", "", "", "", label)
+    assert "¿Qué plataforma tiene más vacantes en esta lista?" in visible
+    assert "4 de los 8 roles" in jsonld
