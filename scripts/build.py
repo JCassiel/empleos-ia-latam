@@ -3276,6 +3276,42 @@ def roles_collection_jsonld(roles: list, domain: str, name: str,
                        "itemListElement": items}})
 
 
+def landing_faq(heading: str, count: int, criterion: str,
+                freshness: str) -> tuple:
+    """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
+    competencia aitrainers.jobs: FAQ fechada con conteo vivo).
+    Mismo texto visible y en schema; conteo/criterio/frescura salen
+    del build, nunca de una cifra escrita a mano."""
+    if count:
+        a1 = (f"Hoy hay {count} roles abiertos con referido verificado "
+              f"en esta lista ({freshness}). El conteo cambia cuando "
+              "una plataforma cierra o abre vacantes.")
+    else:
+        a1 = ("Hoy no hay roles abiertos con referido verificado en "
+              "esta lista. Revisa todos los roles abiertos o deja tu "
+              "correo en esta página y te avisamos cuando aparezca uno.")
+    pairs = [
+        (f"¿Cuántas vacantes hay en «{heading}»?", a1),
+        ("¿Cómo se eligen estos roles?",
+         f"Criterio: {criterion}. Solo entran roles abiertos con "
+         "enlace de referido verificado; nunca pagues por postular."),
+    ]
+    visible = ('<section aria-labelledby="titulo-faq-landing">'
+               '<h2 class="section-title" id="titulo-faq-landing">'
+               'Preguntas frecuentes</h2>'
+               + "".join(
+                   '<details class="honesty-details"><summary>'
+                   + html.escape(q) + '</summary><p>' + html.escape(a)
+                   + '</p></details>' for q, a in pairs)
+               + '</section>')
+    jsonld = _safe_jsonld_block({
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in pairs]})
+    return visible, jsonld
+
 def embed_roles(open_roles: list, platform_by_id: dict, limit: int = 5) -> list:
     """Roles del widget /embed/ (loop 20 dic 2026): solo abiertos con
     referido verificado y rango por hora completo (un «hasta» suelto
@@ -13180,6 +13216,13 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         reminder_ics, reminder_google = weekly_reminder(
             landing["slug"], landing["heading"], site["domain"])
         landing_reminders[landing["slug"]] = reminder_ics
+        _fresh_txt = (
+            "revisados el " + format_date_short_es(max(
+                r.get("last_verified") or r["first_seen"] for r in lroles))
+            if lroles else "sin roles que revisar hoy")
+        _faq_html, _faq_jsonld = landing_faq(
+            landing["heading"], len(lroles), landing["criterion"],
+            _fresh_txt)
         lcontent = render_template(
             landing_chip_tpl,
             {
@@ -13228,6 +13271,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     if lroles else "sin roles que revisar hoy"
                 ),
                 "roles_html": lroles_html,
+                "faq_html": _faq_html,
                 "share_url": whatsapp_share_url(landing["share_title"], lpath, site["domain"]),
                 "share_telegram_url": telegram_share_url(landing["share_title"], lpath, site["domain"]),
                 "share_linkedin_url": linkedin_share_url(landing["share_title"], lpath, site["domain"]),
@@ -13252,6 +13296,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 + roles_collection_jsonld(
                     lroles, site["domain"], landing["heading"], lpath,
                     landing["meta"])
+                + _faq_jsonld
             ),
         )
         if len(lroles) >= 3:
