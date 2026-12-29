@@ -95,3 +95,19 @@ def test_landing_faq_combinada_misma_plataforma_lidera_ambas():
         "B, con 4 de los 8 roles de esta lista")
     assert "¿Qué plataforma paga más en esta lista?" in v2
     assert "¿Qué plataforma tiene más vacantes en esta lista?" in v2
+
+
+def test_landing_faq_elegibilidad_mexico_solo_registrada():
+    roles = [{"mexico_eligible": True}, {"mexico_eligible": True},
+             {"mexico_eligible": False}, {}]
+    label = build.mexico_eligible_label(roles)
+    assert label == ("Sí: 2 de los 4 roles de esta lista están "
+                     "registrados como elegibles desde México")
+    visible, jsonld = build.landing_faq(
+        "X", 4, "criterio", "hoy", "", "", "", "", label)
+    assert "¿Puedo postular desde México?" in visible
+    assert "2 de los 4 roles" in jsonld
+    assert build.mexico_eligible_label([]) == ""
+    assert build.mexico_eligible_label([{"mexico_eligible": False}]) == ""
+    v2, _ = build.landing_faq("X", 2, "criterio", "hoy")
+    assert "¿Puedo postular desde México?" not in v2

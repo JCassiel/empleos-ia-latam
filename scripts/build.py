@@ -3324,11 +3324,26 @@ def most_roles_platform_label(roles: list, exclude_label: str = "") -> str:
     return f"{name}, con {n} de los {len(roles)} roles de esta lista"
 
 
+def mexico_eligible_label(roles: list) -> str:
+    """Conteo elegible desde Mexico (loop 28 dic 2026 19:53,
+    competencia aitrainers.jobs: «Empleos en Mexico» en cada
+    vacante). Solo mexico_eligible registrado True, nunca inferido
+    de la ubicacion; sin roles o sin elegibles, vacio."""
+    if not roles:
+        return ""
+    n = sum(1 for r in roles if r.get("mexico_eligible") is True)
+    if not n:
+        return ""
+    return (f"Sí: {n} de los {len(roles)} roles de esta lista "
+            "están registrados como elegibles desde México")
+
+
 def landing_faq(heading: str, count: int, criterion: str,
                 freshness: str, pay_label: str = "",
                 new_label: str = "",
                 platform_pay_label: str = "",
-                platform_volume_label: str = "") -> tuple:
+                platform_volume_label: str = "",
+                eligibility_label: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3391,6 +3406,12 @@ def landing_faq(heading: str, count: int, criterion: str,
                 f"{platform_volume_label.strip()}. Más vacantes no "
                 "significa mejor paga ni aceptación segura; compara "
                 "la paga y los requisitos de cada rol."))
+    if eligibility_label.strip():
+        pairs.append((
+            "¿Puedo postular desde México?",
+            f"{eligibility_label.strip()}. La elegibilidad final la "
+            "confirma cada plataforma en su ficha; si un rol pide "
+            "otro país, no lo marques como elegible desde México."))
     visible = ('<section aria-labelledby="titulo-faq-landing">'
                '<h2 class="section-title" id="titulo-faq-landing">'
                'Preguntas frecuentes</h2>'
@@ -13334,7 +13355,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             _fresh_txt, _landing_median_label(lroles), _new_label,
             top_pay_platform_label(lroles),
             most_roles_platform_label(
-                lroles, top_pay_platform_label(lroles)))
+                lroles, top_pay_platform_label(lroles)),
+            mexico_eligible_label(lroles))
         lcontent = render_template(
             landing_chip_tpl,
             {
