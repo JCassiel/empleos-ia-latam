@@ -3458,6 +3458,18 @@ def landing_share_text(share_title: str, roles: list) -> str:
             nuevas_txt += (f", {en7} "
                            f"{'agregada' if en7 == 1 else 'agregadas'} "
                            f"en los 7 días previos a la última revisión ({ultima})")
+        # Loop 29 dic 2026 13:53; competencia aitrainers.jobs
+        # presume revision cada hora (102 en Mexico hoy). Aqui
+        # solo viaja el conteo de ESTA landing con last_verified
+        # dentro de los 7 dias previos a la ultima revision
+        # registrada, y solo si no son todas (sin presumir).
+        revisadas7 = sum(1 for r in roles
+                         if is_valid_date(r.get("last_verified"))
+                         and 0 <= (limite - date.fromisoformat(r["last_verified"])).days <= 7)
+        if revisadas7 and revisadas7 < n:
+            nuevas_txt += (f", {revisadas7} "
+                           f"{'revisada' if revisadas7 == 1 else 'revisadas'} "
+                           f"en los 7 días previos a la última revisión ({ultima})")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 
