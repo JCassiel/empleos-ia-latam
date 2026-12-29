@@ -111,3 +111,12 @@ def test_landing_faq_elegibilidad_mexico_solo_registrada():
     assert build.mexico_eligible_label([{"mexico_eligible": False}]) == ""
     v2, _ = build.landing_faq("X", 2, "criterio", "hoy")
     assert "¿Puedo postular desde México?" not in v2
+
+
+def test_landing_share_text_conteo_vivo_solo_con_roles():
+    roles = [{"platform_id": "a"}, {"platform_id": "a"}, {"platform_id": "b"}]
+    txt = build.landing_share_text("Vacantes en español", roles)
+    assert txt == "Vacantes en español: 3 roles abiertos en 2 plataformas hoy"
+    assert build.landing_share_text("Vacantes en español", []) == "Vacantes en español"
+    uno = build.landing_share_text("X", [{"platform": "A"}])
+    assert uno == "X: 1 rol abierto en 1 plataforma hoy"

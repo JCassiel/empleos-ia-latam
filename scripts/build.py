@@ -3338,6 +3338,24 @@ def mexico_eligible_label(roles: list) -> str:
             "están registrados como elegibles desde México")
 
 
+def landing_share_text(share_title: str, roles: list) -> str:
+    """Texto de compartir landings (loop 28 dic 2026 21:53,
+    competencia aitrainers.jobs: su respuesta rapida lleva el
+    conteo vivo «766 roles en 36 plataformas»; aqui ese numero
+    viaja en el texto que el lector comparte por WhatsApp/
+    Telegram/LinkedIn, solo con roles reales de ESTA landing.
+    Sin roles, el titulo solo: nunca un conteo inventado."""
+    if not roles:
+        return share_title
+    plats = len({r.get("platform_id") or r.get("platform")
+                 for r in roles if r.get("platform_id") or r.get("platform")})
+    n = len(roles)
+    roles_txt = f"{n} {'rol abierto' if n == 1 else 'roles abiertos'}"
+    plats_txt = (f" en {plats} {'plataforma' if plats == 1 else 'plataformas'}"
+                 if plats else "")
+    return f"{share_title}: {roles_txt}{plats_txt} hoy"
+
+
 def landing_faq(heading: str, count: int, criterion: str,
                 freshness: str, pay_label: str = "",
                 new_label: str = "",
@@ -13406,9 +13424,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 ),
                 "roles_html": lroles_html,
                 "faq_html": _faq_html,
-                "share_url": whatsapp_share_url(landing["share_title"], lpath, site["domain"]),
-                "share_telegram_url": telegram_share_url(landing["share_title"], lpath, site["domain"]),
-                "share_linkedin_url": linkedin_share_url(landing["share_title"], lpath, site["domain"]),
+                "share_url": whatsapp_share_url(landing_share_text(landing["share_title"], lroles), lpath, site["domain"]),
+                "share_telegram_url": telegram_share_url(landing_share_text(landing["share_title"], lroles), lpath, site["domain"]),
+                "share_linkedin_url": linkedin_share_url(landing_share_text(landing["share_title"], lroles), lpath, site["domain"]),
                 "rss_path": f"/{landing['slug']}.xml",
                 "rss_aria": f"Seguir vacantes {landing['breadcrumb'].lower()} por RSS",
                 "reminder_ics_path": f"/recordatorio-{landing['slug']}.ics",
