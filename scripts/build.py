@@ -3427,6 +3427,20 @@ def landing_share_text(share_title: str, roles: list) -> str:
             nuevas_txt = (f", {nuevas} "
                           f"{'agregada' if nuevas == 1 else 'agregadas'} "
                           f"en la última revisión ({ultima})")
+        # Loop 29 dic 2026 11:53, idea ronda 09:53; competencia
+        # aitrainers.jobs /es/weekly presume «56 vacantes nuevas»
+        # en la semana. Aqui solo viaja el conteo de ESTA landing
+        # con first_seen dentro de los 7 dias previos a la ultima
+        # revision registrada, y solo si suma sobre las de la
+        # ultima revision (sin repetir el mismo dato).
+        limite = date.fromisoformat(ultima)
+        en7 = sum(1 for r in roles
+                  if is_valid_date(r.get("first_seen"))
+                  and 0 <= (limite - date.fromisoformat(r["first_seen"])).days <= 7)
+        if en7 > nuevas and en7 < n:
+            nuevas_txt += (f", {en7} "
+                           f"{'agregada' if en7 == 1 else 'agregadas'} "
+                           f"en los 7 días previos a la última revisión ({ultima})")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 

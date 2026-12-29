@@ -188,3 +188,21 @@ def test_landing_share_text_nuevas_ultima_revision_solo_fecha_alta():
     assert "última revisión" not in sin
     todas = build.landing_share_text("V", roles[:2])
     assert "última revisión" not in todas
+
+
+def test_landing_share_text_agregadas_7_dias_solo_suma_sobre_ultima():
+    roles = [{"platform_id": "a", "first_seen": "2026-12-29",
+              "last_verified": "2026-12-29"},
+             {"platform_id": "b", "first_seen": "2026-12-24",
+              "last_verified": "2026-12-29"},
+             {"platform_id": "c", "first_seen": "2026-12-10",
+              "last_verified": "2026-12-29"}]
+    txt = build.landing_share_text("V", roles)
+    assert "1 agregada en la última revisión (2026-12-29)" in txt
+    assert "2 agregadas en los 7 días previos a la última revisión (2026-12-29)" in txt
+    # Sin suma sobre la ultima revision no se repite el dato.
+    sin_suma = build.landing_share_text("V", [roles[0], roles[2]])
+    assert "7 días previos" not in sin_suma
+    # Todas dentro de 7 dias: no se presume (seria el total).
+    todas = build.landing_share_text("V", roles[:2])
+    assert "7 días previos" not in todas
