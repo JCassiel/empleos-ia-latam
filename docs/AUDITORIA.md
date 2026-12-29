@@ -3380,3 +3380,45 @@ móvil. Técnico/seguridad/SEO/EN por curl el mismo día.
   (hallazgo alta de arriba) para que postularse sea lo primero que
   se ve. Nada de esto se implementó: solo auditoría, sin tocar
   data/, sin redesplegar ni modificar el sitio.
+
+## 28 dic 2026 ~19:00 — Monitoreo de la tarde (sin errores; sin cambios desde la mañana)
+
+- Sitio en vivo sin errores (DoH Cloudflare: 172.67.175.31 y
+  104.21.56.5; `curl --resolve` a 172.67.175.31): home, /empleos/,
+  /plataformas/, plataforma /plataformas/mercor y categoría
+  /categorias/evaluacion-en-espanol en 200 con título correcto y
+  contenido actual (home: 131 vacantes, 80 de 131 revisadas hoy);
+  sitemap.xml 200 con 832 locs y lastmod máx. 2026-12-28,
+  robots.txt 200 y 404 real en URL inexistente. Assets en 200:
+  /main.css, /main.js, /comunidad.css, /comunidad.js, /favicon.svg,
+  /feed.xml, /llms.txt y /manifest.webmanifest. De 262 enlaces/
+  assets internos únicos de las 5 páginas clave, ninguno roto
+  (todos 2xx tras redirecciones, excluidos /cdn-cgi/*).
+  Cabeceras de seguridad presentes (nosniff, X-Frame-Options DENY,
+  Referrer-Policy, Permissions-Policy, COOP); persisten sin HSTS/CSP
+  y con `Access-Control-Allow-Origin: *`, ya registrados.
+- Sync de hoy (sync-log-2026-12-28.md): 232 roles revisados, 2
+  nuevos publicados y verificados en vivo en 200 esta tarde:
+  Your Personal AI (YPAI) Personal Shopper: AI Training Contributor
+  ($19–$42/hora) y Category Manager or Buyer: AI Training
+  Contributor ($15–$42/hora); ingest y deploy OK según el log.
+  Ya fueron alertados en la revisión diaria; sin aviso adicional.
+- Plataformas que el sync marcó "no está en platforms.json" (8
+  menciones, 7 plataformas, mismas que en la mañana): RWS TrainAI
+  (2), Lilt, Rise Data Labs, Sovrano, Grayder, uTest y Welo Data
+  (1 c/u). RWS/Lilt/Rise siguen excluidas por la regla durable
+  (sin programa de referidos); Sovrano/Grayder/uTest/Welo Data sin
+  referido verificado. Sin plataformas nuevas que convenga agregar.
+- Roles desactualizados sin cambio: 80 de 131 abiertos verificados
+  hoy 2026-12-28; 11 con última verificación en noviembre, los 3
+  más antiguos del 2026-11-25 (33 días: TELUS QA Rater Spanish MX,
+  micro1 Spanish Bilingual Expert (Mexico), Mercor Mexican Spanish
+  Linguistic Expert) siguen sin re-verificar — ya señalado en el
+  monitoreo de la mañana, sin novedad esta tarde.
+- Mejoras/SEO: sin hallazgos nuevos; siguen vigentes los ya
+  registrados hoy en la auditoría semanal (filtros de /empleos/ y
+  /en/jobs/ expandidos por defecto, brecha de paridad EN 48 vs.
+  119 elegibles, categorías sin JSON-LD/hreflang, JobPosting sin
+  validThrough/employmentType, peso HTML alto). Nada nuevo que
+  valga un aviso a Cassiel. No se modificó el sitio ni los datos
+  en este monitoreo; solo se registró esta entrada.

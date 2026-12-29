@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-28T11:39:20Z",
-  "run_date": "2026-12-28",
-  "count": 236,
+  "generated_at_utc": "2026-12-29T16:08:42Z",
+  "run_date": "2026-12-29",
+  "count": 234,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -3149,6 +3149,22 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "Ok1YmD1uT3AfOeB3",
+      "title": "Workplace Safety Managers: Survey on Equipment and Services",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/Ok1YmD1uT3AfOeB3",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "workplace-safety-managers-survey-on-equipment-and-services-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "DjcaRKjTA3saKBFP",
       "title": "School Librarians: Survey on Digital Content Management",
       "location": "Sin ubicación",
@@ -3160,22 +3176,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "school-librarians-survey-on-digital-content-management-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "TPRHdy0vrDx2F9LQ",
-      "title": "Compliance Professionals: Survey on Misconduct Reporting Tools",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/TPRHdy0vrDx2F9LQ",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "compliance-professionals-survey-on-misconduct-reporting-tools-terac"
     },
     {
       "source_id": "terac-board",
@@ -3271,6 +3271,23 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "home-technology-users-25-minute-survey-on-home-security-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "XpJaDaw48gsLgEnt",
+      "title": "US Small Business Owners: Interview on Business Growth",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/XpJaDaw48gsLgEnt",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "us-small-business-owners-interview-on-business-growth-terac"
     },
     {
       "source_id": "terac-board",
@@ -3386,22 +3403,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "rkVasv7WkFE2Ps2-",
-      "title": "Game Developers: 30-Minute Interview on Platform Selection",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/rkVasv7WkFE2Ps2-",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "game-developers-30-minute-interview-on-platform-selection-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "YxwRLXuEAM8rsLJe",
       "title": "Respiratory Health Patients: Paid Study on Daily Condition Management",
       "location": "Sin ubicación",
@@ -3480,22 +3481,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "qk5_uy8iDxGD_s7s",
-      "title": "Residential Mortgage Processors: Interview on Loan Workflows",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/qk5_uy8iDxGD_s7s",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "residential-mortgage-processors-interview-on-loan-workflows-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "OmKjpcxpXY3xlTHY",
       "title": "Smartphone Users: Feedback on Mobile Devices and Digital Experiences",
       "location": "Sin ubicación",
@@ -3552,21 +3537,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "speakers-voice-recording-for-an-audio-collection-project-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "lQbGuQLm6UM9lr8_",
-      "title": "NYC Talent Buyers: Evaluate Emerging Musician Profiles",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/lQbGuQLm6UM9lr8_",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "nyc-talent-buyers-evaluate-emerging-musician-profiles-terac"
     },
     {
       "source_id": "terac-board",
@@ -3751,169 +3721,171 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "363c7c09-6789-45a5-b902-fa20fdad54ad",
-      "title": "Software Engineer, Mobile App",
+      "external_id": "32d31941-fdf6-40c2-8a43-c83c866d75e9",
+      "title": "At-Home Video Recorder",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/363c7c09-6789-45a5-b902-fa20fdad54ad",
+      "url": "https://jobs.micro1.ai/post/32d31941-fdf6-40c2-8a43-c83c866d75e9",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "software-engineer-mobile-app-micro1"
+      "candidate_id": "at-home-video-recorder-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "7c7f7361-b824-4201-82b6-db147f9d140e",
-      "title": "Senior Accounting Expert (CPA/EA)",
+      "external_id": "efa0949b-dd67-448b-933a-1c1ab3b5038d",
+      "title": "Paid Photo Contributor Opportunity (Siblings)",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/7c7f7361-b824-4201-82b6-db147f9d140e",
+      "url": "https://jobs.micro1.ai/post/efa0949b-dd67-448b-933a-1c1ab3b5038d",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "senior-accounting-expert-cpa-ea-micro1"
+      "candidate_id": "paid-photo-contributor-opportunity-siblings-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "face58f1-9b2b-423c-a14b-56dd6ad4d470",
-      "title": "Human Data Manager, U.S. based",
+      "external_id": "d08ea0b4-d88b-4655-b041-5a41f8211a05",
+      "title": "Computational Mathematician (Lean 4)",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/face58f1-9b2b-423c-a14b-56dd6ad4d470",
+      "url": "https://jobs.micro1.ai/post/d08ea0b4-d88b-4655-b041-5a41f8211a05",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "human-data-manager-u-s-based-micro1"
+      "candidate_id": "computational-mathematician-lean-4-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "56f60576-cc05-4348-8a6c-58b7f2b3f995",
-      "title": "Pediatric Clinician",
+      "external_id": "522b2d9c-c511-4e01-a15a-862a055620f8",
+      "title": "Senior Mechanical Design Engineer, Humanoid, Industrial & Home Robotics (Machined Components)",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/56f60576-cc05-4348-8a6c-58b7f2b3f995",
+      "url": "https://jobs.micro1.ai/post/522b2d9c-c511-4e01-a15a-862a055620f8",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "pediatric-clinician-micro1"
+      "candidate_id": "senior-mechanical-design-engineer-humanoid-industrial-home-robotics-machined-components-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "d729cf11-665a-4baf-b905-a88b723c2e20",
-      "title": "Outpatient Coder",
+      "external_id": "1321c0ca-8187-4ac0-9393-66582395a6aa",
+      "title": "Forward Deployed Engineer",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/d729cf11-665a-4baf-b905-a88b723c2e20",
+      "url": "https://jobs.micro1.ai/post/1321c0ca-8187-4ac0-9393-66582395a6aa",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "outpatient-coder-micro1"
+      "candidate_id": "forward-deployed-engineer-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "c2f141bf-7cc4-4b87-ad75-45e19698c795",
-      "title": "Inpatient Coder",
+      "external_id": "412f709b-b2aa-40e3-9bdc-d026657c0e83",
+      "title": "Video Data Collector (France-based)",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/c2f141bf-7cc4-4b87-ad75-45e19698c795",
+      "url": "https://jobs.micro1.ai/post/412f709b-b2aa-40e3-9bdc-d026657c0e83",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "inpatient-coder-micro1"
+      "candidate_id": "video-data-collector-france-based-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "ef0ad974-0587-4f7e-95b4-c3665c59fb02",
-      "title": "Venture Capital Attorney",
+      "external_id": "02dcb4aa-20c7-42c1-9f15-275f34d97520",
+      "title": "Engineering PhD",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/ef0ad974-0587-4f7e-95b4-c3665c59fb02",
+      "url": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "venture-capital-attorney-micro1"
+      "candidate_id": "engineering-phd-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "bf94217f-7da3-4c51-bce9-1c6609c96f2c",
-      "title": "Professional Photographer – Sony A1 II or a7R VI (Remote, Project-Based)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": true,
-      "url": "https://jobs.micro1.ai/post/bf94217f-7da3-4c51-bce9-1c6609c96f2c",
-      "reasons": [
-        "not_ai_training_role",
-        "referral_not_verified"
-      ],
-      "candidate_id": "professional-photographer-sony-a1-ii-or-a7r-vi-remote-project-based-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "de5a5600-34ed-4d8b-bb23-730ae39b2a6c",
-      "title": "Military Operations Expert – Ukrainian Speaking",
+      "external_id": "ffd98004-ff80-4c36-9cf5-0b225fb46f2b",
+      "title": "General Counsel",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/de5a5600-34ed-4d8b-bb23-730ae39b2a6c",
+      "url": "https://jobs.micro1.ai/post/ffd98004-ff80-4c36-9cf5-0b225fb46f2b",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "military-operations-expert-ukrainian-speaking-micro1"
+      "candidate_id": "general-counsel-micro1"
     },
     {
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
-      "external_id": "b9988089-beea-4a4f-b6b8-9b3d849cc52e",
-      "title": "Military Intelligence Expert – Ukranian Speaking",
+      "external_id": "e7371cd3-4fb3-457d-9593-5cdb698a211f",
+      "title": "Robotics Data Collection Specialist (CA, U.S)",
       "location": "Sin ubicación pública en SSR",
       "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/b9988089-beea-4a4f-b6b8-9b3d849cc52e",
+      "url": "https://jobs.micro1.ai/post/e7371cd3-4fb3-457d-9593-5cdb698a211f",
       "reasons": [
         "not_ai_training_role",
         "not_remote",
         "referral_not_verified",
         "region_not_mexico_latam"
       ],
-      "candidate_id": "military-intelligence-expert-ukranian-speaking-micro1"
+      "candidate_id": "robotics-data-collection-specialist-ca-u-s-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "f7d162ed-30cb-4ce9-94ea-ce8e24d575ca",
+      "title": "Robotics Data Collection Specialist (California)",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/f7d162ed-30cb-4ce9-94ea-ce8e24d575ca",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "robotics-data-collection-specialist-california-micro1"
     }
   ]
 }

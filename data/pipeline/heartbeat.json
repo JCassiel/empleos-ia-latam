@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0",
-  "run_at_utc": "2026-12-28T11:39:20Z",
-  "run_date": "2026-12-28",
+  "run_at_utc": "2026-12-29T16:08:42Z",
+  "run_date": "2026-12-29",
   "status": "degraded",
   "dry_run": false,
   "totals": {
     "sources_configured": 13,
     "sources_active": 7,
-    "fetched": 391,
+    "fetched": 389,
     "publishable": 0,
     "added": 0,
     "updated": 78,
-    "quarantined": 236,
+    "quarantined": 234,
     "duplicates": 155,
     "collector_errors": 0,
     "roles_changed": true,
-    "fx_changed": true,
-    "catalog_roles_after": 130
+    "fx_changed": false,
+    "catalog_roles_after": 132
   },
   "sources": [
     {
@@ -155,9 +155,9 @@
       "ats": "terac_board",
       "configured_mode": "publish",
       "effective_mode": "publish",
-      "fetched": 41,
+      "fetched": 39,
       "publishable": 0,
-      "quarantined": 32,
+      "quarantined": 30,
       "duplicates": 9,
       "verified_existing": 9,
       "error": null
@@ -190,135 +190,135 @@
     }
   ],
   "freshness": {
-    "today": "2026-12-28",
+    "today": "2026-12-29",
     "aging_threshold_days": 14,
     "stale_threshold_days": 30,
-    "total_open_before": 129,
+    "total_open_before": 131,
     "fresh_count": 106,
     "aging_count": 20,
-    "stale_count": 3,
+    "stale_count": 5,
     "expired_count": 0,
     "expired_ids": [],
     "aging_roles": [
       {
+        "id": "internet-native-bilingual-evaluator-expert-spanish-latin-america-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-12-14",
+        "age_days": 15
+      },
+      {
+        "id": "mexican-chatgpt-user-spanish-chatgpt-specialist-ai-trainer-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-12-14",
+        "age_days": 15
+      },
+      {
         "id": "generalist-annotator-health-ai-conversation-quality-evaluation-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-13",
-        "age_days": 15
+        "age_days": 16
       },
       {
         "id": "business-professionals-presentation-slide-deck-evaluation-for-ai-training-terac",
         "platform_id": "terac",
         "last_verified": "2026-12-13",
-        "age_days": 15
+        "age_days": 16
       },
       {
         "id": "experienced-generalist-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-12",
-        "age_days": 16
+        "age_days": 17
       },
       {
         "id": "generalists-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-12",
-        "age_days": 16
+        "age_days": 17
       },
       {
         "id": "spanish-language-expert-ai-search-quality-evaluation-alignerr",
         "platform_id": "alignerr",
         "last_verified": "2026-12-11",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "ai-chat-generalist-ai-interaction-specialist-evaluator-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-11",
-        "age_days": 17
+        "age_days": 18
       },
       {
         "id": "business-strategy-decision-making-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-05",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "finance-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-05",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "senior-product-evaluation-panelist-enterprise-b2b-software-pilot-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-12-05",
-        "age_days": 23
+        "age_days": 24
       },
       {
         "id": "ai-trainer-specialist-alignerr",
         "platform_id": "alignerr",
         "last_verified": "2026-12-04",
-        "age_days": 24
+        "age_days": 25
       },
       {
         "id": "global-ai-expert-evaluator-telus",
         "platform_id": "telus",
         "last_verified": "2026-12-01",
-        "age_days": 27
+        "age_days": 28
       },
       {
         "id": "android-ai-evaluator-spanish-mexico-outlier",
         "platform_id": "outlier",
         "last_verified": "2026-11-29",
-        "age_days": 29
-      },
-      {
-        "id": "market-research-expert-insights-ai-trainer-mercor",
-        "platform_id": "mercor",
-        "last_verified": "2026-11-28",
-        "age_days": 30
-      },
-      {
-        "id": "data-analysis-expert-evaluator-mercor",
-        "platform_id": "mercor",
-        "last_verified": "2026-11-28",
         "age_days": 30
       },
       {
         "id": "generalist-for-queries-testing-vision-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-30",
-        "age_days": 28
+        "age_days": 29
       },
       {
         "id": "rubrics-expert-generalist-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 29
+        "age_days": 30
       },
       {
         "id": "rubrics-expert-technology-software-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 29
+        "age_days": 30
       },
       {
         "id": "spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-29",
-        "age_days": 29
+        "age_days": 30
       },
       {
         "id": "financial-analysis-accounting-expert-anyoneai",
         "platform_id": "anyoneai",
         "last_verified": "2026-11-30",
-        "age_days": 28
+        "age_days": 29
       },
       {
         "id": "spanish-audio-recording-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-12-03",
-        "age_days": 25
+        "age_days": 26
       }
     ],
     "stale_roles": [
@@ -326,21 +326,35 @@
         "id": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
         "platform_id": "telus",
         "last_verified": "2026-11-25",
-        "age_days": 33,
+        "age_days": 34,
         "reason": "stale_over_30d"
       },
       {
         "id": "spanish-bilingual-expert-mexico-micro1",
         "platform_id": "micro1",
         "last_verified": "2026-11-25",
-        "age_days": 33,
+        "age_days": 34,
         "reason": "stale_over_30d"
       },
       {
         "id": "mexican-spanish-linguistic-expert-mercor",
         "platform_id": "mercor",
         "last_verified": "2026-11-25",
-        "age_days": 33,
+        "age_days": 34,
+        "reason": "stale_over_30d"
+      },
+      {
+        "id": "market-research-expert-insights-ai-trainer-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-11-28",
+        "age_days": 31,
+        "reason": "stale_over_30d"
+      },
+      {
+        "id": "data-analysis-expert-evaluator-mercor",
+        "platform_id": "mercor",
+        "last_verified": "2026-11-28",
+        "age_days": 31,
         "reason": "stale_over_30d"
       }
     ]
@@ -348,11 +362,11 @@
   "fx": {
     "status": "ok",
     "provider": "ExchangeRate-API (open.er-api.com)",
-    "date": "2026-12-28",
-    "usd_mxn": 19.8613,
+    "date": "2026-12-29",
+    "usd_mxn": 19.9066,
     "age_days": 0,
     "is_stale": false,
-    "changed": true,
+    "changed": false,
     "errors": []
   }
 }
