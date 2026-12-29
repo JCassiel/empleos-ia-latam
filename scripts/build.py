@@ -3353,7 +3353,23 @@ def landing_share_text(share_title: str, roles: list) -> str:
     roles_txt = f"{n} {'rol abierto' if n == 1 else 'roles abiertos'}"
     plats_txt = (f" en {plats} {'plataforma' if plats == 1 else 'plataformas'}"
                  if plats else "")
-    return f"{share_title}: {roles_txt}{plats_txt} hoy"
+    # Loop 28 dic 2026 23:53, idea ronda 21:53; competencia
+    # aitrainers.jobs pone la mediana junto al conteo. Aqui la
+    # mediana de ESTA landing viaja en el texto compartido solo
+    # con >=3 rangos completos (punto medio, nunca «hasta»).
+    mids = []
+    for r in roles:
+        pr = parse_pay_range(r.get("pay"))
+        if pr and pr[0] is not None and pr[1] is not None:
+            mids.append((pr[0] + pr[1]) / 2)
+    med_txt = ""
+    if len(mids) >= 3:
+        mids.sort()
+        k = len(mids)
+        med = mids[k // 2] if k % 2 else (mids[k // 2 - 1] + mids[k // 2]) / 2
+        med_s = f"{med:.0f}" if med == int(med) else f"{med:.1f}"
+        med_txt = f", mediana publicada US${med_s}/h"
+    return f"{share_title}: {roles_txt}{plats_txt} hoy{med_txt}"
 
 
 def landing_faq(heading: str, count: int, criterion: str,

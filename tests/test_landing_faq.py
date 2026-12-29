@@ -120,3 +120,14 @@ def test_landing_share_text_conteo_vivo_solo_con_roles():
     assert build.landing_share_text("Vacantes en español", []) == "Vacantes en español"
     uno = build.landing_share_text("X", [{"platform": "A"}])
     assert uno == "X: 1 rol abierto en 1 plataforma hoy"
+
+
+def test_landing_share_text_mediana_solo_n3_rangos_completos():
+    roles = [{"platform_id": "a", "pay": "$40-60/hora"},
+             {"platform_id": "b", "pay": "$20-40/hora"},
+             {"platform_id": "c", "pay": "$10-30/hora"},
+             {"platform_id": "d", "pay": "Hasta $200/hora"}]
+    txt = build.landing_share_text("Vacantes", roles)
+    assert "mediana publicada US$30/h" in txt
+    pocos = build.landing_share_text("Vacantes", roles[:2])
+    assert "mediana" not in pocos
