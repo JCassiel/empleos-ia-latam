@@ -1264,8 +1264,25 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
         "url": f"https://{domain}{ficha_path}",
     }
 
-    if role.get("closes"):
-        payload["validThrough"] = role["closes"]
+    today = date.today()
+    ref_str = str(role.get("last_verified") or role.get("published") or role.get("first_seen") or "")
+    try:
+        ref_date = date.fromisoformat(ref_str[:10])
+    except ValueError:
+        ref_date = today
+    base_date = ref_date if (today - ref_date).days <= 30 and ref_date <= today else today
+    max_valid = base_date + timedelta(days=30)
+    if max_valid < today:
+        max_valid = today + timedelta(days=30)
+    closes_str = str(role.get("closes") or "")
+    if closes_str:
+        try:
+            closes_date = date.fromisoformat(closes_str[:10])
+            payload["validThrough"] = min(closes_date, max_valid).isoformat()
+        except ValueError:
+            payload["validThrough"] = max_valid.isoformat()
+    else:
+        payload["validThrough"] = max_valid.isoformat()
 
     # La postulación es en la plataforma, no en TrabajaIA.
     payload["directApply"] = False
@@ -10045,6 +10062,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         hreflang: str = "",
         lang_switch_url: str | None = None,
         extra_head_html: str = "",
+        noindex: bool = False,
     ) -> str:
         nav_items = NAV_EN if lang == "en" else NAV_ES
         if lang_switch_url is None:
@@ -10132,6 +10150,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "poder_adquisitivo_current": ' aria-current="page"' if canonical_path in ("/poder-adquisitivo/", "/en/purchasing-power/") else "",
             },
         )
+        is_noindex = noindex or bool(re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', extra_head_html, re.I))
+        clean_extra_head = re.sub(r'\s*<meta\s+name="robots"\s+content="[^"]*">\s*', "\n  ", extra_head_html, flags=re.I).strip()
+        robots_meta = "noindex, follow" if is_noindex else "max-image-preview:large"
         return render_template(
             base_tpl,
             {
@@ -10143,6 +10164,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                                  if FAVICON_FILE.is_file() else ""),
                 "page_title": page_title,
                 "meta_description": meta_description,
+                "robots_meta": robots_meta,
                 "canonical_url": f"https://{site['domain']}{canonical_path}",
                 "domain": site["domain"],
                 "og_image_url": (
@@ -10161,7 +10183,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "header_html": header_html,
                 "content_html": content_html,
                 "footer_html": footer_html_en if lang == "en" else footer_html,
-                "extra_head_html": extra_head_html,
+                "extra_head_html": clean_extra_head,
             },
         )
 
@@ -10527,6 +10549,22 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "eligibility_class": eligibility_class,
                 "target_url": target_url,
                 "website_url": platform["website"],
+                "monetization_note_html": (
+                    f'<p class="platform-disclosure">{html.escape(MONETIZATION_NOTE)}</p>'
+                    if platform.get("referral_url") else ""
+                ),
+                "hub_filter_html": (
+                    '<div class="hub-role-filter" style="margin:0 0 16px">'
+                    '<label for="hub-filter-input" class="sr-only">Filtrar vacantes</label>'
+                    '<input id="hub-filter-input" type="search" placeholder="Filtrar roles por título, país o habilidad…" '
+                    'style="width:100%;max-width:420px;padding:10px 12px;border:1px solid var(--border,#444);border-radius:8px;background:transparent;color:inherit">'
+                    '<script>(function(){var i=document.getElementById("hub-filter-input");if(!i)return;'
+                    'var items=document.querySelectorAll("#titulo-roles-plataforma ~ ul li, #titulo-roles-plataforma ~ div .role-card, .roles-grid .role-card, .roles-list > li");'
+                    'i.addEventListener("input",function(){var q=i.value.toLowerCase().trim();'
+                    'items.forEach(function(el){el.style.display=!q||el.textContent.toLowerCase().indexOf(q)!==-1?"":"none";});});})();</script>'
+                    '</div>'
+                    if len(p_roles) >= 2 else ""
+                ),
                 "notes_html": notes_html,
                 "roles_count": str(len(p_roles)),
                 "roles_html": p_roles_html,
@@ -11249,8 +11287,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             canonical_path=canonical,
             content_html=ficha,
             active_nav="empleos",
+            noindex=True,
         )
-        sitemap_paths.append(canonical)
     feed_items = sorted(
         [
             {
@@ -11300,8 +11338,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         canonical_path="/noticias/",
         content_html=noticias_index_content,
         active_nav="noticias",
+        noindex=True,
     )
-    sitemap_paths.append("/noticias/")
 
     noticias_feed_items = [
         {
@@ -11465,8 +11503,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f'<meta property="article:published_time" content="{n["date"]}">\n  '
                 f'<meta property="article:modified_time" content="{n["updated"]}">'
             ),
+            noindex=True,
         )
-        sitemap_paths.append(canonical)
 
     # 5c-bis. Mejor pagadas (/mejor-pagadas/): ranking automático y
     # compartible (adaptación del «top mejor pagado» que la competencia
@@ -15598,6 +15636,47 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         per_path_lastmod[f"/noticias/{noticia['slug']}/"] = noticia["updated"]
     if published_noticias:
         per_path_lastmod["/noticias/"] = max(n["updated"] for n in published_noticias)
+    # Semana 1 poda e higiene SEO: mantener en sitemap solo las ~200–280 URLs
+    # fuertes (sin borrar ningún archivo ni página del build).
+    _SEMANA1_CORE_PATHS = {
+        "/", "/mexico/", "/colombia/", "/argentina/", "/ecuador/", "/peru/",
+        "/paises/", "/empleos-latam/", "/mejor-pagadas/", "/contratando/",
+        "/como-verificamos/", "/es-legitima/", "/indice-ia/", "/calculadora/",
+        "/privacidad/", "/por-pago/", "/areas/",
+    }
+
+    def _is_semana1_indexable(path: str) -> bool:
+        if path in _SEMANA1_CORE_PATHS:
+            return True
+        if path.startswith("/empleos/"):
+            return True
+        if path == "/plataformas/":
+            return True
+        if path.startswith("/plataformas/") and path.count("/") == 2:
+            return True
+        if path.startswith(("/guias/", "/comparativas/", "/categorias/", "/alternativas/")):
+            return True
+        return False
+
+    pruned_paths = {p for p in sitemap_paths if not _is_semana1_indexable(p)}
+    sitemap_paths = [p for p in sitemap_paths if _is_semana1_indexable(p)]
+    for _p in pruned_paths:
+        _rel = _p.lstrip("/")
+        if _rel.endswith("/"):
+            _candidates = [f"{_rel}index.html"]
+        elif _rel == "":
+            _candidates = ["index.html"]
+        else:
+            _candidates = [f"{_rel}/index.html", f"{_rel}.html", _rel]
+        for _cand in _candidates:
+            if _cand in pages and isinstance(pages[_cand], str):
+                pages[_cand] = re.sub(
+                    r'<meta\s+name="robots"\s+content="[^"]*">',
+                    '<meta name="robots" content="noindex, follow">',
+                    pages[_cand],
+                    count=1,
+                    flags=re.I,
+                )
     sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod, per_path_lastmod=per_path_lastmod)
     robots_txt = build_robots(site["domain"])
 
@@ -15617,6 +15696,18 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         (tmp_dir / "manifest.webmanifest").write_text(
             build_manifest(site), encoding="utf-8")
         (tmp_dir / "_headers").write_text(build_headers(), encoding="utf-8")
+        # 301 para vacantes cerradas/expiradas hacia su hub de plataforma
+        redirect_lines = [
+            "# Semana 1 higiene SEO: vacantes cerradas -> hub de plataforma (301)"
+        ]
+        for cr in closed_roles:
+            pid = str(cr.get("platform_id") or "").strip()
+            rid = str(cr.get("id") or "").strip()
+            if pid and rid:
+                redirect_lines.append(f"/empleos/{rid}/ /plataformas/{pid}/ 301")
+                redirect_lines.append(f"/empleos/{rid} /plataformas/{pid}/ 301")
+                redirect_lines.append(f"/en/jobs/{rid}/ /en/platforms/{pid}/ 301")
+        (tmp_dir / "_redirects").write_text("\n".join(redirect_lines) + "\n", encoding="utf-8")
         # _worker.js: Direct Upload no procesa _headers; el Worker sí
         # aplica las cabeceras en vivo (ver src/worker/_worker.js).
         if WORKER_FILE.is_file():

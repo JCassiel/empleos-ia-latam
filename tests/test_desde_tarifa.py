@@ -24,7 +24,7 @@ def test_landings_y_chips_por_tarifa(tmp_path):
         assert f"paga mínima publicada de US${umbral}/h o más" in landing
         assert "un rango «hasta» no cuenta" in landing
         assert f"trabajaia-{slug}-es" in landing
-        assert f"https://trabajaia.com/{slug}/" in sitemap
+        assert f"https://trabajaia.com/{slug}/" not in sitemap
         feed = (out / f"{slug}.xml").read_text(encoding="utf-8")
         assert "<rss" in feed and feed.count("<item>") >= 3
         assert f"utm_medium={slug}" in feed

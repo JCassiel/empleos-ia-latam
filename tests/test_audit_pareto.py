@@ -103,7 +103,8 @@ def test_seo_404_noindex_article_og_and_structured_data(tmp_path):
         assert "Organization" in types, f"Falta Organization en {rel}"
         assert '<meta property="og:image:alt"' in html_text
         assert '<meta name="twitter:image:alt"' in html_text
-        assert '<meta name="robots" content="max-image-preview:large">' in html_text
+        assert ('<meta name="robots" content="max-image-preview:large">' in html_text
+                or '<meta name="robots" content="noindex, follow">' in html_text)
 
     # ItemList + BreadcrumbList on platforms directory (ES & EN)
     for rel in ("plataformas/index.html", "en/platforms/index.html"):

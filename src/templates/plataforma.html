@@ -40,6 +40,7 @@
         <a class="btn btn--ghost" href="{{ website_url }}" target="_blank" rel="noopener">Sitio oficial</a>
       </div>
       <p class="platform-trabajar-link"><a href="/trabajar-en-{{ id }}-desde-mexico/">Trabajar en {{ name }} desde México</a> · <a href="/plataformas/{{ id }}/feed.xml">Alertas RSS de roles en {{ name }}</a> (sin cuenta: pega el enlace en tu lector RSS y entérate cuando entre un rol nuevo)</p>
+      {{{ monetization_note_html }}}
     </div>
   </div>
 </section>
@@ -62,6 +63,8 @@
       <h2 class="section-title" id="titulo-roles-plataforma">Roles abiertos en {{ name }}</h2>
       <p class="section-meta">{{ roles_count }} roles listados</p>
     </div>
+
+    {{{ hub_filter_html }}}
 
     {{{ roles_html }}}
   </div>

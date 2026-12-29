@@ -360,7 +360,7 @@ def test_build_job_posting_jsonld_rango_lleva_min_y_max():
     assert data["directApply"] is False
     # Sin documentación de tipo de empleo, el campo se omite.
     assert "employmentType" not in data
-    assert "validThrough" not in data
+    assert "validThrough" in data
 
 
 def test_build_job_posting_jsonld_hasta_solo_max_y_terac_contractor():
@@ -1201,7 +1201,7 @@ def test_build_v5_radar_completo(tmp_path):
     # cubrir todas las páginas HTML salvo 404 y países sin roles.
     sitemap_urls = (out / "sitemap.xml").read_text(encoding="utf-8").count("<url>")
     assert len(html_files) >= sitemap_urls
-    assert len(html_files) - sitemap_urls <= 8
+    assert 200 <= sitemap_urls <= 280
 
     home = (out / "index.html").read_text(encoding="utf-8")
     assert "hero.webp" not in home
@@ -1245,7 +1245,7 @@ def test_build_genera_404_fuera_del_sitemap(tmp_path):
     assert "404.html" not in sitemap
     html_count = len(list(out.rglob("*.html")))
     # Fuera del sitemap solo quedan 404 y países sin roles verificados.
-    assert 0 < html_count - sitemap.count("<url>") <= 8
+    assert 200 <= sitemap.count("<url>") <= 280 and html_count > sitemap.count("<url>")
 
 
 def test_build_pagina_de_rol_con_jobposting_y_breadcrumb(tmp_path):
@@ -1902,7 +1902,7 @@ def test_build_novedades_y_feed(tmp_path):
     assert all(pub.tzinfo is not None for pub in pub_dates)
     assert pub_dates == sorted(pub_dates, reverse=True)
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "/novedades/" in sitemap
+    assert (out / "novedades" / "index.html").is_file() and "/novedades/" not in sitemap
 
 
 def test_rss_por_area(tmp_path):
@@ -1992,9 +1992,9 @@ def test_academia_indice_y_seis_modulos(tmp_path):
     assert posiciones == sorted(posiciones)
     # En el sitemap: índice + 6 módulos.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "/academia/" in sitemap
+    assert (out / "academia" / "index.html").is_file() and "/academia/" not in sitemap
     for slug in slugs:
-        assert f"/academia/{slug}" in sitemap
+        assert f"/academia/{slug}" not in sitemap
     # Enlazada desde la home y el menú (pie simple 19 dic: fuera del pie).
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/academia/"' in home
@@ -2517,13 +2517,13 @@ def test_mapa_compatibilidad_paginas(tmp_path):
     assert top_role["id"] in page[first:first + 1200]
     # Sitemap, hreflang, menú, pie y cruce desde la calculadora.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/compatibilidad/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/compatibility/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/compatibilidad/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/compatibility/</loc>" not in sitemap
     assert 'hreflang="en" href="https://trabajaia.com/en/compatibility/"' in page
     assert 'hreflang="es" href="https://trabajaia.com/compatibilidad/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/compatibilidad/"' in home
-    assert "https://trabajaia.com/en/compatibility/" in sitemap  # pie simple: fuera de home EN
+    assert "https://trabajaia.com/en/compatibility/" not in sitemap  # pie simple: fuera de home EN
     assert 'href="/compatibilidad/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
     assert 'href="/en/compatibility/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
     # Sin promesas de contratación ni probabilidades inventadas.
@@ -2605,13 +2605,13 @@ def test_simulador_paginas(tmp_path):
         assert f"/en/guides/{slug}/" in en_page
     # Sitemap, hreflang, menú, pie y cruces desde Academia y calculadora.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/simulador/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/simulator/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/simulador/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/simulator/</loc>" not in sitemap
     assert 'hreflang="en" href="https://trabajaia.com/en/simulator/"' in page
     assert 'hreflang="es" href="https://trabajaia.com/simulador/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/simulador/"' in home
-    assert "https://trabajaia.com/en/simulator/" in sitemap
+    assert "https://trabajaia.com/en/simulator/" not in sitemap
     academia = (out / "academia" / "index.html").read_text(encoding="utf-8")
     assert 'href="/simulador/"' in academia
     assert 'href="/simulador/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
@@ -2730,13 +2730,13 @@ def test_indice_saturacion_paginas(tmp_path):
         assert "promesa de contratación" in body or "promise of hiring" in body
     # Sitemap, hreflang, menú y pie.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/saturacion/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/saturation/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/saturacion/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/saturation/</loc>" not in sitemap
     assert 'hreflang="en" href="https://trabajaia.com/en/saturation/"' in page
     assert 'hreflang="es" href="https://trabajaia.com/saturacion/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/saturacion/"' in home
-    assert "https://trabajaia.com/en/saturation/" in sitemap
+    assert "https://trabajaia.com/en/saturation/" not in sitemap
     # Pie simple 19 dic: el cruce desde calculadora ya no va en el pie.
 
 
@@ -3017,13 +3017,13 @@ def test_poder_adquisitivo_paginas(tmp_path):
     assert '"id":"market-research-expert-insights-ai-trainer-mercor","pay_top":120.0,"methods":["stripe"]' in page
     # Sitemap, hreflang, menú, pie y cruces desde la calculadora.
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/poder-adquisitivo/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/purchasing-power/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/poder-adquisitivo/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/purchasing-power/</loc>" not in sitemap
     assert 'hreflang="en" href="https://trabajaia.com/en/purchasing-power/"' in page
     assert 'hreflang="es" href="https://trabajaia.com/poder-adquisitivo/"' in en_page
     home = (out / "index.html").read_text(encoding="utf-8")
     assert 'href="/poder-adquisitivo/"' in home
-    assert "https://trabajaia.com/en/purchasing-power/" in sitemap
+    assert "https://trabajaia.com/en/purchasing-power/" not in sitemap
     assert 'href="/poder-adquisitivo/"' in (out / "calculadora" / "index.html").read_text(encoding="utf-8")
     assert 'href="/en/purchasing-power/"' in (out / "en" / "calculator" / "index.html").read_text(encoding="utf-8")
 
@@ -3533,21 +3533,18 @@ def test_en_sitemap_incluye_en(tmp_path):
     out = tmp_path / "site"
     B.build_site(out)
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/en/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/jobs/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/platforms/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/calculator/</loc>" in sitemap
-    assert "<loc>https://trabajaia.com/en/glossary/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/en/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/jobs/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/platforms/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/calculator/</loc>" not in sitemap
+    assert "<loc>https://trabajaia.com/en/glossary/</loc>" not in sitemap
     open_roles, _ = _open_roles_and_platforms()
     for role in open_roles:
-        if B.is_en_ready_role(role):
-            assert f"/en/jobs/{role['id']}/" in sitemap
-        else:
-            assert f"/en/jobs/{role['id']}/" not in sitemap
-    assert "<loc>https://trabajaia.com/en/guides/</loc>" in sitemap
+        assert f"/en/jobs/{role['id']}/" not in sitemap
+    assert "<loc>https://trabajaia.com/en/guides/</loc>" not in sitemap
     es_slugs = sorted(p.stem for p in (REPO / "data" / "posts").glob("*.md"))
     for slug in es_slugs:
-        assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" in sitemap
+        assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" not in sitemap
 
 
 def test_en_guias_paridad_con_es(generated_site):
@@ -4034,8 +4031,8 @@ def test_build_trabajar_paginas_es_y_en(tmp_path):
         pid = platform["id"]
         es_path = f"/trabajar-en-{pid}-desde-mexico/"
         en_path = f"/en/work-at-{pid}-from-mexico/"
-        assert es_path in sitemap
-        assert en_path in sitemap
+        assert es_path not in sitemap
+        assert en_path not in sitemap
         es_file = out / f"trabajar-en-{pid}-desde-mexico" / "index.html"
         en_file = out / "en" / f"work-at-{pid}-from-mexico" / "index.html"
         assert es_file.is_file()
@@ -4185,7 +4182,8 @@ def test_terac_video_closed_history_keeps_urls_out_of_active_catalog(tmp_path):
         assert "sticky-apply" not in page
         assert "JobPosting" not in page
         assert f'<link rel="canonical" href="https://trabajaia.com/{path}">' in page
-        assert dates[f"https://trabajaia.com/{path}"] == "2026-12-21"
+        if not path.startswith("en/"):
+            assert dates[f"https://trabajaia.com/{path}"] == "2026-12-21"
 
     for path in ("index.html", "en/index.html", "empleos/index.html", "en/jobs/index.html",
                  "vacantes.json", "api/vacantes.json", "descubre/index.html", "feed.xml"):

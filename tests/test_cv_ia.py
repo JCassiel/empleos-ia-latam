@@ -29,4 +29,4 @@ def test_cv_ia_en_build_y_sitemap(tmp_path):
     assert page.is_file()
     assert "Tu CV para entrenar IA" in page.read_text(encoding="utf-8")
     sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/cv-ia/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/cv-ia/</loc>" not in sitemap

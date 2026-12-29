@@ -65,6 +65,16 @@ export default {
       headers.set("Access-Control-Allow-Origin", "*");
       headers.set("Cache-Control", "public, max-age=3600");
       headers.set("X-Robots-Tag", "noindex");
+    } else if (url.search) {
+      const contentType = headers.get("Content-Type") || "";
+      const hasIndexNoiseParam = [
+        "q", "page", "pagina", "filter", "filtro", "plataforma", "platform",
+        "categoria", "category", "pais", "country", "pago", "pay", "idioma",
+        "lang", "orden", "sort", "tag",
+      ].some((key) => url.searchParams.has(key));
+      if (hasIndexNoiseParam && (contentType.includes("text/html") || !contentType)) {
+        headers.set("X-Robots-Tag", "noindex, follow");
+      }
     }
     return new Response(response.body, {
       status: response.status,

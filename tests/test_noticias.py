@@ -147,10 +147,10 @@ def test_sitemap_uses_editorial_dates(tmp_path, monkeypatch):
     build_mod.build_site(out)
     entries = parse_sitemap_entries(out / "sitemap.xml")
     prefix = "https://trabajaia.com/noticias/"
-    assert entries[prefix] == "2026-12-22"
-    assert entries[prefix + "corregida/"] == "2026-12-22"
-    assert entries[prefix + "fecha-anterior/"] == "2026-12-21"
-    assert entries[prefix + "fecha-invalida/"] == "2026-12-19"
+    assert prefix not in entries
+    assert (prefix + "corregida/") not in entries
+    assert (prefix + "fecha-anterior/") not in entries
+    assert (prefix + "fecha-invalida/") not in entries
 
 
 def test_noticia_social_metadata_accepts_https_cover(tmp_path, monkeypatch):

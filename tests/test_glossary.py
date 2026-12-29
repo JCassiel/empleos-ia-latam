@@ -179,7 +179,7 @@ def test_build_genera_glosario_y_sitemap(tmp_path):
     # Menú y pie simples 19 dic: glosario vive en sitemap/Guías, no en nav ni pie.
 
     sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
-    assert "<loc>https://trabajaia.com/glosario/</loc>" in sitemap
+    assert "<loc>https://trabajaia.com/glosario/</loc>" not in sitemap
 
     home = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert 'href="/glosario/"' not in home.split("<footer", 1)[1]
@@ -211,7 +211,7 @@ def test_glosario_micro_paginas_solo_con_referido(tmp_path):
         assert f"Qué es {term['term']}" in html_out
         assert "con referido donde este concepto es parte del trabajo" in html_out
         assert f'href="/glosario/{term["id"]}/"' in index
-        assert f"<loc>https://trabajaia.com/glosario/{term['id']}/</loc>" in sitemap
+        assert f"<loc>https://trabajaia.com/glosario/{term['id']}/</loc>" not in sitemap
         for role in term_roles:
             assert f"/empleos/{role['id']}/?utm_source=glosario" in html_out
     assert made >= 5

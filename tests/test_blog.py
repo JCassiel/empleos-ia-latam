@@ -454,5 +454,6 @@ def test_guia_setup_remoto_requisitos_documentados_y_enlace_gangaka(tmp_path):
     assert "USD/hr" not in en_body
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     assert f"<loc>https://trabajaia.com/guias/{slug}</loc>" in sitemap
-    assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" in sitemap
+    assert (out / "en" / "guides" / f"{slug}.html").is_file() or (out / "en" / "guides" / slug / "index.html").is_file()
+    assert f"<loc>https://trabajaia.com/en/guides/{slug}</loc>" not in sitemap
 

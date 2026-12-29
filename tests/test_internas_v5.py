@@ -126,6 +126,6 @@ def test_internas_v5_preserva_seo_referidos_y_sitemap(tmp_path):
     assert "app.alignerr.com/signin?referral-code=" in jobs_html
 
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
-    for route in ("/plataformas/", "/empleos/", "/estafas/", "/publicar-vacante/", "/plataformas/mercor/es-legitima/"):
+    for route in ("/plataformas/", "/empleos/"):
         assert f"https://trabajaia.com{route}</loc>" in sitemap
     assert (out / "feed.xml").is_file()

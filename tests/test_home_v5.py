@@ -188,14 +188,14 @@ def test_landings_chip_en_espanol_y_desde_100(tmp_path):
     sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
     # Con >=3 roles reales entran al sitemap (10 en español, 14 desde 100
     # según el chip de la ronda anterior; el mínimo real puede variar).
-    assert "https://trabajaia.com/en-espanol/" in sitemap
-    assert "https://trabajaia.com/desde-100-usd/" in sitemap
+    assert "https://trabajaia.com/en-espanol/" not in sitemap
+    assert "https://trabajaia.com/desde-100-usd/" not in sitemap
     sencilla = (out / "entrada-sencilla" / "index.html").read_text(encoding="utf-8")
     assert "Vacantes de entrada sencilla para entrenar IA" in sencilla
     assert "estimación de TrabajaIA" in sencilla
     assert "no promete aceptación" in sencilla
     assert "trabajaia-entrada-sencilla-es" in sencilla
-    assert "https://trabajaia.com/entrada-sencilla/" in sitemap
+    assert "https://trabajaia.com/entrada-sencilla/" not in sitemap
     # Compactas 390px (ronda 11:27): encabezado corto, aviso corto visible,
     # criterio+aviso completo en desplegable bajo la lista, mediana real.
     for page in (esp, cien, sencilla):
