@@ -152,3 +152,12 @@ def test_landing_share_text_elegibles_mexico_solo_registrados():
     assert "todos elegibles desde México" in todos
     ninguno = build.landing_share_text("V", [{"platform_id": "x"}])
     assert "elegibles desde México" not in ninguno
+
+
+def test_landing_share_text_plataforma_top_solo_sin_empate():
+    roles = ([{"platform": "Mercor"}] * 4 + [{"platform": "Alignerr"}] * 2)
+    assert "más en Mercor (4)" in build.landing_share_text("V", roles)
+    empate = [{"platform": "A"}] * 3 + [{"platform": "B"}] * 3
+    assert "más en" not in build.landing_share_text("V", empate)
+    pocos = [{"platform": "A"}] * 2
+    assert "más en" not in build.landing_share_text("V", pocos)

@@ -3384,7 +3384,19 @@ def landing_share_text(share_title: str, roles: list) -> str:
     mx = sum(1 for r in roles if r.get("mexico_eligible") is True)
     mx_txt = (", todos elegibles desde México" if mx == n and n
               else f", {mx} elegibles desde México" if mx else "")
-    return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{med_txt}"
+    # Loop 29 dic 2026 05:53, idea ronda 01:53; competencia
+    # aitrainers.jobs nombra la plataforma en su respuesta
+    # rapida por plataforma. Aqui la que mas roles tiene en
+    # ESTA landing viaja al compartir, solo n>=3 y sin empate,
+    # para saber donde aplicar primero; nunca con empate.
+    from collections import Counter
+    conteo = Counter(r["platform"] for r in roles if r.get("platform"))
+    top_txt = ""
+    if conteo:
+        orden = conteo.most_common(2)
+        if orden[0][1] >= 3 and (len(orden) == 1 or orden[0][1] > orden[1][1]):
+            top_txt = f", más en {orden[0][0]} ({orden[0][1]})"
+    return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{med_txt}"
 
 
 def landing_faq(heading: str, count: int, criterion: str,
