@@ -141,3 +141,14 @@ def test_landing_share_text_altos_50_solo_con_muestra():
     assert "2 en US$50+/h" in txt
     pocos = build.landing_share_text("Vacantes", roles[:2])
     assert "US$50+" not in pocos
+
+
+def test_landing_share_text_elegibles_mexico_solo_registrados():
+    roles = [{"platform_id": "a", "mexico_eligible": True},
+             {"platform_id": "b", "mexico_eligible": True},
+             {"platform_id": "c", "mexico_eligible": False}]
+    assert "2 elegibles desde México" in build.landing_share_text("V", roles)
+    todos = build.landing_share_text("V", roles[:2])
+    assert "todos elegibles desde México" in todos
+    ninguno = build.landing_share_text("V", [{"platform_id": "x"}])
+    assert "elegibles desde México" not in ninguno

@@ -3377,7 +3377,14 @@ def landing_share_text(share_title: str, roles: list) -> str:
         if altos:
             med_txt += (f", {altos} en US$50+/h "
                         "(punto medio del rango publicado)")
-    return f"{share_title}: {roles_txt}{plats_txt} hoy{med_txt}"
+    # Loop 29 dic 2026 03:53: aitrainers.jobs separa Mexico vs
+    # cualquier pais en su respuesta rapida (103 en Mexico hoy);
+    # aqui el conteo elegible desde Mexico viaja al compartir,
+    # solo mexico_eligible True registrado, nunca inferido.
+    mx = sum(1 for r in roles if r.get("mexico_eligible") is True)
+    mx_txt = (", todos elegibles desde México" if mx == n and n
+              else f", {mx} elegibles desde México" if mx else "")
+    return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{med_txt}"
 
 
 def landing_faq(heading: str, count: int, criterion: str,
