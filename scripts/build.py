@@ -3484,6 +3484,15 @@ def landing_share_text(share_title: str, roles: list) -> str:
             if orden_a[0][1] >= 3 and (len(orden_a) == 1 or orden_a[0][1] > orden_a[1][1]):
                 nuevas_txt += (f", la que más agregó en 7 días: "
                                f"{orden_a[0][0]} ({orden_a[0][1]})")
+        # Loop 29 dic 2026 17:53, idea ronda 15:53; competencia
+        # aitrainers.jobs /es/hiring presume «18 de 72 plataformas
+        # publicaron vacantes nuevas en 7 dias». Aqui solo viaja
+        # cuantas plataformas de ESTA landing agregaron en esa
+        # ventana con first_seen real, solo si son >=2 (amplitud,
+        # no una sola plataforma ya nombrada arriba).
+        if len(agregadas) >= 2:
+            nuevas_txt += (f", {len(agregadas)} plataformas "
+                           "agregaron en 7 días")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 

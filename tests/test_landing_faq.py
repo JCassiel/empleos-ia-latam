@@ -230,3 +230,15 @@ def test_share_plataforma_que_mas_agrego_en_7_dias_solo_real():
               + [{"platform": "Alignerr", "first_seen": "2026-12-28",
                   "last_verified": "2026-12-29"}] * 3)
     assert "la que más agregó" not in build.landing_share_text("Roles", empate)
+
+
+def test_share_plataformas_que_agregaron_en_7_dias_solo_amplitud():
+    roles = ([{"platform": "Mercor", "first_seen": "2026-12-28",
+               "last_verified": "2026-12-29"}]
+             + [{"platform": "Alignerr", "first_seen": "2026-12-27",
+                 "last_verified": "2026-12-29"}]
+             + [{"platform": "Terac", "first_seen": "2026-12-01",
+                 "last_verified": "2026-12-29"}] * 2)
+    assert "2 plataformas agregaron en 7 días" in build.landing_share_text("Roles", roles)
+    una = roles[:1] + roles[2:]
+    assert "plataformas agregaron" not in build.landing_share_text("Roles", una)
