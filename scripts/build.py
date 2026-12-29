@@ -3369,6 +3369,14 @@ def landing_share_text(share_title: str, roles: list) -> str:
         med = mids[k // 2] if k % 2 else (mids[k // 2 - 1] + mids[k // 2]) / 2
         med_s = f"{med:.0f}" if med == int(med) else f"{med:.1f}"
         med_txt = f", mediana publicada US${med_s}/h"
+        # Loop 29 dic 2026 01:53: aitrainers.jobs destaca su banda
+        # alta junto a la mediana; aqui el conteo de roles cuyo
+        # punto medio publicado llega a US$50/h viaja tambien,
+        # solo con la misma muestra n>=3 de rangos completos.
+        altos = sum(1 for m in mids if m >= 50)
+        if altos:
+            med_txt += (f", {altos} en US$50+/h "
+                        "(punto medio del rango publicado)")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{med_txt}"
 
 

@@ -131,3 +131,13 @@ def test_landing_share_text_mediana_solo_n3_rangos_completos():
     assert "mediana publicada US$30/h" in txt
     pocos = build.landing_share_text("Vacantes", roles[:2])
     assert "mediana" not in pocos
+
+
+def test_landing_share_text_altos_50_solo_con_muestra():
+    roles = [{"platform_id": "a", "pay": "$40-60/hora"},
+             {"platform_id": "b", "pay": "$60-80/hora"},
+             {"platform_id": "c", "pay": "$10-30/hora"}]
+    txt = build.landing_share_text("Vacantes", roles)
+    assert "2 en US$50+/h" in txt
+    pocos = build.landing_share_text("Vacantes", roles[:2])
+    assert "US$50+" not in pocos
