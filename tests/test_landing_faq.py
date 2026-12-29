@@ -216,3 +216,17 @@ def test_landing_share_text_revisadas_7d_solo_last_verified():
     assert "2 revisadas en los 7 días previos a la última revisión (2026-12-29)" in txt
     todas = build.landing_share_text("V", roles[:2])
     assert "revisadas en los 7 días" not in todas
+
+
+def test_share_plataforma_que_mas_agrego_en_7_dias_solo_real():
+    roles = ([{"platform": "Mercor", "first_seen": "2026-12-28",
+               "last_verified": "2026-12-29"}] * 3
+             + [{"platform": "Alignerr", "first_seen": "2026-12-01",
+                 "last_verified": "2026-12-29"}] * 2)
+    txt = build.landing_share_text("Roles", roles)
+    assert "la que más agregó en 7 días: Mercor (3)" in txt
+    empate = ([{"platform": "Mercor", "first_seen": "2026-12-28",
+                "last_verified": "2026-12-29"}] * 3
+              + [{"platform": "Alignerr", "first_seen": "2026-12-28",
+                  "last_verified": "2026-12-29"}] * 3)
+    assert "la que más agregó" not in build.landing_share_text("Roles", empate)

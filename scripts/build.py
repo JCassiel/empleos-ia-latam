@@ -3470,6 +3470,20 @@ def landing_share_text(share_title: str, roles: list) -> str:
             nuevas_txt += (f", {revisadas7} "
                            f"{'revisada' if revisadas7 == 1 else 'revisadas'} "
                            f"en los 7 días previos a la última revisión ({ultima})")
+        # Loop 29 dic 2026 15:53, idea ronda 11:53; competencia
+        # aitrainers.jobs /es/hiring nombra las plataformas que
+        # mas vacantes nuevas publicaron en 7 dias. Aqui solo
+        # viaja la de ESTA landing con first_seen en esa ventana,
+        # n>=3 y sin empate; nunca inferida de la revision.
+        agregadas = Counter(r["platform"] for r in roles
+                            if r.get("platform")
+                            and is_valid_date(r.get("first_seen"))
+                            and 0 <= (limite - date.fromisoformat(r["first_seen"])).days <= 7)
+        if agregadas:
+            orden_a = agregadas.most_common(2)
+            if orden_a[0][1] >= 3 and (len(orden_a) == 1 or orden_a[0][1] > orden_a[1][1]):
+                nuevas_txt += (f", la que más agregó en 7 días: "
+                               f"{orden_a[0][0]} ({orden_a[0][1]})")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 
