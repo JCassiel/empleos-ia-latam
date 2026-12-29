@@ -32,7 +32,7 @@ Antes de elegir el tema del día:
 
 ## 3. Plantilla editorial estándar (formato Discover / escaneable — vigente desde Lote 52)
 
-Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de incluir (extensión objetivo: **1,200 a 1,800 palabras** sin relleno, aplicable desde el Lote 52):
+Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de incluir (enfoque vigente: **trabajo, IA y carreras 2027**; extensión objetivo: **1,200 a 1,800 palabras** sin relleno, aplicable desde el Lote 52):
 
 1. **Titular claro y honesto** (gancho real, cero clickbait, sin promesas de empleo o ingresos).
 2. **Introducción con gancho + dolor real del lector** en las primeras 2–3 líneas.
@@ -325,6 +325,7 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 2026-12-25 | Entrevista técnica de SQL en 2027: los 5 ejercicios que más preguntan y cómo resolverlos paso a paso | `entrevista-tecnica-sql-ejercicios-reales-2027` | PostgreSQL docs, Stack Overflow (2025), guías TrabajaIA | `1600x900` `.webp` (ilustración propia TrabajaIA, 104.1 KB) | 1,278 pal., esquema/metadatos/enlaces/imagen | `7ef85de` |
 | 2026-12-25 | Cómo entrar a carreras de datos e IA en México en 2027 sin estudiar ingeniería | `carreras-datos-ia-mexico-sin-ingenieria-2027` | WEF (2027), IMCO (2026), catálogo TrabajaIA | `1600x900` `.webp` (ilustración propia TrabajaIA, 119.2 KB) | 1,266 pal., esquema/metadatos/enlaces/imagen | `7ef85de` |
 | 2026-12-25 | Cómo responder «¿cuáles son tus expectativas salariales?» en México y remoto USD en 2027 | `responder-expectativas-salariales-entrevista-2027` | CONASAMI (dic 2026), IMCO (2026), catálogo TrabajaIA | `1600x900` `.webp` (ilustración propia TrabajaIA, 93.5 KB) | 1,218 pal., esquema/metadatos/enlaces/imagen | Lote 55 (parcial) |
+| 2026-12-29 | Cómo crear un segundo cerebro laboral con IA y notas simples en 2027 | `segundo-cerebro-laboral-ia-2027` | WEF (2027), Stack Overflow (2025/2026), NIST AI 600-1 (2024), STPS NOM-035 | `1600x900` `.webp` (ilustración propia TrabajaIA, 73.5 KB) | 1,655 pal., `test_noticias.py` (5 passed; `build.py` bloqueado sin `markdown`), RSS/unicidad/enlaces/imagen | Lote 56 (`2026-12-29`) |
 
 ---
 
@@ -345,8 +346,8 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 43 | Publicado (`2026-12-25`) | `herramientas-ia` | Cómo usar IA para automatizar fórmulas, limpieza y reportes en Excel y Google Sheets en 2027 (`agentes-ia-automatizar-excel-sheets-2027`) | Productividad / IA |
 | 44 | Publicado (`2026-12-25`) | `busqueda-de-empleo` | Entrevista técnica de SQL en 2027: los 5 ejercicios que más preguntan y cómo resolverlos paso a paso (`entrevista-tecnica-sql-ejercicios-reales-2027`) | Entrevistas / datos |
 | 45 | Publicado (`2026-12-25`) | `carreras-del-futuro` | Cómo entrar a carreras de datos e IA en México en 2027 sin estudiar ingeniería (`carreras-datos-ia-mexico-sin-ingenieria-2027`) | Carrera / transición |
-| 46 | Pendiente (Lote 55 — bloqueo cuota imagen) | `trabajo-y-empleo` | Aguinaldo en México en 2027: cómo calcularlo, fecha límite y qué hacer si te pagan incompleto (`aguinaldo-mexico-2027-calculo-fecha-limite`) | Prestaciones MX |
-| 47 | Pendiente (Lote 55 — bloqueo cuota imagen) | `herramientas-ia` | Cómo crear un segundo cerebro laboral con IA y notas simples en 2027 (`segundo-cerebro-laboral-ia-2027`) | Productividad / IA |
+| 46 | En PR #1 (`editorial/aguinaldo-mexico-2027`) | `trabajo-y-empleo` | Aguinaldo en México en 2027: cómo calcularlo, fecha límite y qué hacer si te pagan incompleto (`aguinaldo-mexico-2027-calculo-fecha-limite`) | Prestaciones MX |
+| 47 | Publicado (`2026-12-29`) | `herramientas-ia` | Cómo crear un segundo cerebro laboral con IA y notas simples en 2027 (`segundo-cerebro-laboral-ia-2027`) | Productividad / IA |
 | 48 | Publicado (`2026-12-25`) | `busqueda-de-empleo` | Cómo responder «¿cuáles son tus expectativas salariales?» en México y remoto USD en 2027 (`responder-expectativas-salariales-entrevista-2027`) | Entrevistas / salario |
 | 49 | Pendiente (Lote 55 — bloqueo cuota imagen) | `carreras-del-futuro` | Roles de AI Operations y Product Ops en LatAm en 2027: qué piden las vacantes reales (`roles-ai-ops-product-ops-latam-2027`) | Carreras IA / Discover |
 
