@@ -3377,6 +3377,20 @@ def landing_share_text(share_title: str, roles: list) -> str:
         if altos:
             med_txt += (f", {altos} en US$50+/h "
                         "(punto medio del rango publicado)")
+        # Loop 29 dic 2026 07:53, idea ronda 05:53; competencia
+        # aitrainers.jobs pay-data muestra «rango habitual» (IQR).
+        # Aqui la mitad central de ESTA landing viaja al compartir
+        # solo n>=8 rangos completos y con dispersion real.
+        if len(mids) >= 8:
+            def _pct(q):
+                pos = q * (len(mids) - 1)
+                lo = int(pos); hi = min(lo + 1, len(mids) - 1)
+                return mids[lo] + (mids[hi] - mids[lo]) * (pos - lo)
+            q1, q3 = _pct(0.25), _pct(0.75)
+            if q3 > q1:
+                f = lambda v: f"{v:.0f}" if v == int(v) else f"{v:.1f}"
+                med_txt += (f", rango habitual US${f(q1)}–{f(q3)}/h "
+                            "(mitad central publicada)")
     # Loop 29 dic 2026 03:53: aitrainers.jobs separa Mexico vs
     # cualquier pais en su respuesta rapida (103 en Mexico hoy);
     # aqui el conteo elegible desde Mexico viaja al compartir,

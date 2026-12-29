@@ -161,3 +161,15 @@ def test_landing_share_text_plataforma_top_solo_sin_empate():
     assert "más en" not in build.landing_share_text("V", empate)
     pocos = [{"platform": "A"}] * 2
     assert "más en" not in build.landing_share_text("V", pocos)
+
+
+
+def test_landing_share_text_rango_habitual_solo_n8():
+    roles = [{"platform_id": str(i), "pay": f"${v}-{v}/hora"}
+             for i, v in enumerate([10, 20, 30, 40, 50, 60, 70, 80])]
+    txt = build.landing_share_text("Vacantes", roles)
+    assert "rango habitual US$27.5–62.5/h" in txt
+    pocos = build.landing_share_text("Vacantes", roles[:7])
+    assert "rango habitual" not in pocos
+    iguales = [{"platform_id": str(i), "pay": "$30-30/hora"} for i in range(8)]
+    assert "rango habitual" not in build.landing_share_text("V", iguales)
