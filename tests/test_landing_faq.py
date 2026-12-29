@@ -173,3 +173,18 @@ def test_landing_share_text_rango_habitual_solo_n8():
     assert "rango habitual" not in pocos
     iguales = [{"platform_id": str(i), "pay": "$30-30/hora"} for i in range(8)]
     assert "rango habitual" not in build.landing_share_text("V", iguales)
+
+
+def test_landing_share_text_nuevas_ultima_revision_solo_fecha_alta():
+    roles = [{"platform_id": "a", "first_seen": "2026-12-28",
+              "last_verified": "2026-12-28"},
+             {"platform_id": "b", "first_seen": "2026-12-28",
+              "last_verified": "2026-12-27"},
+             {"platform_id": "c", "first_seen": "2026-12-20",
+              "last_verified": "2026-12-28"}]
+    txt = build.landing_share_text("V", roles)
+    assert "2 agregadas en la última revisión (2026-12-28)" in txt
+    sin = build.landing_share_text("V", roles[2:])
+    assert "última revisión" not in sin
+    todas = build.landing_share_text("V", roles[:2])
+    assert "última revisión" not in todas

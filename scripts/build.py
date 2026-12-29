@@ -3410,7 +3410,24 @@ def landing_share_text(share_title: str, roles: list) -> str:
         orden = conteo.most_common(2)
         if orden[0][1] >= 3 and (len(orden) == 1 or orden[0][1] > orden[1][1]):
             top_txt = f", más en {orden[0][0]} ({orden[0][1]})"
-    return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{med_txt}"
+    # Loop 29 dic 2026 09:53, idea ronda 07:53; competencia
+    # aitrainers.jobs presume «154 nuevas esta semana». Aqui solo
+    # viaja el conteo de ESTA landing cuya fecha de alta
+    # (first_seen) coincide con la fecha de la ultima revision
+    # registrada (max last_verified/first_seen), con la fecha en
+    # el texto para no presumir frescura que no exista.
+    revisiones = [r.get("last_verified") or r.get("first_seen")
+                  for r in roles
+                  if is_valid_date(r.get("last_verified") or r.get("first_seen"))]
+    nuevas_txt = ""
+    if revisiones:
+        ultima = max(revisiones)
+        nuevas = sum(1 for r in roles if r.get("first_seen") == ultima)
+        if nuevas and nuevas < n:
+            nuevas_txt = (f", {nuevas} "
+                          f"{'agregada' if nuevas == 1 else 'agregadas'} "
+                          f"en la última revisión ({ultima})")
+    return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 
 def landing_faq(heading: str, count: int, criterion: str,
