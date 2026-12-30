@@ -10,3 +10,8 @@ def test_canal_en_footer_home_y_noticias_con_utm():
     assert f"{CANAL}?utm_source=footer&utm_medium=whatsapp-channel" in build
     assert f"{CANAL}?utm_source=home&utm_medium=whatsapp-channel" in home
     assert f"{CANAL}?utm_source=noticias&utm_medium=whatsapp-channel" in noticias
+
+def test_canal_en_descubre_y_novedades_con_utm():
+    for name in ("descubre", "novedades"):
+        html = (ROOT / f"src/templates/{name}.html").read_text(encoding="utf-8")
+        assert f"{CANAL}?utm_source={name}&utm_medium=whatsapp-channel" in html, name
