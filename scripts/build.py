@@ -10287,6 +10287,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         f'        <a href="{href}">{label}</a>'
         for href, label in [
             ("https://t.me/trabajaia", "✈️ Únete en Telegram"),
+            ("https://whatsapp.com/channel/0029VbGzXCUF1YlUyPHX9D13?utm_source=footer&utm_medium=whatsapp-channel", "💬 Canal de WhatsApp"),
             ("/descubre/", "Haz match"), ("/empleos/", "Vacantes IA"),
             ("/plataformas/", "Plataformas"), ("/guias/", "Guías"),
             ("/empleos-latam/", "Empleos LATAM"), ("/novedades/", "Novedades"),
