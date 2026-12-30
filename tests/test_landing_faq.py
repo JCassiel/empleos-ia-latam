@@ -314,3 +314,21 @@ def test_faq_plataforma_top_enlaza_ficha_solo_si_existe():
     assert '<a href="/plataformas/mercor/">Mercor</a>,' in visible
     assert "/plataformas/terac/" not in visible
     assert "/plataformas/mercor/" not in jsonld
+
+
+def test_faq_como_pagan_solo_metodo_registrado():
+    roles = [{"platform_id": "a"}, {"platform_id": "a"},
+             {"platform_id": "b"}, {"platform_id": "c"}]
+    plats = {"a": {"pay_method": "Stripe o PayPal"},
+             "b": {"pay_method": "PayPal"},
+             "c": {"pay_method": "Por confirmar"}}
+    label = build.pay_methods_label(roles, plats)
+    assert label == "PayPal, Stripe"
+    assert build.pay_methods_label(roles[3:], plats) == ""
+    visible, jsonld = build.landing_faq("X", 4, "c", "f",
+                                        pay_methods=label)
+    assert "¿Cómo pagan estas plataformas?" in visible
+    assert '<a href="/por-pago/">en TrabajaIA</a>' in visible
+    assert "/por-pago/" not in jsonld
+    visible2, _ = build.landing_faq("X", 4, "c", "f")
+    assert "¿Cómo pagan" not in visible2

@@ -3714,6 +3714,25 @@ def landing_share_text(share_title: str, roles: list) -> str:
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 
+
+def pay_methods_label(roles: list, platform_by_id: dict) -> str:
+    """Loop 30 dic 2026 09:53, idea ronda 07:53: metodos de cobro
+    registrados (PAGO_METHODS) de las plataformas de ESTA landing,
+    en orden de roles; sin metodo registrado, vacio y la FAQ se
+    omite. «Por confirmar» no es un metodo y nunca entra."""
+    counts = {}
+    for r in roles:
+        plat = platform_by_id.get(r.get("platform_id")) or {}
+        method = (plat.get("pay_method") or "").lower()
+        for m in PAGO_METHODS:
+            if m.lower() in method:
+                counts[m] = counts.get(m, 0) + 1
+    if not counts:
+        return ""
+    ordered = sorted(counts, key=lambda m: (-counts[m], m))
+    return ", ".join(ordered)
+
+
 def landing_faq(heading: str, count: int, criterion: str,
                 freshness: str, pay_label: str = "",
                 new_label: str = "",
@@ -3722,7 +3741,8 @@ def landing_faq(heading: str, count: int, criterion: str,
                 eligibility_label: str = "",
                 quiet_label: str = "",
                 quiet_links: dict = None,
-                platform_links: dict = None) -> tuple:
+                platform_links: dict = None,
+                pay_methods: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3792,6 +3812,13 @@ def landing_faq(heading: str, count: int, criterion: str,
             "agregue roles una semana no significa que cerró los "
             "que ya tenía; revisa la ficha de cada rol antes de "
             "postular."))
+    if pay_methods.strip():
+        pairs.append((
+            "¿Cómo pagan estas plataformas?",
+            f"Métodos de cobro registrados en esta lista: "
+            f"{pay_methods.strip()}. Compara plataformas por método "
+            "de cobro en TrabajaIA antes de postular; cada plataforma "
+            "confirma su método en su ficha."))
     if eligibility_label.strip():
         pairs.append((
             "¿Puedo postular desde México?",
@@ -3817,6 +3844,10 @@ def landing_faq(heading: str, count: int, criterion: str,
               + html.escape(_name) + "</a>")
         visible = visible.replace(html.escape(_name) + ",", _a + ",")
         visible = visible.replace(html.escape(_name) + ":", _a + ":")
+    if pay_methods.strip():
+        visible = visible.replace(
+            "en TrabajaIA antes de postular",
+            '<a href="/por-pago/">en TrabajaIA</a> antes de postular', 1)
     for _name, _pid in (quiet_links or {}).items():
         visible = visible.replace(
             html.escape(_name) + " (",
@@ -13789,7 +13820,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 [top_pay_platform_label(lroles),
                  most_roles_platform_label(
                      lroles, top_pay_platform_label(lroles))],
-                lroles, set(platform_by_id)))
+                lroles, set(platform_by_id)),
+            pay_methods_label(lroles, platform_by_id))
         lcontent = render_template(
             landing_chip_tpl,
             {
