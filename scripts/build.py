@@ -3524,6 +3524,19 @@ def landing_share_text(share_title: str, roles: list) -> str:
             nuevas_txt += (f", la que más aceleró: {p} "
                            f"({agregadas[p]} en 7 días frente a "
                            f"{previas_por[p]} en los 7 previos)")
+        # Loop 29 dic 2026 23:53, idea ronda 21:53; competencia
+        # aitrainers.jobs /es/hiring en vivo: «Sin vacantes nuevas
+        # esta semana, pero siguen abiertas». Aqui solo viaja el
+        # conteo de plataformas de ESTA landing con roles abiertos,
+        # sin first_seen en 7 dias y con last_verified en 7 dias
+        # (siguen abiertas de verdad), solo si son >=2.
+        abiertas = {r["platform"] for r in roles if r.get("platform")
+                    and is_valid_date(r.get("last_verified"))
+                    and 0 <= (limite - date.fromisoformat(r["last_verified"])).days <= 7}
+        quietas = abiertas - set(agregadas)
+        if len(quietas) >= 2:
+            nuevas_txt += (f", {len(quietas)} plataformas sin altas "
+                           "en 7 días pero con vacantes abiertas")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 

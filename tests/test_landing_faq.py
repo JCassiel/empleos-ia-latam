@@ -267,3 +267,11 @@ def test_share_la_que_mas_acelero_solo_ambas_ventanas_sin_empate():
     assert "la que más aceleró: Mercor (4 en 7 días frente a 1 en los 7 previos)" in build.landing_share_text("Roles", roles)
     sin_previas = roles[:4] + roles[5:]
     assert "aceleró" not in build.landing_share_text("Roles", sin_previas)
+
+
+def test_share_plataformas_sin_altas_pero_abiertas_solo_verificadas():
+    roles = ([{"platform": "Mercor", "first_seen": "2026-12-01", "last_verified": "2026-12-29"}] * 2
+             + [{"platform": "Terac", "first_seen": "2026-12-02", "last_verified": "2026-12-28"}] * 2)
+    assert "2 plataformas sin altas en 7 días pero con vacantes abiertas" in build.landing_share_text("Roles", roles)
+    viejas = roles[:2] + [dict(r, last_verified="2026-12-10") for r in roles[2:]]
+    assert "sin altas" not in build.landing_share_text("Roles", viejas)
