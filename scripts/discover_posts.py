@@ -22,7 +22,10 @@ NOTICIAS_DIR = DATA_DIR / "noticias"
 DRAFTS_DIR = DATA_DIR / "drafts"
 IMG_DIRS = (ROOT / "src" / "assets" / "guias", ROOT / "src" / "assets" / "blog", ROOT / "src" / "assets")
 
+TEMPLATES = ("vacante_plataforma", "expansion_comparativo")
 REFERRAL_NOTE_RE = re.compile(r"referido|comisi[oó]n.*sin (?:un )?costo extra", re.I)
+TESTED_CLAIM_RE = re.compile(r"\b(prob[eé]|probamos|he probado|lo prob[eé]|las prob[eé])\b", re.I)
+MAX_WEEKLY_COMBINED = 5
 
 
 def parse_frontmatter(path: Path) -> tuple[dict, str]:
@@ -154,11 +157,41 @@ def lint_post(path: Path, today: str | None = None, max_weekly: int = 4, check_w
     if not (isinstance(fm.get("faq"), list) and fm.get("faq")):
         errors.append("falta sección FAQ estructurada")
 
-    # 6. Tope semanal
+    # 5b. Reglas bloqueantes Modelo 4 (Expansión: comparativo A vs B por tu tiempo)
+    has_real_test = bool(fm.get("tested_real")) and bool(str(fm.get("test_record") or "").strip())
+    title_and_body = f"{fm.get('title') or ''}\n{body}"
+    if TESTED_CLAIM_RE.search(title_and_body) and not has_real_test:
+        errors.append("no se puede afirmar «probé» sin prueba real registrada (tested_real + test_record); usa «comparé»")
+
+    if fm.get("template") == "expansion_comparativo":
+        for key, label in (("platform_a", "A"), ("platform_b", "B")):
+            p = fm.get(key)
+            if not isinstance(p, dict):
+                errors.append(f"falta {key} (plataforma {label}) en comparativo")
+                continue
+            if p.get("pay_verified") != today_str:
+                errors.append(f"{key}.pay_verified ({p.get('pay_verified')!r}) no es de hoy ({today_str})")
+            if not p.get("pay_summary"):
+                errors.append(f"falta {key}.pay_summary (paga verificada)")
+            if not (p.get("cta_url") or p.get("referral_url") or p.get("url")):
+                errors.append(f"falta enlace de referido en {key}")
+        mc = fm.get("market_context")
+        if not (isinstance(mc, dict) and mc.get("text") and mc.get("source")):
+            errors.append("falta market_context con texto y fuente citada")
+        if not (isinstance(fm.get("big_difference"), str) and fm.get("big_difference", "").strip()):
+            errors.append("falta big_difference (la gran diferencia por tu tiempo)")
+        vp = fm.get("verdict_profiles")
+        if not (isinstance(vp, list) and len(vp) >= 2):
+            errors.append("faltan verdict_profiles (mínimo 2 perfiles sin ganador único)")
+        ct = fm.get("comparison_table")
+        if not (isinstance(ct, list) and ct):
+            errors.append("falta comparison_table (tabla breve)")
+
+    # 6. Tope semanal (máx 5 posts editoriales/semana entre ambos sitios)
     if check_weekly:
         weekly = count_weekly_new_posts(today_date)
         if weekly >= max_weekly:
-            errors.append(f"tope semanal TrabajaIA alcanzado ({weekly}/{max_weekly})")
+            errors.append(f"tope semanal TrabajaIA alcanzado ({weekly}/{max_weekly}; máximo {MAX_WEEKLY_COMBINED} entre ambos sitios)")
 
     return errors
 
