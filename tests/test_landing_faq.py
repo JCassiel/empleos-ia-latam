@@ -289,3 +289,11 @@ def test_faq_plataformas_quietas_solo_verificadas():
     assert build.quiet_platforms_label(viejas) == ""
     con_altas = [dict(r, first_seen="2026-12-29") if r["platform"] == "Terac" else r for r in roles]
     assert build.quiet_platforms_label(con_altas) == ""
+    # Loop 30 dic 2026 05:53: enlace solo si la ficha existe.
+    con_id = [dict(r, platform_id=r["platform"].lower()) for r in roles]
+    links = build.quiet_platform_links(con_id, {"mercor"})
+    assert links == {"Mercor": "mercor"}
+    visible2, jsonld2 = build.landing_faq(
+        "X", 4, "c", "f", quiet_label=label, quiet_links=links)
+    assert '<a href="/plataformas/mercor/">Mercor</a> (2 roles abiertos)' in visible2
+    assert "/plataformas/mercor/" not in jsonld2

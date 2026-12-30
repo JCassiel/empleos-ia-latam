@@ -3453,18 +3453,14 @@ def mexico_eligible_label(roles: list) -> str:
             "están registrados como elegibles desde México")
 
 
-def quiet_platforms_label(roles: list) -> str:
-    """Plataformas sin altas pero abiertas (loop 30 dic 2026 01:53,
-    idea ronda 29 dic 23:53; competencia aitrainers.jobs /es/hiring:
-    «Sin vacantes nuevas esta semana, pero siguen abiertas»). Solo
-    plataformas de ESTA lista con last_verified en los 7 dias previos
-    a la ultima revision registrada y sin first_seen en esa ventana,
-    solo si son >=2; nunca inferido de una ausencia sin revision."""
+def _quiet_platform_names(roles: list) -> list:
+    """Nombres de plataformas quietas verificadas (ver
+    quiet_platforms_label); [] si no hay >=2."""
     revisiones = [r.get("last_verified") or r.get("first_seen")
                   for r in roles
                   if is_valid_date(r.get("last_verified") or r.get("first_seen"))]
     if not revisiones:
-        return ""
+        return []
     limite = date.fromisoformat(max(revisiones))
     def _en7(r, campo):
         return (is_valid_date(r.get(campo))
@@ -3474,7 +3470,31 @@ def quiet_platforms_label(roles: list) -> str:
     agregaron = {r["platform"] for r in roles
                  if r.get("platform") and _en7(r, "first_seen")}
     quietas = sorted(abiertas - agregaron)
-    if len(quietas) < 2:
+    return quietas if len(quietas) >= 2 else []
+
+
+def quiet_platform_links(roles: list, valid_ids) -> dict:
+    """Loop 30 dic 2026 05:53, idea ronda 03:53: enlace a la ficha
+    de cada plataforma quieta solo si su platform_id existe en
+    platforms.json (valid_ids); sin ficha, texto plano."""
+    links = {}
+    for q in _quiet_platform_names(roles)[:4]:
+        pid = next((r.get("platform_id") for r in roles
+                    if r.get("platform") == q and r.get("platform_id")), None)
+        if pid and pid in valid_ids:
+            links[q] = pid
+    return links
+
+
+def quiet_platforms_label(roles: list) -> str:
+    """Plataformas sin altas pero abiertas (loop 30 dic 2026 01:53,
+    idea ronda 29 dic 23:53; competencia aitrainers.jobs /es/hiring:
+    «Sin vacantes nuevas esta semana, pero siguen abiertas»). Solo
+    plataformas de ESTA lista con last_verified en los 7 dias previos
+    a la ultima revision registrada y sin first_seen en esa ventana,
+    solo si son >=2; nunca inferido de una ausencia sin revision."""
+    quietas = _quiet_platform_names(roles)
+    if not quietas:
         return ""
     # Loop 30 dic 2026 03:53, idea ronda 01:53: cada plataforma
     # quieta nombrada lleva su conteo real de roles en ESTA lista.
@@ -3683,7 +3703,8 @@ def landing_faq(heading: str, count: int, criterion: str,
                 platform_pay_label: str = "",
                 platform_volume_label: str = "",
                 eligibility_label: str = "",
-                quiet_label: str = "") -> tuple:
+                quiet_label: str = "",
+                quiet_links: dict = None) -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3767,6 +3788,14 @@ def landing_faq(heading: str, count: int, criterion: str,
                    + html.escape(q) + '</summary><p>' + html.escape(a)
                    + '</p></details>' for q, a in pairs)
                + '</section>')
+    # Loop 30 dic 2026 05:53: en lo visible, cada plataforma
+    # quieta con ficha enlaza a /plataformas/<id>/; el texto del
+    # FAQPage queda identico, sin HTML.
+    for _name, _pid in (quiet_links or {}).items():
+        visible = visible.replace(
+            html.escape(_name) + " (",
+            f'<a href="/plataformas/{html.escape(str(_pid), quote=True)}/">'
+            + html.escape(_name) + "</a> (", 1)
     jsonld = _safe_jsonld_block({
         "@context": "https://schema.org", "@type": "FAQPage",
         "mainEntity": [
@@ -13728,7 +13757,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             most_roles_platform_label(
                 lroles, top_pay_platform_label(lroles)),
             mexico_eligible_label(lroles),
-            quiet_platforms_label(lroles))
+            quiet_platforms_label(lroles),
+            quiet_platform_links(lroles, set(platform_by_id)))
         lcontent = render_template(
             landing_chip_tpl,
             {
