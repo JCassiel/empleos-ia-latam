@@ -323,7 +323,7 @@ def test_faq_como_pagan_solo_metodo_registrado():
              "b": {"pay_method": "PayPal"},
              "c": {"pay_method": "Por confirmar"}}
     label = build.pay_methods_label(roles, plats)
-    assert label == "PayPal, Stripe"
+    assert label == "PayPal (2 de 2 plataformas con método registrado), Stripe"
     assert build.pay_methods_label(roles[3:], plats) == ""
     visible, jsonld = build.landing_faq("X", 4, "c", "f",
                                         pay_methods=label)
@@ -341,3 +341,21 @@ def test_faq_como_pagan_enlaza_metodo_solo_con_landing():
     assert '<a href="/por-pago/stripe/">Stripe</a>.' in visible
     assert "/por-pago/paypal/" not in visible
     assert "/por-pago/" not in jsonld
+
+
+def test_faq_como_pagan_suma_plataformas_metodo_top():
+    roles = [{"platform_id": "a"}, {"platform_id": "b"},
+             {"platform_id": "c"}, {"platform_id": "c"}]
+    plats = {"a": {"pay_method": "PayPal"},
+             "b": {"pay_method": "PayPal"},
+             "c": {"pay_method": "Stripe"}}
+    label = build.pay_methods_label(roles, plats)
+    assert label == "PayPal (2 de 3 plataformas con método registrado), Stripe"
+    visible, jsonld = build.landing_faq(
+        "X", 4, "c", "f", pay_methods=label,
+        pay_method_links={"PayPal": "paypal"})
+    assert '<a href="/por-pago/paypal/">PayPal</a> (2 de 3' in visible
+    assert "/por-pago/paypal/" not in jsonld
+    # Empate de plataformas entre metodos: sin conteo presumido.
+    roles2 = [{"platform_id": "a"}, {"platform_id": "c"}]
+    assert build.pay_methods_label(roles2, plats) == "PayPal, Stripe"

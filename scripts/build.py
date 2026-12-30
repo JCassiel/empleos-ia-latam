@@ -3836,15 +3836,28 @@ def pay_methods_label(roles: list, platform_by_id: dict) -> str:
     en orden de roles; sin metodo registrado, vacio y la FAQ se
     omite. «Por confirmar» no es un metodo y nunca entra."""
     counts = {}
+    plats_por_metodo = {}
     for r in roles:
         plat = platform_by_id.get(r.get("platform_id")) or {}
         method = (plat.get("pay_method") or "").lower()
         for m in PAGO_METHODS:
             if m.lower() in method:
                 counts[m] = counts.get(m, 0) + 1
+                plats_por_metodo.setdefault(m, set()).add(
+                    r.get("platform_id"))
     if not counts:
         return ""
     ordered = sorted(counts, key=lambda m: (-counts[m], m))
+    # Loop 30 dic 2026 17:53, idea ronda 15:53: el metodo top
+    # suma cuantas plataformas de ESTA lista lo usan, solo con
+    # conteo real de plataformas distintas >=2 y sin empate en
+    # ese conteo; nunca roles disfrazados de plataformas.
+    top = max(plats_por_metodo, key=lambda m: len(plats_por_metodo[m]))
+    n_top = len(plats_por_metodo[top])
+    if n_top >= 2 and sum(1 for v in plats_por_metodo.values()
+                          if len(v) == n_top) == 1:
+        ordered = [f"{m} ({n_top} de {len(set().union(*plats_por_metodo.values()))} plataformas con método registrado)"
+                   if m == top else m for m in ordered]
     return ", ".join(ordered)
 
 
@@ -3968,6 +3981,7 @@ def landing_faq(heading: str, count: int, criterion: str,
         for _m, _slug in (pay_method_links or {}).items():
             _a = (f'<a href="/por-pago/{html.escape(str(_slug), quote=True)}/">'
                   + html.escape(_m) + "</a>")
+            visible = visible.replace(html.escape(_m) + " (", _a + " (", 1)
             visible = visible.replace(html.escape(_m) + ",", _a + ",", 1)
             visible = visible.replace(html.escape(_m) + ".", _a + ".", 1)
         visible = visible.replace(
