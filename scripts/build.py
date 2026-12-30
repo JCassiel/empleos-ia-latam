@@ -1826,6 +1826,104 @@ def post_deck_key_points_html(post: dict[str, Any], lang: str = "es") -> tuple[s
     return deck_html, key_points_html
 
 
+def discover_apply_top_html(item: dict[str, Any], platform_by_id: dict[str, Any] | None = None) -> str:
+    """Tarjeta/botón de aplicar con referido arriba del contenido."""
+    pid = item.get("platform") or item.get("referral_id")
+    plat = (platform_by_id or {}).get(pid) if pid else None
+    url = item.get("cta_url") or (plat.get("referral_url") if plat else None) or (plat.get("url") if plat else None)
+    if not url:
+        return ""
+    name = (plat.get("name") if plat else None) or item.get("platform_name") or str(pid or "la plataforma")
+    pay_line = item.get("pay_summary") or (plat.get("pay_range") if plat else "")
+    elig_line = item.get("eligibility") or (plat.get("eligibility") if plat else "")
+    meta_parts = [f"<strong>{html.escape(str(name))}</strong>"]
+    if pay_line:
+        meta_parts.append(html.escape(str(pay_line)))
+    if elig_line:
+        meta_parts.append(html.escape(str(elig_line)))
+    return (
+        '<div class="discover-cta-top" role="region" aria-label="Aplicar rápido">'
+        f'<div class="discover-cta-top__meta">{" · ".join(meta_parts)}</div>'
+        f'<a class="btn btn--primary" href="{html.escape(str(url), quote=True)}" target="_blank" '
+        'rel="sponsored nofollow noopener noreferrer">'
+        f'Aplicar en {html.escape(str(name))} →</a>'
+        '<p class="discover-affiliate-note">'
+        'Enlace de referido: si te registras desde aquí, TrabajaIA puede recibir una comisión sin costo extra para ti.'
+        '</p></div>'
+    )
+
+
+def discover_pros_contras_html(item: dict[str, Any]) -> str:
+    """Bloque de pros y contras breves de la plataforma/vacante."""
+    pros = item.get("pros") if isinstance(item.get("pros"), list) else []
+    contras = item.get("contras") if isinstance(item.get("contras"), list) else []
+    pros_items = "".join(f"<li>{html.escape(str(x))}</li>" for x in pros if str(x).strip())
+    contras_items = "".join(f"<li>{html.escape(str(x))}</li>" for x in contras if str(x).strip())
+    if not pros_items and not contras_items:
+        return ""
+    parts = ['<section class="discover-pros-contras" aria-label="Lo bueno y lo mejorable">']
+    if pros_items:
+        parts.append(f'<div class="discover-pros"><h2>Lo bueno</h2><ul>{pros_items}</ul></div>')
+    if contras_items:
+        parts.append(f'<div class="discover-contras"><h2>Lo mejorable</h2><ul>{contras_items}</ul></div>')
+    parts.append('</section>')
+    return "".join(parts)
+
+
+def discover_faq_html(item: dict[str, Any]) -> str:
+    """Sección de preguntas frecuentes (HTML) desde frontmatter `faq`."""
+    faq = item.get("faq")
+    if not isinstance(faq, list) or not faq:
+        return ""
+    items = []
+    for entry in faq:
+        if isinstance(entry, dict) and entry.get("q") and entry.get("a"):
+            items.append(
+                '<details class="discover-faq__item">'
+                f'<summary>{html.escape(str(entry["q"]))}</summary>'
+                f'<p>{html.escape(str(entry["a"]))}</p>'
+                '</details>'
+            )
+    if not items:
+        return ""
+    return (
+        '<section class="discover-faq" aria-label="Preguntas frecuentes">'
+        '<h2>Preguntas frecuentes</h2>'
+        f'{"".join(items)}'
+        '</section>'
+    )
+
+
+def discover_faq_jsonld(item: dict[str, Any]) -> str:
+    """JSON-LD FAQPage cuando el post/noticia incluye `faq` estructurado."""
+    faq = item.get("faq")
+    if not isinstance(faq, list) or not faq:
+        return ""
+    entities = []
+    for entry in faq:
+        if isinstance(entry, dict) and entry.get("q") and entry.get("a"):
+            entities.append({
+                "@type": "Question",
+                "name": str(entry["q"]),
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": str(entry["a"]),
+                },
+            })
+    if not entities:
+        return ""
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": entities,
+    }
+    return (
+        '\n<script type="application/ld+json">'
+        + json.dumps(payload, ensure_ascii=False)
+        + '</script>'
+    )
+
+
 def load_country_extra(slug: str) -> str:
     """Contenido profundo opcional de una página de país (T-MX).
 
@@ -11559,6 +11657,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "updated_html": updated_html,
                 "reading_time_label": f"{n['reading_minutes']} min de lectura",
                 "en_corto_html": en_corto_html,
+                "apply_top_html": discover_apply_top_html(n, platform_by_id),
+                "pros_contras_html": discover_pros_contras_html(n),
+                "faq_html": discover_faq_html(n),
                 "cover_html": cover_html,
                 "toc_html": toc_html,
                 "body_html": body_html,
@@ -13872,6 +13973,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             {
                 "jsonld_html": (
                     build_post_jsonld(post, site["domain"])
+                    + discover_faq_jsonld(post)
                     + "\n"
                     + build_breadcrumb_jsonld(
                         [
@@ -13890,7 +13992,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 "platform_html": platform_html,
                 "deck_html": post_deck_key_points_html(post)[0],
                 "key_points_html": post_deck_key_points_html(post)[1],
+                "apply_top_html": discover_apply_top_html(post, platform_by_id),
                 "body_html": post["body_html"],
+                "pros_contras_html": discover_pros_contras_html(post),
+                "faq_html": discover_faq_html(post),
                 "image_html": image_html,
                 "share_url": whatsapp_share_url(
                     f"{post['title']} — TrabajaIA",
