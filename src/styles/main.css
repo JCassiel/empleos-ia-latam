@@ -3587,3 +3587,35 @@ section{scroll-margin-top:90px}
   }
 }
 
+
+/* Discover reusable blocks */
+.discover-cta-top,
+.discover-pros-contras,
+.discover-faq {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+}
+.discover-cta-top__meta {
+  margin-bottom: 0.6rem;
+  font-size: 0.98rem;
+}
+.discover-affiliate-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.82rem;
+  opacity: 0.82;
+}
+.discover-pros-contras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.discover-faq__item {
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
+  padding: 0.6rem 0;
+}
+.discover-faq__item summary {
+  cursor: pointer;
+  font-weight: 600;
+}
