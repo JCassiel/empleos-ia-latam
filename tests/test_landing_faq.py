@@ -242,3 +242,16 @@ def test_share_plataformas_que_agregaron_en_7_dias_solo_amplitud():
     assert "2 plataformas agregaron en 7 días" in build.landing_share_text("Roles", roles)
     una = roles[:1] + roles[2:]
     assert "plataformas agregaron" not in build.landing_share_text("Roles", una)
+
+
+
+def test_share_ritmo_7_dias_frente_a_previos_solo_ambas_ventanas():
+    roles = ([{"platform": "Mercor", "first_seen": "2026-12-28",
+               "last_verified": "2026-12-29"}] * 2
+             + [{"platform": "Alignerr", "first_seen": "2026-12-20",
+                 "last_verified": "2026-12-29"}]
+             + [{"platform": "Terac", "first_seen": "2026-12-01",
+                 "last_verified": "2026-12-29"}] * 2)
+    assert "ritmo: 2 agregadas en 7 días frente a 1 en los 7 previos" in build.landing_share_text("Roles", roles)
+    sin_previas = roles[:2] + roles[3:]
+    assert "ritmo:" not in build.landing_share_text("Roles", sin_previas)

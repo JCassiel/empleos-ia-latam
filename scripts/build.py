@@ -3493,6 +3493,18 @@ def landing_share_text(share_title: str, roles: list) -> str:
         if len(agregadas) >= 2:
             nuevas_txt += (f", {len(agregadas)} plataformas "
                            "agregaron en 7 días")
+        # Loop 29 dic 2026 19:53, idea ronda 17:53; competencia
+        # aitrainers.jobs /es/hiring en vivo: «135 en total, frente
+        # a 326 en los 7 dias anteriores». Aqui el ritmo de ESTA
+        # landing viaja solo con first_seen real en AMBAS ventanas
+        # (0-7 y 8-14 dias previos a la ultima revision) y solo si
+        # difieren, para que el gancho diga si acelera o frena.
+        previas = sum(1 for r in roles
+                      if is_valid_date(r.get("first_seen"))
+                      and 8 <= (limite - date.fromisoformat(r["first_seen"])).days <= 14)
+        if en7 and previas and en7 != previas:
+            nuevas_txt += (f", ritmo: {en7} agregadas en 7 días "
+                           f"frente a {previas} en los 7 previos")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 
