@@ -3505,6 +3505,25 @@ def landing_share_text(share_title: str, roles: list) -> str:
         if en7 and previas and en7 != previas:
             nuevas_txt += (f", ritmo: {en7} agregadas en 7 días "
                            f"frente a {previas} en los 7 previos")
+        # Loop 29 dic 2026 21:53; competencia aitrainers.jobs
+        # /es/hiring en vivo etiqueta «Contrata más rápido» a la
+        # plataforma que acelera (Turing 25 frente a 9). Aqui solo
+        # viaja la de ESTA landing con first_seen real en ambas
+        # ventanas, >=3 en 7 dias, salto >=2 y sin empate en el
+        # salto; nunca inferida de la revision.
+        previas_por = Counter(r["platform"] for r in roles
+                              if r.get("platform")
+                              and is_valid_date(r.get("first_seen"))
+                              and 8 <= (limite - date.fromisoformat(r["first_seen"])).days <= 14)
+        saltos = sorted(((agregadas[p] - previas_por.get(p, 0), p)
+                         for p in agregadas
+                         if agregadas[p] >= 3 and p in previas_por),
+                        reverse=True)
+        if saltos and saltos[0][0] >= 2 and (len(saltos) == 1 or saltos[0][0] > saltos[1][0]):
+            p = saltos[0][1]
+            nuevas_txt += (f", la que más aceleró: {p} "
+                           f"({agregadas[p]} en 7 días frente a "
+                           f"{previas_por[p]} en los 7 previos)")
     return f"{share_title}: {roles_txt}{plats_txt} hoy{mx_txt}{top_txt}{nuevas_txt}{med_txt}"
 
 
