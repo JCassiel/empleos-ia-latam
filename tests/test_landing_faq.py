@@ -332,3 +332,12 @@ def test_faq_como_pagan_solo_metodo_registrado():
     assert "/por-pago/" not in jsonld
     visible2, _ = build.landing_faq("X", 4, "c", "f")
     assert "¿Cómo pagan" not in visible2
+
+
+def test_faq_como_pagan_enlaza_metodo_solo_con_landing():
+    visible, jsonld = build.landing_faq(
+        "X", 4, "c", "f", pay_methods="PayPal, Stripe",
+        pay_method_links={"Stripe": "stripe"})
+    assert '<a href="/por-pago/stripe/">Stripe</a>.' in visible
+    assert "/por-pago/paypal/" not in visible
+    assert "/por-pago/" not in jsonld

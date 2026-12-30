@@ -3857,7 +3857,8 @@ def landing_faq(heading: str, count: int, criterion: str,
                 quiet_label: str = "",
                 quiet_links: dict = None,
                 platform_links: dict = None,
-                pay_methods: str = "") -> tuple:
+                pay_methods: str = "",
+                pay_method_links: dict = None) -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3960,6 +3961,15 @@ def landing_faq(heading: str, count: int, criterion: str,
         visible = visible.replace(html.escape(_name) + ",", _a + ",")
         visible = visible.replace(html.escape(_name) + ":", _a + ":")
     if pay_methods.strip():
+        # Loop 30 dic 2026 15:53, idea ronda 09:53: cada metodo
+        # enlaza su landing /por-pago/<metodo>/ solo si ese grupo
+        # tiene >=2 plataformas y vacantes con referido (misma
+        # regla que crea la landing); FAQPage sin HTML.
+        for _m, _slug in (pay_method_links or {}).items():
+            _a = (f'<a href="/por-pago/{html.escape(str(_slug), quote=True)}/">'
+                  + html.escape(_m) + "</a>")
+            visible = visible.replace(html.escape(_m) + ",", _a + ",", 1)
+            visible = visible.replace(html.escape(_m) + ".", _a + ".", 1)
         visible = visible.replace(
             "en TrabajaIA antes de postular",
             '<a href="/por-pago/">en TrabajaIA</a> antes de postular', 1)
@@ -13937,7 +13947,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                  most_roles_platform_label(
                      lroles, top_pay_platform_label(lroles))],
                 lroles, set(platform_by_id)),
-            pay_methods_label(lroles, platform_by_id))
+            pay_methods_label(lroles, platform_by_id),
+            {g["method"]: g["method"].lower() for g in pago_groups
+             if len(g["rows"]) >= 2
+             and any(r["referral_count"] for r in g["rows"])})
         lcontent = render_template(
             landing_chip_tpl,
             {
