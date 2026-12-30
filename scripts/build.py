@@ -3453,6 +3453,38 @@ def mexico_eligible_label(roles: list) -> str:
             "están registrados como elegibles desde México")
 
 
+def quiet_platforms_label(roles: list) -> str:
+    """Plataformas sin altas pero abiertas (loop 30 dic 2026 01:53,
+    idea ronda 29 dic 23:53; competencia aitrainers.jobs /es/hiring:
+    «Sin vacantes nuevas esta semana, pero siguen abiertas»). Solo
+    plataformas de ESTA lista con last_verified en los 7 dias previos
+    a la ultima revision registrada y sin first_seen en esa ventana,
+    solo si son >=2; nunca inferido de una ausencia sin revision."""
+    revisiones = [r.get("last_verified") or r.get("first_seen")
+                  for r in roles
+                  if is_valid_date(r.get("last_verified") or r.get("first_seen"))]
+    if not revisiones:
+        return ""
+    limite = date.fromisoformat(max(revisiones))
+    def _en7(r, campo):
+        return (is_valid_date(r.get(campo))
+                and 0 <= (limite - date.fromisoformat(r[campo])).days <= 7)
+    abiertas = {r["platform"] for r in roles
+                if r.get("platform") and _en7(r, "last_verified")}
+    agregaron = {r["platform"] for r in roles
+                 if r.get("platform") and _en7(r, "first_seen")}
+    quietas = sorted(abiertas - agregaron)
+    if len(quietas) < 2:
+        return ""
+    nombres = ", ".join(quietas[:4])
+    if len(quietas) > 4:
+        nombres += f" y {len(quietas) - 4} más"
+    return (f"{len(quietas)} plataformas de esta lista ({nombres}) "
+            "no agregaron vacantes en los 7 días previos a la última "
+            "revisión, pero mantienen roles abiertos revisados en "
+            "ese periodo")
+
+
 def landing_share_text(share_title: str, roles: list) -> str:
     """Texto de compartir landings (loop 28 dic 2026 21:53,
     competencia aitrainers.jobs: su respuesta rapida lleva el
@@ -3643,7 +3675,8 @@ def landing_faq(heading: str, count: int, criterion: str,
                 new_label: str = "",
                 platform_pay_label: str = "",
                 platform_volume_label: str = "",
-                eligibility_label: str = "") -> tuple:
+                eligibility_label: str = "",
+                quiet_label: str = "") -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3706,6 +3739,13 @@ def landing_faq(heading: str, count: int, criterion: str,
                 f"{platform_volume_label.strip()}. Más vacantes no "
                 "significa mejor paga ni aceptación segura; compara "
                 "la paga y los requisitos de cada rol."))
+    if quiet_label.strip():
+        pairs.append((
+            "¿Sigue habiendo trabajo si no hay vacantes nuevas?",
+            f"Sí: {quiet_label.strip()}. Que una plataforma no "
+            "agregue roles una semana no significa que cerró los "
+            "que ya tenía; revisa la ficha de cada rol antes de "
+            "postular."))
     if eligibility_label.strip():
         pairs.append((
             "¿Puedo postular desde México?",
@@ -13680,7 +13720,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             top_pay_platform_label(lroles),
             most_roles_platform_label(
                 lroles, top_pay_platform_label(lroles)),
-            mexico_eligible_label(lroles))
+            mexico_eligible_label(lroles),
+            quiet_platforms_label(lroles))
         lcontent = render_template(
             landing_chip_tpl,
             {

@@ -275,3 +275,17 @@ def test_share_plataformas_sin_altas_pero_abiertas_solo_verificadas():
     assert "2 plataformas sin altas en 7 días pero con vacantes abiertas" in build.landing_share_text("Roles", roles)
     viejas = roles[:2] + [dict(r, last_verified="2026-12-10") for r in roles[2:]]
     assert "sin altas" not in build.landing_share_text("Roles", viejas)
+
+
+def test_faq_plataformas_quietas_solo_verificadas():
+    roles = ([{"platform": "Mercor", "first_seen": "2026-12-01", "last_verified": "2026-12-29"}] * 2
+             + [{"platform": "Terac", "first_seen": "2026-12-02", "last_verified": "2026-12-28"}] * 2)
+    label = build.quiet_platforms_label(roles)
+    assert "2 plataformas de esta lista (Mercor, Terac)" in label
+    visible, jsonld = build.landing_faq("X", 4, "c", "f", quiet_label=label)
+    assert "¿Sigue habiendo trabajo si no hay vacantes nuevas?" in visible
+    assert "¿Sigue habiendo trabajo si no hay vacantes nuevas?" in jsonld
+    viejas = roles[:2] + [dict(r, last_verified="2026-12-10") for r in roles[2:]]
+    assert build.quiet_platforms_label(viejas) == ""
+    con_altas = [dict(r, first_seen="2026-12-29") if r["platform"] == "Terac" else r for r in roles]
+    assert build.quiet_platforms_label(con_altas) == ""
