@@ -1,37 +1,61 @@
 {
-  "generated_at_utc": "2026-12-29T16:08:42Z",
-  "run_date": "2026-12-29",
-  "count": 5,
+  "generated_at_utc": "2026-12-30T11:42:55Z",
+  "run_date": "2026-12-30",
+  "count": 9,
   "exceptions": [
     {
       "severity": "warning",
       "category": "stale_role",
       "target": "quality-assurance-rater-spanish-speakers-in-mexico-telus",
-      "message": "Rol abierto con 34 días sin verificar (last_verified=2026-11-25)"
+      "message": "Rol abierto con 35 días sin verificar (last_verified=2026-11-25)"
+    },
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "android-ai-evaluator-spanish-mexico-outlier",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-29)"
     },
     {
       "severity": "warning",
       "category": "stale_role",
       "target": "spanish-bilingual-expert-mexico-micro1",
-      "message": "Rol abierto con 34 días sin verificar (last_verified=2026-11-25)"
+      "message": "Rol abierto con 35 días sin verificar (last_verified=2026-11-25)"
     },
     {
       "severity": "warning",
       "category": "stale_role",
       "target": "mexican-spanish-linguistic-expert-mercor",
-      "message": "Rol abierto con 34 días sin verificar (last_verified=2026-11-25)"
+      "message": "Rol abierto con 35 días sin verificar (last_verified=2026-11-25)"
     },
     {
       "severity": "warning",
       "category": "stale_role",
       "target": "market-research-expert-insights-ai-trainer-mercor",
-      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-28)"
+      "message": "Rol abierto con 32 días sin verificar (last_verified=2026-11-28)"
     },
     {
       "severity": "warning",
       "category": "stale_role",
       "target": "data-analysis-expert-evaluator-mercor",
-      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-28)"
+      "message": "Rol abierto con 32 días sin verificar (last_verified=2026-11-28)"
+    },
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "rubrics-expert-generalist-mercor",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-29)"
+    },
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "rubrics-expert-technology-software-mercor",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-29)"
+    },
+    {
+      "severity": "warning",
+      "category": "stale_role",
+      "target": "spanish-linguistic-expert-mercor",
+      "message": "Rol abierto con 31 días sin verificar (last_verified=2026-11-29)"
     }
   ]
 }

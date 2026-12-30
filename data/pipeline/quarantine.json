@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-29T16:08:42Z",
-  "run_date": "2026-12-29",
-  "count": 234,
+  "generated_at_utc": "2026-12-30T11:42:55Z",
+  "run_date": "2026-12-30",
+  "count": 240,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -1749,6 +1749,25 @@
       "candidate_id": "data-partnerships-lead-mercor"
     },
     {
+      "source_id": "mercor-ashby",
+      "platform_id": "mercor",
+      "ats": "ashby",
+      "external_id": "a495c527-42e9-4390-b41b-2aed292adf9c",
+      "title": "Sales Enablement Lead",
+      "location": "San Francisco",
+      "is_remote": false,
+      "url": "https://jobs.ashbyhq.com/mercor/a495c527-42e9-4390-b41b-2aed292adf9c",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "sales-enablement-lead-mercor"
+    },
+    {
       "source_id": "appen-greenhouse",
       "platform_id": "appen",
       "ats": "greenhouse",
@@ -3149,6 +3168,22 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "Wa9WO2XEUwE9eCay",
+      "title": "Retail Banking Customers: Interview on Everyday Banking Experiences",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/Wa9WO2XEUwE9eCay",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "retail-banking-customers-interview-on-everyday-banking-experiences-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "Ok1YmD1uT3AfOeB3",
       "title": "Workplace Safety Managers: Survey on Equipment and Services",
       "location": "Sin ubicación",
@@ -3271,23 +3306,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "home-technology-users-25-minute-survey-on-home-security-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "XpJaDaw48gsLgEnt",
-      "title": "US Small Business Owners: Interview on Business Growth",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/XpJaDaw48gsLgEnt",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_excluded",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "us-small-business-owners-interview-on-business-growth-terac"
     },
     {
       "source_id": "terac-board",
@@ -3634,6 +3652,76 @@
       "source_id": "alignerr-board",
       "platform_id": "alignerr",
       "ats": "alignerr_board",
+      "external_id": "20fade01-b2a9-40b4-8432-6d9f5fb9a8d7",
+      "title": "Software Engineer – AI-Assisted Coding Project",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/20fade01-b2a9-40b4-8432-6d9f5fb9a8d7",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "software-engineer-ai-assisted-coding-project-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "ca05349f-5528-49c4-b39d-71cdb87057df",
+      "title": "Software Engineer – AI-Assisted Development (Contrato Remoto)",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/ca05349f-5528-49c4-b39d-71cdb87057df",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "software-engineer-ai-assisted-development-contrato-remoto-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "c10e2db5-c2d1-4cf7-b609-e1e4dcc86474",
+      "title": "Software Engineer – AI Coding Project",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/c10e2db5-c2d1-4cf7-b609-e1e4dcc86474",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "software-engineer-ai-coding-project-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "514bf38d-90f5-45e4-89f0-7b8f61775b21",
+      "title": "Software Engineer – AI-Assisted Coding",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/514bf38d-90f5-45e4-89f0-7b8f61775b21",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "software-engineer-ai-assisted-coding-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
+      "external_id": "dbc93d4e-9d80-4f84-a834-9a5dcb47f0c2",
+      "title": "Software Engineer – AI-Assisted Development",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://www.alignerr.com/jobs/dbc93d4e-9d80-4f84-a834-9a5dcb47f0c2",
+      "reasons": [
+        "region_excluded"
+      ],
+      "candidate_id": "software-engineer-ai-assisted-development-alignerr"
+    },
+    {
+      "source_id": "alignerr-board",
+      "platform_id": "alignerr",
+      "ats": "alignerr_board",
       "external_id": "cd7f6540-02a7-4074-8951-435e11772626",
       "title": "STEM Domain Expert: AI Scientific Reasoning Review",
       "location": "Remote, US only",
@@ -3716,6 +3804,39 @@
         "region_excluded"
       ],
       "candidate_id": "legal-expert-ai-legal-reasoning-review-alignerr"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "9cef3530-59e6-48d3-ac17-eed0f52a75e7",
+      "title": "Research Scientist (PhD) - AI Research Task Reviewer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/9cef3530-59e6-48d3-ac17-eed0f52a75e7",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "research-scientist-phd-ai-research-task-reviewer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "5bb2dc4b-a2c8-470c-95e2-662884daea6b",
+      "title": "Offensive Security SME",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": true,
+      "url": "https://jobs.micro1.ai/post/5bb2dc4b-a2c8-470c-95e2-662884daea6b",
+      "reasons": [
+        "not_ai_training_role",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "offensive-security-sme-micro1"
     },
     {
       "source_id": "micro1-sitemap",
@@ -3852,40 +3973,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "general-counsel-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "e7371cd3-4fb3-457d-9593-5cdb698a211f",
-      "title": "Robotics Data Collection Specialist (CA, U.S)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/e7371cd3-4fb3-457d-9593-5cdb698a211f",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "robotics-data-collection-specialist-ca-u-s-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "f7d162ed-30cb-4ce9-94ea-ce8e24d575ca",
-      "title": "Robotics Data Collection Specialist (California)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/f7d162ed-30cb-4ce9-94ea-ce8e24d575ca",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "robotics-data-collection-specialist-california-micro1"
     }
   ]
 }

@@ -440,3 +440,47 @@ def test_quarantine_when_platform_mexico_eligibility_unverified():
     )
     assert pub == []
     assert "platform_mexico_unverified" in quar[0]["reasons"]
+
+
+def test_quarantine_when_description_limits_candidates_to_other_country():
+    """Variantes Alignerr 30 dic 2026: location «Remote» pero ficha por país."""
+    role_schema = json.loads((DATA / "schemas" / "roles.schema.json").read_text(encoding="utf-8"))
+    platform = {"id": "alignerr", "name": "Alignerr", "mexico_eligible": True}
+    src = _base_source(id="alignerr-test", platform_id="alignerr", ats="alignerr_board", mode="publish")
+
+    def _job(desc: str, ext: str) -> RawATSJob:
+        return RawATSJob(
+            source_id="alignerr-test",
+            platform_id="alignerr",
+            company="Alignerr",
+            ats="alignerr_board",
+            external_id=ext,
+            title="Software Engineer AI Trainer",
+            location="Remote",
+            is_remote=True,
+            url=f"https://www.alignerr.com/jobs/{ext}",
+            department="Software",
+            updated_at="2026-12-30",
+            description_text=desc,
+            compensation_text="$60/hr",
+        )
+
+    for desc in (
+        "We are looking for engineers based in Singapore to participate in coding sessions.",
+        "We are looking for builders in Sydney and across Australia to participate.",
+        "We are looking for engineers based in Berlin and across Germany to participate.",
+    ):
+        pub, quar, _, _ = evaluate_and_normalize(
+            raw_jobs=[_job(desc, "x-1")], source=src, platform=platform,
+            existing_roles=[], today="2026-12-30", role_schema=role_schema,
+        )
+        assert pub == []
+        assert "region_excluded" in quar[0]["reasons"]
+
+    pub, quar, _, _ = evaluate_and_normalize(
+        raw_jobs=[_job("We are looking for engineers based in Mexico to participate.", "x-2")],
+        source=src, platform=platform, existing_roles=[], today="2026-12-30",
+        role_schema=role_schema,
+    )
+    assert len(pub) == 1
+    assert quar == []

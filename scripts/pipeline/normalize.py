@@ -142,6 +142,33 @@ def latam_ai_training_country(job: RawATSJob, region_filter: dict[str, Any]) -> 
     return None
 
 
+_BASED_ALLOWED_PLACES = ("mexico", "latin america", "latam")
+
+_BASED_ELSEWHERE_PATTERNS = (
+    re.compile(r"based in ([a-z ]+?) (?:to participate|and across|and the wider|to join)"),
+    re.compile(r"\bin ([a-z ]+?) and across ([a-z ]+?) to participate"),
+)
+
+
+def _desc_based_elsewhere(desc_low: str) -> bool:
+    """True si la ficha limita candidatos a un lugar fuera de México/LATAM.
+
+    Caso 30 dic 2026: Alignerr publicó variantes «based in Singapore/Berlin/
+    London/Sydney/São Paulo» con location «Remote»; sin esto entraban como
+    elegibles desde México. Solo frases de candidato, no la sede de la empresa.
+    """
+    for pattern in _BASED_ELSEWHERE_PATTERNS:
+        for match in pattern.finditer(desc_low):
+            places = [g.strip() for g in match.groups() if g]
+            if places and not any(
+                place.startswith(allowed)
+                for place in places
+                for allowed in _BASED_ALLOWED_PLACES
+            ):
+                return True
+    return False
+
+
 def _check_region(job: RawATSJob, region_filter: dict[str, Any]) -> list[str]:
     reasons: list[str] = []
     loc_low = norm_name(job.location)
@@ -156,8 +183,10 @@ def _check_region(job: RawATSJob, region_filter: dict[str, Any]) -> list[str]:
     if country:
         excludes = [p for p in excludes if p != norm_name(country)]
     includes = [norm_name(p) for p in region_filter.get("include_patterns", []) if norm_name(p)]
-    if any(_has_phrase(combined, pat) for pat in excludes) or any(
-        _has_phrase(desc_low, phrase) for phrase in DESC_EXCLUDE_PHRASES
+    if (
+        any(_has_phrase(combined, pat) for pat in excludes)
+        or any(_has_phrase(desc_low, phrase) for phrase in DESC_EXCLUDE_PHRASES)
+        or _desc_based_elsewhere(desc_low)
     ):
         reasons.append("region_excluded")
     if includes and not any(_has_phrase(combined, pat) for pat in includes):
