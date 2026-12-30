@@ -297,3 +297,20 @@ def test_faq_plataformas_quietas_solo_verificadas():
         "X", 4, "c", "f", quiet_label=label, quiet_links=links)
     assert '<a href="/plataformas/mercor/">Mercor</a> (2 roles abiertos)' in visible2
     assert "/plataformas/mercor/" not in jsonld2
+
+
+def test_faq_plataforma_top_enlaza_ficha_solo_si_existe():
+    roles = [{"platform": "Mercor", "platform_id": "mercor"},
+             {"platform": "Terac", "platform_id": "terac"}]
+    links = build.platform_label_links(
+        ["Mercor, con mediana publicada de US$50/h en 3 roles",
+         "Terac, con 5 de los 9 roles de esta lista"], roles, {"mercor"})
+    assert links == {"Mercor": "mercor"}
+    visible, jsonld = build.landing_faq(
+        "X", 9, "c", "f", "", "",
+        "Mercor, con mediana publicada de US$50/h en 3 roles",
+        "Terac, con 5 de los 9 roles de esta lista",
+        platform_links=links)
+    assert '<a href="/plataformas/mercor/">Mercor</a>,' in visible
+    assert "/plataformas/terac/" not in visible
+    assert "/plataformas/mercor/" not in jsonld

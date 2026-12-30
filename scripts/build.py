@@ -3486,6 +3486,23 @@ def quiet_platform_links(roles: list, valid_ids) -> dict:
     return links
 
 
+def platform_label_links(labels, roles: list, valid_ids) -> dict:
+    """Loop 30 dic 2026 07:53, idea ronda 05:53: enlace a la ficha
+    de la plataforma nombrada al inicio de cada etiqueta FAQ (la
+    que mas paga / la de mas vacantes) solo si su platform_id
+    existe en platforms.json; sin ficha, texto plano."""
+    links = {}
+    for label in labels:
+        name = (label or "").strip().split(",")[0].strip()
+        if not name or name in links:
+            continue
+        pid = next((r.get("platform_id") for r in roles
+                    if r.get("platform") == name and r.get("platform_id")), None)
+        if pid and pid in valid_ids:
+            links[name] = pid
+    return links
+
+
 def quiet_platforms_label(roles: list) -> str:
     """Plataformas sin altas pero abiertas (loop 30 dic 2026 01:53,
     idea ronda 29 dic 23:53; competencia aitrainers.jobs /es/hiring:
@@ -3704,7 +3721,8 @@ def landing_faq(heading: str, count: int, criterion: str,
                 platform_volume_label: str = "",
                 eligibility_label: str = "",
                 quiet_label: str = "",
-                quiet_links: dict = None) -> tuple:
+                quiet_links: dict = None,
+                platform_links: dict = None) -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3791,6 +3809,14 @@ def landing_faq(heading: str, count: int, criterion: str,
     # Loop 30 dic 2026 05:53: en lo visible, cada plataforma
     # quieta con ficha enlaza a /plataformas/<id>/; el texto del
     # FAQPage queda identico, sin HTML.
+    # Loop 30 dic 2026 07:53: igual la plataforma que mas paga /
+    # mas vacantes enlaza su ficha en lo visible (nombre seguido
+    # de coma o dos puntos); FAQPage sin HTML.
+    for _name, _pid in (platform_links or {}).items():
+        _a = (f'<a href="/plataformas/{html.escape(str(_pid), quote=True)}/">'
+              + html.escape(_name) + "</a>")
+        visible = visible.replace(html.escape(_name) + ",", _a + ",")
+        visible = visible.replace(html.escape(_name) + ":", _a + ":")
     for _name, _pid in (quiet_links or {}).items():
         visible = visible.replace(
             html.escape(_name) + " (",
@@ -13758,7 +13784,12 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 lroles, top_pay_platform_label(lroles)),
             mexico_eligible_label(lroles),
             quiet_platforms_label(lroles),
-            quiet_platform_links(lroles, set(platform_by_id)))
+            quiet_platform_links(lroles, set(platform_by_id)),
+            platform_label_links(
+                [top_pay_platform_label(lroles),
+                 most_roles_platform_label(
+                     lroles, top_pay_platform_label(lroles))],
+                lroles, set(platform_by_id)))
         lcontent = render_template(
             landing_chip_tpl,
             {
