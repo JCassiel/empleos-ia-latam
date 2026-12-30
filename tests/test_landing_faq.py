@@ -281,7 +281,7 @@ def test_faq_plataformas_quietas_solo_verificadas():
     roles = ([{"platform": "Mercor", "first_seen": "2026-12-01", "last_verified": "2026-12-29"}] * 2
              + [{"platform": "Terac", "first_seen": "2026-12-02", "last_verified": "2026-12-28"}] * 2)
     label = build.quiet_platforms_label(roles)
-    assert "2 plataformas de esta lista (Mercor, Terac)" in label
+    assert "2 plataformas de esta lista (Mercor (2 roles abiertos), Terac (2 roles abiertos))" in label
     visible, jsonld = build.landing_faq("X", 4, "c", "f", quiet_label=label)
     assert "¿Sigue habiendo trabajo si no hay vacantes nuevas?" in visible
     assert "¿Sigue habiendo trabajo si no hay vacantes nuevas?" in jsonld

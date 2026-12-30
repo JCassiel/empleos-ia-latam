@@ -3476,7 +3476,14 @@ def quiet_platforms_label(roles: list) -> str:
     quietas = sorted(abiertas - agregaron)
     if len(quietas) < 2:
         return ""
-    nombres = ", ".join(quietas[:4])
+    # Loop 30 dic 2026 03:53, idea ronda 01:53: cada plataforma
+    # quieta nombrada lleva su conteo real de roles en ESTA lista.
+    conteos = {q: sum(1 for r in roles if r.get("platform") == q)
+               for q in quietas}
+    nombres = ", ".join(
+        f"{q} ({conteos[q]} rol{'es' if conteos[q] != 1 else ''} "
+        "abierto" + ("s" if conteos[q] != 1 else "") + ")"
+        for q in quietas[:4])
     if len(quietas) > 4:
         nombres += f" y {len(quietas) - 4} más"
     return (f"{len(quietas)} plataformas de esta lista ({nombres}) "
