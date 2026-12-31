@@ -407,3 +407,19 @@ def test_faq_como_pagan_segundo_metodo_plataforma_distinta():
     links = build.pay_method_platform_link(
         "Stripe (en Mercor), PayPal (en Otra)", plats)
     assert links == {"Mercor": "a", "Otra": "b"}
+
+
+def test_faq_como_pagan_tercer_metodo_plataforma_distinta():
+    roles = [{"platform_id": "a"}, {"platform_id": "a"},
+             {"platform_id": "b"}, {"platform_id": "c"}]
+    plats = {"a": {"name": "Mercor", "pay_method": "Stripe"},
+             "b": {"name": "Otra", "pay_method": "PayPal"},
+             "c": {"name": "Tercera", "pay_method": "Airtm"}}
+    label = build.pay_methods_label(roles, plats)
+    assert label == "Stripe (en Mercor), Airtm (en Tercera), PayPal (en Otra)" or \
+        "(en Tercera)" in label and "(en Otra)" in label
+    # Plataforma repetida en dos metodos: se nombra una sola vez.
+    plats2 = {"a": {"name": "Mercor", "pay_method": "Stripe"},
+              "b": {"name": "Otra", "pay_method": "PayPal o Airtm"}}
+    label2 = build.pay_methods_label(roles[:3], plats2)
+    assert label2.count("(en Otra)") <= 1

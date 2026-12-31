@@ -3879,14 +3879,18 @@ def pay_methods_label(roles: list, platform_by_id: dict) -> str:
     # Loop 31 dic 2026 01:53, idea ronda 30 dic 21:53: el segundo
     # metodo tambien nombra su plataforma unica solo si es distinta
     # a la ya nombrada y tiene nombre registrado; sin eso, plano.
-    if len(ordered) >= 2:
-        segundo = ordered[1].split(" (")[0]
-        unicas2 = plats_por_metodo.get(segundo) or set()
-        if len(unicas2) == 1 and " (" not in ordered[1]:
-            nombre2 = ((platform_by_id.get(next(iter(unicas2))) or {})
-                       .get("name") or "").strip()
-            if nombre2 and f"(en {nombre2})" not in ordered[0]:
-                ordered[1] = f"{segundo} (en {nombre2})"
+    # Loop 31 dic 2026 07:53, idea ronda 01:53: igual el tercer
+    # metodo y los siguientes, cada uno solo con plataforma unica
+    # distinta a todas las ya nombradas en la etiqueta.
+    for i in range(1, len(ordered)):
+        metodo = ordered[i].split(" (")[0]
+        unicas = plats_por_metodo.get(metodo) or set()
+        if len(unicas) == 1 and " (" not in ordered[i]:
+            nombre = ((platform_by_id.get(next(iter(unicas))) or {})
+                      .get("name") or "").strip()
+            if nombre and all(f"(en {nombre})" not in o
+                              for o in ordered):
+                ordered[i] = f"{metodo} (en {nombre})"
     return ", ".join(ordered)
 
 
