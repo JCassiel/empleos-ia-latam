@@ -39,3 +39,17 @@ def test_silencio_sin_referido_o_cerrada_o_no_mexico():
     assert alerta.build_alert([role(referral_url=None)], today=TODAY) is None
     assert alerta.build_alert([role(status="closed")], today=TODAY) is None
     assert alerta.build_alert([role(mexico_eligible=False)], today=TODAY) is None
+
+
+def test_pulso_semanal_solo_referido_mx_first_seen_7d():
+    roles = [role(),
+             role(id="b", platform="Alignerr", first_seen="2026-12-26"),
+             role(id="c", platform="Mercor", first_seen="2026-12-20"),
+             role(id="d", platform="YPAI", first_seen="2026-12-30",
+                  referral_url=None)]
+    assert alerta.pulso_semanal(roles, today=TODAY) == (2, 2)
+    text = alerta.build_alert(roles, today=TODAY)
+    assert "Pulso semanal: 2 plataformas agregaron 2 vacantes nuevas en 7 días" in text
+    assert "/pulso/?utm_source=whatsapp" in text
+    # Una sola plataforma no es tendencia: se omite.
+    assert "Pulso semanal" not in alerta.build_alert([role()], today=TODAY)
