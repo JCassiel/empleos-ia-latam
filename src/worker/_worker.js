@@ -255,14 +255,20 @@ async function listAll(kv, suffix) {
   throw new ApiError(503, "La comunidad tiene mucha actividad. Intenta de nuevo más tarde.");
 }
 
-async function rateLimit(kv, action, guest, now) {
+// KV 31 dic: rate limit en memoria del isolate (0 kv.list, 0 kv.put).
+const rateRl = new Map();
+function rateLimit(_kv, action, guest, now) {
   const minute = Math.floor(now / 60000);
-  const prefix = PREFIX + `limite:${action}:${guest}:${minute}:`;
-  const entries = await kv.list({ prefix, limit: RATE[action] });
-  if (entries.keys.length >= RATE[action] || !entries.list_complete) {
+  if (rateRl.size > 4000) {
+    for (const [k, v] of rateRl) if (v.minute < minute) rateRl.delete(k);
+  }
+  const key = `${action}:${guest}:${minute}`;
+  const rec = rateRl.get(key);
+  const count = rec ? rec.count : 0;
+  if (count >= RATE[action]) {
     throw new ApiError(429, "Vas muy rápido. Prueba de nuevo en un minuto.");
   }
-  await kv.put(prefix + crypto.randomUUID(), "", { expirationTtl: 120 });
+  rateRl.set(key, { minute, count: count + 1 });
 }
 
 async function writeCommunity(kv, action, body, catalog, guest, now) {
@@ -291,7 +297,7 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
       invalid("El tipo o ID del comentario no es válido.");
     }
   }
-  await rateLimit(kv, action, guest, now);
+  rateLimit(kv, action, guest, now);
   listCache.clear();
   if (action === "idea") {
     if (!["bug", "sugerencia", "feature"].includes(body.tipo)) invalid("Tipo de idea no válido.");
@@ -716,7 +722,9 @@ async function cuenta(request,env,url){
       const body=await request.json().catch(()=>({}));
       const existing=JSON.parse(await env.COMUNIDAD_KV.get("cuenta:perfil:v1:"+sesion.sub)||"null");
       const perfil=cleanPerfil(body?.perfil||body,existing);
-      await env.COMUNIDAD_KV.put("cuenta:perfil:v1:"+sesion.sub,JSON.stringify(perfil));
+      if(JSON.stringify(perfil)!==JSON.stringify(existing)){
+        await env.COMUNIDAD_KV.put("cuenta:perfil:v1:"+sesion.sub,JSON.stringify(perfil));
+      }
       return json({ok:true,perfil});
     }
     throw new ApiError(404,"Ruta no encontrada.");

@@ -49,6 +49,7 @@ function harness() {
       },
     },
   };
+  const ua = "TrabajaIA test " + (harness.seq = (harness.seq || 0) + 1);
   async function call(path, { body, raw, guest = 1, headers, method } = {}) {
     const request = new Request("https://trabajaia.example" + path, {
       method: method ?? (body || raw ? "POST" : "GET"),
@@ -56,7 +57,7 @@ function harness() {
       headers: {
         "Content-Type": "application/json",
         "CF-Connecting-IP": "192.0.2." + guest,
-        "User-Agent": "TrabajaIA test",
+        "User-Agent": ua,
         ...headers,
       },
     });
@@ -138,7 +139,7 @@ test("normaliza Unicode, controla largo en puntos de código y rechaza duplicado
   assert.equal(feed.data.comentarios.length, 3);
   assert.equal((await read("feed", 2)).data.alias === feed.data.alias, false);
   assert.ok([...env.COMUNIDAD_KV.entries.entries()].every(entry => !JSON.stringify(entry).includes("192.0.2.")));
-  assert.ok([...env.COMUNIDAD_KV.entries.entries()].some(([key, value]) => key.includes(":limite:") && value.expirationTtl === 120));
+  assert.ok([...env.COMUNIDAD_KV.entries.entries()].every(([key]) => !key.includes(":limite:")));
 });
 
 test("el feed pagina con cursor estable, aplica filtro de vacante y no cachea el alias", async () => {
