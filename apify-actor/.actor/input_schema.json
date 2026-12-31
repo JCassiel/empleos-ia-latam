@@ -1,0 +1,29 @@
+{
+  "title": "LATAM AI Jobs Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "description": "Filter roles eligible for these ISO country codes (e.g. MX, CO, AR, CL, PE). Leave empty for all LATAM roles.",
+      "editor": "stringList",
+      "default": ["MX", "CO", "AR", "CL", "PE"]
+    },
+    "minHourlyPayUsd": {
+      "title": "Minimum Hourly Pay (USD)",
+      "type": "number",
+      "description": "Only include roles with published hourly pay at or above this threshold.",
+      "default": 0,
+      "minimum": 0
+    },
+    "limit": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum number of validated roles to emit.",
+      "default": 200,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

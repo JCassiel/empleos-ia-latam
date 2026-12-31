@@ -1,0 +1,12 @@
+{
+  "actorSpecification": 1,
+  "name": "latam-ai-jobs-extractor",
+  "title": "LATAM AI Training & Remote Jobs Extractor",
+  "description": "Clean, schema-validated dataset of verified AI training, annotation, evaluation, and remote AI roles open to Latin America (MX, CO, AR, CL, PE).",
+  "version": "0.1",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile"
+}

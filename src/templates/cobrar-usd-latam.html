@@ -1,0 +1,114 @@
+<!-- src/templates/cobrar-usd-latam.html — Guía comparativa y calculadora de neto para cobrar USD desde LATAM -->
+<section class="page-header">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/por-pago/">Cómo te pagan</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Cobrar USD desde LATAM</span>
+    </nav>
+    <p class="section-meta">Actualizado: {{ updated_at }} · Tipos de cambio de referencia: {{ rates_date }} ({{ rates_source }})</p>
+    <h1 class="page-title">Cómo cobrar en USD desde MX, CO, AR, CL y PE</h1>
+    <p class="page-subtitle">Comparativa práctica de fintechs para recibir pagos de plataformas de entrenamiento de IA y trabajo remoto, con calculadora estimada de monto neto en tu moneda local.</p>
+    <div class="affiliate-disclosure" role="note" style="margin-top:16px;padding:12px 16px;border-left:3px solid var(--copper,#b45309);background:rgba(180,83,9,.06);border-radius:8px;font-size:14px;">
+      <strong>Divulgación de afiliados:</strong> {{ disclosure }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="calc-titulo">
+  <div class="container">
+    <h2 id="calc-titulo" class="section-title">Calculadora de neto estimado (USD → moneda local)</h2>
+    <p class="section-meta">Cálculo orientativo con comisiones referenciales publicadas y tipos de cambio base de <code>data/rates.json</code>. Verifica siempre la comisión final en tu cuenta antes de retirar.</p>
+
+    <div class="card" style="padding:20px;margin:16px 0;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;align-items:end;">
+        <label style="display:block;">
+          <span style="display:block;font-weight:600;margin-bottom:6px;">Monto bruto (USD)</span>
+          <input id="fx-amount" type="number" min="10" step="10" value="500" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border,#ddd);border-radius:8px;">
+        </label>
+        <label style="display:block;">
+          <span style="display:block;font-weight:600;margin-bottom:6px;">País / Moneda</span>
+          <select id="fx-country" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border,#ddd);border-radius:8px;">
+            <option value="MX">México (MXN)</option>
+            <option value="CO">Colombia (COP)</option>
+            <option value="AR">Argentina (ARS)</option>
+            <option value="CL">Chile (CLP)</option>
+            <option value="PE">Perú (PEN)</option>
+          </select>
+        </label>
+        <label style="display:block;">
+          <span style="display:block;font-weight:600;margin-bottom:6px;">Plataforma fintech</span>
+          <select id="fx-provider" style="width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border,#ddd);border-radius:8px;">
+            {{{ provider_options_html }}}
+          </select>
+        </label>
+      </div>
+      <div id="fx-result" style="margin-top:20px;padding:16px;border-radius:10px;background:rgba(0,0,0,.03);font-size:15px;">
+        Calculando...
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="comparativa-titulo">
+  <div class="container">
+    <h2 id="comparativa-titulo" class="section-title">Comparativa de programas verificados</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px;">
+      {{{ cards_html }}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="notas-fiscales">
+  <div class="container">
+    <h2 id="notas-fiscales" class="section-title">Notas por país (MX, CO, AR, CL, PE)</h2>
+    <ul>
+      <li><strong>México (MXN):</strong> Wise y DolarApp (ARQ) destacan por recepción ACH y retiro vía SPEI. Revisa obligaciones fiscales (RESICO / PF con actividad empresarial) con tu contador.</li>
+      <li><strong>Colombia (COP):</strong> Payoneer y Wise son los más comunes en plataformas de IA; DolarApp permite retiro local en pesos.</li>
+      <li><strong>Argentina (ARS):</strong> Airtm y DolarApp ofrecen rutas con USDC/P2P flexibles; confirma el tipo de cambio efectivo antes de liquidar.</li>
+      <li><strong>Chile (CLP):</strong> Wise y Payoneer cubren transferencias internacionales hacia banca chilena.</li>
+      <li><strong>Perú (PEN):</strong> Wise, Payoneer y Airtm permiten recibir USD y convertir a soles con menor fricción que SWIFT tradicional.</li>
+    </ul>
+    <p class="section-meta"><a href="/por-pago/">← Volver a métodos de pago por plataforma</a> · <a href="/empleos/">Ver vacantes activas →</a></p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var RATES = {{{ rates_json }}};
+  var PROVIDERS = {{{ providers_json }}};
+  var CURRENCY = {MX: 'MXN', CO: 'COP', AR: 'ARS', CL: 'CLP', PE: 'PEN'};
+  var elAmount = document.getElementById('fx-amount');
+  var elCountry = document.getElementById('fx-country');
+  var elProvider = document.getElementById('fx-provider');
+  var elResult = document.getElementById('fx-result');
+  if (!elAmount || !elCountry || !elProvider || !elResult) return;
+
+  function calc() {
+    var gross = parseFloat(elAmount.value) || 0;
+    var country = elCountry.value;
+    var cur = CURRENCY[country] || 'MXN';
+    var rate = RATES[cur] || 1;
+    var p = PROVIDERS.find(function(x){ return x.id === elProvider.value; }) || PROVIDERS[0];
+    if (!p) return;
+    if (p.countries.indexOf(country) === -1) {
+      elResult.innerHTML = '<strong>' + p.name + '</strong> no tiene cobertura confirmada para <strong>' + country + '</strong> en nuestro registro. Prueba con Wise, Payoneer o Airtm.';
+      return;
+    }
+    var feeUsd = p.fixed_fee_usd + (gross * (p.fee_percent / 100));
+    var netUsd = Math.max(0, gross - feeUsd);
+    var effectiveRate = rate * (1 - (p.fx_spread_percent / 100));
+    var netLocal = netUsd * effectiveRate;
+    var fmtLocal = netLocal.toLocaleString('es-MX', {maximumFractionDigits: 2});
+    elResult.innerHTML =
+      '<div><strong>Neto estimado:</strong> ' + fmtLocal + ' ' + cur + ' <span style="opacity:.75;">(' + netUsd.toFixed(2) + ' USD netos de ' + gross.toFixed(2) + ' USD)</span></div>' +
+      '<div style="font-size:13px;opacity:.8;margin-top:6px;">Comisión estimada: ' + feeUsd.toFixed(2) + ' USD (' + p.fee_percent + '% + ' + p.fixed_fee_usd.toFixed(2) + ' USD fijo) · Spread FX estimado: ' + p.fx_spread_percent + '% · TC base: ' + rate + ' ' + cur + '/USD</div>';
+  }
+  elAmount.addEventListener('input', calc);
+  elCountry.addEventListener('change', calc);
+  elProvider.addEventListener('change', calc);
+  calc();
+})();
+</script>

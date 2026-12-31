@@ -1,0 +1,71 @@
+{
+  "updated_at": "2026-12-30",
+  "disclosure_es": "Divulgación de afiliados: algunos enlaces de esta sección son o serán enlaces de afiliado. Si te registras mediante ellos, TrabajaIA puede recibir una comisión sin costo adicional para ti. Ningún enlace se activa hasta verificar el registro oficial.",
+  "disclosure_en": "Affiliate disclosure: some links in this section are or will be affiliate links. If you sign up through them, TrabajaIA may earn a commission at no extra cost to you. No link is activated until the official signup is verified.",
+  "programs": [
+    {
+      "id": "wise",
+      "name": "Wise",
+      "network": "Partnerize",
+      "status": "pending_manual_signup",
+      "affiliate_url": "",
+      "official_url": "https://wise.com/",
+      "signup_url": "https://signup.partnerize.com/signup/es/wise",
+      "countries": ["MX", "CO", "AR", "CL", "PE"],
+      "fee_percent": 0.45,
+      "fx_spread_percent": 0.0,
+      "fixed_fee_usd": 1.13,
+      "commission_model": "CPA por referido calificado vía Partnerize",
+      "best_for": "Recibir USD por ACH/Wire y convertir a tipo de cambio medio de mercado.",
+      "notes": "Requiere registro manual de Cassiel en Partnerize para obtener el enlace de tracking único."
+    },
+    {
+      "id": "payoneer",
+      "name": "Payoneer",
+      "network": "Payoneer Affiliate Partner Portal",
+      "status": "pending_manual_signup",
+      "affiliate_url": "",
+      "official_url": "https://www.payoneer.com/",
+      "signup_url": "https://www.payoneer.com/become-a-partner/",
+      "countries": ["MX", "CO", "AR", "CL", "PE"],
+      "fee_percent": 2.0,
+      "fx_spread_percent": 0.0,
+      "fixed_fee_usd": 0.0,
+      "commission_model": "CPA fijo (hasta 25 USD según programa) por cuenta activa",
+      "best_for": "Plataformas de IA y marketplaces que ya pagan nativamente por Payoneer.",
+      "notes": "Requiere registro manual de Cassiel en payoneer.com/become-a-partner (aprobación manual ~48 h)."
+    },
+    {
+      "id": "airtm",
+      "name": "Airtm",
+      "network": "Airtm Referral & Ambassador Program",
+      "status": "pending_manual_signup",
+      "affiliate_url": "",
+      "official_url": "https://www.airtm.com/",
+      "signup_url": "https://www.airtm.com/en/community/airtm-ambassadors/",
+      "countries": ["MX", "CO", "AR", "CL", "PE"],
+      "fee_percent": 1.5,
+      "fx_spread_percent": 0.5,
+      "fixed_fee_usd": 0.0,
+      "commission_model": "Programa de referidos / embajadores / afiliados por invitación",
+      "best_for": "Retiros flexibles vía USDC y P2P en mercados con restricciones cambiarias (AR, VE, etc.).",
+      "notes": "Requiere cuenta Airtm y solicitud/invitación manual de Cassiel."
+    },
+    {
+      "id": "dolarapp",
+      "name": "DolarApp (ARQ)",
+      "network": "Programa de referidos in-app",
+      "status": "pending_manual_signup",
+      "affiliate_url": "",
+      "official_url": "https://www.dolarapp.com/",
+      "signup_url": "https://www.arqfinance.com/en-MX/help",
+      "countries": ["MX", "CO", "AR"],
+      "fee_percent": 0.0,
+      "fx_spread_percent": 0.3,
+      "fixed_fee_usd": 3.0,
+      "commission_model": "Bono por referido dentro de la app",
+      "best_for": "Cobros ACH en USDc con retiro rápido a SPEI (MX), Bancolombia (CO) o CBU/CVU (AR).",
+      "notes": "Requiere enlace personal de referido generado desde la app por Cassiel. No disponible en CL/PE actualmente."
+    }
+  ]
+}

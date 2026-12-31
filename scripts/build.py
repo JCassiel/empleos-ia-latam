@@ -6674,6 +6674,85 @@ def apply_steps_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
     )
 
 
+def load_fintech_affiliates() -> dict[str, Any]:
+    path = DATA_DIR / "fintech_affiliates.json"
+    if not path.exists():
+        return {"updated_at": "", "disclosure_es": "", "disclosure_en": "", "programs": []}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fintech_affiliate_block_html(lang: str = "es", context: str = "plataforma") -> str:
+    """Bloque dinámico de afiliados fintech verificados con divulgación visible.
+
+    Solo activa enlaces de afiliado cuando affiliate_url está verificado y no vacío.
+    Si el programa requiere registro manual pendiente, muestra el estado claramente
+    sin inventar enlaces.
+    """
+    data = load_fintech_affiliates()
+    programs = data.get("programs") or []
+    if not programs:
+        return ""
+    if lang == "en":
+        title = "Receive USD from LATAM"
+        guide_cta = "Compare fees & net calculator (MX/CO/AR/CL/PE)"
+        guide_url = "/cobrar-usd-latam/"
+        disclosure = data.get("disclosure_en") or (
+            "Affiliate disclosure: some links may earn a commission at no extra cost to you."
+        )
+        pending_label = "Affiliate link pending manual signup"
+        cta_label = "Open account"
+    else:
+        title = "Cobra tus USD desde LATAM"
+        guide_cta = "Comparativa y calculadora de neto (MX/CO/AR/CL/PE)"
+        guide_url = "/cobrar-usd-latam/"
+        disclosure = data.get("disclosure_es") or (
+            "Divulgación de afiliados: algunos enlaces pueden generar comisión sin costo extra para ti."
+        )
+        pending_label = "Enlace de afiliado pendiente de registro manual"
+        cta_label = "Ver sitio oficial"
+
+    cards = []
+    for p in programs:
+        countries = ", ".join(p.get("countries") or [])
+        aff_url = (p.get("affiliate_url") or "").strip()
+        if aff_url:
+            action_html = (
+                f'<a class="btn btn--ghost" href="{html.escape(aff_url, quote=True)}" '
+                f'target="_blank" rel="noopener sponsored">{html.escape(cta_label)}</a>'
+            )
+        else:
+            official_url = (p.get("official_url") or "").strip()
+            action_html = (
+                f'<span class="section-meta" style="display:block;font-size:12px;">'
+                f'{html.escape(pending_label)}</span>'
+                + (
+                    f'<a href="{html.escape(official_url, quote=True)}" target="_blank" '
+                    f'rel="noopener" style="font-size:13px;">{html.escape(cta_label)} →</a>'
+                    if official_url else ""
+                )
+            )
+        cards.append(
+            '<div class="card" style="padding:14px;">'
+            f'<strong>{html.escape(p.get("name", ""))}</strong> '
+            f'<span class="section-meta" style="font-size:12px;">({html.escape(countries)})</span>'
+            f'<p style="margin:6px 0;font-size:13px;opacity:.85;">{html.escape(p.get("best_for", ""))}</p>'
+            f"{action_html}"
+            "</div>"
+        )
+    return (
+        f'<aside class="fintech-affiliate-block" data-context="{html.escape(context, quote=True)}" '
+        'style="margin-top:20px;padding:16px;border:1px solid var(--border,#ddd);border-radius:12px;">'
+        f'<h3 style="margin:0 0 8px;">{html.escape(title)}</h3>'
+        f'<p style="margin:0 0 12px;font-size:13px;opacity:.8;"><strong>{html.escape(disclosure)}</strong></p>'
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">'
+        + "".join(cards)
+        + "</div>"
+        f'<p style="margin:12px 0 0;font-size:14px;"><a href="{guide_url}?utm_source={html.escape(context, quote=True)}&amp;utm_medium=fintech">'
+        f"{html.escape(guide_cta)} →</a></p>"
+        "</aside>"
+    )
+
+
 def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
     """Bloque "Cómo te pagan" (T-PAYTAB) para la ficha de una plataforma.
 
@@ -6725,16 +6804,21 @@ def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
         extra_links = (
             ' · <a href="/por-pago/?utm_source=plataforma'
             '&amp;utm_medium=cobro">Plataformas agrupadas por método</a>'
+            ' · <a href="/cobrar-usd-latam/?utm_source=plataforma'
+            '&amp;utm_medium=cobro">Calculadora de neto MX/CO/AR/CL/PE</a>'
             ' · <a href="/guias/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos'
             '?utm_source=plataforma&amp;utm_medium=cobro">'
             "Cómo cobras desde México</a>"
         )
     elif method:
         extra_links = (
+            ' · <a href="/cobrar-usd-latam/?utm_source=platform'
+            '&amp;utm_medium=pay">USD net calculator (LATAM)</a>'
             ' · <a href="/en/guides/como-te-pagan-desde-mexico-paypal-wise-stripe-impuestos'
             '?utm_source=platform&amp;utm_medium=pay">'
             "How you get paid from Mexico</a>"
         )
+    fintech_block = fintech_affiliate_block_html(lang=lang, context="plataforma")
     return (
         '<section class="section detail-related" aria-labelledby="titulo-cobro">'
         '<div class="container">'
@@ -6746,6 +6830,7 @@ def pay_terms_html(platform: dict[str, Any] | None, lang: str = "es") -> str:
         "</dl>"
         f'<p class="section-note"><a href="{table_url}">{table_link}</a>'
         f"{extra_links}</p>"
+        f"{fintech_block}"
         "</div></section>"
     )
 
@@ -9041,6 +9126,7 @@ def render_role_detail(
             "como_verificamos_html": como_verificamos_link_html(lang),
             "semaforo_html": semaforo_html(role, platform, lang),
             "neto_html": role_net_html(role, platform, lang),
+            "fintech_affiliate_html": fintech_affiliate_block_html(lang, "vacante"),
             "difficulty_label": DIFFICULTY_LABELS_EN[difficulty] if lang == "en" else DIFFICULTY_LABELS[difficulty],
             "difficulty_class": DIFFICULTY_CLASSES[difficulty],
             "summary": role.get("summary_en") or role["summary"] if lang == "en" else role["summary"],
@@ -13312,6 +13398,63 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         active_nav="empleos",
     )
     sitemap_paths.append("/por-pago/")
+    # Prioridad 1 monetización: guía comparativa y calculadora de neto para cobrar USD en LATAM.
+    fintech_data = load_fintech_affiliates()
+    rates_data = json.loads((DATA_DIR / "rates.json").read_text(encoding="utf-8"))
+    fintech_programs = fintech_data.get("programs") or []
+    fintech_options_html = "".join(
+        f'<option value="{html.escape(p["id"], quote=True)}">{html.escape(p["name"])}</option>'
+        for p in fintech_programs
+    )
+    fintech_cards_html = []
+    for p in fintech_programs:
+        aff_url = (p.get("affiliate_url") or "").strip()
+        if aff_url:
+            cta_html = (
+                f'<a class="btn btn--primary" href="{html.escape(aff_url, quote=True)}" '
+                'target="_blank" rel="noopener sponsored">Ir con enlace de afiliado</a>'
+            )
+        else:
+            cta_html = (
+                '<span class="section-meta" style="display:block;font-size:12px;margin-bottom:6px;">'
+                'Estado: enlace de afiliado pendiente de registro manual</span>'
+                f'<a class="btn btn--ghost" href="{html.escape(p.get("official_url", ""), quote=True)}" '
+                'target="_blank" rel="noopener">Ver sitio oficial</a>'
+            )
+        fintech_cards_html.append(
+            '<article class="card" style="padding:18px;">'
+            f'<h3 style="margin:0 0 6px;">{html.escape(p["name"])}</h3>'
+            f'<p class="section-meta" style="margin:0 0 8px;">Países: {html.escape(", ".join(p.get("countries") or []))} · Red: {html.escape(p.get("network", ""))}</p>'
+            f'<p style="margin:0 0 8px;font-size:14px;">{html.escape(p.get("best_for", ""))}</p>'
+            f'<p class="section-meta" style="margin:0 0 12px;font-size:13px;">Comisión ref.: {p.get("fee_percent", 0)}% + {p.get("fixed_fee_usd", 0)} USD · Spread FX ref.: {p.get("fx_spread_percent", 0)}%</p>'
+            f'{cta_html}'
+            '</article>'
+        )
+    cobrar_tpl = load_template(TEMPLATES_DIR / "cobrar-usd-latam.html")
+    cobrar_content = render_template(
+        cobrar_tpl,
+        {
+            "updated_at": fintech_data.get("updated_at", "2026-12-30"),
+            "rates_date": rates_data.get("date", ""),
+            "rates_source": rates_data.get("source", "data/rates.json"),
+            "disclosure": fintech_data.get("disclosure_es", ""),
+            "provider_options_html": fintech_options_html,
+            "cards_html": "".join(fintech_cards_html),
+            "rates_json": json.dumps(rates_data.get("rates") or {}),
+            "providers_json": json.dumps(fintech_programs, ensure_ascii=False),
+        },
+    )
+    pages["cobrar-usd-latam/index.html"] = render_page(
+        page_title=f"Cómo cobrar en USD desde MX, CO, AR, CL y PE (calculadora de neto) — {site['site_name']}",
+        meta_description=(
+            "Comparativa de Wise, Payoneer, Airtm y DolarApp para cobrar en USD desde "
+            "México, Colombia, Argentina, Chile y Perú, con calculadora estimada de neto."
+        ),
+        canonical_path="/cobrar-usd-latam/",
+        content_html=cobrar_content,
+        active_nav="empleos",
+    )
+    sitemap_paths.append("/cobrar-usd-latam/")
     # Landings por método solo con >=2 plataformas (no indexar flacas:
     # Airtm/ACH/Dots con 1 quedan en el grupo de /por-pago/).
     for pago_group in pago_groups:
