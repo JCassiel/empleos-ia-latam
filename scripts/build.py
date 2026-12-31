@@ -3864,6 +3864,18 @@ def pay_methods_label(roles: list, platform_by_id: dict) -> str:
                           if len(v) == n_top) == 1:
         ordered = [f"{m} ({n_top} de {len(set().union(*plats_por_metodo.values()))} plataformas con método registrado)"
                    if m == top else m for m in ordered]
+    else:
+        # Loop 30 dic 2026 19:53, idea ronda 17:53: si el metodo
+        # que encabeza la lista lo usa una sola plataforma de
+        # ESTA landing y tiene nombre registrado, se nombra
+        # para decidir donde aplicar sin abrir cada ficha.
+        primero = ordered[0]
+        unicas = plats_por_metodo.get(primero) or set()
+        if len(unicas) == 1:
+            nombre = ((platform_by_id.get(next(iter(unicas))) or {})
+                      .get("name") or "").strip()
+            if nombre:
+                ordered[0] = f"{primero} (en {nombre})"
     return ", ".join(ordered)
 
 

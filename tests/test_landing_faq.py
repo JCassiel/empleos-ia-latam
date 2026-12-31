@@ -359,3 +359,14 @@ def test_faq_como_pagan_suma_plataformas_metodo_top():
     # Empate de plataformas entre metodos: sin conteo presumido.
     roles2 = [{"platform_id": "a"}, {"platform_id": "c"}]
     assert build.pay_methods_label(roles2, plats) == "PayPal, Stripe"
+
+
+def test_faq_como_pagan_nombra_plataforma_unica_metodo_top():
+    roles = [{"platform_id": "a"}, {"platform_id": "a"},
+             {"platform_id": "b"}]
+    plats = {"a": {"name": "Mercor", "pay_method": "Stripe"},
+             "b": {"name": "Otra", "pay_method": "PayPal"}}
+    assert build.pay_methods_label(roles, plats) == "Stripe (en Mercor), PayPal"
+    # Sin nombre registrado no se inventa plataforma.
+    plats["a"] = {"pay_method": "Stripe"}
+    assert build.pay_methods_label(roles, plats) == "Stripe, PayPal"
