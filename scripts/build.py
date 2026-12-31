@@ -3876,6 +3876,17 @@ def pay_methods_label(roles: list, platform_by_id: dict) -> str:
                       .get("name") or "").strip()
             if nombre:
                 ordered[0] = f"{primero} (en {nombre})"
+    # Loop 31 dic 2026 01:53, idea ronda 30 dic 21:53: el segundo
+    # metodo tambien nombra su plataforma unica solo si es distinta
+    # a la ya nombrada y tiene nombre registrado; sin eso, plano.
+    if len(ordered) >= 2:
+        segundo = ordered[1].split(" (")[0]
+        unicas2 = plats_por_metodo.get(segundo) or set()
+        if len(unicas2) == 1 and " (" not in ordered[1]:
+            nombre2 = ((platform_by_id.get(next(iter(unicas2))) or {})
+                       .get("name") or "").strip()
+            if nombre2 and f"(en {nombre2})" not in ordered[0]:
+                ordered[1] = f"{segundo} (en {nombre2})"
     return ", ".join(ordered)
 
 
@@ -3885,14 +3896,15 @@ def pay_method_platform_link(label: str, platform_by_id: dict) -> dict:
     solo si ese nombre existe en platforms.json; sin ficha,
     texto plano y nunca un enlace inventado."""
     import re as _re
-    m = _re.search(r"\(en ([^)]+)\)", label or "")
-    if not m:
-        return {}
-    name = m.group(1).strip()
-    for pid, plat in (platform_by_id or {}).items():
-        if ((plat or {}).get("name") or "").strip() == name:
-            return {name: pid}
-    return {}
+    # Loop 31 dic 2026 01:53: enlaza TODAS las plataformas
+    # nombradas «(en X)» (primera y segunda), solo con ficha.
+    links = {}
+    for m in _re.finditer(r"\(en ([^)]+)\)", label or ""):
+        name = m.group(1).strip()
+        for pid, plat in (platform_by_id or {}).items():
+            if ((plat or {}).get("name") or "").strip() == name:
+                links[name] = pid
+    return links
 
 
 def landing_faq(heading: str, count: int, criterion: str,

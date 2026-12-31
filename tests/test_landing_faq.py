@@ -366,10 +366,10 @@ def test_faq_como_pagan_nombra_plataforma_unica_metodo_top():
              {"platform_id": "b"}]
     plats = {"a": {"name": "Mercor", "pay_method": "Stripe"},
              "b": {"name": "Otra", "pay_method": "PayPal"}}
-    assert build.pay_methods_label(roles, plats) == "Stripe (en Mercor), PayPal"
+    assert build.pay_methods_label(roles, plats) == "Stripe (en Mercor), PayPal (en Otra)"
     # Sin nombre registrado no se inventa plataforma.
     plats["a"] = {"pay_method": "Stripe"}
-    assert build.pay_methods_label(roles, plats) == "Stripe, PayPal"
+    assert build.pay_methods_label(roles, plats) == "Stripe, PayPal (en Otra)"
 
 
 def test_faq_como_pagan_enlaza_plataforma_nombrada_solo_si_existe():
@@ -394,3 +394,16 @@ def test_landing_faq_pago_enlaza_calculadora_usd():
     assert "<a href" not in jsonld.split("acceptedAnswer")[-1]
     visible2, _ = build.landing_faq("X", 10, "criterio", "hoy")
     assert "cobrar-usd-latam" not in visible2
+
+
+def test_faq_como_pagan_segundo_metodo_plataforma_distinta():
+    roles = [{"platform_id": "a"}, {"platform_id": "a"},
+             {"platform_id": "b"}, {"platform_id": "b"}]
+    plats = {"a": {"name": "Mercor", "pay_method": "Stripe o PayPal"},
+             "b": {"name": "Otra", "pay_method": "PayPal"}}
+    label = build.pay_methods_label(roles, plats)
+    # PayPal lo usan dos plataformas: no se nombra una sola.
+    assert "(en Otra)" not in label
+    links = build.pay_method_platform_link(
+        "Stripe (en Mercor), PayPal (en Otra)", plats)
+    assert links == {"Mercor": "a", "Otra": "b"}
