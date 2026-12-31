@@ -53,3 +53,18 @@ def test_pulso_semanal_solo_referido_mx_first_seen_7d():
     assert "/pulso/?utm_source=whatsapp" in text
     # Una sola plataforma no es tendencia: se omite.
     assert "Pulso semanal" not in alerta.build_alert([role()], today=TODAY)
+
+
+def test_plataforma_que_mas_agrego_solo_n3_sin_empate():
+    roles = [role(),
+             role(id="b", first_seen="2026-12-29"),
+             role(id="c", first_seen="2026-12-28"),
+             role(id="d", platform="Alignerr", first_seen="2026-12-30")]
+    assert alerta.plataforma_que_mas_agrego(roles, today=TODAY) == ("Terac", 3)
+    assert "la que más agregó: Terac (3)" in alerta.build_alert(roles, today=TODAY)
+    empate = roles + [role(id="e", platform="Alignerr", first_seen="2026-12-29"),
+                      role(id="f", platform="Alignerr", first_seen="2026-12-28")]
+    assert alerta.plataforma_que_mas_agrego(empate, today=TODAY) is None
+    assert "la que más agregó" not in alerta.build_alert(empate, today=TODAY)
+    # n=2 no califica.
+    assert alerta.plataforma_que_mas_agrego(roles[:2], today=TODAY) is None

@@ -40,6 +40,16 @@ def qualifying(roles, today=None):
     return out
 
 
+def _nuevas_7d(roles, today):
+    lo = (today - timedelta(days=6)).isoformat()
+    hi = today.isoformat()
+    return [r for r in roles
+            if r.get("status") == "open"
+            and r.get("mexico_eligible")
+            and r.get("referral_url")
+            and lo <= (r.get("first_seen") or "") <= hi]
+
+
 def pulso_semanal(roles, today=None):
     """Pulso 7 dias para el canal (loop 31 dic 2026 11:53,
     competencia aitrainers.jobs/es/hiring en vivo hoy: «18
@@ -49,14 +59,28 @@ def pulso_semanal(roles, today=None):
     (plataformas, vacantes) y el aviso lo nombra solo con
     >=2 plataformas, nunca una sola disfrazada de tendencia."""
     today = today or date.today()
-    lo = (today - timedelta(days=6)).isoformat()
-    hi = today.isoformat()
-    new = [r for r in roles
-           if r.get("status") == "open"
-           and r.get("mexico_eligible")
-           and r.get("referral_url")
-           and lo <= (r.get("first_seen") or "") <= hi]
+    new = _nuevas_7d(roles, today)
     return len({r.get("platform") for r in new if r.get("platform")}), len(new)
+
+
+def plataforma_que_mas_agrego(roles, today=None):
+    """Plataforma que mas vacantes nuevas sumo en 7 dias (loop
+    31 dic 2026 15:53, idea ronda 11:53; competencia
+    aitrainers.jobs/es/hiring nombra de donde vino la mayoria).
+    Solo n>=3 sin empate, mismas reglas del pulso; si no
+    califica devuelve None y el aviso lo omite honesto."""
+    today = today or date.today()
+    counts = {}
+    for r in _nuevas_7d(roles, today):
+        if r.get("platform"):
+            counts[r["platform"]] = counts.get(r["platform"], 0) + 1
+    if not counts:
+        return None
+    top = max(counts.values())
+    winners = [p for p, n in counts.items() if n == top]
+    if top < 3 or len(winners) != 1:
+        return None
+    return winners[0], top
 
 
 def build_alert(roles, today=None, canal="whatsapp"):
@@ -68,9 +92,13 @@ def build_alert(roles, today=None, canal="whatsapp"):
     utm = f"utm_source={canal}&utm_medium=alerta&utm_campaign=nueva-hoy"
     total_open = sum(1 for x in roles if x.get("status") == "open")
     plat, n_semana = pulso_semanal(roles, today)
+    top = plataforma_que_mas_agrego(roles, today)
+    top_txt = f"; la que más agregó: {top[0]} ({top[1]})" if top else ""
     pulso = ([f"Pulso semanal: {plat} plataformas agregaron {n_semana} "
-              f"vacantes nuevas en 7 días: {BASE}/pulso/?{utm}"]
-             if plat >= 2 else [])
+              f"vacantes nuevas en 7 días{top_txt}: {BASE}/pulso/?{utm}"]
+             if plat >= 2 else
+             [f"La que más agregó en 7 días: {top[0]} ({top[1]} vacantes "
+              f"nuevas): {BASE}/pulso/?{utm}"] if top else [])
     lines = [
         f"🆕 Nueva vacante de IA hoy: {r['title']}",
         f"{r.get('pay') or 'Paga en la ficha'} · {r['platform']} · remoto, elegible desde México",
