@@ -235,15 +235,15 @@ function alias(guest) {
     + (100 + parseInt(guest.slice(8, 12), 16) % 900);
 }
 
-// KV 26 dic: cache en el isolate (45 s) de los listados de comunidad.
+// KV 30 dic: cache en el isolate (300 s) de los listados de comunidad.
 // La respuesta lleva miVoto/alias personales, asi que NO va al edge;
 // cachear las claves crudas evita 5 list por visita repetida y la
 // personalizacion se calcula igual por peticion. Se invalida al
-// escribir en este isolate; en otro, la frescura maxima es 45 s.
+// escribir con exito en este isolate; en otro, la frescura maxima es 300 s.
 const listCache = new Map();
 async function listAll(kv, suffix) {
   const hit = listCache.get(suffix);
-  if (hit && Date.now() - hit.at < 45000) return hit.keys;
+  if (hit && Date.now() - hit.at < 300000) return hit.keys;
   const keys = [];
   let cursor;
   for (let page = 0; page < 8; page++) {
@@ -266,7 +266,6 @@ async function rateLimit(kv, action, guest, now) {
 }
 
 async function writeCommunity(kv, action, body, catalog, guest, now) {
-  listCache.clear();
   let text;
   if (action === "idea") {
     if (!["bug", "sugerencia", "feature"].includes(body.tipo)) invalid("Tipo de idea no válido.");
@@ -293,6 +292,7 @@ async function writeCommunity(kv, action, body, catalog, guest, now) {
     }
   }
   await rateLimit(kv, action, guest, now);
+  listCache.clear();
   if (action === "idea") {
     if (!["bug", "sugerencia", "feature"].includes(body.tipo)) invalid("Tipo de idea no válido.");
     text = normalizeComment(body.texto);
@@ -486,16 +486,50 @@ async function comunidad(request, env, url) {
   }
 }
 
-// Clics de referido (checklist GPT-6.3 #4, 22 dic 2026): conteo
-// agregado por página origen y host destino en el KV de comunidad.
-// Sin cookies, sin IP, sin datos personales. KV no incrementa
-// atómicamente: conteos aproximados a este volumen. Si el binding
-// falta, el beacon sigue devolviendo 204.
+// Clics de referido (checklist GPT-6.3 #4, 22 dic 2026; optimizado KV 30 dic 2026):
+// 1 clave JSON agregada por página origen (en vez de 3 claves get+put por clic),
+// límite en memoria por IP (0 ops KV para bots/bucles) y caché edge 300s en GET.
+// Sin cookies, sin IP guardada, sin datos personales. Si el binding falta o KV
+// falla, el beacon sigue devolviendo 204.
 const CLICK_PAGE = /^\/[a-z0-9\/_-]{0,160}$/;
 const CLICK_HOST = /^[a-z0-9.-]{1,80}$/;
-async function kvIncrClick(kv, key) {
-  const cur = await kv.get(key);
-  await kv.put(key, String((cur === null ? 0 : parseInt(cur, 10) || 0) + 1));
+const clickRl = new Map();
+function isClickRateLimited(ip, key) {
+  const now = Date.now();
+  if (clickRl.size > 2000) {
+    for (const [k, v] of clickRl) if (now - v.at > 60000) clickRl.delete(k);
+  }
+  const id = `${ip}|${key}`;
+  const rec = clickRl.get(id);
+  if (!rec || now - rec.at > 60000) {
+    clickRl.set(id, { at: now, count: 1 });
+    return false;
+  }
+  if (rec.count >= 10) return true;
+  rec.count += 1;
+  return false;
+}
+async function kvIncrClickAgg(kv, page, host, day) {
+  const key = `clics:agg:${page}`;
+  let data;
+  try {
+    const raw = await kv.get(key);
+    data = raw ? JSON.parse(raw) : { total: 0, by_host: {}, days: {} };
+  } catch {
+    data = { total: 0, by_host: {}, days: {} };
+  }
+  if (!data || typeof data !== "object") data = { total: 0, by_host: {}, days: {} };
+  if (!data.by_host || typeof data.by_host !== "object") data.by_host = {};
+  if (!data.days || typeof data.days !== "object") data.days = {};
+  data.total = (parseInt(data.total, 10) || 0) + 1;
+  data.by_host[host] = (parseInt(data.by_host[host], 10) || 0) + 1;
+  if (!data.days[day] || typeof data.days[day] !== "object") data.days[day] = {};
+  data.days[day][host] = (parseInt(data.days[day][host], 10) || 0) + 1;
+  const dayKeys = Object.keys(data.days).sort();
+  if (dayKeys.length > 14) {
+    for (const old of dayKeys.slice(0, dayKeys.length - 14)) delete data.days[old];
+  }
+  await kv.put(key, JSON.stringify(data));
 }
 async function clicks(request, env, ctx, url) {
   if (request.method === "POST") {
@@ -506,13 +540,10 @@ async function clicks(request, env, ctx, url) {
       if (!CLICK_PAGE.test(page) || !CLICK_HOST.test(host)) {
         return new Response(null, { status: 400 });
       }
-      if (env.COMUNIDAD_KV && ctx?.waitUntil) {
+      const ip = request.headers.get("CF-Connecting-IP") || "anon";
+      if (env.COMUNIDAD_KV && ctx?.waitUntil && !isClickRateLimited(ip, `${page}|${host}`)) {
         const day = new Date().toISOString().slice(0, 10);
-        ctx.waitUntil(Promise.all([
-          kvIncrClick(env.COMUNIDAD_KV, `clics:total:${page}`),
-          kvIncrClick(env.COMUNIDAD_KV, `clics:total:${page}:${host}`),
-          kvIncrClick(env.COMUNIDAD_KV, `clics:${day}:${page}:${host}`),
-        ]).catch(() => {}));
+        ctx.waitUntil(kvIncrClickAgg(env.COMUNIDAD_KV, page, host, day).catch(() => {}));
       }
       return new Response(null, { status: 204 });
     } catch (e) {
@@ -522,13 +553,26 @@ async function clicks(request, env, ctx, url) {
   if (request.method === "GET") {
     const page = url.searchParams.get("page") || "";
     if (!CLICK_PAGE.test(page)) return new Response(null, { status: 400 });
+    const cacheKey = new Request(url.origin + "/api/clicks?page=" + encodeURIComponent(page));
+    const edgeCache = (typeof caches !== "undefined" && caches.default) ? caches.default : null;
+    if (edgeCache) {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) return hit;
+    }
     let total = 0;
     if (env.COMUNIDAD_KV) {
-      const raw = await env.COMUNIDAD_KV.get(`clics:total:${page}`);
-      total = raw === null ? 0 : parseInt(raw, 10) || 0;
+      try {
+        const raw = await env.COMUNIDAD_KV.get(`clics:agg:${page}`);
+        if (raw) {
+          const data = JSON.parse(raw);
+          total = parseInt(data?.total, 10) || 0;
+        }
+      } catch {}
     }
-    return Response.json({ page, total },
-      { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
+    const resp = Response.json({ page, total },
+      { headers: { "Cache-Control": "public, max-age=300, s-maxage=300", "X-Robots-Tag": "noindex" } });
+    if (edgeCache && ctx?.waitUntil) ctx.waitUntil(edgeCache.put(cacheKey, resp.clone()).catch(() => {}));
+    return resp;
   }
   return new Response(null, { status: 405 });
 }
