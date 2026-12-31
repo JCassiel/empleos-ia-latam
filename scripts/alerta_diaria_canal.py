@@ -83,6 +83,21 @@ def plataforma_que_mas_agrego(roles, today=None):
     return winners[0], top
 
 
+def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
+    """Mejor pagada entre las nuevas de 7 dias (loop 31 dic 2026
+    17:53): gancho de conversion del canal, solo paga publicada
+    parseable, distinta a la vacante de hoy y sin empate en el
+    tope; si no califica devuelve None y se omite honesto."""
+    today = today or date.today()
+    cand = [(pay_top(r.get("pay")), r) for r in _nuevas_7d(roles, today)
+            if r.get("id") != excluir_id and pay_top(r.get("pay"))]
+    if not cand:
+        return None
+    top = max(c[0] for c in cand)
+    winners = [r for pay, r in cand if pay == top]
+    return winners[0] if len(winners) == 1 else None
+
+
 def build_alert(roles, today=None, canal="whatsapp"):
     today = today or date.today()
     new = qualifying(roles, today)
@@ -107,6 +122,10 @@ def build_alert(roles, today=None, canal="whatsapp"):
         f"Postúlate desde la ficha (enlace de referido): {BASE}/empleos/{r['id']}/?{utm}",
         "",
         f"Hay {total_open} vacantes IA abiertas hoy: {BASE}/empleos/?{utm}",
+        *([f"💰 La mejor pagada nueva en 7 días: {mejor['title']} "
+           f"({mejor.get('pay')} · {mejor['platform']}): "
+           f"{BASE}/empleos/{mejor['id']}/?{utm}"]
+          if (mejor := mejor_pagada_nueva_7d(roles, today, r["id"])) else []),
         *pulso,
         "⚠️ Nunca pagues por conseguir un trabajo; postúlate solo desde la ficha oficial.",
     ]

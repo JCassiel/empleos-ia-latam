@@ -68,3 +68,13 @@ def test_plataforma_que_mas_agrego_solo_n3_sin_empate():
     assert "la que más agregó" not in alerta.build_alert(empate, today=TODAY)
     # n=2 no califica.
     assert alerta.plataforma_que_mas_agrego(roles[:2], today=TODAY) is None
+
+
+def test_mejor_pagada_nueva_7d_distinta_sin_empate():
+    roles = [role(pay="US$50/h"),
+             role(id="b", platform="Alignerr", first_seen="2026-12-29", pay="US$80/h"),
+             role(id="c", platform="Mercor", first_seen="2026-12-20", pay="US$200/h")]
+    assert alerta.mejor_pagada_nueva_7d(roles, today=TODAY, excluir_id="rol-x")["id"] == "b"
+    assert "La mejor pagada nueva en 7 días" in alerta.build_alert(roles, today=TODAY)
+    empate = roles + [role(id="d", platform="YPAI", first_seen="2026-12-28", pay="US$80/h")]
+    assert alerta.mejor_pagada_nueva_7d(empate, today=TODAY, excluir_id="rol-x") is None
