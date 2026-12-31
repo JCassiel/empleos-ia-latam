@@ -1255,12 +1255,18 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
             "name": role["platform"],
         },
         "jobLocationType": "TELECOMMUTE",
-        "applicantLocationRequirements": {
-            "@type": "Country",
-            "name": {"Argentina": "AR", "Colombia": "CO", "Ecuador": "EC",
-                     "Perú": "PE", "Chile": "CL", "Brasil": "BR"}.get(
-                str(role.get("location", "")).removeprefix("Remoto · "), "MX"),
-        },
+        "applicantLocationRequirements": (
+            {"@type": "Country", "name": _country_code}
+            if (_country_code := {
+                "Argentina": "AR", "Colombia": "CO", "Ecuador": "EC",
+                "Perú": "PE", "Chile": "CL", "Brasil": "BR",
+                "México": "MX",
+            }.get(str(role.get("location", "")).removeprefix("Remoto · ").strip()))
+            else [
+                {"@type": "Country", "name": c}
+                for c in ("MX", "CO", "AR", "CL", "PE")
+            ]
+        ),
         "url": f"https://{domain}{ficha_path}",
     }
 
@@ -10431,6 +10437,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/plataformas/", "Plataformas"), ("/guias/", "Guías"),
             ("/empleos-latam/", "Empleos LATAM"), ("/novedades/", "Novedades"),
             ("/como-verificamos/", "Cómo verificamos"),
+            ("/metodologia/", "Metodología"),
             ("/privacidad/", "Privacidad"),
         ]
     )
@@ -10441,6 +10448,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             ("/en/jobs/", "AI jobs"), ("/en/platforms/", "Platforms"),
             ("/en/guides/", "Guides"), ("/empleos-latam/", "LATAM jobs"),
             ("/novedades/", "Newsletter"), ("/como-verificamos/", "How we verify"),
+            ("/metodologia/", "Methodology"),
             ("/privacidad/", "Privacy (ES)"),
         ]
     )
@@ -11023,6 +11031,24 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     pay_stats_from_roles(p_roles), "es", heading=True
                 ),
                 "pay_terms_html": pay_terms_html(platform, "es"),
+                "evergreen_table_html": (
+                    (
+                        '<section class="section" aria-labelledby="titulo-tabla-evergreen">'
+                        '<div class="container">'
+                        f'<h2 class="section-title" id="titulo-tabla-evergreen">Resumen verificado de {html.escape(platform["name"])}</h2>'
+                        '<div class="table-wrap"><table class="data-table"><thead><tr>'
+                        '<th>Campo</th><th>Dato verificado</th></tr></thead><tbody>'
+                        f'<tr><td>Paga publicada</td><td>{html.escape(platform_range_label(platform, p_roles) or "No publicado / pendiente de verificación")}</td></tr>'
+                        f'<tr><td>Elegibilidad México / LATAM</td><td>{html.escape(eligibility_label)}</td></tr>'
+                        f'<tr><td>Métodos de pago</td><td>{html.escape(", ".join(platform["payment_methods"]) if isinstance(platform.get("payment_methods"), list) and platform.get("payment_methods") else str(platform.get("payment_methods") or platform.get("payout_method") or "No publicado / pendiente de verificación"))}</td></tr>'
+                        f'<tr><td>Frecuencia de pago</td><td>{html.escape(str(platform.get("payment_frequency") or platform.get("payout_frequency") or "No publicado / pendiente de verificación"))}</td></tr>'
+                        '</tbody></table></div>'
+                        '<p class="section-meta">Datos tomados de fuentes públicas oficiales. Si un campo falta, no lo inventamos. Ver <a href="/metodologia/">metodología</a>.</p>'
+                        '</div></section>'
+                    )
+                    if pid in {"mercor", "dataannotation", "alignerr", "handshake"}
+                    else ""
+                ),
                 "trust_html": platform_trust_html(platform, len(p_roles)),
                 "legitimacy_badge_html": render_legitimacy_badge(legit_by_slug[pid], "ficha"),
                 "alternatives_top_html": (
@@ -14873,6 +14899,47 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     )
     sitemap_paths.append("/como-verificamos/")
 
+    # 7a-bis. Metodología E-E-A-T (/metodologia/index.html).
+    metodologia_tpl = load_template(TEMPLATES_DIR / "metodologia.html")
+    metodologia_schema = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            "name": f"Metodología editorial — {site['site_name']}",
+            "url": f"https://{site['domain']}/metodologia/",
+            "mainEntity": {
+                "@type": "Organization",
+                "name": site["site_name"],
+                "url": f"https://{site['domain']}/",
+                "publishingPrinciples": f"https://{site['domain']}/metodologia/",
+            },
+        },
+        ensure_ascii=False,
+    ).replace("</", r"<\/")
+    metodologia_content = render_template(
+        metodologia_tpl,
+        {
+            "jsonld_html": (
+                build_breadcrumb_jsonld(
+                    [("Inicio", "/"), ("Metodología", "/metodologia/")],
+                    site["domain"],
+                )
+                + f'\n<script type="application/ld+json">{metodologia_schema}</script>'
+            ),
+        },
+    )
+    pages["metodologia/index.html"] = render_page(
+        page_title=f"Metodología editorial — {site['site_name']}",
+        meta_description=(
+            "Estándares E-E-A-T de verificación de vacantes, auditoría JobPosting "
+            "y política editorial de TrabajaIA."
+        ),
+        canonical_path="/metodologia/",
+        content_html=metodologia_content,
+        active_nav="inicio",
+    )
+    sitemap_paths.append("/metodologia/")
+
     # 7a2. Auditoría de legitimidad (/es-legitima/index.html).
     # Página de ranking (ítem 4, 5 dic 2026): 22 plataformas con su
     # puntuación provisional, tabla comparativa de pagos y guía
@@ -16109,7 +16176,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
     _SEMANA1_CORE_PATHS = {
         "/", "/mexico/", "/colombia/", "/argentina/", "/ecuador/", "/peru/",
         "/paises/", "/empleos-latam/", "/mejor-pagadas/", "/contratando/",
-        "/como-verificamos/", "/es-legitima/", "/indice-ia/", "/calculadora/",
+        "/como-verificamos/", "/metodologia/", "/es-legitima/", "/indice-ia/", "/calculadora/",
         "/privacidad/", "/por-pago/", "/areas/",
     }
 
@@ -16146,6 +16213,23 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                     flags=re.I,
                 )
     sitemap_xml = build_sitemap(site["domain"], sitemap_paths, lastmod, per_path_lastmod=per_path_lastmod)
+    # Sitemap temporal de purga: todas las URLs HTML noindex fuera del sitemap
+    # principal (excluyendo 404.html y /embed/) para forzar recrawl en GSC.
+    _sitemap_set = set(sitemap_paths)
+    purge_paths: list[str] = []
+    for _rel, _content in pages.items():
+        if not isinstance(_content, str) or not _rel.endswith(".html"):
+            continue
+        if _rel == "404.html" or _rel.startswith("embed/"):
+            continue
+        if not re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', _content, re.I):
+            continue
+        _url_path = "/" if _rel == "index.html" else "/" + _rel.removesuffix("index.html")
+        if _url_path not in _sitemap_set:
+            purge_paths.append(_url_path)
+    sitemap_purga_xml = build_sitemap(
+        site["domain"], sorted(set(purge_paths)), lastmod, per_path_lastmod=per_path_lastmod
+    )
     robots_txt = build_robots(site["domain"])
 
     # Escritura atómica en directorio temporal antes de reemplazar site/.
@@ -16160,6 +16244,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             dest.write_text(content, encoding="utf-8")
 
         (tmp_dir / "sitemap.xml").write_text(sitemap_xml, encoding="utf-8")
+        (tmp_dir / "sitemap-purga.xml").write_text(sitemap_purga_xml, encoding="utf-8")
         (tmp_dir / "robots.txt").write_text(robots_txt, encoding="utf-8")
         (tmp_dir / "manifest.webmanifest").write_text(
             build_manifest(site), encoding="utf-8")

@@ -1,0 +1,34 @@
+<!-- src/templates/metodologia.html — Página E-E-A-T /metodologia/ -->
+{{{ jsonld_html }}}
+<article class="post">
+  <header class="post-header">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Metodología editorial</span>
+    </nav>
+    <h1 class="post-title">Metodología y estándares de verificación</h1>
+    <p class="hub-quick-answer">TrabajaIA verifica cada vacante y plataforma de entrenamiento de IA directamente contra su publicación oficial antes de listarla. No inventamos tarifas, horas ni elegibilidad: si un dato no está publicado, lo indicamos explícitamente. Revisamos el catálogo a diario y limitamos las publicaciones editoriales a un máximo de 5 por semana.</p>
+    <p class="post-meta">Última revisión: <time datetime="2026-12-30">30 de diciembre de 2026</time></p>
+  </header>
+  <div class="post-content">
+    <h2>1. Fuentes primarias y no invención de datos</h2>
+    <p>Cada ficha de rol y cada hub de plataforma se construye con datos públicos tomados de la bolsa oficial del empleador o plataforma. Cuando un campo clave (tarifa por hora, países elegibles, métodos o frecuencia de pago) no aparece publicado en la fuente primaria, mostramos «No publicado / pendiente de verificación». Nunca estimamos sueldos mensuales ni multiplicamos tarifas horarias por horas no garantizadas.</p>
+
+    <h2>2. Auditoría de vacantes y marcado JobPosting</h2>
+    <p>Las vacantes activas con tarifa publicada incluyen datos estructurados <code>JobPosting</code> con <code>jobLocationType: TELECOMMUTE</code>, <code>directApply: false</code>, <code>validThrough</code> real (nunca vacío ni vencido) y <code>applicantLocationRequirements</code> con los países verificados (<code>MX</code>, <code>CO</code>, <code>AR</code>, <code>CL</code>, <code>PE</code> para roles LATAM generales). Cuando una vacante cierra, redirige con <code>301</code> al hub de su plataforma.</p>
+
+    <h2>3. Política editorial y cadencia</h2>
+    <ul>
+      <li><strong>Máximo 5 posts editoriales por semana:</strong> solo publicamos guías, comparativas o análisis cuando existen datos propios verificados que aportan valor real.</li>
+      <li><strong>Actualización continua:</strong> las fichas sin verificación reciente se marcan o se retiran del sitemap principal para mantener la higiene SEO.</li>
+      <li><strong>Transparencia comercial:</strong> algunos enlaces de «Aplicar» son de referido. Esto nunca altera el orden de verificación ni la tarifa que recibe la persona candidata.</li>
+    </ul>
+
+    <h2>4. Contacto y correcciones</h2>
+    <p>Si detectas un cambio en una tarifa, método de pago o elegibilidad por país, escríbenos a <a href="mailto:contacto@trabajaia.com">contacto@trabajaia.com</a>. Consulta también <a href="/como-verificamos/">cómo verificamos cada vacante</a> y el <a href="/es-legitima/">índice de legitimidad</a>.</p>
+  </div>
+  <footer class="post-footer">
+    <p><a href="/plataformas/">Explorar plataformas</a> · <a href="/empleos/">Roles abiertos</a> · <a href="/como-verificamos/">Cómo verificamos</a></p>
+  </footer>
+</article>

@@ -350,3 +350,22 @@ Usa `scripts/new_noticia_draft.py` para arrancar el borrador y asegúrate de inc
 | 48 | Publicado (`2026-12-25`) | `busqueda-de-empleo` | Cómo responder «¿cuáles son tus expectativas salariales?» en México y remoto USD en 2027 (`responder-expectativas-salariales-entrevista-2027`) | Entrevistas / salario |
 | 49 | Pendiente (Lote 55 — bloqueo cuota imagen) | `carreras-del-futuro` | Roles de AI Operations y Product Ops en LatAm en 2027: qué piden las vacantes reales (`roles-ai-ops-product-ops-latam-2027`) | Carreras IA / Discover |
 
+
+---
+
+## Cola de Posicionamiento — Semanas 2 a 4 (75/25 TrabajaIA / Gangaka, 2026-12-30)
+
+Regla editorial transversal: **máximo 5 posts editoriales/semana solo con datos verificados**.
+
+- **Semana 2:** revisar recrawl de `sitemap-purga.xml` en Search Console; optimizar títulos/meta descriptions de los 10 hubs/guías con mayor potencial de impresiones; reforzar enlazado interno hacia los 4 hubs evergreen (`mercor`, `dataannotation`, `alignerr`, `handshake`) y `/metodologia/`.
+- **Semana 3:** ampliar tablas verificadas y respuestas de 50 palabras en hubs secundarios con tráfico; revisar `JobPosting` en Google Search Console (cero errores de `validThrough`, `TELECOMMUTE`, `applicantLocationRequirements`).
+- **Semana 4:** retirar `sitemap-purga.xml` cuando la purga de `noindex` esté reflejada en GSC; consolidar piezas editoriales verificadas de mayor rendimiento y preparar ciclo del mes siguiente.
+
+### Métricas de lunes con umbrales
+| Métrica | Umbral objetivo (lunes) | Acción si no se cumple |
+| --- | --- | --- |
+| URLs `noindex` en `sitemap-purga.xml` recrawleadas | ≥ 40% en S2, ≥ 80% en S4 | Reenviar `sitemap-purga.xml` en GSC y revisar enlazado |
+| Errores críticos `JobPosting` en GSC | 0 | Auditar `build_job_posting_jsonld` antes del siguiente build |
+| Impresiones orgánicas semanales | +10% semana a semana | Priorizar optimización de titles y hubs evergreen |
+| CTR en hubs principales | ≥ 2.5% | Reescribir título y meta description con dato concreto |
+| Posts editoriales publicados / semana | ≤ 5 (solo datos verificados) | Frenar publicaciones si falta verificación primaria |
