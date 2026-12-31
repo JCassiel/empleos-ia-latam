@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-30T11:42:55Z",
-  "run_date": "2026-12-30",
-  "count": 240,
+  "generated_at_utc": "2026-12-31T09:54:17Z",
+  "run_date": "2026-12-31",
+  "count": 251,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -2499,6 +2499,114 @@
       "source_id": "anyoneai-board",
       "platform_id": "anyoneai",
       "ats": "anyoneai_board",
+      "external_id": "6b1df574-b61c-4cd7-9d72-3a0a12b0d736",
+      "title": "Software Engineer (Mid/Senior), AI Training",
+      "location": "United States",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/6b1df574-b61c-4cd7-9d72-3a0a12b0d736",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineer-mid-senior-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "ab999041-56ce-42db-b340-dfa4425ef0d0",
+      "title": "Software Engineer (Mid/Senior), AI Training",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/ab999041-56ce-42db-b340-dfa4425ef0d0",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineer-mid-senior-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "fd4dcaca-e482-4c1d-839f-4c89b9f5d0a0",
+      "title": "Senior/Staff Software Engineer, AI Training",
+      "location": "United States",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/fd4dcaca-e482-4c1d-839f-4c89b9f5d0a0",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-staff-software-engineer-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "80b7f138-c80f-4226-8e85-560eb8caa800",
+      "title": "Senior/Staff Software Engineer, AI Training",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/80b7f138-c80f-4226-8e85-560eb8caa800",
+      "reasons": [
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-staff-software-engineer-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "c7022f5e-c178-48e8-ac9f-1a01df648c29",
+      "title": "Software Engineer (Mid/Senior), AI Training",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/c7022f5e-c178-48e8-ac9f-1a01df648c29",
+      "reasons": [
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "software-engineer-mid-senior-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "786cdb0c-aa81-44a3-9f6d-c8923a87df20",
+      "title": "Senior/Staff Software Engineer, AI Training",
+      "location": "United States",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/786cdb0c-aa81-44a3-9f6d-c8923a87df20",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-staff-software-engineer-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "e9378b70-f211-4b24-8b34-e58ede0d6b34",
+      "title": "Senior/Staff Software Engineer, AI Training",
+      "location": "United Kingdom",
+      "is_remote": false,
+      "url": "https://jobs.anyoneai.com/jobs/e9378b70-f211-4b24-8b34-e58ede0d6b34",
+      "reasons": [
+        "not_remote",
+        "region_excluded",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-staff-software-engineer-ai-training-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
       "external_id": "e80c2c62-6895-41f5-bf9d-89ae5207d2bf",
       "title": "Senior Software Engineer – Open Source & SWE-Bench Evaluation",
       "location": "Argentina - Fully Remote",
@@ -2759,6 +2867,50 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "full-stack-developer-ai-trainer-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "764eca69-7b96-4ea8-9427-6d5001aee432",
+      "title": "Geospatial Research & Analysis Expert",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/764eca69-7b96-4ea8-9427-6d5001aee432",
+      "reasons": [
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "geospatial-research-analysis-expert-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "dd42c11c-1b4b-42f2-b972-e0fb3df6ce5a",
+      "title": "Chip Design Task Creator",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/dd42c11c-1b4b-42f2-b972-e0fb3df6ce5a",
+      "reasons": [
+        "not_ai_training_role",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "chip-design-task-creator-anyoneai"
+    },
+    {
+      "source_id": "anyoneai-board",
+      "platform_id": "anyoneai",
+      "ats": "anyoneai_board",
+      "external_id": "3834b9fd-5b28-4a6c-9809-a243d6b24b87",
+      "title": "Chip Design Engineer – Task Hardening & Evals",
+      "location": "Remote",
+      "is_remote": true,
+      "url": "https://jobs.anyoneai.com/jobs/3834b9fd-5b28-4a6c-9809-a243d6b24b87",
+      "reasons": [
+        "not_ai_training_role",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "chip-design-engineer-task-hardening-evals-anyoneai"
     },
     {
       "source_id": "anyoneai-board",
@@ -3163,6 +3315,22 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "physics-ai-training-expert-anyoneai"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "ucrQQmpne58r7Qm8",
+      "title": "Affiliate Marketing Specialists: Contract Role for Division Build-Out",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/ucrQQmpne58r7Qm8",
+      "reasons": [
+        "corporate_or_excluded_role",
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "affiliate-marketing-specialists-contract-role-for-division-build-out-terac"
     },
     {
       "source_id": "terac-board",
@@ -3809,6 +3977,40 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "9ca50ecf-c07e-4634-bc24-871df24907c3",
+      "title": "Senior U.S. Lawyer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/9ca50ecf-c07e-4634-bc24-871df24907c3",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-u-s-lawyer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "cb1cf4fb-caee-4367-973d-863823c3415c",
+      "title": "U.S. Lawyer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/cb1cf4fb-caee-4367-973d-863823c3415c",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "u-s-lawyer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "9cef3530-59e6-48d3-ac17-eed0f52a75e7",
       "title": "Research Scientist (PhD) - AI Research Task Reviewer",
       "location": "Sin ubicación pública en SSR",
@@ -3821,22 +4023,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "research-scientist-phd-ai-research-task-reviewer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "5bb2dc4b-a2c8-470c-95e2-662884daea6b",
-      "title": "Offensive Security SME",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": true,
-      "url": "https://jobs.micro1.ai/post/5bb2dc4b-a2c8-470c-95e2-662884daea6b",
-      "reasons": [
-        "not_ai_training_role",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "offensive-security-sme-micro1"
     },
     {
       "source_id": "micro1-sitemap",
@@ -3956,23 +4142,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "engineering-phd-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "ffd98004-ff80-4c36-9cf5-0b225fb46f2b",
-      "title": "General Counsel",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/ffd98004-ff80-4c36-9cf5-0b225fb46f2b",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "general-counsel-micro1"
     }
   ]
 }
