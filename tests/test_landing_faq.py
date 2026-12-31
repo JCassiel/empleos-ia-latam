@@ -384,3 +384,13 @@ def test_faq_como_pagan_enlaza_plataforma_nombrada_solo_si_existe():
         "X", 4, "c", "f", pay_methods=label, pay_platform_links=links)
     assert '(en <a href="/plataformas/mercor/">Mercor</a>)' in visible
     assert "/plataformas/mercor/" not in jsonld
+
+
+def test_landing_faq_pago_enlaza_calculadora_usd():
+    visible, jsonld = build.landing_faq(
+        "X", 10, "criterio", "hoy", pay_methods="PayPal (8)")
+    assert '/cobrar-usd-latam/?utm_source=landing-faq' in visible
+    assert "calcula cuánto te queda neto" in visible
+    assert "<a href" not in jsonld.split("acceptedAnswer")[-1]
+    visible2, _ = build.landing_faq("X", 10, "criterio", "hoy")
+    assert "cobrar-usd-latam" not in visible2

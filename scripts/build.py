@@ -3982,7 +3982,9 @@ def landing_faq(heading: str, count: int, criterion: str,
             f"Métodos de cobro registrados en esta lista: "
             f"{pay_methods.strip()}. Compara plataformas por método "
             "de cobro en TrabajaIA antes de postular; cada plataforma "
-            "confirma su método en su ficha."))
+            "confirma su método en su ficha. Si te pagan en USD, "
+            "calcula cuánto te queda neto al cobrar desde LATAM "
+            "antes de elegir método."))
     if eligibility_label.strip():
         pairs.append((
             "¿Puedo postular desde México?",
@@ -4028,6 +4030,14 @@ def landing_faq(heading: str, count: int, criterion: str,
         visible = visible.replace(
             "en TrabajaIA antes de postular",
             '<a href="/por-pago/">en TrabajaIA</a> antes de postular', 1)
+        # Loop 30 dic 2026 23:53: la FAQ de pago enlaza la
+        # calculadora de neto USD (monetizacion fintech); el
+        # FAQPage conserva el mismo texto sin HTML.
+        visible = visible.replace(
+            "calcula cuánto te queda neto al cobrar desde LATAM",
+            '<a href="/cobrar-usd-latam/?utm_source=landing-faq'
+            '&amp;utm_medium=cobrar-usd">calcula cuánto te queda '
+            'neto al cobrar desde LATAM</a>', 1)
     for _name, _pid in (quiet_links or {}).items():
         visible = visible.replace(
             html.escape(_name) + " (",
