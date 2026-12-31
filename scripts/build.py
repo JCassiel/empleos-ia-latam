@@ -3879,6 +3879,22 @@ def pay_methods_label(roles: list, platform_by_id: dict) -> str:
     return ", ".join(ordered)
 
 
+def pay_method_platform_link(label: str, platform_by_id: dict) -> dict:
+    """Loop 30 dic 2026 21:53, idea ronda 19:53: la plataforma
+    nombrada en «(en X)» de la FAQ como pagan enlaza su ficha
+    solo si ese nombre existe en platforms.json; sin ficha,
+    texto plano y nunca un enlace inventado."""
+    import re as _re
+    m = _re.search(r"\(en ([^)]+)\)", label or "")
+    if not m:
+        return {}
+    name = m.group(1).strip()
+    for pid, plat in (platform_by_id or {}).items():
+        if ((plat or {}).get("name") or "").strip() == name:
+            return {name: pid}
+    return {}
+
+
 def landing_faq(heading: str, count: int, criterion: str,
                 freshness: str, pay_label: str = "",
                 new_label: str = "",
@@ -3889,7 +3905,8 @@ def landing_faq(heading: str, count: int, criterion: str,
                 quiet_links: dict = None,
                 platform_links: dict = None,
                 pay_methods: str = "",
-                pay_method_links: dict = None) -> tuple:
+                pay_method_links: dict = None,
+                pay_platform_links: dict = None) -> tuple:
     """FAQ visible + FAQPage de landings chip (loop 28 dic 2026,
     competencia aitrainers.jobs: FAQ fechada con conteo vivo).
     Mismo texto visible y en schema; conteo/criterio/frescura salen
@@ -3996,6 +4013,12 @@ def landing_faq(heading: str, count: int, criterion: str,
         # enlaza su landing /por-pago/<metodo>/ solo si ese grupo
         # tiene >=2 plataformas y vacantes con referido (misma
         # regla que crea la landing); FAQPage sin HTML.
+        for _name, _pid in (pay_platform_links or {}).items():
+            visible = visible.replace(
+                "(en " + html.escape(_name) + ")",
+                '(en <a href="/plataformas/'
+                + html.escape(str(_pid), quote=True) + '/">'
+                + html.escape(_name) + "</a>)", 1)
         for _m, _slug in (pay_method_links or {}).items():
             _a = (f'<a href="/por-pago/{html.escape(str(_slug), quote=True)}/">'
                   + html.escape(_m) + "</a>")
@@ -14145,7 +14168,10 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             pay_methods_label(lroles, platform_by_id),
             {g["method"]: g["method"].lower() for g in pago_groups
              if len(g["rows"]) >= 2
-             and any(r["referral_count"] for r in g["rows"])})
+             and any(r["referral_count"] for r in g["rows"])},
+            pay_platform_links=pay_method_platform_link(
+                pay_methods_label(lroles, platform_by_id),
+                platform_by_id))
         lcontent = render_template(
             landing_chip_tpl,
             {

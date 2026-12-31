@@ -370,3 +370,17 @@ def test_faq_como_pagan_nombra_plataforma_unica_metodo_top():
     # Sin nombre registrado no se inventa plataforma.
     plats["a"] = {"pay_method": "Stripe"}
     assert build.pay_methods_label(roles, plats) == "Stripe, PayPal"
+
+
+def test_faq_como_pagan_enlaza_plataforma_nombrada_solo_si_existe():
+    plats = {"mercor": {"name": "Mercor", "pay_method": "Stripe"},
+             "b": {"name": "Otra", "pay_method": "PayPal"}}
+    label = "Stripe (en Mercor), PayPal"
+    links = build.pay_method_platform_link(label, plats)
+    assert links == {"Mercor": "mercor"}
+    assert build.pay_method_platform_link("Stripe (en Nadie), PayPal", plats) == {}
+    assert build.pay_method_platform_link("Stripe, PayPal", plats) == {}
+    visible, jsonld = build.landing_faq(
+        "X", 4, "c", "f", pay_methods=label, pay_platform_links=links)
+    assert '(en <a href="/plataformas/mercor/">Mercor</a>)' in visible
+    assert "/plataformas/mercor/" not in jsonld
