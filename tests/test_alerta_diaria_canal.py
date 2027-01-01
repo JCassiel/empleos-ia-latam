@@ -127,7 +127,16 @@ def test_plataforma_cerrada_mas_reciente_solo_closed_on_sin_empate():
     empate = roles + [role(id="d", platform="YPAI", status="closed",
                            closed_on="2026-12-31")]
     assert alerta.plataforma_cerrada_mas_reciente(empate, today=TODAY) is None
-    assert "la más reciente" not in alerta.build_alert(empate, today=TODAY)
+    assert "la más reciente, en" not in alerta.build_alert(empate, today=TODAY)
+
+
+def test_fecha_cerrada_mas_reciente_solo_closed_on_registrado():
+    roles = [role(),
+             role(id="b", platform="Alignerr", status="closed", closed_on="2026-12-31"),
+             role(id="c", platform="Mercor", status="closed", closed_on="2026-12-26")]
+    assert alerta.fecha_cerrada_mas_reciente(roles, today=TODAY) == "2026-12-31"
+    assert "la más reciente, en Alignerr, el 2026-12-31" in alerta.build_alert(roles, today=TODAY)
+    assert alerta.fecha_cerrada_mas_reciente([role()], today=TODAY) is None
 
 
 def test_guardian_sin_date_today_en_scripts():

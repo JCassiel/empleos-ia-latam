@@ -148,6 +148,20 @@ def plataforma_cerrada_mas_reciente(roles, today=None):
     return plats.pop() if len(plats) == 1 else None
 
 
+def fecha_cerrada_mas_reciente(roles, today=None):
+    """Fecha de la vacante cerrada mas reciente en 7 dias (loop
+    1 ene 2027 09:53 CST, idea ronda 07:53): urgencia con dia
+    concreto, solo closed_on registrado en ventana; si no hay
+    devuelve None y se omite honesto."""
+    today = today or hoy_mexico()
+    lo = (today - timedelta(days=6)).isoformat()
+    hi = today.isoformat()
+    fechas = [r["closed_on"] for r in roles
+              if r.get("status") == "closed"
+              and lo <= (r.get("closed_on") or "") <= hi]
+    return max(fechas) if fechas else None
+
+
 def build_alert(roles, today=None, canal="whatsapp"):
     today = today or hoy_mexico()
     new = qualifying(roles, today)
@@ -161,6 +175,10 @@ def build_alert(roles, today=None, canal="whatsapp"):
     top_txt = f"; la que más agregó: {top[0]} ({top[1]})" if top else ""
     n_cerr = cerradas_7d(roles, today)
     plat_cerr = plataforma_cerrada_mas_reciente(roles, today)
+    fecha_cerr = fecha_cerrada_mas_reciente(roles, today)
+    detalle_cerr = ", ".join(x for x in [
+        f"en {plat_cerr}" if plat_cerr else "",
+        f"el {fecha_cerr}" if fecha_cerr else ""] if x)
     pulso = ([f"Pulso semanal: {plat} plataformas agregaron {n_semana} "
               f"vacantes nuevas en 7 días{top_txt}: {BASE}/pulso/?{utm}"]
              if plat >= 2 else
@@ -189,7 +207,7 @@ def build_alert(roles, today=None, canal="whatsapp"):
           if (n50 := nuevas_50_mas_7d(roles, today)) >= 2 else []),
         *pulso,
         *([f"⏳ {n_cerr} vacante(s) cerraron en 7 días"
-           + (f" (la más reciente, en {plat_cerr})" if plat_cerr else "")
+           + (f" (la más reciente, {detalle_cerr})" if detalle_cerr else "")
            + ": las buenas no duran, postúlate pronto."]
           if n_cerr >= 2 else []),
         "⚠️ Nunca pagues por conseguir un trabajo; postúlate solo desde la ficha oficial.",
