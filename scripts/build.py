@@ -16480,7 +16480,20 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         # _worker.js: Direct Upload no procesa _headers; el Worker sí
         # aplica las cabeceras en vivo (ver src/worker/_worker.js).
         if WORKER_FILE.is_file():
-            shutil.copy2(WORKER_FILE, tmp_dir / "_worker.js")
+            _worker_src = WORKER_FILE.read_text(encoding="utf-8")
+            _closed_map = {}
+            for _cr in closed_roles:
+                _pid = str(_cr.get("platform_id") or "").strip()
+                _rid = str(_cr.get("id") or "").strip()
+                if _pid and _rid:
+                    _closed_map[f"/empleos/{_rid}/"] = f"/plataformas/{_pid}/"
+                    _closed_map[f"/empleos/{_rid}"] = f"/plataformas/{_pid}/"
+                    _closed_map[f"/en/jobs/{_rid}/"] = f"/en/platforms/{_pid}/"
+            _worker_src = _worker_src.replace(
+                "/*__CLOSED_REDIRECTS__*/ {}",
+                json.dumps(_closed_map, ensure_ascii=False, sort_keys=True),
+            )
+            (tmp_dir / "_worker.js").write_text(_worker_src, encoding="utf-8")
         (tmp_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
         noticias_feed_path = tmp_dir / "noticias" / "feed.xml"
         noticias_feed_path.parent.mkdir(parents=True, exist_ok=True)

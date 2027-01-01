@@ -14,9 +14,24 @@ const SECURITY_HEADERS = {
   "Cross-Origin-Opener-Policy": "same-origin",
 };
 
+// Fichas cerradas -> hub de plataforma. El mapa lo inyecta build.py
+// desde roles.json en cada build (placeholder vacío en el repo).
+// Sin esto el 301 de _redirects nunca aplica: el Worker sirve el
+// HTML estático de la ficha cerrada vía ASSETS.
+const CLOSED_REDIRECTS = /*__CLOSED_REDIRECTS__*/ {};
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    const closedTarget = CLOSED_REDIRECTS[url.pathname];
+    if (closedTarget) {
+      const location = new URL(closedTarget, url);
+      location.search = url.search;
+      return new Response(null, {
+        status: 301,
+        headers: { ...SECURITY_HEADERS, Location: location.toString() },
+      });
+    }
     if (url.pathname === "/blog" || url.pathname === "/blog/") {
       const location = new URL("/guias/", url);
       location.search = url.search;

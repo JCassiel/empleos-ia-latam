@@ -158,3 +158,14 @@ def test_sitemap_no_apunta_a_redirecciones_ni_cerradas_y_descubre_indexable():
     tags = re.findall(r'<meta\s+name="robots"\s+content="([^"]*)"', page, re.I)
     assert tags and "noindex" not in tags[0], f"/descubre/ no debe ser noindex: {tags}"
     assert any(u.endswith("/descubre/") for u in urls)
+
+
+def test_worker_redirige_fichas_cerradas():
+    # El Worker sirve ASSETS y se salta _redirects: el mapa de
+    # cerradas debe venir inyectado en site/_worker.js por el build.
+    worker = (SITE / "_worker.js").read_text(encoding="utf-8")
+    assert "__CLOSED_REDIRECTS__" not in worker
+    roles = json.loads((ROOT / "data" / "roles.json").read_text(encoding="utf-8"))
+    for role in roles:
+        if role.get("status") == "closed":
+            assert f'"/empleos/{role["id"]}/": "/plataformas/{role["platform_id"]}/"' in worker
