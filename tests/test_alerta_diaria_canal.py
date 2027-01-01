@@ -118,6 +118,18 @@ def test_cerradas_7d_solo_closed_on_registrado_en_ventana():
     assert "cerraron en 7 días" not in alerta.build_alert(roles[:2], today=TODAY)
 
 
+def test_plataforma_cerrada_mas_reciente_solo_closed_on_sin_empate():
+    roles = [role(),
+             role(id="b", platform="Alignerr", status="closed", closed_on="2026-12-31"),
+             role(id="c", platform="Mercor", status="closed", closed_on="2026-12-26")]
+    assert alerta.plataforma_cerrada_mas_reciente(roles, today=TODAY) == "Alignerr"
+    assert "la más reciente, en Alignerr" in alerta.build_alert(roles, today=TODAY)
+    empate = roles + [role(id="d", platform="YPAI", status="closed",
+                           closed_on="2026-12-31")]
+    assert alerta.plataforma_cerrada_mas_reciente(empate, today=TODAY) is None
+    assert "la más reciente" not in alerta.build_alert(empate, today=TODAY)
+
+
 def test_guardian_sin_date_today_en_scripts():
     # Bug 31 dic: date.today() UTC silenciaba de noche CST.
     from pathlib import Path
