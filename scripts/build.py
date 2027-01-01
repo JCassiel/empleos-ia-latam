@@ -16464,7 +16464,8 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         (tmp_dir / "manifest.webmanifest").write_text(
             build_manifest(site), encoding="utf-8")
         (tmp_dir / "_headers").write_text(build_headers(), encoding="utf-8")
-        # 301 para vacantes cerradas/expiradas hacia su hub de plataforma
+        # 301 forzado (301!) para vacantes cerradas: sin «!» Pages sirve
+        # el HTML estático de la ficha cerrada y el 301 nunca aplica
         redirect_lines = [
             "# Semana 1 higiene SEO: vacantes cerradas -> hub de plataforma (301)"
         ]
@@ -16472,9 +16473,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
             pid = str(cr.get("platform_id") or "").strip()
             rid = str(cr.get("id") or "").strip()
             if pid and rid:
-                redirect_lines.append(f"/empleos/{rid}/ /plataformas/{pid}/ 301")
-                redirect_lines.append(f"/empleos/{rid} /plataformas/{pid}/ 301")
-                redirect_lines.append(f"/en/jobs/{rid}/ /en/platforms/{pid}/ 301")
+                redirect_lines.append(f"/empleos/{rid}/ /plataformas/{pid}/ 301!")
+                redirect_lines.append(f"/empleos/{rid} /plataformas/{pid}/ 301!")
+                redirect_lines.append(f"/en/jobs/{rid}/ /en/platforms/{pid}/ 301!")
         (tmp_dir / "_redirects").write_text("\n".join(redirect_lines) + "\n", encoding="utf-8")
         # _worker.js: Direct Upload no procesa _headers; el Worker sí
         # aplica las cabeceras en vivo (ver src/worker/_worker.js).

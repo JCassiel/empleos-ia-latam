@@ -121,7 +121,7 @@ def test_closed_roles_have_301_redirects():
         if role.get("status") == "closed":
             rid = role["id"]
             pid = role["platform_id"]
-            assert f"/empleos/{rid}/ /plataformas/{pid}/ 301" in redirects
+            assert f"/empleos/{rid}/ /plataformas/{pid}/ 301!" in redirects
 
 
 def test_seo_policy_documents_weekly_cap():
