@@ -107,6 +107,17 @@ def test_nuevas_50_mas_7d_solo_n2_paga_parseable():
     assert "US$50+/h en 7 días" not in alerta.build_alert(roles[:1], today=TODAY)
 
 
+def test_cerradas_7d_solo_closed_on_registrado_en_ventana():
+    roles = [role(),
+             role(id="b", status="closed", closed_on="2026-12-31"),
+             role(id="c", status="closed", closed_on="2026-12-26"),
+             role(id="d", status="closed", closed_on="2026-12-20"),
+             role(id="e", status="closed", closed_on=None)]
+    assert alerta.cerradas_7d(roles, today=TODAY) == 2
+    assert "2 vacante(s) cerraron en 7 días" in alerta.build_alert(roles, today=TODAY)
+    assert "cerraron en 7 días" not in alerta.build_alert(roles[:2], today=TODAY)
+
+
 def test_guardian_sin_date_today_en_scripts():
     # Bug 31 dic: date.today() UTC silenciaba de noche CST.
     from pathlib import Path

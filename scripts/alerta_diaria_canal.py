@@ -116,6 +116,19 @@ def nuevas_50_mas_7d(roles, today=None):
                if (pay_top(r.get("pay")) or 0) >= 50)
 
 
+def cerradas_7d(roles, today=None):
+    """Vacantes cerradas en 7 dias segun closed_on registrado
+    (loop 1 ene 2027 05:53, idea 31 dic 23:53; competencia
+    aitrainers.jobs/es/hiring «941 cerradas»): urgencia honesta
+    para postular pronto, solo cierres con fecha registrada en
+    ventana, nunca inferidos de ausencias en el pipeline."""
+    today = today or hoy_mexico()
+    lo = (today - timedelta(days=6)).isoformat()
+    hi = today.isoformat()
+    return sum(1 for r in roles if r.get("status") == "closed"
+               and lo <= (r.get("closed_on") or "") <= hi)
+
+
 def build_alert(roles, today=None, canal="whatsapp"):
     today = today or hoy_mexico()
     new = qualifying(roles, today)
@@ -154,6 +167,9 @@ def build_alert(roles, today=None, canal="whatsapp"):
         *([f"🔥 {n50} vacantes nuevas de US$50+/h en 7 días."]
           if (n50 := nuevas_50_mas_7d(roles, today)) >= 2 else []),
         *pulso,
+        *([f"⏳ {n_cerr} vacante(s) cerraron en 7 días: las buenas "
+           "no duran, postúlate pronto."]
+          if (n_cerr := cerradas_7d(roles, today)) >= 2 else []),
         "⚠️ Nunca pagues por conseguir un trabajo; postúlate solo desde la ficha oficial.",
     ]
     return "\n".join(lines)
