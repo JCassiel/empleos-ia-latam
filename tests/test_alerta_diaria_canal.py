@@ -146,3 +146,18 @@ def test_guardian_sin_date_today_en_scripts():
     culpables = [f.name for f in scripts.rglob("*.py")
                  if "date.today()" in f.read_text(encoding="utf-8")]
     assert culpables == []
+
+
+def test_segunda_plataforma_que_mas_agrego_solo_n3_sin_empate():
+    roles = [role()] + [role(id=f"t{i}", first_seen="2026-12-30")
+                        for i in range(3)] \
+        + [role(id=f"a{i}", platform="Alignerr", first_seen="2026-12-29")
+           for i in range(3)]
+    # Terac 4, Alignerr 3: segunda califica.
+    assert alerta.segunda_plataforma_que_mas_agrego(roles, today=TODAY) == ("Alignerr", 3)
+    assert "la que más agregó: Terac (4); la segunda: Alignerr (3)" in alerta.build_alert(roles, today=TODAY)
+    empate = roles + [role(id="m0", platform="Mercor", first_seen="2026-12-29"),
+                      role(id="m1", platform="Mercor", first_seen="2026-12-29"),
+                      role(id="m2", platform="Mercor", first_seen="2026-12-29")]
+    assert alerta.segunda_plataforma_que_mas_agrego(empate, today=TODAY) is None
+    assert "la segunda" not in alerta.build_alert(empate, today=TODAY)

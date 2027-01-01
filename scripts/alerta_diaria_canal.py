@@ -91,6 +91,28 @@ def plataforma_que_mas_agrego(roles, today=None):
     return winners[0], top
 
 
+def segunda_plataforma_que_mas_agrego(roles, today=None):
+    """Segunda plataforma que mas agrego en 7 dias (loop 1 ene
+    2027 13:53 CST, idea ronda 09:53; competencia aitrainers.jobs
+    /es/hiring en vivo hoy nombra su top 3: Turing 26, Weekday 17,
+    micro1 13). Solo n>=3, sin empate en el primer ni en el
+    segundo lugar y mismas reglas del pulso; si no califica
+    devuelve None y el aviso lo omite honesto."""
+    today = today or hoy_mexico()
+    counts = {}
+    for r in _nuevas_7d(roles, today):
+        if r.get("platform"):
+            counts[r["platform"]] = counts.get(r["platform"], 0) + 1
+    niveles = sorted(set(counts.values()), reverse=True)
+    if len(niveles) < 2 or niveles[1] < 3:
+        return None
+    for nivel in niveles[:2]:
+        if sum(1 for n in counts.values() if n == nivel) != 1:
+            return None
+    segunda = next(p for p, n in counts.items() if n == niveles[1])
+    return segunda, niveles[1]
+
+
 def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
     """Mejor pagada entre las nuevas de 7 dias (loop 31 dic 2026
     17:53): gancho de conversion del canal, solo paga publicada
@@ -172,7 +194,11 @@ def build_alert(roles, today=None, canal="whatsapp"):
     total_open = sum(1 for x in roles if x.get("status") == "open")
     plat, n_semana = pulso_semanal(roles, today)
     top = plataforma_que_mas_agrego(roles, today)
-    top_txt = f"; la que más agregó: {top[0]} ({top[1]})" if top else ""
+    segunda = segunda_plataforma_que_mas_agrego(roles, today)
+    segunda_txt = (f"; la segunda: {segunda[0]} ({segunda[1]})"
+                   if segunda else "")
+    top_txt = (f"; la que más agregó: {top[0]} ({top[1]}){segunda_txt}"
+               if top else "")
     n_cerr = cerradas_7d(roles, today)
     plat_cerr = plataforma_cerrada_mas_reciente(roles, today)
     fecha_cerr = fecha_cerrada_mas_reciente(roles, today)
@@ -183,7 +209,7 @@ def build_alert(roles, today=None, canal="whatsapp"):
               f"vacantes nuevas en 7 días{top_txt}: {BASE}/pulso/?{utm}"]
              if plat >= 2 else
              [f"La que más agregó en 7 días: {top[0]} ({top[1]} vacantes "
-              f"nuevas): {BASE}/pulso/?{utm}"] if top else [])
+              f"nuevas){segunda_txt}: {BASE}/pulso/?{utm}"] if top else [])
     lines = [
         f"🆕 Nueva vacante de IA hoy: {r['title']}",
         f"{r.get('pay') or 'Paga en la ficha'} · {r['platform']} · remoto, elegible desde México",
