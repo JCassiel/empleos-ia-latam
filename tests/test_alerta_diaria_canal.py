@@ -95,3 +95,22 @@ def test_alerta_lista_demas_nuevas_de_hoy_hasta_2():
     assert "3 vacante(s) nueva(s) más hoy" in text
     assert "Rol B" in text and "Rol C" in text and "Rol D" not in text
     assert "nueva(s) más hoy" not in alerta.build_alert([role()], today=TODAY)
+
+
+def test_nuevas_50_mas_7d_solo_n2_paga_parseable():
+    roles = [role(pay="US$150/h"),
+             role(id="b", platform="Alignerr", first_seen="2026-12-29", pay="US$50-80/h"),
+             role(id="c", platform="Mercor", first_seen="2026-12-28", pay="paga en ficha"),
+             role(id="d", platform="YPAI", first_seen="2026-12-20", pay="US$200/h")]
+    assert alerta.nuevas_50_mas_7d(roles, today=TODAY) == 2
+    assert "2 vacantes nuevas de US$50+/h en 7 días" in alerta.build_alert(roles, today=TODAY)
+    assert "US$50+/h en 7 días" not in alerta.build_alert(roles[:1], today=TODAY)
+
+
+def test_guardian_sin_date_today_en_scripts():
+    # Bug 31 dic: date.today() UTC silenciaba de noche CST.
+    from pathlib import Path
+    scripts = Path(__file__).resolve().parent.parent / "scripts"
+    culpables = [f.name for f in scripts.rglob("*.py")
+                 if "date.today()" in f.read_text(encoding="utf-8")]
+    assert culpables == []

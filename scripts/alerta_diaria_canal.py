@@ -106,6 +106,16 @@ def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
     return winners[0] if len(winners) == 1 else None
 
 
+def nuevas_50_mas_7d(roles, today=None):
+    """Cuantas nuevas de 7 dias pagan US$50+/h (loop 1 ene 2027
+    03:53, idea 31 dic 17:53): gancho de paga alta del canal,
+    solo paga publicada parseable y mismas reglas del pulso;
+    el aviso lo nombra solo si son >=2."""
+    today = today or hoy_mexico()
+    return sum(1 for r in _nuevas_7d(roles, today)
+               if (pay_top(r.get("pay")) or 0) >= 50)
+
+
 def build_alert(roles, today=None, canal="whatsapp"):
     today = today or hoy_mexico()
     new = qualifying(roles, today)
@@ -141,6 +151,8 @@ def build_alert(roles, today=None, canal="whatsapp"):
            f"({mejor.get('pay')} · {mejor['platform']}): "
            f"{BASE}/empleos/{mejor['id']}/?{utm}"]
           if (mejor := mejor_pagada_nueva_7d(roles, today, r["id"])) else []),
+        *([f"🔥 {n50} vacantes nuevas de US$50+/h en 7 días."]
+          if (n50 := nuevas_50_mas_7d(roles, today)) >= 2 else []),
         *pulso,
         "⚠️ Nunca pagues por conseguir un trabajo; postúlate solo desde la ficha oficial.",
     ]
