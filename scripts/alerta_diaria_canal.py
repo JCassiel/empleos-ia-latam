@@ -16,11 +16,19 @@ import argparse
 import json
 import re
 import sys
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
 BASE = "https://trabajaia.com"
+
+
+def hoy_mexico():
+    """Hoy en America/Mexico_City, no en UTC de la VM: sin esto, desde
+    las 18:00 CST el script ya cree que es manana y silencia la alerta
+    de una vacante nueva de hoy (visto 31 dic 2026 19:54 CST, rc=3)."""
+    return datetime.now(ZoneInfo("America/Mexico_City")).date()
 
 
 def pay_top(pay):
@@ -29,7 +37,7 @@ def pay_top(pay):
 
 
 def qualifying(roles, today=None):
-    today = (today or date.today()).isoformat()
+    today = (today or hoy_mexico()).isoformat()
     out = [r for r in roles
            if r.get("status") == "open"
            and r.get("mexico_eligible")
@@ -58,7 +66,7 @@ def pulso_semanal(roles, today=None):
     dentro de los ultimos 7 dias (hoy incluido); devuelve
     (plataformas, vacantes) y el aviso lo nombra solo con
     >=2 plataformas, nunca una sola disfrazada de tendencia."""
-    today = today or date.today()
+    today = today or hoy_mexico()
     new = _nuevas_7d(roles, today)
     return len({r.get("platform") for r in new if r.get("platform")}), len(new)
 
@@ -69,7 +77,7 @@ def plataforma_que_mas_agrego(roles, today=None):
     aitrainers.jobs/es/hiring nombra de donde vino la mayoria).
     Solo n>=3 sin empate, mismas reglas del pulso; si no
     califica devuelve None y el aviso lo omite honesto."""
-    today = today or date.today()
+    today = today or hoy_mexico()
     counts = {}
     for r in _nuevas_7d(roles, today):
         if r.get("platform"):
@@ -88,7 +96,7 @@ def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
     17:53): gancho de conversion del canal, solo paga publicada
     parseable, distinta a la vacante de hoy y sin empate en el
     tope; si no califica devuelve None y se omite honesto."""
-    today = today or date.today()
+    today = today or hoy_mexico()
     cand = [(pay_top(r.get("pay")), r) for r in _nuevas_7d(roles, today)
             if r.get("id") != excluir_id and pay_top(r.get("pay"))]
     if not cand:
@@ -99,7 +107,7 @@ def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
 
 
 def build_alert(roles, today=None, canal="whatsapp"):
-    today = today or date.today()
+    today = today or hoy_mexico()
     new = qualifying(roles, today)
     if not new:
         return None

@@ -78,3 +78,10 @@ def test_mejor_pagada_nueva_7d_distinta_sin_empate():
     assert "La mejor pagada nueva en 7 días" in alerta.build_alert(roles, today=TODAY)
     empate = roles + [role(id="d", platform="YPAI", first_seen="2026-12-28", pay="US$80/h")]
     assert alerta.mejor_pagada_nueva_7d(empate, today=TODAY, excluir_id="rol-x") is None
+
+
+def test_hoy_por_defecto_es_fecha_mexico_no_utc():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    assert alerta.hoy_mexico() == datetime.now(
+        ZoneInfo("America/Mexico_City")).date()
