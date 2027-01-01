@@ -136,3 +136,25 @@ def test_cobrar_usd_latam_is_indexable_and_in_sitemap():
     tags = re.findall(r'<meta\s+name="robots"\s+content="([^"]*)"', page, re.I)
     assert tags and "noindex" not in tags[0], f"/cobrar-usd-latam/ no debe ser noindex: {tags}"
     assert any(u.endswith("/cobrar-usd-latam/") for u in _read_sitemap_urls())
+
+
+def test_sitemap_no_apunta_a_redirecciones_ni_cerradas_y_descubre_indexable():
+    # Las fichas cerradas responden 301 a su plataforma: en el sitemap
+    # solo desperdician rastreo. /descubre/ (swipe insignia) sí indexa.
+    urls = _read_sitemap_urls()
+    redirects = (SITE / "_redirects").read_text(encoding="utf-8")
+    redirect_sources = {
+        line.split()[0] for line in redirects.splitlines()
+        if line.split() and line.split()[0].startswith("/")
+    }
+    for url in urls:
+        path = "/" + url.split("/", 3)[3] if url.count("/") >= 3 else "/"
+        assert path not in redirect_sources, f"Sitemap apunta a 301: {url}"
+    roles = json.loads((ROOT / "data" / "roles.json").read_text(encoding="utf-8"))
+    for role in roles:
+        if role.get("status") == "closed":
+            assert not any(u.endswith(f"/empleos/{role['id']}/") for u in urls)
+    page = (SITE / "descubre" / "index.html").read_text(encoding="utf-8")
+    tags = re.findall(r'<meta\s+name="robots"\s+content="([^"]*)"', page, re.I)
+    assert tags and "noindex" not in tags[0], f"/descubre/ no debe ser noindex: {tags}"
+    assert any(u.endswith("/descubre/") for u in urls)

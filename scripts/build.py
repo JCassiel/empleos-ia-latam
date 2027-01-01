@@ -16351,7 +16351,9 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 hreflang=hreflang_html(es_path, en_path, site["domain"]) if has_en else "",
                 lang_switch_url=(es_path if en else en_path) if has_en else None,
             )
-            sitemap_paths.append(path)
+            # Sin sitemap: la ficha cerrada responde 301 a su plataforma
+            # (ver _redirects); listarla desperdicia rastreo y Search
+            # Console la reporta como «página con redirección».
 
     # lastmod global: la última verificación o modificación del catálogo.
     _role_dates = [
@@ -16384,10 +16386,16 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         "/", "/mexico/", "/colombia/", "/argentina/", "/ecuador/", "/peru/",
         "/paises/", "/empleos-latam/", "/mejor-pagadas/", "/contratando/",
         "/como-verificamos/", "/metodologia/", "/es-legitima/", "/indice-ia/", "/calculadora/",
-        "/privacidad/", "/por-pago/", "/areas/", "/cobrar-usd-latam/",
+        "/privacidad/", "/por-pago/", "/areas/", "/cobrar-usd-latam/", "/descubre/",
     }
 
+    _closed_paths = {
+        f"/empleos/{r['id']}/" for r in closed_roles
+    } | {f"/en/jobs/{r['id']}/" for r in closed_roles}
+
     def _is_semana1_indexable(path: str) -> bool:
+        if path in _closed_paths:
+            return False
         if path in _SEMANA1_CORE_PATHS:
             return True
         if path.startswith("/empleos/"):
