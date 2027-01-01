@@ -16384,7 +16384,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
         "/", "/mexico/", "/colombia/", "/argentina/", "/ecuador/", "/peru/",
         "/paises/", "/empleos-latam/", "/mejor-pagadas/", "/contratando/",
         "/como-verificamos/", "/metodologia/", "/es-legitima/", "/indice-ia/", "/calculadora/",
-        "/privacidad/", "/por-pago/", "/areas/",
+        "/privacidad/", "/por-pago/", "/areas/", "/cobrar-usd-latam/",
     }
 
     def _is_semana1_indexable(path: str) -> bool:

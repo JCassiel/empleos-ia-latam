@@ -127,3 +127,12 @@ def test_closed_roles_have_301_redirects():
 def test_seo_policy_documents_weekly_cap():
     policy = (ROOT / "docs" / "SEO_POLICY.md").read_text(encoding="utf-8")
     assert "5 URLs editoriales nuevas por semana" in policy
+
+
+def test_cobrar_usd_latam_is_indexable_and_in_sitemap():
+    # Guía de monetización prioritaria: noindex también la deja fuera
+    # de AI Overviews/AI Mode, así que debe quedar indexable.
+    page = (SITE / "cobrar-usd-latam" / "index.html").read_text(encoding="utf-8")
+    tags = re.findall(r'<meta\s+name="robots"\s+content="([^"]*)"', page, re.I)
+    assert tags and "noindex" not in tags[0], f"/cobrar-usd-latam/ no debe ser noindex: {tags}"
+    assert any(u.endswith("/cobrar-usd-latam/") for u in _read_sitemap_urls())
