@@ -14,6 +14,13 @@ import json
 import re
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+
+def hoy_mexico() -> dt.date:
+    """Hoy en America/Mexico_City, no UTC de la VM (de noche UTC ya es manana
+    y el linter rechazaba/aceptaba posts con la fecha equivocada)."""
+    return dt.datetime.now(ZoneInfo("America/Mexico_City")).date()
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
@@ -129,7 +136,7 @@ def audit_dir(directory: Path) -> dict:
 
 
 def lint_post(path: Path, today: str | None = None, max_weekly: int = 4, check_weekly: bool = False) -> list[str]:
-    today_str = today or dt.date.today().isoformat()
+    today_str = today or hoy_mexico().isoformat()
     today_date = dt.date.fromisoformat(today_str)
     errors: list[str] = []
     fm, body = parse_frontmatter(path)
@@ -202,7 +209,7 @@ def _load_platforms() -> list[dict]:
 
 
 def generate_draft(platform_id: str | None = None, today: str | None = None, publish: bool = False, max_weekly: int = 4) -> tuple[Path, list[str]]:
-    today_str = today or dt.date.today().isoformat()
+    today_str = today or hoy_mexico().isoformat()
     platforms = _load_platforms()
     target = None
     for p in platforms:

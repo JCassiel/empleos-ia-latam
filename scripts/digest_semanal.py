@@ -12,8 +12,13 @@ import argparse
 import json
 import re
 import statistics
-from datetime import date, timedelta
+from datetime import timedelta
 from pathlib import Path
+
+try:
+    from fechas import hoy_mexico
+except ImportError:  # importado como scripts.digest_semanal
+    from scripts.fechas import hoy_mexico
 
 REPO = Path(__file__).resolve().parent.parent
 BASE = "https://trabajaia.com"
@@ -25,7 +30,7 @@ def pay_top(pay):
 
 
 def build_digest(roles, platforms, today=None, canal="telegram", top_n=5):
-    today = today or date.today()
+    today = today or hoy_mexico()
     active = {p["id"] for p in platforms
               if p.get("status") == "active" and p.get("mexico_eligible") is not False}
     open_roles = [r for r in roles if r.get("status") == "open"

@@ -21,6 +21,10 @@ import unicodedata
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from fechas import hoy_mexico  # noqa: E402
 
 DATA_FILE = Path(__file__).resolve().parents[2] / "data" / "empleos_latam.json"
 JOBICY_URL = "https://jobicy.com/api/v2/remote-jobs?count=50&geo=latam"
@@ -121,7 +125,7 @@ def _fetch_json(url: str):
 
 
 def collect(today: date | None = None) -> list[dict]:
-    today = today or date.today()
+    today = today or hoy_mexico()
     jobs: list[dict] = []
     for raw in _fetch_json(JOBICY_URL).get("jobs", []):
         job = normalize_jobicy(raw)
@@ -145,7 +149,7 @@ def collect(today: date | None = None) -> list[dict]:
 def main() -> int:
     jobs = collect()
     DATA_FILE.write_text(
-        json.dumps({"updated": date.today().isoformat(), "jobs": jobs},
+        json.dumps({"updated": hoy_mexico().isoformat(), "jobs": jobs},
                    ensure_ascii=False, indent=1) + "\n",
         encoding="utf-8",
     )

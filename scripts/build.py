@@ -1270,7 +1270,7 @@ def build_job_posting_jsonld(role: dict[str, Any], platform: dict[str, Any] | No
         "url": f"https://{domain}{ficha_path}",
     }
 
-    today = date.today()
+    today = hoy_mexico()
     ref_str = str(role.get("last_verified") or role.get("published") or role.get("first_seen") or "")
     try:
         ref_date = date.fromisoformat(ref_str[:10])

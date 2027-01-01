@@ -8,10 +8,12 @@ antes de moverse a data/noticias/ con status: published.
 from __future__ import annotations
 
 import argparse
-from datetime import date
 from pathlib import Path
 import re
 import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fechas import hoy_mexico  # noqa: E402
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DRAFTS_DIR = REPO_ROOT / "data" / "noticias" / "drafts"
@@ -93,7 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     slug = slugify(args.slug)
-    today = date.today().isoformat()
+    today = hoy_mexico().isoformat()
     DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
     target = DRAFTS_DIR / f"{today}-{slug}.md"
     if target.exists():
