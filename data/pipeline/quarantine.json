@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-31T09:54:17Z",
-  "run_date": "2026-12-31",
-  "count": 251,
+  "generated_at_utc": "2027-01-01T07:57:13Z",
+  "run_date": "2027-01-01",
+  "count": 247,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -3463,22 +3463,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "-2gCocQlHKuj-ldd",
-      "title": "Home Technology Users: 25-Minute Survey on Home Security",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/-2gCocQlHKuj-ldd",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "home-technology-users-25-minute-survey-on-home-security-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "IKlT94RivS5EQwt-",
       "title": "Strategic Projects Lead @ Terac",
       "location": "Sin ubicación",
@@ -3526,22 +3510,6 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
-      "external_id": "ZgDVmvSpkyls0geI",
-      "title": "Voice Contributors: Short Audio Collection via Phone",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/ZgDVmvSpkyls0geI",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "voice-contributors-short-audio-collection-via-phone-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
       "external_id": "ZfaKZyTHri_KOBvd",
       "title": "Technology Decision Makers: Interview on Workplace Technology Adoption",
       "location": "Sin ubicación",
@@ -3584,21 +3552,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "retail-investors-20-minute-audio-interview-on-trading-platforms-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "YxwRLXuEAM8rsLJe",
-      "title": "Respiratory Health Patients: Paid Study on Daily Condition Management",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/YxwRLXuEAM8rsLJe",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "respiratory-health-patients-paid-study-on-daily-condition-management-terac"
     },
     {
       "source_id": "terac-board",
@@ -3708,21 +3661,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "desktop-professionals-ai-assistant-usage-study-mac-only-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "U39GfmzPU65EF-AH",
-      "title": "Speakers: Voice Recording for an Audio Collection Project",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/U39GfmzPU65EF-AH",
-      "reasons": [
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "speakers-voice-recording-for-an-audio-collection-project-terac"
     },
     {
       "source_id": "terac-board",
@@ -3977,6 +3915,23 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "9b685494-3b59-493b-9182-0a11777f1233",
+      "title": "Senior Fraud Prevention Engineer",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/9b685494-3b59-493b-9182-0a11777f1233",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "senior-fraud-prevention-engineer-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "9ca50ecf-c07e-4634-bc24-871df24907c3",
       "title": "Senior U.S. Lawyer",
       "location": "Sin ubicación pública en SSR",
@@ -4125,23 +4080,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "video-data-collector-france-based-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "02dcb4aa-20c7-42c1-9f15-275f34d97520",
-      "title": "Engineering PhD",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/02dcb4aa-20c7-42c1-9f15-275f34d97520",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "engineering-phd-micro1"
     }
   ]
 }
