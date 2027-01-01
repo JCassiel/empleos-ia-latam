@@ -129,6 +129,13 @@ def build_alert(roles, today=None, canal="whatsapp"):
         f"Dificultad: {r.get('difficulty') or 'sin marcar'} · verificada hoy {today.isoformat()} en TrabajaIA.",
         f"Postúlate desde la ficha (enlace de referido): {BASE}/empleos/{r['id']}/?{utm}",
         "",
+        # Las demas nuevas de hoy tambien convierten (loop 31 dic
+        # 23:53): antes solo se anunciaba la primera y el resto se
+        # perdia; se listan hasta 2 mas, ya ordenadas por paga.
+        *([f"➕ {len(new) - 1} vacante(s) nueva(s) más hoy:"] +
+          [f"• {x['title']} ({x.get('pay') or 'paga en la ficha'} · "
+           f"{x['platform']}): {BASE}/empleos/{x['id']}/?{utm}"
+           for x in new[1:3]] if len(new) > 1 else []),
         f"Hay {total_open} vacantes IA abiertas hoy: {BASE}/empleos/?{utm}",
         *([f"💰 La mejor pagada nueva en 7 días: {mejor['title']} "
            f"({mejor.get('pay')} · {mejor['platform']}): "

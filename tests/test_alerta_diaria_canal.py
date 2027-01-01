@@ -85,3 +85,13 @@ def test_hoy_por_defecto_es_fecha_mexico_no_utc():
     from zoneinfo import ZoneInfo
     assert alerta.hoy_mexico() == datetime.now(
         ZoneInfo("America/Mexico_City")).date()
+
+
+def test_alerta_lista_demas_nuevas_de_hoy_hasta_2():
+    roles=[role(), role(id="b", title="Rol B", pay="US$80/h"),
+           role(id="c", title="Rol C", pay="US$60/h"),
+           role(id="d", title="Rol D", pay="US$40/h")]
+    text=alerta.build_alert(roles, today=TODAY)
+    assert "3 vacante(s) nueva(s) más hoy" in text
+    assert "Rol B" in text and "Rol C" in text and "Rol D" not in text
+    assert "nueva(s) más hoy" not in alerta.build_alert([role()], today=TODAY)
