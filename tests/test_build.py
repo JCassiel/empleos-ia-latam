@@ -210,8 +210,13 @@ def test_calculator_role_rows_mensual_coincide_con_compute_monthly_potential():
 def test_calculator_role_rows_aplicar_usa_referido_del_rol():
     roles = load("roles.json")
     paid_html, _ = B.build_calculator_role_rows(roles, _platforms_by_id())
-    # El rol de micro1 tiene referral_url propio: el botón Aplicar lo usa.
-    assert "jobs.micro1.ai/post/909317e2-a084-453a-8e79-9670d891b1cd?referralCode=" in paid_html
+    # Un rol abierto con referral_url propio: el botón Aplicar lo usa
+    # (el de micro1 cerro el 31 dic 2026; no fijar un rol concreto).
+    con_referido = [r for r in roles if r["status"] == "open"
+                    and r.get("referral_url") and B.parse_pay_top(r.get("pay"))]
+    assert con_referido
+    assert any(r["referral_url"].split("?")[0] in paid_html
+               for r in con_referido)
 
 
 def test_calculator_role_rows_paga_por_tarea_no_se_convierte():
@@ -737,7 +742,8 @@ def test_render_role_detail_aviso_si_lleva_mas_de_30_dias():
     assert "más de 30 días sin re-verificar" in html_out
     assert "Verificado hace 40 días" in html_out
 
-    fresh = _card_role(published=None, first_seen="2026-12-01", last_verified="2026-12-01")
+    ayer = (B.hoy_mexico() - _timedelta(days=1)).isoformat()
+    fresh = _card_role(published=None, first_seen=ayer, last_verified=ayer)
     html_fresh = B.render_role_detail(
         empleo_tpl, fresh, _card_platform(), [], [], "trabajaia.com"
     )
@@ -4182,8 +4188,9 @@ def test_terac_video_closed_history_keeps_urls_out_of_active_catalog(tmp_path):
         assert "sticky-apply" not in page
         assert "JobPosting" not in page
         assert f'<link rel="canonical" href="https://trabajaia.com/{path}">' in page
-        if not path.startswith("en/"):
-            assert dates[f"https://trabajaia.com/{path}"] == "2026-12-21"
+        # Ficha cerrada fuera del sitemap (poda 1 ene 2027: el sitemap
+        # no apunta a fichas cerradas con 301/noindex).
+        assert f"https://trabajaia.com/{path}" not in dates
 
     for path in ("index.html", "en/index.html", "empleos/index.html", "en/jobs/index.html",
                  "vacantes.json", "api/vacantes.json", "descubre/index.html", "feed.xml"):
