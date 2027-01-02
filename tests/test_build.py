@@ -261,7 +261,9 @@ def test_build_site_genera_calculadora(tmp_path):
     # Resultado por defecto (30 USD/hora, 20 h/semana) precalculado en el build.
     assert "$2,598 USD/mes" in calc
     # Las filas enlazan a la página de detalle del rol y a aplicar.
-    assert "/empleos/spanish-bilingual-expert-mexico-micro1/" in calc
+    # Ancla dinamica: el rol micro1 cerro 31 dic 2026; basta una fila
+    # real enlazando a su ficha (no un id que expira).
+    assert re.search(r'href="/empleos/[a-z0-9-]+/"', calc)
     sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
     assert "<loc>https://trabajaia.com/calculadora/</loc>" in sitemap
 
