@@ -6179,7 +6179,8 @@ def platform_range_label(platform: dict[str, Any], roles: list[dict[str, Any]] |
     los mínimos a máximo de los máximos); sin roles, se muestra el rango
     que publica la propia plataforma, nunca como dato de un rol.
     """
-    stats = pay_stats_from_roles(roles) if roles else None
+    open_roles = [r for r in roles if r.get("status") == "open"] if roles else []
+    stats = pay_stats_from_roles(open_roles) if open_roles else None
     if stats is not None:
         unit = "USD/hr" if lang == "en" else "USD/hora"
         if stats["low"] == stats["top"]:
