@@ -161,3 +161,13 @@ def test_segunda_plataforma_que_mas_agrego_solo_n3_sin_empate():
                       role(id="m2", platform="Mercor", first_seen="2026-12-29")]
     assert alerta.segunda_plataforma_que_mas_agrego(empate, today=TODAY) is None
     assert "la segunda" not in alerta.build_alert(empate, today=TODAY)
+
+
+def test_hereda_referral_de_plataforma():
+    roles = [role(id="ypai-1", platform="YPAI", platform_id="ypai",
+                  referral_url=None)]
+    platforms = [{"id": "ypai", "referral_url": "https://ypai.example/ref"}]
+    assert alerta.build_alert(roles, today=TODAY) is None
+    text = alerta.build_alert(roles, today=TODAY, platforms=platforms)
+    assert text is not None and "ypai-1" in text
+

@@ -11441,6 +11441,44 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 f"Roles abiertos de {ctype} en TrabajaIA, elegibles desde México."
             ),
         )
+        cat_url = f"https://{site['domain']}{canonical_path}/"
+        cat_items = [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "url": f"https://{site['domain']}/empleos/{r['id']}/",
+                "name": r["title"],
+            }
+            for idx, r in enumerate(c_roles, start=1)
+        ]
+        cat_jsonld = [
+            {
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+                "name": f"{ctype} — {site['site_name']}",
+                "description": f"{count_label} en {ctype} para entrenamiento de IA, elegibles desde México.",
+                "url": cat_url,
+                "inLanguage": "es",
+                "mainEntity": {
+                    "@type": "ItemList",
+                    "numberOfItems": len(cat_items),
+                    "itemListElement": cat_items,
+                },
+            },
+            {
+                "@context": "https://schema.org",
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Inicio", "item": f"https://{site['domain']}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Empleos", "item": f"https://{site['domain']}/empleos/"},
+                    {"@type": "ListItem", "position": 3, "name": ctype, "item": cat_url},
+                ],
+            },
+        ]
+        cat_jsonld_html = "".join(
+            f'<script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>'
+            for obj in cat_jsonld
+        )
         pages[rel_path] = render_page(
             page_title=f"{ctype} — {site['site_name']}",
             meta_description=(
@@ -11453,6 +11491,7 @@ def build_site(out_dir: Path, check_only: bool = False) -> None:
                 '<link rel="alternate" type="application/rss+xml" '
                 f'title="TrabajaIA — {html.escape(ctype)}" '
                 f'href="https://{site["domain"]}/categorias/{cslug}/feed.xml">'
+                + cat_jsonld_html
             ),
         )
 

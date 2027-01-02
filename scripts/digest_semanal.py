@@ -33,8 +33,10 @@ def build_digest(roles, platforms, today=None, canal="telegram", top_n=5):
     today = today or hoy_mexico()
     active = {p["id"] for p in platforms
               if p.get("status") == "active" and p.get("mexico_eligible") is not False}
+    plat_ref = {p["id"]: p.get("referral_url") for p in platforms if p.get("id")}
     open_roles = [r for r in roles if r.get("status") == "open"
-                  and r.get("mexico_eligible") and r.get("platform_id") in active]
+                  and r.get("mexico_eligible") and r.get("platform_id") in active
+                  and (r.get("referral_url") or plat_ref.get(r.get("platform_id")))]
     with_pay = [(pay_top(r.get("pay")), r) for r in open_roles]
     with_pay = [(p, r) for p, r in with_pay if p]
     with_pay.sort(key=lambda pr: (-pr[0], pr[1]["id"]))

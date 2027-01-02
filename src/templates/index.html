@@ -1858,6 +1858,7 @@ function renderJobCard(job, idx, qInfo){
       '<div class="card-actions">' +
         '<button type="button" class="card-icon-act ' + (saved?'active':'') + '" data-save="' + esc(job.id) + '" aria-pressed="' + saved + '" aria-label="' + (saved?'Quitar de Mi cuenta':'Guardar en Mi cuenta') + '" title="' + (saved?'En Mi cuenta':'Guardar') + '">' + (saved?'★':'☆') + '</button>' +
         '<button type="button" class="card-icon-act ' + (compared?'active':'') + '" data-cmp="' + esc(job.id) + '" aria-pressed="' + compared + '" aria-label="' + (compared?'Quitar de comparación':'Comparar vacante') + '" title="' + (compared?'Comparando':'Comparar') + '">' + (compared?'✓':'⇄') + '</button>' +
+        (job.applyUrl && job.partner ? '<a class="btn primary sm" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener sponsored" aria-label="Postularme en ' + esc(plat.name) + '">Postularme ↗</a>' : '') +
         '<button type="button" class="ficha-link" data-open-ficha="' + esc(job.id) + '">Ver ficha →</button>' +
       '</div>' +
     '</div>' +
@@ -2103,7 +2104,7 @@ function openFicha(jobId){
     '</div>';
 
   document.getElementById('ficha-foot').innerHTML =
-    '<a class="btn primary" id="ficha-apply-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="noopener noreferrer">Postularme en ' + esc(plat.name) + ' ↗</a>' +
+    '<a class="btn primary" id="ficha-apply-btn" href="' + esc(job.applyUrl) + '" target="_blank" rel="' + (job.partner ? 'noopener sponsored' : 'noopener noreferrer') + '">Postularme en ' + esc(plat.name) + ' ↗</a>' +
     '<div class="ficha-actions">' +
       '<button type="button" class="btn sm" data-save="' + esc(job.id) + '">' + (saved?'★ En Mi cuenta':'☆ Guardar') + '</button>' +
       '<button type="button" class="btn sm" data-cmp="' + esc(job.id) + '">' + (compared?'✓ Comparando':'⇄ Comparar') + '</button>' +

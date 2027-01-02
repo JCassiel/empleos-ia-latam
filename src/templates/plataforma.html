@@ -36,7 +36,7 @@
       </div>
 
       <div class="platform-detail-actions">
-        <a class="btn btn--accent" href="{{ target_url }}" target="_blank" rel="noopener">Postularme en {{ name }}</a>
+        <a class="btn btn--accent" href="{{ target_url }}" target="_blank" rel="noopener sponsored">Postularme en {{ name }}</a>
         <a class="btn btn--ghost" href="{{ website_url }}" target="_blank" rel="noopener">Sitio oficial</a>
       </div>
       <p class="platform-trabajar-link"><a href="/trabajar-en-{{ id }}-desde-mexico/">Trabajar en {{ name }} desde México</a> · <a href="/plataformas/{{ id }}/feed.xml">Alertas RSS de roles en {{ name }}</a> (sin cuenta: pega el enlace en tu lector RSS y entérate cuando entre un rol nuevo)</p>
@@ -44,18 +44,6 @@
     </div>
   </div>
 </section>
-
-{{{ comunidad_html }}}
-
-{{{ alternatives_top_html }}}
-
-{{{ legitimacy_badge_html }}}
-
-{{{ pay_stats_html }}}
-
-{{{ pay_terms_html }}}
-
-{{{ evergreen_table_html }}}
 
 <section class="section" aria-labelledby="titulo-roles-plataforma">
   <div class="container">
@@ -72,7 +60,37 @@
   </div>
 </section>
 
+{{{ comunidad_html }}}
+
+{{{ alternatives_top_html }}}
+
+{{{ legitimacy_badge_html }}}
+
+{{{ pay_stats_html }}}
+
+{{{ pay_terms_html }}}
+
+{{{ evergreen_table_html }}}
+
 {{{ alternatives_html }}}
+
+<section class="section" aria-label="Alertas de vacantes nuevas">
+  <div class="container">
+    <p>¿Quieres enterarte cuando abra un rol nuevo en {{ name }} u otra plataforma con referido? ✈️ <a href="https://t.me/trabajaia?utm_source=plataforma&amp;utm_medium=telegram" target="_blank" rel="noopener">Telegram</a> · 💬 <a href="https://whatsapp.com/channel/0029VbGzXCUF1YlUyPHX9D13?utm_source=plataforma&amp;utm_medium=whatsapp-channel" target="_blank" rel="noopener">Canal de WhatsApp</a></p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form embeddable-buttondown-form--compact" aria-label="Alertas de vacantes por correo">
+      <label for="newsletter-email-plataforma">Resumen semanal por correo con roles verificados:</label>
+      <div class="email-row">
+        <input type="email" id="newsletter-email-plataforma" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+        <input type="hidden" value="1" name="embed">
+        <input type="hidden" value="es" name="tag">
+        <input type="hidden" value="es" name="metadata__idioma">
+        <input type="hidden" value="plataforma" name="metadata__origen">
+        <button class="btn btn--primary" type="submit">Avísame gratis</button>
+      </div>
+      <p class="form-note" role="status">Sin spam; te das de baja cuando quieras.</p>
+    </form>
+  </div>
+</section>
 
 <section class="section" aria-labelledby="titulo-confiable">
   <div class="container">

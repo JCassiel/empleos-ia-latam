@@ -21,5 +21,20 @@
   <div class="container">
     {{{ roles_html }}}
     {{{ platforms_html }}}
+    <aside class="capture-band" aria-label="Alertas de vacantes nuevas">
+      <p>¿Quieres enterarte cuando abra un rol nuevo elegible desde {{ country_name }}? ✈️ <a href="https://t.me/trabajaia?utm_source=pais&amp;utm_medium=telegram" target="_blank" rel="noopener">Telegram</a> · 💬 <a href="https://whatsapp.com/channel/0029VbGzXCUF1YlUyPHX9D13?utm_source=pais&amp;utm_medium=whatsapp-channel" target="_blank" rel="noopener">Canal de WhatsApp</a></p>
+      <form action="https://buttondown.com/api/emails/embed-subscribe/trabajaia" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/trabajaia', 'popupwindow')" class="embeddable-buttondown-form embeddable-buttondown-form--compact" aria-label="Alertas de vacantes por correo">
+        <label for="newsletter-email-pais">Resumen semanal por correo con roles verificados:</label>
+        <div class="email-row">
+          <input type="email" id="newsletter-email-pais" name="email" autocomplete="email" placeholder="tu@correo.com" required>
+          <input type="hidden" value="1" name="embed">
+          <input type="hidden" value="es" name="tag">
+          <input type="hidden" value="es" name="metadata__idioma">
+          <input type="hidden" value="pais" name="metadata__origen">
+          <button class="btn btn--primary" type="submit">Avísame gratis</button>
+        </div>
+        <p class="form-note" role="status">Sin spam; te das de baja cuando quieras.</p>
+      </form>
+    </aside>
   </div>
 </section>
