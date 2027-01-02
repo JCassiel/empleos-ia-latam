@@ -14,18 +14,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ALERTA_REL = Path("data/pipeline/alerta_canal.txt")
+ALERTA_TG_REL = Path("data/pipeline/alerta_telegram.txt")
 
 
 def run_alerta(root=ROOT, runner=subprocess.run):
     """Devuelve (estado, texto): 'lista' | 'silencio' | 'error'."""
-    r = runner([sys.executable, "scripts/alerta_diaria_canal.py"],
-               cwd=root, capture_output=True, text=True)
     destino = Path(root) / ALERTA_REL
+    destino_tg = Path(root) / ALERTA_TG_REL
+    r = runner([sys.executable, "scripts/alerta_diaria_canal.py", "--canal", "whatsapp"],
+               cwd=root, capture_output=True, text=True)
     if r.returncode == 0 and r.stdout.strip():
         destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(r.stdout.strip() + "\n", encoding="utf-8")
-        return "lista", r.stdout.strip()
+        texto = r.stdout.strip()
+        destino.write_text(texto + "\n", encoding="utf-8")
+        r_tg = runner([sys.executable, "scripts/alerta_diaria_canal.py", "--canal", "telegram"],
+                      cwd=root, capture_output=True, text=True)
+        if r_tg.returncode == 0 and r_tg.stdout.strip():
+            destino_tg.write_text(r_tg.stdout.strip() + "\n", encoding="utf-8")
+        else:
+            destino_tg.unlink(missing_ok=True)
+        return "lista", texto
     destino.unlink(missing_ok=True)
+    destino_tg.unlink(missing_ok=True)
     if r.returncode == 3:
         return "silencio", ""
     return "error", (r.stdout + r.stderr)[-1000:]

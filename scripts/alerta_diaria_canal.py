@@ -36,29 +36,39 @@ def pay_top(pay):
     return max(nums) if nums else None
 
 
-def qualifying(roles, today=None):
+def _plat_refs(platforms=None):
+    return {p["id"]: p.get("referral_url") for p in (platforms or []) if p.get("id")}
+
+
+def _has_referral(role, plat_refs=None):
+    return bool(role.get("referral_url") or (plat_refs and plat_refs.get(role.get("platform_id"))))
+
+
+def qualifying(roles, today=None, platforms=None):
     today = (today or hoy_mexico()).isoformat()
+    refs = _plat_refs(platforms)
     out = [r for r in roles
            if r.get("status") == "open"
            and r.get("mexico_eligible")
-           and r.get("referral_url")
+           and _has_referral(r, refs)
            and r.get("first_seen") == today
            and r.get("last_verified") == today]
     out.sort(key=lambda r: (-(pay_top(r.get("pay")) or 0), r["id"]))
     return out
 
 
-def _nuevas_7d(roles, today):
+def _nuevas_7d(roles, today, platforms=None):
     lo = (today - timedelta(days=6)).isoformat()
     hi = today.isoformat()
+    refs = _plat_refs(platforms)
     return [r for r in roles
             if r.get("status") == "open"
             and r.get("mexico_eligible")
-            and r.get("referral_url")
+            and _has_referral(r, refs)
             and lo <= (r.get("first_seen") or "") <= hi]
 
 
-def pulso_semanal(roles, today=None):
+def pulso_semanal(roles, today=None, platforms=None):
     """Pulso 7 dias para el canal (loop 31 dic 2026 11:53,
     competencia aitrainers.jobs/es/hiring en vivo hoy: «18
     plataformas publicaron 105 vacantes nuevas en 7 dias»).
@@ -67,11 +77,11 @@ def pulso_semanal(roles, today=None):
     (plataformas, vacantes) y el aviso lo nombra solo con
     >=2 plataformas, nunca una sola disfrazada de tendencia."""
     today = today or hoy_mexico()
-    new = _nuevas_7d(roles, today)
+    new = _nuevas_7d(roles, today, platforms)
     return len({r.get("platform") for r in new if r.get("platform")}), len(new)
 
 
-def plataforma_que_mas_agrego(roles, today=None):
+def plataforma_que_mas_agrego(roles, today=None, platforms=None):
     """Plataforma que mas vacantes nuevas sumo en 7 dias (loop
     31 dic 2026 15:53, idea ronda 11:53; competencia
     aitrainers.jobs/es/hiring nombra de donde vino la mayoria).
@@ -79,7 +89,7 @@ def plataforma_que_mas_agrego(roles, today=None):
     califica devuelve None y el aviso lo omite honesto."""
     today = today or hoy_mexico()
     counts = {}
-    for r in _nuevas_7d(roles, today):
+    for r in _nuevas_7d(roles, today, platforms):
         if r.get("platform"):
             counts[r["platform"]] = counts.get(r["platform"], 0) + 1
     if not counts:
@@ -91,7 +101,7 @@ def plataforma_que_mas_agrego(roles, today=None):
     return winners[0], top
 
 
-def segunda_plataforma_que_mas_agrego(roles, today=None):
+def segunda_plataforma_que_mas_agrego(roles, today=None, platforms=None):
     """Segunda plataforma que mas agrego en 7 dias (loop 1 ene
     2027 13:53 CST, idea ronda 09:53; competencia aitrainers.jobs
     /es/hiring en vivo hoy nombra su top 3: Turing 26, Weekday 17,
@@ -100,7 +110,7 @@ def segunda_plataforma_que_mas_agrego(roles, today=None):
     devuelve None y el aviso lo omite honesto."""
     today = today or hoy_mexico()
     counts = {}
-    for r in _nuevas_7d(roles, today):
+    for r in _nuevas_7d(roles, today, platforms):
         if r.get("platform"):
             counts[r["platform"]] = counts.get(r["platform"], 0) + 1
     niveles = sorted(set(counts.values()), reverse=True)
@@ -113,13 +123,13 @@ def segunda_plataforma_que_mas_agrego(roles, today=None):
     return segunda, niveles[1]
 
 
-def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
+def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None, platforms=None):
     """Mejor pagada entre las nuevas de 7 dias (loop 31 dic 2026
     17:53): gancho de conversion del canal, solo paga publicada
     parseable, distinta a la vacante de hoy y sin empate en el
     tope; si no califica devuelve None y se omite honesto."""
     today = today or hoy_mexico()
-    cand = [(pay_top(r.get("pay")), r) for r in _nuevas_7d(roles, today)
+    cand = [(pay_top(r.get("pay")), r) for r in _nuevas_7d(roles, today, platforms)
             if r.get("id") != excluir_id and pay_top(r.get("pay"))]
     if not cand:
         return None
@@ -128,13 +138,13 @@ def mejor_pagada_nueva_7d(roles, today=None, excluir_id=None):
     return winners[0] if len(winners) == 1 else None
 
 
-def nuevas_50_mas_7d(roles, today=None):
+def nuevas_50_mas_7d(roles, today=None, platforms=None):
     """Cuantas nuevas de 7 dias pagan US$50+/h (loop 1 ene 2027
     03:53, idea 31 dic 17:53): gancho de paga alta del canal,
     solo paga publicada parseable y mismas reglas del pulso;
     el aviso lo nombra solo si son >=2."""
     today = today or hoy_mexico()
-    return sum(1 for r in _nuevas_7d(roles, today)
+    return sum(1 for r in _nuevas_7d(roles, today, platforms)
                if (pay_top(r.get("pay")) or 0) >= 50)
 
 
@@ -184,17 +194,17 @@ def fecha_cerrada_mas_reciente(roles, today=None):
     return max(fechas) if fechas else None
 
 
-def build_alert(roles, today=None, canal="whatsapp"):
+def build_alert(roles, today=None, canal="whatsapp", platforms=None):
     today = today or hoy_mexico()
-    new = qualifying(roles, today)
+    new = qualifying(roles, today, platforms)
     if not new:
         return None
     r = new[0]
     utm = f"utm_source={canal}&utm_medium=alerta&utm_campaign=nueva-hoy"
     total_open = sum(1 for x in roles if x.get("status") == "open")
-    plat, n_semana = pulso_semanal(roles, today)
-    top = plataforma_que_mas_agrego(roles, today)
-    segunda = segunda_plataforma_que_mas_agrego(roles, today)
+    plat, n_semana = pulso_semanal(roles, today, platforms)
+    top = plataforma_que_mas_agrego(roles, today, platforms)
+    segunda = segunda_plataforma_que_mas_agrego(roles, today, platforms)
     segunda_txt = (f"; la segunda: {segunda[0]} ({segunda[1]})"
                    if segunda else "")
     top_txt = (f"; la que más agregó: {top[0]} ({top[1]}){segunda_txt}"
@@ -228,9 +238,9 @@ def build_alert(roles, today=None, canal="whatsapp"):
         *([f"💰 La mejor pagada nueva en 7 días: {mejor['title']} "
            f"({mejor.get('pay')} · {mejor['platform']}): "
            f"{BASE}/empleos/{mejor['id']}/?{utm}"]
-          if (mejor := mejor_pagada_nueva_7d(roles, today, r["id"])) else []),
+          if (mejor := mejor_pagada_nueva_7d(roles, today, r["id"], platforms)) else []),
         *([f"🔥 {n50} vacantes nuevas de US$50+/h en 7 días."]
-          if (n50 := nuevas_50_mas_7d(roles, today)) >= 2 else []),
+          if (n50 := nuevas_50_mas_7d(roles, today, platforms)) >= 2 else []),
         *pulso,
         *([f"⏳ {n_cerr} vacante(s) cerraron en 7 días"
            + (f" (la más reciente, {detalle_cerr})" if detalle_cerr else "")
@@ -247,7 +257,9 @@ def main():
                     choices=["whatsapp", "telegram"])
     args = ap.parse_args()
     roles = json.loads((REPO / "data/roles.json").read_text(encoding="utf-8"))
-    alert = build_alert(roles, canal=args.canal)
+    platforms_path = REPO / "data/platforms.json"
+    platforms = json.loads(platforms_path.read_text(encoding="utf-8")) if platforms_path.exists() else []
+    alert = build_alert(roles, canal=args.canal, platforms=platforms)
     if alert is None:
         sys.exit(3)
     print(alert)
