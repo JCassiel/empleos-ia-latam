@@ -1,19 +1,6 @@
 {
-  "generated_at_utc": "2027-01-01T07:57:13Z",
-  "run_date": "2027-01-01",
-  "count": 2,
-  "exceptions": [
-    {
-      "severity": "warning",
-      "category": "stale_role",
-      "target": "market-research-expert-insights-ai-trainer-mercor",
-      "message": "Rol abierto con 34 días sin verificar (last_verified=2026-11-28)"
-    },
-    {
-      "severity": "warning",
-      "category": "stale_role",
-      "target": "data-analysis-expert-evaluator-mercor",
-      "message": "Rol abierto con 34 días sin verificar (last_verified=2026-11-28)"
-    }
-  ]
+  "generated_at_utc": "2027-01-02T11:39:24Z",
+  "run_date": "2027-01-02",
+  "count": 0,
+  "exceptions": []
 }

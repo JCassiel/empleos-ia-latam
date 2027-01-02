@@ -1,10 +1,10 @@
-# Reporte del Pipeline — 2027-01-01
+# Reporte del Pipeline — 2027-01-02
 
-- **Estado general:** `degraded` (dry_run=False)
-- **Ejecutado (UTC):** `2027-01-01T07:57:13Z`
-- **Roles en catálogo:** 133 (+0 nuevos, 0 actualizados, 247 en cuarentena, 156 duplicados)
-- **FX USD→MXN:** `20.0213` MXN (fecha `2027-01-01`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
-- **Frescura abiertos:** 114 vigentes, 14 por revisar (> 14d), 2 obsoletos (> 30d)
+- **Estado general:** `ok` (dry_run=False)
+- **Ejecutado (UTC):** `2027-01-02T11:39:24Z`
+- **Roles en catálogo:** 133 (+0 nuevos, 77 actualizados, 250 en cuarentena, 154 duplicados)
+- **FX USD→MXN:** `20.0284` MXN (fecha `2027-01-02`, fuente `ExchangeRate-API (open.er-api.com)`, estado `ok`)
+- **Frescura abiertos:** 119 vigentes, 1 por revisar (> 14d), 0 obsoletos (> 30d)
 
 ## Fuentes ATS
 
@@ -20,11 +20,6 @@
 | `turing-greenhouse` | `greenhouse` | `disabled` | 0 | 0 | 0 | 0 | — |
 | `prolific-greenhouse` | `greenhouse` | `disabled` | 0 | 0 | 0 | 0 | — |
 | `anyoneai-board` | `anyoneai_board` | `publish` | 185 | 0 | 76 | 109 | — |
-| `terac-board` | `terac_board` | `publish` | 37 | 0 | 27 | 10 | — |
+| `terac-board` | `terac_board` | `publish` | 38 | 0 | 30 | 8 | — |
 | `alignerr-board` | `alignerr_board` | `publish` | 49 | 0 | 12 | 37 | — |
 | `micro1-sitemap` | `micro1_sitemap` | `quarantine_only` | 10 | 0 | 10 | 0 | — |
-
-## Excepciones y alertas
-
-- **[WARNING]** `stale_role` (`market-research-expert-insights-ai-trainer-mercor`): Rol abierto con 34 días sin verificar (last_verified=2026-11-28)
-- **[WARNING]** `stale_role` (`data-analysis-expert-evaluator-mercor`): Rol abierto con 34 días sin verificar (last_verified=2026-11-28)

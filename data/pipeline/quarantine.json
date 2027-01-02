@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2027-01-01T07:57:13Z",
-  "run_date": "2027-01-01",
-  "count": 247,
+  "generated_at_utc": "2027-01-02T11:39:24Z",
+  "run_date": "2027-01-02",
+  "count": 250,
   "items": [
     {
       "source_id": "mercor-ashby",
@@ -3320,6 +3320,66 @@
       "source_id": "terac-board",
       "platform_id": "terac",
       "ats": "terac_board",
+      "external_id": "Y1U-eq8hs54d9vxC",
+      "title": "Accounts Payable Professionals: Review Realistic Invoice Scenarios",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/Y1U-eq8hs54d9vxC",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "accounts-payable-professionals-review-realistic-invoice-scenarios-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "Nj9enrh5m6FPvEdn",
+      "title": "Sourcing Professionals: Evaluate Category Management Scenarios",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/Nj9enrh5m6FPvEdn",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "sourcing-professionals-evaluate-category-management-scenarios-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "2pRgMkvQ2ETqqg9S",
+      "title": "Audit Professionals: Paid Review of Financial Controls",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/2pRgMkvQ2ETqqg9S",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "audit-professionals-paid-review-of-financial-controls-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
+      "external_id": "eg3TTVludGBT94u7",
+      "title": "Manufacturing Procurement Professionals: Feedback on Purchasing Scenarios",
+      "location": "Sin ubicación",
+      "is_remote": false,
+      "url": "https://terac.com/opportunities/eg3TTVludGBT94u7",
+      "reasons": [
+        "not_remote",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "manufacturing-procurement-professionals-feedback-on-purchasing-scenarios-terac"
+    },
+    {
+      "source_id": "terac-board",
+      "platform_id": "terac",
+      "ats": "terac_board",
       "external_id": "ucrQQmpne58r7Qm8",
       "title": "Affiliate Marketing Specialists: Contract Role for Division Build-Out",
       "location": "Sin ubicación",
@@ -3473,22 +3533,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "strategic-projects-lead-terac"
-    },
-    {
-      "source_id": "terac-board",
-      "platform_id": "terac",
-      "ats": "terac_board",
-      "external_id": "A5jzhG9N0gNARxQ6",
-      "title": "SMB Hiring Managers: Evaluating AI Agents for Junior Roles",
-      "location": "Sin ubicación",
-      "is_remote": false,
-      "url": "https://terac.com/opportunities/A5jzhG9N0gNARxQ6",
-      "reasons": [
-        "corporate_or_excluded_role",
-        "not_remote",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "smb-hiring-managers-evaluating-ai-agents-for-junior-roles-terac"
     },
     {
       "source_id": "terac-board",
@@ -3915,6 +3959,74 @@
       "source_id": "micro1-sitemap",
       "platform_id": "micro1",
       "ats": "micro1_sitemap",
+      "external_id": "37a4b151-7e97-4e7e-9102-ae88751c75f2",
+      "title": "Member of Technical Staff, Digital Forensics",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/37a4b151-7e97-4e7e-9102-ae88751c75f2",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "member-of-technical-staff-digital-forensics-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "9dbe689f-8529-4d6d-85be-9001cbef6713",
+      "title": "Member of Technical Staff, Offensive Security & Penetration Testing",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/9dbe689f-8529-4d6d-85be-9001cbef6713",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "member-of-technical-staff-offensive-security-penetration-testing-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "598af927-3ee1-47a4-ab7c-d39a899688f3",
+      "title": "Member of Technical Staff, Reverse Engineering",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/598af927-3ee1-47a4-ab7c-d39a899688f3",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "member-of-technical-staff-reverse-engineering-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
+      "external_id": "d952b0da-8bd3-464a-8adc-13079785eb00",
+      "title": "Member of Technical Staff, Vulnerability Researcher",
+      "location": "Sin ubicación pública en SSR",
+      "is_remote": false,
+      "url": "https://jobs.micro1.ai/post/d952b0da-8bd3-464a-8adc-13079785eb00",
+      "reasons": [
+        "not_ai_training_role",
+        "not_remote",
+        "referral_not_verified",
+        "region_not_mexico_latam"
+      ],
+      "candidate_id": "member-of-technical-staff-vulnerability-researcher-micro1"
+    },
+    {
+      "source_id": "micro1-sitemap",
+      "platform_id": "micro1",
+      "ats": "micro1_sitemap",
       "external_id": "9b685494-3b59-493b-9182-0a11777f1233",
       "title": "Senior Fraud Prevention Engineer",
       "location": "Sin ubicación pública en SSR",
@@ -4012,74 +4124,6 @@
         "region_not_mexico_latam"
       ],
       "candidate_id": "paid-photo-contributor-opportunity-siblings-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "d08ea0b4-d88b-4655-b041-5a41f8211a05",
-      "title": "Computational Mathematician (Lean 4)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/d08ea0b4-d88b-4655-b041-5a41f8211a05",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "computational-mathematician-lean-4-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "522b2d9c-c511-4e01-a15a-862a055620f8",
-      "title": "Senior Mechanical Design Engineer, Humanoid, Industrial & Home Robotics (Machined Components)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/522b2d9c-c511-4e01-a15a-862a055620f8",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "senior-mechanical-design-engineer-humanoid-industrial-home-robotics-machined-components-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "1321c0ca-8187-4ac0-9393-66582395a6aa",
-      "title": "Forward Deployed Engineer",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/1321c0ca-8187-4ac0-9393-66582395a6aa",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "forward-deployed-engineer-micro1"
-    },
-    {
-      "source_id": "micro1-sitemap",
-      "platform_id": "micro1",
-      "ats": "micro1_sitemap",
-      "external_id": "412f709b-b2aa-40e3-9bdc-d026657c0e83",
-      "title": "Video Data Collector (France-based)",
-      "location": "Sin ubicación pública en SSR",
-      "is_remote": false,
-      "url": "https://jobs.micro1.ai/post/412f709b-b2aa-40e3-9bdc-d026657c0e83",
-      "reasons": [
-        "not_ai_training_role",
-        "not_remote",
-        "referral_not_verified",
-        "region_not_mexico_latam"
-      ],
-      "candidate_id": "video-data-collector-france-based-micro1"
     }
   ]
 }
